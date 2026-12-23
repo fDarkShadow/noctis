@@ -425,6 +425,7 @@ group "default" {
     "bugtracker-net-52279-mock",
     "bugtracker-net-mock",
     "bugzilla-mock",
+    "bulk-editor-mock",
     "burden-mock",
     "burning-board-dereferrer-mock",
     "burst-statistics-mainwp-mock",
@@ -1243,6 +1244,7 @@ group "default" {
     "gen3c-mock",
     "geneko-confile-mock",
     "geneko-router-detect-mock",
+    "generalsandman-tinyweb-mock",
     "generic-http-dir-trav-mock",
     "generic-http-xss-mock",
     "genixcms-mock",
@@ -4131,6 +4133,7 @@ group "default" {
     "wp-lot61-mock",
     "wp-mailpoet-4725-mock",
     "wp-mailz-mock",
+    "wp-media-folder-addon-11974-mock",
     "wp-medialib-categories-mock",
     "wp-mobile-detector-mock",
     "wp-mobile-pack-5337-mock",
@@ -8143,6 +8146,15 @@ target "bugzilla-mock" {
   context    = "../docker/bugzilla-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/bugzilla-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "bulk-editor-mock" {
+  name       = "bulk-editor-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/bulk-editor-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/bulk-editor-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -15448,6 +15460,15 @@ target "geneko-router-detect-mock" {
   context    = "../docker/geneko-router-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/geneko-router-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "generalsandman-tinyweb-mock" {
+  name       = "generalsandman-tinyweb-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/generalsandman-tinyweb-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/generalsandman-tinyweb-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -41236,6 +41257,15 @@ target "wp-mailz-mock" {
   context    = "../docker/wp-mailz-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-mailz-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-media-folder-addon-11974-mock" {
+  name       = "wp-media-folder-addon-11974-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-media-folder-addon-11974-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-media-folder-addon-11974-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
