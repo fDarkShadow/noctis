@@ -1053,6 +1053,7 @@ group "default" {
     "edirectory-dhost-detect-mock",
     "editeurscripts-mock",
     "editwrx-download-injection-mock",
+    "edrys-mock",
     "edutrac-mock",
     "efi-fiery-detect-mock",
     "efront-1003-mock",
@@ -2315,6 +2316,7 @@ group "default" {
     "moniwiki-1632-mock",
     "moniwiki-login-xss-mock",
     "monkey-httpd-mock",
+    "monoscope-mock",
     "monsta-ftp-openfolder-xss-mock",
     "monster-top-list-mock",
     "montonio-connection-mock",
@@ -3200,6 +3202,7 @@ group "default" {
     "rabbitmq-amqp-detect-mock",
     "rabbitmq-http-detect-mock",
     "rabbitwiki-title-xss-mock",
+    "racktables-mock",
     "radar-terminal-mock",
     "radius-detect-mock",
     "radmin-detect-mock",
@@ -14107,6 +14110,15 @@ target "editwrx-download-injection-mock" {
   context    = "../docker/editwrx-download-injection-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/editwrx-download-injection-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "edrys-mock" {
+  name       = "edrys-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/edrys-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/edrys-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -25381,6 +25393,15 @@ target "monkey-httpd-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "monoscope-mock" {
+  name       = "monoscope-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/monoscope-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/monoscope-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "monsta-ftp-openfolder-xss-mock" {
   name       = "monsta-ftp-openfolder-xss-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -33277,6 +33298,15 @@ target "rabbitwiki-title-xss-mock" {
   context    = "../docker/rabbitwiki-title-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/rabbitwiki-title-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "racktables-mock" {
+  name       = "racktables-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/racktables-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/racktables-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
