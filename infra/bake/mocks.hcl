@@ -3926,6 +3926,7 @@ group "default" {
     "softbiz-classifieds-mock",
     "softnas-cloud-detect-mock",
     "softperfect-bandwidth-manager-54182-mock",
+    "sogo-127111-mock",
     "solarwinds-fsm-detect-mock",
     "solarwinds-fsm-mock",
     "solarwinds-lem-web-detect-mock",
@@ -4727,6 +4728,8 @@ group "default" {
     "wordpress-87902-mock",
     "wordpress-8801-mock",
     "wordpress-abtest-mock",
+    "wordpress-acymailing-118495-mock",
+    "wordpress-acymailing-120466-mock",
     "wordpress-adsense-49713-mock",
     "wordpress-advance-product-search-mock",
     "wordpress-advanced-301-redirect-mock",
@@ -40365,6 +40368,15 @@ target "softperfect-bandwidth-manager-54182-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "sogo-127111-mock" {
+  name       = "sogo-127111-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sogo-127111-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sogo-127111-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "solarwinds-fsm-detect-mock" {
   name       = "solarwinds-fsm-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -47537,6 +47549,24 @@ target "wordpress-abtest-mock" {
   context    = "../docker/wordpress-abtest-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-abtest-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-acymailing-118495-mock" {
+  name       = "wordpress-acymailing-118495-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-acymailing-118495-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-acymailing-118495-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-acymailing-120466-mock" {
+  name       = "wordpress-acymailing-120466-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-acymailing-120466-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-acymailing-120466-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

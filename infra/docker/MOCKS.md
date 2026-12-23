@@ -19537,6 +19537,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## softperfect-bandwidth-manager-54182-mock
 - softperfect-bandwidth-manager/softperfect-bandwidth-manager-auth-bypass
 
+## sogo-127111-mock
+- sogo/CVE-2026-127111
+
 ## solarwinds-fsm-detect-mock
 - solarwinds-fsm/solarwinds-fsm-detect
 
@@ -22125,6 +22128,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-abtest-mock
 - wordpress-abtest/wordpress-abtest-lfi
+
+## wordpress-acymailing-118495-mock
+- wordpress-acymailing/CVE-2026-118495
+
+## wordpress-acymailing-120466-mock
+- wordpress-acymailing/CVE-2026-120466
 
 ## wordpress-adsense-49713-mock
 - wordpress/adsense-extreme-lang-lfi
