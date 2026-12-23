@@ -549,6 +549,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## apache-cve-2021-42013
 - apache-httpd/CVE-2021-42013
 
+## apache-doris-mock
+- apache-doris/CVE-2026-31377
+
 ## apache-guacamole-default-credentials-mock
 - apache-guacamole/guacamole-default-credentials
 
@@ -6791,6 +6794,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-woocommerce-live-preview/CVE-2026-87751
 - wordpress-wp-stats-manager/CVE-2026-96267
 - wordpress-wpml/CVE-2026-76877
+- wordpress-yahman-add-ons/CVE-2026-75799
 - wordpress-yith-request-a-quote/CVE-2026-84238
 - wordpress-yith-woocommerce-subscription/CVE-2026-132205
 - zitadel/CVE-2026-105211
@@ -12683,6 +12687,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## lightllm-mock
 - lightllm/CVE-2026-26220
 - lightllm/CVE-2026-90919
+
+## lightllm-rpyc-mock
+- lightllm/CVE-2026-96560
 
 ## lightneasy-1937-mock
 - lightneasy/CVE-2009-1937
@@ -22680,6 +22687,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-related-posts-exit-popup-mock
 - wordpress/related-posts-exit-popup-id-sqli
+
+## wp-rename-login-mock
+- wordpress-rename-wp-login/CVE-2026-93368
 
 ## wp-responsive-images-mock
 - wordpress-wp-responsive-images/CVE-2026-1557
