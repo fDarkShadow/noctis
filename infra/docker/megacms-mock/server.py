@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Mock for the MegaCMS province lookup (CVE-2026-3325), backed by SQLite.
 
-MEGA_MODE: vuln (numeric context), vuln_quoted, patched (bound parameter), intcast, random (reply changes).
+MEGA_MODE: vuln (numeric context), vuln_quoted, patched (bound parameter), intcast, random (reply changes),
+ratelimit (every reply after the third is a "too many requests" page).
 """
 import os
 import random
@@ -13,6 +14,7 @@ from urllib.parse import parse_qs
 from mocklib import serve
 
 MODE = os.environ.get("MEGA_MODE", "patched")
+HITS = [0]
 
 
 def lookup(value):
@@ -58,6 +60,9 @@ class Handler(BaseHTTPRequestHandler):
         body = lookup(form.get("id_territorio", [""])[0])
         if MODE == "random":
             body += "<!-- %d -->" % random.randrange(10**9)
+        HITS[0] += 1
+        if MODE == "ratelimit" and HITS[0] > 3:
+            body = "Too many requests"
         return self._send(200, body)
 
 

@@ -2,7 +2,7 @@
 """Mock for P4 Server (CVE-2026-6043). Replies are captures of real p4d 2025.2 and 2026.1 servers.
 
 P4_MODE: vuln (2025.2 defaults), patched (2026.1), secured (2025.2 with security=4 and run.users.authorize=1),
-level1 (2025.2 with security=1, still open).
+level1 (2025.2 with security=1, still open), level6 (2025.2 with security=6).
 """
 import os
 import socketserver
@@ -141,7 +141,10 @@ S_USERS = bytes.fromhex(
 # security level 1 -> 4 in the captured protocol message (same length)
 S4_INFO = S_INFO.replace(b"security\x00\x01\x00\x00\x001", b"security\x00\x01\x00\x00\x004")
 
+S6_INFO = S_INFO.replace(b"security\x00\x01\x00\x00\x001", b"security\x00\x01\x00\x00\x006")
+
 REPLIES = {
+    "level6": (S6_INFO, P_USERS),
     "vuln": (V_INFO, V_USERS),
     "patched": (P_INFO, P_USERS),
     "secured": (S4_INFO, P_USERS),

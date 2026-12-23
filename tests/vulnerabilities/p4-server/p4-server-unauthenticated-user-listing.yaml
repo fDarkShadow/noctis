@@ -40,7 +40,7 @@ steps:
     handle: p4
 
   # Server release from "P4D/<platform>/<year>.<release>/<change>", and the security level the server announces
-  # (no "security" field means level 0; 7365637572697479000100000033 / ..34 are levels 3 and 4).
+  # (no "security" field means level 0; 7365637572697479000100000033 .. 36 are levels 3 to 6).
   - id: parse
     action: script
     store_as: p4
@@ -54,8 +54,7 @@ steps:
               v = m[1];
               old = int(substr(v, 0, 3)) < 2026;
           }
-          hardened = stridx(info.response_hex, "7365637572697479000100000033") >= 0
-              || stridx(info.response_hex, "7365637572697479000100000034") >= 0;
+          hardened = ereg("73656375726974790001000000(33|34|35|36)", info.response_hex);
       }
       #{ version: v, affected: old && !hardened, old: old }
 

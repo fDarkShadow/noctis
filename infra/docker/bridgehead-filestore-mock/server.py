@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Mock for the Axis2 console of BridgeHead FileStore (CVE-2026-39920). Page texts copy Apache Axis2 1.6.2.
 
-FS_MODE: vuln, patched (default password refused), vuln_redirect (Axis2 >= 1.7.3 flow),
-anyone (welcome page for any password), axis2 (default credentials, but not under a FileStore path).
+FS_MODE: vuln, patched (default password refused), vuln_redirect (Axis2 1.8 flow: relative redirects),
+anyone (welcome page for any password), anyone_redirect (redirects any password to the welcome page), axis2 (default credentials, but not under a FileStore path).
 """
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -50,12 +50,14 @@ class Handler(BaseHTTPRequestHandler):
         if MODE == "anyone":
             return self._send(200, ADMIN, cookie)
         if MODE == "vuln_redirect":
-            target = "/axis2-admin/" if good else "/axis2-admin/login"
-            return self._send(302, "", cookie + [("Location", CTX + target)])
+            target = "index;jsessionid=" + SESSION if good else "welcome?failed=true"
+            return self._send(302, "", cookie + [("Location", target)])
+        if MODE == "anyone_redirect":
+            return self._send(302, "", cookie + [("Location", "index;jsessionid=" + SESSION)])
         return self._send(200, ADMIN if good else LOGIN, cookie)
 
     def do_GET(self):
-        if self.path == CTX + "/axis2-admin/" and SESSION in self.headers.get("Cookie", ""):
+        if self.path.startswith(CTX + "/axis2-admin/index;jsessionid="):
             return self._send(200, ADMIN)
         if self.path.startswith(CTX + "/axis2-admin/"):
             return self._send(200, LOGIN)
