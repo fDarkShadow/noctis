@@ -2862,7 +2862,7 @@
   "h2o/CVE-2018-0608.yaml": "4402e71e04c37017a6f6be498ed74242b6754c8bafbe31b650ddce9395b0908a",
   "h2o/CVE-2023-44487.yaml": "75cf5471d3d69e5971bec495dce3641bfeb85123df9ea6fff050386f6e91d23d",
   "h2o/CVE-2025-8671.yaml": "c2be745fcb7c14abd874db6ec6f20b0d92b208612eeb3d89dba593b030baabc7",
-  "h2ogpt/CVE-2026-65700.yaml": "9e55152378c7a80cfc3b3dd3469b0b80aae490f0bb509885c4f21ae8f9de87b3",
+  "h2ogpt/CVE-2026-65700.yaml": "b5b8f61023b65bc6c81400d0a15357fb4ac53ecb6f741d94509b0b166279dd9c",
   "ha-bridge/CVE-2018-12923.yaml": "3f727cd109977e9cf10cbad76f1bda589e9dd5df369c90bccc3d1c65a0bfc3bb",
   "ha-bridge/ha-bridge-detect.yaml": "6d25329518dd11d69ed9d1b74463028db43a3e34ce08a37385431b44588208fc",
   "habari/habari-config-php-path-disclosure.yaml": "950c37ac9f6e97c62d1b75debaaa61010f2916ef4e0f66dee62bf26bcb0dde54",
