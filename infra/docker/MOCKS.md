@@ -970,6 +970,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - avideo/CVE-2026-40911
 - avideo/CVE-2026-59808
 - avideo/CVE-2026-72748
+- avideo/CVE-2026-84187
 - avideo/CVE-2026-84208
 - avideo/CVE-2026-84478
 - avideo/CVE-2026-86729
@@ -4182,6 +4183,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## epson-printer-detection-mock
 - epson-printer/epson-printer-detection
+
+## erlang-inets-mock
+- erlang-inets/CVE-2026-66835
+- erlang-inets/CVE-2026-73270
 
 ## erlang-otp-ssh-mock
 - erlang-otp-ssh/CVE-2025-32433
