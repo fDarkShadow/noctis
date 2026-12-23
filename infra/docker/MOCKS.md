@@ -5109,6 +5109,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-hippoo/CVE-2026-10580
 
 ## hireflow-mock
+- hireflow/CVE-2026-38567
 - hireflow/CVE-2026-45336
 
 ## hirschmann-webui-detect-mock
@@ -13321,6 +13322,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## muster-mock
 - muster/CVE-2011-4714
 
+## muucmf-mock
+- muucmf/CVE-2026-36962
+
 ## mvnforum-1183-mock
 - mvnforum/CVE-2005-1183
 
@@ -16507,6 +16511,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## phpvidz-mock
 - phpvidz/phpvidz-init-inc-credentials-disclosure
+
+## phpvms-importer-mock
+- phpvms/CVE-2026-42569
 
 ## phpvms-popupnews-sqli-mock
 - phpvms/phpvms-popupnewsitem-sql-injection
@@ -20643,6 +20650,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-cron-22622-mock
 - wordpress/CVE-2023-22622
+
+## wordpress-custom-css-js-php-mock
+- wordpress-custom-css-js-php/CVE-2026-6433
 
 ## wordpress-debugger-troubleshooter-mock
 - wordpress-debugger-troubleshooter/CVE-2026-5130
