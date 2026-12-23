@@ -16917,6 +16917,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## polyfill-cdn-mock
 - polyfill/malicious-polyfill-cdn
 
+## polyscope-dashboard-mock
+- universal-robots-polyscope/CVE-2026-8153
+
 ## pop2-mock
 - general/pop2-cleartext-login
 
@@ -17149,6 +17152,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## pyftpd-mock
 - pyftpd/CVE-2010-2073
+
+## pygeoapi-stac-mock
+- pygeoapi/CVE-2026-42351
 
 ## python-http-detect-mock
 - python/python-http-detect
@@ -18596,6 +18602,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - sparkleblog/sparkleblog-journal-id-sqli
 
 ## sparkview-mock
+- sparkview/CVE-2026-6213
 - sparkview/CVE-2026-8326
 
 ## spcdm-10737-mock

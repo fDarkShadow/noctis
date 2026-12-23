@@ -3204,6 +3204,7 @@ group "default" {
     "polycom-hdx-telnet-mock",
     "polycom-soundpoint-mock",
     "polyfill-cdn-mock",
+    "polyscope-dashboard-mock",
     "pop2-mock",
     "pop3-mock",
     "pop3-starttls-detect-mock",
@@ -3281,6 +3282,7 @@ group "default" {
     "pwsphp-mock",
     "pydio-mock",
     "pyftpd-mock",
+    "pygeoapi-stac-mock",
     "python-http-detect-mock",
     "qa-heatmap-analytics-27544-mock",
     "qianbo-search-mock",
@@ -33539,6 +33541,15 @@ target "polyfill-cdn-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "polyscope-dashboard-mock" {
+  name       = "polyscope-dashboard-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/polyscope-dashboard-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/polyscope-dashboard-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "pop2-mock" {
   name       = "pop2-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -34212,6 +34223,15 @@ target "pyftpd-mock" {
   context    = "../docker/pyftpd-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/pyftpd-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "pygeoapi-stac-mock" {
+  name       = "pygeoapi-stac-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pygeoapi-stac-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pygeoapi-stac-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
