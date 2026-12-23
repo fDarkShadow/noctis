@@ -222,8 +222,8 @@ class Handler(BaseHTTPRequestHandler):
                 return
             sleep_of(parse_qs(body).get("name", [""])[0])
             self._send(401, "")
-        elif url.path == "/plugin/Live/on_publish_done.php":
-            # Guarded on every release; a private-network caller (CALLBACK=lan) gets through.
+        elif url.path == "/plugin/Live/on_record_done.php":
+            # Guarded since 29.0; a private-network caller (CALLBACK=lan) gets through.
             self._send(200 if CALLBACK == "lan" else 403, "")
         else:
             self._send(404, "Not found")
