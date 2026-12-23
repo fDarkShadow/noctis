@@ -942,6 +942,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## avms-39111-mock
 - apartment-visitors-management-system/CVE-2026-39111
 
+## avms-login-mock
+- apartment-visitors-management-system/CVE-2026-39109
+- apartment-visitors-management-system/CVE-2026-39110
+
 ## avocent-kvm-default-credentials-mock
 - avocent-kvm/default-credentials
 
@@ -4213,6 +4217,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## fastchat-mock
 - fastchat/CVE-2026-85695
+
+## fastgpt-login-mock
+- fastgpt/CVE-2026-40351
 
 ## favicon-fingerprint-mock
 - general/favicon-fingerprint
