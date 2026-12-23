@@ -2507,6 +2507,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## clearbudget-mock
 - clearbudget/clearbudget-sqlite-database-exposure
 
+## clearpass-snmp-mock
+- aruba-clearpass/CVE-2026-79801
+
 ## clearsite-mock
 - clearsite/CVE-2009-3306
 
@@ -7100,6 +7103,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - armember/CVE-2026-42417
 - armember/CVE-2026-5076
 - armember/CVE-2026-7649
+- asustor/CVE-2026-105324
 - avada-builder/CVE-2026-4798
 - cacti/CVE-2017-10970
 - cacti/CVE-2017-11163
@@ -10392,6 +10396,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-stops-core-theme-and-plugin-updates/CVE-2019-15650
 - wordpress-string-locator/CVE-2022-0493
 - wordpress-string-locator/CVE-2022-2434
+- wordpress-string-locator/CVE-2026-97188
 - wordpress-strong-testimonials/CVE-2020-8549
 - wordpress-strong-testimonials/CVE-2022-4717
 - wordpress-strong-testimonials/CVE-2023-52123
