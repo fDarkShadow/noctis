@@ -9123,6 +9123,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-better-font-awesome/CVE-2022-4512
 - wordpress-better-search-replace/CVE-2022-2593
 - wordpress-biolife-theme/CVE-2026-62096
+- wordpress-bizuno-accounting/CVE-2026-107644
 - wordpress-blocksy-companion-pro/CVE-2026-39596
 - wordpress-blocksy-companion-pro/CVE-2026-57624
 - wordpress-blocksy-companion-pro/CVE-2026-58480
@@ -9423,6 +9424,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-loginpress/CVE-2022-0347
 - wordpress-loginpress/CVE-2022-41839
 - wordpress-lumise/CVE-2026-15323
+- wordpress-magic-login-mail/CVE-2026-126721
 - wordpress-mailchimp-for-woocommerce/CVE-2022-2267
 - wordpress-mailchimp-for-woocommerce/CVE-2022-2556
 - wordpress-maintenance/CVE-2021-24533
@@ -17443,6 +17445,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - sglang/CVE-2026-93088
 
 ## sglang-mock
+- sglang/CVE-2026-127222
 - sglang/CVE-2026-3059
 - sglang/CVE-2026-3060
 - sglang/CVE-2026-7302
@@ -20716,6 +20719,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-directory-kit-mock
 - wordpress-wp-directory-kit/CVE-2026-18473
 
+## wp-dokan-mock
+- wordpress-dokan/CVE-2026-119220
+
 ## wp-download-shortcode-mock
 - wordpress/CVE-2014-5465
 
@@ -21065,6 +21071,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-taggedalbums-mock
 - wordpress/tagged-albums-id-sqli
+
+## wp-team-vcard-mock
+- wordpress-team-vcard-generator/CVE-2026-130014
 
 ## wp-theme-method-mock
 - wordpress-theme-method/wordpress-theme-method-dl-skin-file-read
