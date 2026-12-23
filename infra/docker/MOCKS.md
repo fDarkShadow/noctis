@@ -12647,6 +12647,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-base-booking/CVE-2026-39587
 - wordpress-wp-directory-kit/CVE-2026-39534
 
+## lot364-mock
+- cacti/CVE-2026-39938
+- invoice-creator/CVE-2026-12416
+- mailerup/CVE-2026-13164
+- rocket-chat/CVE-2026-45689
+- wp-forms-connector/CVE-2026-9179
+
 ## lot365-mock
 - cacti/CVE-2026-39955
 - wordpress-dokan/CVE-2026-12077
