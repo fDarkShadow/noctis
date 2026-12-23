@@ -1357,6 +1357,7 @@ group "default" {
     "freewebshop-xss-mock",
     "fretsweb-lfi-mock",
     "freznoshop-mock",
+    "friendica-photos-mock",
     "fritz-wlan-repeater-mock",
     "fritzbox-mock",
     "frontaccounting-mock",
@@ -2850,6 +2851,7 @@ group "default" {
     "openpro-mock",
     "openremote-mock",
     "openshift-console-mock",
+    "opensign-cloud-mock",
     "opensign-server-mock",
     "opensis-mock",
     "opensite-content-db-driver-lfi-mock",
@@ -4197,6 +4199,7 @@ group "default" {
     "updraftplus-10795-mock",
     "upnp-ssdp-detect-mock",
     "upnp-tcp-mock",
+    "upsnap-mock",
     "uptime-firsttime-mock",
     "uraf-mock",
     "urcs-mock",
@@ -4469,6 +4472,7 @@ group "default" {
     "wiser-sip-backup-mock",
     "wisp-mock",
     "wodwebserver-mock",
+    "wolfstack-mock",
     "woltlab-hilfsmittel-sqli-mock",
     "woltlab-info-db-mock",
     "wondercms-detect-mock",
@@ -4790,6 +4794,7 @@ group "default" {
     "wp-lot380-2026-mock",
     "wp-lot390-mock",
     "wp-lot406-mock",
+    "wp-lot416-mock",
     "wp-lot61-mock",
     "wp-mailpoet-4725-mock",
     "wp-mailz-mock",
@@ -17175,6 +17180,15 @@ target "freznoshop-mock" {
   context    = "../docker/freznoshop-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/freznoshop-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "friendica-photos-mock" {
+  name       = "friendica-photos-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/friendica-photos-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/friendica-photos-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -30513,6 +30527,15 @@ target "openshift-console-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "opensign-cloud-mock" {
+  name       = "opensign-cloud-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/opensign-cloud-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/opensign-cloud-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "opensign-server-mock" {
   name       = "opensign-server-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -42539,6 +42562,15 @@ target "upnp-tcp-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "upsnap-mock" {
+  name       = "upsnap-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/upsnap-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/upsnap-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "uptime-firsttime-mock" {
   name       = "uptime-firsttime-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -44972,6 +45004,15 @@ target "wodwebserver-mock" {
   context    = "../docker/wodwebserver-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wodwebserver-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wolfstack-mock" {
+  name       = "wolfstack-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wolfstack-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wolfstack-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -47861,6 +47902,15 @@ target "wp-lot406-mock" {
   context    = "../docker/wp-lot406-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-lot406-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-lot416-mock" {
+  name       = "wp-lot416-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-lot416-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-lot416-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

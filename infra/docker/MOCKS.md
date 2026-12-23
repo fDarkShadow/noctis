@@ -4767,6 +4767,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## freznoshop-mock
 - freznoshop/freznoshop-product-details-sqli
 
+## friendica-photos-mock
+- friendica/CVE-2026-72550
+
 ## fritz-wlan-repeater-mock
 - fritz-wlan-repeater/fritz-wlan-repeater-detect
 
@@ -15954,6 +15957,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## openshift-console-mock
 - openshift-console/CVE-2026-75887
 
+## opensign-cloud-mock
+- opensign/CVE-2026-72543
+- opensign/CVE-2026-72544
+- opensign/CVE-2026-72545
+- opensign/CVE-2026-72548
+
 ## opensign-server-mock
 - opensign/CVE-2026-72688
 - opensign/CVE-2026-72691
@@ -20219,6 +20228,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## upnp-tcp-mock
 - general/upnp-tcp-detect
 
+## upsnap-mock
+- upsnap/CVE-2026-49819
+
 ## uptime-firsttime-mock
 - uptime/uptime-firsttimelogin-auth-bypass
 
@@ -21065,6 +21077,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wodwebserver-mock
 - wodwebserver/wodwebserver-dir-traversal
+
+## wolfstack-mock
+- wolfstack/CVE-2026-73519
 
 ## woltlab-hilfsmittel-sqli-mock
 - woltlab-burning-board/hilfsmittel-katid-sqli
@@ -22295,6 +22310,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-staff-training/CVE-2026-65541
 - wordpress-super-socializer/CVE-2026-65542
 - wordpress-wpbruiser/CVE-2026-65556
+
+## wp-lot416-mock
+- wordpress-headless-sso/CVE-2026-28149
+- wordpress-miniorange-oauth-client/CVE-2026-28008
+- wordpress-mstore-api/CVE-2026-13447
+- wordpress-mstore-api/CVE-2026-27543
 
 ## wp-lot61-mock
 - wordpress-ecommerce-product-catalog/CVE-2026-52693
