@@ -8846,6 +8846,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - phpmyfaq/CVE-2025-68951
 - phpmyfaq/CVE-2025-69200
 - phpmyfaq/CVE-2026-109573
+- phpmyfaq/CVE-2026-116183
 - phpmyfaq/CVE-2026-24420
 - phpmyfaq/CVE-2026-24421
 - phpmyfaq/CVE-2026-24422
@@ -11218,6 +11219,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - xwiki/CVE-2026-26000
 - xwiki/CVE-2026-33229
 - xwiki/CVE-2026-40104
+- yeswiki/CVE-2026-116211
 - yootheme/CVE-2026-102785
 - zabbix/CVE-2009-4499
 - zabbix/CVE-2009-4500
@@ -13605,6 +13607,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## mcp-memory-service-mock
 - mcp-memory-service/CVE-2026-157277
+
+## mcp-toolbox-93328-mock
+- mcp-toolbox/CVE-2026-93328
 
 ## mcp-toolbox-mock
 - mcp-toolbox/CVE-2026-14537
