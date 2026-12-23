@@ -7212,6 +7212,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - churchcrm/CVE-2026-39337
 - churchcrm/CVE-2026-42288
 - cleantalk-anti-spam/CVE-2026-1490
+- cloud-controller/CVE-2026-59387
 - cms-made-simple/CVE-2016-7904
 - cms-made-simple/CVE-2017-11404
 - cms-made-simple/CVE-2017-11405
@@ -9808,6 +9809,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-bp-profile-search/CVE-2026-6436
 - wordpress-breeze/CVE-2022-29444
 - wordpress-breeze/CVE-2026-3844
+- wordpress-bricks-theme/CVE-2026-119325
 - wordpress-broken-link-checker/CVE-2015-5057
 - wordpress-broken-link-checker/CVE-2019-16521
 - wordpress-broken-link-checker/CVE-2022-2438
@@ -10031,6 +10033,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-googleanalytics/CVE-2021-24438
 - wordpress-gotmls/CVE-2021-25101
 - wordpress-gotmls/CVE-2022-2599
+- wordpress-gravityforms/CVE-2026-103039
 - wordpress-gravityforms/CVE-2026-118130
 - wordpress-gravityforms/CVE-2026-12997
 - wordpress-gravityforms/CVE-2026-19513
@@ -10828,6 +10831,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-yikes-inc-easy-mailchimp-extender/CVE-2023-2518
 - wordpress-yop-poll/CVE-2019-9914
 - wordpress-youtube-embed-plus/CVE-2017-1000224
+- wordpress-zoho-flow/CVE-2026-62131
 - wordpress/CVE-2010-0682
 - wordpress/CVE-2012-3383
 - wordpress/CVE-2012-4448
