@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """WWBN AVideo mock (CVE-2026-28501, -33292, -33352, -33479, -33485, -72748, -84208, -84478, -86729,
--89250, -126542, -145028, -33513).
+-89250, -126542, -145028, -33043, -33513).
 
 AVIDEO_MODE: vuln (synthetic server with every flaw at once, footer 26.0), patched (29.0,
 fixed behaviour), other (a different product that answers 200 to everything).
@@ -61,6 +61,15 @@ class Handler(BaseHTTPRequestHandler):
                    f"<footer><ul><li>\n Powered by AVideo \u00ae Platform v{VERSION}\n </li></ul></footer>"
                    f'<script src="/view/js/addView.js" type="text/javascript"></script>\n'
                    f"<!--\n\nv:{VERSION}\n\n--></body></html>")
+
+    def _session_id(self):
+        # CVE-2026-33043: the vulnerable server reflects any Origin with credentials.
+        origin = self.headers.get("Origin")
+        allow = origin if VULN and origin else f"http://{self.headers.get('Host')}"
+        headers = [("Access-Control-Allow-Origin", allow)]
+        if VULN and origin:
+            headers.append(("Access-Control-Allow-Credentials", "true"))
+        self._send(200, '{"phpsessid":"0123456789abcdefghijklmnop"}', "application/json", headers)
 
     def _preauthorize(self):
         # Fixed servers count these credential checks against the sign-in limit of 10.
@@ -127,6 +136,8 @@ class Handler(BaseHTTPRequestHandler):
         url = urlsplit(self.path)
         if MODE == "other":
             self._send(200, "<html><title>Media Portal</title><body>Welcome</body></html>")
+        elif url.path == "/objects/phpsessionid.json.php":
+            self._session_id()
         elif url.path == "/feed/index.php" and parse_qs(url.query).get("roku") == ["1"]:
             self._roku()
         elif url.path == "/view/modeYoutube.php":
