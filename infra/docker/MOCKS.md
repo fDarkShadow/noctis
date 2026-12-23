@@ -12008,6 +12008,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## joomla-session-rce-mock
 - joomla/CVE-2015-8562
 
+## joomla-sexypolling-mock
+- joomla-sexy-polling/CVE-2026-78072
+
 ## joomla-shadowbox-mock
 - joomla-shadowbox/shadowbox-lfi
 
@@ -12358,6 +12361,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## kuang2-mock
 - kuang2/kuang2-virus-backdoor
+
+## kubeflow-pipelines-mock
+- kubeflow-pipelines/CVE-2026-54745
 
 ## kubernetes-mock
 - general/kubernetes-anonymous
@@ -21710,6 +21716,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-silverorchid-xss-mock
 - wordpress-silverorchid/wordpress-silverorchid-search-xss
 
+## wordpress-simple-payment-mock
+- wordpress-simple-payment/CVE-2026-81767
+
 ## wordpress-social-discussions-mock
 - wordpress/wordpress-social-discussions-path-disclosure
 
@@ -21827,6 +21836,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-wpformify-mock
 - wordpress-wpformify/CVE-2026-6627
+
+## wordpress-wpforo-5097-mock
+- wordpress-wpforo/CVE-2026-5097
 
 ## wordpress-wpss-mock
 - wordpress/CVE-2014-8363
@@ -22754,6 +22766,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## yahoo-messenger-detect-mock
 - yahoo-messenger/yahoo-messenger-detect
+
+## yamcs-mock
+- yamcs/CVE-2026-55552
 
 ## yap-blog-mock
 - yap-blog/CVE-2008-1370
