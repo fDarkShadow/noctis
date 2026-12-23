@@ -7952,6 +7952,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - hortusfox/CVE-2026-134034
 - ibm-elm/CVE-2026-3660
 - iobroker-lovelace/CVE-2026-130841
+- jay-login-register/CVE-2025-15027
 - jetformbuilder/CVE-2026-28140
 - joomcck/CVE-2026-154650
 - joomcck/CVE-2026-154683
@@ -23918,6 +23919,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-acf-extended/CVE-2025-14533
 - wordpress-mobile-phone-login/CVE-2025-10484
 - wordpress-restrict-content/CVE-2025-14844
+
+## wp-lot631-mock
+- popup-builder-block/CVE-2025-13192
+- prestashop/CVE-2025-69633
 
 ## wp-mailpoet-4725-mock
 - wordpress/CVE-2014-4725
