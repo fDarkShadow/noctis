@@ -964,6 +964,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## av-arcade-mock
 - av-arcade/CVE-2010-2933
 
+## avada-115346-mock
+- avada/CVE-2026-115346
+
 ## avada-builder-6279-mock
 - avada-builder/CVE-2026-6279
 
@@ -2116,6 +2119,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## chamilo-28430-mock
 - chamilo/CVE-2026-28430
+
+## chamilo-45144-mock
+- chamilo/CVE-2026-45144
 
 ## chamilo-cstudio-mock
 - chamilo/CVE-2026-45140
@@ -11256,6 +11262,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## humax-hg100r-mock
 - humax/humax-hg100r-gatewaysettings-download
 
+## husky-116401-mock
+- wordpress-woocommerce-products-filter/CVE-2026-116401
+
 ## hybris-mock
 - hybris/CVE-2014-8871
 
@@ -19258,6 +19267,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## smc8024l2-mock
 - smc-networks/CVE-2012-2974
 
+## smsalert-116386-mock
+- wordpress-sms-alert/CVE-2026-116386
+
 ## smsalert-54802-mock
 - wordpress-sms-alert/CVE-2026-54802
 
@@ -20435,6 +20447,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## trac-tracd-mock
 - trac/trac-tracd-ticket-validation-bypass
+
+## traefik-119572-mock
+- traefik/CVE-2026-119572
 
 ## traffic-analyzer-3526-mock
 - wordpress/CVE-2013-3526
