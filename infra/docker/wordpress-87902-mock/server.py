@@ -27,8 +27,21 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
     def do_GET(self):
+        self._route(parse_qs(urlsplit(self.path).query))
+
+    def do_POST(self):
+        body = self.rfile.read(int(self.headers.get("Content-Length", 0))).decode()
+        self._route(parse_qs(body))
+
+    def _route(self, q):
         url = urlsplit(self.path)
-        q = parse_qs(url.query)
+        # Pretty permalinks: WordPress redirects a GET for ?page_id= to the page's address.
+        if "page_id" in q and self.command == "GET":
+            self.send_response(301)
+            self.send_header("Location", "/sample-page/")
+            self.send_header("Content-Length", "0")
+            self.end_headers()
+            return
         version = "6.8.10" if MODE == "patched" else "6.8.3"
         opml = '<?xml version="1.0" encoding="UTF-8"?>\n<opml version="1.0">\n<head><title>Links</title></head><body></body></opml>'
         if "rest_route" in q:
