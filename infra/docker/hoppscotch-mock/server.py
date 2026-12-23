@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Hoppscotch backend mock (onboarding routes). HOPPSCOTCH_MODE: vuln | patched.
 HOPPSCOTCH_PREFIX serves the routes under /backend (all-in-one subpath access);
-HOPPSCOTCH_FRESH=1 is an instance not set up yet, where any configuration post is recorded
-as accepted, so the feed must not send one."""
+HOPPSCOTCH_COMPLETED=0 and HOPPSCOTCH_RERUN=1 change the onboarding status of an instance that
+is not fully set up; any configuration post there answers like a vulnerable one, so a finding
+means the feed posted when it must not."""
 import json
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -11,7 +12,8 @@ from mocklib import serve
 
 MODE = os.environ.get("HOPPSCOTCH_MODE", "patched")
 PREFIX = os.environ.get("HOPPSCOTCH_PREFIX", "")
-FRESH = os.environ.get("HOPPSCOTCH_FRESH") == "1"
+COMPLETED = os.environ.get("HOPPSCOTCH_COMPLETED", "1") == "1"
+RERUN = os.environ.get("HOPPSCOTCH_RERUN") == "1"
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -32,7 +34,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         if self.path == PREFIX + "/v1/onboarding/status":
-            self._send(200, {"onboardingCompleted": not FRESH, "canReRunOnboarding": FRESH})
+            self._send(200, {"onboardingCompleted": COMPLETED, "canReRunOnboarding": RERUN})
         else:
             self._not_found()
 
@@ -40,9 +42,7 @@ class Handler(BaseHTTPRequestHandler):
         self.rfile.read(int(self.headers.get("Content-Length") or 0))
         if self.path != PREFIX + "/v1/onboarding/config":
             self._not_found()
-        elif FRESH:
-            self._send(400, {"statusCode": 400, "message": "infra_config/invalid_input"})
-        elif MODE == "vuln":
+        elif MODE == "vuln" or RERUN or not COMPLETED:
             self._send(400, {"statusCode": 400, "message": "infra_config/invalid_input"})
         else:
             self._send(400, {"statusCode": 400, "message": "onboarding/cannot_be_rerun"})
