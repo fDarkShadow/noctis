@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""ZITADEL mock: SCIM API (CVE-2026-32130) and Login V2 session cookie (CVE-2026-109373)."""
+"""ZITADEL mock: SCIM API (CVE-2026-32130), Login V2 session cookie
+(CVE-2026-109373) and SAML attribute query (CVE-2026-155593)."""
 import json
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -41,6 +42,18 @@ class Handler(BaseHTTPRequestHandler):
         else:
             return self._send(404, "Not Found")
         self._send(200, page + "</html>", "text/html")
+
+    def do_POST(self):
+        self.rfile.read(int(self.headers.get("Content-Length") or 0))
+        if self.path != "/saml/v2/attribute":
+            return self._send(404, "404 page not found\n")
+        # "error" is another server failing on the same request.
+        if MODE == "vuln":
+            return self._send(500, "failed to find registered serviceprovider: ID=QUERY-HeOcis2511 "
+                              "Message=Errors.App.NotFound Parent=(sql: no rows in result set)\n")
+        if MODE == "error":
+            return self._send(500, "Internal Server Error\n")
+        self._send(404, "404 page not found\n")
 
     def do_GET(self):
         if self.path.startswith("/ui/v2/login/"):
