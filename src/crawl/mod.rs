@@ -334,13 +334,14 @@ async fn fetch(client: &reqwest::Client, url: Url, depth: u32) -> Option<Fetched
         }
     }
     bytes.truncate(MAX_READ_BYTES);
+    let body = crate::checks::http::decode_body(&bytes, content_type.as_deref());
     Some(Fetched {
         url,
         depth,
         status,
         content_type,
         location,
-        body: String::from_utf8_lossy(&bytes).into_owned(),
+        body,
     })
 }
 

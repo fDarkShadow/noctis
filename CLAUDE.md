@@ -275,6 +275,8 @@ The result stored via `store_as` is an `HttpResult`:
 ```
 resp.status      integer         ← HTTP status code (200, 404, …)
 resp.body        string          ← response body as UTF-8
+                                   text/* or untyped replies: CR CR…LF becomes CRLF, a lone CR
+                                   becomes LF, so line anchors work (crawl bodies too)
 resp.headers     map             ← response headers, keys lowercased
                                    e.g. resp.headers["x-powered-by"]
 resp.duration_ms u64             ← request sent → full body read (not just headers)

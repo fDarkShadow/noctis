@@ -99,7 +99,7 @@ Feeds in `general/` use only `exposure`, `hardening` or `default-credentials`.
 
 | Action | Purpose |
 |--------|---------|
-| `http_request` | HTTP/HTTPS request; result: `resp.status`, `resp.body`, `resp.headers`, `resp.http_version`, `resp.body_md5` (MD5 of the raw body bytes, for image/favicon fingerprints); `http_version: "2"` forces HTTP/2 (ALPN `h2`, header values sent verbatim); sends `User-Agent: noctis` unless the step sets its own |
+| `http_request` | HTTP/HTTPS request; result: `resp.status`, `resp.body` (in `text/*` or untyped replies, CR runs before LF collapse to CRLF and a lone CR becomes LF), `resp.headers`, `resp.http_version`, `resp.body_md5` (MD5 of the raw body bytes, for image/favicon fingerprints); `http_version: "2"` forces HTTP/2 (ALPN `h2`, header values sent verbatim); sends `User-Agent: noctis` unless the step sets its own |
 | `http_crawl` | The scan's crawl of the target site (one per port, shared by every feed; see [Web crawl](usage.html#web-crawl)); result: `crawl.pages`, `crawl.endpoints`, `crawl.dirs`, `crawl.assets`, `crawl.external` — see below |
 | `tcp_connect` | Raw TCP connect + banner grab; result: `resp.banner` |
 | `tcp_dialogue` | Multi-line TCP exchange (text) **or** a binary `send_hex` frame; result: `resp.transcript`, `resp.response_hex` |
