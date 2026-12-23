@@ -3,8 +3,12 @@
 
 PIALERT_MODE: vuln (no password, 2026-03-20) | patched (no password, 2026-05-07) | protected (login form, 2026-03-20)
 | other (another product's page under the same paths).
+php/server/devices.php?action=getDevicesTotals (CVE-2026-44886) is answered without a session before
+2026-05-07. PIALERT_COUNTERS: 7 (default) or 6, the reply of releases before v2024-09-17.
 """
 import os
+import re
+from urllib.parse import parse_qs, urlsplit
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
 from mocklib import serve
@@ -35,6 +39,18 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(data)
 
+    def _totals(self):
+        query = parse_qs(urlsplit(self.path).query)
+        if MODE == "patched" or query.get("action") != ["getDevicesTotals"]:
+            self._send(302, "", [("Location", "../../index.php")])
+            return
+        size = int(os.environ.get("PIALERT_COUNTERS", "7"))
+        counters = [1, 1, 0, 0, 0, 0, 1][:size]
+        injected = re.search(r'" GROUP BY dev_MAC HAVING 0 UNION ALL SELECT (\d+)\*(\d+) FROM ', query.get("scansource", [""])[0])
+        if injected:
+            counters = [int(injected.group(1)) * int(injected.group(2))] * size
+        self._send(200, "[" + ",".join(str(c) for c in counters) + "]")
+
     def do_GET(self):
         path = self.path.split("?", 1)[0]
         if MODE == "other":
@@ -44,6 +60,8 @@ class Handler(BaseHTTPRequestHandler):
                 self._send(200, "<html><title>Device inventory</title><div>Version: 2020-01-01</div></html>")
             else:
                 self._send(404, "Not found")
+        elif path == "/pialert/php/server/devices.php":
+            self._totals()
         elif path == "/pialert/index.php":
             if MODE == "protected":
                 self._send(200, '<html><title>Pi-Alert | Log in</title><input type="password" name="loginpassword"></html>',
