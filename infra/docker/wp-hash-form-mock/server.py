@@ -52,6 +52,9 @@ class Handler(BaseHTTPRequestHandler):
         if query.get("file_uploader_nonce") != [NONCE]:
             self._send(200, "")
             return
+        if not query.get("qqfile"):
+            self._send(200, '{"error":"No files were uploaded."}', "application/json")
+            return
         wanted = query.get("allowedExtensions[]", [])
         if not wanted:
             self._send(200, "")
