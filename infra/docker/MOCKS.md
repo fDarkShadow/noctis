@@ -21820,6 +21820,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - photostack-gallery/CVE-2026-2024
 - wpnakama/CVE-2026-2495
 
+## wp-lot367-2026-mock
+- wordpress-food-and-drink-menu/CVE-2026-54835
+- wordpress-gutenverse-companion/CVE-2026-54832
+- wordpress-object-cache-4-everyone/CVE-2026-54834
+- wordpress-quick-adsense-reloaded/CVE-2026-54824
+
 ## wp-lot61-mock
 - wordpress-ecommerce-product-catalog/CVE-2026-52693
 - wordpress-fastdup/CVE-2026-52703
@@ -22100,6 +22106,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wso2-29464-mock
 - wso2/CVE-2022-29464
+
+## wso2-apim-mock
+- wso2/CVE-2026-2053
 
 ## wso2-carbon-detect-mock
 - wso2/wso2-carbon-detect
