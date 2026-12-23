@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Raw-TCP DICOM storage receiver (port 11112) for CVE-2026-144471. Modes (DCM_MODE): vuln (storescp 5.35.2),
-patched (rejects the UID), other (another DICOM product; its C-STORE reply mimics the vulnerable one)."""
+patched (rejects the UID), aet (vulnerable, accepts only the called AE title STORESCP), other (another DICOM product; its C-STORE reply mimics the vulnerable one)."""
 import os
 import socket
 import struct
@@ -48,6 +48,9 @@ def handle(conn):
         conn.settimeout(10)
         kind, body = read_pdu(conn)
         if kind != 1:
+            return
+        if MODE == "aet" and body[4:20].strip() != b"STORESCP":
+            conn.sendall(pdu(3, b"\x00\x01\x01\x07"))
             return
         accept = item(0x21, b"\x01\x00\x00\x00" + item(0x40, b"1.2.840.10008.1.2"))
         user = item(0x50, item(0x51, struct.pack(">I", 16384)) + item(0x52, b"1.2.40.0.13.1.3") + item(0x55, VERSION))
