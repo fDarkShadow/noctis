@@ -540,6 +540,7 @@ group "default" {
     "canon-lbp6030w-mock",
     "canon-mf-access-bypass-mock",
     "canon-printer-http-detect-mock",
+    "capella-mock",
     "capgo-mock",
     "capgo-rescind-mock",
     "care-everywhere-gateway-mock",
@@ -968,6 +969,7 @@ group "default" {
     "design-scuole-circolari-mock",
     "desknow-mock",
     "devana-mock",
+    "developer-tools-mock",
     "device42-appliance-manager-mock",
     "deviceexpert-traversal-mock",
     "devkit-pro-mock",
@@ -4594,6 +4596,7 @@ group "default" {
     "vrealize-automation-detect-mock",
     "vrealize-log-insight-detect-mock",
     "vsftpd-mock",
+    "vtenext-mock",
     "vtiger-4670-mock",
     "vtiger-crm-2269-mock",
     "vtiger-crm-3247-mock",
@@ -4645,6 +4648,7 @@ group "default" {
     "wd-sharespace-web-detect-mock",
     "wdr201a-41922-mock",
     "wdr201a-mock",
+    "weaver-doc-list-mock",
     "weaver-ecology-mock",
     "web-at-all-404-url-xss-mock",
     "web-crawl-mock",
@@ -10298,6 +10302,15 @@ target "canon-printer-http-detect-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "capella-mock" {
+  name       = "capella-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/capella-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/capella-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "capgo-mock" {
   name       = "capgo-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -14124,6 +14137,15 @@ target "devana-mock" {
   context    = "../docker/devana-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/devana-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "developer-tools-mock" {
+  name       = "developer-tools-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/developer-tools-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/developer-tools-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -46515,6 +46537,15 @@ target "vsftpd-mock" {
   tags       = ["noctis/vsftpd-mock:${variant}"]
 }
 
+target "vtenext-mock" {
+  name       = "vtenext-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vtenext-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vtenext-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "vtiger-4670-mock" {
   name       = "vtiger-4670-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -46969,6 +47000,15 @@ target "wdr201a-mock" {
   context    = "../docker/wdr201a-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wdr201a-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "weaver-doc-list-mock" {
+  name       = "weaver-doc-list-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/weaver-doc-list-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/weaver-doc-list-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
