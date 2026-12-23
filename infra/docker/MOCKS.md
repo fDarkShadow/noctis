@@ -16540,6 +16540,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## pragyan-cms-mock
 - pragyan-cms/CVE-2015-1471
 
+## praisonai-mock
+- praisonai/CVE-2026-140348
+
 ## premmerce-wishlist-mock
 - wordpress-premmerce-wishlist/CVE-2026-54849
 - wordpress-premmerce-wishlist/CVE-2026-97268
