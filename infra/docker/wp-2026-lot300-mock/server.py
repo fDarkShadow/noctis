@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """WordPress mock for My Sticky Bar (CVE-2026-3657) and Simply Schedule Appointments (CVE-2026-3045).
 LOT300_MODE: vuln / patched / noconfig (vulnerable versions, no welcome bar and no booking embed) / backport (old
-readme, fixed settings route) / other (no WordPress plugin)."""
+readme, fixed settings route) / old (My Sticky Bar before the contact form existed) / other (no WordPress plugin)."""
 import json
 import os
 import re
@@ -14,7 +14,7 @@ from mocklib import serve
 
 MODE = os.environ.get("LOT300_MODE", "patched")
 VERSIONS = {
-    "mystickymenu": ("myStickymenu", "2.8.7" if MODE == "patched" else "2.8.6"),
+    "mystickymenu": ("myStickymenu", "2.8.7" if MODE == "patched" else "2.5.9" if MODE == "old" else "2.8.6"),
     "simply-schedule-appointments": ("Simply Schedule Appointments",
                                      "1.6.10.0" if MODE == "patched" else "1.6.9.29"),
 }
