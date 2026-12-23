@@ -20206,6 +20206,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wegia-login-mock
 - wegia/CVE-2026-28411
 
+## wekan-mock
+- wekan/CVE-2026-30845
+- wekan/CVE-2026-30846
+
 ## weknora-mock
 - weknora/CVE-2026-30860
 - weknora/CVE-2026-30861
@@ -20628,11 +20632,17 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-cloudsafe365-mock
 - wordpress/wordpress-cloudsafe365-file-disclosure
 
+## wordpress-contact-form-by-supsystic-mock
+- wordpress-contact-form-by-supsystic/CVE-2026-4257
+
 ## wordpress-crawlrate-yolink-mock
 - wordpress/wordpress-crawlrate-yolink-sqli
 
 ## wordpress-cron-22622-mock
 - wordpress/CVE-2023-22622
+
+## wordpress-debugger-troubleshooter-mock
+- wordpress-debugger-troubleshooter/CVE-2026-5130
 
 ## wordpress-designfolio-plus-mock
 - wordpress/wordpress-designfolio-plus-upload-file
@@ -20654,6 +20664,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-everest-forms-mock
 - wordpress-everest-forms/CVE-2026-115483
+
+## wordpress-everest-forms-pro-mock
+- wordpress-everest-forms-pro/CVE-2026-3300
 
 ## wordpress-fbpromotions-4528-mock
 - wordpress/CVE-2014-4528
@@ -20678,6 +20691,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-ghost-mock
 - wordpress/CVE-2015-0235
+
+## wordpress-gravity-smtp-mock
+- wordpress-gravity-smtp/CVE-2026-4020
 
 ## wordpress-hb-audio-gallery-mock
 - wordpress-hb-audio-gallery/wordpress-hb-audio-gallery-download-traversal
