@@ -1813,6 +1813,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cassandra-thrift-mock
 - general/cassandra-thrift
 
+## cast-localvideo-mock
+- cast-localvideo/CVE-2026-72571
+
 ## cauposhop-mock
 - cauposhop/CVE-2011-4832
 
@@ -2935,6 +2938,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## directory-php-mock
 - directory-php/CVE-2002-0434
+
+## directory-serve-mock
+- directory-serve/CVE-2026-72569
 
 ## dirphp-mock
 - dirphp/CVE-2014-5115
@@ -4183,6 +4189,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## foxweb-mock
 - foxweb/CVE-2003-0762
+
+## fprime-gds-mock
+- fprime-gds/CVE-2026-72577
 
 ## free-articles-directory-mock
 - free-articles-directory/CVE-2006-1350
@@ -15352,6 +15361,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## phpfinance-detect-mock
 - phpfinance/phpfinance-detect
 
+## phpfm-mock
+- phpfm/CVE-2026-72592
+
 ## phpgedview-rfi-mock
 - phpgedview/phpgedview-pgv-base-directory-file-inclusion
 
@@ -20182,6 +20194,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## xmpp-starttls-detect-mock
 - general/xmpp-starttls-detect
+
+## xmysql-mock
+- xmysql/CVE-2026-72572
 
 ## xoda-mock
 - xoda/CVE-2012-10045
