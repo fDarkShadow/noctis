@@ -27,7 +27,7 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(404, "Not Found")
         name, author, version = "Capella", "ThemeGoods", "2.5.5" if MODE == "vuln" else "2.6"
         if MODE == "other":
-            name, author, version = "Capella Lite", "Someone Else", "1.0"
+            name, author, version = "Capella Lite", "ThemeGoods", "1.0"
         self._send(200, "/*\nTheme Name: %s\nAuthor: %s\nVersion: %s\n*/\nbody{}\n" % (name, author, version), "text/css")
 
 
