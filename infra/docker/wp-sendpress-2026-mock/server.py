@@ -2,6 +2,7 @@
 """SendPress Newsletters mock (CVE-2026-92988). SENDPRESS_MODE: vuln (1.26.1.20, the confirm view runs the
 injected SLEEP for existing subscribers), patched (hypothetical 1.26.2, the number is cast), other (no plugin).
 SENDPRESS_SUBSCRIBERS: comma separated subscriber numbers (default "1"; empty = none).
+SENDPRESS_PAGE=custom: the confirmation redirects to a custom page.
 SENDPRESS_SLOW=1: every answer of the view is slow (not a proof)."""
 import base64
 import json
@@ -49,6 +50,11 @@ class Handler(BaseHTTPRequestHandler):
                 time.sleep(7)
             elif VULN and sleep and number and number.group(0) in SUBSCRIBERS:
                 time.sleep(int(sleep.group(1)))
+            if os.environ.get("SENDPRESS_PAGE") == "custom":
+                self.send_response(302)
+                self.send_header("Location", "/thank-you/")
+                self.send_header("Content-Length", "0")
+                return self.end_headers()
             self._send(200, "<!DOCTYPE html><html><head><link rel='stylesheet' id='sendpress_bootstrap_css-css'"
                        " href='/wp-content/plugins/sendpress/css/public.css'></head><body></body></html>")
         else:
