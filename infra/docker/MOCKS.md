@@ -14341,6 +14341,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## micollab-mock
 - micollab/CVE-2024-41713
 
+## microasp-portal-mock
+- microasp-portal/CVE-2019-25366
+
 ## microfocus-filr-admin-detect-mock
 - microfocus-filr/microfocus-filr-admin-detect
 

@@ -2601,6 +2601,7 @@ group "default" {
     "metis-wic-mock",
     "metz-ewio2-mock",
     "micollab-mock",
+    "microasp-portal-mock",
     "microfocus-filr-admin-detect-mock",
     "microfocus-filr-detect-mock",
     "microfocus-obr-22502-mock",
@@ -28770,6 +28771,15 @@ target "micollab-mock" {
   context    = "../docker/micollab-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/micollab-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "microasp-portal-mock" {
+  name       = "microasp-portal-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/microasp-portal-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/microasp-portal-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
