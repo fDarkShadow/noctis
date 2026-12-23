@@ -3622,6 +3622,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## enip-detect-mock
 - general/enip-detect
 
+## enquiry-59512-mock
+- wordpress-product-enquiry-for-woocommerce/CVE-2026-59512
+
 ## eocms-index-theme-lfi-mock
 - eocms/eocms-index-theme-lfi
 
@@ -14798,6 +14801,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## parsp-phpinfo-mock
 - parsp/parsp-phpinfo-exposure
 
+## participants-59525-mock
+- wordpress-participants-database/CVE-2026-59525
+
 ## particle-wiki-mock
 - particle-wiki/CVE-2006-2861
 
@@ -17963,6 +17969,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## truc-mock
 - truc/CVE-2010-1095
 
+## truebooker-61950-mock
+- wordpress-truebooker/CVE-2026-61950
+
 ## trustport-webfilter-mock
 - trustport/CVE-2013-5301
 
@@ -18915,6 +18924,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-0740-mock
 - wordpress-ninja-forms-uploads/CVE-2026-0740
+- wordpress-ninja-forms-uploads/CVE-2026-57784
 
 ## wordpress-11911-mock
 - wordpress-simple-file-list/CVE-2026-11911
@@ -19651,6 +19661,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wpdatatables-49080-mock
 - wordpress-wpdatatables/CVE-2026-49080
+
+## wpdm-61948-mock
+- wordpress-wpdm-premium-packages/CVE-2026-61948
 
 ## wpn-xm-xss-mock
 - wpn-xm/wpn-xm-webinterface-page-xss
