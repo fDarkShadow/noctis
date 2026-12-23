@@ -2066,6 +2066,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## canon-printer-http-detect-mock
 - canon/canon-printer-http-detect
 
+## capella-mock
+- capella/CVE-2025-15688
+
 ## capgo-mock
 - capgo/CVE-2026-56214
 - capgo/CVE-2026-56238
@@ -3540,6 +3543,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## devana-mock
 - devana/CVE-2010-2673
+
+## developer-tools-mock
+- developer-tools/CVE-2025-9314
 
 ## device42-appliance-manager-mock
 - device42/device42-appliance-manager-default-credentials
@@ -13466,6 +13472,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - lmcache/CVE-2026-107204
 
 ## lmdeploy-mock
+- lmdeploy/CVE-2025-66455
 - lmdeploy/CVE-2026-119706
 
 ## lmfdb-mock
@@ -21782,6 +21789,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## vsftpd-mock
 - vsftpd/CVE-2011-2523
 
+## vtenext-mock
+- vtenext/CVE-2025-71457
+
 ## vtiger-4670-mock
 - vtiger-crm/CVE-2011-4670
 
@@ -21939,6 +21949,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wdr201a-mock
 - wdr201a/CVE-2026-41925
+
+## weaver-doc-list-mock
+- weaver-ecology/CVE-2025-71434
 
 ## weaver-ecology-mock
 - weaver-ecology/CVE-2026-22679
