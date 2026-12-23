@@ -2418,7 +2418,7 @@
   "fastgpt/CVE-2026-40351.yaml": "5fad510368f93c82ee3d4d77aef157e40ef256cc0acb53078594ac4a24180c32",
   "fastgpt/CVE-2026-42302.yaml": "74b1fe8e554d502cfcd8fd81d170a22ecc4d22ea2da8c5e1b79fb306ce782aa7",
   "fastify-http-proxy/CVE-2026-85124.yaml": "715a2fd823097b1206dabd4748b3c3472633b0e4a44691ad9adff91e31cba212",
-  "fatpipe/CVE-2026-90822.yaml": "ca1af7543727fdbc34c58a035da8a3a7df08c50aad548739d010de3d99fa96ed",
+  "fatpipe/CVE-2026-90822.yaml": "fa290738b3ccb6e4465a29c76f722bf2fc600860d214f4404338cc4ae95e9d93",
   "fckeditor/fckeditor-connector-exposed.yaml": "53f9a153b321c101ac33a3a388ca94816fa651697b0c942d79a27f3e87261ccc",
   "fckeditor/spellchecker-textinputs-xss.yaml": "33b913aa4d2d2d6bf0580759b70ac52d9e23334f501c846c10cc97fa09aa4d63",
   "fckeditor/uploadtest-html-exposed.yaml": "5525b044552a74877c0306aacffd283a3f37c41cfbbae4f2a355b9e5c71c970a",
