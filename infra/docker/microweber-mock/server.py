@@ -1,0 +1,37 @@
+#!/usr/bin/env python3
+import os
+from http.server import BaseHTTPRequestHandler, HTTPServer
+from urllib.parse import parse_qs, urlsplit
+from mocklib import serve
+
+VULN_MODE = os.environ.get("MICROWEBER_MODE", "patched") == "vuln"
+# "direct": web server rewrites /userfiles/ to the front controller; "index": only the index.php form reaches it
+ROUTE = os.environ.get("MICROWEBER_ROUTE", "direct")
+
+PASSWD = "root:x:0:0:root:/root:/bin/bash\nwww-data:x:33:33:www-data:/var/www:/usr/sbin/nologin\n"
+
+
+class Handler(BaseHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+
+    def _send(self, code, body, ct="text/html; charset=UTF-8"):
+        body = body.encode()
+        self.send_response(code)
+        self.send_header("Content-Type", ct)
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def do_GET(self):
+        url = urlsplit(self.path)
+        prefix = "/userfiles/" if ROUTE == "direct" else "/index.php/userfiles/"
+        if url.path.startswith(prefix):
+            target = parse_qs(url.query).get("path", [""])[0]
+            if VULN_MODE and target.endswith("../etc/passwd"):
+                return self._send(200, PASSWD, "text/plain")
+        self._send(404, "<!doctype html><title>Page Not Found</title>")
+
+
+if __name__ == "__main__":
+    serve(Handler, HTTPServer)
