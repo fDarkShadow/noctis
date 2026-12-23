@@ -4177,6 +4177,7 @@ group "default" {
     "wordpress-pods-ajax-mock",
     "wordpress-premium-2026-mock",
     "wordpress-printcart-9725-mock",
+    "wordpress-radius-booking-mock",
     "wordpress-rapisafe-recaptcha-mock",
     "wordpress-rb-agency-mock",
     "wordpress-readabler-dinatur-mock",
@@ -41824,6 +41825,15 @@ target "wordpress-printcart-9725-mock" {
   context    = "../docker/wordpress-printcart-9725-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-printcart-9725-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-radius-booking-mock" {
+  name       = "wordpress-radius-booking-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-radius-booking-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-radius-booking-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
