@@ -9204,6 +9204,7 @@
   "sangoma-nsc/sangoma-sbc-detect.yaml": "108c0ec7ed90edee266f64efcc46de63592df6906a3cf90391790034babee2e7",
   "santafox/CVE-2010-3463.yaml": "6168128533500252f825904b81f37e2659c91d2f0de3ce5f7226a3ca5d99a603",
   "sanyo/default-credentials.yaml": "4d83daa8a2e23c73af2539333b6dd297d03976906ee86078974b65d5a81c26a9",
+  "sap-commerce-cloud/CVE-2026-120171.yaml": "abdeb5b7943f6f461490a9a38db7d19d2b3a767a163afceeabebb383523f80d9",
   "sap-diag/sap-diag-detect.yaml": "309fc2e2f18c349918ff805b385cdbc314918c23fd75ac407c16c414345acd7c",
   "sap-maxdb/sap-db-vserver-detect.yaml": "3799640be94f36c3929766f73a8b815b8cadce357258d7b3810a961178dbc4d7",
   "sap-maxdb/sap-maxdb-detect.yaml": "5ebdb5ea2085e861170dd2039e13a5d7e6517444120331745847b736cee05800",

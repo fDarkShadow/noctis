@@ -9457,6 +9457,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - roundcube/CVE-2024-57004
 - roundcube/CVE-2025-68460
 - roundcube/CVE-2025-68461
+- sap-commerce-cloud/CVE-2026-120171
 - serendipity/CVE-2010-2957
 - serendipity/CVE-2016-10752
 - serendipity/CVE-2017-5474
