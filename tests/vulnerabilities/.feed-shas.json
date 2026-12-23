@@ -1,4 +1,9 @@
 {
+  "lmdeploy/CVE-2026-119706.yaml": "bf6d5fdf7e71c76d68f4d281830c8f7225974c2152f3e284feff1f0f6de38529",
+  "wordpress-email-templates/CVE-2026-107630.yaml": "e41d4ec625967617dbb65fc8e3de69f83efb9f2936a77f0c874cfb8eabc5418a",
+  "wordpress-acf-extended/CVE-2026-110305.yaml": "08fa523bc6bfdca1e80a5b73b5f65b65625d0ebc555e5c0b487486a1425135ba",
+  "wordpress-ecommerce-product-catalog/CVE-2026-116851.yaml": "f56c97a5b454754ac92a7e4b38d08e375cab234d03ebe82ca00ce534f2e1cd61",
+  "wordpress-wp-easy-pay/CVE-2026-39734.yaml": "5cd0652cf39c5cd723397f9f434fca44f33dfacc081e9487f78243bc3c29226f",
   "1024cms/1024cms-force-download-lfi.yaml": "4065529c6dce8cac77817c8bd8bade1f0fa792d3f9b0d4a2e245b6da1640b707",
   "11in1/CVE-2012-0996.yaml": "9b968f770d7df1cf162d10eb5ebb91cb6a155987175d614041461b7ea86f77c9",
   "12planet-chat/CVE-2004-0678.yaml": "4f62f6f94804f47f0c27e6ca986aa8ee8c8e493bbc45a075601590d85e54fe86",
