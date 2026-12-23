@@ -276,6 +276,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## agora-mock
 - agora/CVE-2001-1199
 
+## agora-project-mock
+- agora-project/CVE-2026-63146
+- agora-project/CVE-2026-63163
+
 ## ai-goofish-monitor-mock
 - ai-goofish-monitor/CVE-2026-10044
 
@@ -2284,6 +2288,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## clever-copy-mock
 - clever-copy/results-calendar-xss
+
+## click5-crm-mock
+- click5-crm-contact-form-7/CVE-2026-84261
+- click5-crm-gravity-forms/CVE-2026-84260
+- click5-crm-ninja-forms/CVE-2026-84258
+- click5-crm-wpforms/CVE-2026-84259
 
 ## clicknet-cms-mock
 - clicknet-cms/CVE-2009-2325
@@ -16701,6 +16711,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## risearch-mock
 - risearch/CVE-2004-2061
 
+## risesoft-filemanager-mock
+- risesoft-digital-infrastructure/CVE-2026-110115
+- risesoft-digital-infrastructure/CVE-2026-110116
+
 ## ritsblog-login-sqli-mock
 - ritsblog/ritsblog-login-sqli
 
@@ -17544,6 +17558,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## soappy-3242-mock
 - soappy/CVE-2014-3242
+
+## social-web-suite-mock
+- social-web-suite/CVE-2026-88930
 
 ## socks-proxy-detect-mock
 - general/socks-proxy-detect
@@ -19693,6 +19710,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress/CVE-2026-81809
 - wordpress/CVE-2026-89296
 
+## wordpress-2026-lot197-mock
+- wordpress-cardea/CVE-2026-62065
+- wordpress-kaven/CVE-2026-62067
+- wordpress-tailored-tools/CVE-2026-62025
+- wordpress-teoro/CVE-2026-62068
+- wordpress-volos/CVE-2026-62066
+
 ## wordpress-2026-lot202-mock
 - wordpress-llavero-io/CVE-2026-89213
 - wordpress-recordbrowser/CVE-2026-89232
@@ -20105,10 +20129,15 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-tagninja/wordpress-tagninja-profile-xss
 
 ## wordpress-themes-lfi-2026-mock
+- wordpress-aalto/CVE-2026-42777
 - wordpress-aperitif/CVE-2026-39549
+- wordpress-cleanskin/CVE-2026-42724
+- wordpress-dukamarket/CVE-2026-48194
 - wordpress-getaway/CVE-2026-39547
 - wordpress-listingpro/CVE-2026-39438
 - wordpress-solene/CVE-2026-39522
+- wordpress-touchup/CVE-2026-62020
+- wordpress-uminex/CVE-2026-48193
 
 ## wordpress-themes-xss-mock
 - wordpress/wp-themes-search-xss
@@ -20846,6 +20875,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## xoops-myheader-xss-mock
 - xoops/xoops-mylinks-myheader-url-xss
+
+## xoscar-mock
+- xoscar/CVE-2026-49950
 
 ## xot-detect-mock
 - xot/xot-detect
