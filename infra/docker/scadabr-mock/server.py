@@ -14,6 +14,7 @@ from mocklib import serve
 
 VULN = os.environ.get("SCADABR_MODE", "patched") == "vuln"
 PRODUCT = os.environ.get("SCADABR_TITLE", "ScadaBR 1.2")
+META = '<meta name="DESCRIPTION" content="ScadaBR Software"/>' if "SCADABR_NOMETA" not in os.environ else ""
 
 class Handler(BaseHTTPRequestHandler):
     def log_message(self, *args):
@@ -36,7 +37,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         url = urlsplit(self.path)
         if url.path == "/ScadaBR/login.htm":
-            self._send(200, f"<html><head><title>\n    {PRODUCT}\n    \n  </title></head><body></body></html>")
+            self._send(200, f"<html><head><title>\n    {PRODUCT}\n    \n  </title>{META}</head><body></body></html>")
         elif url.path == "/ScadaBR/httpds":
             if not VULN:
                 self._send(302, "", headers=[("Location", "/ScadaBR/login.htm")])
