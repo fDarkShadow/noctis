@@ -23344,6 +23344,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## xrms-mock
 - xrms/CVE-2008-3664
 
+## xspringboot-gestsup-rqq-mock
+- gestsup/CVE-2026-100389
+- wordpress-woocommerce-request-a-quote/CVE-2026-18143
+- x-springboot/CVE-2026-97064
+
 ## xstore-3326-mock
 - wordpress-xstore/CVE-2026-3326
 
