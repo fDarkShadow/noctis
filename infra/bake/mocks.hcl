@@ -178,6 +178,7 @@ group "default" {
     "answerbook2-mock",
     "anti-web-mock",
     "anyquery-mock",
+    "anyshare-mock",
     "apache-answer-2026-mock",
     "apache-archiva-mock",
     "apache-cve-2021-41773",
@@ -1194,6 +1195,7 @@ group "default" {
     "editeurscripts-mock",
     "editwrx-download-injection-mock",
     "edrys-mock",
+    "edusoho-mock",
     "edutrac-mock",
     "efi-fiery-detect-mock",
     "efront-1003-mock",
@@ -5030,6 +5032,7 @@ group "default" {
     "wordpress-zella-theme-mock",
     "wordpress-zingiri-tickets-mock",
     "workadventure-mock",
+    "workorder-cms-mock",
     "workspace-one-mock",
     "wowbb-mock",
     "wowstore-mock",
@@ -7023,6 +7026,15 @@ target "anyquery-mock" {
   context    = "../docker/anyquery-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/anyquery-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "anyshare-mock" {
+  name       = "anyshare-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/anyshare-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/anyshare-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -16107,6 +16119,15 @@ target "edrys-mock" {
   context    = "../docker/edrys-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/edrys-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "edusoho-mock" {
+  name       = "edusoho-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/edusoho-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/edusoho-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -50396,6 +50417,15 @@ target "workadventure-mock" {
   context    = "../docker/workadventure-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/workadventure-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "workorder-cms-mock" {
+  name       = "workorder-cms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/workorder-cms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/workorder-cms-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

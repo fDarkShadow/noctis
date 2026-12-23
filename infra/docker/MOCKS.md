@@ -552,6 +552,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## anyquery-mock
 - anyquery/CVE-2026-54629
 
+## anyshare-mock
+- anyshare/CVE-2024-58403
+
 ## apache-answer-2026-mock
 - apache-answer/CVE-2026-24735
 
@@ -4277,6 +4280,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## edrys-mock
 - edrys/CVE-2026-155018
+
+## edusoho-mock
+- edusoho/CVE-2023-7335
 
 ## edutrac-mock
 - edutrac/CVE-2013-7097
@@ -23344,6 +23350,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## workadventure-mock
 - workadventure/CVE-2026-157911
+
+## workorder-cms-mock
+- workorder-cms/CVE-2023-54340
 
 ## workspace-one-mock
 - workspace-one/CVE-2022-22954
