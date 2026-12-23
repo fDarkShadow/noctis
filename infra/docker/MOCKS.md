@@ -818,6 +818,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - arubaos/CVE-2026-79855
 - arubaos/CVE-2026-79858
 - arubaos/CVE-2026-79887
+- sonicwall-sonicos/CVE-2026-107154
+- sonicwall-sonicos/CVE-2026-107155
 
 ## asaancart-mock
 - asaancart/asaancart-smarty-ajax
@@ -2158,6 +2160,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## chatdev-mock
 - chatdev/CVE-2026-58166
+
+## chatwiki-mock
+- chatwiki/CVE-2026-124027
 
 ## chatwoot-mock
 - chatwoot/CVE-2026-63765
@@ -23151,6 +23156,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-everest-backup/CVE-2026-39802
 - wordpress-kidscare/CVE-2026-42704
 - wordpress-payever/CVE-2026-42716
+- wordpress-payever/CVE-2026-93754
 - wordpress-wp-file-download/CVE-2026-39799
 
 ## wp-lot199-mock

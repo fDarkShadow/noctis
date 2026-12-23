@@ -570,6 +570,7 @@ group "default" {
     "charx-mqtt-mock",
     "chaskiq-mock",
     "chatdev-mock",
+    "chatwiki-mock",
     "chatwoot-mock",
     "checkcle-112292-mock",
     "checkpoint-cpm-mock",
@@ -10393,6 +10394,15 @@ target "chatdev-mock" {
   context    = "../docker/chatdev-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/chatdev-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "chatwiki-mock" {
+  name       = "chatwiki-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/chatwiki-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/chatwiki-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
