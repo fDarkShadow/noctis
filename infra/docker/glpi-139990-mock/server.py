@@ -30,7 +30,8 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         url = urlsplit(self.path)
         query = parse_qs(url.query)
-        if url.path != DIR + "/front/planning.php" or "checkavailability" not in query:
+        needed = {"genical": "1", "checkavailability": "1", "itemtype": "User", "users_id": "2"}
+        if url.path != DIR + "/front/planning.php" or any(query.get(k) != [v] for k, v in needed.items()):
             self._send(404, b"Not found")
             return
         begin = query.get("begin", [""])[0]
