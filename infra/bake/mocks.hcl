@@ -1226,6 +1226,7 @@ group "default" {
     "eventum-forgot-password-xss-mock",
     "eventum-login-xss-mock",
     "everfocus-lfi-mock",
+    "evershop-mock",
     "evidently-75111-mock",
     "exagrid-default-credentials-mock",
     "excel-mcp-mock",
@@ -16158,6 +16159,15 @@ target "everfocus-lfi-mock" {
   context    = "../docker/everfocus-lfi-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/everfocus-lfi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "evershop-mock" {
+  name       = "evershop-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/evershop-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/evershop-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
