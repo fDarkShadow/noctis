@@ -18,6 +18,7 @@
   "CVE-2025-9314": {"primary":[9.8],"secondary":[]},
   "CVE-2025-15688": {"primary":[],"secondary":[9.3]},
   "CVE-2025-66455": {"primary":[],"secondary":[9.8]},
+  "CVE-2019-25540": {"primary":[8.2],"secondary":[8.2]},
   "CVE-2019-25542": {"primary":[],"secondary":[8.2]},
   "CVE-2019-25575": {"primary":[],"secondary":[8.2]},
   "CVE-2019-25576": {"primary":[],"secondary":[8.2]},
