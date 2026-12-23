@@ -755,6 +755,7 @@ group "default" {
     "contao-4335-mock",
     "contec-smart-home-mock",
     "contenido-9433-mock",
+    "context-forge-sandbox-mock",
     "convertforms-65758-mock",
     "copilot-mock",
     "coppermine-3013-mock",
@@ -764,6 +765,7 @@ group "default" {
     "corehttp-mock",
     "coreshop-mock",
     "cost-calculator-builder-pro-mock",
+    "cotonti-91939-mock",
     "cotonti-mock",
     "coturn-mock",
     "couchdb-erlang-mock",
@@ -1823,6 +1825,7 @@ group "default" {
     "ispcp-net2ftp-mock",
     "ispworker-mock",
     "ispy-detect-mock",
+    "issabel-mock",
     "itop-exec-mock",
     "ivanti-csa-44529-mock",
     "ivanti-csa-mock",
@@ -2550,6 +2553,7 @@ group "default" {
     "mqtt-mock",
     "mrtg-mock",
     "ms4w-mock",
+    "msec-console-mock",
     "msmq-detect-mock",
     "mssql-browser-udp-detect-mock",
     "mssql-mock",
@@ -4207,6 +4211,7 @@ group "default" {
     "truebooker-61950-mock",
     "trustport-webfilter-mock",
     "tt-web-site-manager-mock",
+    "tts-be-mock",
     "turbogears-mock",
     "turboseek-tseekdir-mock",
     "turnkey-ebook-store-mock",
@@ -11896,6 +11901,15 @@ target "contenido-9433-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "context-forge-sandbox-mock" {
+  name       = "context-forge-sandbox-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/context-forge-sandbox-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/context-forge-sandbox-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "convertforms-65758-mock" {
   name       = "convertforms-65758-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -11974,6 +11988,15 @@ target "cost-calculator-builder-pro-mock" {
   context    = "../docker/cost-calculator-builder-pro-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cost-calculator-builder-pro-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cotonti-91939-mock" {
+  name       = "cotonti-91939-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cotonti-91939-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cotonti-91939-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -21439,6 +21462,15 @@ target "ispy-detect-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "issabel-mock" {
+  name       = "issabel-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/issabel-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/issabel-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "itop-exec-mock" {
   name       = "itop-exec-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -27932,6 +27964,15 @@ target "ms4w-mock" {
   context    = "../docker/ms4w-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ms4w-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "msec-console-mock" {
+  name       = "msec-console-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/msec-console-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/msec-console-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -42723,6 +42764,15 @@ target "tt-web-site-manager-mock" {
   context    = "../docker/tt-web-site-manager-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/tt-web-site-manager-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "tts-be-mock" {
+  name       = "tts-be-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tts-be-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tts-be-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
