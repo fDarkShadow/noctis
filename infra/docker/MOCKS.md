@@ -21519,6 +21519,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-nowpayments-for-woocommerce/CVE-2026-39448
 - wordpress-w3-total-cache/CVE-2026-57623
 
+## wordpress-mailgun-mock
+- wordpress-mailgun/CVE-2026-78003
+
 ## wordpress-midtrans-mock
 - wordpress-midtrans-woocommerce/CVE-2026-39758
 
@@ -21537,6 +21540,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-nospampti-mock
 - wordpress/CVE-2013-5917
+
+## wordpress-notification-master-mock
+- wordpress-notification-master/CVE-2026-28153
 
 ## wordpress-object-sync-mock
 - wordpress-object-sync-for-salesforce/CVE-2026-15162
@@ -22571,6 +22577,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## xikestor-25070-mock
 - xikestor-sks8310/CVE-2026-25070
+
+## xinference-61539-mock
+- xinference/CVE-2026-61539
 
 ## xinference-mock
 - xinference/CVE-2026-85668
