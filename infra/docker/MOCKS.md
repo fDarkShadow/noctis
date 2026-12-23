@@ -13599,6 +13599,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## lot595-2026-mock
 - headlessx/CVE-2026-154738
 
+## lot596-mock
+- langflow/CVE-2026-132193
+- lantronix/CVE-2026-147700
+- servicenow/CVE-2026-138442
+- sonicwall-sma1000/CVE-2026-152654
+
 ## lotus-domino-0009-mock
 - lotus-domino/CVE-2001-0009
 
