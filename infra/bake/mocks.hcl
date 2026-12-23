@@ -86,6 +86,7 @@ group "default" {
     "afs-callback-mock",
     "agentchat-36719-mock",
     "agentflow-mock",
+    "agenticseek-mock",
     "agora-mock",
     "ai-goofish-monitor-mock",
     "aihs-mock",
@@ -4106,6 +4107,7 @@ group "default" {
     "wordpress-levelfour-storefront-mock",
     "wordpress-library-management-system-mock",
     "wordpress-lot113-mock",
+    "wordpress-lot133-mock",
     "wordpress-lot57-mock",
     "wordpress-lot69-mock",
     "wordpress-lot76-mock",
@@ -5219,6 +5221,15 @@ target "agentflow-mock" {
   context    = "../docker/agentflow-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/agentflow-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "agenticseek-mock" {
+  name       = "agenticseek-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/agenticseek-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/agenticseek-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -41119,6 +41130,15 @@ target "wordpress-lot113-mock" {
   context    = "../docker/wordpress-lot113-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-lot113-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-lot133-mock" {
+  name       = "wordpress-lot133-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-lot133-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-lot133-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
