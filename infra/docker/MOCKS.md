@@ -2425,6 +2425,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## clipshare-ugroup-sqli-mock
 - clipshare/clipshare-ugroup-videos-sqli
 
+## cloakbrowser-mock
+- cloakbrowser/CVE-2026-45727
+
 ## clockify-lite-mock
 - wordpress-clockinator-lite/CVE-2026-124815
 
@@ -3547,6 +3550,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## dokeos-mock
 - dokeos/CVE-2013-6341
+
+## dokploy-mock
+- dokploy/CVE-2026-45631
 
 ## dokuwiki-18123-mock
 - dokuwiki/CVE-2017-18123
@@ -18413,6 +18419,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## sophos-xg-firewall-user-detect-mock
 - sophos-xg/sophos-xg-firewall-user-detect
+
+## soplanning-mock
+- soplanning/CVE-2026-40543
 
 ## sourcebans-xajax-mock
 - sourcebans/xajax-refreshserver-sqli
