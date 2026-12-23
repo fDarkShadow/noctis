@@ -1921,6 +1921,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## care-everywhere-gateway-mock
 - care-everywhere-gateway/CVE-2026-41939
 
+## career-section-6271-mock
+- career-section/CVE-2026-6271
+
 ## carel-pcoweb-http-user-mock
 - carel-pcoweb/http-user-no-password
 
@@ -6727,6 +6730,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - apache-tika/CVE-2022-33879
 - armember/CVE-2026-42417
 - armember/CVE-2026-5076
+- avada-builder/CVE-2026-4798
 - cacti/CVE-2017-10970
 - cacti/CVE-2017-11163
 - cacti/CVE-2017-11691
@@ -6788,6 +6792,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - checkmk/CVE-2023-6157
 - checkmk/CVE-2023-6251
 - churchcrm/CVE-2026-39337
+- churchcrm/CVE-2026-42288
 - cleantalk-anti-spam/CVE-2026-1490
 - cms-made-simple/CVE-2016-7904
 - cms-made-simple/CVE-2017-11404
@@ -11824,6 +11829,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## joomla-zimbcomment-mock
 - joomla/CVE-2010-1602
+
+## joomsport-6929-mock
+- joomsport/CVE-2026-6929
 
 ## joostina-search-xss-mock
 - joostina/joostina-com-search-ordering-xss
