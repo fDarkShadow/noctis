@@ -4095,6 +4095,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dokuwiki-debian-default-admin-mock
 - dokuwiki/dokuwiki-debian-default-admin
 
+## dolibarr-25357-mock
+- dolibarr/CVE-2018-25357
+
 ## dolibarr-89013-mock
 - dolibarr/CVE-2026-89013
 
@@ -4455,6 +4458,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ejabberd-detect-mock
 - ejabberd/ejabberd-http-detect
+
+## ekrishta-25351-mock
+- ekrishta/CVE-2018-25351
 
 ## ektron-mock
 - ektron/CVE-2012-5357
@@ -13956,6 +13962,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - sapido-rb1732/CVE-2019-25487
 - wordpress-hybrid-composer/CVE-2019-25738
 
+## lot704-sqli-mock
+- aiopmsd/CVE-2018-25420
+- tickets-cad/CVE-2018-25398
+- tickets-cad/CVE-2018-25402
+- tickets-cad/CVE-2018-25404
+
 ## lotus-domino-0009-mock
 - lotus-domino/CVE-2001-0009
 
@@ -14378,6 +14390,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## mec-11349-mock
 - wordpress-modern-events-calendar-lite/CVE-2026-11349
+
+## meddream-25374-mock
+- meddream/CVE-2018-25374
 
 ## media-in-spot-page-lfi-mock
 - media-in-spot/media-in-spot-page-lfi
@@ -16681,6 +16696,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## nodesforum-mock
 - nodesforum/CVE-2010-1351
 
+## nominas-mock
+- nominas/CVE-2018-25194
+
 ## nordex-nc2-5408-mock
 - nordex-nc2/CVE-2014-5408
 
@@ -18078,6 +18096,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## php-script-directory-mock
 - php-script-directory/php-script-directory-showcats-sbcat-id-sqli
 
+## php-script-sqli-677-mock
+- inout-easyrooms/CVE-2019-25525
+- inout-easyrooms/CVE-2019-25526
+- inout-easyrooms/CVE-2019-25528
+- jettweb-hazir-haber/CVE-2019-25520
+- netartmedia-business-directory/CVE-2019-25533
+
 ## php-server-monitor-xss-mock
 - php-server-monitor/php-server-monitor-stored-xss
 
@@ -18597,6 +18622,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## play-framework-mock
 - play-framework/play-framework-public-traversal
+
+## playjoom-mock
+- playjoom/CVE-2018-25197
 
 ## playsms-mock
 - playsms/CVE-2004-2263
@@ -19832,6 +19860,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## serva32-traversal-mock
 - serva32/serva32-backslash-traversal
 
+## serverzilla-mock
+- serverzilla/CVE-2018-25196
+
 ## servicenow-0542-mock
 - servicenow/CVE-2026-0542
 - servicenow/CVE-2026-18885
@@ -20296,6 +20327,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## smartos-mock
 - adtran-smartos/CVE-2026-132152
+
+## smartshop-25341-mock
+- smartshop/CVE-2018-25341
 
 ## smartwares-home-easy-detect-mock
 - smartweares/smartwares-home-easy-detect
@@ -21726,6 +21760,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - twiki/CVE-2012-6329
 - twiki/CVE-2014-7236
 
+## twitter-clone-25364-mock
+- twitter-clone/CVE-2018-25364
+
 ## twonky-7171-mock
 - twonky/CVE-2018-7171
 
@@ -22656,6 +22693,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## webwasher-mock
 - webwasher/webwasher-conf-xss
+
+## wecodex-cms-mock
+- wecodex-hotel-cms/CVE-2018-25195
+- wecodex-restaurant-cms/CVE-2018-25185
 
 ## weddingshare-mock
 - weddingshare/CVE-2026-134679
