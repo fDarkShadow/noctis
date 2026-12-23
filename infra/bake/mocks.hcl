@@ -844,6 +844,7 @@ group "default" {
     "discuz-mock",
     "discuz-x5-mock",
     "distcc-mock",
+    "divi-plus-mock",
     "diy-cms-mock",
     "dl-stats-mock",
     "dlguard-5115-mock",
@@ -2049,6 +2050,7 @@ group "default" {
     "loxone-default-login-mock",
     "loxone-detect-mock",
     "loytec-lweb802-mock",
+    "ltl-freight-quotes-mock",
     "lucee-http-detect-mock",
     "lucee-mock",
     "lucent-vitalsuite-mock",
@@ -3046,6 +3048,7 @@ group "default" {
     "powerportal-mock",
     "powerup-html-mock",
     "ppim-mock",
+    "ppom-mock",
     "pppblog-search-xss-mock",
     "pptp-detect-mock",
     "pqi-air-pen-express-detect-mock",
@@ -3058,6 +3061,7 @@ group "default" {
     "prestashop-1175-mock",
     "prestashop-bamegamenu-mock",
     "presto-pagemanager-mock",
+    "presto-player-mock",
     "pretty-link-mock",
     "primefaces-1000486-mock",
     "print-invoice-56060-mock",
@@ -4427,6 +4431,7 @@ group "default" {
     "wp-zingiri-6506-mock",
     "wp-zingiri-initinc-mock",
     "wpad-mock",
+    "wpcom-member-mock",
     "wpdatatables-49080-mock",
     "wpdirectorykit-2026-mock",
     "wpdm-61948-mock",
@@ -12140,6 +12145,15 @@ target "distcc-mock" {
   context    = "../docker/distcc-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/distcc-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "divi-plus-mock" {
+  name       = "divi-plus-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/divi-plus-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/divi-plus-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -22897,6 +22911,15 @@ target "loytec-lweb802-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "ltl-freight-quotes-mock" {
+  name       = "ltl-freight-quotes-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ltl-freight-quotes-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ltl-freight-quotes-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "lucee-http-detect-mock" {
   name       = "lucee-http-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -31807,6 +31830,15 @@ target "ppim-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "ppom-mock" {
+  name       = "ppom-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ppom-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ppom-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "pppblog-search-xss-mock" {
   name       = "pppblog-search-xss-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -31909,6 +31941,15 @@ target "presto-pagemanager-mock" {
   context    = "../docker/presto-pagemanager-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/presto-pagemanager-mock:${variant}"]
+}
+
+target "presto-player-mock" {
+  name       = "presto-player-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/presto-player-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/presto-player-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "pretty-link-mock" {
@@ -44149,6 +44190,15 @@ target "wpad-mock" {
   context    = "../docker/wpad-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wpad-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wpcom-member-mock" {
+  name       = "wpcom-member-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wpcom-member-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wpcom-member-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
