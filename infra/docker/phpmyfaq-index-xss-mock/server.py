@@ -36,6 +36,9 @@ class Handler(BaseHTTPRequestHandler):
                 "Powered by phpMyFAQ</body></html>" % action)
 
     def do_GET(self):
+        if self.headers.get("User-Agent") is None:
+            # Real phpMyFAQ 3.1+ fails with a TypeError on such a request.
+            return self._send(500, "Internal Server Error")
         url = unquote(self.path)
         if MODE == "echo":
             return self._send(200, self._page(url))

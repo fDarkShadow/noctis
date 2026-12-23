@@ -59,7 +59,8 @@ ERROR_404 = (
 
 
 class Handler(BaseHTTPRequestHandler):
-    server_version = "Payara Micro #badassfish"
+    # PAYARA_SERVER_HEADER announces another release (version checks, CVE-2026-90908).
+    server_version = os.environ.get("PAYARA_SERVER_HEADER") or "Payara Micro #badassfish"
     sys_version = ""
 
     def log_message(self, *args):
