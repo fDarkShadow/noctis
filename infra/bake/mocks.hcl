@@ -375,6 +375,7 @@ group "default" {
     "bigip-mock",
     "bigiq-default-credentials-mock",
     "bigtree-4879-mock",
+    "bisheng-mock",
     "bisonftp-mock",
     "bitdefender-mock",
     "bitweaver-5086-mock",
@@ -1932,6 +1933,7 @@ group "default" {
     "kener-mock",
     "kentico-10068-mock",
     "kentico-mock",
+    "kerberos-agent-mock",
     "kerberos-detect-mock",
     "kerberos-tcp-detect-mock",
     "kerio-control-detect-mock",
@@ -4469,6 +4471,7 @@ group "default" {
     "wp-lot200-2026-mock",
     "wp-lot226-mock",
     "wp-lot248-mock",
+    "wp-lot250-mock",
     "wp-lot61-mock",
     "wp-mailpoet-4725-mock",
     "wp-mailz-mock",
@@ -8057,6 +8060,15 @@ target "bigtree-4879-mock" {
   context    = "../docker/bigtree-4879-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/bigtree-4879-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "bisheng-mock" {
+  name       = "bisheng-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/bisheng-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/bisheng-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -21972,6 +21984,15 @@ target "kentico-mock" {
   context    = "../docker/kentico-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/kentico-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "kerberos-agent-mock" {
+  name       = "kerberos-agent-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/kerberos-agent-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/kerberos-agent-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -44639,6 +44660,15 @@ target "wp-lot248-mock" {
   context    = "../docker/wp-lot248-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-lot248-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-lot250-mock" {
+  name       = "wp-lot250-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-lot250-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-lot250-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
