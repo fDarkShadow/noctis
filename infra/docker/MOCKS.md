@@ -2946,6 +2946,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-paytium/CVE-2026-56030
 - wordpress-uncanny-automator/CVE-2026-56031
 
+## cve-2026-lot374-mock
+- wordpress-divi-form-builder/CVE-2026-5524
+- wordpress-pos-entegrator/CVE-2026-57688
+
 ## cvs-pserver-mock
 - general/cvs-pserver
 
