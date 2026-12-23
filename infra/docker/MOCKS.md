@@ -6888,8 +6888,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-marcell/CVE-2026-62001
 - wordpress-meta-box-aio/CVE-2026-39761
 - wordpress-miniorange-otp-verification/CVE-2026-85984
+- wordpress-mission-theme/CVE-2026-62003
+- wordpress-motorix-theme/CVE-2026-62004
+- wordpress-muzicon-theme/CVE-2026-62005
 - wordpress-nifty-theme/CVE-2026-27429
 - wordpress-ninja-forms-uploads/CVE-2026-81773
+- wordpress-nuts-theme/CVE-2026-62006
+- wordpress-orpheus-theme/CVE-2026-62008
 - wordpress-piotnet-addons-for-elementor-pro/CVE-2026-28192
 - wordpress-piotnet-addons-for-elementor-pro/CVE-2026-4885
 - wordpress-popup-by-supsystic/CVE-2026-18322
