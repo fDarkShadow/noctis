@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SAP Commerce authorization server mock (CVE-2026-58231): OAuth 2.0 client
+# SAP Commerce authorization server mock: OAuth 2.0 client
 # credentials grant for the Data Hub Adapter client.
 import json
 import os

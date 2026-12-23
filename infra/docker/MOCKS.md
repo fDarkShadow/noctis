@@ -17946,7 +17946,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - sanyo/default-credentials
 
 ## sap-commerce-datahub-mock
-- hybris/CVE-2026-58231
+- hybris/sap-commerce-datahub-default-client
 
 ## sap-configservlet-mock
 - sap-netweaver/sap-configservlet-command-execution
