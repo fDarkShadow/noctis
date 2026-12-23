@@ -9,10 +9,12 @@ CRAWL4AI_MODE:
   /crawl    vuln runs the hook arithmetic (0.7.8 error report), patched answers 403, echo returns the request
   /md       vuln calls the request's base_url (0.8.7); patched ignores it (0.8.8); auth answers 401
 """
+import base64
 import os
 import json
 import re
 import urllib.request
+from urllib.parse import urlsplit, urlunsplit
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from mocklib import serve
 
@@ -56,7 +58,12 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(422, '{"detail":[{"type":"missing","loc":["body","url"]}]}', "application/json")
         if MODE == "vuln" and req.get("base_url", "").startswith("http://"):
             try:
-                urllib.request.urlopen(req["base_url"] + "/api/generate", data=b"{}", timeout=5)
+                u = urlsplit(req["base_url"] + "/api/generate")
+                userinfo, _, host = u.netloc.rpartition("@")
+                # As the real client does: a configured key is sent unless the address carries credentials.
+                auth = "Basic " + base64.b64encode(userinfo.encode()).decode() if userinfo else "Bearer mock-llm-key"
+                url_out = urlunsplit((u.scheme, host, u.path, u.query, u.fragment))
+                urllib.request.urlopen(urllib.request.Request(url_out, data=b"{}", headers={"Authorization": auth}), timeout=5)
             except Exception:
                 pass
         self._send(200, json.dumps({"url": url, "markdown": "", "success": True}), "application/json")
