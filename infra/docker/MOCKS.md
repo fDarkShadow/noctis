@@ -175,6 +175,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - adaptcms/CVE-2009-0526
 - adaptcms/CVE-2010-2618
 
+## adaudit-plus-mock
+- manageengine/CVE-2026-6516
+
 ## adb-mock
 - general/adb-service
 
@@ -807,6 +810,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## audistat-mock
 - audistat/CVE-2010-1050
 - audistat/CVE-2010-1052
+
+## autel-maxicharger-mock
+- autel-maxicharger/CVE-2026-8984
 
 ## authenex-asas-mock
 - authenex-asas/CVE-2011-4801
@@ -1867,6 +1873,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## chatdev-mock
 - chatdev/CVE-2026-58166
+
+## chatwoot-mock
+- chatwoot/CVE-2026-63765
 
 ## checkpoint-cpm-mock
 - checkpoint/CVE-2026-93616
@@ -3933,6 +3942,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## feast-registry-mock
 - feast/CVE-2026-56121
 
+## feedbin-mock
+- feedbin/CVE-2026-65319
+
 ## femitter-ftp-mock
 - femitter-ftp/femitter-ftp-retr-traversal
 
@@ -4295,6 +4307,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - fuxa/CVE-2026-25894
 - fuxa/CVE-2026-25895
 - fuxa/CVE-2026-25938
+- fuxa/CVE-2026-43945
+- fuxa/CVE-2026-43947
 
 ## fuzzylime-cms-mock
 - fuzzylime-cms/CVE-2008-5291
@@ -12039,6 +12053,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mereo-traversal-mock
 - mereo/mereo-http-path-traversal
 
+## meshery-mock
+- meshery/CVE-2026-65919
+
 ## metabase-mock
 - metabase/CVE-2021-41277
 
@@ -17107,6 +17124,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## snowfox-cms-mock
 - snowfox-cms/CVE-2014-9343
 
+## so-vits-svc-mock
+- so-vits-svc/CVE-2026-65701
+
 ## soappy-3242-mock
 - soappy/CVE-2014-3242
 
@@ -17744,6 +17764,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## telepark-wiki-mock
 - telepark-wiki/CVE-2009-4088
 
+## telerik-ajax-mock
+- telerik-ui-ajax/CVE-2026-13185
+
 ## telerik-report-mock
 - telerik-report/CVE-2024-4358
 
@@ -18367,6 +18390,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## vanilla-mock
 - vanilla/CVE-2009-1845
+
+## vanna-mock
+- vanna/CVE-2026-65702
 
 ## vbexperience-sortorder-xss-mock
 - vbulletin/vbexperience-sortorder-xss
