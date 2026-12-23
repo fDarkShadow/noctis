@@ -638,7 +638,7 @@
   "boa/CVE-2009-4496.yaml": "78c33cb51358883994e3db3e2b1682467a1e366bfa367015e76b51bb4a1dfe73",
   "boa/CVE-2017-9833.yaml": "31613b8d7b3c2706c0afab678a513eb07f8c78a028ebf2021515bcd1adb1c0b8",
   "bofra/CVE-2004-1050.yaml": "a80be7f29da050aff11abe16fe7a50a5a0bc9440258b35e7bae8a60da80708d5",
-  "bold-reports/CVE-2026-65687.yaml": "971b6d536cb3c5266dcf0f3102deddcfbb9f682e442734d125ae126bdbd72765",
+  "bold-reports/CVE-2026-65687.yaml": "dbfdafe162f4167678bb651390debd5bb9145b7aba1111271a54fc4a1abed030",
   "boltwire/CVE-2013-2651.yaml": "c4baf45b79205902f1387cef35888ff81925bab7e4baf3ba09acbc1fb72b7e46",
   "bonita/CVE-2015-3897.yaml": "d8ac6558d51bb99247a74ff3a384ea5505c8ad9f5017f5df9dcdbfa73d16b431",
   "bonita/bonita-bpm-detect.yaml": "88a3ddcd07d231562b0625b1ba2344c4b0e98296d22caa0567ea3923d9ada9b4",
