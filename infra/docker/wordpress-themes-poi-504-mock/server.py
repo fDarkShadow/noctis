@@ -13,7 +13,7 @@ from mocklib import serve
 # product (slug) -> (theme name, last affected version, next version)
 THEMES = {
     "anesta": ("Anesta", "1.5.3", "1.5.4"),
-    "original": ("Original", "1.9.0", "1.9.1"),
+    "original": ("Original", "1.9.0", "1.10.0"),
     "kicker": ("Kicker", "2.2.1", "2.2.2"),
     "alliance": ("Alliance", "3.11", "3.12"),
     "jacqueline": ("Jacqueline", "2.22", "2.23"),
