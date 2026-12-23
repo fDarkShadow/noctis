@@ -1771,6 +1771,7 @@ group "default" {
     "intellio-visus-mock",
     "interactive-story-mock",
     "interchange-detect-mock",
+    "interchange-quickquestion-mock",
     "interchange-server-detect-mock",
     "interleave-xss-mock",
     "interlogix-truvision-mock",
@@ -3420,6 +3421,7 @@ group "default" {
     "quagga-vty-mock",
     "quantastor-mock",
     "quantum-mock",
+    "quarkus-path-bypass-mock",
     "quentn-fontsmgr-jfb-mock",
     "quest-dr-series-default-credentials-mock",
     "quest-kace-11138-mock",
@@ -20952,6 +20954,15 @@ target "interchange-detect-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "interchange-quickquestion-mock" {
+  name       = "interchange-quickquestion-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/interchange-quickquestion-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/interchange-quickquestion-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "interchange-server-detect-mock" {
   name       = "interchange-server-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -35678,6 +35689,15 @@ target "quantum-mock" {
   context    = "../docker/quantum-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/quantum-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "quarkus-path-bypass-mock" {
+  name       = "quarkus-path-bypass-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/quarkus-path-bypass-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/quarkus-path-bypass-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
