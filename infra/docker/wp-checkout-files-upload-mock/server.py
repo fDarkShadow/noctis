@@ -13,6 +13,9 @@ from mocklib import serve
 
 VULN = os.environ.get("CFU_MODE", "patched") == "vuln"
 PREFIX = os.environ.get("CFU_PREFIX", "")
+# CVE-2026-123122: CFU_PNG=refuse rejects a page disguised as a .png (releases before 2.4.0).
+PNG = os.environ.get("CFU_PNG", "accept")
+UPLOADED = {}
 NONCE = "990ff56fcd"
 SESSION = "wp_woocommerce_session_d56e68093707a4c8=t_43bad256ae76%7C%7C1798176133"
 PRODUCTS = ('[{"id":7,"name":"Shirt","slug":"shirt","parent":0,"type":"variable"},'
@@ -45,6 +48,11 @@ class Handler(BaseHTTPRequestHandler):
         if path == "/checkout/" and SESSION in self.headers.get("Cookie", ""):
             return self._send(200, '<form><input type="hidden" id="wpwham-checkout-files-upload-nonce-1"  '
                               'name="wpwham-checkout-files-upload-nonce-1" value="%s"></form>' % NONCE)
+        if path == "/wp-admin/admin-ajax.php?_wpnonce=6732b6c865&wpw_cfu_download_file_uploader=1&wpw_cfu_download_file_key=0":
+            cookies = self.headers.get("Cookie", "")
+            if "PHPSESSID=" in cookies and UPLOADED:
+                return self._send(200, UPLOADED["page"], "text/html;charset=UTF-8" if VULN else "application/octet-stream")
+            return self._send(400, "0")
         return self._send(404, "Not found")
 
     def do_POST(self):
@@ -62,6 +70,15 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(200, '{"result":0,"message":"The link you followed has expired."}')
         if not VULN and not name.group(1).lower().endswith((".jpg", ".png", ".pdf")):
             return self._send(200, '{"result":0,"message":"Wrong file type: \\".php\\"","error_code":"fail_file_type"}')
+        if name.group(1).endswith(".png"):
+            if PNG == "refuse":
+                return self._send(200, '{"result":0,"message":"Wrong file type","error_code":"fail_file_type"}')
+            page = re.search(r"Content-Type: image/png\r\n\r\n(.*?)\r\n--", body, re.S)
+            UPLOADED["page"] = page.group(1) if page else ""
+            data = ('{"result":1,"data":"<a href=\\"\\/wp-admin\\/admin-ajax.php?_wpnonce=6732b6c865&#038;'
+                    'wpw_cfu_download_file_uploader=1&#038;wpw_cfu_download_file_key=0\\" data-file-key=\\"0\\">%s<\\/a>","message":""}'
+                    % name.group(1))
+            return self._send(200, data, cookies=["PHPSESSID=8bb4238464b3865a157f20e6123a1161; path=/"])
         data = ('{"result":1,"data":"<a href=\\"\\/wp-admin\\/admin-ajax.php?wpw_cfu_download_file_key=0\\" '
                 'data-file-key=\\"0\\">%s<\\/a>","message":""}' % name.group(1))
         return self._send(200, data, cookies=["PHPSESSID=8bb4238464b3865a157f20e6123a1161; path=/"])
