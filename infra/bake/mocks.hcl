@@ -2441,6 +2441,7 @@ group "default" {
     "music-daemon-mock",
     "musicbox-xss-mock",
     "muster-mock",
+    "muucmf-mock",
     "mvnforum-1183-mock",
     "my-dealer-cms-mock",
     "my-little-forum-email-xss-mock",
@@ -3107,6 +3108,7 @@ group "default" {
     "phpuploader-mock",
     "phpvideopro-medialist-xss-mock",
     "phpvidz-mock",
+    "phpvms-importer-mock",
     "phpvms-popupnews-sqli-mock",
     "phpwebgallery-mock",
     "phpweblog-mock",
@@ -4405,6 +4407,7 @@ group "default" {
     "wordpress-contact-form-by-supsystic-mock",
     "wordpress-crawlrate-yolink-mock",
     "wordpress-cron-22622-mock",
+    "wordpress-custom-css-js-php-mock",
     "wordpress-debugger-troubleshooter-mock",
     "wordpress-designfolio-plus-mock",
     "wordpress-dirtrav-mock",
@@ -26661,6 +26664,15 @@ target "muster-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "muucmf-mock" {
+  name       = "muucmf-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/muucmf-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/muucmf-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "mvnforum-1183-mock" {
   name       = "mvnforum-1183-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -32616,6 +32628,15 @@ target "phpvidz-mock" {
   context    = "../docker/phpvidz-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phpvidz-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phpvms-importer-mock" {
+  name       = "phpvms-importer-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpvms-importer-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpvms-importer-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -44204,6 +44225,15 @@ target "wordpress-cron-22622-mock" {
   context    = "../docker/wordpress-cron-22622-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-cron-22622-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-custom-css-js-php-mock" {
+  name       = "wordpress-custom-css-js-php-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-custom-css-js-php-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-custom-css-js-php-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
