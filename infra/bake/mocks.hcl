@@ -1345,6 +1345,7 @@ group "default" {
     "freewebshop-xss-mock",
     "fretsweb-lfi-mock",
     "freznoshop-mock",
+    "friendica-photos-mock",
     "fritz-wlan-repeater-mock",
     "fritzbox-mock",
     "frontaccounting-mock",
@@ -2824,6 +2825,7 @@ group "default" {
     "openpro-mock",
     "openremote-mock",
     "openshift-console-mock",
+    "opensign-cloud-mock",
     "opensis-mock",
     "opensite-content-db-driver-lfi-mock",
     "opensmtpd-mock",
@@ -17015,6 +17017,15 @@ target "freznoshop-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "friendica-photos-mock" {
+  name       = "friendica-photos-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/friendica-photos-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/friendica-photos-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "fritz-wlan-repeater-mock" {
   name       = "fritz-wlan-repeater-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -30221,6 +30232,15 @@ target "openshift-console-mock" {
   context    = "../docker/openshift-console-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/openshift-console-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "opensign-cloud-mock" {
+  name       = "opensign-cloud-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/opensign-cloud-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/opensign-cloud-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
