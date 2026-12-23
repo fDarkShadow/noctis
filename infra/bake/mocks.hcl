@@ -1515,6 +1515,7 @@ group "default" {
     "gradio-mock",
     "grafana-26148-mock",
     "grafana-mock",
+    "grand-media-mock",
     "grandstream-gxp-2329-mock",
     "grandstream-gxp-http-detect-mock",
     "grandstream-gxp-mock",
@@ -2367,6 +2368,7 @@ group "default" {
     "manageupsnet-ftp-mock",
     "manageupsnet-telnet-mock",
     "manga-image-translator-mock",
+    "mangboard-lfi-mock",
     "mango-automation-mock",
     "manpage-index-command-file-read-mock",
     "mantisbt-12419-mock",
@@ -4456,6 +4458,7 @@ group "default" {
     "webadmin-php-show-mock",
     "webalbum-mock",
     "webalizer-mock",
+    "weballiance-mock",
     "webapp-mock",
     "webcalendar-1495-mock",
     "webcalendar-2247-mock",
@@ -4581,6 +4584,7 @@ group "default" {
     "wondercms-detect-mock",
     "wondercms-page-lfi-mock",
     "wonderdesk-1788-mock",
+    "woo-jtl-connector-mock",
     "woo-product-filter-mock",
     "woocommerce-blocks-mock",
     "wordpress-0235-mock",
@@ -18731,6 +18735,15 @@ target "grafana-mock" {
   tags       = ["noctis/grafana-mock:${variant}"]
 }
 
+target "grand-media-mock" {
+  name       = "grand-media-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/grand-media-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/grand-media-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "grandstream-gxp-2329-mock" {
   name       = "grandstream-gxp-2329-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -26339,6 +26352,15 @@ target "manga-image-translator-mock" {
   context    = "../docker/manga-image-translator-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/manga-image-translator-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mangboard-lfi-mock" {
+  name       = "mangboard-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mangboard-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mangboard-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -44999,6 +45021,15 @@ target "webalizer-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "weballiance-mock" {
+  name       = "weballiance-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/weballiance-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/weballiance-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "webapp-mock" {
   name       = "webapp-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -46117,6 +46148,15 @@ target "wonderdesk-1788-mock" {
   context    = "../docker/wonderdesk-1788-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wonderdesk-1788-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "woo-jtl-connector-mock" {
+  name       = "woo-jtl-connector-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/woo-jtl-connector-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/woo-jtl-connector-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
