@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Version files of commercial WordPress themes and plugins (static pages only).
 
-WPPREM_PRODUCT: malmo | mrseo | hitek | blocksy-pro | wcpf | listingpro | solene | getaway | aperitif
+WPPREM_PRODUCT: malmo | mrseo | hitek | blocksy-pro | wcpf | listingpro | solene | getaway | aperitif | idpay | ppv
 WPPREM_MODE:    vuln | patched
 WPPREM_VARIANT: "" | other (same paths, another product) | assets (no readme) | changelog (no readme)
 WPPREM_PREFIX:  WordPress sub-directory, e.g. /wordpress
@@ -19,7 +19,9 @@ PREFIX = os.environ.get("WPPREM_PREFIX", "")
 VERSIONS = {"malmo": ("2.2", "2.3"), "mrseo": ("2.0", "2.1"), "hitek": ("1.8.2", "1.8.3"),
             "blocksy-pro": ("2.1.28", "2.1.29"), "wcpf": ("2.0.5", "2.0.6"),
             "listingpro": ("2.9.10", "2.9.11"), "solene": ("3.4", "3.4.1"), "getaway": ("1.7", "1.8"),
-            "aperitif": ("1.5", "1.6")}
+            "aperitif": ("1.5", "1.6"), "idpay": ("2.2.5", "2.2.6"), "ppv": ("7.3.23", "7.3.24")}
+READMES = {"idpay": ("woo-idpay-gateway", "IDPay Payment Gateway for Woocommerce"),
+           "ppv": ("ppv-live-webcams", "Paid Videochat Turnkey Site &#8211; HTML5 PPV Live Webcams")}
 THEMES = {"malmo": ("malmo", "Malmö"), "mrseo": ("mrseo", "Mr. SEO"), "hitek": ("xts-hitek", "Hitek"),
           "listingpro": ("listingpro", "Listingpro"), "solene": ("solene", "Solene"),
           "getaway": ("getaway", "Getaway"), "aperitif": ("aperitif", "Aperitif")}
@@ -33,6 +35,14 @@ def files():
             name = "Twenty Twenty-Four"
         css = "/*\nTheme Name: %s\nAuthor: Example\nVersion: %s\n*/\n" % (name, VERSION)
         return {"/wp-content/themes/%s/style.css" % slug: css}
+    if PRODUCT in READMES:
+        slug, name = READMES[PRODUCT]
+        if VARIANT == "other":
+            name = "Another Plugin"
+        # the shipped IDPay readme.txt starts with a UTF-8 BOM
+        bom = "\ufeff" if PRODUCT == "idpay" else ""
+        readme = bom + "=== %s ===\nContributors: example\nStable tag: %s\n" % (name, VERSION)
+        return {"/wp-content/plugins/%s/readme.txt" % slug: readme}
     if PRODUCT == "blocksy-pro":
         base = "/wp-content/plugins/blocksy-companion-pro/"
         if VARIANT == "other":
