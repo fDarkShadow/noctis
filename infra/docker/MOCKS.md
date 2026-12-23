@@ -6492,12 +6492,17 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-bookingpress-pro/CVE-2026-68566
 - wordpress-bookingpress-pro/CVE-2026-6960
 - wordpress-bricksforge/CVE-2026-147724
+- wordpress-bricksforge/CVE-2026-34888
 - wordpress-bricksforge/CVE-2026-85097
 - wordpress-drag-and-drop-elementor/CVE-2026-124218
+- wordpress-elementra-theme/CVE-2026-39529
+- wordpress-emallshop-theme/CVE-2026-39443
 - wordpress-events-made-easy/CVE-2026-152858
 - wordpress-geodirectory/CVE-2026-84813
+- wordpress-kapee-theme/CVE-2026-39446
 - wordpress-marcell/CVE-2026-62001
 - wordpress-miniorange-otp-verification/CVE-2026-85984
+- wordpress-nifty-theme/CVE-2026-27429
 - wordpress-ninja-forms-uploads/CVE-2026-81773
 - wordpress-piotnet-addons-for-elementor-pro/CVE-2026-28192
 - wordpress-piotnet-addons-for-elementor-pro/CVE-2026-4885
