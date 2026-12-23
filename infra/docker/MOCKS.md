@@ -18988,6 +18988,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-motive-commerce-search/CVE-2026-42664
 - wordpress-order-delivery-date-for-woocommerce/CVE-2026-42386
 
+## wordpress-lot85-mock
+- wordpress-audrey-theme/CVE-2026-42382
+- wordpress-ecommerce-product-catalog/CVE-2026-57360
+- wordpress-moreconvert-wishlist/CVE-2026-57356
+- wordpress-nowpayments-for-woocommerce/CVE-2026-39448
+- wordpress-w3-total-cache/CVE-2026-57623
+
 ## wordpress-mobilechief-captcha-xss-mock
 - wordpress-mobilechief/wordpress-mobilechief-captcha-demo-xss
 
