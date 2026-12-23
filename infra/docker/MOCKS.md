@@ -969,6 +969,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - avideo/CVE-2026-72748
 - avideo/CVE-2026-84208
 - avideo/CVE-2026-84478
+- avideo/CVE-2026-86727
+- avideo/CVE-2026-86728
 - avideo/CVE-2026-86729
 - avideo/CVE-2026-89250
 
@@ -18193,6 +18195,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sap-maxdb-detect-mock
 - sap-maxdb/sap-maxdb-detect
 
+## sap-message-server-58240-mock
+- sap-message-server/CVE-2026-58240
+
 ## sap-message-server-detect-mock
 - sap-message-server/sap-message-server-detect
 
@@ -19140,6 +19145,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## spring4shell-mock
 - spring4shell/CVE-2022-22965
+
+## springboot-sell-mock
+- springboot-sell/CVE-2026-79571
 
 ## spybot-identd-mock
 - w32-spybot/w32-spybot-fake-identd
@@ -21497,6 +21505,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-ebook-download-mock
 - wordpress-ebook-download/wordpress-ebook-download-filedownload-traversal
+
+## wordpress-event-tickets-2026-mock
+- wordpress-event-tickets/CVE-2026-3174
 
 ## wordpress-events-manager-12987-mock
 - wordpress-events-manager/CVE-2026-12987
