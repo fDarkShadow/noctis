@@ -13124,6 +13124,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - aisoc/CVE-2026-103055
 - marmite/CVE-2026-102811
 
+## lot516-mock
+- 99ai/CVE-2026-111706
+- apache-kylin/CVE-2026-68573
+- tektronix-mdo3/CVE-2026-111855
+- wordpress-learnpress/CVE-2026-104736
+- wordpress-user-registration/CVE-2026-92798
+
 ## lotus-domino-0009-mock
 - lotus-domino/CVE-2001-0009
 
