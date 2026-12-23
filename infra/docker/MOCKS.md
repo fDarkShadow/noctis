@@ -5810,6 +5810,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## honeywell-xlweb-ftp-mock
 - honeywell-xlweb/CVE-2015-0984
 
+## hongjing-ehr-mock
+- hongjing-ehr/CVE-2024-58374
+
 ## hoppscotch-mock
 - hoppscotch/CVE-2026-28215
 - hoppscotch/CVE-2026-59720
@@ -11936,6 +11939,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## inserter-cgi-mock
 - inserter-cgi/inserter-cgi-file-inclusion
+
+## inspur-hcm-cloud-mock
+- inspur-hcm-cloud/CVE-2024-58387
 
 ## instantforum-9468-mock
 - instantforum/CVE-2014-9468
@@ -18791,6 +18797,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## readyecommerce-mock
 - readyecommerce/CVE-2026-63106
 
+## readymade-unilevel-mock
+- readymade-unilevel-mlm/CVE-2024-58393
+
 ## realestate7-mock
 - wordpress-realestate-7/CVE-2026-54827
 
@@ -18833,6 +18842,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## redis-wannamine-mock
 - redis/redis-wannamine-compromise
+
+## redsea-ehr-mock
+- redsea-ehr/CVE-2024-14037
 
 ## redvector-136168-mock
 - redvector/CVE-2026-136168
@@ -24441,6 +24453,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## yoco-logs-mock
 - wordpress-yoco-payment-gateway/CVE-2025-13801
+
+## yonyou-u8-crm-mock
+- yonyou-u8-crm/CVE-2024-58385
 
 ## your-online-shop-6618-mock
 - your-online-shop/CVE-2014-6618
