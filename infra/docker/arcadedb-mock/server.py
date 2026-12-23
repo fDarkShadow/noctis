@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""ArcadeDB Redis protocol plugin mock. ARCADEDB_MODE: vuln | patched | redis (a real Redis, no auth)."""
+"""ArcadeDB Redis protocol plugin mock. ARCADEDB_MODE: vuln | vuln_abs (custom database directory) | patched | redis."""
 import os
 import socket
 import threading
@@ -16,7 +16,8 @@ def reply(args):
     if cmd == "HGET" and len(args) == 3:
         if MODE == "redis":
             return b"$-1\r\n"
-        return ("-Database './databases/" + args[1] + "' does not exist\r\n").encode()
+        root = "/mnt/data0/databases/" if MODE == "vuln_abs" else "./databases/"
+        return ("-Database '" + root + args[1] + "' does not exist\r\n").encode()
     return b"-Command not found\r\n"
 
 
