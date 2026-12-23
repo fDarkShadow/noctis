@@ -17,7 +17,7 @@ PREFIX = os.environ.get("WPCB_PREFIX", "")
 
 # product -> (last vulnerable version, first release outside the range)
 VERSIONS = {"cardea": ("2.3", "2.4"), "volos": ("1.2", "1.3"), "kaven": ("1.2", "1.3"),
-            "teoro": ("1.1", "1.2"), "tailored-tools": ("3.0.3", "3.0.4")}
+            "teoro": ("1.1", "1.2"), "tailored-tools": ("3.0.3", "3.0.5")}
 VERSION = VERSIONS[PRODUCT][0 if VULN else 1]
 
 

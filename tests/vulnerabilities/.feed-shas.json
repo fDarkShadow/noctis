@@ -10658,7 +10658,7 @@
   "wordpress-tablepress/CVE-2024-9595.yaml": "5a550fc2e5f542304f7b564132c650c8169e79990af2314bfb2d7fccfc4a7f81",
   "wordpress-tabs-responsive/CVE-2018-5312.yaml": "73cffad36d5cfc50b11711ea986e293bd1a1243830416594c42b2e51b3439604",
   "wordpress-tagninja/wordpress-tagninja-profile-xss.yaml": "e60e9ff6203477e63718df8a7399bf5767c5e82cead637a94d08b4b2d6269425",
-  "wordpress-tailored-tools/CVE-2026-62025.yaml": "1d39be66aea87b263ed4661e25a560c03435d01e8a6a7fa5ae1e2257920ff304",
+  "wordpress-tailored-tools/CVE-2026-62025.yaml": "f6818668b2840604d485cbba678e7a7d23c537498461fdfe6900459d12c3780f",
   "wordpress-tawkto-live-chat/CVE-2021-24914.yaml": "4c6292e6abee04e49722c3240456907c05c4587f7a1c219730db64777f893106",
   "wordpress-tc-custom-javascript/CVE-2020-14063.yaml": "1c91cf6d60242263e264c8fedfa44618946dddb567bde24302cedfa1156317ee",
   "wordpress-teachpress/teachpress-feed-root-lfi.yaml": "a84e2f67c28d74b821e994f23ea0f5eaacf52b1b3848f82b3fb0ac8e5f2d52e0",
