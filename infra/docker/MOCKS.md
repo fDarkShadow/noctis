@@ -5595,10 +5595,15 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - drupal/drupal-7-39-multiple
 - drupal/drupal-7-39-sqli-xss
 - flowise/CVE-2026-30821
+- flowise/CVE-2026-30824
 - flowise/CVE-2026-41268
 - flowise/CVE-2026-41273
+- flowise/CVE-2026-56270
+- flowise/CVE-2026-69250
 - flowise/CVE-2026-69264
 - flowise/CVE-2026-70636
+- flowise/CVE-2026-71962
+- flowise/CVE-2026-73485
 - foreman/CVE-2016-3728
 - foreman/CVE-2016-4451
 - foreman/CVE-2016-4475
