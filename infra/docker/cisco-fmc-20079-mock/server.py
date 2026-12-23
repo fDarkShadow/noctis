@@ -27,7 +27,7 @@ class Handler(BaseHTTPRequestHandler):
             self._send(404, "Not found")
         elif MODE == "open":
             self._send(200, about)
-        elif MODE == "vuln" and cookie == "CGISESSID=csm_processes":
+        elif (MODE == "vuln" and cookie == "CGISESSID=csm_processes") or (MODE == "anycookie" and cookie):
             self._send(200, about)
         else:
             self._send(302, "Invalid session ID", headers=[("Location", "/ui/login")])

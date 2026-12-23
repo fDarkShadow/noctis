@@ -23,9 +23,12 @@ class Handler(BaseHTTPRequestHandler):
         cookie = self.headers.get("Cookie", "")
         listing = ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
                    '<activeList noOfActiveSession="0"/>')
+        if MODE == "wrapped":
+            listing = "<activeSessionListResult/>"
+            listing = '<?xml version="1.0" encoding="UTF-8"?>' + listing
         if MODE == "other" or self.path != "/admin/API/mnt/Session/ActiveList":
             self._send(404, "Not found")
-        elif MODE == "open" or (MODE == "vuln" and cookie.startswith("APPSESSIONID=")):
+        elif MODE == "open" or (MODE in ("vuln", "wrapped") and cookie.startswith("APPSESSIONID=")):
             self._send(200, listing, "application/xml")
         else:
             self._send(401, "<html>HTTP Status 401 - Unauthorized</html>")
