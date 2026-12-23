@@ -4174,6 +4174,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## everfocus-lfi-mock
 - everfocus/directory-traversal
 
+## evidently-75111-mock
+- evidently/CVE-2026-75111
+
 ## exagrid-default-credentials-mock
 - exagrid/default-credentials
 
@@ -8691,6 +8694,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - prestashop/CVE-2020-5288
 - prestashop/CVE-2020-5293
 - prosolution-wp-client/CVE-2026-14524
+- prosolution-wp-client/CVE-2026-16098
 - prosolution-wp-client/CVE-2026-6555
 - prtg/CVE-2016-5078
 - prtg/CVE-2017-12879
@@ -9676,6 +9680,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-forminator/CVE-2024-29777
 - wordpress-forminator/CVE-2024-3053
 - wordpress-forminator/CVE-2025-6464
+- wordpress-forminator/CVE-2026-15748
 - wordpress-forminator/CVE-2026-5192
 - wordpress-frontend-admin/CVE-2026-19952
 - wordpress-frontend-admin/CVE-2026-6226
@@ -19940,6 +19945,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## twonky-mock
 - twonky/CVE-2025-13315
 
+## typemill-71518-mock
+- typemill/CVE-2026-71518
+
 ## typo3-default-admin-mock
 - typo3/typo3-default-admin-credentials
 
@@ -22300,6 +22308,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wpad-mock
 - wpad/wpad-dat-exposed
+
+## wpadverts-11801-mock
+- wpadverts/CVE-2026-11801
 
 ## wpcom-member-mock
 - wpcom-member/CVE-2026-104803
