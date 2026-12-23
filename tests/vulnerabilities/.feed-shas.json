@@ -4821,7 +4821,7 @@
   "microsoft-wsus/wsus-admin-console-detect.yaml": "2a19d9f17e1745eafd8b3e39bbadc6e50fb69425724e6d861a25a2327842e174",
   "microweber/CVE-2026-65694.yaml": "2a473ea11ac439dc594447317ccb2488882819c1f255053fbe0f82f51be9b07a",
   "miele-pg8528/CVE-2017-7240.yaml": "d40531e40b713a73049abcc7dbffebda7e106c56994a196f4344de1385349efe",
-  "migratico-lite/CVE-2026-62104.yaml": "2bfd94344e92b26c855d4cc2b0fb4580f6af933bc22e7dfee43ada2d3e1515a5",
+  "migratico-lite/CVE-2026-62104.yaml": "f2d8e4677e3cab95689737441366ede01604b6fb9e6f475db52e3bb042fc4722",
   "mikrotik/CVE-2017-20149.yaml": "ae9b18b068614c8eedae6bd8f788365ae8035999be61dc74a6cb5bc5c260a524",
   "mikrotik/CVE-2018-1156.yaml": "ec02897f2589c23fae958e1ee3262646d78a9473fc146aeafcd9b8601ca699ce",
   "mikrotik/CVE-2018-1157.yaml": "763cd82a23a0f9e18f3b78faeafebc51d3aa4d8c444c69d6de94310730abd74a",
