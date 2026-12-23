@@ -127,6 +127,7 @@ group "default" {
     "alt-n-webadmin-mock",
     "alya-cgi-backdoor-mock",
     "amanda-udp-mock",
+    "amasty-orderattr-mock",
     "amcrest-12984-mock",
     "amcrest-3948-mock",
     "amcrest-detect-mock",
@@ -2047,6 +2048,7 @@ group "default" {
     "mereo-traversal-mock",
     "metabase-mock",
     "metacart-mock",
+    "metacat-mock",
     "metadot-session-sqli-mock",
     "meteocontrol-weblog-detect-mock",
     "meteocontrol-weblog-mock",
@@ -3044,6 +3046,7 @@ group "default" {
     "roundcube-http-detect-mock",
     "roundcube-mock",
     "roxen-counter-mock",
+    "roxy-wi-mock",
     "rpcbind-dump-detect-mock",
     "rpi-cam-control-mock",
     "rsa-authentication-agent-1118-mock",
@@ -5441,6 +5444,15 @@ target "amanda-udp-mock" {
   context    = "../docker/amanda-udp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/amanda-udp-mock:${variant}"]
+}
+
+target "amasty-orderattr-mock" {
+  name       = "amasty-orderattr-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/amasty-orderattr-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/amasty-orderattr-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "amcrest-12984-mock" {
@@ -22587,6 +22599,15 @@ target "metacart-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "metacat-mock" {
+  name       = "metacat-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/metacat-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/metacat-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "metadot-session-sqli-mock" {
   name       = "metadot-session-sqli-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -31475,6 +31496,15 @@ target "roxen-counter-mock" {
   context    = "../docker/roxen-counter-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/roxen-counter-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "roxy-wi-mock" {
+  name       = "roxy-wi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/roxy-wi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/roxy-wi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
