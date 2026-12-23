@@ -2,6 +2,7 @@
 # Mock of the Weaver E-cology 10 Dubbo debug endpoint, CVE-2026-22679.
 # ECOLOGY_MODE: vuln | patched (20260312 removes the endpoint) | echo (reflects the request)
 # ECOLOGY_OS: linux | windows
+# Also serves /weaver/ln.FileDownload (CVE-2021-48013).
 import json
 import re
 from urllib.parse import parse_qs, urlsplit
@@ -33,7 +34,21 @@ class Base(BaseHTTPRequestHandler):
         self._send(404, "<html><body><h1>404 Not Found</h1></body></html>")
 
 
+WEB_XML = ('<?xml version="1.0"?><web-app><servlet-mapping><servlet-name>FileDownload</servlet-name>'
+           '<url-pattern>/weaver/ln.FileDownload</url-pattern></servlet-mapping></web-app>')
+
+
 class Handler(Base):
+    def do_GET(self):
+        # CVE-2021-48013: ECOLOGY_MODE vuln reads fpath; everywhere returns web.xml whatever the file.
+        url = urlsplit(self.path)
+        if url.path != "/weaver/ln.FileDownload":
+            return self._404()
+        fpath = parse_qs(url.query).get("fpath", [""])[0]
+        if MODE == "everywhere" or (MODE == "vuln" and fpath == "../ecology/WEB-INF/web.xml"):
+            return self._send(200, WEB_XML, "application/octet-stream")
+        self._404()
+
     def do_POST(self):
         body = self._body()
         url = urlsplit(self.path)
