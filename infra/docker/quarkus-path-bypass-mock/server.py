@@ -6,6 +6,7 @@
   patched  every /admin request is refused
   other    a non-Quarkus server with the same split (no Vert.x 404 page): must stay clean
   authall  Quarkus refusing every path
+  routed   patched Quarkus protecting only the /admin/{id} route (annotation): deeper paths are not found
 """
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -33,6 +34,8 @@ class Handler(BaseHTTPRequestHandler):
         path = self.path.split("?", 1)[0]
         if MODE == "authall":
             return self._send(401, "", [("www-authenticate", "basic")])
+        if MODE == "routed" and path.startswith("/admin/") and path.count("/") > 2:
+            return self._send(404, NOT_FOUND)
         if path.startswith("/admin/"):
             if MODE in ("vuln", "other") and path.startswith("/admin/..%3b/"):
                 return self._send(200, "SECRET")

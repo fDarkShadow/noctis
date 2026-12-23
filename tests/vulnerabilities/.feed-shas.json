@@ -8709,7 +8709,7 @@
   "quagga/quagga-vty-no-password.yaml": "6fb8a21dbb69c644d1bd95f74ecb69be382e08e4b4abadb6213291833b97b3c6",
   "quantastor/CVE-2026-10880.yaml": "85cd1cbc1030706cf9f747941a4ddb0299437d04360ce7f61ae582a66b11fe3f",
   "quantum/quantum-scalar-lfi.yaml": "66281baf26254ec5ba95d7a4aeeb5d945a38ea999b55e04eeffd7d8288cc7744",
-  "quarkus/CVE-2026-87743.yaml": "e562a7fa201ee899e069615cece6db0d3a38dc1bd1766dc546cdbe884f3de905",
+  "quarkus/CVE-2026-87743.yaml": "ed4164515da8712628ac66609e5eb6b8b2d34c27b9473f83df20dd5d6c82b70b",
   "quentn-wp/CVE-2026-2468.yaml": "19e77018d27af16797abc9f89a37c521f30f735c583c90e2407af8e72ef0cec7",
   "quentn-wp/CVE-2026-84068.yaml": "043beb8a066126c90400ad1c1b6822dc15012fe22255b10db25e3bf75a66dfbf",
   "quest-dr-series/quest-dr-series-default-credentials.yaml": "b227f822caba57950ca94eaa4f8d56aa547ee6dfa36c481f9b68692311c2a605",
