@@ -9824,6 +9824,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-file-upload/CVE-2026-17044
 - wordpress-fileorganizer/CVE-2023-3664
 - wordpress-flatastic-theme/CVE-2026-66672
+- wordpress-fluent-affiliate/CVE-2026-39789
 - wordpress-fluent-smtp/CVE-2021-24528
 - wordpress-fluent-smtp/CVE-2023-0219
 - wordpress-foogallery/CVE-2023-29439
@@ -9900,6 +9901,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-gravityforms/CVE-2026-118130
 - wordpress-gravityforms/CVE-2026-12997
 - wordpress-gravityforms/CVE-2026-19513
+- wordpress-groundhogg/CVE-2026-104385
 - wordpress-happyforms/CVE-2026-49768
 - wordpress-hash-form/CVE-2026-78292
 - wordpress-header-footer-code-manager/CVE-2021-24791
@@ -10280,6 +10282,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-simple-membership/CVE-2019-14328
 - wordpress-single-sign-on-for-tng/CVE-2026-15964
 - wordpress-siteleads/CVE-2026-78268
+- wordpress-sitemovr/CVE-2026-41563
 - wordpress-siteorigin-panels/CVE-2020-13642
 - wordpress-siteorigin-panels/CVE-2020-13643
 - wordpress-slide-anything/CVE-2022-1303
@@ -10670,6 +10673,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wpvivid-backuprestore/CVE-2023-5120
 - wordpress-wpvivid-backuprestore/CVE-2023-5121
 - wordpress-wpvivid-backuprestore/CVE-2023-5576
+- wordpress-xserver-migrator/CVE-2026-102387
 - wordpress-yet-another-related-posts-plugin/CVE-2022-45374
 - wordpress-yet-another-related-posts-plugin/CVE-2023-0579
 - wordpress-yet-another-related-posts-plugin/CVE-2023-2433
