@@ -1735,6 +1735,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## canon-printer-http-detect-mock
 - canon/canon-printer-http-detect
 
+## capgo-mock
+- capgo/CVE-2026-56238
+
 ## carel-pcoweb-http-user-mock
 - carel-pcoweb/http-user-no-password
 
@@ -10832,6 +10835,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - joomla/joomla-query-string-param-xss
 
 ## joomla-rsfiles-mock
+- joomla-rsfiles/CVE-2026-57827
 - joomla-rsfiles/joomla-rsfiles-cid-sqli
 
 ## joomla-rsform-mock
@@ -18181,6 +18185,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## visualware-2043-mock
 - visualware-myconnection/CVE-2015-2043
 
+## vitec-flamingo-mock
+- vitec-flamingo/CVE-2026-60121
+- vitec-flamingo/CVE-2026-61498
+
 ## vivotek-mock
 - vivotek/CVE-2013-1594
 
@@ -19006,6 +19014,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-levelfour-storefront-mock
 - wordpress/wordpress-levelfour-storefront-backup-sqli
+
+## wordpress-library-management-system-mock
+- wordpress-library-management-system/CVE-2026-12582
 
 ## wordpress-lot57-mock
 - wordpress-contact-form-extender-for-divi-builder/CVE-2026-40769
