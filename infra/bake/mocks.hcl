@@ -1462,6 +1462,7 @@ group "default" {
     "fusetalk-1594-mock",
     "fusion-sbx-mock",
     "fuxa-42922-mock",
+    "fuxa-67441-mock",
     "fuxa-mock",
     "fuzzylime-cms-mock",
     "fxc-router-default-mock",
@@ -2485,6 +2486,7 @@ group "default" {
     "mcp-atlassian-mock",
     "mcp-gitlab-mock",
     "mcp-memory-service-mock",
+    "mcp-python-interpreter-mock",
     "mcp-toolbox-93328-mock",
     "mcp-toolbox-mock",
     "mcshoutbox-mock",
@@ -3012,6 +3014,7 @@ group "default" {
     "openemr-mock",
     "openengine-template-mock",
     "openengine-website-mock",
+    "openequella-mock",
     "openfiler-phpinfo-mock",
     "openfire-11688-mock",
     "openforum-mock",
@@ -3658,6 +3661,7 @@ group "default" {
     "reddoxx-traversal-mock",
     "reddoxx-web-detect-mock",
     "redeight-cms-mock",
+    "redis-commander-mock",
     "redis-mock",
     "redis-wannamine-mock",
     "redvector-136168-mock",
@@ -18461,6 +18465,15 @@ target "fuxa-42922-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "fuxa-67441-mock" {
+  name       = "fuxa-67441-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/fuxa-67441-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/fuxa-67441-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "fuxa-mock" {
   name       = "fuxa-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -27606,6 +27619,15 @@ target "mcp-memory-service-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "mcp-python-interpreter-mock" {
+  name       = "mcp-python-interpreter-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mcp-python-interpreter-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mcp-python-interpreter-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "mcp-toolbox-93328-mock" {
   name       = "mcp-toolbox-93328-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -32305,6 +32327,15 @@ target "openengine-website-mock" {
   context    = "../docker/openengine-website-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/openengine-website-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "openequella-mock" {
+  name       = "openequella-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/openequella-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/openequella-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -38077,6 +38108,15 @@ target "redeight-cms-mock" {
   context    = "../docker/redeight-cms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/redeight-cms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "redis-commander-mock" {
+  name       = "redis-commander-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/redis-commander-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/redis-commander-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
