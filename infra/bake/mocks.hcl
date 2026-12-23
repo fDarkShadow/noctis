@@ -447,6 +447,7 @@ group "default" {
     "bluesoft-classifieds-mock",
     "bluesoft-relcms-mock",
     "bluesoft-sn-cms-mock",
+    "bmc-footprints-mock",
     "bmforum-topic-xss-mock",
     "boa-0920-mock",
     "boa-4496-mock",
@@ -1498,6 +1499,7 @@ group "default" {
     "generalsandman-tinyweb-mock",
     "generic-http-dir-trav-mock",
     "generic-http-xss-mock",
+    "genieacs-mock",
     "genixcms-mock",
     "genixcms-xss-mock",
     "geo-mashup-2416-mock",
@@ -3760,6 +3762,7 @@ group "default" {
     "runtipi-mock",
     "rusersd-mock",
     "ruubikcms-image-mock",
+    "rvx-bulk-mock",
     "s3-bucket-listing-mock",
     "s3-proxy-mock",
     "s40-cms-xss-mock",
@@ -5400,6 +5403,7 @@ group "default" {
     "zimbra-9670-mock",
     "zimbra-admin-console-detect-mock",
     "zimbra-mock",
+    "zipcode-protect-mock",
     "ziproxy-2350-mock",
     "ziproxy-mock",
     "zitadel-mock",
@@ -9418,6 +9422,15 @@ target "bluesoft-sn-cms-mock" {
   context    = "../docker/bluesoft-sn-cms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/bluesoft-sn-cms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "bmc-footprints-mock" {
+  name       = "bmc-footprints-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/bmc-footprints-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/bmc-footprints-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -18813,6 +18826,15 @@ target "generic-http-xss-mock" {
   context    = "../docker/generic-http-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/generic-http-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "genieacs-mock" {
+  name       = "genieacs-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/genieacs-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/genieacs-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -39016,6 +39038,15 @@ target "ruubikcms-image-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "rvx-bulk-mock" {
+  name       = "rvx-bulk-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/rvx-bulk-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/rvx-bulk-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "s3-bucket-listing-mock" {
   name       = "s3-bucket-listing-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -53711,6 +53742,15 @@ target "zimbra-mock" {
   context    = "../docker/zimbra-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/zimbra-mock:${variant}"]
+}
+
+target "zipcode-protect-mock" {
+  name       = "zipcode-protect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/zipcode-protect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/zipcode-protect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "ziproxy-2350-mock" {
