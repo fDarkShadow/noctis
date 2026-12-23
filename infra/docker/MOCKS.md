@@ -4562,6 +4562,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## gpt4free-mcp-mock
 - gpt4free/CVE-2026-156570
 
+## gpustack-mock
+- gpustack/CVE-2026-58658
+
 ## gradio-mock
 - gradio/CVE-2026-28414
 - gradio/CVE-2026-49119
@@ -6727,6 +6730,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - joomla-balbooa-gridbox/CVE-2026-65886
 - joomla-balbooa-gridbox/CVE-2026-65890
 - joomla-dj-classifieds/CVE-2026-61424
+- joomla-edocman/CVE-2026-57832
 - joomla-quix/CVE-2026-60027
 - joomla/CVE-2015-5608
 - joomla/CVE-2017-11612
@@ -9015,6 +9019,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-gotmls/CVE-2021-25101
 - wordpress-gotmls/CVE-2022-2599
 - wordpress-gravityforms/CVE-2026-118130
+- wordpress-gravityforms/CVE-2026-12997
 - wordpress-header-footer-code-manager/CVE-2021-24791
 - wordpress-header-footer-code-manager/CVE-2022-0710
 - wordpress-header-footer-code-manager/CVE-2022-0899
@@ -9452,6 +9457,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-ultimate-social-media-icons/CVE-2023-41238
 - wordpress-ultimate-social-media-icons/CVE-2023-5070
 - wordpress-ultimate-social-media-icons/CVE-2023-5602
+- wordpress-uncanny-automator/CVE-2026-15008
 - wordpress-under-construction-page/CVE-2023-0831
 - wordpress-under-construction-page/CVE-2023-0832
 - wordpress-unyson/CVE-2022-2219
@@ -10915,6 +10921,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## joomla-contenthistory-mock
 - joomla/CVE-2015-7297
+
+## joomla-dpcalendar-mock
+- joomla-dpcalendar/CVE-2026-57831
 
 ## joomla-easy-youtube-gallery-mock
 - joomla-easy-youtube-gallery/joomla-easy-youtube-gallery-mycategory-sqli
@@ -19238,6 +19247,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-1409-mock
 - wordpress/CVE-2013-1409
 
+## wordpress-2026-lot112-mock
+- bit-integrations/CVE-2026-15006
+- formgent/CVE-2026-3141
+- kirki/CVE-2026-12720
+- kirki/CVE-2026-12721
+- participants-database/CVE-2026-13596
+
 ## wordpress-2026-proof-mock
 - wordpress-relevanssi-light/CVE-2026-59533
 - wordpress-rtmedia/CVE-2026-59549
@@ -19862,6 +19878,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - logmytrip/CVE-2026-16572
 - webinfos/CVE-2026-12872
 
+## wp-lot138-mock
+- wordpress-depicter/CVE-2026-66622
+- wordpress-extra-product-options/CVE-2026-73181
+- wordpress-modern-events-calendar-lite/CVE-2026-73339
+- wordpress-sticky-chat-widget/CVE-2026-73187
+- wordpress-theme-test-drive/CVE-2026-32464
+
 ## wp-lot61-mock
 - wordpress-ecommerce-product-catalog/CVE-2026-52693
 - wordpress-fastdup/CVE-2026-52703
@@ -20018,6 +20041,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-titan-6444-mock
 - wordpress/CVE-2014-6444
+
+## wp-tours-analyser-2026-mock
+- wordpress-facebook-for-woocommerce/CVE-2026-66707
+- wordpress-qode-tours/CVE-2026-65546
+- wordpress-spider-analyser/CVE-2026-65553
+- wordpress-typehub/CVE-2026-66665
+- wordpress-wp-file-upload/CVE-2026-66447
 
 ## wp-universal-post-manager-mock
 - wordpress/wordpress-universal-post-manager-number-xss
