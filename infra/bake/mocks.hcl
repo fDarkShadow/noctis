@@ -477,6 +477,7 @@ group "default" {
     "cgiwebupdate-mock",
     "chamilo-28430-mock",
     "chamilo-mock",
+    "chapterone-40731-mock",
     "chargen-0639-mock",
     "checkpoint-fw1-detect-mock",
     "checkpoint-fw1-webauth-mock",
@@ -1630,7 +1631,10 @@ group "default" {
     "jenkins-detect-mock",
     "jenkins-mock",
     "jenkins-script-console-mock",
+    "jet-engine-49084-mock",
     "jet-engine-54187-mock",
+    "jet-search-49079-mock",
+    "jet-smart-filters-48875-mock",
     "jetbooking-mock",
     "jetbrains-ide-mock",
     "jetengine-56068-mock",
@@ -4178,6 +4182,7 @@ group "default" {
     "wp-zingiri-6506-mock",
     "wp-zingiri-initinc-mock",
     "wpad-mock",
+    "wpdatatables-49080-mock",
     "wpn-xm-xss-mock",
     "wppa-6379-mock",
     "wpquiz-mock",
@@ -8596,6 +8601,15 @@ target "chamilo-mock" {
   context    = "../docker/chamilo-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/chamilo-mock:${variant}"]
+}
+
+target "chapterone-40731-mock" {
+  name       = "chapterone-40731-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/chapterone-40731-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/chapterone-40731-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "chargen-0639-mock" {
@@ -18888,12 +18902,39 @@ target "jenkins-script-console-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "jet-engine-49084-mock" {
+  name       = "jet-engine-49084-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/jet-engine-49084-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/jet-engine-49084-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "jet-engine-54187-mock" {
   name       = "jet-engine-54187-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
   context    = "../docker/jet-engine-54187-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/jet-engine-54187-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "jet-search-49079-mock" {
+  name       = "jet-search-49079-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/jet-search-49079-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/jet-search-49079-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "jet-smart-filters-48875-mock" {
+  name       = "jet-smart-filters-48875-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/jet-smart-filters-48875-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/jet-smart-filters-48875-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -41648,6 +41689,15 @@ target "wpad-mock" {
   context    = "../docker/wpad-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wpad-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wpdatatables-49080-mock" {
+  name       = "wpdatatables-49080-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wpdatatables-49080-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wpdatatables-49080-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

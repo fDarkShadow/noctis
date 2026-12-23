@@ -1826,6 +1826,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## chamilo-mock
 - chamilo/CVE-2023-34960
 
+## chapterone-40731-mock
+- wordpress-chapterone/CVE-2026-40731
+
 ## chargen-0639-mock
 - general/CVE-1999-0639
 
@@ -10568,8 +10571,17 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## jenkins-script-console-mock
 - jenkins/jenkins-script-console-exposed
 
+## jet-engine-49084-mock
+- wordpress-jet-engine/CVE-2026-49084
+
 ## jet-engine-54187-mock
 - wordpress-jet-engine/CVE-2026-54187
+
+## jet-search-49079-mock
+- wordpress-jet-search/CVE-2026-49079
+
+## jet-smart-filters-48875-mock
+- wordpress-jet-smart-filters/CVE-2026-48875
 
 ## jetbooking-mock
 - wordpress-jet-booking/CVE-2026-54820
@@ -19636,6 +19648,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wpad-mock
 - wpad/wpad-dat-exposed
+
+## wpdatatables-49080-mock
+- wordpress-wpdatatables/CVE-2026-49080
 
 ## wpn-xm-xss-mock
 - wpn-xm/wpn-xm-webinterface-page-xss
