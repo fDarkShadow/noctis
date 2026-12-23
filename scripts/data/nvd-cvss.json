@@ -1,4 +1,9 @@
 {
+  "CVE-2022-51027": {"primary":[],"secondary":[9.8]},
+  "CVE-2022-51034": {"primary":[],"secondary":[8.2]},
+  "CVE-2022-50997": {"primary":[],"secondary":[7.5]},
+  "CVE-2022-51036": {"primary":[9.8],"secondary":[]},
+  "CVE-2021-47753": {"primary":[],"secondary":[9.8]},
   "CVE-2025-69109": {"primary":[],"secondary":[8.1]},
   "CVE-2025-69107": {"primary":[],"secondary":[8.1]},
   "CVE-2025-69105": {"primary":[],"secondary":[8.1]},
