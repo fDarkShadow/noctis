@@ -428,6 +428,7 @@ group "default" {
     "bonita-mock",
     "bonza-digital-cart-xss-mock",
     "booked-scheduler-from-xss-mock",
+    "booking-2026-lot345-mock",
     "bookreview-mock",
     "boonex-dolphin-detect-mock",
     "botsharp-mock",
@@ -646,6 +647,7 @@ group "default" {
     "clipbucket-mock",
     "clipperz-rpc-rce-mock",
     "clipshare-ugroup-sqli-mock",
+    "cloakbrowser-mock",
     "clockify-lite-mock",
     "cloudcmd-mock",
     "cloudera-manager-config-mock",
@@ -994,6 +996,7 @@ group "default" {
     "dokeos-3363-mock",
     "dokeos-latex-xss-mock",
     "dokeos-mock",
+    "dokploy-mock",
     "dokuwiki-18123-mock",
     "dokuwiki-1960-mock",
     "dokuwiki-2129-mock",
@@ -3429,6 +3432,7 @@ group "default" {
     "rusersd-mock",
     "ruubikcms-image-mock",
     "s3-bucket-listing-mock",
+    "s3-proxy-mock",
     "s40-cms-xss-mock",
     "safenet-sas-owa-agent-detect-mock",
     "safenet-sas-owa-mock",
@@ -3706,6 +3710,7 @@ group "default" {
     "sophos-web-appliance-mock",
     "sophos-xg-firewall-admin-detect-mock",
     "sophos-xg-firewall-user-detect-mock",
+    "soplanning-mock",
     "sourcebans-xajax-mock",
     "sourcefire-report-cgi-lfi-mock",
     "sp-client-document-manager-mock",
@@ -4317,6 +4322,7 @@ group "default" {
     "wepresent-wipg-detect-mock",
     "wepresent-wipg-mock",
     "werss-mock",
+    "wgdashboard-mock",
     "whaticket-mock",
     "whatsup-gold-detect-mock",
     "whatsupgold-2531-mock",
@@ -4525,6 +4531,7 @@ group "default" {
     "wordpress-tagninja-mock",
     "wordpress-themes-lfi-198-mock",
     "wordpress-themes-lfi-2026-mock",
+    "wordpress-themes-poi-2026-mock",
     "wordpress-themes-xss-mock",
     "wordpress-toolspack-53366-mock",
     "wordpress-twitter-feed-4825-mock",
@@ -8719,6 +8726,15 @@ target "booked-scheduler-from-xss-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "booking-2026-lot345-mock" {
+  name       = "booking-2026-lot345-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/booking-2026-lot345-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/booking-2026-lot345-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "bookreview-mock" {
   name       = "bookreview-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -10664,6 +10680,15 @@ target "clipshare-ugroup-sqli-mock" {
   context    = "../docker/clipshare-ugroup-sqli-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/clipshare-ugroup-sqli-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cloakbrowser-mock" {
+  name       = "cloakbrowser-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cloakbrowser-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cloakbrowser-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -13776,6 +13801,15 @@ target "dokeos-mock" {
   context    = "../docker/dokeos-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dokeos-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dokploy-mock" {
+  name       = "dokploy-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dokploy-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dokploy-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -35518,6 +35552,15 @@ target "s3-bucket-listing-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "s3-proxy-mock" {
+  name       = "s3-proxy-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/s3-proxy-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/s3-proxy-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "s40-cms-xss-mock" {
   name       = "s40-cms-xss-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -37987,6 +38030,15 @@ target "sophos-xg-firewall-user-detect-mock" {
   context    = "../docker/sophos-xg-firewall-user-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sophos-xg-firewall-user-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "soplanning-mock" {
+  name       = "soplanning-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/soplanning-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/soplanning-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -43457,6 +43509,15 @@ target "werss-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wgdashboard-mock" {
+  name       = "wgdashboard-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wgdashboard-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wgdashboard-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "whaticket-mock" {
   name       = "whaticket-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -45324,6 +45385,15 @@ target "wordpress-themes-lfi-2026-mock" {
   context    = "../docker/wordpress-themes-lfi-2026-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-themes-lfi-2026-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-themes-poi-2026-mock" {
+  name       = "wordpress-themes-poi-2026-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-themes-poi-2026-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-themes-poi-2026-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
