@@ -7170,6 +7170,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-food-drop-theme/CVE-2025-69125
 - wordpress-gat-theme/CVE-2025-69145
 - wordpress-geodirectory/CVE-2026-84813
+- wordpress-hot-coffee-theme/CVE-2025-69108
 - wordpress-ingenioso-theme/CVE-2025-69117
 - wordpress-kapee-theme/CVE-2026-39446
 - wordpress-kelly-young-theme/CVE-2025-69141
@@ -7197,6 +7198,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-putter-theme/CVE-2025-69147
 - wordpress-quirky-theme/CVE-2026-54857
 - wordpress-rexcoin-theme/CVE-2026-54856
+- wordpress-seafood-company-theme/CVE-2025-69122
 - wordpress-shiftcv-theme/CVE-2026-66564
 - wordpress-simple-form/CVE-2026-118235
 - wordpress-stifli-backup-tools/CVE-2026-97240
