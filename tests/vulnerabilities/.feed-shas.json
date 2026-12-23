@@ -847,7 +847,7 @@
   "calendar-express/calendar-express-search-xss.yaml": "b7df34821df59e359f604f7d585be83ab3a95ea5fd2e678437a601ac4bbd1021",
   "calendarix/CVE-2005-1865.yaml": "9d6a911e4facffc9f9e1c063989a3c3d18b79e78332afefe11e00574e42bf116",
   "calendarix/calendarix-cal-login-xss.yaml": "70a9cab663ce3bffda6f589a3ede26f15ea6b6c82a8e5da114050039c64864a0",
-  "calibre/CVE-2026-73249.yaml": "96bf64109b7f644519ab346547ab9b422cf11a4284cde4148df29e217c4aa614",
+  "calibre/CVE-2026-73249.yaml": "bbf18f3ccd880bb2de921afe5ce14fa711d1d99da3b8433fd13e24c30f845497",
   "calibre/calibre-static-traversal.yaml": "f0b582094e449a953bc6c98f26c1e17f20b12880a393874ee8897b79fb304bd8",
   "callbackery/CVE-2026-118988.yaml": "2095b170360d03cadc7815c53e0bf2ee671a74968538a67b9ca692bd3de1da98",
   "cambium-cnpilot/cambium-cnpilot-detect.yaml": "22def14f4dd06cf67ae54c322a7bfac86b213ce7d4fdf5ab323474b982719c1a",

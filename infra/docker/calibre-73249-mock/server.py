@@ -38,7 +38,7 @@ class Handler(BaseHTTPRequestHandler):
         # localwrite / localwrite-patched: anonymous writes allowed by configuration
         if self.path == "/cdb/set-fields/2147483000/lib":
             if MODE == "localwrite":
-                self._text(404, "No book with id: 2147483000 in library: lib")
+                self._text(400, "Data must be of the form {'changes': {...}, 'loaded_book_ids': [...]}")
             else:
                 self._text(403, denied)
         elif self.path == "/book-update-annotations/lib/2147483000/EPUB":
