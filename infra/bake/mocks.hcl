@@ -4418,6 +4418,7 @@ group "default" {
     "weborf-mock",
     "weborf-webdav-mock",
     "webp-server-go-53779-mock",
+    "webpack-dev-middleware-mock",
     "webpagetest-gettext-mock",
     "webperfect-mock",
     "webplus-mock",
@@ -4633,6 +4634,7 @@ group "default" {
     "wordpress-lot368-mock",
     "wordpress-lot393-mock",
     "wordpress-lot419-mock",
+    "wordpress-lot433-mock",
     "wordpress-lot434-mock",
     "wordpress-lot57-mock",
     "wordpress-lot69-mock",
@@ -44553,6 +44555,15 @@ target "webp-server-go-53779-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "webpack-dev-middleware-mock" {
+  name       = "webpack-dev-middleware-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/webpack-dev-middleware-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/webpack-dev-middleware-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "webpagetest-gettext-mock" {
   name       = "webpagetest-gettext-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -46481,6 +46492,15 @@ target "wordpress-lot419-mock" {
   context    = "../docker/wordpress-lot419-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-lot419-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-lot433-mock" {
+  name       = "wordpress-lot433-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-lot433-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-lot433-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
