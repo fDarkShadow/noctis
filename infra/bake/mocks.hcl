@@ -2270,6 +2270,7 @@ group "default" {
     "mercuryboard-path-xss-mock",
     "mereo-traversal-mock",
     "meshery-mock",
+    "mesop-mock",
     "metabase-mock",
     "metacart-mock",
     "metacat-cn-mock",
@@ -4318,6 +4319,7 @@ group "default" {
     "wordpress-2640-mock",
     "wordpress-2762-mock",
     "wordpress-28562-mock",
+    "wordpress-3658-mock",
     "wordpress-3818-mock",
     "wordpress-39492-mock",
     "wordpress-39493-mock",
@@ -4386,6 +4388,7 @@ group "default" {
     "wordpress-ipaymu-mock",
     "wordpress-iwantonebutton-xss-mock",
     "wordpress-jsmultihotel-mock",
+    "wordpress-kali-forms-mock",
     "wordpress-kuantokusta-mock",
     "wordpress-levelfour-storefront-mock",
     "wordpress-library-management-system-mock",
@@ -25079,6 +25082,15 @@ target "meshery-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "mesop-mock" {
+  name       = "mesop-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mesop-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mesop-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "metabase-mock" {
   name       = "metabase-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -43369,6 +43381,15 @@ target "wordpress-28562-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-3658-mock" {
+  name       = "wordpress-3658-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-3658-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-3658-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-3818-mock" {
   name       = "wordpress-3818-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -43978,6 +43999,15 @@ target "wordpress-jsmultihotel-mock" {
   context    = "../docker/wordpress-jsmultihotel-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-jsmultihotel-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-kali-forms-mock" {
+  name       = "wordpress-kali-forms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-kali-forms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-kali-forms-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
