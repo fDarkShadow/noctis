@@ -1,0 +1,10 @@
+---
+- name: "CVE-2026-78401 / 78406 — ibm-verify-access"
+  hosts: ibm_verify_access_deser
+  gather_facts: false
+  vars:
+    cve_id: "CVE-2026-78401"
+    expected_cves: [CVE-2026-78401, CVE-2026-78406]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/ibm-verify-access/ibm-verify-access-deserialization-rce.yaml"
+  roles:
+    - common_docker

@@ -1,0 +1,10 @@
+---
+- name: "CVE-2026-31020 — DocsGPT template injection proof"
+  hosts: dgrce
+  gather_facts: false
+  vars:
+    cve_id: "CVE-2026-31020"
+    expected_cves: [CVE-2026-31020]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/docsgpt/docsgpt-prompt-template-rce.yaml"
+  roles:
+    - common_docker
