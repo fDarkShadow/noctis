@@ -13913,6 +13913,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - netartmedia-vlog-system/CVE-2019-25641
 - zeeways-jobsite-cms/CVE-2019-25636
 
+## lot704-sqli-mock
+- aiopmsd/CVE-2018-25420
+- endonesia-portal/CVE-2018-25407
+- tickets-cad/CVE-2018-25398
+- tickets-cad/CVE-2018-25402
+- tickets-cad/CVE-2018-25404
+
 ## lotus-domino-0009-mock
 - lotus-domino/CVE-2001-0009
 
