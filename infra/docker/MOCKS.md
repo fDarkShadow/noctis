@@ -13261,6 +13261,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## maxsite-70554-mock
 - maxsite-cms/CVE-2026-70554
 
+## maxsite-87927-mock
+- maxsite-cms/CVE-2026-87927
+
 ## maygion-ipcamera-mock
 - maygion/maygion-ipcamera-default-credentials
 
@@ -22509,6 +22512,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-mobile-pack-5337-mock
 - wordpress/CVE-2014-5337
+
+## wp-newfold-mock
+- wordpress-newfold/CVE-2026-80099
+
+## wp-nextcart-mock
+- wordpress-nextcart-woocommerce-migration/CVE-2026-76009
 
 ## wp-nmedia-conversation-3577-mock
 - wordpress/CVE-2012-3577
