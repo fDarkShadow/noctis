@@ -249,6 +249,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - adpeeps/CVE-2009-4939
 - adpeeps/CVE-2009-4943
 
+## adtec-telnet-mock
+- adtec-signedje/CVE-2020-36915
+
 ## advanced-form-integration-mock
 - advanced-form-integration/CVE-2026-104797
 
@@ -1732,6 +1735,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## bitweaver-register-xss-mock
 - bitweaver/bitweaver-register-path-xss
 
+## bitzoom-mock
+- bitzoom/CVE-2018-25163
+
 ## bizdb-mock
 - bizdb/CVE-2000-0287
 
@@ -2720,6 +2726,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - cmsqlite/CVE-2010-2095
 - cmsqlite/CVE-2010-2096
 
+## cmssite-mock
+- cmssite/CVE-2019-25674
+- cmssite/CVE-2019-25697
+
 ## cmssw-ecal-conddb-mock
 - cmssw/CVE-2026-157271
 - cmssw/CVE-2026-157272
@@ -3025,6 +3035,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cradlepoint-detect-mock
 - cradlepoint/cradlepoint-router-detect
 
+## craft-vcard-mock
+- craftcms-vcard/CVE-2020-37071
+
 ## craftcms-56145-mock
 - craftcms/CVE-2024-56145
 
@@ -3311,6 +3324,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - facturascripts/CVE-2026-45693
 - wordpress-wp-businessdirectory/CVE-2026-89272
 
+## cve-2026-lot680-mock
+- kepler-wallpaper/CVE-2019-25576
+- netartmedia-real-estate-portal/CVE-2019-25542
+- phptransformer/CVE-2019-25579
+- simplepress-cms/CVE-2019-25575
+
 ## cve2026-lot468-mock
 - chartbrew/CVE-2026-65980
 - mailu/CVE-2026-85751
@@ -3451,6 +3470,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## datalife-1412-mock
 - datalife-engine/CVE-2013-1412
+
+## datalog-mock
+- wiki-plugin-datalog/CVE-2019-25788
 
 ## datalogics-mock
 - wordpress-datalogics/CVE-2026-39583
@@ -3632,6 +3654,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## dialup-admin-detect-mock
 - dialup-admin/dialup-admin-detect
+
+## diarise-mock
+- wordpress-diarise/CVE-2019-25779
 
 ## didiwiki-mock
 - didiwiki/CVE-2013-7448
@@ -4361,6 +4386,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## edirectory-dhost-detect-mock
 - novell-edirectory/edirectory-dhost-detect
 
+## edirectory-mock
+- edirectory/CVE-2019-25675
+
 ## editeurscripts-mock
 - editeurscripts/CVE-2008-6868
 
@@ -4618,6 +4646,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## evershop-mock
 - evershop/CVE-2026-115323
+
+## eversync-mock
+- eversync/CVE-2018-25164
 
 ## evidently-75111-mock
 - evidently/CVE-2026-75111
@@ -4961,7 +4992,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## finderview-detect-mock
 - finderview/finderview-detect
 
+## finecms-mock
+- finecms/CVE-2019-25784
+
 ## finereport-mock
+- finereport/CVE-2019-25785
 - finereport/CVE-2021-48014
 
 ## finger-mock
@@ -5697,6 +5732,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## grav-webconfig-mock
 - grav/CVE-2026-100669
+
+## gravitee-mock
+- gravitee-apim/CVE-2020-37281
 
 ## gravitlauncher-mock
 - gravitlauncher/CVE-2026-54617
@@ -14390,6 +14428,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## memphis-mock
 - memphis/CVE-2026-145825
 
+## meneame-pligg-mock
+- pligg/CVE-2018-25166
+
 ## merak-webmail-1503-mock
 - merak-webmail/CVE-2015-1503
 
@@ -14913,6 +14954,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## musicbox-xss-mock
 - musicbox/musicbox-index-search-xss
+
+## musicco-mock
+- musicco/CVE-2018-25181
 
 ## muster-mock
 - muster/CVE-2011-4714
@@ -16325,6 +16369,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## netgain-download-mock
 - netgain/netgain-download-do-file-disclosure
+
+## netgain-inout-jettweb-mock
+- inout-realestate/CVE-2019-25479
+- jettweb-ilan/CVE-2019-25508
+- jettweb-rent-a-car/CVE-2019-25482
+- netgain/CVE-2019-25468
 
 ## netgear-dgn2200-17373-mock
 - netgear-routers/CVE-2019-17373
@@ -17800,6 +17850,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## pecio-cms-xss-mock
 - pecio-cms/search-term-xss
+
+## pedidos-mock
+- pedidos/CVE-2018-25172
 
 ## pelco-sarix-detect-mock
 - pelco-sarix/pelco-sarix-detect
@@ -21220,6 +21273,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## theserver-mock
 - theserver/CVE-2002-2389
 
+## thesystem-gsoap-labc-mock
+- gsoap/CVE-2019-25355
+- labcollector/CVE-2019-25438
+- thesystem/CVE-2019-25441
+
 ## thin-webserver-detect-mock
 - thin/thin-webserver-detect
 
@@ -22262,6 +22320,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## weaver-doc-list-mock
 - weaver-ecology/CVE-2025-71434
 
+## weaver-ebridge-mock
+- weaver-ebridge/CVE-2020-37278
+
 ## weaver-ecology-mock
 - weaver-ecology/CVE-2021-48013
 - weaver-ecology/CVE-2026-22679
@@ -22311,6 +22372,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## web-installers-mock
 - general/unprotected-web-app-installers
+
+## web-ofisi-listing-sqli-mock
+- web-ofisi-emlak/CVE-2019-25459
+- web-ofisi-eticaret/CVE-2018-25210
+- web-ofisi-firma-rehberi/CVE-2019-25458
+- web-ofisi-platinum-eticaret/CVE-2019-25460
+- web-ofisi-platinum-eticaret/CVE-2019-25461
 
 ## web-ofisi-mock
 - web-ofisi-emlak/CVE-2019-25456
@@ -23972,6 +24040,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-dsidxpress-4521-mock
 - wp-dsidxpress/CVE-2014-4521
 
+## wp-duplicator-11738-mock
+- wordpress-duplicator/CVE-2020-11738
+
 ## wp-duplicator-17207-mock
 - wordpress/CVE-2018-17207
 
@@ -24494,6 +24565,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress/CVE-2012-0934
 
 ## wp-time-capsule-mock
+- wordpress-wp-time-capsule/CVE-2020-37255
+- wordpress-wp-time-capsule/CVE-2020-37255-login
 - wordpress-wp-time-capsule/CVE-2026-107236
 
 ## wp-titan-6444-mock
