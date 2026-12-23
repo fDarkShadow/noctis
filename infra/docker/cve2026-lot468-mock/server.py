@@ -50,6 +50,8 @@ class Handler(BaseHTTPRequestHandler):
             trusted.append(peer)
         if proxy not in trusted:
             text = "%s is not on PROXY_AUTH_WHITELIST" % proxy
+        elif VARIANT == "create":
+            text = "You don&#39;t exist. Go away! (domain=%s)" % self.headers["X-Auth-Email"].rsplit("@", 1)[-1]
         else:
             text = "You don&#39;t exist. Go away! (%s)" % self.headers["X-Auth-Email"]
         self._send(500, "<title>500 Internal Server Error</title>\n<p>%s</p>\n" % text)
