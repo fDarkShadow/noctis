@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
-"""deepwiki-open GET /local_repo/structure.
+"""deepwiki-open GET /local_repo/structure and WebSocket /ws/chat (CVE-2026-90946).
 
 DEEPWIKI_MODE:    vuln (any directory is listed) | patched (authentication required)
 DEEPWIKI_VARIANT: "" | catchall (every path returns the same listing) | other (not deepwiki-open)
 """
+import base64
+import hashlib
 import json
 import os
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -28,6 +30,8 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(data)
 
     def do_GET(self):
+        if (self.headers.get("Upgrade") or "").lower() == "websocket":
+            return self._websocket()
         url = urlsplit(self.path)
         if url.path != "/local_repo/structure" or VARIANT == "other":
             return self._json(404, {"detail": "Not Found"})
@@ -39,6 +43,34 @@ class Handler(BaseHTTPRequestHandler):
         if path not in DIRS:
             return self._json(404, {"error": "Directory not found: %s" % path})
         self._json(200, {"file_tree": "\n".join(DIRS[path]), "readme": ""})
+
+    def _websocket(self):
+        """vuln answers a chat request as upstream does; patched rejects the local path; catchall upgrades any path."""
+        if VARIANT == "other" or (VARIANT != "catchall" and self.path != "/ws/chat"):
+            return self._json(403, {"detail": "Forbidden"})
+        self.protocol_version = "HTTP/1.1"
+        self.send_response(101)
+        self.send_header("Upgrade", "websocket")
+        self.send_header("Connection", "Upgrade")
+        self.send_header("Sec-WebSocket-Accept", base64.b64encode(hashlib.sha1(
+            (self.headers["Sec-WebSocket-Key"] + "258EAFA5-E914-47DA-95CA-C5AB0DC85B11").encode()).digest()).decode())
+        self.end_headers()
+        self.close_connection = True
+        self.connection.settimeout(10)
+        try:
+            head = self.rfile.read(2)
+            if len(head) < 2 or head[0] != 0x81 or head[1] & 0x7F >= 126:
+                return
+            mask = self.rfile.read(4)
+            body = bytes(b ^ mask[i % 4] for i, b in enumerate(self.rfile.read(head[1] & 0x7F)))
+            request = json.loads(body)
+            text = "Error: No messages provided" if not request.get("messages") else "Error: unsupported"
+            if not VULN:
+                text = "Error preparing retriever: local repositories are not allowed"
+            data = text.encode()
+            self.wfile.write(bytes([0x81, len(data)]) + data)
+        except (OSError, ValueError):
+            pass
 
 
 if __name__ == "__main__":
