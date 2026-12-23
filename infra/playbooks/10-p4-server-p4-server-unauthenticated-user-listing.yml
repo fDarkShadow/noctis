@@ -1,0 +1,10 @@
+---
+- name: "P4 Server unauthenticated user listing (CVE-2026-6043)"
+  hosts: p4_user_listing
+  gather_facts: false
+  vars:
+    cve_id: "CVE-2026-6043"
+    expected_cves: ["CVE-2026-6043"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/p4-server/p4-server-unauthenticated-user-listing.yaml"
+  roles:
+    - common_docker

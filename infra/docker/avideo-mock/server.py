@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """WWBN AVideo mock (CVE-2026-28501, -33292, -33352, -33479, -33485, -72748, -84208, -84478, -86729,
--89250, -126542, -145028, -33043, -33513).
+-89250, -126542, -145028, -33043, -33513, -40911).
 
 AVIDEO_MODE: vuln (synthetic server with every flaw at once, footer 26.0), patched (29.0,
 fixed behaviour), other (a different product that answers 200 to everything).
@@ -11,6 +11,7 @@ AVIDEO_SOCIAL=none: no social login plugin is enabled on /view/user.php.
 AVIDEO_WPLOGIN=1: the LoginWordPress sign-in form is on /view/user.php (CVE-2026-145051).
 AVIDEO_VIDEOS=none: no public video.
 AVIDEO_LOCALE=echo: the locale API returns translations whatever language is asked (control).
+AVIDEO_SOCKET=off: the YPTSocket plugin is disabled.
 A request without User-Agent gets no WordPress form, as on a real server.
 """
 import itertools
@@ -151,6 +152,15 @@ class Handler(BaseHTTPRequestHandler):
             if os.environ.get("AVIDEO_WPLOGIN") == "1" and self.headers.get("User-Agent"):
                 button += '<form class="form-horizontal"  id="WordPressloginForm"></form>'
             self._send(200, f'<!DOCTYPE html><html><body><form id="loginForm"></form>{button}</body></html>')
+        elif url.path == "/plugin/YPTSocket/getWebSocket.json.php":
+            off = os.environ.get("AVIDEO_SOCKET") == "off"
+            self._send(200, json.dumps({"error": off, "msg": "Socket plugin not enabled" if off else "",
+                                        "webSocketToken": "" if off else "dG9rZW4=", "webSocketURL": ""},
+                                       separators=(",", ":")), "application/json")
+        elif url.path == "/plugin/YPTSocket/script.js":
+            line = ('var code = "if (typeof " + json.callback + " == \'function\') { myfunc = " + json.callback + "; }";\n'
+                    "eval(code);\n") if VULN else "myfunc = defaultCallback;\n"
+            self._send(200, "function processSocketJson(json) {\n" + line + "}\n", "application/javascript")
         elif url.path == "/objects/videosAndroid.json.php":
             self._listing(url.query)
         elif url.path == "/plugin/Live/standAloneFiles/getRecordedFile.php":
