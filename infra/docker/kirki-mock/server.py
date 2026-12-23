@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""WordPress with Kirki. MODE: vuln (6.0.6 with a reset form), patched (6.0.7), vuln_noform (6.0.6, no form), other (another product)."""
+"""WordPress with Kirki. MODE: vuln (6.0.6 with a reset form), patched (6.0.7), vuln_noform (6.0.6, no form), vuln_subdir (WordPress under /blog, readme blocked), other (another product)."""
 import os
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlsplit
@@ -21,8 +21,21 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(data)
 
+    def _form(self, base):
+        return ('<script>var KirkiComponentLibrary = {form: {"ab1":{"emailSubject":"Reset","name":"kirki-forgot-password",'
+                '"nonce":"0123456789"}}, root_url:\'http://wp.example%s/wp-content/plugins/kirki/ComponentLibrary/\'};</script>' % base)
+
     def do_GET(self):
         url = urlsplit(self.path)
+        if MODE == "vuln_subdir":
+            asset = '<script src="/blog/wp-content/plugins/kirki/ComponentLibrary/assets/js/preview.min.js"></script>'
+            if url.path == "/":
+                self._send(200, '<html><a href="/blog/forgot-password/">Forgot?</a>' + asset + "</html>", "text/html")
+            elif url.path == "/blog/forgot-password/":
+                self._send(200, "<html>" + asset + self._form("/blog") + "</html>", "text/html")
+            else:
+                self._send(404, "Not found", "text/plain")
+            return
         if url.path == "/wp-content/plugins/kirki/readme.txt":
             if MODE == "other":
                 self._send(200, "=== Kirki Customizer Framework ===\nStable tag: 5.1.0\n", "text/plain")
@@ -30,7 +43,7 @@ class Handler(BaseHTTPRequestHandler):
                 tag = "6.0.7" if MODE == "patched" else "6.0.6"
                 self._send(200, "=== Kirki \u2013 Freeform Page Builder ===\nStable tag: %s\n" % tag, "text/plain; charset=utf-8")
         elif url.path == "/forgot-password/" and MODE in ("vuln", "patched"):
-            self._send(200, '<html><script>var KirkiComponentLibrary = {form: {"ab1":{"emailSubject":"Reset","name":"kirki-forgot-password","nonce":"0123456789"}}};</script></html>', "text/html")
+            self._send(200, "<html>" + self._form("") + "</html>", "text/html")
         elif url.path == "/":
             self._send(200, "<html><body>WordPress</body></html>", "text/html")
         else:
@@ -38,7 +51,10 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         body = self.rfile.read(int(self.headers.get("Content-Length") or 0)).decode("utf-8", "replace")
-        route = parse_qs(urlsplit(self.path).query).get("rest_route", [""])[0]
+        url = urlsplit(self.path)
+        route = parse_qs(url.query).get("rest_route", [""])[0]
+        if url.path != ("/blog/" if MODE == "vuln_subdir" else "/"):
+            route = ""
         if MODE == "other" or route != "/KirkiComponentLibrary/v1/kirki-forgot-password":
             self._send(404, '{"code":"rest_no_route"}')
         elif self.headers.get("X-WP-Element-Nonce") != "0123456789":
