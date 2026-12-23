@@ -27,6 +27,10 @@ class Handler(BaseHTTPRequestHandler):
             version = "1.13.1" if VULN else "1.13.2"
             if VARIANT == "old":
                 version = "1.9.0"
+            if VARIANT == "nokey":
+                version = "1.6.0"
+            if VARIANT == "post":
+                version = "1.5.0.post2"
             package = "Langflow Nightly" if VARIANT == "nightly" else "Langflow"
             return self._send(200, '{"version":"%s","main_version":"%s","package":"%s"}'
                               % (version, version, package), "application/json")
