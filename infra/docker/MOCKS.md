@@ -272,6 +272,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## agentflow-mock
 - agentflow/CVE-2026-2095
+- agentflow/CVE-2026-2096
 
 ## agenticseek-mock
 - agenticseek/CVE-2026-72776
@@ -4164,6 +4165,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - joomla-fabrik/CVE-2026-76602
 - joomla-fabrik/CVE-2026-76604
 
+## fabrik-folders-mock
+- joomla-fabrik/CVE-2026-145519
+
 ## facilcms-albums-mock
 - facilcms/facilcms-modules-albums-id-sqli
 
@@ -4586,6 +4590,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - fuxa/CVE-2026-25894
 - fuxa/CVE-2026-25895
 - fuxa/CVE-2026-25938
+- fuxa/CVE-2026-25939
 - fuxa/CVE-2026-43945
 - fuxa/CVE-2026-43947
 
@@ -5621,10 +5626,15 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - drupal/drupal-7-39-multiple
 - drupal/drupal-7-39-sqli-xss
 - flowise/CVE-2026-30821
+- flowise/CVE-2026-30824
 - flowise/CVE-2026-41268
 - flowise/CVE-2026-41273
+- flowise/CVE-2026-56270
+- flowise/CVE-2026-69250
 - flowise/CVE-2026-69264
 - flowise/CVE-2026-70636
+- flowise/CVE-2026-71962
+- flowise/CVE-2026-73485
 - foreman/CVE-2016-3728
 - foreman/CVE-2016-4451
 - foreman/CVE-2016-4475
@@ -11804,6 +11814,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## keene-kspx-xss-mock
 - keene-dms/keene-kspx-xss
 
+## kemal-range-mock
+- kemal/CVE-2026-151760
+
 ## kener-mock
 - kener/CVE-2026-116747
 
@@ -15744,6 +15757,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## pandora-fms-search-xss-mock
 - pandora-fms/pandora-fms-estado-agente-search-xss
 
+## pandora-itsm-mock
+- pandora-itsm/CVE-2026-75789
+
 ## pandora-mock
 - pandora-fms/CVE-2014-125115
 
@@ -19028,6 +19044,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## tomcat-release-notes-detect-mock
 - tomcat/tomcat-release-notes-detect
+
+## tooljet-health-mock
+- tooljet/CVE-2026-151642
+- tooljet/CVE-2026-151643
 
 ## topic-calendar-0872-mock
 - phpbb-topic-calendar/CVE-2005-0872

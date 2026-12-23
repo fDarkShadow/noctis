@@ -1186,6 +1186,7 @@ group "default" {
     "fab-manager-mock",
     "fabric-composer-mock",
     "fabrik-472-mock",
+    "fabrik-folders-mock",
     "facilcms-albums-mock",
     "fake-identd-mock",
     "falkordb-browser-mock",
@@ -1944,6 +1945,7 @@ group "default" {
     "kazaa-morpheus-detect-mock",
     "kbpublisher-52252-mock",
     "keene-kspx-xss-mock",
+    "kemal-range-mock",
     "kener-mock",
     "kentico-10068-mock",
     "kentico-mock",
@@ -2841,6 +2843,7 @@ group "default" {
     "panasonic-camera-mock",
     "pandora-fms-mock",
     "pandora-fms-search-xss-mock",
+    "pandora-itsm-mock",
     "pandora-mock",
     "panos-0108-mock",
     "panos-15944-mock",
@@ -3878,6 +3881,7 @@ group "default" {
     "tomcat-jk-status-mock",
     "tomcat-put-mock",
     "tomcat-release-notes-detect-mock",
+    "tooljet-health-mock",
     "topic-calendar-0872-mock",
     "tornado-cms-mock",
     "torrenttrader-mock",
@@ -15362,6 +15366,15 @@ target "fabrik-472-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "fabrik-folders-mock" {
+  name       = "fabrik-folders-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/fabrik-folders-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/fabrik-folders-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "facilcms-albums-mock" {
   name       = "facilcms-albums-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -22130,6 +22143,15 @@ target "keene-kspx-xss-mock" {
   context    = "../docker/keene-kspx-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/keene-kspx-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "kemal-range-mock" {
+  name       = "kemal-range-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/kemal-range-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/kemal-range-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -30139,6 +30161,15 @@ target "pandora-fms-search-xss-mock" {
   context    = "../docker/pandora-fms-search-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/pandora-fms-search-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "pandora-itsm-mock" {
+  name       = "pandora-itsm-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pandora-itsm-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pandora-itsm-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -39385,6 +39416,15 @@ target "tomcat-release-notes-detect-mock" {
   context    = "../docker/tomcat-release-notes-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/tomcat-release-notes-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "tooljet-health-mock" {
+  name       = "tooljet-health-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tooljet-health-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tooljet-health-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
