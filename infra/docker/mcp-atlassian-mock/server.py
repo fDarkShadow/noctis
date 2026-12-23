@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""mcp-atlassian SSE transport (CVE-2026-152979). MCPA_MODE: vuln, patched (401 without
-credentials) or other (an anonymous SSE MCP server that is another product)."""
+"""mcp-atlassian SSE transport (CVE-2026-152979). MCPA_MODE: vuln (credential fallback on),
+nofallback (vulnerable, tool calls refused), patched (401 without credentials) or other (an anonymous SSE MCP server that is another product)."""
 import json
 import os
 import queue
@@ -64,6 +64,17 @@ class Handler(BaseHTTPRequestHandler):
             request = json.loads(body)
         except ValueError:
             return self._send(400, "Could not parse message", "text/plain")
+        if "id" not in request:
+            return self._send(202, "Accepted", "text/plain")
+        if request.get("method") == "tools/call":
+            text = "Error calling tool 'get_issue': Issue NOCTIS-0 does not exist or you do not have permission to see it."
+            if MODE == "nofallback":
+                text = ("Error calling tool 'get_issue': Jira client (fetcher) not available: refusing to serve "
+                        "an unauthenticated request with the operator's global credentials.")
+            result = {"jsonrpc": "2.0", "id": request["id"], "result": {
+                "content": [{"type": "text", "text": text}], "isError": True}}
+            self._send(202, "Accepted", "text/plain")
+            return inbox.put("event: message\r\ndata: " + json.dumps(result, separators=(",", ":")) + "\r\n\r\n")
         name = "Other MCP" if MODE == "other" else "Atlassian MCP"
         reply = {"jsonrpc": "2.0", "id": request.get("id"), "result": {
             "protocolVersion": "2024-11-05", "capabilities": {"tools": {"listChanged": True}},
