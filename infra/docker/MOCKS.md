@@ -2045,6 +2045,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## chargen-0639-mock
 - general/CVE-1999-0639
 
+## charx-mock
+- phoenix-charx/CVE-2026-44098
+
 ## chatdev-mock
 - chatdev/CVE-2026-58166
 
@@ -2634,6 +2637,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## comfortable-mexican-sofa-detect-mock
 - comfortable-mexican-sofa/comfortable-mexican-sofa-detect
+
+## comfyui-56671-mock
+- comfyui/CVE-2026-56671
 
 ## comicshout-mock
 - comicshout/CVE-2008-6425
@@ -13036,6 +13042,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mcp-memory-service-mock
 - mcp-memory-service/CVE-2026-157277
 
+## mcp-toolbox-mock
+- mcp-toolbox/CVE-2026-14537
+
 ## mcshoutbox-mock
 - mcshoutbox/mcshoutbox-multiple-vulns
 
@@ -16093,6 +16102,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## outreach-project-tool-mock
 - outreach-project-tool/CVE-2009-4082
 
+## outstatic-mock
+- outstatic/CVE-2026-52539
+
 ## ovidentia-mult-vuln-mock
 - ovidentia/ovidentia-gantt-xss
 
@@ -18796,6 +18808,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## sphpblog-mock
 - sphpblog/CVE-2005-0214
+
+## spikster-mock
+- spikster/CVE-2026-67594
 
 ## spip-4557-mock
 - spip/CVE-2013-4557
