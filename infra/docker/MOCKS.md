@@ -11787,6 +11787,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ident-service-mock
 - general/ident-service
 
+## idocview-mock
+- idocview/CVE-2023-54422
+
 ## idoit-lang-mock
 - idoit/idoit-lang-lfi
 
@@ -12361,6 +12364,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## jibble-web-server-mock
 - jibble-web-server/jibble-web-server-1-0
+
+## jielink-mock
+- jielink/CVE-2023-54424
 
 ## jimureport-mock
 - jimureport/CVE-2026-58375
@@ -13393,6 +13399,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## live555-http-detect-mock
 - live555/live555-http-detect
+
+## livebos-mock
+- livebos/CVE-2023-54420
 
 ## livelycart-mock
 - livelycart/CVE-2015-5148
@@ -16280,6 +16289,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## nginxpulse-mock
 - nginxpulse/CVE-2026-129171
 
+## nginxwebui-mock
+- nginxwebui/CVE-2023-54419
+
 ## ni-grpc-device-mock
 - ni-grpc-device/CVE-2026-9142
 
@@ -16546,6 +16558,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## nuxt-island-mock
 - nuxt/CVE-2026-71321
+
+## nuxt-vitenode-mock
+- nuxt/CVE-2023-54417
 
 ## nvidia-dynamo-mock
 - nvidia-dynamo/CVE-2026-67467
