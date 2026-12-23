@@ -967,6 +967,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## av-arcade-mock
 - av-arcade/CVE-2010-2933
 
+## avada-115346-mock
+- avada/CVE-2026-115346
+
 ## avada-builder-6279-mock
 - avada-builder/CVE-2026-6279
 
@@ -2122,6 +2125,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## chamilo-28430-mock
 - chamilo/CVE-2026-28430
+
+## chamilo-45144-mock
+- chamilo/CVE-2026-45144
 
 ## chamilo-cstudio-mock
 - chamilo/CVE-2026-45140
@@ -9970,6 +9976,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-email-subscribers/CVE-2022-0439
 - wordpress-email-subscribers/CVE-2022-3981
 - wordpress-email-subscribers/CVE-2023-5414
+- wordpress-emojination-theme/CVE-2026-62014
 - wordpress-enable-media-replace/CVE-2022-2554
 - wordpress-enable-media-replace/CVE-2023-0255
 - wordpress-enable-media-replace/CVE-2023-4643
@@ -10040,6 +10047,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-frontend-admin/CVE-2026-66662
 - wordpress-frontend-admin/CVE-2026-75816
 - wordpress-funnel-builder/CVE-2026-42381
+- wordpress-gamezone-theme/CVE-2026-62015
+- wordpress-gamic-theme/CVE-2026-62016
 - wordpress-gamipress/CVE-2026-59538
 - wordpress-gdpr-cookie-compliance/CVE-2023-4013
 - wordpress-gdpr-cookie-consent/CVE-2026-75865
@@ -10072,6 +10081,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-give/CVE-2024-5932
 - wordpress-give/CVE-2024-8353
 - wordpress-godam/CVE-2026-14282
+- wordpress-good-homes-theme/CVE-2026-62017
 - wordpress-google-analyticator/CVE-2015-4697
 - wordpress-google-analyticator/CVE-2022-3425
 - wordpress-google-document-embedder/CVE-2016-10880
@@ -10085,6 +10095,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-gravityforms/CVE-2026-12997
 - wordpress-gravityforms/CVE-2026-19513
 - wordpress-groundhogg/CVE-2026-104385
+- wordpress-gunslinger-theme/CVE-2026-62018
 - wordpress-haaken/CVE-2026-104747
 - wordpress-happyforms/CVE-2026-49768
 - wordpress-hash-form/CVE-2026-78292
@@ -11308,6 +11319,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## humax-hg100r-mock
 - humax/humax-hg100r-gatewaysettings-download
+
+## husky-116401-mock
+- wordpress-woocommerce-products-filter/CVE-2026-116401
 
 ## hybris-mock
 - hybris/CVE-2014-8871
@@ -13251,6 +13265,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-elex-helpdesk/CVE-2026-103768
 - wordpress-funnel-builder/CVE-2026-107746
 - wordpress-klarna-payments/CVE-2026-110590
+
+## lot516-mock
+- 99ai/CVE-2026-111706
+- apache-kylin/CVE-2026-68573
+- tektronix-mdo3/CVE-2026-111855
+- wordpress-learnpress/CVE-2026-104736
+- wordpress-user-registration/CVE-2026-92798
 
 ## lotus-domino-0009-mock
 - lotus-domino/CVE-2001-0009
@@ -19367,6 +19388,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## smc8024l2-mock
 - smc-networks/CVE-2012-2974
 
+## smsalert-116386-mock
+- wordpress-sms-alert/CVE-2026-116386
+
 ## smsalert-54802-mock
 - wordpress-sms-alert/CVE-2026-54802
 
@@ -20547,6 +20571,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## trac-tracd-mock
 - trac/trac-tracd-ticket-validation-bypass
+
+## traefik-119572-mock
+- traefik/CVE-2026-119572
 
 ## traffic-analyzer-3526-mock
 - wordpress/CVE-2013-3526
@@ -22596,6 +22623,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-adrena-theme/CVE-2026-65576
 - wordpress-advice-theme/CVE-2026-65577
 
+## wordpress-themes-poi-500-mock
+- wordpress-splendour-theme/CVE-2026-62050
+- wordpress-stargaze-theme/CVE-2026-62051
+- wordpress-tipsy-theme/CVE-2026-62052
+- wordpress-wine-house-theme/CVE-2026-62053
+- wordpress-yacht-rental-theme/CVE-2026-62054
+
 ## wordpress-themes-poi-504-mock
 - wordpress-alliance-theme/CVE-2026-78529
 - wordpress-anesta-theme/CVE-2026-66567
@@ -23110,6 +23144,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-invetex-theme/CVE-2026-62123
 - wordpress-law-office-theme/CVE-2026-62120
 - wordpress-n7-golf-club-theme/CVE-2026-62124
+
+## wp-lot532-mock
+- wordpress-emojination-theme/CVE-2026-62014
+- wordpress-gamezone-theme/CVE-2026-62015
+- wordpress-gamic-theme/CVE-2026-62016
+- wordpress-good-homes-theme/CVE-2026-62017
+- wordpress-gunslinger-theme/CVE-2026-62018
 
 ## wp-lot61-mock
 - wordpress-ecommerce-product-catalog/CVE-2026-52693
