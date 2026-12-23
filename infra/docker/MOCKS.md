@@ -9035,6 +9035,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-kadence-starter-templates/CVE-2022-3679
 - wordpress-kadence-woocommerce-email-designer/CVE-2022-3335
 - wordpress-kadence-woocommerce-email-designer/CVE-2023-47186
+- wordpress-kadence-woocommerce-email-designer/CVE-2026-28005
 - wordpress-leadin/CVE-2022-1239
 - wordpress-learnpress/CVE-2018-16173
 - wordpress-learnpress/CVE-2018-16174
@@ -9105,6 +9106,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-metform/CVE-2023-0710
 - wordpress-metform/CVE-2023-1843
 - wordpress-metform/CVE-2023-2517
+- wordpress-miniorange-oauth-20-server/CVE-2026-65520
 - wordpress-miniorange-otp-verification/CVE-2026-14245
 - wordpress-miniorange-social-login/CVE-2026-12761
 - wordpress-modern-events-calendar-lite/CVE-2020-9459
@@ -14468,6 +14470,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## opencatalogue-mock
 - openmairie-opencatalogue/CVE-2010-1999
 
+## openchamber-mock
+- openchamber/CVE-2026-53975
+- openchamber/CVE-2026-53976
+
 ## opencimetiere-mock
 - opencimetiere/CVE-2010-1944
 
@@ -19222,6 +19228,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-39493-mock
 - wordpress-simply-schedule-appointments/CVE-2026-39493
+- wordpress-simply-schedule-appointments/CVE-2026-65508
 
 ## wordpress-39511-mock
 - wordpress/CVE-2026-39511
