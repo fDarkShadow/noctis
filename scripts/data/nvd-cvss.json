@@ -1,5 +1,10 @@
 {
   "CVE-2026-61962": {"primary":[],"secondary":[10.0]},
+  "CVE-2026-39764": {"primary":[],"secondary":[9.3]},
+  "CVE-2026-39770": {"primary":[],"secondary":[10.0]},
+  "CVE-2026-39794": {"primary":[],"secondary":[7.5]},
+  "CVE-2026-41555": {"primary":[],"secondary":[9.3]},
+  "CVE-2026-42415": {"primary":[],"secondary":[9.3]},
   "CVE-2026-61969": {"primary":[],"secondary":[9.3]},
   "CVE-2026-85706": {"primary":[],"secondary":[10.0]},
   "CVE-2026-80491": {"primary":[],"secondary":[8.6]},
@@ -63,6 +68,10 @@
   "CVE-2026-13369": {"primary":[],"secondary":[7.5]},
   "CVE-2026-27412": {"primary":[],"secondary":[8.1]},
   "CVE-2026-49119": {"primary":[],"secondary":[7.5]},
+  "CVE-2026-94130": {"primary":[9.8],"secondary":[]},
+  "CVE-2026-14281": {"primary":[],"secondary":[9.8]},
+  "CVE-2026-85984": {"primary":[],"secondary":[9.8]},
+  "CVE-2026-82901": {"primary":[],"secondary":[9.8]},
   "CVE-2026-53805": {"primary":[9.8],"secondary":[]},
   "CVE-2026-54419": {"primary":[9.8],"secondary":[]},
   "CVE-2026-55196": {"primary":[9.1],"secondary":[]},
@@ -3236,6 +3245,9 @@
   "CVE-2026-85695": {"primary":[],"secondary":[9.4]},
   "CVE-2026-75429": {"primary":[],"secondary":[9.8]},
   "CVE-2026-9317": {"primary":[],"secondary":[8.1]},
+  "CVE-2026-85097": {"primary":[],"secondary":[9.8]},
+  "CVE-2026-103663": {"primary":[],"secondary":[]},
+  "CVE-2026-107640": {"primary":[],"secondary":[9.1]},
   "CVE-2021-22136": {"primary":[3.5],"secondary":[]},
 "CVE-2026-81737": {"primary":[],"secondary":[8.8]},
 "CVE-2026-81286": {"primary":[],"secondary":[9.3]},
@@ -6476,5 +6488,10 @@
   "CVE-2026-90919": {"primary":[],"secondary":[9.8]},
   "CVE-2026-90945": {"primary":[],"secondary":[9.8]},
   "CVE-2026-90946": {"primary":[],"secondary":[7.5]},
-  "CVE-2026-89023": {"primary":[],"secondary":[8.6]}
+  "CVE-2026-89023": {"primary":[],"secondary":[8.6]},
+  "CVE-2026-8778": {"primary":[],"secondary":[9.8]},
+  "CVE-2026-86793": {"primary":[],"secondary":[9.8]},
+  "CVE-2026-89250": {"primary":[],"secondary":[7.5]},
+  "CVE-2026-89010": {"primary":[],"secondary":[9.8]},
+  "CVE-2026-72708": {"primary":[],"secondary":[7.5]}
 }
