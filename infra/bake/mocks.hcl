@@ -351,6 +351,7 @@ group "default" {
     "babygekko-mock",
     "backupbuddy-mock",
     "backuppc-index-xss-mock",
+    "backupsheep-mock",
     "backwpup-5208-mock",
     "backwpup-mock",
     "bacnet-device-mock",
@@ -8260,6 +8261,15 @@ target "backuppc-index-xss-mock" {
   context    = "../docker/backuppc-index-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/backuppc-index-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "backupsheep-mock" {
+  name       = "backupsheep-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/backupsheep-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/backupsheep-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

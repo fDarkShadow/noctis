@@ -1123,6 +1123,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## backuppc-index-xss-mock
 - backuppc/backuppc-index-xss
 
+## backupsheep-mock
+- wordpress-backupsheep/CVE-2026-101148
+
 ## backwpup-5208-mock
 - wordpress/CVE-2011-5208
 
@@ -9917,6 +9920,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-kadence-woocommerce-email-designer/CVE-2026-28005
 - wordpress-kute-boutique-theme/CVE-2026-62099
 - wordpress-kuteshop-theme/CVE-2026-62115
+- wordpress-latepoint/CVE-2026-92966
 - wordpress-leadin/CVE-2022-1239
 - wordpress-learnpress/CVE-2018-16173
 - wordpress-learnpress/CVE-2018-16174
@@ -10255,6 +10259,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-simple-fields/CVE-2013-7476
 - wordpress-simple-membership/CVE-2016-10884
 - wordpress-simple-membership/CVE-2019-14328
+- wordpress-simply-schedule-appointments/CVE-2026-92245
 - wordpress-single-sign-on-for-tng/CVE-2026-15964
 - wordpress-siteleads/CVE-2026-78268
 - wordpress-siteorigin-panels/CVE-2020-13642
@@ -10293,6 +10298,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-strong-testimonials/CVE-2022-4717
 - wordpress-strong-testimonials/CVE-2023-52123
 - wordpress-sucuri-scanner/CVE-2022-29489
+- wordpress-super-forms/CVE-2026-15989
 - wordpress-super-socializer/CVE-2026-65542
 - wordpress-supportcandy/CVE-2019-11223
 - wordpress-suretriggers/CVE-2023-49749
