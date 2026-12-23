@@ -843,9 +843,11 @@ group "default" {
     "device42-appliance-manager-mock",
     "deviceexpert-traversal-mock",
     "devkit-pro-mock",
+    "devolutions-server-mock",
     "devoybb-mock",
     "devpi-web-mock",
     "dewes-mock",
+    "dgraph-zero-mock",
     "dhcart-mock",
     "dhcp-detect-mock",
     "dialup-admin-detect-mock",
@@ -962,6 +964,7 @@ group "default" {
     "dokuwiki-2129-mock",
     "dokuwiki-3727-mock",
     "dokuwiki-debian-default-admin-mock",
+    "dolibarr-dav-mock",
     "dolibarr-document-xss-mock",
     "dolibarr-mock",
     "dolibarr-sall-sqli-mock",
@@ -4137,6 +4140,7 @@ group "default" {
     "webnms-framework-detect-mock",
     "webnms-mock",
     "weborf-mock",
+    "weborf-webdav-mock",
     "webp-server-go-53779-mock",
     "webpagetest-gettext-mock",
     "webplus-mock",
@@ -12243,6 +12247,15 @@ target "devkit-pro-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "devolutions-server-mock" {
+  name       = "devolutions-server-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/devolutions-server-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/devolutions-server-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "devoybb-mock" {
   name       = "devoybb-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -12267,6 +12280,15 @@ target "dewes-mock" {
   context    = "../docker/dewes-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dewes-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dgraph-zero-mock" {
+  name       = "dgraph-zero-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dgraph-zero-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dgraph-zero-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -13300,6 +13322,15 @@ target "dokuwiki-debian-default-admin-mock" {
   context    = "../docker/dokuwiki-debian-default-admin-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dokuwiki-debian-default-admin-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dolibarr-dav-mock" {
+  name       = "dolibarr-dav-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dolibarr-dav-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dolibarr-dav-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -41649,6 +41680,15 @@ target "weborf-mock" {
   context    = "../docker/weborf-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/weborf-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "weborf-webdav-mock" {
+  name       = "weborf-webdav-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/weborf-webdav-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/weborf-webdav-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
