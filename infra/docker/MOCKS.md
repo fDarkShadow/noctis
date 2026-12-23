@@ -720,6 +720,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## appserv-appservlang-mock
 - appserv/appserv-appservlang-xss
 
+## apptha-mac-gallery-mock
+- wordpress-apptha-slider-gallery/CVE-2017-20249
+- wordpress-mac-photo-gallery/CVE-2017-20250
+
 ## appweb-3008-mock
 - mbedthis-appweb/CVE-2007-3008
 
@@ -5462,6 +5466,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## geekybot-mock
 - wordpress-geeky-bot/CVE-2026-40772
+
+## gegabyte-nge-joomla-mock
+- joomla-myprojects/CVE-2017-20253
+- joomla-nextgen-editor/CVE-2017-20252
+- joomla-userbench/CVE-2017-20254
 
 ## gemitel-mock
 - gemitel/CVE-2004-1934

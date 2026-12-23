@@ -232,6 +232,7 @@ group "default" {
     "apple-tv-detect-mock",
     "apprain-mock",
     "appserv-appservlang-mock",
+    "apptha-mac-gallery-mock",
     "appweb-3008-mock",
     "appweb-ejs-xss-mock",
     "aproxengine-include-mock",
@@ -1545,6 +1546,7 @@ group "default" {
     "geccbblite-mock",
     "geeklog-1470-mock",
     "geekybot-mock",
+    "gegabyte-nge-joomla-mock",
     "gemitel-mock",
     "gen3c-mock",
     "geneko-confile-mock",
@@ -7689,6 +7691,15 @@ target "appserv-appservlang-mock" {
   context    = "../docker/appserv-appservlang-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/appserv-appservlang-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "apptha-mac-gallery-mock" {
+  name       = "apptha-mac-gallery-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/apptha-mac-gallery-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/apptha-mac-gallery-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -19427,6 +19438,15 @@ target "geekybot-mock" {
   context    = "../docker/geekybot-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/geekybot-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "gegabyte-nge-joomla-mock" {
+  name       = "gegabyte-nge-joomla-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/gegabyte-nge-joomla-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/gegabyte-nge-joomla-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
