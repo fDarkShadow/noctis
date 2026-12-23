@@ -24,7 +24,17 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
+    def _catchall(self):
+        # Honeypot: the same passwd file for any request.
+        if MODE == "catchall":
+            self.rfile.read(int(self.headers.get("Content-Length", 0)))
+            self._send(200, "root:x:0:0:root:/root:/bin/bash\n", "text/plain")
+            return True
+        return False
+
     def do_GET(self):
+        if self._catchall():
+            return
         path, _, query = self.path.partition("?")
         if MODE == "other":
             return self._send(200, "<html><body>It works</body></html>", "text/html")
