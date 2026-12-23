@@ -1983,6 +1983,7 @@ group "default" {
     "joomla-scriptegrator-mock",
     "joomla-seblod-mock",
     "joomla-session-rce-mock",
+    "joomla-sexypolling-mock",
     "joomla-shadowbox-mock",
     "joomla-simple-photo-gallery-mock",
     "joomla-simplemembership-mock",
@@ -2097,6 +2098,7 @@ group "default" {
     "kronos-telnet-mock",
     "ktransformers-sched-mock",
     "kuang2-mock",
+    "kubeflow-pipelines-mock",
     "kubernetes-mock",
     "kusabax-animation-id-xss-mock",
     "kyocera-1026-mock",
@@ -4680,6 +4682,7 @@ group "default" {
     "wordpress-setup-config-mock",
     "wordpress-shared-files-mock",
     "wordpress-silverorchid-xss-mock",
+    "wordpress-simple-payment-mock",
     "wordpress-social-discussions-mock",
     "wordpress-software-issue-manager-mock",
     "wordpress-spider-calendar-xss-mock",
@@ -4710,6 +4713,7 @@ group "default" {
     "wordpress-wp-members-mock",
     "wordpress-wpc-product-options-mock",
     "wordpress-wpformify-mock",
+    "wordpress-wpforo-5097-mock",
     "wordpress-wpss-mock",
     "wordpress-wptouch-4779-mock",
     "wordpress-xili-language-lang-xss-mock",
@@ -4997,6 +5001,7 @@ group "default" {
     "yabb-mock",
     "yacy-2651-mock",
     "yahoo-messenger-detect-mock",
+    "yamcs-mock",
     "yap-blog-mock",
     "yapig-mock",
     "yapig-version-mock",
@@ -22808,6 +22813,15 @@ target "joomla-session-rce-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "joomla-sexypolling-mock" {
+  name       = "joomla-sexypolling-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-sexypolling-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-sexypolling-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "joomla-shadowbox-mock" {
   name       = "joomla-shadowbox-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -23824,6 +23838,15 @@ target "kuang2-mock" {
   context    = "../docker/kuang2-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/kuang2-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "kubeflow-pipelines-mock" {
+  name       = "kubeflow-pipelines-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/kubeflow-pipelines-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/kubeflow-pipelines-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -46911,6 +46934,15 @@ target "wordpress-silverorchid-xss-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-simple-payment-mock" {
+  name       = "wordpress-simple-payment-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-simple-payment-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-simple-payment-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-social-discussions-mock" {
   name       = "wordpress-social-discussions-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -47178,6 +47210,15 @@ target "wordpress-wpformify-mock" {
   context    = "../docker/wordpress-wpformify-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-wpformify-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-wpforo-5097-mock" {
+  name       = "wordpress-wpforo-5097-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-wpforo-5097-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-wpforo-5097-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -49756,6 +49797,15 @@ target "yahoo-messenger-detect-mock" {
   context    = "../docker/yahoo-messenger-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/yahoo-messenger-detect-mock:${variant}"]
+}
+
+target "yamcs-mock" {
+  name       = "yamcs-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/yamcs-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/yamcs-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "yap-blog-mock" {
