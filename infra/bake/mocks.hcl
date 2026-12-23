@@ -470,6 +470,7 @@ group "default" {
     "chamilo-28430-mock",
     "chamilo-mock",
     "chargen-0639-mock",
+    "chatdev-mock",
     "checkpoint-fw1-detect-mock",
     "checkpoint-fw1-webauth-mock",
     "checkpoint-gaia-portal-detect-mock",
@@ -633,6 +634,7 @@ group "default" {
     "composer-files-mock",
     "conceptronic-nas-mock",
     "concrete5-mock",
+    "conductor-mock",
     "confluence-26084-mock",
     "confluence-3396-mock",
     "confluence-8398-mock",
@@ -1270,6 +1272,7 @@ group "default" {
     "gollem-3447-mock",
     "google-doc-embedder-4915-mock",
     "goollery-2246-mock",
+    "gorse-mock",
     "gosmart-mock",
     "gpt4free-mcp-mock",
     "gradio-mock",
@@ -2288,6 +2291,7 @@ group "default" {
     "netscaler-6037-mock",
     "netscaler-default-credentials-mock",
     "netscaler-mock",
+    "netscaler-rdx-mock",
     "netscaler-saml-mock",
     "netscaler-web-login-mock",
     "netscape-enterprise-mock",
@@ -4088,6 +4092,7 @@ group "default" {
     "wp-spider-calendar-mock",
     "wp-spider-calendar-sqli-mock",
     "wp-stats-dashboard-mock",
+    "wp-support-plus-mock",
     "wp-survey-poll-mock",
     "wp-symposium-2695-mock",
     "wp-symposium-3841-mock",
@@ -8465,6 +8470,15 @@ target "chargen-0639-mock" {
   tags       = ["noctis/chargen-0639-mock:${variant}"]
 }
 
+target "chatdev-mock" {
+  name       = "chatdev-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/chatdev-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/chatdev-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "checkpoint-fw1-detect-mock" {
   name       = "checkpoint-fw1-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -9920,6 +9934,15 @@ target "concrete5-mock" {
   context    = "../docker/concrete5-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/concrete5-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "conductor-mock" {
+  name       = "conductor-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/conductor-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/conductor-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -15608,6 +15631,15 @@ target "goollery-2246-mock" {
   context    = "../docker/goollery-2246-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/goollery-2246-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "gorse-mock" {
+  name       = "gorse-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/gorse-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/gorse-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -24686,6 +24718,15 @@ target "netscaler-mock" {
   context    = "../docker/netscaler-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/netscaler-mock:${variant}"]
+}
+
+target "netscaler-rdx-mock" {
+  name       = "netscaler-rdx-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/netscaler-rdx-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/netscaler-rdx-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "netscaler-saml-mock" {
@@ -40769,6 +40810,15 @@ target "wp-stats-dashboard-mock" {
   context    = "../docker/wp-stats-dashboard-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-stats-dashboard-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-support-plus-mock" {
+  name       = "wp-support-plus-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-support-plus-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-support-plus-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

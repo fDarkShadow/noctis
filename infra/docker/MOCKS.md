@@ -1805,6 +1805,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## chargen-0639-mock
 - general/CVE-1999-0639
 
+## chatdev-mock
+- chatdev/CVE-2026-58166
+
 ## checkpoint-fw1-detect-mock
 - checkpoint/checkpoint-fw1-secureremote-detect
 
@@ -2370,6 +2373,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## concrete5-mock
 - concrete5/CVE-2014-5107
+
+## conductor-mock
+- conductor/CVE-2026-58138
+- conductor/CVE-2026-58138-inline-rce
 
 ## confluence-26084-mock
 - confluence/CVE-2021-26084
@@ -4403,6 +4410,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## goollery-2246-mock
 - goollery/CVE-2004-2246
+
+## gorse-mock
+- gorse/CVE-2026-56782
 
 ## gosmart-mock
 - gosmart/CVE-2004-1588
@@ -13665,6 +13675,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## netscaler-mock
 - netscaler/CVE-2023-4966
 
+## netscaler-rdx-mock
+- netscaler/CVE-2026-10816
+
 ## netscaler-saml-mock
 - netscaler/CVE-2026-3055
 
@@ -19318,6 +19331,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-stats-dashboard-mock
 - wordpress-wp-stats-dashboard/wp-stats-dashboard-select-trend-xss
+
+## wp-support-plus-mock
+- wp-support-plus/CVE-2026-11590
 
 ## wp-survey-poll-mock
 - wordpress/CVE-2015-2090
