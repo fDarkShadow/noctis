@@ -10868,6 +10868,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## jojo-cms-mock
 - jojo-cms/CVE-2013-3082
 
+## joodb-2026-mock
+- joomla-joodatabase/CVE-2026-78080
+
 ## joomla-0005-mock
 - joomla/CVE-2011-0005
 
@@ -14393,6 +14396,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## nubuilder-report-lfi-mock
 - nubuilder/nubuilder-report-local-file-inclusion
+
+## nuclio-2026-mock
+- nuclio/CVE-2026-79756
 
 ## nucom-device-detect-mock
 - nucom/nucom-device-detect
@@ -19626,6 +19632,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-tonda-core/CVE-2026-28152
 - wordpress-tonda/CVE-2026-28151
 - wordpress-wpcafe-pro/CVE-2026-66587
+
+## wordpress-lot157-mock
+- wordpress/CVE-2026-81286
+- wordpress/CVE-2026-81737
 
 ## wordpress-lot57-mock
 - wordpress-contact-form-extender-for-divi-builder/CVE-2026-40769
