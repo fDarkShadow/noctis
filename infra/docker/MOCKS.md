@@ -13558,6 +13558,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - openl-tablets/CVE-2026-147792-rce
 - spiral/CVE-2026-77402
 
+## lot624-2026-mock
+- branda/CVE-2025-14998
+- fts-monitoring/CVE-2025-71458
+- signalk/CVE-2025-66398
+- signalk/CVE-2025-68620
+- wordpress-zombify/CVE-2025-8387
+
 ## lotus-domino-0009-mock
 - lotus-domino/CVE-2001-0009
 
