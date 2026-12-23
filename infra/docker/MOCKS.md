@@ -6842,6 +6842,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - joomla-balbooa-forms/CVE-2026-102425
 - joomla-balbooa-forms/CVE-2026-56291
 - joomla-balbooa-forms/CVE-2026-65880
+- joomla-balbooa-gridbox/CVE-2026-102788
 - joomla-balbooa-gridbox/CVE-2026-65886
 - joomla-balbooa-gridbox/CVE-2026-65890
 - joomla-dj-classifieds/CVE-2026-61424
@@ -8451,6 +8452,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - rconfig/CVE-2021-29006
 - rconfig/CVE-2022-44384
 - redcap/CVE-2026-90817
+- rembg/CVE-2026-115924
 - revive-adserver/CVE-2014-8793
 - revive-adserver/CVE-2014-8875
 - revive-adserver/CVE-2015-7364
@@ -11465,6 +11467,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## keene-kspx-xss-mock
 - keene-dms/keene-kspx-xss
+
+## kener-mock
+- kener/CVE-2026-116747
 
 ## kentico-10068-mock
 - kentico/CVE-2019-10068
@@ -16997,6 +17002,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## semantic-mediawiki-1212-mock
 - semantic-mediawiki/CVE-2012-1212
+
+## semantic-mediawiki-smwtask-mock
+- semantic-mediawiki/CVE-2026-116890
 
 ## senaite-54569-mock
 - senaite/CVE-2026-54569
