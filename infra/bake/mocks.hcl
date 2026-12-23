@@ -800,6 +800,7 @@ group "default" {
     "cubecart-salecat-xss-mock",
     "cucm-3315-mock",
     "cucm-mock",
+    "cudy-mock",
     "cultbooking-detect-mock",
     "cultbooking-lang-lfi-mock",
     "cuppa-cms-mock",
@@ -1315,6 +1316,7 @@ group "default" {
     "fonality-trixbox-mock",
     "forgerock-openam-mock",
     "fork-cms-1207-mock",
+    "formie-mock",
     "formmail-mock",
     "formychat-mock",
     "forticlientems-21643-mock",
@@ -3862,6 +3864,7 @@ group "default" {
     "statd-mock",
     "status2k-mock",
     "sths-mock",
+    "stigmem-mock",
     "stoneware-4352-mock",
     "stop-user-enumeration-mock",
     "storecalc-traversal-mock",
@@ -4856,6 +4859,7 @@ group "default" {
     "wp-spider-calendar-sqli-mock",
     "wp-stats-dashboard-mock",
     "wp-steam-auth-mock",
+    "wp-stitch-express-mock",
     "wp-support-plus-mock",
     "wp-survey-poll-mock",
     "wp-symposium-2695-mock",
@@ -12223,6 +12227,15 @@ target "cucm-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "cudy-mock" {
+  name       = "cudy-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cudy-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cudy-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "cultbooking-detect-mock" {
   name       = "cultbooking-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -16820,6 +16833,15 @@ target "fork-cms-1207-mock" {
   context    = "../docker/fork-cms-1207-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/fork-cms-1207-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "formie-mock" {
+  name       = "formie-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/formie-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/formie-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -39563,6 +39585,15 @@ target "sths-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "stigmem-mock" {
+  name       = "stigmem-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/stigmem-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/stigmem-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "stoneware-4352-mock" {
   name       = "stoneware-4352-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -48475,6 +48506,15 @@ target "wp-steam-auth-mock" {
   context    = "../docker/wp-steam-auth-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-steam-auth-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-stitch-express-mock" {
+  name       = "wp-stitch-express-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-stitch-express-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-stitch-express-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
