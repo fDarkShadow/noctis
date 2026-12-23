@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""ZITADEL SCIM mock (CVE-2026-32130)."""
+"""ZITADEL mock: SCIM API (CVE-2026-32130) and Login V2 session cookie (CVE-2026-109373)."""
+import json
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
-from urllib.parse import unquote
+from urllib.parse import parse_qs, unquote, urlsplit
 from mocklib import serve
 
 MODE = os.environ.get("ZITADEL_MODE", "patched")
@@ -21,7 +22,29 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
+    def _login(self):
+        # MODE vuln trusts the unsigned "sessions" cookie, patched ignores it, open = /signedin always fails.
+        url = urlsplit(self.path)
+        entries = []
+        if MODE == "vuln":
+            for part in (self.headers.get("Cookie") or "").split(";"):
+                name, _, value = part.strip().partition("=")
+                if name == "sessions":
+                    entries = json.loads(unquote(value))
+        page = '<html><script src="/ui/v2/login/_next/static/chunks/main.js"></script>'
+        if url.path == "/ui/v2/login/signedin":
+            sid = parse_qs(url.query).get("sessionId", [""])[0]
+            if MODE == "open" or any(e["id"] == sid for e in entries):
+                page += r'<script>self.__next_f.push([1,"1:E{\"digest\":\"2854744128\"}"])</script>'
+        elif url.path == "/ui/v2/login/accounts":
+            page += "".join("<span>%s</span>" % e["loginName"] for e in entries)
+        else:
+            return self._send(404, "Not Found")
+        self._send(200, page + "</html>", "text/html")
+
     def do_GET(self):
+        if self.path.startswith("/ui/v2/login/"):
+            return self._login()
         raw = self.path.split("?", 1)[0]
         parts = unquote(raw).split("/")
         if len(parts) != 5 or parts[1:3] != ["scim", "v2"] or parts[4] != "Users":
