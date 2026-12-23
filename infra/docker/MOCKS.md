@@ -13885,11 +13885,6 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-download-from-files/CVE-2021-47940
 - wordpress-mstore-api/CVE-2021-47933
 
-## lot665-2026-mock
-- gsoap/CVE-2019-25355
-- labcollector/CVE-2019-25438
-- thesystem/CVE-2019-25441
-
 ## lot678-sqli-mock
 - netartmedia-php-scripts/netartmedia-scripts-login-sqli
 - uhotelbooking/CVE-2019-25530
@@ -21217,6 +21212,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## theserver-mock
 - theserver/CVE-2002-2389
+
+## thesystem-gsoap-labc-mock
+- gsoap/CVE-2019-25355
+- labcollector/CVE-2019-25438
+- thesystem/CVE-2019-25441
 
 ## thin-webserver-detect-mock
 - thin/thin-webserver-detect

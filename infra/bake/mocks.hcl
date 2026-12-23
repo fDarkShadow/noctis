@@ -2444,7 +2444,6 @@ group "default" {
     "lot608-2026-mock",
     "lot624-2026-mock",
     "lot654-multi-mock",
-    "lot665-2026-mock",
     "lot678-sqli-mock",
     "lot682-sqli-mock",
     "lotus-domino-0009-mock",
@@ -4399,6 +4398,7 @@ group "default" {
     "theia-mock",
     "themerex-lfi-lot616-mock",
     "theserver-mock",
+    "thesystem-gsoap-labc-mock",
     "thin-webserver-detect-mock",
     "thingino-mock",
     "thinglinks-mock",
@@ -27419,15 +27419,6 @@ target "lot654-multi-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
-target "lot665-2026-mock" {
-  name       = "lot665-2026-mock-${variant}"
-  matrix     = { variant = ["vuln", "patched"] }
-  context    = "../docker/lot665-2026-mock"
-  dockerfile = "Dockerfile.${variant}"
-  tags       = ["noctis/lot665-2026-mock:${variant}"]
-  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
-}
-
 target "lot678-sqli-mock" {
   name       = "lot678-sqli-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -44876,6 +44867,15 @@ target "theserver-mock" {
   context    = "../docker/theserver-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/theserver-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "thesystem-gsoap-labc-mock" {
+  name       = "thesystem-gsoap-labc-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/thesystem-gsoap-labc-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/thesystem-gsoap-labc-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
