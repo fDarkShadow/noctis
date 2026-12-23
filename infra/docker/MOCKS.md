@@ -2199,6 +2199,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## chromadb-mock
 - chromadb/CVE-2026-45829
 
+## chronoframe-mock
+- chronoframe/CVE-2026-111650
+
 ## churchcrm-39339-mock
 - churchcrm/CVE-2026-39339
 
@@ -11318,6 +11321,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ibsng-show-multistr-xss-mock
 - ibsng/ibsng-show-multistr-xss
 
+## icecms-111673-mock
+- icecms/CVE-2026-111673
+
 ## icecms-111686-mock
 - icecms/CVE-2026-111686
 
@@ -13795,6 +13801,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## mirth-connect-mock
 - mirth-connect/CVE-2023-43208
+
+## misaka-111644-mock
+- misaka-danmu-server/CVE-2026-111644
 
 ## misaka-danmu-server-mock
 - misaka-danmu-server/CVE-2026-111643
@@ -18760,6 +18769,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sgdynamo-mock
 - sgdynamo/CVE-2002-0375
 
+## sglang-111391-mock
+- sglang/CVE-2026-111391
+
 ## sglang-14890-mock
 - sglang/CVE-2026-14890
 
@@ -22300,6 +22312,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-tagninja-mock
 - wordpress-tagninja/wordpress-tagninja-profile-xss
+
+## wordpress-theme-my-login-mock
+- wordpress-theme-my-login/CVE-2026-89079
 
 ## wordpress-themes-lfi-198-mock
 - wordpress-armania-theme/CVE-2026-62092
