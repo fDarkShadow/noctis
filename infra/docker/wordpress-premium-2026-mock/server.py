@@ -3,7 +3,7 @@
 
 WPPREM_PRODUCT: malmo | mrseo | hitek | blocksy-pro | wcpf | idpay | ppv | perfmatters | nf-uploads | pearl | cleantalk | golo
 WPPREM_MODE:    vuln | patched
-WPPREM_VARIANT: "" | other (same paths, another product) | assets (no readme) | changelog (no readme)
+WPPREM_VARIANT: "" | bom (old cleantalk header) | other (same paths, another product) | assets (no readme) | changelog (no readme)
 WPPREM_PREFIX:  WordPress sub-directory, e.g. /wordpress
 """
 import os
@@ -62,7 +62,11 @@ def files():
         name, who = "Security Plugin, Firewall & Malware Scanner with Auto Removal", "glomberg, alexandergull, sergefcleantalk"
         if VARIANT == "other":
             name, who = "Another Security Plugin", "example"
-        readme = "=== %s ===\nContributors: %s\nStable tag: %s\n" % (name, who, VERSION)
+        bom = ""
+        if VARIANT == "bom":
+            # releases up to 2.160 ship a UTF-8 BOM, the oldest ones another author
+            bom, name, who = "\ufeff", "Security & Malware scan by CleanTalk", "shagimuratov"
+        readme = bom + "=== %s ===\nContributors: %s\nStable tag: %s\n" % (name, who, VERSION)
         return {"/wp-content/plugins/security-malware-firewall/readme.txt": readme}
     if PRODUCT == "golo":
         name = "Another Plugin" if VARIANT == "other" else "Golo Framework"
