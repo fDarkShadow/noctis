@@ -31,7 +31,8 @@ class Handler(BaseHTTPRequestHandler):
         if VARIANT == "other":
             self._send(200, "<html><head><title>SIP Login</title></head><body>phone gateway</body></html>")
         elif path == "/login":
-            self._send(200, '<!DOCTYPE html><html><head>\n    <title>SIP Login</title>\n</head><body>'
+            self._send(200, '<!DOCTYPE html><html><head>\n    <title>Inicio de sesi&oacute;n SIP</title>\n</head><body>'
+                       '<input id="password" name="password" type="password" value=""/>'
                        '<a href="https://github.com/Dan-in-CA/sip">Software</a> version: <b>5.2.16 (2026-05-01)</b></body></html>')
         elif path != "/clicj" or VARIANT == "noplugin":
             self.send_response(303)
