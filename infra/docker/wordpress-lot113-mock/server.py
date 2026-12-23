@@ -5,6 +5,7 @@ WPL_APP    cubewp | uam | none   (which plugin is installed)
 WPL_MODE   vuln | patched
 WPL_VER    version announced by the readme (default: per app and mode)
 WPL_PAGE   path of the page holding the CubeWP posts shortcode (default "/listing/"); empty = no such page
+WPL_LINK   "0" = pages carry no REST discovery link
 WPL_MEDIA  "0" = the site has no public media (User Access Manager)
 """
 import json
@@ -18,6 +19,7 @@ APP = os.environ.get("WPL_APP", "none")
 VULN = os.environ.get("WPL_MODE", "patched") == "vuln"
 PAGE = os.environ.get("WPL_PAGE", "/listing/")
 MEDIA = os.environ.get("WPL_MEDIA", "1") != "0"
+LINK = os.environ.get("WPL_LINK", "1") != "0"
 VERSIONS = {"cubewp": ("1.1.30", "1.1.31"), "uam": ("2.3.15", "2.3.16")}
 TITLES = {"cubewp": ("cubewp-framework", "CubeWP Framework"), "uam": ("user-access-manager", "User Access Manager")}
 NONCE = "5a1f0c9d7e"
@@ -42,7 +44,8 @@ class Handler(BaseHTTPRequestHandler):
 
     def _page(self, inner):
         site = self._site()
-        return (f'<!DOCTYPE html><html><head><link rel="https://api.w.org/" href="{site}/wp-json/" /></head>'
+        link = f'<link rel="https://api.w.org/" href="{site}/wp-json/" />' if LINK else ""
+        return (f'<!DOCTYPE html><html><head>{link}</head>'
                 f'<body><a href="/listing/">Listing</a> <a href="/sample-page/">Sample</a>{inner}</body></html>')
 
     def do_GET(self):
