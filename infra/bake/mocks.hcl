@@ -2684,6 +2684,7 @@ group "default" {
     "opencatalogue-mock",
     "openchamber-mock",
     "opencimetiere-mock",
+    "openclaw-feishu-mock",
     "opencode-mock",
     "opencode-studio-mock",
     "opendocman-mock",
@@ -28746,6 +28747,15 @@ target "opencimetiere-mock" {
   context    = "../docker/opencimetiere-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/opencimetiere-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "openclaw-feishu-mock" {
+  name       = "openclaw-feishu-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/openclaw-feishu-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/openclaw-feishu-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
