@@ -15718,6 +15718,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## nitter-mock
 - nitter/CVE-2026-56285
 
+## nivocart-mock
+- nivocart/CVE-2026-111277
+
 ## nntp-detect-mock
 - nntp/nntp-detect
 
@@ -16259,6 +16262,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## opennetadmin-log-poison-mock
 - opennetadmin/opennetadmin-add-module-log-code-execution
+
+## opennms-111235-mock
+- opennms/CVE-2026-111235
 
 ## opennms-89054-mock
 - opennms/CVE-2026-89054
