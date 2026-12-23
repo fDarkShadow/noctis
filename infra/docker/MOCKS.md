@@ -6845,6 +6845,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - moinmoin/moinmoin-1-9-3-multiple
 - moodle/CVE-2009-1171
 - moodle/moodle-1-9-8-multiple
+- nerves-hub/CVE-2026-119446
 - openfire/openfire-3-10-2-multiple
 - openfire/openfire-3-6-0a-multiple
 - openfire/openfire-3-6-2-multiple
@@ -6857,6 +6858,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - punbb/profile-xss-version
 - punbb/url-quote-xss-version
 - qanything/CVE-2026-85671
+- sap-netweaver/CVE-2026-89103
 - siyuan/CVE-2026-126266
 - smf/CVE-2008-6741
 - smf/CVE-2008-6971
@@ -6891,6 +6893,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - spip/CVE-2023-52322
 - spip/CVE-2024-23659
 - tinywebgallery/tinywebgallery-1-8-2-xss
+- tomee/CVE-2026-111244
+- tomee/CVE-2026-111256
+- tomee/CVE-2026-111264
 - wordpress-advanced-posts-listing/CVE-2026-39796
 - wordpress-agora-theme/CVE-2026-65578
 - wordpress-agricola-theme/CVE-2026-65579
