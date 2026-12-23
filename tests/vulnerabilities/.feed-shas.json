@@ -1973,6 +1973,8 @@
   "dlink-dcs/CVE-2020-25078.yaml": "56b3ddf50907e9c71063a1039de409f1b657634c76a1b4f7a5ea1c68c4086fcc",
   "dlink-dcs/dlink-dcs-detect.yaml": "20830fbbdd167d5434aa159530ed657112613b810c650aeaf1eec97f61611fc2",
   "dlink-dcs/dlink-dcs-getconfig-auth-bypass.yaml": "530a49d2c902ddadda616b73a9814528db03a0835263dd2420f366eca2c4d076",
+  "dlink-dir/CVE-2026-151066.yaml": "1bb9ec76c861e9d57289a4c2aa0e402f7ce5f4166e0723563175c4a51c69602b",
+  "dlink-dir/CVE-2026-151073.yaml": "410c972c18fee6af7e480fc00a44eceb555ca96021c63a0481497e0b7fc7e5aa",
   "dlink-dir/CVE-2026-42373.yaml": "23e1f990d0b98d705804ea3d2272ffa9f491c58675d0ff6199301d4ec01d8eab",
   "dlink-dir/CVE-2026-42374.yaml": "9d7a05ea230868b30bc484f3a1d2136cdbeecda5a633820e3156f8992e2c2e55",
   "dlink-dir/CVE-2026-42375.yaml": "fbdda9b7efc530c9ddbcab9709ec63cfd4a713dccdecf0374a5383bbc92118ba",
