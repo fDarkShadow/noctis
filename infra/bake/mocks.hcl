@@ -109,6 +109,7 @@ group "default" {
     "aihs-mock",
     "aio-sandbox-mock",
     "aiocp-mock",
+    "aiopmsd-mock",
     "aircontrol-mock",
     "airflow-13927-mock",
     "airleader-mock",
@@ -1272,6 +1273,7 @@ group "default" {
     "emc-networker-detect-mock",
     "emo-realty-manager-mock",
     "emule-mock",
+    "endonesia-mod-mock",
     "energine-mock",
     "enet-smart-home-mock",
     "enigma2-mock",
@@ -2632,6 +2634,7 @@ group "default" {
     "metinfo-mock",
     "metis-wic-mock",
     "metz-ewio2-mock",
+    "mgb-guestbook-mock",
     "micollab-mock",
     "microasp-portal-mock",
     "microfocus-filr-admin-detect-mock",
@@ -3084,6 +3087,7 @@ group "default" {
     "open-audit-list-xss-mock",
     "open-event-server-mock",
     "open-ftpd-mock",
+    "open-ises-mock",
     "open-realty-mock",
     "open-web-analytics-mock",
     "open-xchange-app-suite-detect-mock",
@@ -6557,6 +6561,15 @@ target "aiocp-mock" {
   context    = "../docker/aiocp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/aiocp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "aiopmsd-mock" {
+  name       = "aiopmsd-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/aiopmsd-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/aiopmsd-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -16959,6 +16972,15 @@ target "emule-mock" {
   context    = "../docker/emule-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/emule-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "endonesia-mod-mock" {
+  name       = "endonesia-mod-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/endonesia-mod-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/endonesia-mod-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -29115,6 +29137,15 @@ target "metz-ewio2-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "mgb-guestbook-mock" {
+  name       = "mgb-guestbook-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mgb-guestbook-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mgb-guestbook-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "micollab-mock" {
   name       = "micollab-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -33144,6 +33175,15 @@ target "open-ftpd-mock" {
   context    = "../docker/open-ftpd-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/open-ftpd-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "open-ises-mock" {
+  name       = "open-ises-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/open-ises-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/open-ises-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

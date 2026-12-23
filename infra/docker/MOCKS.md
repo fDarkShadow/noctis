@@ -340,6 +340,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## aiocp-mock
 - aiocp/CVE-2009-4747
 
+## aiopmsd-mock
+- aiopmsd/CVE-2018-25413
+- aiopmsd/CVE-2018-25414
+
 ## aircontrol-mock
 - ubiquiti-aircontrol/CVE-2020-37052
 
@@ -4517,6 +4521,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## emule-mock
 - emule/CVE-2004-1892
+
+## endonesia-mod-mock
+- endonesia-portal/CVE-2018-25405
 
 ## energine-mock
 - energine/CVE-2010-4185
@@ -14467,6 +14474,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## metz-ewio2-mock
 - metz-ewio2/CVE-2026-113473
 
+## mgb-guestbook-mock
+- mgb-guestbook/CVE-2018-25411
+
 ## micollab-mock
 - micollab/CVE-2024-41713
 
@@ -17021,6 +17031,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## open-ftpd-mock
 - open-ftpd/CVE-2010-2620
 - open-ftpd/open-ftpd-retr-traversal
+
+## open-ises-mock
+- open-ises/CVE-2018-25408
 
 ## open-realty-mock
 - open-realty/open-realty-select-users-template-lfi
