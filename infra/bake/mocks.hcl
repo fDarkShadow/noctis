@@ -311,6 +311,7 @@ group "default" {
     "awstats-totals-mock",
     "axdcms-mock",
     "axigen-3459-mock",
+    "axigen-webadmin-mock",
     "axis-camera-8256-mock",
     "axis-camera-mock",
     "axis-commerce-search-xss-mock",
@@ -642,6 +643,7 @@ group "default" {
     "cmsms-2784-mock",
     "cmsms-printing-lfi-mock",
     "cmsqlite-mock",
+    "cmssw-ecal-conddb-mock",
     "cobalt-qube-webmail-mock",
     "cobalt-raq-cgiwrap-mock",
     "cobalt-raq-mock",
@@ -2021,6 +2023,7 @@ group "default" {
     "ldap-null-base-mock",
     "lead-capture-0932-mock",
     "leaguemanager-mock",
+    "leemons-mock",
     "lerobot-mock",
     "lexmark-fingerd-detect-mock",
     "lexmark-mock",
@@ -2223,6 +2226,7 @@ group "default" {
     "mcafee-mycio-detect-mock",
     "mcafee-mycio-mock",
     "mcp-atlassian-mock",
+    "mcp-memory-service-mock",
     "mcshoutbox-mock",
     "mdaemon-detect-mock",
     "mdns-udp-detect-mock",
@@ -2626,6 +2630,7 @@ group "default" {
     "nuuo-nvrmini2-5674-mock",
     "nuuo-nvrmini2-css-parser-mock",
     "nuuo-nvrmini2-mock",
+    "nvidia-dynamo-mock",
     "obby-service-detect-mock",
     "obm-mock",
     "obot-token-request-mock",
@@ -7555,6 +7560,15 @@ target "axigen-3459-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "axigen-webadmin-mock" {
+  name       = "axigen-webadmin-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/axigen-webadmin-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/axigen-webadmin-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "axis-camera-8256-mock" {
   name       = "axis-camera-8256-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -10511,6 +10525,15 @@ target "cmsqlite-mock" {
   context    = "../docker/cmsqlite-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cmsqlite-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cmssw-ecal-conddb-mock" {
+  name       = "cmssw-ecal-conddb-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cmssw-ecal-conddb-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cmssw-ecal-conddb-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -22831,6 +22854,15 @@ target "leaguemanager-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "leemons-mock" {
+  name       = "leemons-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/leemons-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/leemons-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "lerobot-mock" {
   name       = "lerobot-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -24636,6 +24668,15 @@ target "mcp-atlassian-mock" {
   context    = "../docker/mcp-atlassian-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mcp-atlassian-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mcp-memory-service-mock" {
+  name       = "mcp-memory-service-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mcp-memory-service-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mcp-memory-service-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -28227,6 +28268,15 @@ target "nuuo-nvrmini2-mock" {
   context    = "../docker/nuuo-nvrmini2-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/nuuo-nvrmini2-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "nvidia-dynamo-mock" {
+  name       = "nvidia-dynamo-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/nvidia-dynamo-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/nvidia-dynamo-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
