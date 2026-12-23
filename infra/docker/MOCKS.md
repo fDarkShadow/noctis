@@ -22125,6 +22125,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-lot416-mock
 - wordpress-headless-sso/CVE-2026-28149
 - wordpress-miniorange-oauth-client/CVE-2026-28008
+- wordpress-mstore-api/CVE-2026-13447
 - wordpress-mstore-api/CVE-2026-27543
 
 ## wp-lot61-mock
