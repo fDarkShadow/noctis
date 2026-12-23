@@ -5316,6 +5316,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## graphite-mock
 - graphite/CVE-2013-5093
 
+## grav-clockwork-mock
+- grav/CVE-2026-117604
+
 ## grav-form-mock
 - grav/CVE-2026-42845
 
@@ -13592,6 +13595,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## megapolis-8381-mock
 - megapolis-portal/CVE-2014-8381
 
+## memberfindme-mock
+- wordpress-memberfindme/CVE-2026-112355
+
 ## memcached-mock
 - general/memcached-udp-exposed
 
@@ -17883,6 +17889,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## pulse-secure-mock
 - pulse-secure/CVE-2019-11510
+
+## pumukit-version-mock
+- pumukit/CVE-2026-4337
 
 ## punbb-install-xss-mock
 - punbb/install-xss-version

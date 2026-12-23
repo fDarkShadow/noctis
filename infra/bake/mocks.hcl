@@ -1524,6 +1524,7 @@ group "default" {
     "grandstream-telnet-mock",
     "grandstream-web-mock",
     "graphite-mock",
+    "grav-clockwork-mock",
     "grav-form-mock",
     "grav-webconfig-mock",
     "gravitlauncher-mock",
@@ -2428,6 +2429,7 @@ group "default" {
     "megafilemanager-cimages-traversal-mock",
     "megaparse-mock",
     "megapolis-8381-mock",
+    "memberfindme-mock",
     "memcached-mock",
     "memcached-tcp-mock",
     "memphis-mdocs-traversal-mock",
@@ -3446,6 +3448,7 @@ group "default" {
     "ptzoptics-mock",
     "pulse-cms-mock",
     "pulse-secure-mock",
+    "pumukit-version-mock",
     "punbb-install-xss-mock",
     "puppet-enterprise-detect-mock",
     "pvr-media-reviews-mock",
@@ -18834,6 +18837,15 @@ target "graphite-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "grav-clockwork-mock" {
+  name       = "grav-clockwork-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/grav-clockwork-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/grav-clockwork-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "grav-form-mock" {
   name       = "grav-form-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -26909,6 +26921,15 @@ target "megapolis-8381-mock" {
   context    = "../docker/megapolis-8381-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/megapolis-8381-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "memberfindme-mock" {
+  name       = "memberfindme-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/memberfindme-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/memberfindme-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -36001,6 +36022,15 @@ target "pulse-secure-mock" {
   context    = "../docker/pulse-secure-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/pulse-secure-mock:${variant}"]
+}
+
+target "pumukit-version-mock" {
+  name       = "pumukit-version-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pumukit-version-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pumukit-version-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "punbb-install-xss-mock" {
