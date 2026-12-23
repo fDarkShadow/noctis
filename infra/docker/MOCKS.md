@@ -19052,6 +19052,17 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-5151-mock
 - wordpress/CVE-2015-5151
 
+## wordpress-57624-57625-57679-mock
+- wordpress-admin-site-enhancements-pro/CVE-2026-57625
+- wordpress-blocksy-companion-pro/CVE-2026-57624
+- wordpress-geekybot/CVE-2026-57679
+
+## wordpress-57677-mock
+- wordpress-novalnet-payment-gateway/CVE-2026-57677
+
+## wordpress-57683-mock
+- wordpress-wp-fast-total-search/CVE-2026-57683
+
 ## wordpress-6858-mock
 - wordpress-transbank-webpay/CVE-2026-6858
 
