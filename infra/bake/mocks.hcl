@@ -1248,6 +1248,7 @@ group "default" {
     "epractize-showimg-mock",
     "eprolo-mock",
     "epson-printer-detection-mock",
+    "equinox-console-mock",
     "erlang-inets-mock",
     "erlang-otp-ssh-mock",
     "erp-daily-ashx-mock",
@@ -3020,6 +3021,7 @@ group "default" {
     "openchamber-mock",
     "opencimetiere-mock",
     "openclaw-feishu-mock",
+    "opencms-cmis-mock",
     "opencode-mock",
     "opencode-studio-mock",
     "opendj-jmx-mock",
@@ -5039,6 +5041,7 @@ group "default" {
     "wp-2026-lot381-mock",
     "wp-2026-lot466-mock",
     "wp-2click-xing-url-xss-mock",
+    "wp-adivaha-mock",
     "wp-adrotate-mock",
     "wp-aimogen-pro-mock",
     "wp-all-in-one-event-calendar-1835-mock",
@@ -5186,6 +5189,7 @@ group "default" {
     "wp-safe-search-4518-mock",
     "wp-saveto-wishlist-mock",
     "wp-sendpress-2026-mock",
+    "wp-seotheme-mock",
     "wp-shop-styling-mock",
     "wp-sicaptcha-5190-mock",
     "wp-signup-signin-mock",
@@ -16589,6 +16593,15 @@ target "epson-printer-detection-mock" {
   context    = "../docker/epson-printer-detection-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/epson-printer-detection-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "equinox-console-mock" {
+  name       = "equinox-console-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/equinox-console-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/equinox-console-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -32416,6 +32429,15 @@ target "openclaw-feishu-mock" {
   context    = "../docker/openclaw-feishu-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/openclaw-feishu-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "opencms-cmis-mock" {
+  name       = "opencms-cmis-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/opencms-cmis-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/opencms-cmis-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -50480,6 +50502,15 @@ target "wp-2click-xing-url-xss-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wp-adivaha-mock" {
+  name       = "wp-adivaha-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-adivaha-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-adivaha-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wp-adrotate-mock" {
   name       = "wp-adrotate-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -51800,6 +51831,15 @@ target "wp-sendpress-2026-mock" {
   context    = "../docker/wp-sendpress-2026-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-sendpress-2026-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-seotheme-mock" {
+  name       = "wp-seotheme-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-seotheme-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-seotheme-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

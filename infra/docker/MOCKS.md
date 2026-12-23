@@ -4445,6 +4445,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## epson-printer-detection-mock
 - epson-printer/epson-printer-detection
 
+## equinox-console-mock
+- eclipse-equinox/CVE-2023-54342
+- eclipse-equinox/CVE-2023-54344
+
 ## erlang-inets-mock
 - erlang-inets/CVE-2026-66835
 - erlang-inets/CVE-2026-73270
@@ -16773,6 +16777,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## openclaw-feishu-mock
 - openclaw/CVE-2026-32974
 
+## opencms-cmis-mock
+- opencms/CVE-2023-42344
+
 ## opencode-mock
 - opencode/CVE-2026-22812
 
@@ -23378,6 +23385,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-2click-xing-url-xss-mock
 - wordpress-2click-socialmedia-buttons/2click-socialmedia-buttons-xing-url-xss
 
+## wp-adivaha-mock
+- wordpress-adivaha/CVE-2023-54359
+
 ## wp-adrotate-mock
 - wordpress/CVE-2014-1854
 
@@ -23923,6 +23933,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-sendpress-2026-mock
 - wordpress-sendpress/CVE-2026-92988
 - wordpress-sendpress/CVE-2026-93855
+
+## wp-seotheme-mock
+- wordpress-seotheme/CVE-2023-54352
 
 ## wp-shop-styling-mock
 - wordpress/CVE-2013-0724
