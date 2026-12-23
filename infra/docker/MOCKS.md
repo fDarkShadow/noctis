@@ -3778,6 +3778,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## editwrx-download-injection-mock
 - editwrx/editwrx-wrx-cgi-download-command-injection
 
+## edrys-mock
+- edrys/CVE-2026-155018
+
 ## edutrac-mock
 - edutrac/CVE-2013-7097
 
@@ -13037,6 +13040,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## monkey-httpd-mock
 - monkey-httpd/CVE-2003-0218
 
+## monoscope-mock
+- monoscope/CVE-2026-154827
+
 ## monsta-ftp-openfolder-xss-mock
 - monsta-ftp/monsta-ftp-openfolder-xss
 
@@ -16936,6 +16942,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## rabbitwiki-title-xss-mock
 - rabbitwiki/rabbitwiki-title-xss
+
+## racktables-mock
+- racktables/CVE-2026-74910
 
 ## radar-terminal-mock
 - radar/CVE-2026-82026
