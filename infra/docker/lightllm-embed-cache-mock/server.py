@@ -5,8 +5,9 @@ vuln: the frames a LightLLM 1.2.0 cache server exchanges with rpyc 5.3.1, its pi
 (RPYC_MAJOR=6 for the rpyc 6 framing): GETROOT, CALLATTR alloc, pickle
 request, exception). The pickle is never loaded: the two factors are read from it and the
 ValueError the real server would raise is emulated.
-patched: the fixed build listens on 127.0.0.1 only, so the connection is closed at once.
+patched: the service no longer answers from the network, so the connection is closed at once.
 other: an RPyC server with another root service.
+LIGHTLLM_SERVICE=visual: the visual_only service (CVE-2026-103395), method remote_infer_images.
 """
 import os
 import re
@@ -16,7 +17,10 @@ import struct
 MODE = os.environ.get("LIGHTLLM_MODE", "patched")
 V5 = os.environ.get("RPYC_MAJOR", "5") == "5"
 PORT = int(os.environ.get("LIGHTLLM_PORT", "80"))
+VISUAL = os.environ.get("LIGHTLLM_SERVICE") == "visual"
+METHOD = b"remote_infer_images" if VISUAL else b"alloc"
 NAME = (b"rpyc.core.service.SlaveService" if MODE == "other"
+        else b"lightllm.server.visualserver.visual_only_manager.VisualOnlyManager" if VISUAL
         else b"lightllm.server.embed_cache.manager.CacheServer")
 
 
@@ -57,7 +61,7 @@ class Handler(socketserver.StreamRequestHandler):
         id_pack = b"\x12" + text(NAME) + number(94000000000001) + number(140000000000001)
         self.send(head(2, 0) + b"\x11\x54" + id_pack)
         call = self.frame()
-        if not call.startswith(head(1, 1) + b"\x11\x58") or b"alloc" not in call:
+        if not call.startswith(head(1, 1) + b"\x11\x58") or METHOD not in call:
             return
         # HANDLE_PICKLE on the caller's object
         self.send(head(1, 0) + b"\x11\x5e\x11\x52\x11\x11\x53" + id_pack + b"\x11\x51\x50")
