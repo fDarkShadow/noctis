@@ -6335,6 +6335,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-bookingpress-pro/CVE-2026-6960
 - wordpress-bricksforge/CVE-2026-85097
 - wordpress-drag-and-drop-elementor/CVE-2026-124218
+- wordpress-events-made-easy/CVE-2026-152858
 - wordpress-geodirectory/CVE-2026-84813
 - wordpress-marcell/CVE-2026-62001
 - wordpress-miniorange-otp-verification/CVE-2026-85984
@@ -6350,6 +6351,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-stats-manager/CVE-2026-96267
 - wordpress-wpml/CVE-2026-76877
 - wordpress-yith-request-a-quote/CVE-2026-84238
+- wordpress-yith-woocommerce-subscription/CVE-2026-132205
 - zitadel/CVE-2026-105211
 - zitadel/CVE-2026-119128
 
@@ -20919,6 +20921,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-jobsearch-54186-mock
 - wordpress-wp-jobsearch/CVE-2026-54186
+
+## wp-joomla-lot276-mock
+- joomla-regularlabs-library/CVE-2026-149344
+- wordpress-sonaar-mp3-audio-player/CVE-2026-147781
+- wordpress-vikappointments/CVE-2026-152857
 
 ## wp-jsrestaurant-mock
 - wordpress/js-restaurant-restuarant-id-sqli
