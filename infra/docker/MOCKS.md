@@ -2150,6 +2150,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## chatwoot-mock
 - chatwoot/CVE-2026-63765
 
+## checkcle-112292-mock
+- checkcle/CVE-2026-112292
+
 ## checkpoint-cpm-mock
 - checkpoint/CVE-2026-18574
 - checkpoint/CVE-2026-93616
@@ -7140,6 +7143,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - aja-helo-plus/CVE-2026-47097
 - ansible-automation-platform/CVE-2026-84474
 - anticsrf/CVE-2026-131914
+- apache-answer/CVE-2026-76994
 - apache-jspwiki/CVE-2018-20242
 - apache-jspwiki/CVE-2021-40369
 - apache-jspwiki/CVE-2021-44140
@@ -20858,6 +20862,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## vanna-mock
 - vanna/CVE-2026-65702
+
+## vanus-111999-mock
+- vanus/CVE-2026-111999
 
 ## vbexperience-sortorder-xss-mock
 - vbulletin/vbexperience-sortorder-xss
