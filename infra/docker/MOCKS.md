@@ -4120,6 +4120,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## f5-tts-mock
 - f5-tts/CVE-2026-43624
 
+## fab-manager-mock
+- fab-manager/CVE-2026-146752
+
 ## fabric-composer-mock
 - aruba-fabric-composer/CVE-2026-95750
 
@@ -4899,6 +4902,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - guardian-language-system/CVE-2026-34099
 - guardian-language-system/CVE-2026-34106
 - guardian-language-system/CVE-2026-34107
+
+## guppy-2026-mock
+- guppy/CVE-2026-146750
+- guppy/CVE-2026-146751
 
 ## guppy-2853-mock
 - guppy/CVE-2005-2853
