@@ -1203,6 +1203,7 @@ group "default" {
     "ecoder-edit-mode-xss-mock",
     "edgecore-es3526xa-detect-mock",
     "edgecore-es3526xa-mock",
+    "edimax-ew7438rpn-wizard-mock",
     "edimax-function-script-mock",
     "edimax-router-mock",
     "edirectory-dhost-detect-mock",
@@ -1829,6 +1830,7 @@ group "default" {
     "ident-bot-4207-mock",
     "ident-service-mock",
     "idocview-54402-mock",
+    "idocview-mock",
     "idoit-lang-mock",
     "idurar-mock",
     "ifm-filemanager-mock",
@@ -2015,6 +2017,7 @@ group "default" {
     "jgs-portal-mock",
     "jhttpd-traversal-mock",
     "jibble-web-server-mock",
+    "jielink-mock",
     "jimureport-mock",
     "jira-8442-mock",
     "jira-mock",
@@ -2073,6 +2076,7 @@ group "default" {
     "joomla-gallery-wd-theme-id-sqli-mock",
     "joomla-gigcal-mock",
     "joomla-googlemaps-mock",
+    "joomla-hdwplayer-mock",
     "joomla-icagenda-mock",
     "joomla-ignitegallery-sqli-mock",
     "joomla-informations-sqli-mock",
@@ -2352,6 +2356,7 @@ group "default" {
     "litespeed-2333-mock",
     "littlephpgallery-mock",
     "live555-http-detect-mock",
+    "livebos-mock",
     "livelycart-mock",
     "livewire-mock",
     "livezilla-4276-mock",
@@ -2911,6 +2916,7 @@ group "default" {
     "nginx-ui-setup-mock",
     "nginx-ui-version-mock",
     "nginxpulse-mock",
+    "nginxwebui-mock",
     "ni-grpc-device-mock",
     "niagara-fox-detect-mock",
     "ninja-forms-1239-mock",
@@ -2987,6 +2993,7 @@ group "default" {
     "nuuo-nvrmini2-mock",
     "nuxt-devtools-mock",
     "nuxt-island-mock",
+    "nuxt-vitenode-mock",
     "nvidia-dynamo-mock",
     "oauth2-proxy-mock",
     "obby-service-detect-mock",
@@ -4492,6 +4499,7 @@ group "default" {
     "typo3-scripts-download-mock",
     "typo3-translations-mock",
     "tz-portfolio-mock",
+    "u8c-h3c-augmented-mock",
     "uaepd-mock",
     "ubiquiti-airos-mock",
     "ubiquiti-unifi-video-default-mock",
@@ -4705,6 +4713,7 @@ group "default" {
     "webedition-detect-mock",
     "webedition-mock",
     "webedition-openbrowser-xss-mock",
+    "weberp-backup-mock",
     "weberp-pathprefix-lfi-mock",
     "weberp-xss-mock",
     "weberpmesv2-api-mock",
@@ -16262,6 +16271,15 @@ target "edgecore-es3526xa-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "edimax-ew7438rpn-wizard-mock" {
+  name       = "edimax-ew7438rpn-wizard-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/edimax-ew7438rpn-wizard-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/edimax-ew7438rpn-wizard-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "edimax-function-script-mock" {
   name       = "edimax-function-script-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -21859,6 +21877,15 @@ target "idocview-54402-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "idocview-mock" {
+  name       = "idocview-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/idocview-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/idocview-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "idoit-lang-mock" {
   name       = "idoit-lang-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -23512,6 +23539,15 @@ target "jibble-web-server-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "jielink-mock" {
+  name       = "jielink-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/jielink-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/jielink-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "jimureport-mock" {
   name       = "jimureport-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -24029,6 +24065,15 @@ target "joomla-googlemaps-mock" {
   context    = "../docker/joomla-googlemaps-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/joomla-googlemaps-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "joomla-hdwplayer-mock" {
+  name       = "joomla-hdwplayer-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-hdwplayer-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-hdwplayer-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -26522,6 +26567,15 @@ target "live555-http-detect-mock" {
   context    = "../docker/live555-http-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/live555-http-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "livebos-mock" {
+  name       = "livebos-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/livebos-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/livebos-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -31517,6 +31571,15 @@ target "nginxpulse-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "nginxwebui-mock" {
+  name       = "nginxwebui-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/nginxwebui-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/nginxwebui-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "ni-grpc-device-mock" {
   name       = "ni-grpc-device-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -32192,6 +32255,15 @@ target "nuxt-island-mock" {
   context    = "../docker/nuxt-island-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/nuxt-island-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "nuxt-vitenode-mock" {
+  name       = "nuxt-vitenode-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/nuxt-vitenode-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/nuxt-vitenode-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -45641,6 +45713,15 @@ target "tz-portfolio-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "u8c-h3c-augmented-mock" {
+  name       = "u8c-h3c-augmented-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/u8c-h3c-augmented-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/u8c-h3c-augmented-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "uaepd-mock" {
   name       = "uaepd-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -47545,6 +47626,15 @@ target "webedition-openbrowser-xss-mock" {
   context    = "../docker/webedition-openbrowser-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/webedition-openbrowser-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "weberp-backup-mock" {
+  name       = "weberp-backup-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/weberp-backup-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/weberp-backup-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

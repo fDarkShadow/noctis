@@ -4304,6 +4304,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## edgecore-es3526xa-mock
 - edgecore/edgecore-es3526xa-default-credentials
 
+## edimax-ew7438rpn-wizard-mock
+- edimax/CVE-2020-37150
+
 ## edimax-function-script-mock
 - edimax/edimax-function-script-exposure
 
@@ -11377,6 +11380,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress/CVE-2019-20041
 - wordpress/CVE-2019-20042
 - wordpress/CVE-2019-20043
+- wordpress/CVE-2019-25296
 - wordpress/CVE-2019-8942
 - wordpress/CVE-2019-8943
 - wordpress/CVE-2019-9787
@@ -11860,6 +11864,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## idocview-54402-mock
 - idocview/CVE-2023-54402
+
+## idocview-mock
+- idocview/CVE-2023-54422
 
 ## idoit-lang-mock
 - idoit/idoit-lang-lfi
@@ -12442,6 +12449,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## jibble-web-server-mock
 - jibble-web-server/jibble-web-server-1-0
 
+## jielink-mock
+- jielink/CVE-2023-54424
+
 ## jimureport-mock
 - jimureport/CVE-2026-58375
 - jimureport/CVE-2026-75479
@@ -12619,6 +12629,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## joomla-googlemaps-mock
 - joomla/CVE-2013-7433
+
+## joomla-hdwplayer-mock
+- joomla-hdwplayer/CVE-2020-37218
 
 ## joomla-icagenda-mock
 - joomla-icagenda/CVE-2026-67365
@@ -13492,6 +13505,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## live555-http-detect-mock
 - live555/live555-http-detect
+
+## livebos-mock
+- livebos/CVE-2023-54420
 
 ## livelycart-mock
 - livelycart/CVE-2015-5148
@@ -16412,6 +16428,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## nginxpulse-mock
 - nginxpulse/CVE-2026-129171
 
+## nginxwebui-mock
+- nginxwebui/CVE-2023-54419
+
 ## ni-grpc-device-mock
 - ni-grpc-device/CVE-2026-9142
 
@@ -16681,6 +16700,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## nuxt-island-mock
 - nuxt/CVE-2026-71321
+
+## nuxt-vitenode-mock
+- nuxt/CVE-2023-54417
 
 ## nvidia-dynamo-mock
 - nvidia-dynamo/CVE-2026-67467
@@ -21472,6 +21494,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - joomla-tz-portfolio-plus/CVE-2026-146805
 - joomla-tz-portfolio/CVE-2026-146801
 
+## u8c-h3c-augmented-mock
+- h3c-cas/CVE-2023-54405
+- wordpress-augmented-reality/CVE-2023-54350
+- yonyou-u8-cloud/CVE-2023-54398
+
 ## uaepd-mock
 - uaepd-shopping-cart/CVE-2014-1618
 
@@ -22140,6 +22167,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## webedition-openbrowser-xss-mock
 - webedition/openbrowser-xss
+
+## weberp-backup-mock
+- weberp/CVE-2020-37082
 
 ## weberp-pathprefix-lfi-mock
 - weberp/weberp-pathprefix-lfi
