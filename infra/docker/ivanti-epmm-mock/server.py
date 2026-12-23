@@ -5,6 +5,10 @@ from mocklib import serve
 
 VULN_MODE = os.environ.get("EPMM_MODE", "patched") == "vuln"
 
+# Release announced by the login page: EPMM_VERSION, else 12.5.0.0 (vuln) / 12.6.1.1 (patched)
+VERSION = os.environ.get("EPMM_VERSION", "12.5.0.0" if VULN_MODE else "12.6.1.1")
+
+
 class Handler(BaseHTTPRequestHandler):
     def log_message(self, *args): pass
 
@@ -26,6 +30,9 @@ class Handler(BaseHTTPRequestHandler):
                 self._send(200, data)
             else:
                 self._send(401, json.dumps({"error": "Unauthorized", "message": "Authentication required"}))
+        elif self.path == "/mifs/user/login.jsp":
+            self._send(200, '<html><head><link rel="stylesheet" href="/mifs/css/ui.login.css?%s" />'
+                            '</head><body><form></form></body></html>' % VERSION, "text/html")
         else:
             self._send(404, json.dumps({"error": "Not found"}))
 
