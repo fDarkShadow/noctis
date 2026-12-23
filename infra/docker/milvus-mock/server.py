@@ -4,6 +4,7 @@
 MILVUS_MODE:
   vuln         2.6.9, /api/v1 answers without credentials
   vuln_closed  2.6.9, /api/v1 refused by a front proxy (version-only finding)
+  component    2.6.9 data/query node: metrics but no REST API
   patched      2.6.10, /api/v1 requires authentication
   patched_open 2.6.10 with authorization off (/api/v1 still answers)
 """
@@ -34,13 +35,13 @@ class Handler(BaseHTTPRequestHandler):
         return self.rfile.read(int(self.headers.get("Content-Length", "0"))).decode("latin-1")
 
     def do_GET(self):
-        version = "2.6.9" if MODE.startswith("vuln") else "2.6.10"
+        version = "2.6.9" if MODE.startswith("vuln") or MODE == "component" else "2.6.10"
         if self.path == "/metrics":
             self._send(200, '# TYPE milvus_build_info gauge\nmilvus_build_info{built="Thu Jan 15 09:14:45 UTC 2026",'
                        'git_commit="a97d91c",version="%s"} 1\n' % version, "text/plain; version=0.0.4")
         elif self.path == "/api/v1/health" and MODE in ("vuln", "patched_open"):
             self._send(200, '{"status":"ok"}', "application/json")
-        elif self.path.startswith("/api/v1/"):
+        elif self.path.startswith("/api/v1/") and MODE != "component":
             self._send(401, '{"code":1800,"message":"user hasn\'t authenticated"}', "application/json")
         else:
             self._send(404, "404 page not found", "text/plain")
