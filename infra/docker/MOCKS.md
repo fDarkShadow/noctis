@@ -1047,6 +1047,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## axis2-mock
 - axis2/CVE-2010-0219
 
+## axis2-version-mock
+- axis2/CVE-2026-66713
+
 ## axis2-web-services-detect-mock
 - axis2/axis2-web-services-detect
 
@@ -5234,6 +5237,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## hisilicon-telnet-mock
 - hisilicon-encoder/CVE-2020-24218
+
+## hive-saml-mock
+- apache-hive/CVE-2026-53561
 
 ## hnap-detect-mock
 - hnap/hnap-detect
