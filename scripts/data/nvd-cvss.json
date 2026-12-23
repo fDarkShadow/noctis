@@ -1,5 +1,8 @@
 {
   "CVE-2013-3783": {"primary":[],"secondary":[]},
+  "CVE-2026-16232": {"primary":[9.8],"secondary":[]},
+  "CVE-2026-93616": {"primary":[],"secondary":[9.8]},
+  "CVE-2026-14282": {"primary":[],"secondary":[9.8]},
   "CVE-2013-5860": {"primary":[],"secondary":[]},
   "CVE-2014-2494": {"primary":[],"secondary":[]},
   "CVE-2015-0411": {"primary":[],"secondary":[]},

@@ -1861,6 +1861,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## chatwoot-mock
 - chatwoot/CVE-2026-63765
 
+## checkpoint-cpm-mock
+- checkpoint/CVE-2026-93616
+
+## checkpoint-cpmi-mock
+- checkpoint/CVE-2026-16232
+
 ## checkpoint-fw1-detect-mock
 - checkpoint/checkpoint-fw1-secureremote-detect
 
@@ -8945,6 +8951,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-give/CVE-2023-51415
 - wordpress-give/CVE-2024-5932
 - wordpress-give/CVE-2024-8353
+- wordpress-godam/CVE-2026-14282
 - wordpress-google-analyticator/CVE-2015-4697
 - wordpress-google-analyticator/CVE-2022-3425
 - wordpress-google-document-embedder/CVE-2016-10880
@@ -10322,6 +10329,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## impresspages-mock
 - impresspages/CVE-2011-4932
 
+## improveseo-mock
+- wordpress-improveseo/CVE-2026-16618
+
 ## includer-mock
 - includer/CVE-2005-0689
 
@@ -11270,6 +11280,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## koschtit-mock
 - koschtit/CVE-2009-1510
+
+## krayin-mock
+- krayin-crm/CVE-2026-41452
 
 ## kronos-telnet-mock
 - kronos/kronos-4500-telnet-default-credentials
@@ -14416,6 +14429,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## openemr-4453-mock
 - openemr/CVE-2015-4453
 
+## openemr-67611-mock
+- openemr/CVE-2026-67611
+
 ## openemr-mock
 - openemr/CVE-2018-1000020
 
@@ -16251,6 +16267,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## robots-txt-mock
 - general/robots-txt-exposed
+
+## rocketchat-mock
+- rocket-chat/CVE-2026-56845
 
 ## rockmongo-default-credentials-mock
 - rockmongo/rockmongo-default-credentials
