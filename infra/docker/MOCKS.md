@@ -1675,6 +1675,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - bugzilla/CVE-2012-4747
 - bugzilla/CVE-2013-0785
 
+## bulk-editor-mock
+- wordpress-bulk-editor/CVE-2026-14234
+
 ## burden-mock
 - burden/CVE-2013-7137
 
@@ -4349,6 +4352,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## geneko-router-detect-mock
 - geneko/geneko-router-detect
+
+## generalsandman-tinyweb-mock
+- generalsandman-tinyweb/CVE-2026-67185
 
 ## generic-http-dir-trav-mock
 - generic-http/generic-http-param-dir-traversal
@@ -19644,6 +19650,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-mailz-mock
 - wordpress/wordpress-mailz-wpabspath-lfi
+
+## wp-media-folder-addon-11974-mock
+- wordpress-wp-media-folder-addon/CVE-2026-11974
 
 ## wp-medialib-categories-mock
 - wordpress/media-library-categories-termid-sqli
