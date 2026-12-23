@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""SiYuan publish-mode mock (CVE-2026-54066).
+"""SiYuan publish-mode mock (CVE-2026-54066, CVE-2026-69083).
 
 SIYUAN_MODE: vuln (3.6.5, /assets/ decodes twice) | patched (3.7.0, 404).
+The asset search runs raw SQL in vuln mode and refuses it in patched mode (3.7.3).
 """
 import os
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -40,6 +41,16 @@ class Handler(BaseHTTPRequestHandler):
                 return self._send(206, conf[:96], "application/json", [("Accept-Ranges", "bytes")])
             return self._send(200, conf, "application/json")
         return self._send(404, "", "text/plain")
+
+    def do_POST(self):
+        raw = self.rfile.read(int(self.headers.get("Content-Length", "0"))).decode("latin-1")
+        if self.path != "/api/search/fullTextSearchAssetContent":
+            return self._send(404, "", "text/plain")
+        if MODE != "vuln":
+            return self._send(200, '{"code":-1,"msg":"SQL search requires administrator privileges","data":null}', "application/json")
+        count = 1333 if '"method":2' in raw and "n<31*43" in raw else 0
+        body = '{"code":0,"msg":"","data":{"assetContents":[],"matchedAssetCount":%d,"pageCount":%d}}' % (count, count)
+        return self._send(200, body, "application/json")
 
 
 if __name__ == "__main__":

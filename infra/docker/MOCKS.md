@@ -6897,6 +6897,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - limesurvey/CVE-2024-42901
 - limesurvey/CVE-2024-42902
 - limesurvey/CVE-2024-42903
+- link-library/CVE-2026-16532
+- logmytrip/CVE-2026-16572
 - mediawiki/CVE-2012-4377
 - mediawiki/CVE-2012-4378
 - mediawiki/CVE-2012-4379
@@ -8303,6 +8305,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - serendipity/CVE-2017-5609
 - serendipity/CVE-2019-11870
 - siyuan/CVE-2026-54066
+- siyuan/CVE-2026-69083
 - slah/CVE-2026-30994
 - spip/CVE-2016-7980
 - spip/CVE-2016-7981
@@ -8570,6 +8573,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - vbulletin/CVE-2020-25122
 - vbulletin/CVE-2020-25123
 - vbulletin/CVE-2020-25124
+- webinfos/CVE-2026-12872
 - webmin/CVE-2006-3392
 - webmin/CVE-2006-4542
 - webmin/CVE-2007-3156
@@ -16843,6 +16847,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## siyuan-mock
 - siyuan/CVE-2026-54066
+- siyuan/CVE-2026-69083
 
 ## skadate-blogs-xss-mock
 - skadate/blogs-tag-xss
@@ -19537,6 +19542,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-light-post-lfi-mock
 - wordpress/wp-light-post-abspath-local-file-inclusion
+
+## wp-lot114-2026-mock
+- link-library/CVE-2026-16532
+- logmytrip/CVE-2026-16572
+- webinfos/CVE-2026-12872
 
 ## wp-lot61-mock
 - wordpress-ecommerce-product-catalog/CVE-2026-52693
