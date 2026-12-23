@@ -1921,6 +1921,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## care-everywhere-gateway-mock
 - care-everywhere-gateway/CVE-2026-41939
 
+## career-section-6271-mock
+- career-section/CVE-2026-6271
+
 ## carel-pcoweb-http-user-mock
 - carel-pcoweb/http-user-no-password
 
@@ -2071,6 +2074,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## chipmunk-pwngame-mock
 - chipmunk-pwngame/CVE-2010-4799
+
+## chromadb-mock
+- chromadb/CVE-2026-45829
 
 ## churchcrm-39339-mock
 - churchcrm/CVE-2026-39339
@@ -6727,6 +6733,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - apache-tika/CVE-2022-33879
 - armember/CVE-2026-42417
 - armember/CVE-2026-5076
+- avada-builder/CVE-2026-4798
 - cacti/CVE-2017-10970
 - cacti/CVE-2017-11163
 - cacti/CVE-2017-11691
@@ -6788,6 +6795,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - checkmk/CVE-2023-6157
 - checkmk/CVE-2023-6251
 - churchcrm/CVE-2026-39337
+- churchcrm/CVE-2026-42288
 - cleantalk-anti-spam/CVE-2026-1490
 - cms-made-simple/CVE-2016-7904
 - cms-made-simple/CVE-2017-11404
@@ -8383,6 +8391,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - phpmyfaq/CVE-2026-34728
 - phpmyfaq/CVE-2026-34729
 - phpmyfaq/CVE-2026-34974
+- phpmyfaq/CVE-2026-46366
 - phpmyfaq/CVE-2026-75918
 - phpmyfaq/CVE-2026-75919
 - phpmyfaq/CVE-2026-75920
@@ -9381,6 +9390,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-contact-form-maker/CVE-2019-11591
 - wordpress-contest-gallery/CVE-2026-3180
 - wordpress-contest-gallery/CVE-2026-40771
+- wordpress-contest-gallery/CVE-2026-8912
 - wordpress-cookie-notice/CVE-2023-24400
 - wordpress-count-per-day/CVE-2013-7472
 - wordpress-count-per-day/CVE-2015-5533
@@ -11824,6 +11834,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## joomla-zimbcomment-mock
 - joomla/CVE-2010-1602
+
+## joomsport-6929-mock
+- joomsport/CVE-2026-6929
 
 ## joostina-search-xss-mock
 - joostina/joostina-com-search-ordering-xss
