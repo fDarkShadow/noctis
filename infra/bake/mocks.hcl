@@ -219,6 +219,7 @@ group "default" {
     "aptabase-mock",
     "ar-wp-mock",
     "arbor-peakflow-4685-mock",
+    "arcadedb-mock",
     "arcane-mock",
     "archibus-mock",
     "areca-raid-default-credentials-mock",
@@ -361,6 +362,7 @@ group "default" {
     "basilix-mock",
     "basit-cms-submit-title-xss-mock",
     "basler-ip-camera-mock",
+    "bastillion-mock",
     "batavi-mock",
     "bblog-mock",
     "beanshell-http-mock",
@@ -1076,6 +1078,7 @@ group "default" {
     "dsx-communication-device-detect-mock",
     "dsx-communication-mock",
     "dtls-detect-mock",
+    "duitku-mock",
     "dumbassets-mock",
     "dynmedia-downloadfile-mock",
     "dynpage-load-mock",
@@ -1299,6 +1302,7 @@ group "default" {
     "forgerock-openam-mock",
     "fork-cms-1207-mock",
     "formmail-mock",
+    "formychat-mock",
     "forticlientems-21643-mock",
     "forticlientems-35616-mock",
     "forticlientems-mock",
@@ -4778,6 +4782,7 @@ group "default" {
     "wp-social-invitations-4597-mock",
     "wp-social-login-4576-mock",
     "wp-social-network-tabs-20555-mock",
+    "wp-sort-order-mock",
     "wp-spicy-blogroll-lfi-mock",
     "wp-spider-calendar-mock",
     "wp-spider-calendar-sqli-mock",
@@ -6952,6 +6957,14 @@ target "arbor-peakflow-4685-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "arcadedb-mock" {
+  name       = "arcadedb-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/arcadedb-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/arcadedb-mock:${variant}"]
+}
+
 target "arcane-mock" {
   name       = "arcane-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -8217,6 +8230,15 @@ target "basler-ip-camera-mock" {
   context    = "../docker/basler-ip-camera-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/basler-ip-camera-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "bastillion-mock" {
+  name       = "bastillion-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/bastillion-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/bastillion-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -14613,6 +14635,15 @@ target "dtls-detect-mock" {
   tags       = ["noctis/dtls-detect-mock:${variant}"]
 }
 
+target "duitku-mock" {
+  name       = "duitku-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/duitku-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/duitku-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "dumbassets-mock" {
   name       = "dumbassets-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -16602,6 +16633,15 @@ target "formmail-mock" {
   context    = "../docker/formmail-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/formmail-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "formychat-mock" {
+  name       = "formychat-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/formychat-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/formychat-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -47700,6 +47740,15 @@ target "wp-social-network-tabs-20555-mock" {
   context    = "../docker/wp-social-network-tabs-20555-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-social-network-tabs-20555-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-sort-order-mock" {
+  name       = "wp-sort-order-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-sort-order-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-sort-order-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
