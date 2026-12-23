@@ -2,7 +2,8 @@
 """SWE-agent trajectory inspector.
 
 SWE_MODE: vuln (opens any path; a non-trajectory file drops the connection), patched ('..' refused with 403),
-waf (every /etc path is dropped, the missing one too: no difference, so not reported).
+waf (every /etc path is dropped, the missing one too: no difference, so not reported),
+catchall (every path answers the same HTML page).
 """
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -26,7 +27,9 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
     def do_GET(self):
-        if self.path == "/directory_info":
+        if MODE == "catchall":
+            self._send(200, "<html><body>app</body></html>")
+        elif self.path == "/directory_info":
             self._send(200, '{"directory": "/srv/trajectories"}', "application/json")
         elif self.path == "/":
             self._send(200, "<html>\n<head>\n    <title>Trajectory Viewer</title>\n</head><body></body></html>")
