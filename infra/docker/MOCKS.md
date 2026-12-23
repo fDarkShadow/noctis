@@ -2290,6 +2290,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## clipbucket-4187-mock
 - clipbucket/CVE-2014-4187
 
+## clipbucket-96272-mock
+- clipbucket/CVE-2026-96272
+
 ## clipbucket-mock
 - clipbucket/CVE-2012-5849
 - clipbucket/clipbucket-multiple-vulns
@@ -6553,6 +6556,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - cms-made-simple/CVE-2024-27623
 - cms-made-simple/CVE-2024-27625
 - cms-made-simple/CVE-2025-5153
+- cmsimple/CVE-2026-88418
 - concrete5/CVE-2015-4721
 - concrete5/CVE-2015-4724
 - concrete5/CVE-2017-18195
@@ -7549,6 +7553,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - openmeetings/CVE-2023-28936
 - openmeetings/CVE-2023-29032
 - openmeetings/CVE-2023-29246
+- openshift-console/CVE-2026-75887
 - ordasoft-joomla-cck/CVE-2026-102427
 - otrs/CVE-2017-14635
 - otrs/CVE-2017-15864
@@ -7665,6 +7670,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - owncloud/xss-traversal-files-view
 - owncloud/xss-versions-ocs-7-0-12
 - pangolin/CVE-2026-72001
+- photoview/CVE-2026-96673
 - phpfinance/phpfinance-group-sqli-version
 - phpipam/CVE-2018-1000860
 - phpipam/CVE-2018-1000869
@@ -9643,6 +9649,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-woo-order-export-lite/CVE-2022-40128
 - wordpress-woo-product-bundle/CVE-2026-48883
 - wordpress-woo-product-filter/CVE-2026-32554
+- wordpress-woo-product-filter/CVE-2026-95601
 - wordpress-woo-smart-wishlist/CVE-2023-34386
 - wordpress-woocommerce-abandoned-cart/CVE-2023-2986
 - wordpress-woocommerce-checkout-manager/CVE-2019-11807
@@ -14858,6 +14865,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - openremote/CVE-2026-66013
 - openremote/CVE-2026-66013-active
 
+## openshift-console-mock
+- openshift-console/CVE-2026-75887
+
 ## opensis-mock
 - opensis/CVE-2014-8366
 
@@ -15441,6 +15451,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## photosmash-action-xss-mock
 - wordpress-photosmash/photosmash-galleries-action-xss
+
+## photoview-mock
+- photoview/CVE-2026-96673
 
 ## php-17082-mock
 - php/CVE-2018-17082

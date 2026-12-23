@@ -603,6 +603,7 @@ group "default" {
     "clicknet-cms-mock",
     "clipbucket-2102-mock",
     "clipbucket-4187-mock",
+    "clipbucket-96272-mock",
     "clipbucket-mock",
     "clipperz-rpc-rce-mock",
     "clipshare-ugroup-sqli-mock",
@@ -2604,6 +2605,7 @@ group "default" {
     "openpresse-mock",
     "openpro-mock",
     "openremote-mock",
+    "openshift-console-mock",
     "opensis-mock",
     "opensite-content-db-driver-lfi-mock",
     "opensmtpd-mock",
@@ -2795,6 +2797,7 @@ group "default" {
     "phorum-4561-mock",
     "photopost-mock",
     "photosmash-action-xss-mock",
+    "photoview-mock",
     "php-17082-mock",
     "php-address-book-2903-mock",
     "php-address-book-mock",
@@ -9951,6 +9954,15 @@ target "clipbucket-4187-mock" {
   context    = "../docker/clipbucket-4187-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/clipbucket-4187-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "clipbucket-96272-mock" {
+  name       = "clipbucket-96272-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/clipbucket-96272-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/clipbucket-96272-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -27823,6 +27835,15 @@ target "openremote-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "openshift-console-mock" {
+  name       = "openshift-console-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/openshift-console-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/openshift-console-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "opensis-mock" {
   name       = "opensis-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -29527,6 +29548,15 @@ target "photosmash-action-xss-mock" {
   context    = "../docker/photosmash-action-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/photosmash-action-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "photoview-mock" {
+  name       = "photoview-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/photoview-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/photoview-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
