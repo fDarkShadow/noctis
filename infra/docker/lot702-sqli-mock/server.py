@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Mock of five PHP applications with an SQL injection (lot 702), chosen by LOT702_APP=<cve>[:variant].
+"""Mock of four PHP applications with an SQL injection (lot 702), chosen by LOT702_APP=<cve>[:variant].
 
 LOT702_MODE=vuln runs the injected SQL effect (delay or computed value); patched treats it as text.
 Variants: nomarker (another product at the same paths), slow (every request slow), degrading (fast once,
@@ -65,14 +65,6 @@ class Handler(BaseHTTPRequestHandler):
             if path == "/profile.php":
                 self._delay(query.get("uname"))
                 return self._send(200, "<div>profile</div>")
-        if APP == "CVE-2018-25406":
-            if path == "/index.php":
-                return self._send(200, "<title>eNdonesia Portal</title>" if brand else "<title>Portal</title>")
-            if path == "/mod.php" and query.get("mod") == "galeri":
-                self._delay(query.get("cid"))
-                return self._send(200, "<div>album</div>")
-            if path == "/mod.php":
-                return self._send(200, "<div>module</div>")
         if APP == "CVE-2018-25389" and path == "/lap-anggota-kelompok-pdf.php" and brand:
             return self._send(200, "%PDF-1.3 kelompok")
         if APP == "CVE-2018-25385" and path == "/nilai/monitor_nilai.php":

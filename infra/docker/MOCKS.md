@@ -13935,7 +13935,6 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - zeeways-jobsite-cms/CVE-2019-25636
 
 ## lot702-sqli-mock
-- endonesia-portal/CVE-2018-25406
 - eregistrasi-pencak-silat/CVE-2018-25385
 - hape-pkh/CVE-2018-25389
 - kados/CVE-2018-25394
