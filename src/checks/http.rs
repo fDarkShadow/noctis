@@ -81,6 +81,11 @@ pub struct HttpCheck {
     timeout: Duration,
 }
 
+/// `User-Agent` sent unless the step sets its own. Some applications fail
+/// without one (phpMyFAQ 3.1+ answers 500, #13147). Deliberately not a
+/// browser string: several products apply anti-CSRF checks to "Mozilla".
+pub const DEFAULT_USER_AGENT: &str = "noctis";
+
 /// Most redirects followed, as reqwest's `Policy::limited(10)`.
 const MAX_REDIRECTS: usize = 10;
 
@@ -98,6 +103,7 @@ impl HttpCheck {
         };
 
         let mut builder = Client::builder()
+            .user_agent(DEFAULT_USER_AGENT)
             .redirect(redirect)
             .timeout(Duration::from_secs(timeout_secs))
             .danger_accept_invalid_certs(tls_insecure);
@@ -356,6 +362,10 @@ async fn legacy_send(
         h.insert(hyper::header::HOST, v);
     }
     h.insert(hyper::header::ACCEPT, HeaderValue::from_static("*/*"));
+    h.insert(
+        hyper::header::USER_AGENT,
+        HeaderValue::from_static(DEFAULT_USER_AGENT),
+    );
     for (k, v) in headers {
         if let (Ok(name), Ok(value)) = (
             reqwest::header::HeaderName::from_bytes(k.as_bytes()),
@@ -574,6 +584,31 @@ mod tests {
             }
         });
         port
+    }
+
+    /// Every request carries a `User-Agent` (#13147: phpMyFAQ 3.1+ answers 500
+    /// without one), over both stacks; a step's own header replaces it.
+    #[tokio::test]
+    async fn default_user_agent_is_sent_and_overridable() {
+        let plain = echo_server().await;
+        let legacy = spawn(Mode::RsaKex).await;
+        let away = format!("https://127.0.0.1:{legacy}/away?to=http://127.0.0.1:{plain}/landed");
+        let check = HttpCheck::new(true, true, 10, HttpVersion::Http11).unwrap();
+        for url in [format!("http://127.0.0.1:{plain}/"), away] {
+            let res = check
+                .run("GET", &url, &IndexMap::new(), None)
+                .await
+                .unwrap();
+            let sent = res.body.to_ascii_lowercase();
+            assert!(sent.contains("user-agent: noctis\r\n"), "{sent}");
+
+            let mut headers = IndexMap::new();
+            headers.insert("User-Agent".to_string(), "Custom/1.0".to_string());
+            let res = check.run("GET", &url, &headers, None).await.unwrap();
+            let sent = res.body.to_ascii_lowercase();
+            assert!(sent.contains("user-agent: custom/1.0\r\n"), "{sent}");
+            assert_eq!(sent.matches("user-agent:").count(), 1, "{sent}");
+        }
     }
 
     /// A legacy-path redirect to another scheme/port drops credentials, and a

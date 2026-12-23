@@ -597,6 +597,7 @@ impl<'a> State<'a> {
 
 fn client(cfg: &CrawlConfig) -> reqwest::Client {
     reqwest::Client::builder()
+        .user_agent(crate::checks::http::DEFAULT_USER_AGENT)
         .redirect(reqwest::redirect::Policy::none())
         .timeout(Duration::from_secs(cfg.request_timeout_secs))
         // The crawl is shared by every feed; certificate validity is a separate check.
