@@ -14462,6 +14462,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## opencimetiere-mock
 - opencimetiere/CVE-2010-1944
 
+## opencode-studio-mock
+- opencode-studio/CVE-2026-69110
+
 ## opendocman-mock
 - opendocman/CVE-2009-3789
 - opendocman/CVE-2014-1945
@@ -15082,6 +15085,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## perl-http-detect-mock
 - perl/perl-http-detect
+
+## perspective-mock
+- perspective/CVE-2026-67195
+- perspective/CVE-2026-67200
 
 ## petite-annonce-moteur-prix-xss-mock
 - petite-annonce/petite-annonce-moteur-prix-xss
