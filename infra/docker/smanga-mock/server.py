@@ -2,9 +2,12 @@
 """Smanga account list (CVE-2025-70833).
 
 vuln: the posted userId is the identity (user 1 is the administrator). patched: a token is required.
+CVE-2025-70831: vuln runs the substitution placed in mediaId of /php/path/scan.php (simulated as one GET).
 SM_CATCHALL=1 answers the list to every request.
 """
 import os
+import re
+import urllib.request
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from urllib.parse import parse_qs
 
@@ -34,6 +37,14 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         form = parse_qs(self.rfile.read(int(self.headers.get("Content-Length") or 0)).decode("latin-1"))
+        if self.path == "/php/path/scan.php":
+            found = re.search(r"\$\(curl -sm5 (\S+) ", form.get("mediaId", [""])[0])
+            if VULN and found:
+                try:
+                    urllib.request.urlopen(found.group(1), timeout=5).close()
+                except (OSError, ValueError):
+                    pass
+            return self._send(200, '{"code":0,"message":"scan started"}')
         if self.path != "/php/account/get.php":
             return self._send(404, "Not found")
         if CATCHALL or (VULN and form.get("userId") == ["1"]):
