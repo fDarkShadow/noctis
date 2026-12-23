@@ -3410,6 +3410,7 @@ group "default" {
     "resin-caucho-status-mock",
     "resin-doc-viewfile-mock",
     "responsive-filemanager-mock",
+    "restaurant-seafile-2026-mock",
     "restrict-content-mock",
     "reviewpost-mock",
     "revsense-mock",
@@ -35403,6 +35404,15 @@ target "responsive-filemanager-mock" {
   context    = "../docker/responsive-filemanager-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/responsive-filemanager-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "restaurant-seafile-2026-mock" {
+  name       = "restaurant-seafile-2026-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/restaurant-seafile-2026-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/restaurant-seafile-2026-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

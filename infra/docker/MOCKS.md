@@ -17618,6 +17618,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## responsive-filemanager-mock
 - responsive-filemanager/CVE-2026-5482
 
+## restaurant-seafile-2026-mock
+- seafile/CVE-2026-56768
+- wordpress-checkview/CVE-2026-54844
+- wordpress-restaurant-reservations/CVE-2026-54830
+- wordpress-vitepos/CVE-2026-54841
+
 ## restrict-content-mock
 - wordpress-restrict-content/CVE-2026-1321
 
