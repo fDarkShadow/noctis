@@ -709,6 +709,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## arkoon-mock
 - arkoon/arkoon-appliance-detect
 
+## armember-sqli-mock
+- armember/CVE-2026-5073
+
 ## arris-2307-mock
 - arris/arris-2307-unprotected-console
 
@@ -18871,6 +18874,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## tautulli-21031-mock
 - tautulli/CVE-2018-21031
 
+## tautulli-41065-mock
+- tautulli/CVE-2026-41065
+
 ## tautulli-mock
 - tautulli/CVE-2026-31831
 - tautulli/tautulli-image-path-traversal
@@ -19153,6 +19159,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## tinybb-mock
 - tinybb/CVE-2011-0443
+
+## tinyice-mock
+- tinyice/CVE-2026-45327
 
 ## tinyweb-mock
 - tinyweb/CVE-2003-1510
