@@ -797,6 +797,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## avada-builder-6279-mock
 - avada-builder/CVE-2026-6279
 
+## avada-builder-8713-mock
+- avada-builder/CVE-2026-8713
+
 ## avcon6-mock
 - avcon6/avcon6-login-action-ognl-rce
 
@@ -808,6 +811,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## aventail-asap-mock
 - sonicwall-aventail/aventail-asap-console-detect
+
+## aver-ptc-40624-mock
+- aver-ptc/CVE-2026-40624
 
 ## aviatrix-mock
 - aviatrix/CVE-2024-50603
@@ -1318,6 +1324,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## barracuda-web-filter-detect-mock
 - barracuda/barracuda-web-filter-detect
+
+## bartender-mock
+- bartender/CVE-2026-25550
 
 ## bas-device-detect-mock
 - ba-systems/bas-device-detect
@@ -2406,6 +2415,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## consul-mock
 - general/consul-no-acl
+
+## contact-form-entries-9843-mock
+- wordpress-contact-form-entries/CVE-2026-9843
 
 ## contao-4335-mock
 - contao/CVE-2011-4335
@@ -4595,6 +4607,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## hikvision-default-credentials-mock
 - hikvision/hikvision-default-credentials
+
+## hippoo-mock
+- wordpress-hippoo/CVE-2026-10580
 
 ## hirschmann-webui-detect-mock
 - hirschmann/hirschmann-webui-detect
@@ -11473,6 +11488,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## luxcal-sqli-mock
 - luxcal/index-id-sqli
 
+## lyrion-mock
+- logitech-media-server/CVE-2026-50234
+
 ## lyris-5188-mock
 - lyris-listmanager/CVE-2014-5188
 
@@ -14815,6 +14833,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## pfsense-wizard-xml-mock
 - pfsense/pfsense-wizard-xml-dir-traversal
 
+## pgadmin-12046-mock
+- pgadmin/CVE-2026-12046
+
 ## pgpmail-mock
 - pgpmail/CVE-2001-0937
 
@@ -15728,6 +15749,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## quagga-vty-mock
 - quagga/quagga-vty-no-password
+
+## quantastor-mock
+- quantastor/CVE-2026-10880
 
 ## quantum-mock
 - quantum/quantum-scalar-lfi
@@ -16956,6 +16980,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## sparkleblog-mock
 - sparkleblog/sparkleblog-journal-id-sqli
+
+## spcdm-10737-mock
+- wordpress-sp-client-document-manager/CVE-2026-10737
 
 ## speakout-mock
 - wordpress-speakout/CVE-2026-39530
