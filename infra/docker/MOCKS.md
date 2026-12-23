@@ -18029,6 +18029,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## rest-api-log-mock
 - wordpress-rest-api-log/CVE-2026-66443
 
+## restaurant-ms-mock
+- restaurant-management-system/CVE-2026-103229
+
 ## restaurant-seafile-2026-mock
 - seafile/CVE-2026-56768
 - wordpress-checkview/CVE-2026-54844
@@ -20219,6 +20222,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## tt-web-site-manager-mock
 - tt-web-site-manager/CVE-2009-4732
+
+## tugtainer-agent-mock
+- tugtainer/CVE-2026-55494
 
 ## turbogears-mock
 - turbogears/CVE-2026-150360
@@ -23151,6 +23157,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## yii2-mock
 - yii2/CVE-2024-58136
+
+## yii2-starter-kit-mock
+- yii2-starter-kit/CVE-2026-103475
 
 ## yishaadmin-mock
 - yishaadmin/CVE-2026-149095
