@@ -6812,6 +6812,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - cacti/CVE-2020-7106
 - cacti/CVE-2020-7237
 - cacti/CVE-2020-8813
+- capgo/CVE-2026-56322
 - catdv/CVE-2026-156441
 - centreon/CVE-2026-129145
 - checkmk/CVE-2020-28919
@@ -7498,6 +7499,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - kibana/CVE-2023-31422
 - kibana/CVE-2023-46671
 - langflow/CVE-2026-13448
+- langflow/CVE-2026-48519
 - limesurvey/CVE-2017-18358
 - limesurvey/CVE-2018-1000658
 - limesurvey/CVE-2018-1000659
@@ -9123,6 +9125,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - teampass/CVE-2023-3095
 - teampass/CVE-2023-3190
 - teampass/CVE-2023-3191
+- tenable-identity-exposure/CVE-2026-13007
 - tikiwiki/CVE-2010-1133
 - tikiwiki/CVE-2010-1134
 - tikiwiki/CVE-2010-1135
@@ -9150,6 +9153,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - tinyphpforum/tinyphpforum-traversal-auth-bypass
 - traefik/CVE-2026-114656
 - traefik/CVE-2026-137478
+- traefik/CVE-2026-54762
 - typo3/CVE-2019-11832
 - typo3/CVE-2019-12747
 - typo3/CVE-2019-12748
@@ -21138,6 +21142,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-perfmatters/CVE-2026-13251
 - wordpress-ppv-live-webcams/CVE-2026-27333
 - wordpress-security-malware-firewall/CVE-2026-66593
+- wordpress-shapedplugin-pro/CVE-2026-10735
 - wordpress-woo-idpay-gateway/CVE-2026-34891
 - wordpress-woocommerce-product-filters-barn2/CVE-2026-40725
 
