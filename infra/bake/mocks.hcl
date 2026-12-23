@@ -12,6 +12,7 @@ group "default" {
     "68kb-show-mock",
     "9router-59800-mock",
     "9router-62328-mock",
+    "9router-63732-mock",
     "a-blog-mock",
     "a2billing-entity-backup-mock",
     "a4desk-event-calendar-mock",
@@ -799,6 +800,7 @@ group "default" {
     "cve-2026-lot260-mock",
     "cve-2026-lot332-mock",
     "cve-2026-lot369-mock",
+    "cve-2026-lot391-mock",
     "cvs-pserver-mock",
     "cvsweb-detect-mock",
     "cwmail-mock",
@@ -5037,6 +5039,15 @@ target "9router-62328-mock" {
   context    = "../docker/9router-62328-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/9router-62328-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "9router-63732-mock" {
+  name       = "9router-63732-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/9router-63732-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/9router-63732-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -12077,6 +12088,15 @@ target "cve-2026-lot369-mock" {
   context    = "../docker/cve-2026-lot369-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cve-2026-lot369-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cve-2026-lot391-mock" {
+  name       = "cve-2026-lot391-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cve-2026-lot391-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cve-2026-lot391-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
