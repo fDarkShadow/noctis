@@ -909,6 +909,7 @@ group "default" {
     "dasan-gpon-grant-cookie-mock",
     "dasan-gpon-ont-detect-mock",
     "dasblog-mock",
+    "dashboard-builder-14615-mock",
     "databasus-mock",
     "databuff-mock",
     "datacycle-32820-mock",
@@ -1368,6 +1369,7 @@ group "default" {
     "firebird-4330-mock",
     "firefighter-mock",
     "firemon-immediate-insight-detect-mock",
+    "fireshare-bifrost-2026-mock",
     "firestats-xss-mock",
     "firstclass-http-detect-mock",
     "fishcart-mock",
@@ -1532,6 +1534,7 @@ group "default" {
     "glfusion-mock",
     "glpi-139990-mock",
     "glpi-26263-mock",
+    "glpi-66417-mock",
     "glpi-lfi-mock",
     "gmfeed-mock",
     "gnat-tgp-mock",
@@ -2992,6 +2995,7 @@ group "default" {
     "openbao-mock",
     "openbb-board-fid-xss-mock",
     "openbb-mock",
+    "openc3-68271-mock",
     "opencart-1621-mock",
     "opencart-error-log-mock",
     "opencart-fckeditor-connector-mock",
@@ -4747,6 +4751,7 @@ group "default" {
     "woo-jtl-connector-mock",
     "woo-product-filter-mock",
     "woocommerce-blocks-mock",
+    "woosa-ai-14301-mock",
     "wordpress-0235-mock",
     "wordpress-0740-mock",
     "wordpress-11911-mock",
@@ -13531,6 +13536,15 @@ target "dasblog-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "dashboard-builder-14615-mock" {
+  name       = "dashboard-builder-14615-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dashboard-builder-14615-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dashboard-builder-14615-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "databasus-mock" {
   name       = "databasus-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -17631,6 +17645,15 @@ target "firemon-immediate-insight-detect-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "fireshare-bifrost-2026-mock" {
+  name       = "fireshare-bifrost-2026-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/fireshare-bifrost-2026-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/fireshare-bifrost-2026-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "firestats-xss-mock" {
   name       = "firestats-xss-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -19094,6 +19117,15 @@ target "glpi-26263-mock" {
   context    = "../docker/glpi-26263-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/glpi-26263-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "glpi-66417-mock" {
+  name       = "glpi-66417-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/glpi-66417-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/glpi-66417-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -32133,6 +32165,15 @@ target "openbb-mock" {
   context    = "../docker/openbb-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/openbb-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "openc3-68271-mock" {
+  name       = "openc3-68271-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/openc3-68271-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/openc3-68271-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -47818,6 +47859,15 @@ target "woocommerce-blocks-mock" {
   context    = "../docker/woocommerce-blocks-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/woocommerce-blocks-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "woosa-ai-14301-mock" {
+  name       = "woosa-ai-14301-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/woosa-ai-14301-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/woosa-ai-14301-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
