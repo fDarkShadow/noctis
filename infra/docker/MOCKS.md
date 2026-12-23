@@ -820,6 +820,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## authenex-asas-mock
 - authenex-asas/CVE-2011-4801
 
+## autoagent-mock
+- autoagent/CVE-2026-86124
+
 ## autobangumi-mock
 - autobangumi/CVE-2026-58466
 
@@ -19703,6 +19706,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-mobilechief-captcha-xss-mock
 - wordpress-mobilechief/wordpress-mobilechief-captcha-demo-xss
 
+## wordpress-music-store-welcart-mock
+- wordpress-music-store/CVE-2026-82304
+- wordpress-welcart/CVE-2026-19887
+
 ## wordpress-newsletter-subscription-xss-mock
 - wordpress/wordpress-newsletter-subscription-xss
 
@@ -20596,6 +20603,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## yealink-servlet-login-mock
 - yealink/yealink-ip-phone-servlet-default-credentials
+
+## yeswiki-52770-mock
+- yeswiki/CVE-2026-52770
 
 ## yeswiki-mock
 - yeswiki/CVE-2026-46670
