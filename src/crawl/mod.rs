@@ -334,13 +334,14 @@ async fn fetch(client: &reqwest::Client, url: Url, depth: u32) -> Option<Fetched
         }
     }
     bytes.truncate(MAX_READ_BYTES);
+    let body = crate::checks::http::decode_body(&bytes, content_type.as_deref());
     Some(Fetched {
         url,
         depth,
         status,
         content_type,
         location,
-        body: String::from_utf8_lossy(&bytes).into_owned(),
+        body,
     })
 }
 
@@ -597,6 +598,7 @@ impl<'a> State<'a> {
 
 fn client(cfg: &CrawlConfig) -> reqwest::Client {
     reqwest::Client::builder()
+        .user_agent(crate::checks::http::DEFAULT_USER_AGENT)
         .redirect(reqwest::redirect::Policy::none())
         .timeout(Duration::from_secs(cfg.request_timeout_secs))
         // The crawl is shared by every feed; certificate validity is a separate check.

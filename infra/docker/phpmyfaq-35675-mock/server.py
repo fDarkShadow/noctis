@@ -26,6 +26,9 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
     def do_GET(self):
+        if self.headers.get("User-Agent") is None:
+            # Real phpMyFAQ 3.1+ fails with a TypeError on such a request.
+            return self._send(500, "Internal Server Error")
         if self.path == PREFIX + "/index.php":
             if OTHER:
                 self._send(200, "<html><head><title>Other app</title></head></html>", "text/html")
@@ -35,6 +38,9 @@ class Handler(BaseHTTPRequestHandler):
             self._send(404, "Not found", "text/plain")
 
     def do_PUT(self):
+        if self.headers.get("User-Agent") is None:
+            # Real phpMyFAQ 3.1+ fails with a TypeError on such a request.
+            return self._send(500, "Internal Server Error")
         data = self.rfile.read(int(self.headers.get("Content-Length") or 0))
         if self.path != PREFIX + "/api/user/password/update":
             return self._send(404, "Not found", "text/plain")
