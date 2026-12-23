@@ -46,10 +46,12 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(200, f"=== {title} ===\nStable tag: {v}\n\n== Changelog ==\n\n= {v} =\n* Fixes.\n", "text/plain")
         if APP == "cacti" and path == "/index.php":
             v = "1.2.30" if VULN else "1.2.31"
-            return self._send(200, f"<title>Login to Cacti</title><div class='versionInfo'>Version {v} | (c) 2004-2026</div>")
+            # "de": the German footer has no pipe after the version.
+            footer = f"Version {v} 2004-2026" if VARIANT == "de" else f"Version {v} | (c) 2004-2026"
+            return self._send(200, f"<title>Login to Cacti</title><div class='versionInfo'>{footer}</div>")
         if APP == "dokan-pro" and path in ("/", "/store-listing/", "/shop/"):
             v = "5.0.4" if VULN else "5.0.5"
-            lib = '<script src="/wp-content/plugins/dokan-pro/assets/vendors/izimodal/iziModal.min.js?ver=1.5.1"></script>\n'
+            lib = '<script src="/wp-content/plugins/dokan-pro/assets/vendors/izimodal/iziModal.min.js?ver=1.5.1"></script>\n<script src="/wp-content/plugins/dokan-pro/assets/js/jquery-ui-timepicker-addon.min.js?ver=1.6.3"></script>\n'
             own = "" if VARIANT == "libs-only" else f'<link href="/wp-content/plugins/dokan-pro/assets/css/dokan-pro.css?ver={v}" rel="stylesheet">\n'
             return self._send(200, "<html>\n" + lib + own + "</html>")
         if APP == "tourfic":
