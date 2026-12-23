@@ -22216,6 +22216,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## weballiance-mock
 - weballiance-ecommerce/CVE-2026-108065
 
+## webapp-device-2019-lot672-mock
+- ashop/CVE-2019-25507
+- hisilicon-ipcam/CVE-2019-25465
+- intelbras/CVE-2019-25472
+- ncrypted-jobgator/CVE-2019-25504
+
 ## webapp-mock
 - webapp/CVE-2005-1628
 

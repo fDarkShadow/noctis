@@ -4728,6 +4728,7 @@ group "default" {
     "webalbum-mock",
     "webalizer-mock",
     "weballiance-mock",
+    "webapp-device-2019-lot672-mock",
     "webapp-mock",
     "webcalendar-1495-mock",
     "webcalendar-2247-mock",
@@ -47792,6 +47793,15 @@ target "weballiance-mock" {
   context    = "../docker/weballiance-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/weballiance-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "webapp-device-2019-lot672-mock" {
+  name       = "webapp-device-2019-lot672-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/webapp-device-2019-lot672-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/webapp-device-2019-lot672-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
