@@ -20625,7 +20625,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - tautulli/CVE-2026-31831
 - tautulli/tautulli-image-path-traversal
 
-## tbea-tlogger-mock
+## tbea-tlogger-ssh-mock
 - tbea-tlogger/CVE-2025-13293
 
 ## tbk-dvr-mock

@@ -4229,7 +4229,7 @@ group "default" {
     "tautulli-21031-mock",
     "tautulli-41065-mock",
     "tautulli-mock",
-    "tbea-tlogger-mock",
+    "tbea-tlogger-ssh-mock",
     "tbk-dvr-mock",
     "tcexam-mock",
     "tcpbx-detect-mock",
@@ -43212,12 +43212,12 @@ target "tautulli-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
-target "tbea-tlogger-mock" {
-  name       = "tbea-tlogger-mock-${variant}"
+target "tbea-tlogger-ssh-mock" {
+  name       = "tbea-tlogger-ssh-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
-  context    = "../docker/tbea-tlogger-mock"
+  context    = "../docker/tbea-tlogger-ssh-mock"
   dockerfile = "Dockerfile.${variant}"
-  tags       = ["noctis/tbea-tlogger-mock:${variant}"]
+  tags       = ["noctis/tbea-tlogger-ssh-mock:${variant}"]
 }
 
 target "tbk-dvr-mock" {
