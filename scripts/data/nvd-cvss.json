@@ -7292,5 +7292,10 @@
   "CVE-2023-54400": {"primary":[],"secondary":[9.8]},
   "CVE-2023-54402": {"primary":[],"secondary":[7.5]},
   "CVE-2023-54403": {"primary":[],"secondary":[7.5]},
-  "CVE-2023-54427": {"primary":[],"secondary":[9.8]}
+  "CVE-2023-54427": {"primary":[],"secondary":[9.8]},
+  "CVE-2019-25534": {"primary":[],"secondary":[8.2]},
+  "CVE-2019-25536": {"primary":[],"secondary":[8.2]},
+  "CVE-2019-25538": {"primary":[],"secondary":[8.2]},
+  "CVE-2019-25539": {"primary":[],"secondary":[8.2]},
+  "CVE-2019-25543": {"primary":[],"secondary":[8.2]}
 }
