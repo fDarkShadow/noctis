@@ -44,7 +44,25 @@ class Handler(BaseHTTPRequestHandler):
         raw = self.rfile.read(int(self.headers.get("Content-Length") or 0)).decode()
         self._route({k: v[0] for k, v in parse_qs(raw).items()})
 
+    def pictures(self, path, params):
+        """gal.php / photo.php / results.php: the value sits inside quotes."""
+        name, ident = {"/gal.php": ("gal_id", "1"), "/photo.php": ("photo_id", "7"), "/results.php": ("p", None)}[path]
+        value = params.get(name, "")
+        if MODE != "vuln":
+            number = re.match(r"-?\d+", value)  # cast to an integer
+            found = number is not None and number.group(0) == ident
+        elif match := re.fullmatch(r"(\d+)' AND (\d+)=(\d+) AND '(\w+)'='(\w+)", value):
+            found = match[1] == ident and match[2] == match[3] and match[4] == match[5]
+        elif match := re.fullmatch(r"-\d+' OR (\d+)=(\d+)#", value):
+            found = path == "/results.php" and match[1] == match[2]
+        else:
+            found = value == ident
+        rows = "".join('<a href="photo.php?photo_id=7"><img alt="" src="upload/p%d.jpg"></a>' % i for i in range(3))
+        return "<html><h1>Pictures</h1>" + (rows if found else "") + "</html>"
+
     def page(self, path, params):
+        if path in ("/gal.php", "/photo.php", "/results.php"):
+            return 200, self.pictures(path, params)
         if path != "/cat.php":
             return None
         value = params.get("cat_id", "")

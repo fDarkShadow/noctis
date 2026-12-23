@@ -12084,6 +12084,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## innoedit-mock
 - innoedit/innoedit-cgi-command-execution
 
+## inout-easyrooms-mock
+- inout-easyrooms/CVE-2019-25527
+
 ## inserter-cgi-mock
 - inserter-cgi/inserter-cgi-file-inclusion
 
@@ -12484,6 +12487,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## jetspeed-mock
 - jetspeed/CVE-2016-0712
 - jetspeed/CVE-2016-2171
+
+## jettweb-haber-mock
+- jettweb-haber-sitesi/CVE-2019-25515
 
 ## jetty-2080-mock
 - jetty/CVE-2015-2080
@@ -24695,7 +24701,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - xoodigital/CVE-2019-25509
 
 ## xoogallery-mock
+- xoogallery/CVE-2019-25521
+- xoogallery/CVE-2019-25522
 - xoogallery/CVE-2019-25523
+- xoogallery/CVE-2019-25524
 
 ## xoops-2756-mock
 - xoops/CVE-2004-2756
