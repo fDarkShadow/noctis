@@ -2042,6 +2042,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## chipmunk-pwngame-mock
 - chipmunk-pwngame/CVE-2010-4799
 
+## churchcrm-39339-mock
+- churchcrm/CVE-2026-39339
+
 ## chyrp-2743-mock
 - chyrp/CVE-2011-2743
 
@@ -7050,6 +7053,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - drupal/CVE-2025-31673
 - drupal/CVE-2025-31674
 - drupal/CVE-2025-31675
+- erlang-inets/CVE-2026-28808
 - fastgpt/CVE-2026-42302
 - flagr/CVE-2026-130860
 - flatpress/CVE-2020-35241
@@ -15255,6 +15259,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## openaev-24467-mock
 - openaev/CVE-2026-24467
 
+## openam-33439-mock
+- forgerock-openam/CVE-2026-33439
+
 ## openbao-mock
 - openbao/CVE-2026-126310
 
@@ -16809,6 +16816,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## prodigy-commerce-mock
 - wordpress-prodigy-commerce/CVE-2026-0926
+
+## production-ssm-mock
+- production-ssm/CVE-2026-31271
 
 ## profilepress-66047-mock
 - wordpress-wp-user-avatar/CVE-2026-66047
@@ -20583,6 +20593,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-everest-forms-mock
 - wordpress-everest-forms/CVE-2026-115483
+- wordpress-everest-forms/CVE-2026-3296
 
 ## wordpress-fbpromotions-4528-mock
 - wordpress/CVE-2014-4528

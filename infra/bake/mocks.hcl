@@ -538,6 +538,7 @@ group "default" {
     "chipmunk-board-mock",
     "chipmunk-guestbook-mock",
     "chipmunk-pwngame-mock",
+    "churchcrm-39339-mock",
     "chyrp-2743-mock",
     "chyrp-2744-mock",
     "chyrp-mock",
@@ -2682,6 +2683,7 @@ group "default" {
     "open-xchange-mock",
     "open-xchange-server-detect-mock",
     "openaev-24467-mock",
+    "openam-33439-mock",
     "openbao-mock",
     "openbb-board-fid-xss-mock",
     "openbb-mock",
@@ -3187,6 +3189,7 @@ group "default" {
     "prochatrooms-mock",
     "proconos-detect-mock",
     "prodigy-commerce-mock",
+    "production-ssm-mock",
     "profilepress-66047-mock",
     "proftpd-backdoor-mock",
     "proftpd-mock",
@@ -9593,6 +9596,15 @@ target "chipmunk-pwngame-mock" {
   context    = "../docker/chipmunk-pwngame-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/chipmunk-pwngame-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "churchcrm-39339-mock" {
+  name       = "churchcrm-39339-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/churchcrm-39339-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/churchcrm-39339-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -28745,6 +28757,15 @@ target "openaev-24467-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "openam-33439-mock" {
+  name       = "openam-33439-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/openam-33439-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/openam-33439-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "openbao-mock" {
   name       = "openbao-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -33258,6 +33279,15 @@ target "prodigy-commerce-mock" {
   context    = "../docker/prodigy-commerce-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/prodigy-commerce-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "production-ssm-mock" {
+  name       = "production-ssm-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/production-ssm-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/production-ssm-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
