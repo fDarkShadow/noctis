@@ -4402,6 +4402,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## forticlientems-21643-mock
 - forticlientems/CVE-2026-21643
 
+## forticlientems-35616-mock
+- forticlientems/CVE-2026-35616
+
 ## forticlientems-mock
 - forticlientems/CVE-2023-48788
 
@@ -4432,8 +4435,18 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## fortios-zebos-mock
 - fortios/CVE-2015-7361
 
+## fortisandbox-mock
+- fortisandbox/CVE-2026-25089
+- fortisandbox/CVE-2026-26083
+
+## fortiweb-142383-mock
+- fortiweb/CVE-2026-142383
+
 ## fortiweb-25257-mock
 - fortiweb/CVE-2025-25257
+
+## fortiweb-26035-mock
+- fortiweb/CVE-2026-26035
 
 ## foscam-default-credentials-mock
 - foscam/ip-camera-default-credentials

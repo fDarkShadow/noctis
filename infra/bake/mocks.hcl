@@ -1251,6 +1251,7 @@ group "default" {
     "fork-cms-1207-mock",
     "formmail-mock",
     "forticlientems-21643-mock",
+    "forticlientems-35616-mock",
     "forticlientems-mock",
     "fortigate-mock",
     "fortimail-8617-mock",
@@ -1261,7 +1262,10 @@ group "default" {
     "fortios-http-detect-mock",
     "fortios-ssl-vpn-mock",
     "fortios-zebos-mock",
+    "fortisandbox-mock",
+    "fortiweb-142383-mock",
     "fortiweb-25257-mock",
+    "fortiweb-26035-mock",
     "foscam-default-credentials-mock",
     "foscam-mock",
     "fotoweb-login-xss-mock",
@@ -15945,6 +15949,15 @@ target "forticlientems-21643-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "forticlientems-35616-mock" {
+  name       = "forticlientems-35616-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/forticlientems-35616-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/forticlientems-35616-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "forticlientems-mock" {
   name       = "forticlientems-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -16034,6 +16047,24 @@ target "fortios-zebos-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "fortisandbox-mock" {
+  name       = "fortisandbox-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/fortisandbox-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/fortisandbox-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "fortiweb-142383-mock" {
+  name       = "fortiweb-142383-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/fortiweb-142383-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/fortiweb-142383-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "fortiweb-25257-mock" {
   name       = "fortiweb-25257-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -16041,6 +16072,14 @@ target "fortiweb-25257-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/fortiweb-25257-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "fortiweb-26035-mock" {
+  name       = "fortiweb-26035-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/fortiweb-26035-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/fortiweb-26035-mock:${variant}"]
 }
 
 target "foscam-default-credentials-mock" {
