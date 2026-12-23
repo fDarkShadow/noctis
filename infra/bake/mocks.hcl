@@ -2873,6 +2873,7 @@ group "default" {
     "prado-functional-tests-mock",
     "pragmamx-2452-mock",
     "pragyan-cms-mock",
+    "premmerce-wishlist-mock",
     "preprojects-sqli-mock",
     "prestashop-1175-mock",
     "prestashop-bamegamenu-mock",
@@ -3205,6 +3206,7 @@ group "default" {
     "sitescope-admin-server-mock",
     "sitescope-mgmt-mock",
     "sitex-mock",
+    "siyuan-mock",
     "skadate-blogs-xss-mock",
     "skalinks-mock",
     "skull-splitter-guestbook-mock",
@@ -3870,6 +3872,7 @@ group "default" {
     "wing-ftp-web-detect-mock",
     "winmail-server-mock",
     "winsatan-ftp-mock",
+    "winstone-mock",
     "wisegiga-nas-detect-mock",
     "wisegiga-nas-mock",
     "wiser-sip-backup-mock",
@@ -29911,6 +29914,15 @@ target "pragyan-cms-mock" {
   tags       = ["noctis/pragyan-cms-mock:${variant}"]
 }
 
+target "premmerce-wishlist-mock" {
+  name       = "premmerce-wishlist-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/premmerce-wishlist-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/premmerce-wishlist-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "preprojects-sqli-mock" {
   name       = "preprojects-sqli-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -32855,6 +32867,15 @@ target "sitex-mock" {
   context    = "../docker/sitex-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sitex-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "siyuan-mock" {
+  name       = "siyuan-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/siyuan-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/siyuan-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -38800,6 +38821,15 @@ target "winsatan-ftp-mock" {
   context    = "../docker/winsatan-ftp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/winsatan-ftp-mock:${variant}"]
+}
+
+target "winstone-mock" {
+  name       = "winstone-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/winstone-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/winstone-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "wisegiga-nas-detect-mock" {
