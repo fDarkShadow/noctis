@@ -3360,6 +3360,7 @@ group "default" {
     "sonicwall-email-security-detect-mock",
     "sonicwall-gms-0332-mock",
     "sonicwall-gms-mock",
+    "sonicwall-gms-version-mock",
     "sonicwall-gms-xxe-mock",
     "sonicwall-sma-20038-mock",
     "sonicwall-sma-mock",
@@ -4332,6 +4333,7 @@ group "default" {
     "yealink-ip-phone-detect-mock",
     "yealink-mock",
     "yealink-servlet-login-mock",
+    "yeswiki-mock",
     "yii2-mock",
     "your-online-shop-6618-mock",
     "yusasp-asset-manager-mock",
@@ -34390,6 +34392,15 @@ target "sonicwall-gms-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "sonicwall-gms-version-mock" {
+  name       = "sonicwall-gms-version-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sonicwall-gms-version-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sonicwall-gms-version-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "sonicwall-gms-xxe-mock" {
   name       = "sonicwall-gms-xxe-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -43095,6 +43106,15 @@ target "yealink-servlet-login-mock" {
   context    = "../docker/yealink-servlet-login-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/yealink-servlet-login-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "yeswiki-mock" {
+  name       = "yeswiki-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/yeswiki-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/yeswiki-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

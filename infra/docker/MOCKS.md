@@ -847,6 +847,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - avideo/CVE-2026-33352
 - avideo/CVE-2026-33479
 - avideo/CVE-2026-33485
+- avideo/CVE-2026-72748
 
 ## avigilon-camera-default-mock
 - avigilon/avigilon-camera-default-credentials
@@ -17141,6 +17142,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sonicwall-gms-mock
 - sonicwall-gms/gms-appliance-auth-bypass-upload
 
+## sonicwall-gms-version-mock
+- sonicwall-gms/CVE-2026-66145
+
 ## sonicwall-gms-xxe-mock
 - sonicwall-gms/sonicwall-gms-xmlrpc-xxe
 
@@ -20163,6 +20167,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## yealink-servlet-login-mock
 - yealink/yealink-ip-phone-servlet-default-credentials
+
+## yeswiki-mock
+- yeswiki/CVE-2026-46670
 
 ## yii2-mock
 - yii2/CVE-2024-58136
