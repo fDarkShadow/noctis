@@ -865,6 +865,7 @@ group "default" {
     "cve-2026-lot529-mock",
     "cve-2026-lot547-mock",
     "cve-2026-lot572-mock",
+    "cve-2026-lot576-mock",
     "cve2026-lot468-mock",
     "cvs-pserver-mock",
     "cvsweb-detect-mock",
@@ -2342,6 +2343,7 @@ group "default" {
     "lot516-mock",
     "lot558-2026-mock",
     "lot565-2026-mock",
+    "lot581-2026-mock",
     "lotus-domino-0009-mock",
     "lotus-domino-1567-mock",
     "lotus-domino-3015-mock",
@@ -2389,6 +2391,7 @@ group "default" {
     "mailgust-mock",
     "mailreader-mock",
     "mailspect-login-xss-mock",
+    "mailu-dkim-mock",
     "mailu-token-api-mock",
     "majordomo-mock",
     "majordomo2-mock",
@@ -4893,6 +4896,7 @@ group "default" {
     "wordpress-php-speedy-mock",
     "wordpress-php-speedy-title-xss-mock",
     "wordpress-pix-mock",
+    "wordpress-plugins-587-mock",
     "wordpress-pma-mod-mock",
     "wordpress-pods-ajax-mock",
     "wordpress-popup-by-supsystic-73381-mock",
@@ -13094,6 +13098,15 @@ target "cve-2026-lot572-mock" {
   context    = "../docker/cve-2026-lot572-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cve-2026-lot572-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cve-2026-lot576-mock" {
+  name       = "cve-2026-lot576-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cve-2026-lot576-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cve-2026-lot576-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -26286,6 +26299,15 @@ target "lot565-2026-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "lot581-2026-mock" {
+  name       = "lot581-2026-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lot581-2026-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lot581-2026-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "lotus-domino-0009-mock" {
   name       = "lotus-domino-0009-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -26706,6 +26728,15 @@ target "mailspect-login-xss-mock" {
   context    = "../docker/mailspect-login-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mailspect-login-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mailu-dkim-mock" {
+  name       = "mailu-dkim-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mailu-dkim-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mailu-dkim-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -49093,6 +49124,15 @@ target "wordpress-pix-mock" {
   context    = "../docker/wordpress-pix-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-pix-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-plugins-587-mock" {
+  name       = "wordpress-plugins-587-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-plugins-587-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-plugins-587-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
