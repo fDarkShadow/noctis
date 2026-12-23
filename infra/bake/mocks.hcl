@@ -111,6 +111,7 @@ group "default" {
     "airlive-mock",
     "airplay-info-mock",
     "aistore-mock",
+    "ait-core-mock",
     "ait-dsn-mock",
     "aitemi-m300-mock",
     "aiwu-mock",
@@ -3081,6 +3082,8 @@ group "default" {
     "owncloud-datadir-mock",
     "owncloud-graphapi-mock",
     "p1-wimax-modem-login-mock",
+    "p4-search-jdwp-mock",
+    "p4-search-mock",
     "p4-server-mock",
     "pachno-mock",
     "packeteer-packetshaper-detect-mock",
@@ -4815,6 +4818,7 @@ group "default" {
     "wordpress-setup-config-mock",
     "wordpress-shared-files-mock",
     "wordpress-silverorchid-xss-mock",
+    "wordpress-simple-membership-97337-mock",
     "wordpress-simple-payment-mock",
     "wordpress-sitevault-log-mock",
     "wordpress-social-discussions-mock",
@@ -4835,6 +4839,7 @@ group "default" {
     "wordpress-themes-poi-504-mock",
     "wordpress-themes-xss-mock",
     "wordpress-thumbpress-mock",
+    "wordpress-tillkit-mock",
     "wordpress-toolspack-53366-mock",
     "wordpress-twitter-feed-4825-mock",
     "wordpress-udraw-mock",
@@ -6229,6 +6234,15 @@ target "aistore-mock" {
   context    = "../docker/aistore-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/aistore-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ait-core-mock" {
+  name       = "ait-core-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ait-core-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ait-core-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -32774,6 +32788,24 @@ target "p1-wimax-modem-login-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "p4-search-jdwp-mock" {
+  name       = "p4-search-jdwp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/p4-search-jdwp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/p4-search-jdwp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "p4-search-mock" {
+  name       = "p4-search-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/p4-search-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/p4-search-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "p4-server-mock" {
   name       = "p4-server-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -48276,6 +48308,15 @@ target "wordpress-silverorchid-xss-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-simple-membership-97337-mock" {
+  name       = "wordpress-simple-membership-97337-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-simple-membership-97337-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-simple-membership-97337-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-simple-payment-mock" {
   name       = "wordpress-simple-payment-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -48453,6 +48494,15 @@ target "wordpress-thumbpress-mock" {
   context    = "../docker/wordpress-thumbpress-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-thumbpress-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-tillkit-mock" {
+  name       = "wordpress-tillkit-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-tillkit-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-tillkit-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

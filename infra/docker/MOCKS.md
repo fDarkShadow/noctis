@@ -346,6 +346,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## aistore-mock
 - aistore/CVE-2026-65103
 
+## ait-core-mock
+- ait-core/CVE-2026-105105
+
 ## ait-dsn-mock
 - ait-dsn/CVE-2026-60113
 
@@ -16789,6 +16792,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## p1-wimax-modem-login-mock
 - p1-wimax/p1-wimax-modem-default-credentials
 
+## p4-search-jdwp-mock
+- p4-search/CVE-2026-100102
+
+## p4-search-mock
+- p4-search/CVE-2026-100103
+
 ## p4-server-mock
 - p4-server/CVE-2026-6043
 - p4-server/p4-server-unauthenticated-user-listing
@@ -22448,6 +22457,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-silverorchid-xss-mock
 - wordpress-silverorchid/wordpress-silverorchid-search-xss
 
+## wordpress-simple-membership-97337-mock
+- wordpress-simple-membership/CVE-2026-97337
+
 ## wordpress-simple-payment-mock
 - wordpress-simple-payment/CVE-2026-81767
 
@@ -22539,6 +22551,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-thumbpress-mock
 - wordpress-thumbpress/CVE-2026-32549
+
+## wordpress-tillkit-mock
+- wordpress-tillkit/CVE-2026-91078
 
 ## wordpress-toolspack-53366-mock
 - wordpress/toolspack-backdoor-rce
