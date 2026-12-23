@@ -638,6 +638,7 @@ group "default" {
     "codoforum-hybridauth-mock",
     "codoforum-mock",
     "cogent-datahub-mock",
+    "cognition-109437-mock",
     "cohu-camera-mock",
     "coldcalendar-mock",
     "coldfusion-0538-mock",
@@ -1978,6 +1979,7 @@ group "default" {
     "liferay-detect-mock",
     "liferay-mock",
     "liferay-upload-progress-xss-mock",
+    "light-4j-113682-mock",
     "lightllm-103040-mock",
     "lightllm-embed-cache-mock",
     "lightllm-mock",
@@ -2249,6 +2251,7 @@ group "default" {
     "mldonkey-http-detect-mock",
     "mldonkey-mock",
     "mlflow-0545-mock",
+    "mlflow-53995-mock",
     "mnogosearch-mock",
     "mobileiron-mock",
     "mobotix-webcam-mock",
@@ -3597,6 +3600,7 @@ group "default" {
     "subversion-mock",
     "sugarcrm-25034-mock",
     "sugarcrm-mock",
+    "suggestarr-113703-mock",
     "sun-cobalt-adaptive-firewall-exposed-mock",
     "sun-directory-server-detect-mock",
     "sun-portal-4187-mock",
@@ -3614,6 +3618,7 @@ group "default" {
     "surgemail-web-interface-detect-mock",
     "surya-mock",
     "suse-sdbsearch-mock",
+    "sveltekit-114063-mock",
     "svn-entries-mock",
     "swdesk-signin-mock",
     "swe-agent-inspector-mock",
@@ -10322,6 +10327,15 @@ target "cogent-datahub-mock" {
   context    = "../docker/cogent-datahub-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cogent-datahub-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cognition-109437-mock" {
+  name       = "cognition-109437-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cognition-109437-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cognition-109437-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -22291,6 +22305,15 @@ target "liferay-upload-progress-xss-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "light-4j-113682-mock" {
+  name       = "light-4j-113682-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/light-4j-113682-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/light-4j-113682-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "lightllm-103040-mock" {
   name       = "lightllm-103040-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -24713,6 +24736,15 @@ target "mlflow-0545-mock" {
   context    = "../docker/mlflow-0545-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mlflow-0545-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mlflow-53995-mock" {
+  name       = "mlflow-53995-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mlflow-53995-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mlflow-53995-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -36737,6 +36769,15 @@ target "sugarcrm-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "suggestarr-113703-mock" {
+  name       = "suggestarr-113703-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/suggestarr-113703-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/suggestarr-113703-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "sun-cobalt-adaptive-firewall-exposed-mock" {
   name       = "sun-cobalt-adaptive-firewall-exposed-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -36884,6 +36925,15 @@ target "suse-sdbsearch-mock" {
   context    = "../docker/suse-sdbsearch-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/suse-sdbsearch-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sveltekit-114063-mock" {
+  name       = "sveltekit-114063-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sveltekit-114063-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sveltekit-114063-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
