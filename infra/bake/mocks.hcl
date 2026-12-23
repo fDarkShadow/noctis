@@ -2767,6 +2767,7 @@ group "default" {
     "niteserver-ftp-mock",
     "nitroshare-mock",
     "nitter-mock",
+    "nivocart-mock",
     "nntp-detect-mock",
     "nntp-server-detect-mock",
     "nntp-starttls-detect-mock",
@@ -2928,6 +2929,7 @@ group "default" {
     "openmeetings-services-detect-mock",
     "openmrs-mock",
     "opennetadmin-log-poison-mock",
+    "opennms-111235-mock",
     "opennms-89054-mock",
     "opennms-detect-mock",
     "opennms-mock",
@@ -29931,6 +29933,15 @@ target "nitter-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "nivocart-mock" {
+  name       = "nivocart-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/nivocart-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/nivocart-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "nntp-detect-mock" {
   name       = "nntp-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -31369,6 +31380,15 @@ target "opennetadmin-log-poison-mock" {
   context    = "../docker/opennetadmin-log-poison-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/opennetadmin-log-poison-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "opennms-111235-mock" {
+  name       = "opennms-111235-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/opennms-111235-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/opennms-111235-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
