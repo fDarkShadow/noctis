@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""WordPress with VidShop for WooCommerce: 1.10.0 (vuln) serves any product id through a video, 1.11.0 does not."""
+"""WordPress with VidShop for WooCommerce: 1.10.0 (vuln) serves any product id through a video, later releases do not."""
 import json, os, re
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from urllib.parse import parse_qs, unquote, urlsplit
@@ -35,7 +35,7 @@ class Handler(BaseHTTPRequestHandler):
         path = url.path[len(PREFIX):]
         if path == "/wp-content/plugins/vidshop-for-woocommerce/readme.txt":
             name = "Another plugin" if MODE == "other_product" else "VidShop \u2013 Shoppable Videos for WooCommerce"
-            return self._send(200, "=== %s ===\nStable tag: %s\n" % (name, "1.10.0" if VULN else "1.11.0"), "text/plain")
+            return self._send(200, "=== %s ===\nStable tag: %s\n" % (name, "1.10.0" if VULN else "1.10.1"), "text/plain")
         if route == "/vsfw/v1/videos":
             videos = [] if MODE == "no_proof" else [{"id": 1, "status": "published", "products": [{"id": 11, "title": "Tagged"}]}]
             return self._send(200, {"data": videos, "pagination": {"total": len(videos)}})

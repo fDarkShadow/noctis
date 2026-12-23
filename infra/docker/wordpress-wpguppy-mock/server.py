@@ -53,7 +53,7 @@ class Handler(BaseHTTPRequestHandler):
             user = query.get("userId", [""])[0]
             if self.headers.get("Authorization") != "Bearer mock." + user.encode().hex() + ".sig" or not VULN:
                 return self._send(401, {"code": "invalid_token"})
-            m = re.match(r"^0 UNION SELECT 1 FROM DUAL WHERE ([0-9]+)\*([0-9]+)=([0-9]+) #$", user)
+            m = re.match(r"^4294967295 UNION SELECT 1 FROM DUAL WHERE ([0-9]+)\*([0-9]+)=([0-9]+) #$", user)
             truth = bool(m) and int(m.group(1)) * int(m.group(2)) == int(m.group(3))
             return self._send(200, {"status": 200, "muteNotification": truth})
         return self._send(404, {"code": "rest_no_route"})
