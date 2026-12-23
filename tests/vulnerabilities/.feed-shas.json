@@ -2475,7 +2475,7 @@
   "freepbx/CVE-2012-4870.yaml": "cffd054b1e374ce19ce57f20aea456282d8f14a20ac5b37d076e7a7805118f28",
   "freepbx/CVE-2014-1903.yaml": "72783c88b50be8b03abfe5c813a4bbd32a342c279da3a1b75f71294b6b580fbf",
   "freepbx/CVE-2014-7235.yaml": "6bd423934911010776b5fec767f9a9407c89731b922433898773105198ee6d9e",
-  "freepbx/CVE-2026-46376.yaml": "b3139ac675fa986f4ffe1eb6af15db9c6b6e6fe0c5e660c8f7e471e1615c838c",
+  "freepbx/CVE-2026-46376.yaml": "4a47a63b58d4f787ea097d26542961c14af5bab89f77aaaabde30c7b050bdbec",
   "freepbx/freepbx-gen-amp-conf-disclosure.yaml": "f1bd1b357f9fa92d60e2525a6695d99083968f444b363541683ace71aae51a60",
   "freepbx/freepbx-hotelwakeup-savecall-rce.yaml": "d9d4d4cd4d960348199755509ca9396c478af88f524ab4e2d8146212866bee6e",
   "freepbx/freepbx-music-upload-rce.yaml": "836b517dbce1227657d543d23db136bac1b23b9ea4eb6b0a0c80fba4e74ee4b5",
