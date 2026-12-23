@@ -4655,6 +4655,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## goanywhere-mock
 - goanywhere/CVE-2024-0204
 
+## gofound-mock
+- gofound/CVE-2026-120444
+
 ## gogs-25242-mock
 - gogs/CVE-2026-25242
 
@@ -4969,6 +4972,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## hotex-billing-manager-mock
 - hotex-billing-manager/CVE-2015-2781
+
+## hotgo-mock
+- hotgo/CVE-2026-120447
 
 ## hp-data-protector-mock
 - hp-data-protector/CVE-2016-2004
@@ -6874,6 +6880,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - joomla-balbooa-forms/CVE-2026-65880
 - joomla-balbooa-gridbox/CVE-2026-65886
 - joomla-balbooa-gridbox/CVE-2026-65890
+- joomla-custom-tables/CVE-2026-105606
+- joomla-dj-classifieds/CVE-2026-105604
 - joomla-dj-classifieds/CVE-2026-61424
 - joomla-edocman/CVE-2026-57832
 - joomla-osgallery/CVE-2026-88854

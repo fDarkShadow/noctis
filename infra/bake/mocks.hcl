@@ -1343,6 +1343,7 @@ group "default" {
     "goahead-mock",
     "goanywhere-0669-mock",
     "goanywhere-mock",
+    "gofound-mock",
     "gogs-25242-mock",
     "golabi-cms-lfi-mock",
     "gollem-3447-mock",
@@ -1444,6 +1445,7 @@ group "default" {
     "hosting-controller-mock",
     "hotel-portal-xss-mock",
     "hotex-billing-manager-mock",
+    "hotgo-mock",
     "hp-data-protector-mock",
     "hp-deskjet-13753-mock",
     "hp-ggw-detect-mock",
@@ -16613,6 +16615,15 @@ target "goanywhere-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "gofound-mock" {
+  name       = "gofound-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/gofound-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/gofound-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "gogs-25242-mock" {
   name       = "gogs-25242-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -17516,6 +17527,15 @@ target "hotex-billing-manager-mock" {
   context    = "../docker/hotex-billing-manager-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/hotex-billing-manager-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "hotgo-mock" {
+  name       = "hotgo-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hotgo-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hotgo-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
