@@ -2,7 +2,7 @@
 """WP Fast Total Search: search page with the WordPress body classes.
 
 WPFTS_MODE: vuln (1.80.280) | patched (1.81.282)
-WPFTS_VARIANT: "" | empty (nothing indexed) | other (core search, no plugin)   WPFTS_PREFIX: sub-directory
+WPFTS_VARIANT: "" | empty (nothing indexed) | assets (no readme) | other (core search, no plugin)   WPFTS_PREFIX: sub-directory
 """
 import os
 from urllib.parse import parse_qs, urlsplit
@@ -35,15 +35,16 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(404, "Not found")
         path = url.path[len(PREFIX):]
         query = parse_qs(url.query)
-        if path == BASE + "readme.txt" and VARIANT != "other":
+        if path == BASE + "readme.txt" and VARIANT not in ("other", "assets"):
             return self._send(200, "=== WP Fast Total Search - The Power of Indexed Search ===\nStable tag: %s\n" % VERSION, "text/plain")
         if path != "/":
             return self._send(404, "Not found")
         if "s" not in query:
-            return self._send(200, '<html><body class="home blog">ok</body></html>')
+            link = '<link href="%s%sstyle/wpfts_autocomplete.css?ver=%s">' % (PREFIX, BASE, VERSION) if VARIANT != "other" else ""
+            return self._send(200, '<html>%s<body class="home blog">ok</body></html>' % link)
         term = query["s"][0]
         hit = term in WORDS
-        if VULN and VARIANT == "" and query.get("sentence") == ["1"]:
+        if VULN and VARIANT in ("", "assets") and query.get("sentence") == ["1"]:
             hit = hit or term.endswith('" or 1=1 or "x')
         cls = "search-results" if hit else "search-no-results"
         self._send(200, '<html><body class="search %s">search</body></html>' % cls)
