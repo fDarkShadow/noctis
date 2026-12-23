@@ -475,6 +475,7 @@ group "default" {
     "brother-telnet-mock",
     "brotli-decoder-mock",
     "browsercrm-mock",
+    "brpc-auth-mock",
     "bscw-mock",
     "budibase-mock",
     "buffalo-20090-mock",
@@ -2188,6 +2189,7 @@ group "default" {
     "lara-dashboard-mock",
     "laravel-http-detect-mock",
     "laravel-mock",
+    "laravel-token-guard-mock",
     "lasernet-cms-sqli-mock",
     "latepoint-sqli-mock",
     "lazyown-mock",
@@ -3472,6 +3474,7 @@ group "default" {
     "psychoblogger-mock",
     "psychostats-1417-mock",
     "ptzoptics-mock",
+    "pulsar-manager-mock",
     "pulse-cms-mock",
     "pulse-secure-mock",
     "pumukit-version-mock",
@@ -4280,6 +4283,7 @@ group "default" {
     "trixbox-panel-variables-disclosure-mock",
     "trombinoscope-mock",
     "truc-mock",
+    "trudesk-mock",
     "truebooker-14349-mock",
     "truebooker-61950-mock",
     "trustport-webfilter-mock",
@@ -9496,6 +9500,15 @@ target "browsercrm-mock" {
   context    = "../docker/browsercrm-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/browsercrm-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "brpc-auth-mock" {
+  name       = "brpc-auth-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/brpc-auth-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/brpc-auth-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -24806,6 +24819,15 @@ target "laravel-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "laravel-token-guard-mock" {
+  name       = "laravel-token-guard-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/laravel-token-guard-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/laravel-token-guard-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "lasernet-cms-sqli-mock" {
   name       = "lasernet-cms-sqli-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -36278,6 +36300,15 @@ target "ptzoptics-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "pulsar-manager-mock" {
+  name       = "pulsar-manager-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pulsar-manager-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pulsar-manager-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "pulse-cms-mock" {
   name       = "pulse-cms-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -43484,6 +43515,15 @@ target "truc-mock" {
   context    = "../docker/truc-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/truc-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "trudesk-mock" {
+  name       = "trudesk-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/trudesk-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/trudesk-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
