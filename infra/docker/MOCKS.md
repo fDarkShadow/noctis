@@ -6323,6 +6323,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - drupal/drupal-6-5-multiple
 - drupal/drupal-7-39-multiple
 - drupal/drupal-7-39-sqli-xss
+- flowise/CVE-2025-71324
+- flowise/CVE-2025-71327
+- flowise/CVE-2025-71333
 - flowise/CVE-2026-130796
 - flowise/CVE-2026-30821
 - flowise/CVE-2026-30824
@@ -7132,6 +7135,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-geodirectory/CVE-2026-84813
 - wordpress-ingenioso-theme/CVE-2025-69117
 - wordpress-kapee-theme/CVE-2026-39446
+- wordpress-lighthouse-theme/CVE-2025-58902
+- wordpress-line-agency-theme/CVE-2025-69175
 - wordpress-marcell/CVE-2026-62001
 - wordpress-meta-box-aio/CVE-2026-39761
 - wordpress-miniorange-otp-verification/CVE-2026-85984
