@@ -92,6 +92,8 @@ class SshServer(paramiko.ServerInterface):
             if MODE == "vuln" and b"/home/xd/terminal/XDTerminal && echo" in command:
                 out += "NOCTIS%d-SFX\n" % (1337 * 7331)
             reply = out.encode()
+        if os.environ.get("SFX_USER_SHELL") == "switch":
+            reply = b"% Invalid input\nCore-IDC>\n<IDC>\n"
         # Answer after this handler returns, so the exec request is acknowledged
         # before the channel carries data and closes.
         threading.Timer(0.2, send_reply, args=(channel, reply)).start()
