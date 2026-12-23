@@ -314,6 +314,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## agora-mock
 - agora/CVE-2001-1199
 
+## agora-project-fileread-mock
+- agora-project/CVE-2025-67076
+
 ## agora-project-mock
 - agora-project/CVE-2026-63146
 - agora-project/CVE-2026-63163
@@ -16235,6 +16238,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## nntp-starttls-detect-mock
 - general/nntp-starttls-detect
 
+## noaa-las-mock
+- noaa-las/CVE-2025-62193
+
 ## nodebb-9286-mock
 - nodebb/CVE-2015-9286
 
@@ -22435,6 +22441,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-ali2woo-lite/CVE-2026-148824
 - wordpress-ali2woo-lite/CVE-2026-148824-include
 - wordpress-simple-user-registration/CVE-2026-9020
+
+## wordpress-2026-lot627-mock
+- wordpress-news-and-blog-designer-bundle/CVE-2025-14502
+- wordpress-shipping-rate-by-cities/CVE-2025-14770
+- wordpress-simply-schedule-appointments/CVE-2025-12166
 
 ## wordpress-2026-proof-mock
 - wordpress-relevanssi-light/CVE-2026-59533
