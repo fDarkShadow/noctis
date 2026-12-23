@@ -923,6 +923,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - avideo/CVE-2026-33352
 - avideo/CVE-2026-33479
 - avideo/CVE-2026-33485
+- avideo/CVE-2026-40911
 - avideo/CVE-2026-59808
 - avideo/CVE-2026-72748
 - avideo/CVE-2026-84208
@@ -17313,6 +17314,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - roxen/roxen-counter-module-enabled
 
 ## roxy-wi-mock
+- roxy-wi/CVE-2026-33432
 - roxy-wi/CVE-2026-45567
 
 ## rpcbind-dump-detect-mock
@@ -17588,6 +17590,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## sendio-http-detect-mock
 - sendio/sendio-http-detect
+
+## sendmachine-mock
+- sendmachine/CVE-2026-6235
 
 ## sendmail-mock
 - sendmail/CVE-1999-0095

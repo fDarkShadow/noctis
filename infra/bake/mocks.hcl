@@ -3435,6 +3435,7 @@ group "default" {
     "senaite-54569-mock",
     "sendcard-mock",
     "sendio-http-detect-mock",
+    "sendmachine-mock",
     "sendmail-mock",
     "sennet-datalogger-mock",
     "sentinel-6534-mock",
@@ -35460,6 +35461,15 @@ target "sendio-http-detect-mock" {
   context    = "../docker/sendio-http-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sendio-http-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sendmachine-mock" {
+  name       = "sendmachine-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sendmachine-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sendmachine-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
