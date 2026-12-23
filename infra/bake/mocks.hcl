@@ -319,6 +319,7 @@ group "default" {
     "aztek-forum-2725-mock",
     "b2epms-sqli-mock",
     "b2evolution-title-sqli-mock",
+    "b3log-solo-mock",
     "ba-systems-mock",
     "babygekko-mock",
     "backupbuddy-mock",
@@ -619,6 +620,7 @@ group "default" {
     "clipbucket-mock",
     "clipperz-rpc-rce-mock",
     "clipshare-ugroup-sqli-mock",
+    "cloudcmd-mock",
     "cloudera-manager-config-mock",
     "cloudflare-trace-mock",
     "cloudpaste-mock",
@@ -2516,6 +2518,7 @@ group "default" {
     "nntp-server-detect-mock",
     "nntp-starttls-detect-mock",
     "nodebb-9286-mock",
+    "nodepress-mock",
     "nodesforum-mock",
     "nordex-nc2-5408-mock",
     "norman-security-suite-detect-mock",
@@ -3108,6 +3111,7 @@ group "default" {
     "presto-pagemanager-mock",
     "presto-player-mock",
     "pretty-link-mock",
+    "prime-cms-mock",
     "primefaces-1000486-mock",
     "print-invoice-56060-mock",
     "printenv-cgi-exposed-mock",
@@ -7531,6 +7535,15 @@ target "b2evolution-title-sqli-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "b3log-solo-mock" {
+  name       = "b3log-solo-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/b3log-solo-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/b3log-solo-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "ba-systems-mock" {
   name       = "ba-systems-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -10209,6 +10222,15 @@ target "clipshare-ugroup-sqli-mock" {
   context    = "../docker/clipshare-ugroup-sqli-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/clipshare-ugroup-sqli-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cloudcmd-mock" {
+  name       = "cloudcmd-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cloudcmd-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cloudcmd-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -27150,6 +27172,15 @@ target "nodebb-9286-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "nodepress-mock" {
+  name       = "nodepress-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/nodepress-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/nodepress-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "nodesforum-mock" {
   name       = "nodesforum-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -32440,6 +32471,15 @@ target "pretty-link-mock" {
   context    = "../docker/pretty-link-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/pretty-link-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "prime-cms-mock" {
+  name       = "prime-cms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/prime-cms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/prime-cms-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
