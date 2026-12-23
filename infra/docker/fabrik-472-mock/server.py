@@ -2,6 +2,7 @@
 """Fabrik (com_fabrik) manifest mock for the checks of releases before 4.7.2.
 
 FABRIK_MODE: vuln (4.7.1), patched (4.7.2), other (a different component under the same path).
+FABRIK_VERSION: announce this release instead (other fixed lines, e.g. 4.7.10).
 """
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -29,6 +30,7 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(404, "Not found")
         name = "Other Component" if MODE == "other" else "com_fabrik"
         version = "4.7.2" if MODE == "patched" else "4.7.1"
+        version = os.environ.get("FABRIK_VERSION") or version
         self._send(200, f'<?xml version="1.0"?>\n<extension type="component">\n'
                         f"\t<name>{name}</name>\n\t<version>{version}</version>\n</extension>\n",
                    "application/xml")

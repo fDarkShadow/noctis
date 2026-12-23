@@ -1480,6 +1480,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## better-auth-mock
 - better-auth/CVE-2026-110862
 - better-auth/CVE-2026-110864
+- better-auth/CVE-2026-150674
 
 ## beward-cgi-view-image-unauthenticated-mock
 - beward/beward-cgi-view-image-unauthenticated
@@ -4129,6 +4130,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - aruba-fabric-composer/CVE-2026-95750
 
 ## fabrik-472-mock
+- joomla-fabrik/CVE-2026-145514
 - joomla-fabrik/CVE-2026-76571
 - joomla-fabrik/CVE-2026-76597
 - joomla-fabrik/CVE-2026-76602
@@ -8723,6 +8725,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - serendipity/CVE-2017-5476
 - serendipity/CVE-2017-5609
 - serendipity/CVE-2019-11870
+- shiny/CVE-2026-123729
 - siyuan/CVE-2026-54066
 - siyuan/CVE-2026-69083
 - slah/CVE-2026-30994
@@ -9195,6 +9198,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-complianz-gdpr/CVE-2022-0193
 - wordpress-complianz-gdpr/CVE-2023-1069
 - wordpress-complianz-gdpr/CVE-2023-33333
+- wordpress-complianz-gdpr/CVE-2026-121654
 - wordpress-contact-form-7-simple-recaptcha/CVE-2022-2187
 - wordpress-contact-form-7/CVE-2020-35489
 - wordpress-contact-form-7/CVE-2026-114432
@@ -19070,6 +19074,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## tt-web-site-manager-mock
 - tt-web-site-manager/CVE-2009-4732
+
+## turbogears-mock
+- turbogears/CVE-2026-150360
 
 ## turboseek-tseekdir-mock
 - turboseek/turboseek-tseekdir-file-read
