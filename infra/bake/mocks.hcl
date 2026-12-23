@@ -3659,6 +3659,7 @@ group "default" {
     "quickshare-mock",
     "quicksilver-forums-detect-mock",
     "quicksilver-forums-mock",
+    "quirky-gita-themerex-mock",
     "quixplorer-download-mock",
     "quixplorer-mock",
     "quotes-llama-56062-mock",
@@ -38177,6 +38178,15 @@ target "quicksilver-forums-mock" {
   context    = "../docker/quicksilver-forums-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/quicksilver-forums-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "quirky-gita-themerex-mock" {
+  name       = "quirky-gita-themerex-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/quirky-gita-themerex-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/quirky-gita-themerex-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
