@@ -1124,6 +1124,7 @@ group "default" {
     "dokuwiki-2129-mock",
     "dokuwiki-3727-mock",
     "dokuwiki-debian-default-admin-mock",
+    "dolibarr-25357-mock",
     "dolibarr-89013-mock",
     "dolibarr-dav-mock",
     "dolibarr-document-xss-mock",
@@ -1240,6 +1241,7 @@ group "default" {
     "egroupware-mock",
     "ehcp-applyforaccount-mock",
     "ejabberd-detect-mock",
+    "ekrishta-25351-mock",
     "ektron-mock",
     "elasticsearch-1427-mock",
     "elasticsearch-3120-mock",
@@ -2584,6 +2586,7 @@ group "default" {
     "mdpro-mock",
     "measuresoft-scadapro-mock",
     "mec-11349-mock",
+    "meddream-25374-mock",
     "media-in-spot-page-lfi-mock",
     "mediahouse-statistics-server-mock",
     "mediatrix-1612-mock",
@@ -4079,6 +4082,7 @@ group "default" {
     "smarterstats-mock",
     "smartertrack-mock",
     "smartos-mock",
+    "smartshop-25341-mock",
     "smartwares-home-easy-detect-mock",
     "smartweares-home-easy-data-dat-disclosure-mock",
     "smartweares-home-easy-system-page-auth-bypass-mock",
@@ -4536,6 +4540,7 @@ group "default" {
     "twiki-9325-mock",
     "twiki-9367-mock",
     "twiki-mock",
+    "twitter-clone-25364-mock",
     "twonky-7171-mock",
     "twonky-console-mock",
     "twonky-mock",
@@ -15628,6 +15633,15 @@ target "dokuwiki-debian-default-admin-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "dolibarr-25357-mock" {
+  name       = "dolibarr-25357-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dolibarr-25357-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dolibarr-25357-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "dolibarr-89013-mock" {
   name       = "dolibarr-89013-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -16662,6 +16676,15 @@ target "ejabberd-detect-mock" {
   context    = "../docker/ejabberd-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ejabberd-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ekrishta-25351-mock" {
+  name       = "ekrishta-25351-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ekrishta-25351-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ekrishta-25351-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -28673,6 +28696,15 @@ target "mec-11349-mock" {
   context    = "../docker/mec-11349-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mec-11349-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "meddream-25374-mock" {
+  name       = "meddream-25374-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/meddream-25374-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/meddream-25374-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -42021,6 +42053,15 @@ target "smartos-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "smartshop-25341-mock" {
+  name       = "smartshop-25341-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/smartshop-25341-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/smartshop-25341-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "smartwares-home-easy-detect-mock" {
   name       = "smartwares-home-easy-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -46105,6 +46146,15 @@ target "twiki-mock" {
   context    = "../docker/twiki-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/twiki-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "twitter-clone-25364-mock" {
+  name       = "twitter-clone-25364-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/twitter-clone-25364-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/twitter-clone-25364-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
