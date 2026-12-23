@@ -411,19 +411,18 @@ mod tests {
 
     #[test]
     fn scram_sha256_proof_rfc7677_vector() {
-        let server = "r=rOprNGfwEbeRWgbNEkqO%hvYDpWUa2RaTCAfuxFIlj)hNlF$k0,s=W22ZaJ0SNY7soEsUEjb6gQ==,i=4096";
-        let fin = "c=biws,r=rOprNGfwEbeRWgbNEkqO%hvYDpWUa2RaTCAfuxFIlj)hNlF$k0";
-        let proof =
-            super::scram_sha256_proof("pencil", "n=user,r=rOprNGfwEbeRWgbNEkqO", server, fin);
+        // through the engine, as a feed calls it
+        let proof = eval_str(
+            r#"scram_sha256_proof("pencil", "n=user,r=rOprNGfwEbeRWgbNEkqO",
+                "r=rOprNGfwEbeRWgbNEkqO%hvYDpWUa2RaTCAfuxFIlj)hNlF$k0,s=W22ZaJ0SNY7soEsUEjb6gQ==,i=4096",
+                "c=biws,r=rOprNGfwEbeRWgbNEkqO%hvYDpWUa2RaTCAfuxFIlj)hNlF$k0")"#,
+        );
         assert_eq!(proof, "dHzbZapWIk4jUhN+Ute9ytag9zjfMHgsqmmiz7AndVQ=");
-        assert_eq!(
-            super::scram_sha256_proof("x", "a", "r=a,s=???,i=1", "b"),
-            ""
-        );
-        assert_eq!(
-            super::scram_sha256_proof("x", "a", "r=a,s=AAAA,i=99999999", "b"),
-            ""
-        );
+        // malformed salt, excessive iteration count
+        for server in ["r=a,s=???,i=1", "r=a,s=AAAA,i=99999999"] {
+            let code = format!(r#"scram_sha256_proof("x", "a", "{server}", "b")"#);
+            assert_eq!(eval_str(&code), "");
+        }
     }
 
     #[test]
