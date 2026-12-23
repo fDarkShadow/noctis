@@ -1700,6 +1700,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## brickcom-camera-mock
 - brickcom/brickcom-default-credentials
 
+## bridgehead-filestore-mock
+- bridgehead-filestore/CVE-2026-39920
+
 ## brio-odscgi-mock
 - brio/brio-odscgi-htmlfile-traversal
 
@@ -12777,6 +12780,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - mediawiki/CVE-2014-9479
 - mediawiki/CVE-2014-9480
 
+## megacms-mock
+- megacms/CVE-2026-3325
+
 ## megafilemanager-cimages-traversal-mock
 - megafilemanager/megafilemanager-cimages-traversal
 
@@ -15287,6 +15293,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## opencatalogue-mock
 - openmairie-opencatalogue/CVE-2010-1999
 
+## opencats-installer-mock
+- opencats/CVE-2026-27760
+
 ## openchamber-mock
 - openchamber/CVE-2026-53975
 - openchamber/CVE-2026-53976
@@ -15765,6 +15774,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## p1-wimax-modem-login-mock
 - p1-wimax/p1-wimax-modem-default-credentials
+
+## p4-server-mock
+- p4-server/CVE-2026-6043
+- p4-server/p4-server-unauthenticated-user-listing
 
 ## packeteer-packetshaper-detect-mock
 - packeteer/packeteer-packetshaper-login-detect
