@@ -4524,6 +4524,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## gscripts-dns-tools-mock
 - gscripts-dns-tools/gscripts-dns-tools-dig-rce
 
+## guardian-34113-mock
+- guardian-language-system/CVE-2026-34113
+- guardian-language-system/CVE-2026-34114
+- guardian-language-system/CVE-2026-34115
+- guardian-language-system/CVE-2026-34116
+- guardian-language-system/CVE-2026-34117
+
 ## guppy-2853-mock
 - guppy/CVE-2005-2853
 

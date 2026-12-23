@@ -1309,6 +1309,7 @@ group "default" {
     "greymatter-2816-mock",
     "groupwise-admin-console-detect-mock",
     "gscripts-dns-tools-mock",
+    "guardian-34113-mock",
     "guppy-2853-mock",
     "guppy-3156-mock",
     "gw-security-camera-default-mock",
@@ -16007,6 +16008,15 @@ target "gscripts-dns-tools-mock" {
   context    = "../docker/gscripts-dns-tools-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/gscripts-dns-tools-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "guardian-34113-mock" {
+  name       = "guardian-34113-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/guardian-34113-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/guardian-34113-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
