@@ -3,6 +3,7 @@
 
 KIWI_MODE:    vuln | patched
 KIWI_VARIANT: "" | noauth (auth disabled, so reading is intended) | other (another app that 404s /raw/)
+              | unlisted (visibility "unlisted": /raw/ and the file API open on purpose) | branded (custom name)
 """
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -25,9 +26,13 @@ class Handler(BaseHTTPRequestHandler):
         if path == "/api/kiwi/tree":
             return (200, "application/json", "{}") if VARIANT == "noauth" else DENIED
         if path == "/llms.txt":
+            if VARIANT == "branded":
+                return (200, LLMS[1], "# Team wiki\n\nfetch `/llms-full.txt` to get everything.\n")
             return LLMS
+        if path == "/api/kiwi/file":
+            return MISSING if VARIANT in ("noauth", "unlisted") else DENIED
         if path.startswith("/raw/"):
-            return MISSING if VULN or VARIANT == "noauth" else DENIED
+            return MISSING if VULN or VARIANT in ("noauth", "unlisted") else DENIED
         return MISSING
 
     def do_GET(self):
