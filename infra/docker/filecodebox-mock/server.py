@@ -3,10 +3,12 @@
 
 vuln    : wrong codes are counted per X-Real-IP / X-Forwarded-For value
 patched : headers ignored, counted per socket address
+split   : headers ignored, two counters picked at random (several workers)
 other   : another application answering 200 to everything
 """
 import json
 import os
+import random
 import time
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
@@ -45,6 +47,8 @@ class Handler(BaseHTTPRequestHandler):
         ip = self.client_address[0]
         if MODE == "vuln":
             ip = self.headers.get("X-Real-IP") or self.headers.get("X-Forwarded-For") or ip
+        if MODE == "split":
+            ip = (ip, random.randrange(2))
         count, last = HITS.get(ip, (0, 0.0))
         if time.monotonic() - last > WINDOW:
             count = 0
