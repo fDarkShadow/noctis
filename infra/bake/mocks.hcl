@@ -2019,6 +2019,7 @@ group "default" {
     "livezilla-mock",
     "lm-starmail-mock",
     "lmcache-mock",
+    "lmdeploy-mock",
     "lmtp-detect-mock",
     "loadmaster-mock",
     "localweb2000-mock",
@@ -4161,6 +4162,7 @@ group "default" {
     "wordpress-2026-lot184-mock",
     "wordpress-2026-lot197-mock",
     "wordpress-2026-lot202-mock",
+    "wordpress-2026-lot226-mock",
     "wordpress-2026-proof-mock",
     "wordpress-2287-mock",
     "wordpress-2334-mock",
@@ -22651,6 +22653,15 @@ target "lmcache-mock" {
   context    = "../docker/lmcache-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/lmcache-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "lmdeploy-mock" {
+  name       = "lmdeploy-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lmdeploy-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lmdeploy-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -41777,6 +41788,15 @@ target "wordpress-2026-lot202-mock" {
   context    = "../docker/wordpress-2026-lot202-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-2026-lot202-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-2026-lot226-mock" {
+  name       = "wordpress-2026-lot226-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-2026-lot226-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-2026-lot226-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

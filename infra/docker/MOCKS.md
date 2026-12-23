@@ -11916,6 +11916,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## lmcache-mock
 - lmcache/CVE-2026-107204
 
+## lmdeploy-mock
+- lmdeploy/CVE-2026-119706
+
 ## lmtp-detect-mock
 - general/lmtp-detect
 
@@ -19808,6 +19811,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-site-setup-wizard/CVE-2026-89195
 - wordpress-wp-partner/CVE-2026-89234
 - wordpress-wpcues-basic-quiz/CVE-2026-89214
+
+## wordpress-2026-lot226-mock
+- wordpress-acf-extended/CVE-2026-110305
+- wordpress-ecommerce-product-catalog/CVE-2026-116851
+- wordpress-email-templates/CVE-2026-107630
+- wordpress-wp-easy-pay/CVE-2026-39734
 
 ## wordpress-2026-proof-mock
 - wordpress-relevanssi-light/CVE-2026-59533
