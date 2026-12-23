@@ -14955,6 +14955,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## nginx-ui-mock
 - nginx-ui/CVE-2026-27944
 
+## nginx-ui-setup-mock
+- nginx-ui/CVE-2026-42221
+- nginx-ui/CVE-2026-42238
+
 ## nginxpulse-mock
 - nginxpulse/CVE-2026-129171
 
@@ -17509,6 +17513,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## salescart-login-mock
 - salescart/salescart-login-sqli
+
+## salon-booking-mock
+- wordpress-salon-booking/CVE-2026-6320
 
 ## saltstack-16846-mock
 - saltstack/CVE-2020-16846
@@ -21275,6 +21282,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-gde-mock
 - wordpress/CVE-2014-9173
+
+## wp-geo-mashup-4062-mock
+- wordpress-geo-mashup/CVE-2026-4062
 
 ## wp-google-maps-10692-mock
 - wordpress/CVE-2019-10692
