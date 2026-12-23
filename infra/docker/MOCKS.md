@@ -2910,6 +2910,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## core-ftp-mock
 - core-ftp/core-ftp-dir-traversal
 
+## core-php-admin-panel-70758-mock
+- core-php-admin-panel/CVE-2025-70758
+
 ## corehttp-mock
 - corehttp/CVE-2009-3586
 - corehttp/corehttp-cgi-command-execution
@@ -13640,6 +13643,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## lucent-vitalsuite-mock
 - lucent-vitalsuite/CVE-2002-0236
+
+## lupsonline-link-netwerk-15285-mock
+- wordpress-lupsonline-link-netwerk/CVE-2025-15285
 
 ## lutron-detect-mock
 - lutron/lutron-detect
@@ -24374,6 +24380,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## yoco-logs-mock
 - wordpress-yoco-payment-gateway/CVE-2025-13801
+
+## youdatasum-cpas-57529-mock
+- youdatasum-cpas/CVE-2025-57529
 
 ## your-online-shop-6618-mock
 - your-online-shop/CVE-2014-6618
