@@ -272,6 +272,7 @@ group "default" {
     "asterisk-guest-mock",
     "astium-mock",
     "astroid-21628-mock",
+    "astronrpa-gateway-mock",
     "astrospaces-mock",
     "asus-1437-mock",
     "asus-4497-mock",
@@ -1343,6 +1344,7 @@ group "default" {
     "flexwatch-mock",
     "flir-brickstream-mock",
     "flir-camera-mock",
+    "floci-mock",
     "flussonic-traversal-lfi-mock",
     "fog-server-sqli-mock",
     "fonality-trixbox-mock",
@@ -1518,6 +1520,7 @@ group "default" {
     "gradio-mock",
     "grafana-26148-mock",
     "grafana-mock",
+    "grandnews-theme-mock",
     "grandstream-gxp-2329-mock",
     "grandstream-gxp-http-detect-mock",
     "grandstream-gxp-mock",
@@ -2172,6 +2175,7 @@ group "default" {
     "laravel-http-detect-mock",
     "laravel-mock",
     "lasernet-cms-sqli-mock",
+    "latepoint-sqli-mock",
     "lazyown-mock",
     "lcdproc-detect-mock",
     "ldap-mock",
@@ -4464,6 +4468,7 @@ group "default" {
     "web-inf-doubleslash-mock",
     "web-inf-lowdot-webxml-disclosure-mock",
     "web-installers-mock",
+    "web-plura-backup-mock",
     "web-remote-viewer-mock",
     "web-shopper-mock",
     "webadmin-php-show-mock",
@@ -7635,6 +7640,15 @@ target "astroid-21628-mock" {
   context    = "../docker/astroid-21628-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/astroid-21628-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "astronrpa-gateway-mock" {
+  name       = "astronrpa-gateway-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/astronrpa-gateway-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/astronrpa-gateway-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -17215,6 +17229,15 @@ target "flir-camera-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "floci-mock" {
+  name       = "floci-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/floci-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/floci-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "flussonic-traversal-lfi-mock" {
   name       = "flussonic-traversal-lfi-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -18778,6 +18801,15 @@ target "grafana-mock" {
   context    = "../docker/grafana-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/grafana-mock:${variant}"]
+}
+
+target "grandnews-theme-mock" {
+  name       = "grandnews-theme-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/grandnews-theme-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/grandnews-theme-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "grandstream-gxp-2329-mock" {
@@ -24619,6 +24651,15 @@ target "lasernet-cms-sqli-mock" {
   context    = "../docker/lasernet-cms-sqli-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/lasernet-cms-sqli-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "latepoint-sqli-mock" {
+  name       = "latepoint-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/latepoint-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/latepoint-sqli-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -45090,6 +45131,15 @@ target "web-installers-mock" {
   context    = "../docker/web-installers-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/web-installers-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "web-plura-backup-mock" {
+  name       = "web-plura-backup-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/web-plura-backup-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/web-plura-backup-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
