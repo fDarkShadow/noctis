@@ -7348,7 +7348,7 @@
   "openbao/CVE-2026-126310.yaml": "06184d5bd571eed17128a0dcdbcf43c2d4bcfd0f0db96b70ae08c615deb20331",
   "openbb/openbb-board-fid-xss.yaml": "56fd0ad63f390adc18e4bc4b78122916556fb3db74d1744abc102b37d7ed4351",
   "openbb/openbb-read-sqli-member-xss.yaml": "67772a7da880e47633c05f9c21c07adfb828671932636a576c0fc07bb51dfefc",
-  "openbiz-cubi/CVE-2018-25209.yaml": "732ed0ed9dff93aadab5f86b9810b772b239e206aa193219860b243c0dd5626a",
+  "openbiz-cubi/CVE-2018-25209.yaml": "caa8e64164aebf0a20489d69a2f00e3c40f2a13de995e8130071c1f051cf39a4",
   "openc3-cosmos/CVE-2025-68271.yaml": "7943ea952b6d83d76574b5ec948acfb772c58892f830b2bc814d60036c54b300",
   "opencart-tmd-vendor-system/CVE-2021-47928.yaml": "b3457b55d8b0c5cced179d5c45e004bcbc58339b4cf3b04bf922819a2d8c15a1",
   "opencart/CVE-2009-1621.yaml": "123e30110e7eb2ce3a6c0e1ad17fa83fe5e8994c0a12bd5289d3de86032ea8db",
