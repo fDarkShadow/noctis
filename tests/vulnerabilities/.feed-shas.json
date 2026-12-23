@@ -9976,7 +9976,7 @@
   "tautulli/CVE-2026-31831.yaml": "c74442b414cc225afbafa891750f3f409c2ea95b89b0f09c0aa5a35f4218d918",
   "tautulli/CVE-2026-41065.yaml": "d945c3cc1be14f5a7cca2dc3cfe08aa181ef381ad44a823aa8ab3378c49d0230",
   "tautulli/tautulli-image-path-traversal.yaml": "45da9ad923c11df09e1a697db742e5bf382f5cc68a396f5752de446889f2a51a",
-  "tbea-tlogger/CVE-2025-13294.yaml": "843a995b1103bcc27f4c2961b69741c9a02c77c8d22b1032fc389be6ae39e46e",
+  "tbea-tlogger/CVE-2025-13294.yaml": "bd902e0b4b105bf7ec2c4f448ab076f234c9357f1275f802f3610e8fdba89da4",
   "tbed/CVE-2026-145831.yaml": "7466f0b24b8119bd49676ac34bb0dce6d141fa1a6a081c2855840d869adfb5a9",
   "tbk-dvr/CVE-2018-9995.yaml": "60ccb66c3a1bfd7820db1c1633ce7b9bc17f53d3d4d2ae99d2788e1bdbef5990",
   "tbk-dvr/CVE-2024-3721.yaml": "74a83e302f2424b30aa2efd330bfafb1628e5a4e0dccc784e805cc2d396f218c",
