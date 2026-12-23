@@ -1520,6 +1520,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## bigtree-4879-mock
 - bigtree/CVE-2013-4879
 
+## bisheng-mock
+- bisheng/CVE-2026-135211
+
 ## bisonftp-mock
 - bisonftp/CVE-2015-7602
 
@@ -11580,6 +11583,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## kentico-mock
 - kentico/CVE-2025-2747
 
+## kerberos-agent-mock
+- kerberos-agent/CVE-2026-135208
+
 ## kerberos-detect-mock
 - general/kerberos-kdc-detect-udp
 
@@ -20693,6 +20699,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - fundiin/CVE-2026-81649
 - mobile-builder/CVE-2026-103695
 - tcard-wp/CVE-2026-81420
+
+## wp-lot250-mock
+- wordpress-nexter-blocks-pro/CVE-2026-125294
+- wordpress-wordform/CVE-2026-127024
 
 ## wp-lot61-mock
 - wordpress-ecommerce-product-catalog/CVE-2026-52693
