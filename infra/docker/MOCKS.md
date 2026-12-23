@@ -4095,6 +4095,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dokuwiki-debian-default-admin-mock
 - dokuwiki/dokuwiki-debian-default-admin
 
+## dolibarr-25357-mock
+- dolibarr/CVE-2018-25357
+
 ## dolibarr-89013-mock
 - dolibarr/CVE-2026-89013
 
@@ -4455,6 +4458,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ejabberd-detect-mock
 - ejabberd/ejabberd-http-detect
+
+## ekrishta-25351-mock
+- ekrishta/CVE-2018-25351
 
 ## ektron-mock
 - ektron/CVE-2012-5357
@@ -13951,11 +13957,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - news-website-script/CVE-2019-25668
 - resourcespace/CVE-2019-25662
 
-## lot697-mock
-- nordex-n149/CVE-2018-25333
-- openbiz-cubi/CVE-2018-25209
-- wordpress-wp-google-drive/CVE-2018-25326
-- xataboost-cms/CVE-2018-25300
+## lot704-sqli-mock
+- aiopmsd/CVE-2018-25420
+- tickets-cad/CVE-2018-25398
+- tickets-cad/CVE-2018-25402
+- tickets-cad/CVE-2018-25404
 
 ## lotus-domino-0009-mock
 - lotus-domino/CVE-2001-0009
@@ -14379,6 +14385,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## mec-11349-mock
 - wordpress-modern-events-calendar-lite/CVE-2026-11349
+
+## meddream-25374-mock
+- meddream/CVE-2018-25374
 
 ## media-in-spot-page-lfi-mock
 - media-in-spot/media-in-spot-page-lfi
@@ -20298,6 +20307,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## smartos-mock
 - adtran-smartos/CVE-2026-132152
 
+## smartshop-25341-mock
+- smartshop/CVE-2018-25341
+
 ## smartwares-home-easy-detect-mock
 - smartweares/smartwares-home-easy-detect
 
@@ -21726,6 +21738,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## twiki-mock
 - twiki/CVE-2012-6329
 - twiki/CVE-2014-7236
+
+## twitter-clone-25364-mock
+- twitter-clone/CVE-2018-25364
 
 ## twonky-7171-mock
 - twonky/CVE-2018-7171
@@ -24788,6 +24803,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## xaraya-detect-mock
 - xaraya/xaraya-detect
+
+## xataboost-nordex-cubi-mock
+- nordex-n149/CVE-2018-25333
+- openbiz-cubi/CVE-2018-25209
+- wordpress-wp-google-drive/CVE-2018-25326
+- xataboost-cms/CVE-2018-25300
 
 ## xataface-48552-mock
 - xataface/xataface-webauction-librariandb
