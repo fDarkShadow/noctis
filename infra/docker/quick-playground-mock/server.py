@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Quick Playground 1.3.1 (vuln) / 1.3.2 (patched) readme and REST index; noindex: route index disabled."""
+"""Quick Playground 1.3.1 (vuln) / 1.3.2 (patched) readme and REST index (QP_VERSION overrides the readme version); noindex: route index disabled."""
 import os, time, re
 from urllib.parse import unquote_plus, urlsplit, parse_qs
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
