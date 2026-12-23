@@ -1322,6 +1322,7 @@ group "default" {
     "goollery-2246-mock",
     "gorse-mock",
     "gosmart-mock",
+    "gpt-crawler-mock",
     "gpt4free-mcp-mock",
     "gpustack-mock",
     "gradio-mock",
@@ -4055,6 +4056,7 @@ group "default" {
     "wordpress-2026-lot128-mock",
     "wordpress-2026-lot139-mock",
     "wordpress-2026-lot151-mock",
+    "wordpress-2026-lot153-mock",
     "wordpress-2026-proof-mock",
     "wordpress-2287-mock",
     "wordpress-2334-mock",
@@ -16295,6 +16297,15 @@ target "gosmart-mock" {
   context    = "../docker/gosmart-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/gosmart-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "gpt-crawler-mock" {
+  name       = "gpt-crawler-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/gpt-crawler-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/gpt-crawler-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -40690,6 +40701,15 @@ target "wordpress-2026-lot151-mock" {
   context    = "../docker/wordpress-2026-lot151-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-2026-lot151-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-2026-lot153-mock" {
+  name       = "wordpress-2026-lot153-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-2026-lot153-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-2026-lot153-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

@@ -4572,6 +4572,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - gosmart/CVE-2004-1588
 - gosmart/CVE-2004-1589
 
+## gpt-crawler-mock
+- gpt-crawler/CVE-2026-82286
+
 ## gpt4free-mcp-mock
 - gpt4free/CVE-2026-156570
 
@@ -19371,6 +19374,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-mobile-app-for-woocommerce/CVE-2026-27330
 - wordpress-music-player-for-woocommerce/CVE-2026-78283
 - wordpress-visitor-traffic-real-time-statistics-pro/CVE-2026-32479
+
+## wordpress-2026-lot153-mock
+- wordpress-addify-registration-fields/CVE-2026-15369
+- wordpress-icollect/CVE-2026-77012
+- wordpress-rest-routes/CVE-2026-16061
+- wordpress-uix-usercenter/CVE-2026-16259
 
 ## wordpress-2026-proof-mock
 - wordpress-relevanssi-light/CVE-2026-59533
