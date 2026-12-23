@@ -733,6 +733,7 @@ group "default" {
     "crestron-airmedia-3929-mock",
     "crestron-airmedia-detection-mock",
     "crestron-airmedia-mock",
+    "crmeb-mock",
     "crushftp-31161-mock",
     "crushftp-mock",
     "cruxcms-2717-mock",
@@ -2231,6 +2232,7 @@ group "default" {
     "memcached-mock",
     "memcached-tcp-mock",
     "memphis-mdocs-traversal-mock",
+    "memphis-mock",
     "merak-webmail-1503-mock",
     "merak-webmail-4556-mock",
     "merak-webmail-mock",
@@ -3794,6 +3796,7 @@ group "default" {
     "textpattern-q-xss-mock",
     "tftgallery-adminlangfile-lfi-mock",
     "tftgallery-mock",
+    "thanos-receive-mock",
     "thecartpress-mock",
     "thecartpress-postids-xss-mock",
     "theia-mock",
@@ -3920,6 +3923,7 @@ group "default" {
     "tutos-mock",
     "tversity-geturl-mock",
     "tvt-dvr-mock",
+    "twenty-bazarr-2026-mock",
     "twiki-1838-mock",
     "twiki-3010-mock",
     "twiki-3841-mock",
@@ -3970,6 +3974,7 @@ group "default" {
     "urcs-mock",
     "usc-e-shop-27539-mock",
     "usvn-4719-mock",
+    "uz801-mock",
     "v-webmail-mock",
     "vacron-mock",
     "valarsoft-webmatic-mock",
@@ -4363,6 +4368,7 @@ group "default" {
     "wordpress-premium-2026-mock",
     "wordpress-printcart-9725-mock",
     "wordpress-product-designer-mock",
+    "wordpress-qrcdr-mock",
     "wordpress-radius-booking-mock",
     "wordpress-rapisafe-recaptcha-mock",
     "wordpress-rb-agency-mock",
@@ -4577,6 +4583,7 @@ group "default" {
     "wsus-admin-console-detect-mock",
     "wu-imapd-1782-mock",
     "wukong-hrm-mock",
+    "wukongim-mock",
     "wwwboard-mock",
     "wwwcount-mock",
     "x-cart-1178-mock",
@@ -4610,6 +4617,7 @@ group "default" {
     "xerver-3562-mock",
     "xerver-mock",
     "xhp-cms-mock",
+    "xiaomi-miwifi-mock",
     "xiaomusic-mock",
     "xibo-mock",
     "xikestor-25070-mock",
@@ -11283,6 +11291,15 @@ target "crestron-airmedia-mock" {
   context    = "../docker/crestron-airmedia-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/crestron-airmedia-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "crmeb-mock" {
+  name       = "crmeb-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/crmeb-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/crmeb-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -24662,6 +24679,15 @@ target "memphis-mdocs-traversal-mock" {
   context    = "../docker/memphis-mdocs-traversal-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/memphis-mdocs-traversal-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "memphis-mock" {
+  name       = "memphis-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/memphis-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/memphis-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -38606,6 +38632,15 @@ target "tftgallery-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "thanos-receive-mock" {
+  name       = "thanos-receive-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/thanos-receive-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/thanos-receive-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "thecartpress-mock" {
   name       = "thecartpress-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -39737,6 +39772,15 @@ target "tvt-dvr-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "twenty-bazarr-2026-mock" {
+  name       = "twenty-bazarr-2026-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/twenty-bazarr-2026-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/twenty-bazarr-2026-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "twiki-1838-mock" {
   name       = "twiki-1838-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -40182,6 +40226,15 @@ target "usvn-4719-mock" {
   context    = "../docker/usvn-4719-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/usvn-4719-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "uz801-mock" {
+  name       = "uz801-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/uz801-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/uz801-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -43710,6 +43763,15 @@ target "wordpress-product-designer-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-qrcdr-mock" {
+  name       = "wordpress-qrcdr-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-qrcdr-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-qrcdr-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-radius-booking-mock" {
   name       = "wordpress-radius-booking-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -45635,6 +45697,15 @@ target "wukong-hrm-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wukongim-mock" {
+  name       = "wukongim-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wukongim-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wukongim-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wwwboard-mock" {
   name       = "wwwboard-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -45928,6 +45999,15 @@ target "xhp-cms-mock" {
   context    = "../docker/xhp-cms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/xhp-cms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "xiaomi-miwifi-mock" {
+  name       = "xiaomi-miwifi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/xiaomi-miwifi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/xiaomi-miwifi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

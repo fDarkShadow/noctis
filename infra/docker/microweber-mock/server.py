@@ -4,7 +4,9 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from urllib.parse import parse_qs, urlsplit
 from mocklib import serve
 
-VULN_MODE = os.environ.get("MICROWEBER_MODE", "patched") == "vuln"
+MODE = os.environ.get("MICROWEBER_MODE", "patched")
+VULN_MODE = MODE == "vuln"
+# "catchall": passes the product check but returns a passwd file to every request.
 # "direct": web server rewrites /userfiles/ to the front controller; "index": only the index.php form reaches it
 ROUTE = os.environ.get("MICROWEBER_ROUTE", "direct")
 
@@ -25,6 +27,11 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         url = urlsplit(self.path)
+        if MODE == "catchall":
+            return self._send(200, "mw.settings = {};\n" + PASSWD, "text/plain")
+        base = url.path[len("/index.php"):] if url.path.startswith("/index.php/") else url.path
+        if base == "/apijs_settings" and (ROUTE == "direct" or url.path != base):
+            return self._send(200, "mw.settings = {};", "application/javascript")
         prefix = "/userfiles/" if ROUTE == "direct" else "/index.php/userfiles/"
         if url.path.startswith(prefix):
             target = parse_qs(url.query).get("path", [""])[0]
