@@ -23,7 +23,17 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
+    def _catchall(self):
+        # Honeypot: the same passwd file for any request.
+        if os.environ.get("WPMF_VARIANT") == "catchall":
+            self.rfile.read(int(self.headers.get("Content-Length") or 0))
+            self._send(200, PASSWD)
+            return True
+        return False
+
     def do_GET(self):
+        if self._catchall():
+            return
         u = urlsplit(self.path)
         if u.path == PREFIX + "/wp-content/plugins/wp-media-folder-addon/readme.txt":
             name = "Another Gallery Addon" if OTHER else "WP Media Folder Addon"
@@ -32,6 +42,8 @@ class Handler(BaseHTTPRequestHandler):
         self._send(404, "Not found")
 
     def do_POST(self):
+        if self._catchall():
+            return
         length = int(self.headers.get("Content-Length") or 0)
         form = parse_qs(self.rfile.read(length).decode("latin-1"))
         u = urlsplit(self.path)
