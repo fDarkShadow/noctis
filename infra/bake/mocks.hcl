@@ -1604,6 +1604,7 @@ group "default" {
     "guppy-2853-mock",
     "guppy-3156-mock",
     "gw-security-camera-default-mock",
+    "gym-management-mock",
     "h2ogpt-mock",
     "ha-bridge-detect-mock",
     "ha-bridge-mock",
@@ -19748,6 +19749,15 @@ target "gw-security-camera-default-mock" {
   context    = "../docker/gw-security-camera-default-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/gw-security-camera-default-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "gym-management-mock" {
+  name       = "gym-management-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/gym-management-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/gym-management-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
