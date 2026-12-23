@@ -854,6 +854,7 @@ group "default" {
     "cutenews-1659-mock",
     "cutenews-mock",
     "cutenews-search-path-xss-mock",
+    "cve-2025-lot606-mock",
     "cve-2025-lot610-mock",
     "cve-2025-lot619-mock",
     "cve-2025-lot620-mock",
@@ -13068,6 +13069,15 @@ target "cutenews-search-path-xss-mock" {
   context    = "../docker/cutenews-search-path-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cutenews-search-path-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cve-2025-lot606-mock" {
+  name       = "cve-2025-lot606-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cve-2025-lot606-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cve-2025-lot606-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

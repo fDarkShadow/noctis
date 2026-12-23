@@ -3115,6 +3115,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cutenews-search-path-xss-mock
 - cutenews/cutenews-search-path-xss
 
+## cve-2025-lot606-mock
+- dokans/CVE-2025-70841
+- newgen-omnidocs/CVE-2025-69907
+- wordpress-kalrav-ai-agent/CVE-2025-13374
+
 ## cve-2025-lot610-mock
 - wordpress-homeroofer-theme/CVE-2025-58954
 - wordpress-learnify-theme/CVE-2025-60085
