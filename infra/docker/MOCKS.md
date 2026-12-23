@@ -2823,12 +2823,6 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - traccar/CVE-2026-126777
 - wordpress-ninja-forms-uploads/CVE-2026-126537
 
-## cve-2026-lot254-mock
-- bazarr/CVE-2026-137585
-- twenty/CVE-2026-137584
-- wordpress-swift-performance-lite/CVE-2026-119153
-- wordpress-wp-file-upload/CVE-2026-134173
-
 ## cve-2026-lot260-mock
 - joomla-joodatabase/CVE-2026-142141
 - joomla-ochsubscriptions/CVE-2026-133343
@@ -19129,6 +19123,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## tvt-dvr-mock
 - tvt-dvr/CVE-2013-6023
+
+## twenty-bazarr-2026-mock
+- bazarr/CVE-2026-137585
+- twenty/CVE-2026-137584
+- wordpress-swift-performance-lite/CVE-2026-119153
+- wordpress-wp-file-upload/CVE-2026-134173
 
 ## twiki-1838-mock
 - twiki/CVE-2011-1838

@@ -766,7 +766,6 @@ group "default" {
     "cve-2026-lot231-mock",
     "cve-2026-lot232-mock",
     "cve-2026-lot236-mock",
-    "cve-2026-lot254-mock",
     "cve-2026-lot260-mock",
     "cvs-pserver-mock",
     "cvsweb-detect-mock",
@@ -3917,6 +3916,7 @@ group "default" {
     "tutos-mock",
     "tversity-geturl-mock",
     "tvt-dvr-mock",
+    "twenty-bazarr-2026-mock",
     "twiki-1838-mock",
     "twiki-3010-mock",
     "twiki-3841-mock",
@@ -11577,15 +11577,6 @@ target "cve-2026-lot236-mock" {
   context    = "../docker/cve-2026-lot236-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cve-2026-lot236-mock:${variant}"]
-  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
-}
-
-target "cve-2026-lot254-mock" {
-  name       = "cve-2026-lot254-mock-${variant}"
-  matrix     = { variant = ["vuln", "patched"] }
-  context    = "../docker/cve-2026-lot254-mock"
-  dockerfile = "Dockerfile.${variant}"
-  tags       = ["noctis/cve-2026-lot254-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -39704,6 +39695,15 @@ target "tvt-dvr-mock" {
   context    = "../docker/tvt-dvr-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/tvt-dvr-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "twenty-bazarr-2026-mock" {
+  name       = "twenty-bazarr-2026-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/twenty-bazarr-2026-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/twenty-bazarr-2026-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
