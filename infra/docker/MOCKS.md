@@ -14528,6 +14528,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## openchamber-mock
 - openchamber/CVE-2026-53975
 - openchamber/CVE-2026-53976
+- openchamber/openchamber-unauthenticated-command-execution
 
 ## opencimetiere-mock
 - opencimetiere/CVE-2010-1944
