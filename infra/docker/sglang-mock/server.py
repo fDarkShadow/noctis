@@ -2,7 +2,9 @@
 """SGLang mock: multimodal server (HTTP + ZeroMQ broker) and LLM server.
 
 SGLANG_VERSION overrides the announced version; SGLANG_API_KEY=1 refuses unauthenticated POSTs to
-/update_weights_from_tensor (CVE-2026-86793).
+/update_weights_from_tensor (CVE-2026-86793). SGLANG_ADMIN_ONLY=1 sets an administrator key only:
+/load_lora_adapter is refused, and /load_lora_adapter_from_tensors is too unless SGLANG_MODE=vuln
+(CVE-2026-127222).
 
 SGLANG_MODE:
   vuln     all four flaws
@@ -121,11 +123,23 @@ class Handler(BaseHTTPRequestHandler):
                                         "[{'type': 'missing', 'loc': ('body', "
                                         "'serialized_named_tensors'), 'msg': 'Field required'}]"})
             return self._send(400, {"success": False, "message": "invalid payload"})
+        if self.path in ("/load_lora_adapter", "/load_lora_adapter_from_tensors"):
+            return self._lora()
         if self.path == "/v1/images/edits":
             return self._edits(raw)
         if self.path == "/generate":
             return self._generate(raw)
         return self._send(404, {"detail": "Not Found"})
+
+    def _lora(self):
+        unguarded = self.path == "/load_lora_adapter_from_tensors" and VULN
+        if os.environ.get("SGLANG_ADMIN_ONLY") and not unguarded:
+            return self._send(401, {"error": "Unauthorized"})
+        fields = ("lora_name", "config_dict", "serialized_named_tensors") \
+            if self.path.endswith("_from_tensors") else ("lora_name", "lora_path")
+        errors = ", ".join("{'type': 'missing', 'loc': ('body', '%s'), 'msg': 'Field required'}" % f
+                           for f in fields)
+        return self._send(400, {"object": "error", "type": "Bad Request", "message": "[%s]" % errors})
 
     def _edits(self, raw):
         m = re.search(rb'name="image"; filename="([^"]*)"', raw)
