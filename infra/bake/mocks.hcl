@@ -4626,6 +4626,7 @@ group "default" {
     "wordpress-lot69-mock",
     "wordpress-lot76-mock",
     "wordpress-lot85-mock",
+    "wordpress-mailgun-mock",
     "wordpress-material-dashboard-6079-mock",
     "wordpress-midtrans-mock",
     "wordpress-mobilechief-captcha-xss-mock",
@@ -4633,6 +4634,7 @@ group "default" {
     "wordpress-newsletter-subscription-xss-mock",
     "wordpress-nmedia-uploader-53132-mock",
     "wordpress-nospampti-mock",
+    "wordpress-notification-master-mock",
     "wordpress-object-sync-mock",
     "wordpress-online-contact-widget-mock",
     "wordpress-paymob-sqli-mock",
@@ -4943,6 +4945,7 @@ group "default" {
     "xiaomusic-mock",
     "xibo-mock",
     "xikestor-25070-mock",
+    "xinference-61539-mock",
     "xinference-mock",
     "xiongmai-dvr-mock",
     "xm-easy-ftp-35239-mock",
@@ -46403,6 +46406,15 @@ target "wordpress-lot85-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-mailgun-mock" {
+  name       = "wordpress-mailgun-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-mailgun-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-mailgun-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-material-dashboard-6079-mock" {
   name       = "wordpress-material-dashboard-6079-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -46463,6 +46475,15 @@ target "wordpress-nospampti-mock" {
   context    = "../docker/wordpress-nospampti-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-nospampti-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-notification-master-mock" {
+  name       = "wordpress-notification-master-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-notification-master-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-notification-master-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -49251,6 +49272,15 @@ target "xikestor-25070-mock" {
   context    = "../docker/xikestor-25070-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/xikestor-25070-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "xinference-61539-mock" {
+  name       = "xinference-61539-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/xinference-61539-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/xinference-61539-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
