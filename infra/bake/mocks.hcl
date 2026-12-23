@@ -2490,6 +2490,7 @@ group "default" {
     "mcafee-intrushield-console-mock",
     "mcafee-mycio-detect-mock",
     "mcafee-mycio-mock",
+    "mcp-atlassian-152966-mock",
     "mcp-atlassian-77242-mock",
     "mcp-atlassian-mock",
     "mcp-gitlab-mock",
@@ -3128,6 +3129,7 @@ group "default" {
     "orangehrm-plugincontroller-lfi-mock",
     "orbis-cms-mock",
     "orbit-mcp-mock",
+    "orbit-voice-mock",
     "ordasoft-cck-upload-mock",
     "order-up-mock",
     "orientdb-default-creds-mock",
@@ -4524,6 +4526,7 @@ group "default" {
     "viewvc-0736-mock",
     "viewvc-mock",
     "vigorconnect-mock",
+    "vikappointments-guest-mock",
     "vikunja-mock",
     "viralator-mock",
     "virtualizor-mock",
@@ -27672,6 +27675,15 @@ target "mcafee-mycio-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "mcp-atlassian-152966-mock" {
+  name       = "mcp-atlassian-152966-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mcp-atlassian-152966-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mcp-atlassian-152966-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "mcp-atlassian-77242-mock" {
   name       = "mcp-atlassian-77242-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -33367,6 +33379,15 @@ target "orbit-mcp-mock" {
   context    = "../docker/orbit-mcp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/orbit-mcp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "orbit-voice-mock" {
+  name       = "orbit-voice-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/orbit-voice-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/orbit-voice-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -45834,6 +45855,15 @@ target "vigorconnect-mock" {
   context    = "../docker/vigorconnect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/vigorconnect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "vikappointments-guest-mock" {
+  name       = "vikappointments-guest-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vikappointments-guest-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vikappointments-guest-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
