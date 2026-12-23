@@ -2204,6 +2204,7 @@ group "default" {
     "mcafee-intrushield-console-mock",
     "mcafee-mycio-detect-mock",
     "mcafee-mycio-mock",
+    "mcp-atlassian-mock",
     "mcshoutbox-mock",
     "mdaemon-detect-mock",
     "mdns-udp-detect-mock",
@@ -2759,6 +2760,7 @@ group "default" {
     "orangehrm-jobvacancy-xss-mock",
     "orangehrm-plugincontroller-lfi-mock",
     "orbis-cms-mock",
+    "orbit-mcp-mock",
     "ordasoft-cck-upload-mock",
     "order-up-mock",
     "orientdb-default-creds-mock",
@@ -4525,6 +4527,7 @@ group "default" {
     "wp-spider-calendar-mock",
     "wp-spider-calendar-sqli-mock",
     "wp-stats-dashboard-mock",
+    "wp-steam-auth-mock",
     "wp-support-plus-mock",
     "wp-survey-poll-mock",
     "wp-symposium-2695-mock",
@@ -24417,6 +24420,15 @@ target "mcafee-mycio-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "mcp-atlassian-mock" {
+  name       = "mcp-atlassian-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mcp-atlassian-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mcp-atlassian-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "mcshoutbox-mock" {
   name       = "mcshoutbox-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -29368,6 +29380,15 @@ target "orbis-cms-mock" {
   context    = "../docker/orbis-cms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/orbis-cms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "orbit-mcp-mock" {
+  name       = "orbit-mcp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/orbit-mcp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/orbit-mcp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -45157,6 +45178,15 @@ target "wp-stats-dashboard-mock" {
   context    = "../docker/wp-stats-dashboard-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-stats-dashboard-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-steam-auth-mock" {
+  name       = "wp-steam-auth-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-steam-auth-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-steam-auth-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
