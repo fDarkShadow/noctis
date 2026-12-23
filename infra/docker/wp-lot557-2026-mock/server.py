@@ -37,11 +37,11 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(200 if url.path == "/" else 404, "<title>Another site</title>")
         if MOCK == "nocodb" and MODE == "old":
             if url.path == "/api/v1/db/meta/nocodb/info":
-                doc = {"authType": "jwt", "projectHasAdmin": True, "version": "0.111.0"}
+                doc = {"authType": "jwt", "projectHasAdmin": True, "version": os.environ.get("NC_VERSION") or "0.111.0"}
                 return self._send(200, json.dumps(doc, separators=(",", ":")), "application/json")
             return self._send(404, "Not found")
         if MOCK == "nocodb" and url.path == "/api/v2/meta/nocodb/info":
-            version = {"patched": "2026.08.0", "calver": "2026.07.3"}.get(MODE, "0.265.1")
+            version = os.environ.get("NC_VERSION") or ("2026.08.0" if MODE == "patched" else "0.265.1")
             doc = {"authType": "jwt", "baseHasAdmin": True, "version": version}
             return self._send(200, json.dumps(doc, separators=(",", ":")), "application/json")
         if MOCK == "lms" and url.path == "/":
