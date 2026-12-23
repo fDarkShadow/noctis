@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Roxy-WI login page and /api/gpt.
+"""Roxy-WI login page, /api/gpt and /internal/show_version.
 
 ROXY_MODE:    vuln | patched
+ROXY_VERSION: overrides the version of /internal/show_version
 ROXY_VARIANT: "" | other (another product that also answers 415 on /api/gpt)
 """
 import os
@@ -10,6 +11,7 @@ from mocklib import serve
 
 VULN = os.environ.get("ROXY_MODE", "patched") == "vuln"
 VARIANT = os.environ.get("ROXY_VARIANT", "")
+VERSION = os.environ.get("ROXY_VERSION") or ("8.2.8.2" if VULN else "8.3.0")
 
 LOGIN = ('<html lang="en"><body><div id="main_div"><div id="login-form"><span id="logo_span">'
          '<img src="/static/images/logo_login.png"></span><form class="form-horizontal" id="auth" method="post">'
@@ -31,6 +33,8 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if self.path.split("?", 1)[0] == "/login":
             self._send(200, "<html><title>Sign in</title></html>" if VARIANT == "other" else LOGIN)
+        elif self.path == "/internal/show_version" and VARIANT != "other":
+            self._send(200, '{"current_ver":"%s","need_update":0,"new_ver":""}' % VERSION, "application/json")
         else:
             self._send(404, "Not found")
 
