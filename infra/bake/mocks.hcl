@@ -34,6 +34,7 @@ group "default" {
     "achievo-detect-mock",
     "achievo-xss-mock",
     "acidcat-cms-mock",
+    "acm-search-71467-mock",
     "acontent-mock",
     "acora-cms-4725-mock",
     "acora-cms-mock",
@@ -490,6 +491,7 @@ group "default" {
     "calendar-express-mock",
     "calendarix-cal-login-xss-mock",
     "calendarix-mock",
+    "calibre-73249-mock",
     "calibre-static-traversal-mock",
     "callbackery-mock",
     "cambium-cnpilot-detect-mock",
@@ -2031,6 +2033,7 @@ group "default" {
     "kerio-control-detect-mock",
     "kerio-control-dologin-xss-mock",
     "kerio-winroute-mock",
+    "kestra-73246-mock",
     "kestra-mock",
     "keycloak-http-detect-mock",
     "keylime-mock",
@@ -5287,6 +5290,15 @@ target "acidcat-cms-mock" {
   context    = "../docker/acidcat-cms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/acidcat-cms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "acm-search-71467-mock" {
+  name       = "acm-search-71467-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/acm-search-71467-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/acm-search-71467-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -9365,6 +9377,15 @@ target "calendarix-mock" {
   context    = "../docker/calendarix-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/calendarix-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "calibre-73249-mock" {
+  name       = "calibre-73249-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/calibre-73249-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/calibre-73249-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -23134,6 +23155,15 @@ target "kerio-winroute-mock" {
   context    = "../docker/kerio-winroute-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/kerio-winroute-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "kestra-73246-mock" {
+  name       = "kestra-73246-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/kestra-73246-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/kestra-73246-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
