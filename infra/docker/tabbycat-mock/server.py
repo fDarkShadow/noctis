@@ -22,8 +22,10 @@ class Handler(BaseHTTPRequestHandler):
         if self.path == "/api":
             root = {"_links": {"v1": "http://mock/api/v1"}, "timezone": "UTC"}
             if MODE != "other":
-                root["version"] = "2.12.1" if MODE == "vuln" else "2.12.2"
-                root["version_name"] = "Ukrainian Levkoy"
+                root["version"] = {"vuln": "2.12.1", "vuln29": "2.9.3"}.get(MODE, "2.12.2")
+                # Releases before 2.10 publish no version_name.
+                if MODE != "vuln29":
+                    root["version_name"] = "Ukrainian Levkoy"
             self._send(200, root)
         else:
             self._send(404, {"detail": "Not found."})
