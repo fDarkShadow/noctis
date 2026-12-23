@@ -8777,6 +8777,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - tikiwiki/CVE-2024-51508
 - tikiwiki/CVE-2024-51509
 - tinyphpforum/tinyphpforum-traversal-auth-bypass
+- traefik/CVE-2026-114656
 - typo3/CVE-2019-11832
 - typo3/CVE-2019-12747
 - typo3/CVE-2019-12748
@@ -10328,6 +10329,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - xwiki/CVE-2026-26000
 - xwiki/CVE-2026-33229
 - xwiki/CVE-2026-40104
+- yootheme/CVE-2026-102785
 - zabbix/CVE-2009-4499
 - zabbix/CVE-2009-4500
 - zabbix/CVE-2009-4501
@@ -14738,6 +14740,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## obm-mock
 - obm/CVE-2011-5144
+
+## obot-token-request-mock
+- obot/CVE-2026-114662
 
 ## ocean12-membership-mock
 - ocean12-membership-manager/CVE-2008-6371
@@ -20016,6 +20021,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-cf7integrations-6445-mock
 - wordpress/CVE-2014-6445
+
+## wordpress-click-n-chat-mock
+- wordpress-click-n-chat/CVE-2026-92997
+- wordpress-click-n-chat/CVE-2026-92998
 
 ## wordpress-clockstone-upload-mock
 - wordpress/wordpress-clockstone-upload

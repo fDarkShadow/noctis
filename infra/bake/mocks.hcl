@@ -2554,6 +2554,7 @@ group "default" {
     "nuuo-nvrmini2-mock",
     "obby-service-detect-mock",
     "obm-mock",
+    "obot-token-request-mock",
     "ocean12-membership-mock",
     "ocportal-mock",
     "ocs-inventory-mock",
@@ -4220,6 +4221,7 @@ group "default" {
     "wordpress-cargo-events-2026-mock",
     "wordpress-cf7-salesforce-mock",
     "wordpress-cf7integrations-6445-mock",
+    "wordpress-click-n-chat-mock",
     "wordpress-clockstone-upload-mock",
     "wordpress-cloudsafe365-mock",
     "wordpress-crawlrate-yolink-mock",
@@ -27444,6 +27446,15 @@ target "obm-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "obot-token-request-mock" {
+  name       = "obot-token-request-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/obot-token-request-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/obot-token-request-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "ocean12-membership-mock" {
   name       = "ocean12-membership-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -42326,6 +42337,15 @@ target "wordpress-cf7integrations-6445-mock" {
   context    = "../docker/wordpress-cf7integrations-6445-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-cf7integrations-6445-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-click-n-chat-mock" {
+  name       = "wordpress-click-n-chat-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-click-n-chat-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-click-n-chat-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
