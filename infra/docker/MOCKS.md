@@ -5787,6 +5787,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - jira/jira-4-1-multiple
 - jira/jira-6-0-5-directory-traversal
 - joomla-jdownloads/CVE-2026-61900
+- joomla-os-cck/CVE-2026-102428
 - joomla/CVE-2010-3712
 - joomla/CVE-2015-8769
 - joomla/CVE-2016-9838
@@ -6107,7 +6108,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-piotnet-addons-for-elementor-pro/CVE-2026-4885
 - wordpress-vavo-core/CVE-2026-28570
 - wordpress-vikappointments/CVE-2026-15918
+- wordpress-vikappointments/CVE-2026-87115
 - wordpress-woocommerce-abandoned-cart-pro/CVE-2026-66682
+- wordpress-wp-stats-manager/CVE-2026-96267
 
 ## http-php-backup-files-mock
 - general/http-php-backup-files
@@ -20245,6 +20248,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-safe-search-4518-mock
 - wordpress/CVE-2010-4518
+
+## wp-saveto-wishlist-mock
+- wordpress-saveto-wishlist-lite/CVE-2026-89236
 
 ## wp-shop-styling-mock
 - wordpress/CVE-2013-0724
