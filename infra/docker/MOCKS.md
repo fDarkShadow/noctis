@@ -36,6 +36,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## 9router-62328-mock
 - 9router/CVE-2026-62328
 
+## 9router-63732-mock
+- 9router/CVE-2026-63732
+
 ## a-blog-mock
 - a-blog/CVE-2010-4917
 
@@ -2969,6 +2972,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cve-2026-lot374-mock
 - wordpress-divi-form-builder/CVE-2026-5524
 - wordpress-pos-entegrator/CVE-2026-57688
+
+## cve-2026-lot391-mock
+- wordpress-dokan-pro/CVE-2026-65495
+- wordpress-manual-theme/CVE-2026-65500
+- wordpress-payu-india/CVE-2026-61954
+- wordpress-truebooker/CVE-2026-61951
 
 ## cvs-pserver-mock
 - general/cvs-pserver
