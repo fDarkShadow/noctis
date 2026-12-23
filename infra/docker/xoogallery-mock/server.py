@@ -48,7 +48,7 @@ class Handler(BaseHTTPRequestHandler):
         """gal.php / photo.php / results.php: the value sits inside quotes."""
         name, ident = {"/gal.php": ("gal_id", "1"), "/photo.php": ("photo_id", "7"), "/results.php": ("p", None)}[path]
         value = params.get(name, "")
-        if MODE != "vuln":
+        if MODE not in ("vuln", "other"):  # "other": injectable, not recognised as XooGallery
             number = re.match(r"-?\d+", value)  # cast to an integer
             found = number is not None and number.group(0) == ident
         elif match := re.fullmatch(r"(\d+)' AND (\d+)=(\d+) AND '(\w+)'='(\w+)", value):

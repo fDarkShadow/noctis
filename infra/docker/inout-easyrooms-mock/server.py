@@ -35,7 +35,7 @@ class Handler(BaseHTTPRequestHandler):
             self._send(404, "Not found")
             return
         found = False
-        m = re.fullmatch(r"-\d+' OR (\d+)=(\d+) -- ", value)
+        m = re.fullmatch(r"\d+' OR (\d+)=(\d+) -- -", value)
         if MODE == "vuln" and m:
             found = m.group(1) == m.group(2)
         cards = '<img src="uploads/room1.jpg"><img src="uploads/room2.jpg">' if found else "<p>No rooms found</p>"
