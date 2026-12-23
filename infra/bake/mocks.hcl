@@ -984,6 +984,7 @@ group "default" {
     "dmxready-sdl-mock",
     "dnalims-detect-mock",
     "dnalims-mock",
+    "dnd-wc-upload-mock",
     "dnet-live-stats-mock",
     "dnp3-detect-mock",
     "dns-axfr-mock",
@@ -13762,6 +13763,15 @@ target "dnalims-mock" {
   context    = "../docker/dnalims-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dnalims-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dnd-wc-upload-mock" {
+  name       = "dnd-wc-upload-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dnd-wc-upload-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dnd-wc-upload-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
