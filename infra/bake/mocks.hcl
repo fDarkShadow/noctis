@@ -989,6 +989,7 @@ group "default" {
     "divi-plus-mock",
     "diy-cms-mock",
     "dki-omega-5000-mock",
+    "dki-omega-76638-mock",
     "dl-stats-mock",
     "dlguard-5115-mock",
     "dlink-dap-detection-mock",
@@ -5289,6 +5290,7 @@ group "default" {
     "yishaadmin-mock",
     "your-online-shop-6618-mock",
     "youtrack-mock",
+    "yt-dlp-web-ui-mock",
     "yu-ai-code-mother-mock",
     "yusasp-asset-manager-mock",
     "zabbix-4498-mock",
@@ -14205,6 +14207,15 @@ target "dki-omega-5000-mock" {
   context    = "../docker/dki-omega-5000-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dki-omega-5000-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dki-omega-76638-mock" {
+  name       = "dki-omega-76638-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dki-omega-76638-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dki-omega-76638-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -52654,6 +52665,15 @@ target "youtrack-mock" {
   context    = "../docker/youtrack-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/youtrack-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "yt-dlp-web-ui-mock" {
+  name       = "yt-dlp-web-ui-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/yt-dlp-web-ui-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/yt-dlp-web-ui-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
