@@ -426,6 +426,7 @@ group "default" {
     "boa-camera-mock",
     "bofra-mock",
     "bold-reports-mock",
+    "boldgrid-backup-mock",
     "bolo-mock",
     "boltwire-2651-mock",
     "bonita-bpm-detect-mock",
@@ -811,6 +812,7 @@ group "default" {
     "cve-2026-lot369-mock",
     "cve-2026-lot374-mock",
     "cve-2026-lot391-mock",
+    "cve-2026-lot409-mock",
     "cvs-pserver-mock",
     "cvsweb-detect-mock",
     "cwmail-mock",
@@ -1269,6 +1271,7 @@ group "default" {
     "file-replication-pro-detect-mock",
     "file-replication-pro-lfi-mock",
     "filebrowser-mock",
+    "filecodebox-mock",
     "filecopa-ftp-mock",
     "filemaker-pro-auth-mock",
     "filemaker-tcp-detect-mock",
@@ -3286,6 +3289,7 @@ group "default" {
     "prado-functional-tests-mock",
     "pragmamx-2452-mock",
     "pragyan-cms-mock",
+    "praisonai-a2a-mock",
     "praisonai-agentos-mock",
     "praisonai-bridge-mock",
     "praisonai-call-agents-mock",
@@ -4534,6 +4538,7 @@ group "default" {
     "wordpress-duplicator-installer-mock",
     "wordpress-dzs-videogallery-source-xss-mock",
     "wordpress-dzs-videogallery-xss-mock",
+    "wordpress-easy-form-builder-mock",
     "wordpress-easy-post-submission-mock",
     "wordpress-ebook-download-mock",
     "wordpress-events-manager-12987-mock",
@@ -8816,6 +8821,15 @@ target "bold-reports-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "boldgrid-backup-mock" {
+  name       = "boldgrid-backup-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/boldgrid-backup-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/boldgrid-backup-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "bolo-mock" {
   name       = "bolo-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -12259,6 +12273,15 @@ target "cve-2026-lot391-mock" {
   context    = "../docker/cve-2026-lot391-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cve-2026-lot391-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cve-2026-lot409-mock" {
+  name       = "cve-2026-lot409-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cve-2026-lot409-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cve-2026-lot409-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -16350,6 +16373,15 @@ target "filebrowser-mock" {
   context    = "../docker/filebrowser-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/filebrowser-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "filecodebox-mock" {
+  name       = "filecodebox-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/filecodebox-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/filecodebox-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -34371,6 +34403,15 @@ target "pragyan-cms-mock" {
   tags       = ["noctis/pragyan-cms-mock:${variant}"]
 }
 
+target "praisonai-a2a-mock" {
+  name       = "praisonai-a2a-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/praisonai-a2a-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/praisonai-a2a-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "praisonai-agentos-mock" {
   name       = "praisonai-agentos-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -45518,6 +45559,15 @@ target "wordpress-dzs-videogallery-xss-mock" {
   context    = "../docker/wordpress-dzs-videogallery-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-dzs-videogallery-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-easy-form-builder-mock" {
+  name       = "wordpress-easy-form-builder-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-easy-form-builder-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-easy-form-builder-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
