@@ -10010,7 +10010,7 @@
   "tomcat/tomcat-invoker-jsp-source-disclosure.yaml": "2dfcdb81252dcbf39b22a250f3daaa8ec00e023fc9e1333767a1b374f2069877",
   "tomcat/tomcat-jk-status-exposure.yaml": "50bf302497634c7615148d022fa43af36e850cb31b1206889d01fc155a56d28c",
   "tomcat/tomcat-release-notes-detect.yaml": "c5790cfb3bf29c71767d8422ed6ecbe442cff2fcfbfeae5f2d5915cdaaf21b33",
-  "tooljet/CVE-2026-137963.yaml": "3949a68d365f9ef2608a78c7a0874c828ec83a3cee8d886e31de5241d8e4b316",
+  "tooljet/CVE-2026-137963.yaml": "9bafa66b09050d4ba84e74cd15276b83853f1401a62b8dc60a430088a76f3088",
   "tooljet/CVE-2026-151642.yaml": "48fca1d99fe0f82956edc0ecbecfb27efc99bdc39a6272b7de445f59b2b3af36",
   "tooljet/CVE-2026-151643.yaml": "76cd5e484c033c875fdf811f0e97d567a06bae0d117863c0c6cbd995f9f4745f",
   "tornado-cms/tornado-cms-products-category-id-sqli.yaml": "9632b7534f99e8d90ad2dca15e28c29ccf93efa89ba22b95245e5a13d204ec7d",

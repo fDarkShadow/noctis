@@ -27,7 +27,8 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         if self.path == "/health":
-            self._send(200, {"status": "healthy", "server": NAME, "version": "0.1.0"})
+            key = "name" if MODE == "removed" else "server"
+            self._send(200, {"status": "healthy", key: NAME, "version": "1.0.1" if MODE == "removed" else "0.1.0"})
         elif self.path == "/sse" and MODE == "patched":
             self._send(401, {"jsonrpc": "2.0", "error": {"code": -32001, "message": "Unauthorized: Missing or invalid authorization header"}, "id": None})
         elif self.path == "/sse" and MODE != "removed":
