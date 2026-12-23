@@ -6978,6 +6978,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - limesurvey/CVE-2024-42902
 - limesurvey/CVE-2024-42903
 - link-library/CVE-2026-16532
+- link-library/CVE-2026-18855
 - logmytrip/CVE-2026-16572
 - mediawiki/CVE-2012-4377
 - mediawiki/CVE-2012-4378
@@ -8028,6 +8029,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - prestashop/CVE-2020-5287
 - prestashop/CVE-2020-5288
 - prestashop/CVE-2020-5293
+- prosolution-wp-client/CVE-2026-14524
 - prosolution-wp-client/CVE-2026-6555
 - prtg/CVE-2016-5078
 - prtg/CVE-2017-12879
@@ -9264,6 +9266,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-print-invoices-packing-slip-labels-for-woocommerce/CVE-2026-49056
 - wordpress-print-my-blog/CVE-2019-11565
 - wordpress-profile-builder/CVE-2014-8492
+- wordpress-profile-builder/CVE-2026-15826
 - wordpress-promo-theme/CVE-2026-22325
 - wordpress-quick-event-manager/CVE-2023-23491
 - wordpress-quick-pagepost-redirect-plugin/CVE-2023-25063
@@ -11036,6 +11039,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## joomla-payplans-group-id-sqli-mock
 - joomla/joomla-payplans-group-id-sqli
+
+## joomla-phoca-cart-mock
+- joomla-phoca-cart/CVE-2026-74251
 
 ## joomla-publisher-sqli-mock
 - joomla/joomla-com-publisher-sql-injection
@@ -19444,6 +19450,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-pma-mod-mock
 - wordpress/CVE-2012-5469
+
+## wordpress-pods-ajax-mock
+- wordpress-pods/CVE-2026-19598
 
 ## wordpress-premium-2026-mock
 - wordpress-blocksy-companion-pro/CVE-2026-39596
