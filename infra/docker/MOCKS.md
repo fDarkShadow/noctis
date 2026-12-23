@@ -4538,6 +4538,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## free-hosting-manager-mock
 - free-hosting-manager/clients-packages-id-sqli
 
+## free5gc-mock
+- free5gc/CVE-2026-42083
+
 ## freebsd-telnetd-mock
 - freebsd/CVE-2011-4862
 
@@ -7131,6 +7134,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - flatpress/CVE-2024-33209
 - flatpress/CVE-2024-33210
 - flatpress/CVE-2025-44108
+- free5gc/CVE-2026-42083
 - github-enterprise/CVE-2026-17556
 - gogs/CVE-2018-18925
 - gogs/CVE-2018-20303
@@ -9010,6 +9014,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - suitecrm/CVE-2026-33289
 - sunshine-photo-cart/CVE-2026-104730
 - symetrix-edge/CVE-2026-156190
+- taipy/CVE-2026-48544
 - team-password-manager/CVE-2026-84699
 - teamcity/CVE-2026-63077
 - teampass/CVE-2015-7562
@@ -9493,6 +9498,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-forminator/CVE-2025-6464
 - wordpress-forminator/CVE-2026-5192
 - wordpress-frontend-admin/CVE-2026-19952
+- wordpress-frontend-admin/CVE-2026-6226
 - wordpress-funnel-builder/CVE-2026-42381
 - wordpress-gamipress/CVE-2026-59538
 - wordpress-gdpr-cookie-compliance/CVE-2023-4013
@@ -16613,6 +16619,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - pialert/CVE-2026-44888
 
 ## pialert-mock
+- pialert/CVE-2026-44886
 - pialert/CVE-2026-44887
 
 ## pie-register-7377-mock

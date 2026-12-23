@@ -1295,6 +1295,7 @@ group "default" {
     "free-articles-directory-mock",
     "free-directory-script-mock",
     "free-hosting-manager-mock",
+    "free5gc-mock",
     "freebsd-telnetd-mock",
     "freefloat-ftp-mock",
     "freenac-mock",
@@ -16408,6 +16409,15 @@ target "free-hosting-manager-mock" {
   context    = "../docker/free-hosting-manager-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/free-hosting-manager-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "free5gc-mock" {
+  name       = "free5gc-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/free5gc-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/free5gc-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
