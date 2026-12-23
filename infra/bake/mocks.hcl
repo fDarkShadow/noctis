@@ -1895,6 +1895,7 @@ group "default" {
     "kimai-mock",
     "kiwi-syslog-mock",
     "kiwix-1032-mock",
+    "kkfileview-mock",
     "kloxo-mock",
     "knowledge-builder-mock",
     "knowns-mock",
@@ -2261,6 +2262,7 @@ group "default" {
     "moodle-1978-mock",
     "moodle-mock",
     "moodle-phpcoverage-home-xss-mock",
+    "mooncake-106038-mock",
     "moonlit-backdoor-mock",
     "moos-mock",
     "moosocial-tags-view-xss-mock",
@@ -2759,6 +2761,7 @@ group "default" {
     "password-protect-mock",
     "path-disclosure-mock",
     "payara-mock",
+    "payload-105844-mock",
     "payload-25544-mock",
     "paypal-merchant-sdk-6099-mock",
     "pbboard-admin-lfi-mock",
@@ -21502,6 +21505,15 @@ target "kiwix-1032-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "kkfileview-mock" {
+  name       = "kkfileview-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/kkfileview-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/kkfileview-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "kloxo-mock" {
   name       = "kloxo-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -24767,6 +24779,15 @@ target "moodle-phpcoverage-home-xss-mock" {
   context    = "../docker/moodle-phpcoverage-home-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/moodle-phpcoverage-home-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mooncake-106038-mock" {
+  name       = "mooncake-106038-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mooncake-106038-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mooncake-106038-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -29212,6 +29233,15 @@ target "payara-mock" {
   context    = "../docker/payara-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/payara-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "payload-105844-mock" {
+  name       = "payload-105844-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/payload-105844-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/payload-105844-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
