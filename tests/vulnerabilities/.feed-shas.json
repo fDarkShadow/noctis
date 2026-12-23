@@ -1,4 +1,9 @@
 {
+  "seppmail/CVE-2026-130637.yaml": "146cf6cd85a8aa1ae6e1fbd58fc92dcb5b8a8d2488211d5d0d4dc00350d67f80",
+  "twenty/CVE-2026-137584.yaml": "58587d03a5c6a41bd40abfcb1dfd89f1b5c885fed84a98483a0c8812dfdbb0ff",
+  "bazarr/CVE-2026-137585.yaml": "263a0b8045317070429025f7269754a7505fadf75a70dc7cd2be395c4e0ea8e7",
+  "wordpress-wp-file-upload/CVE-2026-134173.yaml": "c455ca12d209fac11a5e28b36275aa63a7d8c91d4b20e25915adb2f10c8401ce",
+  "wordpress-swift-performance-lite/CVE-2026-119153.yaml": "457f6604fa0c5abca097f83242de2c242db0642da24e8fe572bc7ee636bae62f",
   "xx-net/CVE-2026-149799.yaml": "59a1f5c42498bbded4c375de70f0b1cb982e897fad4865fed5eefc519dd32fb5",
   "pangolin/CVE-2026-149952.yaml": "c4ee8ed313a18a2c264b3fec4b56b675d71a470d00436c423659ed2cd37601da",
   "reposilite/CVE-2026-149483.yaml": "5867db4c316d44289606f951fcb2bf5a770bb8b40dc5995c3cd1540b51b641da",

@@ -17480,6 +17480,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - seportal/CVE-2008-5191
 
 ## seppmail-mock
+- seppmail/CVE-2026-130637
 - seppmail/CVE-2026-44127
 - seppmail/CVE-2026-44128
 
@@ -19145,6 +19146,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## tvt-dvr-mock
 - tvt-dvr/CVE-2013-6023
+
+## twenty-bazarr-2026-mock
+- bazarr/CVE-2026-137585
+- twenty/CVE-2026-137584
+- wordpress-swift-performance-lite/CVE-2026-119153
+- wordpress-wp-file-upload/CVE-2026-134173
 
 ## twiki-1838-mock
 - twiki/CVE-2011-1838
