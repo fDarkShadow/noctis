@@ -3555,6 +3555,7 @@ group "default" {
     "pagespeed-admin-mock",
     "paicoding-mock",
     "paid-memberships-pro-mock",
+    "paiddl-infility-teconce-mock",
     "paisa-mock",
     "palmr-mock",
     "paltalk-admin-bot-mock",
@@ -37933,6 +37934,15 @@ target "paid-memberships-pro-mock" {
   context    = "../docker/paid-memberships-pro-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/paid-memberships-pro-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "paiddl-infility-teconce-mock" {
+  name       = "paiddl-infility-teconce-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/paiddl-infility-teconce-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/paiddl-infility-teconce-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
