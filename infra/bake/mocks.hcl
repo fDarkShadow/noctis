@@ -5513,6 +5513,7 @@ group "default" {
     "wordpress-notification-master-mock",
     "wordpress-nrgfashion-mock",
     "wordpress-object-sync-mock",
+    "wordpress-officelocator-analyticswp-mock",
     "wordpress-online-contact-widget-mock",
     "wordpress-opal-estate-pro-mock",
     "wordpress-orderconvo-mock",
@@ -55396,6 +55397,15 @@ target "wordpress-object-sync-mock" {
   context    = "../docker/wordpress-object-sync-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-object-sync-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-officelocator-analyticswp-mock" {
+  name       = "wordpress-officelocator-analyticswp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-officelocator-analyticswp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-officelocator-analyticswp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
