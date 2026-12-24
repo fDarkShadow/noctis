@@ -13554,6 +13554,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - java-rmi/CVE-2011-3556
 - java-rmi/rmi-registry-commons-collections-deserialization-rce
 
+## javo-idonate-rsidebar-traveler-mock
+- wordpress-idonate-pro/CVE-2025-58938
+- wordpress-idonate-pro/CVE-2025-60045
+- wordpress-javo-core/CVE-2025-58877
+- wordpress-responsive-sidebar/CVE-2025-60073
+- wordpress-traveler-theme/CVE-2025-59011
+
 ## javo-spot-mock
 - wordpress-javo-spot/CVE-2017-20287
 

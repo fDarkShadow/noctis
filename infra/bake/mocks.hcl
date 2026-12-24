@@ -2206,6 +2206,7 @@ group "default" {
     "java-jmx-mock",
     "java-rmi-detect-mock",
     "java-rmi-mock",
+    "javo-idonate-rsidebar-traveler-mock",
     "javo-spot-mock",
     "jaws-1800-mock",
     "jaws-2179-mock",
@@ -26001,6 +26002,15 @@ target "java-rmi-mock" {
   context    = "../docker/java-rmi-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/java-rmi-mock:${variant}"]
+}
+
+target "javo-idonate-rsidebar-traveler-mock" {
+  name       = "javo-idonate-rsidebar-traveler-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/javo-idonate-rsidebar-traveler-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/javo-idonate-rsidebar-traveler-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "javo-spot-mock" {
