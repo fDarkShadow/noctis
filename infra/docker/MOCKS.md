@@ -2186,6 +2186,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cartweaver-adminhelp-lfi-mock
 - cartweaver/cartweaver-adminhelp-lfi
 
+## case-theme-user-mock
+- wordpress-case-theme-user/CVE-2025-5821
+
 ## cassandra-mock
 - general/cassandra-no-auth
 
@@ -2291,6 +2294,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## chaos-mesh-59360-mock
 - chaos-mesh/CVE-2025-59360
 - chaos-mesh/CVE-2025-59361
+
+## chaos-mesh-mock
+- chaos-mesh/CVE-2025-59359
 
 ## chapterone-40731-mock
 - wordpress-chapterone/CVE-2026-40731
@@ -5296,6 +5302,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - floci/CVE-2026-108598-template-injection
 
 ## flowise-lot638-mock
+- flowise/CVE-2025-58434
 - flowise/CVE-2025-71334
 - flowise/CVE-2025-71336
 
@@ -5455,6 +5462,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## freepbx-amp-conf-mock
 - freepbx/freepbx-gen-amp-conf-disclosure
+
+## freepbx-endpoint-sqli-mock
+- freepbx/CVE-2025-57819
 
 ## freepbx-hotelwakeup-mock
 - freepbx/freepbx-hotelwakeup-savecall-rce
