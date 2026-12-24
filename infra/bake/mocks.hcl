@@ -411,6 +411,7 @@ group "default" {
     "belkin-2307-mock",
     "belkin-mock",
     "belkin-n150-webproc-mock",
+    "bentoml-27520-mock",
     "bentoml-mock",
     "berta-cms-mock",
     "bestshoppro-nowosci-str-xss-mock",
@@ -3705,6 +3706,7 @@ group "default" {
     "power-phlogger-mock",
     "powerjob-mock",
     "powerportal-mock",
+    "powerscale-snmp-mock",
     "powerup-html-mock",
     "ppim-mock",
     "ppom-mock",
@@ -4714,6 +4716,7 @@ group "default" {
     "vanilla-mock",
     "vanna-mock",
     "vanus-111999-mock",
+    "vasion-print-mock",
     "vbexperience-sortorder-xss-mock",
     "vbseo-mock",
     "vbulletin-16759-mock",
@@ -9392,6 +9395,15 @@ target "belkin-n150-webproc-mock" {
   context    = "../docker/belkin-n150-webproc-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/belkin-n150-webproc-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "bentoml-27520-mock" {
+  name       = "bentoml-27520-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/bentoml-27520-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/bentoml-27520-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -38846,6 +38858,14 @@ target "powerportal-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "powerscale-snmp-mock" {
+  name       = "powerscale-snmp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/powerscale-snmp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/powerscale-snmp-mock:${variant}"]
+}
+
 target "powerup-html-mock" {
   name       = "powerup-html-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -47850,6 +47870,15 @@ target "vanus-111999-mock" {
   context    = "../docker/vanus-111999-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/vanus-111999-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "vasion-print-mock" {
+  name       = "vasion-print-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vasion-print-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vasion-print-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
