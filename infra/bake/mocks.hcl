@@ -1497,6 +1497,7 @@ group "default" {
     "file-read-honeypot-mock",
     "file-replication-pro-detect-mock",
     "file-replication-pro-lfi-mock",
+    "fileaway-read-mock",
     "filebrowser-mock",
     "filecodebox-mock",
     "filecopa-ftp-mock",
@@ -1702,6 +1703,7 @@ group "default" {
     "glpi-139990-mock",
     "glpi-26263-mock",
     "glpi-66417-mock",
+    "glpi-inventory-mock",
     "glpi-lfi-mock",
     "gmfeed-mock",
     "gnat-tgp-mock",
@@ -2649,6 +2651,7 @@ group "default" {
     "lutron-detect-mock",
     "lutron-quantum-7276-mock",
     "lutron-telnet-mock",
+    "luxcal-dloader-mock",
     "luxcal-sqli-mock",
     "lyrion-mock",
     "lyris-5188-mock",
@@ -19375,6 +19378,15 @@ target "file-replication-pro-lfi-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "fileaway-read-mock" {
+  name       = "fileaway-read-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/fileaway-read-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/fileaway-read-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "filebrowser-mock" {
   name       = "filebrowser-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -21203,6 +21215,15 @@ target "glpi-66417-mock" {
   context    = "../docker/glpi-66417-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/glpi-66417-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "glpi-inventory-mock" {
+  name       = "glpi-inventory-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/glpi-inventory-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/glpi-inventory-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -29665,6 +29686,15 @@ target "lutron-telnet-mock" {
   context    = "../docker/lutron-telnet-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/lutron-telnet-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "luxcal-dloader-mock" {
+  name       = "luxcal-dloader-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/luxcal-dloader-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/luxcal-dloader-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

@@ -5303,6 +5303,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## file-replication-pro-lfi-mock
 - file-replication-pro/file-replication-pro-logreader-traversal
 
+## fileaway-read-mock
+- wordpress-file-away/CVE-2025-2539
+
 ## filebrowser-mock
 - filebrowser/CVE-2026-54088
 - filebrowser/CVE-2026-54091
@@ -5990,6 +5993,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## glpi-66417-mock
 - glpi/CVE-2025-66417
+
+## glpi-inventory-mock
+- glpi/CVE-2025-24799
+- glpi/CVE-2025-64516
 
 ## glpi-lfi-mock
 - glpi/glpi-0837-ajax-lfi
@@ -14731,6 +14738,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## lutron-telnet-mock
 - lutron/lutron-telnet-default-credentials
+
+## luxcal-dloader-mock
+- luxcal/CVE-2025-25224
 
 ## luxcal-sqli-mock
 - luxcal/index-id-sqli
