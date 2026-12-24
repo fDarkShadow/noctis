@@ -409,6 +409,7 @@ group "default" {
     "belkin-2307-mock",
     "belkin-mock",
     "belkin-n150-webproc-mock",
+    "bentoml-mock",
     "berta-cms-mock",
     "bestshoppro-nowosci-str-xss-mock",
     "betsy-ress-page-lfi-mock",
@@ -536,6 +537,7 @@ group "default" {
     "cachelogic-expired-domains-mock",
     "cacti-mock",
     "cactushop-mock",
+    "calcom-mock",
     "calendar-express-mock",
     "calendarix-cal-login-xss-mock",
     "calendarix-mock",
@@ -1390,6 +1392,7 @@ group "default" {
     "falkordb-browser-mock",
     "famd-mock",
     "family-connections-mock",
+    "fanvil-x7a-mock",
     "faqmanager-mock",
     "fastapiadmin-mock",
     "fastcgi-echo-xss-mock",
@@ -2585,6 +2588,7 @@ group "default" {
     "manageengine-sdp-msp-detect-mock",
     "manageengine-secmgr-store-mock",
     "manageengine-servicedesk-plus-detect-mock",
+    "manager-io-mock",
     "manageupsnet-ftp-mock",
     "manageupsnet-telnet-mock",
     "manga-image-translator-mock",
@@ -9326,6 +9330,15 @@ target "belkin-n150-webproc-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "bentoml-mock" {
+  name       = "bentoml-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/bentoml-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/bentoml-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "berta-cms-mock" {
   name       = "berta-cms-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -10462,6 +10475,15 @@ target "cactushop-mock" {
   context    = "../docker/cactushop-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cactushop-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "calcom-mock" {
+  name       = "calcom-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/calcom-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/calcom-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -18099,6 +18121,15 @@ target "family-connections-mock" {
   context    = "../docker/family-connections-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/family-connections-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "fanvil-x7a-mock" {
+  name       = "fanvil-x7a-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/fanvil-x7a-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/fanvil-x7a-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -28779,6 +28810,15 @@ target "manageengine-servicedesk-plus-detect-mock" {
   context    = "../docker/manageengine-servicedesk-plus-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/manageengine-servicedesk-plus-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "manager-io-mock" {
+  name       = "manager-io-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/manager-io-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/manager-io-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
