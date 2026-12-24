@@ -1336,6 +1336,7 @@ group "default" {
     "elearning-server-mock",
     "electro-industries-12921-mock",
     "electro-industries-gaugetech-detect-mock",
+    "electrolink-mock",
     "elemata-cms-sqli-mock",
     "elfinder-26960-mock",
     "elite-bulletin-board-mock",
@@ -2015,9 +2016,11 @@ group "default" {
     "imap-starttls-detect-mock",
     "impresspages-mock",
     "improveseo-mock",
+    "inaba-ac-wps-mock",
     "includer-mock",
     "indusoft-web-studio-detect-mock",
     "infility-global-mock",
+    "infinitt-pacs-mock",
     "infoblox-netmri-32814-mock",
     "infoblox-netmri-detect-mock",
     "infoblox-netmri-mock",
@@ -17895,6 +17898,15 @@ target "electro-industries-gaugetech-detect-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "electrolink-mock" {
+  name       = "electrolink-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/electrolink-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/electrolink-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "elemata-cms-sqli-mock" {
   name       = "elemata-cms-sqli-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -23967,6 +23979,15 @@ target "improveseo-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "inaba-ac-wps-mock" {
+  name       = "inaba-ac-wps-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/inaba-ac-wps-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/inaba-ac-wps-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "includer-mock" {
   name       = "includer-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -23991,6 +24012,15 @@ target "infility-global-mock" {
   context    = "../docker/infility-global-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/infility-global-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "infinitt-pacs-mock" {
+  name       = "infinitt-pacs-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/infinitt-pacs-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/infinitt-pacs-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
