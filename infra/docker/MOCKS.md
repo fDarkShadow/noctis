@@ -24501,6 +24501,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wedgeos-ssgimages-mock
 - wedgeos/wedgeos-ssgimages-name-traversal
 
+## weedles-theme-mock
+- wordpress-indoor-plants-theme/CVE-2025-69066
+- wordpress-petsland-theme/CVE-2025-69064
+- wordpress-snowmountain-theme/CVE-2025-69065
+- wordpress-tails-theme/CVE-2025-69067
+- wordpress-weedles-theme/CVE-2025-69062
+
 ## wegia-control-mock
 - wegia/CVE-2025-30361
 
