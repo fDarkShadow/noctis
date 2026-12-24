@@ -12610,6 +12610,7 @@
   "wordpress-registration-form-for-woocommerce/CVE-2026-119075.yaml": "bd41842304124c9522b35f701bc32335eb036d560a76a11cbbdda7d14597769d",
   "wordpress-registration-form-for-woocommerce/CVE-2026-54807.yaml": "401d0138a865c6a229366143bdde0a28ff6bb3968cc1052986f609f731abffeb",
   "wordpress-registration-password/CVE-2025-15001.yaml": "d96060554bd00c3adff5737e5b9f2e5bd9e34a0f19bd3be07de377d8b40b9ead",
+  "wordpress-registrationmagic/CVE-2025-15403.yaml": "a827edeaaf6baf48cdfe098144509ebfe76ba76a33dd276ca485b0ef32e5a0b0",
   "wordpress-registrationmagic/CVE-2026-73341.yaml": "8a0c715eee13ad0dd93dfe741e61ce7db4e1b46dcb63f7d142fe3d3e61598546",
   "wordpress-registrationmagic/CVE-2026-82225.yaml": "361aeb72299296b51818342b30b351c0b80a00efc7ac02916e3f6d9c7c119494",
   "wordpress-reina/CVE-2026-40735.yaml": "9b4731202fd19aa4b2e01eff3eafded7cf826f848c36350ca4fd78196971ddaf",

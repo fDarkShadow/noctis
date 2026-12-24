@@ -24214,6 +24214,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-register-plus-redux-path-disclosure-mock
 - wordpress-register-plus-redux/wordpress-register-plus-redux-path-disclosure
 
+## wordpress-registrationmagic-15403-mock
+- wordpress-registrationmagic/CVE-2025-15403
+
 ## wordpress-registrationmagic-mock
 - wordpress-registrationmagic/CVE-2026-73341
 

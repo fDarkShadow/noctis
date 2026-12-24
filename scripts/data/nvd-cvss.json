@@ -1,4 +1,5 @@
 {
+  "CVE-2025-15403": {"primary":[],"secondary":[9.8]},
   "CVE-2025-13619": {"primary":[],"secondary":[9.8]},
   "CVE-2025-13675": {"primary":[],"secondary":[9.8]},
   "CVE-2025-13764": {"primary":[],"secondary":[9.8]},
