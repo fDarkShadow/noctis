@@ -1,0 +1,35 @@
+#!/usr/bin/env python3
+"""Dell Unity Unisphere REST mock (CVE-2025-22398). MOCK_MODE: vuln (5.4.0), patched (5.5.0), old (4.5.1),
+other (a different product exposing a softwareVersion). basicSystemInfo needs no login on a real array."""
+import json
+import os
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+from mocklib import serve
+
+MODE = os.environ.get("MOCK_MODE", "patched")
+VERSIONS = {"vuln": "5.4.0", "patched": "5.5.0", "old": "4.5.1", "other": "4.0.0"}
+
+
+class Handler(BaseHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+
+    def _send(self, code, body, ct="application/json"):
+        body = body.encode()
+        self.send_response(code)
+        self.send_header("Content-Type", ct)
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def do_GET(self):
+        if self.path.split("?")[0] != "/api/types/basicSystemInfo/instances":
+            return self._send(401, "{}")
+        content = {"id": "0", "model": "Storage 9000" if MODE == "other" else "Unity 400", "name": "array01",
+                   "softwareVersion": VERSIONS.get(MODE, "5.5.0"), "apiVersion": "14.0", "earliestApiVersion": "4.0"}
+        self._send(200, json.dumps({"entries": [{"content": content}]}))
+
+
+if __name__ == "__main__":
+    serve(Handler, ThreadingHTTPServer)
