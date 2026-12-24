@@ -5021,6 +5021,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## evidently-75111-mock
 - evidently/CVE-2026-75111
 
+## exact-links-28959-mock
+- wordpress-exact-links/CVE-2025-28959
+
 ## exact-links-mock
 - wordpress-exact-links/CVE-2025-10738
 
@@ -22920,6 +22923,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## truebooker-61950-mock
 - wordpress-truebooker/CVE-2026-61950
 
+## trust-payments-28942-mock
+- wordpress-trust-payments/CVE-2025-28942
+
 ## trustport-webfilter-mock
 - trustport/CVE-2013-5301
 
@@ -23728,6 +23734,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## web-directory-free-28142-mock
 - wordpress-web-directory-free/CVE-2026-28142
+
+## web-directory-free-28904-mock
+- wordpress-web-directory-free/CVE-2025-28904
 
 ## web-file-browser-4831-mock
 - web-file-browser/CVE-2011-4831
@@ -26272,6 +26281,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - moxa-eds/CVE-2026-130493
 - wordpress-rtmedia/CVE-2026-128102
 
+## wp-multi-store-locator-28898-mock
+- wordpress-multi-store-locator/CVE-2025-28898
+
 ## wp-newfold-mock
 - wordpress-newfold/CVE-2026-80099
 
@@ -26310,6 +26322,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-photoracer-mock
 - wordpress/CVE-2009-2122
+
+## wp-pipes-28982-mock
+- wordpress-wp-pipes/CVE-2025-28982
 
 ## wp-platinum-seo-5918-mock
 - wordpress/CVE-2013-5918
