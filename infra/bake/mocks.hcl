@@ -5466,6 +5466,7 @@ group "default" {
     "xampp-phonebook-mock",
     "xampp-webdav-mock",
     "xaraya-detect-mock",
+    "xataboost-nordex-cubi-mock",
     "xataface-48552-mock",
     "xataface-dataface-lfi-mock",
     "xboard-view-post-lfi-mock",
@@ -54516,6 +54517,15 @@ target "xaraya-detect-mock" {
   context    = "../docker/xaraya-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/xaraya-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "xataboost-nordex-cubi-mock" {
+  name       = "xataboost-nordex-cubi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/xataboost-nordex-cubi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/xataboost-nordex-cubi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

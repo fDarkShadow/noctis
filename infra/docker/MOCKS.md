@@ -24916,6 +24916,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## xaraya-detect-mock
 - xaraya/xaraya-detect
 
+## xataboost-nordex-cubi-mock
+- nordex-n149/CVE-2018-25333
+- openbiz-cubi/CVE-2018-25209
+- wordpress-wp-google-drive/CVE-2018-25326
+- xataboost-cms/CVE-2018-25300
+
 ## xataface-48552-mock
 - xataface/xataface-webauction-librariandb
 
