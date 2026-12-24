@@ -5446,6 +5446,7 @@ group "default" {
     "wordpress-ebook-download-mock",
     "wordpress-ebook-store-upload-mock",
     "wordpress-ecab-taxi-mock",
+    "wordpress-event-ticket-scanner-mock",
     "wordpress-event-tickets-2026-mock",
     "wordpress-eventin-3419-mock",
     "wordpress-events-manager-12987-mock",
@@ -5474,6 +5475,7 @@ group "default" {
     "wordpress-gravityexport-lite-mock",
     "wordpress-hb-audio-gallery-mock",
     "wordpress-hd-webplayer-mock",
+    "wordpress-helloprint-mock",
     "wordpress-hiecor-mock",
     "wordpress-hippoo-mock",
     "wordpress-iframe-admin-pages-mock",
@@ -54844,6 +54846,15 @@ target "wordpress-ecab-taxi-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-event-ticket-scanner-mock" {
+  name       = "wordpress-event-ticket-scanner-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-event-ticket-scanner-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-event-ticket-scanner-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-event-tickets-2026-mock" {
   name       = "wordpress-event-tickets-2026-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -55093,6 +55104,15 @@ target "wordpress-hd-webplayer-mock" {
   context    = "../docker/wordpress-hd-webplayer-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-hd-webplayer-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-helloprint-mock" {
+  name       = "wordpress-helloprint-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-helloprint-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-helloprint-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
