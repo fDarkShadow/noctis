@@ -22442,6 +22442,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - weaver-ecology/CVE-2021-48013
 - weaver-ecology/CVE-2026-22679
 
+## weaver-ecology-signature-mock
+- weaver-ecology/CVE-2016-20097
+
 ## weaver-ecology-xmlrpc-mock
 - weaver-ecology/CVE-2022-50992
 
@@ -23797,6 +23800,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-silverorchid-xss-mock
 - wordpress-silverorchid/wordpress-silverorchid-search-xss
+
+## wordpress-simple-backup-mock
+- wordpress-simple-backup/CVE-2016-20076
 
 ## wordpress-simple-membership-97337-mock
 - wordpress-simple-membership/CVE-2026-97337
