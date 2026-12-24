@@ -6,6 +6,7 @@ REVEAL_MODE
   patched  readme announces 3.4
   asset    no readme, plugin asset ?ver=3.3 on the home page
   libs     no readme, only bundled libraries and a WordPress version on the home page
+  newer    no readme, plugin asset ?ver=4.0 next to a bundled library ?ver=1.0.3
   other    another plugin's readme under the same path
 """
 import os
@@ -37,6 +38,9 @@ class Handler(BaseHTTPRequestHandler):
             self._send(200, "=== %s ===\nStable tag: %s\n" % (name, "3.4" if MODE == "patched" else "3.3"), "text/plain")
         elif path == "/" and MODE == "asset":
             self._send(200, '<link href="%sassets/css/reveal-listing.css?ver=3.3" rel="stylesheet">' % BASE)
+        elif path == "/" and MODE == "newer":
+            self._send(200, '<link href="%sassets/css/reveal-listing.css?ver=4.0" rel="stylesheet">'
+                            '<script src="%sassets/js/map-cluster.js?ver=1.0.3"></script>' % (BASE, BASE))
         elif path == "/" and MODE == "libs":
             self._send(200, '<script src="%sassets/js/swiper.min.js?ver=1.8.0"></script>'
                             '<script src="%sassets/vendor/select2/select2.js?ver=2.0.1"></script>'
