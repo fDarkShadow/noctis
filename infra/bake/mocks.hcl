@@ -3037,6 +3037,7 @@ group "default" {
     "moos-mock",
     "moosocial-store-mock",
     "moosocial-tags-view-xss-mock",
+    "moowoodle-hivesupport-mailmint-mock",
     "motion-webcontrol-xss-mock",
     "movabletype-login-mock",
     "movabletype-mock",
@@ -33455,6 +33456,15 @@ target "moosocial-tags-view-xss-mock" {
   context    = "../docker/moosocial-tags-view-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/moosocial-tags-view-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "moowoodle-hivesupport-mailmint-mock" {
+  name       = "moowoodle-hivesupport-mailmint-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/moowoodle-hivesupport-mailmint-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/moowoodle-hivesupport-mailmint-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
