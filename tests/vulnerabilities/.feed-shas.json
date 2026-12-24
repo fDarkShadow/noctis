@@ -8500,6 +8500,8 @@
   "openziti/CVE-2026-58165.yaml": "9310d695fb3cc67bf120ded5b3ca23f06b66eb6eb4e42ed5d0f9310d4bc47d93",
   "option-cloudgate/option-cloudgate-detect.yaml": "ff4411606eabe5b767d253294215533035e7972622daca666e7cfd3e9dd00d0a",
   "option-cloudgate/option-cloudgate-partials-exposure.yaml": "9ed48f2ac47b0a9a763ebbd4ba335aaebbb17595464c598072c74f624df73d5b",
+  "ibm-aspera-http-gateway/CVE-2025-36274.yaml": "002d16c2131b95911dd285daa92d18f3a4c78d9517a6f1e6d1783762465c4be3",
+  "inaba-ac-wps/CVE-2025-27934.yaml": "e1e9d374021f8a36a24e20319ff143e6098163a0dbef8589239c1a034b979ed5",
   "oracle-9ias/CVE-2001-0126.yaml": "51788c3c680d9922efde132032465b10657a3ec7676c2987ac3bb77c18892f63",
   "oracle-9ias/CVE-2001-1217.yaml": "c1c49038c7eebc428612be17177a175c3411f69207390f5fa406d1616f618d26",
   "oracle-9ias/CVE-2001-1371.yaml": "e34bbb21fa8b9b6e819b0d2989412fb505fbfccf4465be0896f70af2dbe97ff1",

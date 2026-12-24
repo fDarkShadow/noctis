@@ -970,6 +970,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## aspen-mock
 - aspen/CVE-2013-2619
 
+## aspera-httpgw-mock
+- ibm-aspera-http-gateway/CVE-2025-36274
+
 ## aspjar-guestbook-mock
 - aspjar-guestbook/CVE-2005-0423
 
@@ -13263,6 +13266,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-improveseo/CVE-2026-16618
 
 ## inaba-ac-wps-mock
+- inaba-ac-wps/CVE-2025-27934
 - inaba-ac-wps/CVE-2025-29870
 
 ## includer-mock
