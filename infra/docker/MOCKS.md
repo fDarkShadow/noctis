@@ -10370,6 +10370,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-affiliates-manager/CVE-2022-2799
 - wordpress-affiliates-manager/CVE-2026-52692
 - wordpress-ai-engine/CVE-2026-15988
+- wordpress-ai-feeds/CVE-2025-13597
 - wordpress-air-supply-theme/CVE-2025-69110
 - wordpress-aiwu/CVE-2026-65507
 - wordpress-ajax-search-lite/CVE-2026-16258
@@ -10458,6 +10459,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-chatterbug-forms/CVE-2026-130010
 - wordpress-checkout-files-upload/CVE-2026-103688
 - wordpress-checkout-files-upload/CVE-2026-123122
+- wordpress-cibeles-ai/CVE-2025-13595
 - wordpress-click-to-chat-for-whatsapp/CVE-2022-4480
 - wordpress-clink-gateway/CVE-2026-66431
 - wordpress-clockinator-lite/CVE-2026-124815
@@ -10530,7 +10532,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-easy-wp-smtp/CVE-2022-45829
 - wordpress-easy-wp-smtp/CVE-2022-45833
 - wordpress-ecoblue-theme/CVE-2026-22338
+- wordpress-edukart-pro/CVE-2025-13559
 - wordpress-elasticpress/CVE-2026-116518
+- wordpress-elated-membership/CVE-2025-13613
 - wordpress-elementor/CVE-2020-13864
 - wordpress-elementor/CVE-2020-13865
 - wordpress-elementor/CVE-2020-15020
@@ -10789,6 +10793,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-mdtf/CVE-2026-54845
 - wordpress-media-from-ftp/CVE-2018-5310
 - wordpress-membership-by-supsystic/CVE-2020-37244
+- wordpress-mentoring/CVE-2025-13618
 - wordpress-meta-box/CVE-2019-14793
 - wordpress-meta-box/CVE-2019-14794
 - wordpress-metform/CVE-2022-1442
