@@ -812,6 +812,7 @@ group "default" {
     "contenido-9433-mock",
     "context-forge-sandbox-mock",
     "convertforms-65758-mock",
+    "convoy-52562-mock",
     "copilot-mock",
     "coppermine-3013-mock",
     "coppermine-4693-mock",
@@ -1450,6 +1451,7 @@ group "default" {
     "flexwatch-mock",
     "flir-brickstream-mock",
     "flir-camera-mock",
+    "flir-stream-mock",
     "floci-mock",
     "flowise-lot638-mock",
     "flussonic-traversal-lfi-mock",
@@ -1971,6 +1973,7 @@ group "default" {
     "intrusion-securenet-provider-mock",
     "intrusion-securenet-sensor-mock",
     "inverseflow-mock",
+    "invision-community-47916-mock",
     "invision-power-board-1785-mock",
     "invision-power-board-mock",
     "invision-top-site-list-offset-sqli-mock",
@@ -2035,6 +2038,7 @@ group "default" {
     "java-jmx-mock",
     "java-rmi-detect-mock",
     "java-rmi-mock",
+    "javo-spot-mock",
     "jaws-1800-mock",
     "jaws-2179-mock",
     "jaws-mock",
@@ -2098,6 +2102,7 @@ group "default" {
     "joomla-5952-mock",
     "joomla-5956-mock",
     "joomla-6939-mock",
+    "joomla-714-mock",
     "joomla-aclassif-xss-mock",
     "joomla-ajax-shoutbox-mock",
     "joomla-alameda-mock",
@@ -2132,6 +2137,7 @@ group "default" {
     "joomla-estateagent-mock",
     "joomla-event-booking-mock",
     "joomla-events-booking-pro-xss-mock",
+    "joomla-extrasearch-jcart-mock",
     "joomla-filter-order-mock",
     "joomla-foto-mock",
     "joomla-gallery-wd-theme-id-sqli-mock",
@@ -3859,6 +3865,7 @@ group "default" {
     "resin-2440-mock",
     "resin-44138-mock",
     "resin-caucho-status-mock",
+    "resin-doc-inputfile-mock",
     "resin-doc-viewfile-mock",
     "responsive-filemanager-mock",
     "rest-api-log-mock",
@@ -5572,6 +5579,7 @@ group "default" {
     "yealink-servlet-login-mock",
     "yeswiki-104457-mock",
     "yeswiki-116207-mock",
+    "yeswiki-46348-mock",
     "yeswiki-52770-mock",
     "yeswiki-mock",
     "yii2-grid-mock",
@@ -12924,6 +12932,15 @@ target "convertforms-65758-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "convoy-52562-mock" {
+  name       = "convoy-52562-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/convoy-52562-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/convoy-52562-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "copilot-mock" {
   name       = "copilot-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -18629,6 +18646,15 @@ target "flir-camera-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "flir-stream-mock" {
+  name       = "flir-stream-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/flir-stream-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/flir-stream-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "floci-mock" {
   name       = "floci-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -23286,6 +23312,15 @@ target "inverseflow-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "invision-community-47916-mock" {
+  name       = "invision-community-47916-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/invision-community-47916-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/invision-community-47916-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "invision-power-board-1785-mock" {
   name       = "invision-power-board-1785-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -23853,6 +23888,15 @@ target "java-rmi-mock" {
   tags       = ["noctis/java-rmi-mock:${variant}"]
 }
 
+target "javo-spot-mock" {
+  name       = "javo-spot-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/javo-spot-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/javo-spot-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "jaws-1800-mock" {
   name       = "jaws-1800-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -24416,6 +24460,15 @@ target "joomla-6939-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "joomla-714-mock" {
+  name       = "joomla-714-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-714-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-714-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "joomla-aclassif-xss-mock" {
   name       = "joomla-aclassif-xss-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -24717,6 +24770,15 @@ target "joomla-events-booking-pro-xss-mock" {
   context    = "../docker/joomla-events-booking-pro-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/joomla-events-booking-pro-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "joomla-extrasearch-jcart-mock" {
+  name       = "joomla-extrasearch-jcart-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-extrasearch-jcart-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-extrasearch-jcart-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -40152,6 +40214,15 @@ target "resin-caucho-status-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "resin-doc-inputfile-mock" {
+  name       = "resin-doc-inputfile-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/resin-doc-inputfile-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/resin-doc-inputfile-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "resin-doc-viewfile-mock" {
   name       = "resin-doc-viewfile-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -55495,6 +55566,15 @@ target "yeswiki-116207-mock" {
   context    = "../docker/yeswiki-116207-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/yeswiki-116207-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "yeswiki-46348-mock" {
+  name       = "yeswiki-46348-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/yeswiki-46348-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/yeswiki-46348-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

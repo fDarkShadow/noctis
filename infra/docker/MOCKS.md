@@ -2993,6 +2993,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## convertforms-65758-mock
 - joomla-convert-forms/CVE-2026-65758
 
+## convoy-52562-mock
+- convoy/CVE-2025-52562
+
 ## copilot-mock
 - copilot/CVE-2026-42869
 
@@ -5147,6 +5150,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## flir-camera-mock
 - flir-cameras/api-xml-file-read
+
+## flir-stream-mock
+- flir-cameras/CVE-2017-20213
 
 ## floci-mock
 - floci/CVE-2026-108598
@@ -12347,6 +12353,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## inverseflow-mock
 - inverseflow/xss-ticketview
 
+## invision-community-47916-mock
+- invision-power-board/CVE-2025-47916
+
 ## invision-power-board-1785-mock
 - invision-power-board/CVE-2004-1785
 
@@ -12552,6 +12561,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - java-rmi/CVE-2011-3556
 - java-rmi/rmi-registry-commons-collections-deserialization-rce
 
+## javo-spot-mock
+- wordpress-javo-spot/CVE-2017-20287
+
 ## jaws-1800-mock
 - jaws/CVE-2005-1800
 
@@ -12754,6 +12766,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## joomla-6939-mock
 - joomla/CVE-2015-6939
 
+## joomla-714-mock
+- joomla-ajax-quiz/CVE-2017-20262
+- joomla-bargain-product-vm3/CVE-2017-20261
+- joomla-focalpoint/CVE-2017-20263
+- joomla-price-alert/CVE-2017-20260
+- joomla-sponsor-wall/CVE-2017-20264
+
 ## joomla-aclassif-xss-mock
 - joomla-aclassif/joomla-aclassif-query-xss
 
@@ -12858,6 +12877,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## joomla-events-booking-pro-xss-mock
 - joomla-events-booking-pro/tooltip-info-xss
+
+## joomla-extrasearch-jcart-mock
+- joomla-extra-search/CVE-2017-20281
+- joomla-jcart/CVE-2017-20282
 
 ## joomla-filter-order-mock
 - joomla/joomla-filter-order-sqli
@@ -19516,6 +19539,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## resin-caucho-status-mock
 - resin/resin-caucho-status-exposed
 
+## resin-doc-inputfile-mock
+- resin/CVE-2017-20284
+
 ## resin-doc-viewfile-mock
 - resin/resin-doc-viewfile-source-disclosure
 
@@ -25281,6 +25307,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## yeswiki-116207-mock
 - yeswiki/CVE-2026-116207
+
+## yeswiki-46348-mock
+- yeswiki/CVE-2025-46348
 
 ## yeswiki-52770-mock
 - yeswiki/CVE-2026-52770
