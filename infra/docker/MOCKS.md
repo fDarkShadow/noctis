@@ -219,6 +219,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - adcon-a840/adcon-a840-telnet-default-root
 
 ## adforest-mock
+- adforest/CVE-2024-11350
 - adforest/CVE-2025-8359
 - adforest/CVE-2026-1729
 
@@ -1036,6 +1037,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## at-tftp-mock
 - at-tftp/at-tftp-dir-traversal
+
+## atarim-ays-passster-umw-mock
+- wordpress-atarim-visual-collaboration/CVE-2025-60188
+- wordpress-ays-chatgpt-assistant/CVE-2025-62039
+- wordpress-masterstudy-lms-pro/CVE-2025-64213
+- wordpress-passster/CVE-2025-64218
+- wordpress-ultimate-member-widgets-for-elementor/CVE-2025-66116
 
 ## atcom-pbx-auth-bypass-mock
 - atcom-pbx/atcom-pbx-auth-bypass
@@ -2049,6 +2057,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## boonex-dolphin-detect-mock
 - boonex-dolphin/boonex-dolphin-detect
 
+## bootstrap-ultimate-lfi-mock
+- wordpress-bootstrap-ultimate-theme/CVE-2024-13545
+
 ## botsharp-mock
 - botsharp/CVE-2026-108860
 
@@ -2258,6 +2269,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## campaign-enterprise-mock
 - campaign-enterprise/campaign-enterprise-user-edit
+
+## campress-mock
+- campress/CVE-2024-10763
 
 ## campsite-mock
 - campsite/CVE-2009-2181
@@ -3935,6 +3949,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## datum-psm-mock
 - datum-psm/datum-psm-default-credentials
+
+## db-gpt-10902-mock
+- db-gpt/CVE-2024-10902
 
 ## db-gpt-73034-mock
 - db-gpt/CVE-2026-73034
@@ -5719,6 +5736,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - flowise/CVE-2025-71334
 - flowise/CVE-2025-71336
 
+## fluent-async-ssrf-mock
+- wordpress-ninja-tables/CVE-2025-2940
+
 ## flussonic-traversal-lfi-mock
 - flussonic/flussonic-media-server-path-traversal
 
@@ -6577,8 +6597,14 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## gym-management-mock
 - gym-management-system/CVE-2025-67146
 
+## h2o-3-mock
+- h2o-3/CVE-2024-10553
+
 ## h2ogpt-mock
 - h2ogpt/CVE-2026-65700
+
+## h5ap-stream-mock
+- wordpress-html5-audio-player/CVE-2025-13999
 
 ## ha-bridge-detect-mock
 - ha-bridge/ha-bridge-detect
@@ -12151,6 +12177,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-smart-slider-3/CVE-2022-45843
 - wordpress-smart-slider-3/CVE-2023-0660
 - wordpress-smart-slider-3/CVE-2024-3027
+- wordpress-sms-alert/CVE-2024-13553
 - wordpress-sms-alert/CVE-2025-47682
 - wordpress-sms-alert/CVE-2026-59540
 - wordpress-sms-alert/CVE-2026-66424
@@ -12366,6 +12393,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wordpress-seo/CVE-2023-40680
 - wordpress-wordpress-seo/CVE-2024-4041
 - wordpress-wordpress-seo/CVE-2024-4984
+- wordpress-workreap-theme/CVE-2024-13446
 - wordpress-wp-all-import/CVE-2018-20978
 - wordpress-wp-all-import/CVE-2022-2268
 - wordpress-wp-all-import/CVE-2022-2711
@@ -13329,10 +13357,6 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## improveseo-mock
 - wordpress-improveseo/CVE-2026-16618
 
-## inaba-ac-wps-mock
-- inaba-ac-wps/CVE-2025-27934
-- inaba-ac-wps/CVE-2025-29870
-
 ## includer-mock
 - includer/CVE-2005-0689
 
@@ -13570,6 +13594,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ipp-detect-mock
 - ipp/ipp-detect
+
+## iptanus-11613-mock
+- wordpress-wp-file-upload/CVE-2024-11613
 
 ## iq-invision-oidtable-mock
 - iq-invision/oidtable-command-injection
@@ -14714,6 +14741,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## kyocera-printer-http-detect-mock
 - kyocera/kyocera-printer-http-detect
+
+## laborator-route-mock
+- wordpress-oxygen-theme/CVE-2025-12886
 
 ## labwiki-recentchanges-xss-mock
 - labwiki/labwiki-recentchanges-page-no-xss
@@ -16472,6 +16502,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## moosocial-tags-view-xss-mock
 - moosocial/moosocial-tags-view-xss
+
+## moowoodle-hivesupport-mailmint-mock
+- gtm-kit/CVE-2025-31001
+- hive-support/CVE-2025-32635
+- moowoodle/CVE-2025-24556
+- simple-wp-events/CVE-2025-32594
+- wordpress-mail-mint/CVE-2025-47541
 
 ## motion-webcontrol-xss-mock
 - motion/motion-webcontrol-config-set-xss
@@ -22490,6 +22527,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - sonicwall-sma/CVE-2024-38475
 
 ## sonicwall-sma1000-mock
+- sonicwall-sma1000/CVE-2025-2170
 - sonicwall-sma1000/CVE-2025-23006
 - sonicwall-sma1000/CVE-2025-40595
 - sonicwall-sma1000/CVE-2026-83548
@@ -27506,6 +27544,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-lot239-2026-mock
 - wordpress-advance-guest-post/CVE-2026-118063
 - wordpress-easy-file-uploader/CVE-2026-124822
+
+## wp-lot2425-mock
+- wordpress-adifier-system/CVE-2024-13375
+- wordpress-cleantalk-security/CVE-2024-13365
+- wordpress-cleantalk-security/CVE-2024-13365-file-upload
+- wordpress-cozystay-theme/CVE-2024-13410
+- wordpress-realestate-7/CVE-2024-13421
 
 ## wp-lot248-mock
 - wordpress-give/CVE-2026-82675
