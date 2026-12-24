@@ -226,6 +226,7 @@ group "default" {
     "apache-mod-perl-status-exposed-mock",
     "apache-mod-proxy-mock",
     "apache-modssl-mock",
+    "apache-pinot-mock",
     "apache-roller-mock",
     "apache-server-info-mock",
     "apache-solr-8796-mock",
@@ -916,6 +917,7 @@ group "default" {
     "craftcms-graphql-mock",
     "craftcms-mock",
     "crafti-spin-ziston-mock",
+    "crater-mock",
     "crawl4ai-mock",
     "crawlab-mock",
     "crawltrack-mock",
@@ -1347,6 +1349,7 @@ group "default" {
     "easyio-signin-mock",
     "easyphp-phpinfo-exposure-mock",
     "easysiteedit-lfi-mock",
+    "easyvirt-dcscope-mock",
     "eaton-nsm-54161-mock",
     "ecava-integraxor-mock",
     "eccube-154041-mock",
@@ -8371,6 +8374,15 @@ target "apache-modssl-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "apache-pinot-mock" {
+  name       = "apache-pinot-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/apache-pinot-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/apache-pinot-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "apache-roller-mock" {
   name       = "apache-roller-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -14544,6 +14556,15 @@ target "crafti-spin-ziston-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "crater-mock" {
+  name       = "crater-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/crater-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/crater-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "crawl4ai-mock" {
   name       = "crawl4ai-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -18399,6 +18420,15 @@ target "easysiteedit-lfi-mock" {
   context    = "../docker/easysiteedit-lfi-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/easysiteedit-lfi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "easyvirt-dcscope-mock" {
+  name       = "easyvirt-dcscope-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/easyvirt-dcscope-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/easyvirt-dcscope-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
