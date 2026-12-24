@@ -25185,6 +25185,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-prestige-theme/CVE-2025-69329
 - wordpress-workreap-theme/CVE-2025-69101
 
+## wordpress-lot2241-mock
+- wordpress-bus-seat-reservation/CVE-2025-31397
+- wordpress-torod/CVE-2025-30936
+- wordpress-wbw-product-table-pro/CVE-2025-31059
+- wordpress-whatscart/CVE-2025-31056
+- wordpress-xv-random-quotes/CVE-2025-30971
+
 ## wordpress-lot229-2026-mock
 - wordpress-buddypress-xprofile-image-field/CVE-2026-120518
 - wordpress-easy-digital-downloads/CVE-2026-120538
@@ -26223,6 +26230,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-residential-address-detection/CVE-2025-27270
 - wordpress-saoshyant-slider/CVE-2025-27286
 - wordpress-ssquiz/CVE-2025-27287
+
+## wp-lot2229-mock
+- mobile-builder/CVE-2025-68860
+- wordpress-ippsum-theme/CVE-2025-68541
+- wordpress-lazytasks/CVE-2025-68869
+- wordpress-nestin-theme/CVE-2025-67996
+- wordpress-travelicious-theme/CVE-2025-67997
 
 ## wp-lot2231-mock
 - wordpress-extremestore-theme/CVE-2025-69404
