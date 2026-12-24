@@ -24378,7 +24378,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-entrada-theme/CVE-2025-39484
 - wordpress-eventer/CVE-2024-11135
 - wordpress-eventer/CVE-2025-39481
-- wordpress-woofilter-pro/CVE-2025-39496
+- wordpress-woo-product-filter/CVE-2025-39496
 
 ## wordpress-2026-lot112-mock
 - bit-integrations/CVE-2026-15006
