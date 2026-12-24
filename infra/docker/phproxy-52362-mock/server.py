@@ -22,6 +22,7 @@ FILTER = re.compile(r"^127\.|192\.168\.|10\.|172\.(1[6-9]|2[0-9]|3[01])\.|localh
 FORM = ('<html><head><title>PHProxy</title></head><body><form method="post">'
         '<input type="text" name="_proxurl"/></form>%s</body></html>')
 FOOTER = '<center><small><a href="https://github.com/PHProxy/phproxy">PHProxy</a> v%s</small></center>'
+FOOTER_10 = '<center><small>PHProxy v%s</small></center>'  # releases 1.0 to 1.0.2 have no link
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -40,7 +41,7 @@ class Handler(BaseHTTPRequestHandler):
         parts = urlsplit(self.path)
         if parts.path != DIR + "/index.php":
             return self._send(404, "Not Found")
-        version = {"vuln": "1.1.1", "patched": "1.3.3"}.get(MODE)
+        version = {"vuln": os.environ.get("PHPROXY52362_VERSION", "1.1.1"), "patched": "1.3.3"}.get(MODE)
         url = parse_qs(parts.query).get("_proxurl")
         if url and MODE == "vuln":
             target = base64.b64decode(url[0]).decode()
@@ -49,7 +50,7 @@ class Handler(BaseHTTPRequestHandler):
                     urllib.request.urlopen(target, timeout=5).close()
                 except OSError:
                     pass
-        self._send(200, FORM % (FOOTER % version if version else ""))
+        self._send(200, FORM % ((FOOTER_10 if version.startswith("1.0") else FOOTER) % version if version else ""))
 
 
 if __name__ == "__main__":
