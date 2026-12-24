@@ -23600,6 +23600,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-events-manager/CVE-2026-18050
 - wordpress-wpcargo/CVE-2026-12713
 
+## wordpress-ce21-aihub-felan-mock
+- wordpress-aihub-theme/CVE-2025-1093
+- wordpress-ce21-suite/CVE-2025-11007
+- wordpress-felan-framework/CVE-2025-10850
+
 ## wordpress-cf7-salesforce-mock
 - wordpress-cf7-salesforce/CVE-2026-49109
 
@@ -23630,6 +23635,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-contact-form-by-supsystic-mock
 - wordpress-contact-form-by-supsystic/CVE-2026-4257
+
+## wordpress-cpi-upload-mock
+- wordpress-cpi-wp-migration/CVE-2025-11170
 
 ## wordpress-crawlrate-yolink-mock
 - wordpress/wordpress-crawlrate-yolink-sqli
