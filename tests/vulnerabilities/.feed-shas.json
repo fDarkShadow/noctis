@@ -5880,7 +5880,7 @@
   "manageengine/servicedesk-plus-ajaxdomainservlet-user-enumeration.yaml": "7222bbde8e45cb35f265b67ec79338ee8497ed63d1b73d89656e96b15331f929",
   "manageengine/servicedesk-plus-fosagent-file-download.yaml": "43467d70281a046e532dcb533a92926763007b0df793d5dbcfeeff8019583d84",
   "manageengine/servicedesk-plus-msp-detect.yaml": "234005181de3dea689cc716441c06627062c2fe8d61bbe8d4a5e4dc5bff98284",
-  "manager-io/CVE-2025-54122.yaml": "f00682626ebd18f525349db9e09ec319b36f01bc9fd76cee3de5627daba42cfc",
+  "manager-io/CVE-2025-54122.yaml": "a4ee1bac941204a817d87cab4be0905a24cc710b3713cc8e9ff031e7f08e9de3",
   "wordpress-alone-theme/CVE-2025-52718.yaml": "f2f9b38d173a4021ad00ffee7c764eb6168624f0c09217f1b2115e6537fd961c",
   "wordpress-ce21-suite/CVE-2025-11008.yaml": "c4e5c9cd5831ca576d81be93bae449593a93f8ae232a675f61810c42e8e264ba",
   "manager-io/CVE-2025-64180.yaml": "7cf2924acc46af180f2a110b23220aa47a07f69ad274d8214bf02155c455b66e",
