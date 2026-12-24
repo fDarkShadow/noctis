@@ -1618,6 +1618,7 @@ group "default" {
     "formie-mock",
     "formio-path-case-mock",
     "formmail-mock",
+    "formupload-2024-wp-mock",
     "formychat-mock",
     "forticlientems-21643-mock",
     "forticlientems-35616-mock",
@@ -1640,6 +1641,7 @@ group "default" {
     "foscam-default-credentials-mock",
     "foscam-mock",
     "fotoweb-login-xss-mock",
+    "four-faith-mock",
     "foxel-mock",
     "foxweb-mock",
     "fprime-gds-mock",
@@ -20829,6 +20831,15 @@ target "formmail-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "formupload-2024-wp-mock" {
+  name       = "formupload-2024-wp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/formupload-2024-wp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/formupload-2024-wp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "formychat-mock" {
   name       = "formychat-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -21020,6 +21031,15 @@ target "fotoweb-login-xss-mock" {
   context    = "../docker/fotoweb-login-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/fotoweb-login-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "four-faith-mock" {
+  name       = "four-faith-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/four-faith-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/four-faith-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
