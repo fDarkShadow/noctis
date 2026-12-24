@@ -2,7 +2,7 @@
 """MooWoodle, GTM Kit, Simple WP Events, Hive Support and Mail Mint mock.
 
 MODE vuln: affected releases, data readable. MODE patched: fixed releases.
-VARIANT noleak: affected releases whose data is not reachable; other: unrelated plugins under the
+VARIANT samples: Simple WP Events log holding only the entries shipped with 1.9.0; noleak: affected releases whose data is not reachable; other: unrelated plugins under the
 same folders, with look-alike replies; catchall: the same page for every request.
 """
 import os
@@ -17,7 +17,7 @@ VARIANT = os.environ.get("LOGLEAK_VARIANT", "")
 READMES = {
     "moowoodle/readme.txt": ("MooWoodle - WordPress & Moodle LMS Integration Bridge", "3.2.4", "3.2.5"),
     "gtm-kit/readme.txt": ("GTM Kit - Google Tag Manager & GA4 integration", "2.4.0", "2.4.1"),
-    "simple-wp-events/README.txt": ("Simple WP Events", "1.8.17", "1.9.0"),
+    "simple-wp-events/README.txt": ("Simple WP Events", "1.9.0", "1.9.1"),
     "hive-support/readme.txt": ("Hive Support | AI-Powered Help Desk", "1.2.6", "1.2.7"),
     "mail-mint/README.txt": ("Email Marketing for WordPress - Mail Mint", "1.17.7", "1.17.8"),
 }
@@ -36,6 +36,11 @@ LEAKS = {
         '2026-12-24 10:00:00 a:2:{s:6:"action";s:21:"wpe_registration_form";s:9:"form_data";a:0:{}}\r\n',
     ),
 }
+
+SAMPLES = (
+    '2025-04-17 08:09:53 a:2:{s:6:"action";s:21:"wpe_registration_form";s:9:"form_data";a:0:{}}\r\n'
+    '2025-04-23 06:55:24 a:2:{s:6:"action";s:16:"wpe_update_entry";s:8:"formData";a:0:{}}\r\n'
+)
 
 ROUTES = {
     "/hivesupport/v1/tickets": (
@@ -84,6 +89,9 @@ class Handler(BaseHTTPRequestHandler):
                 return self._send(200, "2026-12-24 10:00:00 Another plugin: log file created\n")
             if route in ROUTES:
                 return self._send(200, '{"success":true,"data":{"tickets":[],"admins":[]}}', "application/json")
+        elif VARIANT == "samples":
+            if url.path == "/wp-content/plugins/simple-wp-events/logs.txt":
+                return self._send(200, SAMPLES)
         elif VULN and VARIANT != "noleak":
             if url.path in LEAKS:
                 return self._send(200, LEAKS[url.path][1], LEAKS[url.path][0])
