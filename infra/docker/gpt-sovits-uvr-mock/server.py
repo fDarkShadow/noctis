@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """GPT-SoVITS WebUI mock: the Gradio /config document (CVE-2025-71429).
 
-UVR_MODE: vuln (UVR5 WebUI), webui (main WebUI), patched (login required), other (another Gradio app
+UVR_MODE: vuln (UVR5 WebUI), webui (main WebUI), nomodel (UVR5 without any model), patched (login required), other (another Gradio app
 with a uvr_convert function).
 """
 import json
@@ -14,14 +14,16 @@ MODE = os.environ.get("UVR_MODE", "patched")
 
 
 def config():
+    models = [] if MODE == "nomodel" else [["HP2_all_vocals", "HP2_all_vocals"]]
     title, api = {
+        "nomodel": ("UVR5 WebUI", "uvr_convert"),
         "vuln": ("UVR5 WebUI", "uvr_convert"),
         "webui": ("GPT-SoVITS WebUI", "change_uvr5"),
         "other": ("Audio Toolbox", "uvr_convert"),
     }[MODE]
     return {
         "version": "4.44.1",
-        "components": [{"id": 16, "type": "radio", "props": {"choices": [["mp3", "mp3"], ["m4a", "m4a"]]}}],
+        "components": [{"id": 8, "type": "dropdown", "props": {"choices": models}}, {"id": 16, "type": "radio", "props": {"choices": [["mp3", "mp3"], ["m4a", "m4a"]]}}],
         "title": title,
         "dependencies": [{"api_name": api, "inputs": [8, 9], "outputs": [21]}],
     }
