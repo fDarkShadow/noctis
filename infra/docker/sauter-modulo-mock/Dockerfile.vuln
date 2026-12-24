@@ -1,0 +1,5 @@
+FROM python:3.11-slim
+COPY server.py /app/server.py
+ENV BAC_FIRMWARE=2.1.2
+EXPOSE 47808/udp
+CMD ["python3", "/app/server.py"]
