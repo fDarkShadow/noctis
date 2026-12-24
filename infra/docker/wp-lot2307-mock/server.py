@@ -62,7 +62,8 @@ class Handler(BaseHTTPRequestHandler):
         if url.path == f"{PREFIX}/wp-content/{folder}/{PRODUCT}/{name}" and VARIANT != "noversion":
             return self.reply(200, version_file(), "text/css" if KIND == "theme" else "text/plain")
         if PRODUCT == "wp-travel-blocks":
-            route = parse_qs(url.query).get("rest_route", [""])[0]
+            # The query form of a REST route is only served by the site's own front page.
+            route = parse_qs(url.query).get("rest_route", [""])[0] if url.path == f"{PREFIX}/" else ""
             if url.path == f"{PREFIX}/wp-json{NAMESPACE}get_template_data/":
                 route = f"{NAMESPACE}get_template_data/"
             if route == f"{NAMESPACE}get_template_data/" and HANDLER:
