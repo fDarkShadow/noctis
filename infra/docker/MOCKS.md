@@ -13584,6 +13584,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## jet-smart-filters-48875-mock
 - wordpress-jet-smart-filters/CVE-2026-48875
 
+## jetblocks-39451-mock
+- wordpress-jet-blocks/CVE-2025-39451
+
 ## jetblog-26958-mock
 - wordpress-jet-blog/CVE-2025-26958
 
@@ -13596,6 +13599,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## jetbrains-ide-mock
 - jetbrains-ide/jetbrains-ide-builtin-webserver-file-disclosure
+
+## jetelements-39447-mock
+- wordpress-jet-elements/CVE-2025-39447
 
 ## jetengine-4352-mock
 - wordpress-jet-engine/CVE-2026-4352
@@ -13643,6 +13649,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## jetty-webinf-mock
 - jetty/web-inf-dot-encoding-disclosure
+
+## jetwoobuilder-39449-mock
+- wordpress-jet-woo-builder/CVE-2025-39449
 
 ## jgs-portal-mock
 - jgs-portal/CVE-2005-1633
@@ -22739,6 +22748,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## syspass-mock
 - syspass/CVE-2026-129110
 
+## szechenyi-39429-mock
+- wordpress-szechenyi-2020-logo/CVE-2025-39429
+
 ## ta-cms-lang-lfi-mock
 - ta-cms/ta-cms-lang-local-file-inclusion
 
@@ -27652,6 +27664,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wptouch-redirect-mock
 - wordpress/wptouch-url-redirection
+
+## wptwhatsapp-39411-mock
+- wordpress-wpt-whatsapp/CVE-2025-39411
 
 ## wpvivid-1357-mock
 - wordpress-wpvivid-backuprestore/CVE-2026-1357
