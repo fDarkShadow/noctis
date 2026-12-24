@@ -886,6 +886,7 @@ group "default" {
     "cutenews-search-path-xss-mock",
     "cve-2018-lot693-mock",
     "cve-2019-lot687-mock",
+    "cve-2025-lot2001-mock",
     "cve-2025-lot606-mock",
     "cve-2025-lot610-mock",
     "cve-2025-lot618-mock",
@@ -1357,6 +1358,7 @@ group "default" {
     "extent-rbs-mock",
     "extplorer-login-mock",
     "extropia-webstore-mock",
+    "eyelock-nano-nxt-mock",
     "eyeos-3737-mock",
     "eyeos-mock",
     "eyesofnetwork-1000060-mock",
@@ -5048,6 +5050,7 @@ group "default" {
     "wordpress-avada-2340-mock",
     "wordpress-blog-floating-button-mock",
     "wordpress-bonuspressx-xss-mock",
+    "wordpress-booking-calendar-contact-form-mock",
     "wordpress-booking-system-eventslist-xss-mock",
     "wordpress-bookly-96348-mock",
     "wordpress-bookly-mock",
@@ -5059,6 +5062,7 @@ group "default" {
     "wordpress-cf7-upload-mock",
     "wordpress-cf7integrations-6445-mock",
     "wordpress-charitable-73994-mock",
+    "wordpress-cherry-plugin-mock",
     "wordpress-clasifico-listing-mock",
     "wordpress-click-n-chat-mock",
     "wordpress-clockstone-upload-mock",
@@ -5104,7 +5108,9 @@ group "default" {
     "wordpress-iframe-admin-pages-mock",
     "wordpress-image-export-download-traversal-mock",
     "wordpress-inline-gallery-browser-do-xss-mock",
+    "wordpress-insert-php-mock",
     "wordpress-ipaymu-mock",
+    "wordpress-issuu-panel-mock",
     "wordpress-iwantonebutton-xss-mock",
     "wordpress-jsmultihotel-mock",
     "wordpress-kali-forms-mock",
@@ -5164,6 +5170,7 @@ group "default" {
     "wordpress-premium-2026-mock",
     "wordpress-printcart-19803-mock",
     "wordpress-printcart-9725-mock",
+    "wordpress-product-catalog-8-mock",
     "wordpress-product-designer-mock",
     "wordpress-qode-themes-poi-mock",
     "wordpress-qrcdr-mock",
@@ -5182,6 +5189,7 @@ group "default" {
     "wordpress-silverorchid-xss-mock",
     "wordpress-simple-membership-97337-mock",
     "wordpress-simple-payment-mock",
+    "wordpress-simply-poll-mock",
     "wordpress-sitevault-log-mock",
     "wordpress-smart-grid-gallery-mock",
     "wordpress-social-discussions-mock",
@@ -5358,6 +5366,7 @@ group "default" {
     "wp-lot61-mock",
     "wp-lot628-mock",
     "wp-lot631-mock",
+    "wp-lot711-2026-mock",
     "wp-mailpoet-4725-mock",
     "wp-mailz-mock",
     "wp-media-folder-addon-11974-mock",
@@ -13579,6 +13588,15 @@ target "cve-2019-lot687-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "cve-2025-lot2001-mock" {
+  name       = "cve-2025-lot2001-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cve-2025-lot2001-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cve-2025-lot2001-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "cve-2025-lot606-mock" {
   name       = "cve-2025-lot606-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -17786,6 +17804,15 @@ target "extropia-webstore-mock" {
   context    = "../docker/extropia-webstore-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/extropia-webstore-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "eyelock-nano-nxt-mock" {
+  name       = "eyelock-nano-nxt-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/eyelock-nano-nxt-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/eyelock-nano-nxt-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -50779,6 +50806,15 @@ target "wordpress-bonuspressx-xss-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-booking-calendar-contact-form-mock" {
+  name       = "wordpress-booking-calendar-contact-form-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-booking-calendar-contact-form-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-booking-calendar-contact-form-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-booking-system-eventslist-xss-mock" {
   name       = "wordpress-booking-system-eventslist-xss-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -50875,6 +50911,15 @@ target "wordpress-charitable-73994-mock" {
   context    = "../docker/wordpress-charitable-73994-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-charitable-73994-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-cherry-plugin-mock" {
+  name       = "wordpress-cherry-plugin-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-cherry-plugin-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-cherry-plugin-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -51283,12 +51328,30 @@ target "wordpress-inline-gallery-browser-do-xss-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-insert-php-mock" {
+  name       = "wordpress-insert-php-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-insert-php-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-insert-php-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-ipaymu-mock" {
   name       = "wordpress-ipaymu-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
   context    = "../docker/wordpress-ipaymu-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-ipaymu-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-issuu-panel-mock" {
+  name       = "wordpress-issuu-panel-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-issuu-panel-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-issuu-panel-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -51823,6 +51886,15 @@ target "wordpress-printcart-9725-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-product-catalog-8-mock" {
+  name       = "wordpress-product-catalog-8-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-product-catalog-8-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-product-catalog-8-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-product-designer-mock" {
   name       = "wordpress-product-designer-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -51982,6 +52054,15 @@ target "wordpress-simple-payment-mock" {
   context    = "../docker/wordpress-simple-payment-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-simple-payment-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-simply-poll-mock" {
+  name       = "wordpress-simply-poll-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-simply-poll-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-simply-poll-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -53566,6 +53647,15 @@ target "wp-lot631-mock" {
   context    = "../docker/wp-lot631-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-lot631-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-lot711-2026-mock" {
+  name       = "wp-lot711-2026-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-lot711-2026-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-lot711-2026-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

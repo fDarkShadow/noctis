@@ -3228,6 +3228,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - joomla-vmap/CVE-2019-25753
 - joomla-vrestaurant/CVE-2019-25754
 
+## cve-2025-lot2001-mock
+- samba/CVE-2025-10230
+- whodb/CVE-2025-24786
+- wordpress-car-zone/CVE-2025-69139
+- wordpress-tnc-toolbox/CVE-2025-12539
+- wordpress-wp-directory-kit/CVE-2025-13390
+
 ## cve-2025-lot606-mock
 - dokans/CVE-2025-70841
 - newgen-omnidocs/CVE-2025-69907
@@ -4806,6 +4813,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## extropia-webstore-mock
 - extropia-webstore/CVE-2000-1005
+
+## eyelock-nano-nxt-mock
+- eyelock-nano-nxt/CVE-2016-20104
 
 ## eyeos-3737-mock
 - eyeos/CVE-2011-3737
@@ -17043,7 +17053,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - nuuo/CVE-2016-5674
 
 ## nuuo-nvrmini2-css-parser-mock
-- nuuo/nvrmini2-css-parser-lfi
+- nuuo/CVE-2016-20106
 
 ## nuuo-nvrmini2-mock
 - nuuo/CVE-2011-5325
@@ -23414,6 +23424,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-bonuspressx-xss-mock
 - wordpress-bonuspressx/wordpress-bonuspressx-ar-submit-xss
 
+## wordpress-booking-calendar-contact-form-mock
+- wordpress-booking-calendar-contact-form/CVE-2016-20069
+
 ## wordpress-booking-system-eventslist-xss-mock
 - wordpress/wordpress-booking-system-eventslist-xss
 
@@ -23447,6 +23460,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-charitable-73994-mock
 - wordpress-charitable/CVE-2026-73994
+
+## wordpress-cherry-plugin-mock
+- wordpress-cherry-plugin/CVE-2016-20103
 
 ## wordpress-clasifico-listing-mock
 - wordpress-clasifico-listing/CVE-2025-12882
@@ -23586,8 +23602,14 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-inline-gallery-browser-do-xss-mock
 - wordpress-inline-gallery/wordpress-inline-gallery-browser-do-xss
 
+## wordpress-insert-php-mock
+- wordpress-insert-php/CVE-2017-20251
+
 ## wordpress-ipaymu-mock
 - wordpress-ipaymu-for-woocommerce/CVE-2026-0656
+
+## wordpress-issuu-panel-mock
+- wordpress-issuu-panel/CVE-2016-20101
 
 ## wordpress-iwantonebutton-xss-mock
 - wordpress-iwantonebutton/wordpress-iwantonebutton-post-id-xss
@@ -23857,6 +23879,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-printcart-9725-mock
 - wordpress-printcart/CVE-2026-9725
 
+## wordpress-product-catalog-8-mock
+- wordpress-product-catalog-8/CVE-2016-20065
+
 ## wordpress-product-designer-mock
 - wordpress-product-designer-app/CVE-2026-75098
 
@@ -23918,6 +23943,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-simple-payment-mock
 - wordpress-simple-payment/CVE-2026-81767
+
+## wordpress-simply-poll-mock
+- wordpress-simply-poll/CVE-2016-20062
 
 ## wordpress-sitevault-log-mock
 - wordpress-sitevault/CVE-2026-105071
@@ -24605,6 +24633,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-lot631-mock
 - popup-builder-block/CVE-2025-13192
 - prestashop/CVE-2025-69633
+
+## wp-lot711-2026-mock
+- wordpress-apptha-slider-gallery/CVE-2017-20248
+- wordpress-kittycatfish/CVE-2017-20246
+- wordpress-mwp-forms/CVE-2017-20244
+- wordpress-mwp-viral-signup/CVE-2017-20245
+- wordpress-pica-photo-gallery/CVE-2017-20247
 
 ## wp-mailpoet-4725-mock
 - wordpress/CVE-2014-4725
