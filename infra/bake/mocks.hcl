@@ -2046,6 +2046,7 @@ group "default" {
     "jaws-2179-mock",
     "jaws-mock",
     "jaxcms-mock",
+    "jay-login-register-14440-mock",
     "jboss-7501-mock",
     "jboss-invoker-mock",
     "jboss-mock",
@@ -5187,6 +5188,7 @@ group "default" {
     "wordpress-paymob-sqli-mock",
     "wordpress-payplug-mock",
     "wordpress-personal-qr-message-mock",
+    "wordpress-phastpress-mock",
     "wordpress-photocrati-100016-mock",
     "wordpress-php-speedy-mock",
     "wordpress-php-speedy-title-xss-mock",
@@ -23982,6 +23984,15 @@ target "jaxcms-mock" {
   context    = "../docker/jaxcms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/jaxcms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "jay-login-register-14440-mock" {
+  name       = "jay-login-register-14440-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/jay-login-register-14440-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/jay-login-register-14440-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -52068,6 +52079,15 @@ target "wordpress-personal-qr-message-mock" {
   context    = "../docker/wordpress-personal-qr-message-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-personal-qr-message-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-phastpress-mock" {
+  name       = "wordpress-phastpress-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-phastpress-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-phastpress-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

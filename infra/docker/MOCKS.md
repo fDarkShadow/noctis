@@ -10624,6 +10624,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-forminator/CVE-2026-5192
 - wordpress-forminator/CVE-2026-66583
 - wordpress-forminator/CVE-2026-92229
+- wordpress-fox-lms/CVE-2025-14156
 - wordpress-frontend-admin/CVE-2025-14736
 - wordpress-frontend-admin/CVE-2025-14741
 - wordpress-frontend-admin/CVE-2026-19952
@@ -10641,6 +10642,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-geo-my-wp/CVE-2026-52715
 - wordpress-geo-my-wp/CVE-2026-85200
 - wordpress-geodirectory/CVE-2026-136488
+- wordpress-gf-multi-uploader/CVE-2025-14344
 - wordpress-giftware/CVE-2026-15039
 - wordpress-give/CVE-2019-13578
 - wordpress-give/CVE-2019-15317
@@ -12585,6 +12587,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## jaxcms-mock
 - jaxcms/CVE-2010-1043
+
+## jay-login-register-14440-mock
+- jay-login-register/CVE-2025-14440
 
 ## jboss-7501-mock
 - jboss/CVE-2015-7501
@@ -23930,6 +23935,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-personal-qr-message-mock
 - wordpress-personal-qr-message/CVE-2026-16250
 - wordpress-personal-qr-message/CVE-2026-16250-rce
+
+## wordpress-phastpress-mock
+- wordpress-phastpress/CVE-2025-14388
 
 ## wordpress-photocrati-100016-mock
 - wordpress/CVE-2014-100016
