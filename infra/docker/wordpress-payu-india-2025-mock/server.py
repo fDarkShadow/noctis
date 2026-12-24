@@ -2,7 +2,8 @@
 """Mock of PayU India behind WordPress (CVE-2025-31022).
 
 PAYU_MODE: vuln, unconfigured (token route present, no gateway keys), version (affected readme, no
-token route), patched (3.8.8: route removed)."""
+token route), patched (3.8.8: route removed),
+first383 (3.8.3 as first released: the feed must not POST), noreadme (route open, no readme: not tested)."""
 import os
 import json
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -31,7 +32,7 @@ class Handler(BaseHTTPRequestHandler):
         url = urlsplit(self.path)
         data = self.rfile.read(int(self.headers.get("Content-Length", "0")))
         route = parse_qs(url.query).get("rest_route", [""])[0]
-        if url.path == "/" and route == "/payu/v1/generate-user-token" and MODE in ("vuln", "unconfigured"):
+        if url.path == "/" and route == "/payu/v1/generate-user-token" and MODE in ("vuln", "unconfigured", "noreadme", "first383"):
             if MODE == "unconfigured":
                 return self._send(500, '{"status":false,"data":[],"message":"Plugin configuration is missing."}',
                                   "application/json")
@@ -43,8 +44,8 @@ class Handler(BaseHTTPRequestHandler):
                         'method.","data":{"status":404}}', "application/json")
 
     def do_GET(self):
-        if urlsplit(self.path).path == "/wp-content/plugins/payu-india/readme.txt":
-            version = "3.8.8" if MODE == "patched" else "3.8.5"
+        if urlsplit(self.path).path == "/wp-content/plugins/payu-india/readme.txt" and MODE != "noreadme":
+            version = {"patched": "3.8.8", "first383": "3.8.3"}.get(MODE, "3.8.5")
             return self._send(200, "=== PayU CommercePro Plugin ===\nStable tag: %s\n" % version, "text/plain")
         self._send(404, "Not Found")
 
