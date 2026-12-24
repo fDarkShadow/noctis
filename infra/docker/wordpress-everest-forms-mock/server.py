@@ -25,7 +25,8 @@ class Handler(BaseHTTPRequestHandler):
         if MODE == "other":
             self._send(200, "<html><body>Stable tag: 1.0</body></html>", "text/html")
         elif self.path == "/wp-content/plugins/everest-forms/readme.txt":
-            self._send(200, "=== Everest Forms - Contact Form ===\nContributors: wpeverest\nStable tag: %s\n" % VERSION)
+            title = os.environ.get("EVF_TITLE") or "Everest Forms - Contact Form"
+            self._send(200, "=== %s ===\nContributors: wpeverest\nStable tag: %s\n" % (title, VERSION))
         else:
             self._send(404, "Not found")
 
