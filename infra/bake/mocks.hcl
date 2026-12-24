@@ -426,6 +426,7 @@ group "default" {
     "beward-ip-camera-default-credentials-mock",
     "beward-ip-camera-detect-mock",
     "beward-mock",
+    "beyondcart-mock",
     "beyondtrust-2026-mock",
     "beyondtrust-mock",
     "bgp-service-mock",
@@ -2340,6 +2341,7 @@ group "default" {
     "kilerrat-mock",
     "kiloview-encoder-mock",
     "kimai-mock",
+    "king-addons-mock",
     "kirki-mock",
     "kivicare-mock",
     "kiwi-syslog-mock",
@@ -9616,6 +9618,15 @@ target "beward-mock" {
   context    = "../docker/beward-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/beward-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "beyondcart-mock" {
+  name       = "beyondcart-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/beyondcart-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/beyondcart-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -26732,6 +26743,15 @@ target "kimai-mock" {
   context    = "../docker/kimai-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/kimai-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "king-addons-mock" {
+  name       = "king-addons-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/king-addons-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/king-addons-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
