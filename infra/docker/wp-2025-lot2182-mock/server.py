@@ -3,7 +3,9 @@
 
 PLUGIN_SLUG picks the plugin. WP_MODE=vuln runs shortcodes in comments; patched announces a newer
 release and prints comments verbatim. MOCK_MODE=other: the plugin is not installed. MOCK_MODE=redirect:
-ORDER POST on a site whose comment submission redirects (no notification e-mail ran the shortcode)."""
+ORDER POST on a site whose comment submission redirects (no notification e-mail ran the shortcode).
+MOCK_MODE=inert: the readme is there but comments are printed verbatim. MOCK_MODE=widget: the post already
+shows an empty ORDER POST list and comments are refused."""
 import html
 import os
 import re
@@ -74,11 +76,14 @@ class Handler(BaseHTTPRequestHandler):
                 return self._send(200, "<html><body>Hello</body></html>")
             author, email, text = COMMENTS[number]
             cookie = self.headers.get("Cookie", "")
-            out = render(text) if MODE != "other" else html.escape(text, quote=False)
+            out = html.escape(text, quote=False) if MODE in ("other", "inert") else render(text)
             if "comment_author_%s=%s" % (HASH, author) not in cookie or "comment_author_email_" + HASH not in cookie:
                 out = re.sub(r"<[^>]*>", "", out)
-            prefix = '<ul class="ui-sortable"></ul>' if VULN and SLUG == "order-post" and MODE != "other" else ""
+            prefix = '<ul class="ui-sortable"></ul>' if VULN and SLUG == "order-post" and MODE in ("", "redirect") else ""
             return self._send(200, "<html><body>%s<div class=\"comment-content\"><p>%s</p></div></body></html>" % (prefix, out))
+        if url.path == "/" and query.get("p") == ["7"]:
+            widget = '<ul class="ui-sortable"></ul>' if MODE == "widget" else ""
+            return self._send(200, "<html><body>%s<p>Hello</p></body></html>" % widget)
         return self._send(404, "<html><body>Not found</body></html>")
 
     def do_POST(self):
@@ -86,6 +91,8 @@ class Handler(BaseHTTPRequestHandler):
         form = {k: v[0] for k, v in parse_qs(self.rfile.read(length).decode()).items()}
         if urlsplit(self.path).path != "/wp-comments-post.php" or form.get("comment_post_ID") != "7":
             return self._send(404, "Not found")
+        if MODE == "widget":
+            return self._send(403, '<html><body><ul class="ui-sortable"></ul>Comments are refused</body></html>')
         number = str(len(COMMENTS) + 1)
         COMMENTS[number] = (form.get("author", ""), form.get("email", ""), form.get("comment", ""))
         # ORDER POST prints while the notification e-mail is built, so the redirect is lost.
