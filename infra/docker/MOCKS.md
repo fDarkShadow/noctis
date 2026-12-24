@@ -6501,6 +6501,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-greek-multi-tool/CVE-2025-30797
 - wordpress-wp01/CVE-2025-30567
 
+## grocerymart-mock
+- grocerymart/CVE-2025-65278
+
 ## groupoffice-mock
 - group-office/CVE-2018-25438
 
@@ -8643,6 +8646,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - armember/CVE-2026-7649
 - asustor/CVE-2026-105324
 - avada-builder/CVE-2026-4798
+- bender-charge-controller/CVE-2025-41708
 - cacti/CVE-2017-10970
 - cacti/CVE-2017-11163
 - cacti/CVE-2017-11691
@@ -15062,6 +15066,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - adiscon-loganalyzer/adiscon-loganalyzer-filter-xss
 
 ## logicaldoc-mock
+- logicaldoc/CVE-2025-45869
 - logicaldoc/CVE-2026-109205
 
 ## logitech-media-server-cli-detect-mock
@@ -15930,6 +15935,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## melsec-iqf-mock
 - mitsubishi-melsec-iqf/CVE-2025-7405
+- mitsubishi-melsec-iqf/CVE-2025-7731
 
 ## memberfindme-mock
 - wordpress-memberfindme/CVE-2026-112355
@@ -18625,6 +18631,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## omni-secure-browse-mock
 - omni-secure/omni-secure-browsefiles-file-disclosure
+
+## omniapp-mock
+- newgen-omniapp/CVE-2025-69908
 
 ## omnigen2-rl-mock
 - omnigen2-rl/CVE-2026-25873
