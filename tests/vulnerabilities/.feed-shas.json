@@ -12728,7 +12728,7 @@
   "wordpress-simple-payment/CVE-2026-81767.yaml": "26d0b449698c4c58ab2d0ac9d65b7e49e82812aec4456d3bb9095cfe6d827b88",
   "wordpress-simple-popup-images/simple-popup-images-popup-xss.yaml": "f08fdc506220b726c8d5ab8e3493d3bc5abae47bf961b9f2717ef782a56fa251",
   "wordpress-simple-user-capabilities/CVE-2025-12158.yaml": "437bb7a03e85e788df5dacd324d8aae5aebdae9b373f5a5542fecca962673762",
-  "wordpress-simple-user-registration/CVE-2025-4334.yaml": "98e8619c3d00752b7852b0e11a5ed82327ff08ab1e1c4a9301085c6185df310f",
+  "wordpress-simple-user-registration/CVE-2025-4334.yaml": "6b56fca28a7b6cab7154b2ad0439a6a6ce1884978689be75d4081c880e0f5f4b",
   "wordpress-simple-user-registration/CVE-2026-9020.yaml": "324a3199711f0a9c83fdcbf1fa3dbbf58eef1253b5eb643833cfe3603e5bbd9a",
   "wordpress-simply-poll/CVE-2016-20062.yaml": "575bc4ec1fd756c97b7f5b28d7b1a656579dab3884a648ffdb1b86a36a36268c",
   "wordpress-simply-schedule-appointments/CVE-2025-12166.yaml": "759063be30a914a2f94d2a195719d6424fb732c0808d0c95a84e19b123e7916c",
