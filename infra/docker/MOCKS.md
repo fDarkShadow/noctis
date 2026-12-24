@@ -12477,6 +12477,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## irc-starttls-detect-mock
 - general/irc-starttls-detect
 
+## iroad-dashcam-mock
+- iroad/CVE-2025-30135
+
 ## irokez-cms-mock
 - irokez-cms/CVE-2009-4982
 
@@ -23022,6 +23025,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wedgeos-ssgimages-mock
 - wedgeos/wedgeos-ssgimages-name-traversal
+
+## wegia-control-mock
+- wegia/CVE-2025-30361
 
 ## wegia-login-mock
 - wegia/CVE-2026-28411
