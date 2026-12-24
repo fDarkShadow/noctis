@@ -41,8 +41,8 @@ class Handler(BaseHTTPRequestHandler):
         if MODE == "other":
             self._send(404, "Not found", "text/plain")
         elif url.path == "/wp-content/plugins/lifterlms/readme.txt":
-            # the real 8.0.6 package announces 8.0.5 as its stable tag
-            stable = "8.0.5" if VERSION == "8.0.6" else VERSION
+            # the real 8.0.6 and 8.0.7 packages announce the previous release as their stable tag
+            stable = "8.0.5" if VERSION == "8.0.6" else "8.0.6"
             self._send(200, "=== LifterLMS - WP LMS for eLearning, Online Courses, & Quizzes ===\n"
                        f"Stable tag: {stable}\n\n== Changelog ==\n\n= v{VERSION} - 2025-04-21 =\n", "text/plain")
         elif parse_qs(url.query).get("pagename") == ["dashboard"]:

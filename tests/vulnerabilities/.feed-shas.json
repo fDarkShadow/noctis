@@ -12664,7 +12664,7 @@
   "wordpress-library-viewer/CVE-2026-127049.yaml": "94f0f6a45b8ae1e955f8481c3d27b88089f786d5fd89f7a8694c0a795c5ed12c",
   "wordpress-lifterlms/CVE-2019-15896.yaml": "b67c3b9a13fe415fbadad83cf622c5a127a9021e14fe5332a2c11548f72f7be7",
   "wordpress-lifterlms/CVE-2020-6008.yaml": "63e56e4ab05ec480ca98f8373499c12fdc08885d350db11c065bcd5fd8f0358e",
-  "wordpress-lifterlms/CVE-2025-52717.yaml": "1b30501c3aec009459690c5ef483ba422833ed65096c2e61b3ca4d1e893955b2",
+  "wordpress-lifterlms/CVE-2025-52717.yaml": "7624297409cc1059340943859adfac956cc38d530830bf09b18a06b5baecb66f",
   "wordpress-lighthouse-theme/CVE-2025-58902.yaml": "386c88245cb4d26f4c1c29caffc7b20086de696f35fbfdbcf8c351225fd57932",
   "wordpress-likes-and-dislikes/CVE-2025-4840.yaml": "665f2a76257859cc3de7a94ffdf9031e2aec294eb019835b338b80adcf15633c",
   "wordpress-limit-login-attempts-reloaded/CVE-2023-5525.yaml": "de54dd067a7f61dd43373e4d8c0fd103b2ccff2e2019f356e702b2d9665a4c36",
