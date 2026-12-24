@@ -14024,6 +14024,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - news-website-script/CVE-2019-25668
 - resourcespace/CVE-2019-25662
 
+## lot688-sqli-mock
+- joomla-joomproject/CVE-2019-25762
+- joomla-vaccount/CVE-2019-25756
+- joomla-vreview/CVE-2019-25755
+- seacms/CVE-2019-25778
+- weaver-ecology/CVE-2019-25776
+
 ## lot690-mock
 - pegasus-cms/CVE-2019-25687
 - sapido-rb1732/CVE-2019-25487
