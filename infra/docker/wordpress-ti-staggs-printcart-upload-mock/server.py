@@ -2,7 +2,7 @@
 """Lot 2191 mock: WordPress file uploads (CVE-2025-39380, 39401, 47577, 47637, 47641).
 
 WPUP_PRODUCT: ti | staggs | printcart | hospital | wpams
-WPUP_MODE: vuln | patched | noexec (PHP served as source) | other (plugin absent)
+WPUP_MODE: vuln | patched | noexec (PHP served as source) | stale (fixed code, old readme) | other (plugin absent)
 No file is written: uploads are kept in memory, and a "PHP" upload only runs the echo of a product.
 """
 import os
@@ -16,6 +16,7 @@ from mocklib import serve
 
 PRODUCT = os.environ.get("WPUP_PRODUCT", "ti")
 MODE = os.environ.get("WPUP_MODE", "patched")
+FIXED = MODE in ("patched", "stale")
 NONCE = "0a1b2c3d4e"
 FILES = {}
 
@@ -101,7 +102,7 @@ class Handler(BaseHTTPRequestHandler):
         upload = form.get("wccpf_noctis")
         if field("tinv_wishlist_id") and field("product_id") not in (b"", b"0") and field("form[wccpf_noctis]") and upload:
             # 2.10.0 keeps WordPress' file type check, which refuses .php
-            if MODE != "patched" and upload[0]:
+            if not FIXED and upload[0]:
                 FILES["/wp-content/uploads/" + time.strftime("%Y/%m/", time.gmtime()) + upload[0]] = upload[1]
         return self._send(200, '{"msg":"","status":false,"action":"add_to_wishlist"}', "application/json")
 
@@ -113,7 +114,7 @@ class Handler(BaseHTTPRequestHandler):
         # only product 12 is configurable
         if one("product_id") == "12" and one("options[0][name]") and one("product_price") and "base64" in value:
             name, _, data = value.partition("|")
-            if MODE == "patched":
+            if FIXED:
                 name = name.replace(".", "-")
             FILES["/wp-content/uploads/staggs/" + name] = base64.b64decode(data.partition(",")[2])
         return self._send(200, '{"fragments":{},"cart_hash":""}', "application/json")
@@ -123,7 +124,7 @@ class Handler(BaseHTTPRequestHandler):
         upload = form.get("file")
         if field("action") != "nbd_upload_design_file" or field("nonce") != NONCE or not upload or not upload[0]:
             return self._send(200, "Security error")
-        if MODE == "patched" and upload[0].endswith(".php"):
+        if FIXED and upload[0].endswith(".php"):
             return self._send(200, '{"flag":0,"mes":"Error occurred with file upload!","src":""}', "application/json")
         name = "1700000000" + upload[0]
         FILES["/wp-content/uploads/nbdesigner/uploads/%s/%s" % (field("nbu_item_key"), name)] = upload[1]
