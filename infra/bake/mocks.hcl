@@ -374,6 +374,7 @@ group "default" {
     "axigen-3459-mock",
     "axigen-webadmin-mock",
     "axiom-five-lfi-themes-mock",
+    "axiom-lfi-themes-mock",
     "axiomthemes-lot2323-mock",
     "axis-camera-8256-mock",
     "axis-camera-mock",
@@ -2706,6 +2707,7 @@ group "default" {
     "lucee-http-detect-mock",
     "lucee-mock",
     "lucent-vitalsuite-mock",
+    "lunna-catamaran-theme-mock",
     "lupsonline-link-netwerk-15285-mock",
     "lutron-detect-mock",
     "lutron-quantum-7276-mock",
@@ -9561,6 +9563,15 @@ target "axiom-five-lfi-themes-mock" {
   context    = "../docker/axiom-five-lfi-themes-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/axiom-five-lfi-themes-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "axiom-lfi-themes-mock" {
+  name       = "axiom-lfi-themes-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/axiom-lfi-themes-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/axiom-lfi-themes-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -30416,6 +30427,15 @@ target "lucent-vitalsuite-mock" {
   context    = "../docker/lucent-vitalsuite-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/lucent-vitalsuite-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "lunna-catamaran-theme-mock" {
+  name       = "lunna-catamaran-theme-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lunna-catamaran-theme-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lunna-catamaran-theme-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

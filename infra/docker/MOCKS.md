@@ -1226,6 +1226,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-pantry-theme/CVE-2025-58929
 - wordpress-stallion-theme/CVE-2025-58927
 
+## axiom-lfi-themes-mock
+- wordpress-fribbo-theme/CVE-2025-60044
+- wordpress-ipharm-theme/CVE-2025-60047
+- wordpress-soleil-theme/CVE-2025-60049
+- wordpress-tripster-theme/CVE-2025-60048
+- wordpress-wanderic-theme/CVE-2025-60043
+
 ## axiomthemes-lot2323-mock
 - wordpress-anubis-theme/CVE-2025-58933
 - wordpress-fitflex-theme/CVE-2025-58930
@@ -15190,6 +15197,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## lucent-vitalsuite-mock
 - lucent-vitalsuite/CVE-2002-0236
+
+## lunna-catamaran-theme-mock
+- wordpress-basil-theme/CVE-2025-58940
+- wordpress-catamaran-theme/CVE-2025-58936
+- wordpress-fabric-theme/CVE-2025-58941
+- wordpress-lunna-theme/CVE-2025-58935
+- wordpress-tacticool-theme/CVE-2025-58937
 
 ## lupsonline-link-netwerk-15285-mock
 - wordpress-lupsonline-link-netwerk/CVE-2025-15285
