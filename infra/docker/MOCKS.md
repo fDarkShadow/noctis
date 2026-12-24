@@ -16957,6 +16957,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - nextjs/CVE-2025-29927
 
 ## nexxt-router-mock
+- nexxt/CVE-2025-52376
 - nexxt/nexxt-router-cookie-auth-bypass
 
 ## nforum-mock
@@ -21978,7 +21979,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## totaljs-mock
 - totaljs/CVE-2019-8903
 
+## totolink-shttpd-mock
+- totolink-a3300r/CVE-2025-52046
+- totolink-x6000r/CVE-2025-52053
+
 ## totolink-t6-mock
+- totolink-t6/CVE-2025-7862
 - totolink-t6/CVE-2026-51617
 - totolink-t6/CVE-2026-51625
 

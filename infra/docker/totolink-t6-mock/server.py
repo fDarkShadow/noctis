@@ -41,6 +41,8 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(200, json.dumps({"fmVersion": build, "lanIp": "192.168.0.1", "serialNumber": "MOCK0001"}))
         if topic == "getWiFiEasyCfg" and MODE != "nokey":
             return self._send(200, json.dumps({"ssid": "MOCK_SSID", "wpaKey": "mock-not-a-secret"}))
+        if topic == "setTelnetCfg" and MODE != "newer":
+            return self._send(200, '{"success":true,"error":""}')
         self._send(200, "{}")
 
 
