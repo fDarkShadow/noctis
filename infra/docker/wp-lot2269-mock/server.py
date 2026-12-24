@@ -47,7 +47,8 @@ class Handler(BaseHTTPRequestHandler):
                 who = "converswp" if VARIANT == "" else "someoneelse"
                 return self._send(200, f"=== {title} ===\nContributors: {who}\nStable tag: {ver}\n")
             if VARIANT == "asset":
-                core += f'<script src="{base}assets/js/frontend.js?ver={ver}"></script>'
+                name = "wpufa-frontend.js" if PRODUCT == "upload-files-anywhere" else "frontend.js"
+                core += f'<script src="{base}assets/js/{name}?ver={ver}"></script>'
             if VARIANT == "libs":
                 core += f'<script src="{base}assets/js/select2.min.js?ver=2.1.0"></script>'
                 core += f'<script src="{base}vendor/swiper/main.js?ver=8.4.5"></script>'
