@@ -2747,6 +2747,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - clipbucket/CVE-2012-5849
 - clipbucket/clipbucket-multiple-vulns
 
+## clipbucket-v5-mock
+- clipbucket/CVE-2025-21623
+- clipbucket/CVE-2025-55912
+- clipbucket/CVE-2025-67418
+
 ## clipperz-rpc-rce-mock
 - clipperz/clipperz-rpc-rce
 
@@ -7589,6 +7594,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-printy-theme/CVE-2026-54858
 - wordpress-putter-theme/CVE-2025-69147
 - wordpress-quirky-theme/CVE-2026-54857
+- wordpress-real-spaces-theme/CVE-2025-6758
 - wordpress-rexcoin-theme/CVE-2026-54856
 - wordpress-seafood-company-theme/CVE-2025-69122
 - wordpress-shiftcv-theme/CVE-2026-66564
@@ -18984,6 +18990,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## pinnacle-1700-mock
 - pinnacle-showcenter/CVE-2004-1700
+
+## pipeshub-mock
+- pipeshub/CVE-2025-67506
 
 ## pirelli-age-mb-telnet-mock
 - pirelli/pirelli-age-mb-default-credentials
