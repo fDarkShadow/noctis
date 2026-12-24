@@ -7264,6 +7264,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - drupal/drupal-7-39-multiple
 - drupal/drupal-7-39-sqli-xss
 - ekuiper/CVE-2025-54379
+- esri-portal-arcgis/CVE-2025-4967
 - flowise/CVE-2025-71324
 - flowise/CVE-2025-71327
 - flowise/CVE-2025-71333
@@ -16078,6 +16079,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## miniwebsvr-mock
 - miniwebsvr/miniwebsvr-traversal
 
+## minova-tta-debug-tcp-mock
+- minova-tta/CVE-2025-7426
+
 ## mintboard-login-xss-mock
 - mintboard/mintboard-login-name-xss
 
@@ -19935,6 +19939,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## phproxy-2604-mock
 - phproxy/CVE-2004-2604
+
+## phproxy-52362-mock
+- phproxy/CVE-2025-52362
 
 ## phpscheduleit-mock
 - phpscheduleit/CVE-2008-6132
@@ -28336,6 +28343,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - ziproxy/CVE-2010-1513
 
 ## zitadel-mock
+- zitadel/CVE-2025-67494
 - zitadel/CVE-2026-109373
 - zitadel/CVE-2026-155593
 - zitadel/CVE-2026-32130

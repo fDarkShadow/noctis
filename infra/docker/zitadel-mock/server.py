@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """ZITADEL mock: SCIM API (CVE-2026-32130), Login V2 session cookie
-(CVE-2026-109373) and SAML attribute query (CVE-2026-155593)."""
+(CVE-2026-109373), SAML attribute query (CVE-2026-155593) and Login V2 forwarded
+host (CVE-2025-67494)."""
 import json
 import os
+import urllib.request
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from urllib.parse import parse_qs, unquote, urlsplit
 from mocklib import serve
@@ -55,7 +57,27 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(500, "Internal Server Error\n")
         self._send(404, "404 page not found\n")
 
+    def _loginname(self):
+        # CVE-2025-67494: vuln calls the host named in x-zitadel-forward-host, patched never does.
+        # ZITADEL_BUILD is the Next.js build id of the release (4.7.0 vuln, 4.7.1 patched).
+        build = os.environ.get("ZITADEL_BUILD") or (
+            "qCr6YRkTrYFYEMFUpnY57" if MODE == "vuln" else "ucMhoO7_Do2H1LApWGXVy")
+        forward = self.headers.get("x-zitadel-forward-host")
+        if MODE == "vuln" and forward:
+            url = forward if forward.startswith("http://") else "https://" + forward
+            try:
+                urllib.request.urlopen(urllib.request.Request(
+                    url + "/zitadel.settings.v2.SettingsService/GetBrandingSettings", data=b"",
+                    headers={"Authorization": "Bearer mock-login-token"}), timeout=5).close()
+            except OSError:
+                pass
+        self._send(200, '<html><script src="/ui/v2/login/_next/static/chunks/main.js"></script>'
+                   r'<script>self.__next_f.push([1,"0:{\"b\":\"%s\"}"])</script></html>' % build,
+                   "text/html")
+
     def do_GET(self):
+        if self.path.split("?", 1)[0] == "/ui/v2/login/loginname":
+            return self._loginname()
         if self.path.startswith("/ui/v2/login/"):
             return self._login()
         raw = self.path.split("?", 1)[0]

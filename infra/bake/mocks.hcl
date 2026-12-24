@@ -2961,6 +2961,7 @@ group "default" {
     "minishare-mock",
     "miniweb-mock",
     "miniwebsvr-mock",
+    "minova-tta-debug-tcp-mock",
     "mintboard-login-xss-mock",
     "mipl-checkout-mock",
     "mirasvit-cache-warmer-mock",
@@ -3824,6 +3825,7 @@ group "default" {
     "phpraincheck-mock",
     "phprecipebook-mock",
     "phproxy-2604-mock",
+    "phproxy-52362-mock",
     "phpscheduleit-mock",
     "phpshop-cart-mock",
     "phpshop-mock",
@@ -32759,6 +32761,15 @@ target "miniwebsvr-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "minova-tta-debug-tcp-mock" {
+  name       = "minova-tta-debug-tcp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/minova-tta-debug-tcp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/minova-tta-debug-tcp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "mintboard-login-xss-mock" {
   name       = "mintboard-login-xss-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -40474,6 +40485,15 @@ target "phproxy-2604-mock" {
   context    = "../docker/phproxy-2604-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phproxy-2604-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phproxy-52362-mock" {
+  name       = "phproxy-52362-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phproxy-52362-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phproxy-52362-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
