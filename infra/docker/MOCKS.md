@@ -27789,6 +27789,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## zikula-mock
 - zikula/CVE-2016-9835
 
+## zikzag-uxper-lfi-mock
+- wordpress-edge-cpt/CVE-2025-49889
+- wordpress-glamchic-theme/CVE-2025-49941
+- wordpress-nuss-theme/CVE-2025-49894
+- wordpress-uxper-booking/CVE-2025-49892
+- wordpress-zikzag-core/CVE-2025-49886
+
 ## zimaos-mock
 - zimaos/CVE-2026-28798
 

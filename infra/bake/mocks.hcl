@@ -6159,6 +6159,7 @@ group "default" {
     "zeuscms-mock",
     "zikula-6168-mock",
     "zikula-mock",
+    "zikzag-uxper-lfi-mock",
     "zimaos-mock",
     "zimbra-7091-mock",
     "zimbra-9621-mock",
@@ -61304,6 +61305,15 @@ target "zikula-mock" {
   context    = "../docker/zikula-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/zikula-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "zikzag-uxper-lfi-mock" {
+  name       = "zikzag-uxper-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/zikzag-uxper-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/zikzag-uxper-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
