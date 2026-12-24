@@ -636,6 +636,7 @@ group "default" {
     "cisco-apic-em-detect-mock",
     "cisco-asa-3398-mock",
     "cisco-asa-mock",
+    "cisco-asyncos-20393-mock",
     "cisco-asyncos-default-credentials-mock",
     "cisco-ata-detect-mock",
     "cisco-ata-mock",
@@ -675,6 +676,7 @@ group "default" {
     "cisco-smart-install-mock",
     "cisco-smi-detect-mock",
     "cisco-telepresence-server-detect-mock",
+    "cisco-uccx-20354-mock",
     "cisco-ucm-http-detect-mock",
     "cisco-ucm-pingexecute-mock",
     "cisco-ucs-central-detection-mock",
@@ -2850,6 +2852,7 @@ group "default" {
     "myphpnuke-mock",
     "myre-agent-sqli-mock",
     "myre-mock",
+    "myscada-mypro-24865-mock",
     "myserver-2516-mock",
     "myserver-mock",
     "mysql-enterprise-monitor-detect-mock",
@@ -11328,6 +11331,15 @@ target "cisco-asa-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "cisco-asyncos-20393-mock" {
+  name       = "cisco-asyncos-20393-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cisco-asyncos-20393-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cisco-asyncos-20393-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "cisco-asyncos-default-credentials-mock" {
   name       = "cisco-asyncos-default-credentials-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -11674,6 +11686,15 @@ target "cisco-telepresence-server-detect-mock" {
   context    = "../docker/cisco-telepresence-server-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cisco-telepresence-server-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cisco-uccx-20354-mock" {
+  name       = "cisco-uccx-20354-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cisco-uccx-20354-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cisco-uccx-20354-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -31116,6 +31137,15 @@ target "myre-mock" {
   context    = "../docker/myre-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/myre-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "myscada-mypro-24865-mock" {
+  name       = "myscada-mypro-24865-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/myscada-mypro-24865-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/myscada-mypro-24865-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

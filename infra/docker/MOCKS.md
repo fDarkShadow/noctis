@@ -2370,6 +2370,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - cisco-asa/CVE-2014-2120
 - cisco-asa/CVE-2018-0296
 
+## cisco-asyncos-20393-mock
+- cisco-esa/CVE-2025-20393
+
 ## cisco-asyncos-default-credentials-mock
 - cisco-esa/cisco-esa-default-credentials
 
@@ -2488,6 +2491,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## cisco-telepresence-server-detect-mock
 - cisco-telepresence/cisco-telepresence-server-detect
+
+## cisco-uccx-20354-mock
+- cisco-uccx/CVE-2025-20354
 
 ## cisco-ucm-http-detect-mock
 - cisco-ucm/cisco-ucm-http-detect
@@ -15176,6 +15182,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## myre-mock
 - myre/CVE-2011-3393
+
+## myscada-mypro-24865-mock
+- myscada-mypro/CVE-2025-24865
 
 ## myserver-2516-mock
 - myserver/CVE-2004-2516
