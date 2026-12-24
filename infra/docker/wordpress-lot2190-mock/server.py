@@ -17,6 +17,7 @@ OTHER = os.environ.get("OTHER") == "1"
 NOFORM = os.environ.get("NOFORM") == "1"      # JS Job Manager: no page carries a shortcode
 NOPHP = os.environ.get("NOPHP") == "1"        # JS Job Manager: the upload directory serves PHP as text
 LIBSONLY = os.environ.get("LIBSONLY") == "1"  # home page loads only libraries of the plugin
+SUBDIR = os.environ.get("SUBDIR", "")          # JS Job Manager: WordPress lives under this path
 NONCE = "1a2b3c4d5e"
 UPLOADS = {}
 
@@ -63,6 +64,12 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         url = urlsplit(self.path)
+        if SUBDIR:
+            if url.path == "/":
+                return self._send(200, f'<link href="{SUBDIR}/wp-content/plugins/js-jobs/includes/css/style.css">')
+            if not url.path.startswith(SUBDIR + "/"):
+                return self._send(404, "nf")
+            url = url._replace(path=url.path[len(SUBDIR):])
         if OTHER:
             return self._send(200, "<html><body>Another site</body></html>") if url.path == "/" else self._send(404, "nf")
         text = readme(url.path)
