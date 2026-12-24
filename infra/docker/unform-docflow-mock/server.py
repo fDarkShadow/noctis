@@ -41,9 +41,9 @@ class Handler(BaseHTTPRequestHandler):
             self._send(200, PASSWD)
         elif "df" not in query:
             self._send(200, PAGE)
-        elif MODE in ("vuln", "other") and pp.endswith("../etc/passwd"):
+        elif MODE in ("vuln", "other") and pp.endswith("/etc/passwd"):
             self._send(200, PASSWD)
-        elif MODE == "vuln_windows" and pp.endswith("../windows/win.ini"):
+        elif MODE == "vuln_windows" and pp.lower().endswith("/windows/win.ini"):
             self._send(200, WININI)
         else:
             self._send(200, REFUSED)
