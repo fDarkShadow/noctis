@@ -2,7 +2,7 @@
 """Chaos Mesh controller manager GraphQL control server (CVE-2025-59360 / CVE-2025-59361).
 
 CHAOS_MODE: vuln (mutations reach a shell), patched (server disabled), noexec (the mutation
-fails and only quotes the command), other (an unrelated GraphQL API that echoes its request).
+fails and only quotes the command), scoped (vulnerable, namespace-scoped install), other (an unrelated GraphQL API that echoes its request).
 """
 import json
 import os
@@ -12,7 +12,8 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from mocklib import serve
 
 MODE = os.environ.get("CHAOS_MODE", "patched")
-POD = {"name": "chaos-daemon-x7k2q", "namespace": "chaos-testing"}
+# "scoped" is a namespace-scoped install: it cannot list namespaces.
+POD = {"name": "chaos-daemon-x7k2q", "namespace": "chaos-mesh" if MODE == "scoped" else "chaos-testing"}
 ECHO = re.compile(r";\s*echo NOCTIS\$\(\((\d+)\*(\d+)\)\) >&2 #")
 
 
@@ -74,7 +75,13 @@ class Handler(BaseHTTPRequestHandler):
         if query.startswith("mutation"):
             return self._send(200, json.dumps(mutate(query, request.get("variables") or {}), separators=(",", ":")))
         if "component(component:DAEMON)" in query:
-            data = {"data": {"namespace": [{"component": []}, {"component": [POD]}]}}
+            if 'namespace(ns:"chaos-mesh")' in query:
+                found = [POD] if POD["namespace"] == "chaos-mesh" else []
+                data = {"data": {"namespace": [{"component": found}]}}
+            elif MODE == "scoped":
+                data = {"errors": [{"message": "namespaces is forbidden"}], "data": {"namespace": None}}
+            else:
+                data = {"data": {"namespace": [{"component": []}, {"component": [POD]}]}}
             return self._send(200, json.dumps(data, separators=(",", ":")))
         self._send(200, '{"errors":[{"message":"Cannot query field"}]}')
 
