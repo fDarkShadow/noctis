@@ -2020,6 +2020,7 @@ group "default" {
     "iq-invision-oidtable-mock",
     "irc-server-detect-mock",
     "irc-starttls-detect-mock",
+    "iroad-dashcam-mock",
     "irokez-cms-mock",
     "isc-bind-3143-mock",
     "iscripts-autohoster-mock",
@@ -4960,6 +4961,7 @@ group "default" {
     "weddingshare-mock",
     "wedgeos-management-console-detect-mock",
     "wedgeos-ssgimages-mock",
+    "wegia-control-mock",
     "wegia-login-mock",
     "weidmueller-router-mock",
     "wekan-mock",
@@ -23796,6 +23798,15 @@ target "irc-starttls-detect-mock" {
   context    = "../docker/irc-starttls-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/irc-starttls-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "iroad-dashcam-mock" {
+  name       = "iroad-dashcam-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/iroad-dashcam-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/iroad-dashcam-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -50068,6 +50079,15 @@ target "wedgeos-ssgimages-mock" {
   context    = "../docker/wedgeos-ssgimages-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wedgeos-ssgimages-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wegia-control-mock" {
+  name       = "wegia-control-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wegia-control-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wegia-control-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
