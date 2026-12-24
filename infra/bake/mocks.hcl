@@ -233,6 +233,7 @@ group "default" {
     "apache-tiles-mock",
     "apache-wicket-detect-mock",
     "apc-nmc-telnet-mock",
+    "apc-nmc4-traversal-mock",
     "apc-powerchute-contexthelp-mock",
     "apc-powerchute-xss-mock",
     "apc-ups-http-detect-mock",
@@ -1417,6 +1418,7 @@ group "default" {
     "enigma2-mock",
     "enip-detect-mock",
     "enquiry-59512-mock",
+    "enrollment-system-mock",
     "enswitch-mock",
     "entrust-ifi-mock",
     "eocms-index-theme-lfi-mock",
@@ -1933,6 +1935,7 @@ group "default" {
     "horizon-qcms-mock",
     "horos-web-portal-traversal-mock",
     "hospital-finaluser-jobbank-mock",
+    "host-php-info-mock",
     "hosting-controller-mock",
     "hostinger-migrator-mock",
     "hotel-portal-xss-mock",
@@ -2635,6 +2638,7 @@ group "default" {
     "limny-mock",
     "linear-emerge-7256-mock",
     "link-station-pro-login-mock",
+    "linkid-mock",
     "linknat-vos-mock",
     "linknat-vos-sqli-mock",
     "linknotifier-eventin-wpdbexport-mock",
@@ -4242,6 +4246,7 @@ group "default" {
     "roxy-wi-mock",
     "rpcbind-dump-detect-mock",
     "rpi-cam-control-mock",
+    "rradio-fm-mock",
     "rsa-authentication-agent-1118-mock",
     "rsdoctor-mock",
     "rsh-service-detect-mock",
@@ -8413,6 +8418,15 @@ target "apc-nmc-telnet-mock" {
   context    = "../docker/apc-nmc-telnet-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/apc-nmc-telnet-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "apc-nmc4-traversal-mock" {
+  name       = "apc-nmc4-traversal-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/apc-nmc4-traversal-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/apc-nmc4-traversal-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -19009,6 +19023,15 @@ target "enquiry-59512-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "enrollment-system-mock" {
+  name       = "enrollment-system-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/enrollment-system-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/enrollment-system-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "enswitch-mock" {
   name       = "enswitch-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -23625,6 +23648,15 @@ target "hospital-finaluser-jobbank-mock" {
   context    = "../docker/hospital-finaluser-jobbank-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/hospital-finaluser-jobbank-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "host-php-info-mock" {
+  name       = "host-php-info-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/host-php-info-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/host-php-info-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -29894,6 +29926,15 @@ target "link-station-pro-login-mock" {
   context    = "../docker/link-station-pro-login-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/link-station-pro-login-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "linkid-mock" {
+  name       = "linkid-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/linkid-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/linkid-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -44256,6 +44297,15 @@ target "rpi-cam-control-mock" {
   context    = "../docker/rpi-cam-control-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/rpi-cam-control-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "rradio-fm-mock" {
+  name       = "rradio-fm-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/rradio-fm-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/rradio-fm-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

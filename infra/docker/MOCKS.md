@@ -750,6 +750,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## apc-nmc-telnet-mock
 - apc-nmc/apc-nmc-telnet-default-credentials
 
+## apc-nmc4-traversal-mock
+- apc-nmc/CVE-2024-58310
+
 ## apc-powerchute-contexthelp-mock
 - apc/apc-powerchute-contexthelp-response-splitting
 
@@ -5112,6 +5115,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## enquiry-59512-mock
 - wordpress-product-enquiry-for-woocommerce/CVE-2026-59512
 
+## enrollment-system-mock
+- enrollment-system/CVE-2024-58276
+
 ## enswitch-mock
 - enswitch/CVE-2026-107640
 
@@ -6841,6 +6847,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-hospital-doctor-directory/CVE-2025-69186
 - wordpress-jobbank/CVE-2025-69189
 - wordpress-listihub-theme/CVE-2025-69190
+
+## host-php-info-mock
+- wordpress-host-php-info/CVE-2024-12535
 
 ## hosting-controller-mock
 - hosting-controller/CVE-2002-0466
@@ -14987,6 +14996,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## link-station-pro-login-mock
 - link-station-pro/link-station-pro-admin-login-sqli-bypass
 
+## linkid-mock
+- wordpress-linkid/CVE-2024-12542
+
 ## linknat-vos-mock
 - linknat-vos/CVE-2025-34118
 
@@ -21364,6 +21376,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## rpi-cam-control-mock
 - rpi-cam-control/rpi-cam-control-preview-file-read
+
+## rradio-fm-mock
+- r-radio-fm-transmitter/CVE-2024-58277
 
 ## rsa-authentication-agent-1118-mock
 - rsa-authentication-agent/CVE-2005-1118
