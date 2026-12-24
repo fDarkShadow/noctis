@@ -15034,6 +15034,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mitel-enterprise-manager-detect-mock
 - mitel-em/mitel-enterprise-manager-detect
 
+## mitsubishi-g50-mock
+- mitsubishi-g50/CVE-2025-3699
+
 ## mldonkey-http-detect-mock
 - mldonkey/mldonkey-http-detect
 
@@ -22361,6 +22364,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## urcs-mock
 - urcs/urcs-server-backdoor
 
+## urve-web-manager-mock
+- urve-web-manager/CVE-2025-36846
+
 ## usc-e-shop-27539-mock
 - wordpress-usc-e-shop/CVE-2026-27539
 
@@ -25038,6 +25044,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-optinfirex-mock
 - wordpress/wordpress-optinfirex-id-xss
 
+## wp-otpless-mock
+- wordpress-otpless/CVE-2025-3746
+
 ## wp-ownid-mock
 - wordpress-ownid-passwordless-login/CVE-2025-10294
 
@@ -25262,6 +25271,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-wpbookit-mock
 - wordpress-wpbookit/CVE-2025-0357
 - wordpress-wpbookit/CVE-2025-0357-file-upload
+- wordpress-wpbookit/CVE-2025-3810
 
 ## wp-wpml-mock
 - wordpress/CVE-2015-2315

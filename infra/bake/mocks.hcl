@@ -2782,6 +2782,7 @@ group "default" {
     "misaka-danmu-server-mock",
     "mitel-awc-vcs-mock",
     "mitel-enterprise-manager-detect-mock",
+    "mitsubishi-g50-mock",
     "mldonkey-http-detect-mock",
     "mldonkey-mock",
     "mlflow-0545-mock",
@@ -4727,6 +4728,7 @@ group "default" {
     "uptime-firsttime-mock",
     "uraf-mock",
     "urcs-mock",
+    "urve-web-manager-mock",
     "usc-e-shop-27539-mock",
     "user-registration-1779-mock",
     "userpro-mock",
@@ -5473,6 +5475,7 @@ group "default" {
     "wp-nmedia-website-contact-form-upload-mock",
     "wp-omni-secure-files-upload-mock",
     "wp-optinfirex-mock",
+    "wp-otpless-mock",
     "wp-ownid-mock",
     "wp-paypal-converter-mock",
     "wp-photo-album-plus-search-xss-mock",
@@ -30638,6 +30641,15 @@ target "mitel-enterprise-manager-detect-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "mitsubishi-g50-mock" {
+  name       = "mitsubishi-g50-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mitsubishi-g50-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mitsubishi-g50-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "mldonkey-http-detect-mock" {
   name       = "mldonkey-http-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -48009,6 +48021,15 @@ target "urcs-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "urve-web-manager-mock" {
+  name       = "urve-web-manager-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/urve-web-manager-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/urve-web-manager-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "usc-e-shop-27539-mock" {
   name       = "usc-e-shop-27539-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -54708,6 +54729,15 @@ target "wp-optinfirex-mock" {
   context    = "../docker/wp-optinfirex-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-optinfirex-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-otpless-mock" {
+  name       = "wp-otpless-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-otpless-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-otpless-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
