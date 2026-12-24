@@ -24661,6 +24661,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-copypress-rest-api-mock
 - wordpress-copypress-rest-api/CVE-2025-8625
 
+## wordpress-coschool-mock
+- wordpress-coschool/CVE-2025-30973
+
 ## wordpress-cpi-upload-mock
 - wordpress-cpi-wp-migration/CVE-2025-11170
 
@@ -24678,6 +24681,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-custom-css-js-php-mock
 - wordpress-custom-css-js-php/CVE-2026-6433
+
+## wordpress-dash-mock
+- wordpress-dash/CVE-2025-31049
 
 ## wordpress-debugger-troubleshooter-mock
 - wordpress-debugger-troubleshooter/CVE-2026-5130
@@ -24781,6 +24787,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-ghost-mock
 - wordpress/CVE-2015-0235
+
+## wordpress-gnucommerce-mock
+- wordpress-gnucommerce/CVE-2025-30985
 
 ## wordpress-gravity-smtp-mock
 - wordpress-gravity-smtp/CVE-2026-4020
@@ -25041,6 +25050,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-notification-master-mock
 - wordpress-notification-master/CVE-2026-28153
 
+## wordpress-nrgfashion-mock
+- wordpress-nrgfashion/CVE-2025-31052
+
 ## wordpress-object-sync-mock
 - wordpress-object-sync-for-salesforce/CVE-2026-15162
 
@@ -25058,6 +25070,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-payplug-mock
 - wordpress-payplug/CVE-2026-39751
+
+## wordpress-payu-india-2025-mock
+- wordpress-payu-india/CVE-2025-31022
 
 ## wordpress-personal-qr-message-mock
 - wordpress-personal-qr-message/CVE-2026-16250
