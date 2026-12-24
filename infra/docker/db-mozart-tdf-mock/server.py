@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # Mock of the Mozart FM transmitter scripts under /var/tdf (nothing is executed: pauses and callbacks are emulated).
-# MODE: vuln | patched (login required) | echo (another product that echoes every request) | noread (files not served back)
+# MODE: vuln | patched (login required) | echo (another product that echoes every request) | shop (FM kit shop) | noread (files not served back)
 import os
 import re
 import time
@@ -11,7 +11,7 @@ from mocklib import serve
 
 MODE = os.environ.get("MOZART_TDF_MODE", "patched")
 PREFIX = os.environ.get("MOZART_TDF_PREFIX", "/var/tdf/")
-SETTINGS, UPLOAD, PATCH = {}, {}, {}
+SETTINGS, PATCH = {}, {}
 FRONT = "<html><head><title>FM TRANSMITTER</title></head><body>Main Page</body></html>"
 
 
@@ -34,16 +34,18 @@ class Handler(BaseHTTPRequestHandler):
         if url.path == "/":
             if MODE == "patched" and os.environ.get("MOZART_TDF_GATEWAY"):
                 return self._send(401, "<html><title>Sign in</title></html>")
+            if MODE == "shop":
+                return self._send(200, "<html><title>Low power FM Transmitter kits - shop</title></html>")
             return self._send(200, FRONT)
-        for base, store in (("/patch/", PATCH), ("/upload/", UPLOAD)):
+        for base, store in (("/patch/", PATCH),):
             if url.path.startswith(base) and url.path[len(base):] in store and MODE != "noread":
                 return self._send(200, store[url.path[len(base):]], "text/plain")
         if not url.path.startswith(PREFIX):
             return self._send(404, "Not found")
         page = url.path[len(PREFIX):]
         query = urllib.parse.parse_qs(url.query)
-        if page == "start_upgrade.php":
-            return self._send(500, "flash erased")
+        if page in ("start_upgrade.php", "upgrade_contents.php"):
+            return self._send(500, "device state changed")
         if MODE == "patched":
             return self._send(401, "Login required")
         if page == "download_setting.php" and MODE != "noread":
@@ -53,6 +55,8 @@ class Handler(BaseHTTPRequestHandler):
         if page == "restore_settings.php":
             time.sleep(1)
             name = query.get("name", [""])[0]
+            if not name.split(";")[0].startswith("noctis"):
+                return self._send(500, "existing archive restored")
             m = re.search(r";sleep (\d+)", name)
             if m:
                 time.sleep(min(int(m[1]), 15))
@@ -69,7 +73,7 @@ class Handler(BaseHTTPRequestHandler):
         body = self.rfile.read(int(self.headers.get("Content-Length", 0)))
         if MODE == "echo":
             return self._send(200, b"<html><title>Router</title>" + body)
-        store = {"status_contents.php": SETTINGS, "upgrade_contents.php": UPLOAD, "patch_contents.php": PATCH}
+        store = {"status_contents.php": SETTINGS, "patch_contents.php": PATCH}
         files = store.get(self.path[len(PREFIX):]) if self.path.startswith(PREFIX) else None
         if files is None:
             return self._send(404, "Not found")
@@ -77,7 +81,7 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(401, "Login required")
         if self.headers.get("Content-Type", "").startswith("application/x-www-form-urlencoded"):
             form = urllib.parse.parse_qs(body.decode())
-            for key, suffix in (("deletehidden", ".tgz"), ("deleteupgrade", ""), ("deletepatch", "")):
+            for key, suffix in (("deletehidden", ".tgz"), ("deletepatch", "")):
                 if key in form:
                     files.pop(form[key][0] + suffix, None)
             return self._send(200, "")
