@@ -3496,6 +3496,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-diza-theme/CVE-2025-49261
 - wordpress-hara-theme/CVE-2025-49259
 
+## cve-2025-lot2340-mock
+- adforest/CVE-2025-67946
+- wordpress-besa-theme/CVE-2025-67981
+- wordpress-booking-activities/CVE-2025-67953
+- wordpress-hara-theme/CVE-2025-67980
+- wordpress-listivo-core/CVE-2025-67957
+
 ## cve-2025-lot606-mock
 - dokans/CVE-2025-70841
 - newgen-omnidocs/CVE-2025-69907
@@ -5843,6 +5850,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## freewebshop-xss-mock
 - freewebshop/freewebshop-searchfor-xss
+
+## freightco-belletrist-themes-mock
+- wordpress-belletrist-theme/CVE-2025-69410
+- wordpress-freightco-theme/CVE-2025-69406
+- wordpress-healthfirst-theme/CVE-2025-69408
+- wordpress-pj-theme/CVE-2025-69409
+- wordpress-struktur-theme/CVE-2025-69407
 
 ## fretsweb-lfi-mock
 - fretsweb/charts-lfi
@@ -15198,6 +15212,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## lucent-vitalsuite-mock
 - lucent-vitalsuite/CVE-2002-0236
 
+## lunna-catamaran-theme-mock
+- wordpress-basil-theme/CVE-2025-58940
+- wordpress-catamaran-theme/CVE-2025-58936
+- wordpress-fabric-theme/CVE-2025-58941
+- wordpress-lunna-theme/CVE-2025-58935
+- wordpress-tacticool-theme/CVE-2025-58937
+
 ## lupsonline-link-netwerk-15285-mock
 - wordpress-lupsonline-link-netwerk/CVE-2025-15285
 
@@ -19089,6 +19110,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## panasonic-camera-mock
 - panasonic-ip-camera/panasonic-ip-camera-default-credentials
 
+## panda-rosalinda-themes-mock
+- wordpress-kicker-theme/CVE-2025-60061
+- wordpress-panda-theme/CVE-2025-60050
+- wordpress-pubzinne-theme/CVE-2025-60060
+- wordpress-rosalinda-theme/CVE-2025-60063
+- wordpress-smartseo-theme/CVE-2025-60059
+
 ## pandora-fms-mock
 - pandora-fms/CVE-2010-4278
 
@@ -20449,6 +20477,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## qnap-viostor-0143-mock
 - qnap-viostor/CVE-2013-0143
+
+## qode-bzo-themes-mock
+- wordpress-curly-theme/CVE-2025-67936
+- wordpress-mella-theme/CVE-2025-67616
+- wordpress-neoocular-theme/CVE-2025-67920
+- wordpress-optimizewp-theme/CVE-2025-67935
+- wordpress-wellspring-theme/CVE-2025-67934
 
 ## qode-theme-style-mock
 - wordpress-avala-theme/CVE-2026-62077
@@ -25499,6 +25534,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-levelfour-storefront-mock
 - wordpress/wordpress-levelfour-storefront-backup-sqli
 
+## wordpress-lfi-2335-mock
+- wordpress-famita-theme/CVE-2025-62010
+- wordpress-grevo-theme/CVE-2025-62029
+- wordpress-houzez-theme/CVE-2025-62053
+- wordpress-itok-theme/CVE-2025-62014
+- wordpress-thegem-elements/CVE-2025-62045
+
 ## wordpress-library-management-system-mock
 - wordpress-library-management-system/CVE-2025-12707
 - wordpress-library-management-system/CVE-2026-12582
@@ -26098,6 +26140,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-sanger-theme/CVE-2025-58891
 - wordpress-theflash-theme/CVE-2025-58888
 
+## wordpress-themes-2321-mock
+- wordpress-critique-theme/CVE-2025-58923
+- wordpress-fermentio-theme/CVE-2025-58897
+- wordpress-takeout-theme/CVE-2025-58901
+- wordpress-unitravel-theme/CVE-2025-58900
+- wordpress-videopro-theme/CVE-2025-58913
+
 ## wordpress-themes-2325-mock
 - wordpress-agricola-theme/CVE-2025-58943
 - wordpress-dwell-theme/CVE-2025-58942
@@ -26234,6 +26283,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-ultimate-auction-pro-mock
 - wordpress-ultimate-auction-pro/CVE-2025-4204
+
+## wordpress-urna-cozystay-patiotime-photography-docket-mock
+- wordpress-cozystay-theme/CVE-2025-67988
+- wordpress-docket-cache/CVE-2025-68506
+- wordpress-patiotime/CVE-2025-67992
+- wordpress-photography-theme/CVE-2025-68510
+- wordpress-urna-theme/CVE-2025-67982
 
 ## wordpress-user-files-mock
 - wordpress-user-files/CVE-2025-23953
@@ -27285,6 +27341,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-theme-tuner-mock
 - wordpress/CVE-2012-0934
+
+## wp-themes-lot2342-mock
+- wordpress-cookiteer-theme/CVE-2025-68886
+- wordpress-diza-theme/CVE-2025-68543
+- wordpress-fana-theme/CVE-2025-68539
+- wordpress-nika-theme/CVE-2025-68545
+- wordpress-zota-theme/CVE-2025-68536
 
 ## wp-time-capsule-mock
 - wordpress-wp-time-capsule/CVE-2020-37255
