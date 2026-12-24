@@ -1817,6 +1817,7 @@ group "default" {
     "greenstone-users-gdb-mock",
     "greeny-fitline-harper-theme-mock",
     "greymatter-2816-mock",
+    "grmlt-wp01-mock",
     "groupoffice-mock",
     "groupwise-admin-console-detect-mock",
     "gscripts-dns-tools-mock",
@@ -22512,6 +22513,15 @@ target "greymatter-2816-mock" {
   context    = "../docker/greymatter-2816-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/greymatter-2816-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "grmlt-wp01-mock" {
+  name       = "grmlt-wp01-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/grmlt-wp01-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/grmlt-wp01-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

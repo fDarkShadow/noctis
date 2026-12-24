@@ -6451,6 +6451,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## greymatter-2816-mock
 - greymatter/CVE-2005-2816
 
+## grmlt-wp01-mock
+- wordpress-greek-multi-tool/CVE-2025-30797
+- wordpress-wp01/CVE-2025-30567
+
 ## groupoffice-mock
 - group-office/CVE-2018-25438
 
@@ -11218,6 +11222,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-better-font-awesome/CVE-2022-4512
 - wordpress-better-search-replace/CVE-2022-2593
 - wordpress-biolife-theme/CVE-2026-62096
+- wordpress-bit-assist/CVE-2025-30834
 - wordpress-bizuno-accounting/CVE-2026-107644
 - wordpress-blocksy-companion-pro/CVE-2026-39596
 - wordpress-blocksy-companion-pro/CVE-2026-57624
@@ -11531,11 +11536,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-histudy/CVE-2025-48089
 - wordpress-homey-theme/CVE-2025-0749
 - wordpress-homey-theme/CVE-2025-52834
+- wordpress-houzez-property-feed/CVE-2025-30793
 - wordpress-hrm/CVE-2019-9574
 - wordpress-html5-maps/CVE-2019-5983
 - wordpress-hydra-booking/CVE-2026-28188
 - wordpress-i-love-it-theme/index-path-disclosure
 - wordpress-idonate-pro/CVE-2025-30635
+- wordpress-idonate-pro/CVE-2025-30639
 - wordpress-iframe/CVE-2020-12696
 - wordpress-igniteup/CVE-2019-17235
 - wordpress-igniteup/CVE-2019-17236
