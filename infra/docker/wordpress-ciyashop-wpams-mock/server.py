@@ -35,6 +35,8 @@ def home():
             tags.append('<link rel="stylesheet" href="%s/css/select2.css?ver=1.1.3">' % base)
             tags.append('<script src="%s/js/jquery.validate.js?ver=1.1.3"></script>' % base)
             tags.append('<script src="%s/js/functions.js?ver=6.8.1"></script>' % base)
+            tags.append('<link rel="stylesheet" href="%s/css/toastr.css?ver=2.1.3">' % base)
+            tags.append('<script src="%s/js/smoothscroll.js?ver=2.1.3"></script>' % base)
     return "<!DOCTYPE html><html><head>%s</head><body></body></html>" % "".join(tags)
 
 
