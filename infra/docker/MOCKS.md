@@ -7500,6 +7500,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-eventon/CVE-2026-9711
 - wordpress-events-made-easy/CVE-2026-152858
 - wordpress-fcunited-theme/CVE-2026-66565
+- wordpress-flex-store-users/CVE-2025-13619
 - wordpress-food-drop-theme/CVE-2025-69125
 - wordpress-gat-theme/CVE-2025-69145
 - wordpress-geodirectory/CVE-2026-84813
@@ -7539,6 +7540,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-spreadsheet-price-changer/CVE-2025-10656
 - wordpress-stifli-backup-tools/CVE-2026-97240
 - wordpress-taskbot/CVE-2026-39753
+- wordpress-tiger-theme/CVE-2025-13675
 - wordpress-tourfic-pro/CVE-2026-39774
 - wordpress-ultimate-addons-contact-form-7/CVE-2026-100386
 - wordpress-ultimate-addons-contact-form-7/CVE-2026-82901
@@ -7549,7 +7551,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wanium-theme/CVE-2025-69136
 - wordpress-windsor-theme/CVE-2026-66563
 - wordpress-woocommerce-abandoned-cart-pro/CVE-2026-66682
+- wordpress-woocommerce-delivery-notes/CVE-2025-13773
 - wordpress-woocommerce-live-preview/CVE-2026-87751
+- wordpress-wp-cardealer/CVE-2025-13764
 - wordpress-wp-full-stripe-free/CVE-2026-62073
 - wordpress-wp-marketing-automations/CVE-2026-119163
 - wordpress-wp-migration-duplicator/CVE-2026-97197
