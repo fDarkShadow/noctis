@@ -234,6 +234,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## admin-news-tools-mock
 - admin-news-tools/CVE-2009-2557
 
+## adminer-43960-mock
+- adminer/CVE-2025-43960
+
 ## adminer-dsn-mock
 - adminer/CVE-2026-56705
 
@@ -4125,6 +4128,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dlink-dsp-mock
 - dlink-dsp/CVE-2025-34125
 
+## dlink-dsr-60344-mock
+- dlink-dsr/CVE-2025-60344
+
 ## dlink-dsr-default-credentials-mock
 - dlink-dsr/dlink-dsr-default-credentials
 
@@ -5340,6 +5346,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## fiyo-cms-4032-mock
 - fiyo-cms/CVE-2014-4032
+
+## flagforge-59932-mock
+- flagforge/CVE-2025-59932
 
 ## flagforge-mock
 - flagforge/CVE-2025-61777
@@ -17360,6 +17369,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## noaa-las-mock
 - noaa-las/CVE-2025-62193
+
+## nodebb-50979-mock
+- nodebb/CVE-2025-50979
 
 ## nodebb-9286-mock
 - nodebb/CVE-2015-9286
