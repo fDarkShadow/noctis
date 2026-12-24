@@ -864,6 +864,7 @@ group "default" {
     "compactcms-afdrukken-xss-mock",
     "compaq-wbem-mock",
     "compaq-web-mgmt-mock",
+    "compare-booster-mock",
     "comparison-engine-power-mock",
     "composer-files-mock",
     "conceptronic-nas-mock",
@@ -14066,6 +14067,15 @@ target "compaq-web-mgmt-mock" {
   context    = "../docker/compaq-web-mgmt-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/compaq-web-mgmt-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "compare-booster-mock" {
+  name       = "compare-booster-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/compare-booster-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/compare-booster-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
