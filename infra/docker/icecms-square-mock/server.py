@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""IceCMS mock for the /square routes (CVE-2025-22983, CVE-2025-22984). MOCK_MODE: vuln / vuln_root / patched /
+"""IceCMS mock for the /square routes (CVE-2025-22983, CVE-2025-22984). MOCK_MODE: vuln / vuln_root / vuln_numeric (list served only
+on the numeric route) / patched /
 catchall (answers every path with "false") / other (records without the IceCMS fields)."""
 import json
 import os
@@ -36,9 +37,16 @@ class Handler(BaseHTTPRequestHandler):
             path = path[4:]
         listing = path.startswith("/square/getAllSquare/circle/")
         delete = path.startswith("/squareComment/DelectSquareById/")
+        numeric = path.startswith("/square/getAllSquare/1/")
+        if MODE == "patched" and listing:
+            return self._send(400, {"code": 400, "msg": "bad parameter: squareId", "data": None})
+        if MODE == "patched" and numeric:
+            return self._send(401, {"code": 401, "msg": "unauthorized", "data": None})
+        if MODE == "vuln_numeric" and numeric:
+            return self._send(200, RECORD)
         if MODE == "other" and listing:
             return self._send(200, {"code": 200, "data": [{"id": 1, "title": "x", "likes": 2}]})
-        if MODE == "patched" and (listing or delete):
+        if MODE == "patched" and delete:
             return self._send(401, {"code": 401, "msg": "unauthorized", "data": None})
         if MODE in ("vuln", "vuln_root") and listing:
             return self._send(200, RECORD)
