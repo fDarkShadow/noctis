@@ -4797,6 +4797,7 @@ group "default" {
     "tribisur-mock",
     "tridium-niagara-detect-mock",
     "trihedral-vtscada-detect-mock",
+    "trilium-68621-mock",
     "tripwire-webpages-mock",
     "trixbox-panel-variables-disclosure-mock",
     "trombinoscope-mock",
@@ -5651,6 +5652,7 @@ group "default" {
     "wp-lot2024-2025-mock",
     "wp-lot2097-mock",
     "wp-lot2145-mock",
+    "wp-lot2179-mock",
     "wp-lot226-mock",
     "wp-lot239-2026-mock",
     "wp-lot248-mock",
@@ -48863,6 +48865,15 @@ target "trihedral-vtscada-detect-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "trilium-68621-mock" {
+  name       = "trilium-68621-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/trilium-68621-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/trilium-68621-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "tripwire-webpages-mock" {
   name       = "tripwire-webpages-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -56531,6 +56542,15 @@ target "wp-lot2145-mock" {
   context    = "../docker/wp-lot2145-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-lot2145-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-lot2179-mock" {
+  name       = "wp-lot2179-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-lot2179-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-lot2179-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

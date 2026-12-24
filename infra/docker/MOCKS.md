@@ -22691,6 +22691,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## trihedral-vtscada-detect-mock
 - trihedral-vtscada/trihedral-vtscada-detect
 
+## trilium-68621-mock
+- trilium/CVE-2025-68621
+
 ## tripwire-webpages-mock
 - tripwire-webpages/tripwire-webpages-detect
 
@@ -25678,6 +25681,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-external-login/CVE-2025-11177
 - wordpress-outdoor/CVE-2025-10743
 - wordpress-pgs-core/CVE-2025-0853
+
+## wp-lot2179-mock
+- wordpress-advanced-ads/CVE-2025-10487
+- wordpress-pgs-core/CVE-2025-0856
+- wordpress-simply-schedule-appointments/CVE-2025-1119
 
 ## wp-lot226-mock
 - wordpress-acf-extended/CVE-2026-110305
