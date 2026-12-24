@@ -44,7 +44,7 @@ class Handler(BaseHTTPRequestHandler):
             if path == "/wp-content/plugins/fat-event-lite/readme.txt":
                 return self._send(200, "=== FAT Event Lite ===\nStable tag: 1.1\n", "text/plain")
             if path == "/wp-admin/admin-ajax.php" and params.get("action") == "fat_event_filter":
-                if MODE == "vuln" and params.get("sc_id") and params.get("layout") == FAT_LAYOUT:
+                if MODE == "vuln" and params.get("sc_id", "")[:1] not in ("", "0") and not params["sc_id"].isdigit() and params["sc_id"][0].isdigit() and params.get("layout") == FAT_LAYOUT:
                     return self._send(200, OPML, "text/xml")
                 return self._send(200, "")
         if PRODUCT == "cookie" and path == "/wp-admin/admin-ajax.php":
