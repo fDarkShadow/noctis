@@ -3935,6 +3935,7 @@ group "default" {
     "postgresql-trust-mock",
     "postgresql-weak-password-mock",
     "postiz-19264-mock",
+    "postx-eventprime-wpshop-mock",
     "power-phlogger-mock",
     "powerjob-mock",
     "powerportal-mock",
@@ -41451,6 +41452,15 @@ target "postiz-19264-mock" {
   context    = "../docker/postiz-19264-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/postiz-19264-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "postx-eventprime-wpshop-mock" {
+  name       = "postx-eventprime-wpshop-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/postx-eventprime-wpshop-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/postx-eventprime-wpshop-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
