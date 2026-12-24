@@ -868,6 +868,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## arcane-mock
 - arcane/CVE-2026-40242
 
+## arcgis-server-mock
+- arcgis-server/CVE-2024-51961
+
 ## archibus-mock
 - archibus/CVE-2026-107187
 - archibus/CVE-2026-107188
@@ -1114,6 +1117,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## audiocodes-fax-mock
 - audiocodes-fax/CVE-2025-34329
 - audiocodes-fax/CVE-2025-34331
+
+## audiocodes-ovoc-mock
+- audiocodes-ovoc/CVE-2024-52883
 
 ## audistat-mock
 - audistat/CVE-2010-1050
@@ -5865,6 +5871,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - fortimail/CVE-2014-8617
 
 ## fortimail-snmp-mock
+- fortimail/CVE-2023-47539
 - fortimail/CVE-2026-104286
 - fortimail/CVE-2026-126147
 - fortimail/CVE-2026-126148
@@ -5889,6 +5896,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - fortiauthenticator/CVE-2026-126238
 - fortiauthenticator/CVE-2026-126257
 - fortiauthenticator/CVE-2026-149138
+- fortimanager/CVE-2024-48884
 - fortimanager/CVE-2026-126170
 - fortimanager/CVE-2026-149136
 - fortimanager/CVE-2026-149137

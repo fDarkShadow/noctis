@@ -270,6 +270,7 @@ group "default" {
     "arbor-peakflow-4685-mock",
     "arcadedb-mock",
     "arcane-mock",
+    "arcgis-server-mock",
     "archibus-mock",
     "arcserve-udp-34520-mock",
     "areca-raid-default-credentials-mock",
@@ -342,6 +343,7 @@ group "default" {
     "audi-utr-mock",
     "audiobookshelf-mock",
     "audiocodes-fax-mock",
+    "audiocodes-ovoc-mock",
     "audistat-mock",
     "autel-maxicharger-mock",
     "authenex-asas-mock",
@@ -8805,6 +8807,15 @@ target "arcane-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "arcgis-server-mock" {
+  name       = "arcgis-server-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/arcgis-server-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/arcgis-server-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "archibus-mock" {
   name       = "archibus-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -9442,6 +9453,15 @@ target "audiocodes-fax-mock" {
   context    = "../docker/audiocodes-fax-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/audiocodes-fax-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "audiocodes-ovoc-mock" {
+  name       = "audiocodes-ovoc-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/audiocodes-ovoc-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/audiocodes-ovoc-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
