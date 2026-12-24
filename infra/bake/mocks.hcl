@@ -4811,6 +4811,7 @@ group "default" {
     "tikiwiki-4602-mock",
     "tikiwiki-flv-stream-mock",
     "timelive-filedownload-mock",
+    "timetics-wp-mock",
     "timthumb-mock",
     "tinacms-mock",
     "tine-jama-xss-mock",
@@ -49252,6 +49253,15 @@ target "timelive-filedownload-mock" {
   context    = "../docker/timelive-filedownload-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/timelive-filedownload-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "timetics-wp-mock" {
+  name       = "timetics-wp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/timetics-wp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/timetics-wp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
