@@ -3002,6 +3002,7 @@ group "default" {
     "musicco-mock",
     "muster-mock",
     "muucmf-mock",
+    "muzaara-ads-report-mock",
     "mvnforum-1183-mock",
     "mwdb-core-mock",
     "my-auctions-allegro-mock",
@@ -32867,6 +32868,15 @@ target "muucmf-mock" {
   context    = "../docker/muucmf-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/muucmf-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "muzaara-ads-report-mock" {
+  name       = "muzaara-ads-report-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/muzaara-ads-report-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/muzaara-ads-report-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
