@@ -24367,6 +24367,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-fable-extra/CVE-2025-46468
 - wordpress-wpfunnels/CVE-2025-47530
 
+## wordpress-2025-lot2217-mock
+- wordpress-amwerk/CVE-2025-52724
+- wordpress-couponxxl/CVE-2025-52725
+- wordpress-organic-beauty/CVE-2025-49890
+- wordpress-simple-link-directory-pro/CVE-2025-49901
+- wordpress-wp-funnel-manager/CVE-2025-52761
+
 ## wordpress-2026-lot112-mock
 - bit-integrations/CVE-2026-15006
 - formgent/CVE-2026-3141
