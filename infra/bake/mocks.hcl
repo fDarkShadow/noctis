@@ -810,6 +810,7 @@ group "default" {
     "contenido-9433-mock",
     "context-forge-sandbox-mock",
     "convertforms-65758-mock",
+    "convoy-52562-mock",
     "copilot-mock",
     "coppermine-3013-mock",
     "coppermine-4693-mock",
@@ -1965,6 +1966,7 @@ group "default" {
     "intrusion-securenet-provider-mock",
     "intrusion-securenet-sensor-mock",
     "inverseflow-mock",
+    "invision-community-47916-mock",
     "invision-power-board-1785-mock",
     "invision-power-board-mock",
     "invision-top-site-list-offset-sqli-mock",
@@ -5556,6 +5558,7 @@ group "default" {
     "yealink-servlet-login-mock",
     "yeswiki-104457-mock",
     "yeswiki-116207-mock",
+    "yeswiki-46348-mock",
     "yeswiki-52770-mock",
     "yeswiki-mock",
     "yii2-grid-mock",
@@ -12887,6 +12890,15 @@ target "convertforms-65758-mock" {
   context    = "../docker/convertforms-65758-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/convertforms-65758-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "convoy-52562-mock" {
+  name       = "convoy-52562-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/convoy-52562-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/convoy-52562-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -23213,6 +23225,15 @@ target "inverseflow-mock" {
   context    = "../docker/inverseflow-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/inverseflow-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "invision-community-47916-mock" {
+  name       = "invision-community-47916-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/invision-community-47916-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/invision-community-47916-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -55335,6 +55356,15 @@ target "yeswiki-116207-mock" {
   context    = "../docker/yeswiki-116207-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/yeswiki-116207-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "yeswiki-46348-mock" {
+  name       = "yeswiki-46348-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/yeswiki-46348-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/yeswiki-46348-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
