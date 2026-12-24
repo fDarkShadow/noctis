@@ -4901,6 +4901,7 @@ group "default" {
     "ueditor-mock",
     "uhttp-traversal-mock",
     "uicore-elements-mock",
+    "ulisting-church-sqli-mock",
     "ultimate-member-1702-mock",
     "ultimate-member-93428-mock",
     "ultimate-store-kit-mock",
@@ -5491,7 +5492,6 @@ group "default" {
     "wordpress-lot2210-mock",
     "wordpress-lot2222-mock",
     "wordpress-lot2230-mock",
-    "wordpress-lot2236-mock",
     "wordpress-lot2241-mock",
     "wordpress-lot229-2026-mock",
     "wordpress-lot342-2026-mock",
@@ -49920,6 +49920,15 @@ target "uicore-elements-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "ulisting-church-sqli-mock" {
+  name       = "ulisting-church-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ulisting-church-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ulisting-church-sqli-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "ultimate-member-1702-mock" {
   name       = "ultimate-member-1702-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -55212,15 +55221,6 @@ target "wordpress-lot2230-mock" {
   context    = "../docker/wordpress-lot2230-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-lot2230-mock:${variant}"]
-  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
-}
-
-target "wordpress-lot2236-mock" {
-  name       = "wordpress-lot2236-mock-${variant}"
-  matrix     = { variant = ["vuln", "patched"] }
-  context    = "../docker/wordpress-lot2236-mock"
-  dockerfile = "Dockerfile.${variant}"
-  tags       = ["noctis/wordpress-lot2236-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
