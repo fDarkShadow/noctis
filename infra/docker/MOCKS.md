@@ -24717,6 +24717,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-amelia-12482-mock
 - wordpress-amelia/CVE-2025-12482
 
+## wordpress-amely-modal-survey-mock
+- wordpress-amely-theme/CVE-2025-39474
+- wordpress-modal-survey/CVE-2025-39471
+- wordpress-smart-notification/CVE-2025-39479
+- wordpress-super-store-finder/CVE-2025-39445
+- wordpress-wpams/CVE-2025-39395
+
 ## wordpress-amq-20073-mock
 - wordpress-answer-my-question/CVE-2016-20073
 

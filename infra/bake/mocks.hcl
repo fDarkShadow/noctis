@@ -5366,6 +5366,7 @@ group "default" {
     "wordpress-alpack-jalw-mock",
     "wordpress-amelia-116751-mock",
     "wordpress-amelia-12482-mock",
+    "wordpress-amely-modal-survey-mock",
     "wordpress-amq-20073-mock",
     "wordpress-annonces-mock",
     "wordpress-asset-manager-52326-mock",
@@ -54081,6 +54082,15 @@ target "wordpress-amelia-12482-mock" {
   context    = "../docker/wordpress-amelia-12482-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-amelia-12482-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-amely-modal-survey-mock" {
+  name       = "wordpress-amely-modal-survey-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-amely-modal-survey-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-amely-modal-survey-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
