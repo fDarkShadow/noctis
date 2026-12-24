@@ -3850,6 +3850,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## dell-unity-mock
 - dell-unity/CVE-2025-22398
+- dell-unity/CVE-2025-24381
 - dell-unity/CVE-2025-24382
 - dell-unity/CVE-2025-24383
 
