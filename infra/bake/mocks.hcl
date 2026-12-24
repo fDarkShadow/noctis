@@ -512,6 +512,7 @@ group "default" {
     "bonza-digital-cart-xss-mock",
     "booked-scheduler-from-xss-mock",
     "booking-2026-lot345-mock",
+    "booking-bluex-lot2393-mock",
     "booking-calendar-and-notification-mock",
     "booking-calendar-dates-sqli-mock",
     "booklore-media-mock",
@@ -10858,6 +10859,15 @@ target "booking-2026-lot345-mock" {
   context    = "../docker/booking-2026-lot345-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/booking-2026-lot345-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "booking-bluex-lot2393-mock" {
+  name       = "booking-bluex-lot2393-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/booking-bluex-lot2393-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/booking-bluex-lot2393-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

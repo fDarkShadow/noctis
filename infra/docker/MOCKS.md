@@ -2012,6 +2012,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-salon-booking/CVE-2026-42666
 - wordpress-simply-schedule-appointments/CVE-2026-42384
 
+## booking-bluex-lot2393-mock
+- bluex-for-woocommerce/CVE-2025-68022
+- thebooking/CVE-2025-52801
+
 ## booking-calendar-and-notification-mock
 - wordpress-booking-calendar-and-notification/CVE-2025-31403
 
@@ -2312,6 +2316,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cartheme-lot2287-mock
 - wordpress-fat-coming-soon/CVE-2025-32663
 - wordpress-motors/CVE-2025-32654
+- wordpress-real-estate-manager/CVE-2025-32596
 - wordpress-real-estate-manager/CVE-2025-32668
 - wordpress-testimonial-slider-showcase-pro/CVE-2025-32656
 - wordpress-ultimate-bootstrap-elements/CVE-2025-32672
@@ -20878,6 +20883,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - readymade-unilevel-mlm/CVE-2024-58393
 
 ## realestate7-mock
+- wordpress-realestate-7/CVE-2025-39459
 - wordpress-realestate-7/CVE-2026-54827
 
 ## realty-web-base-mock
