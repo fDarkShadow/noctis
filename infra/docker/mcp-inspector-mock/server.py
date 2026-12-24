@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""MCP Inspector proxy: vuln = no auth (<0.14.1); patched = 401; other = not the product."""
+"""MCP Inspector proxy: vuln = no auth (<0.14.1); vuln_old = only /sse (<0.11.0); patched = 401; other = not the product."""
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from mocklib import serve
@@ -28,11 +28,11 @@ class Handler(BaseHTTPRequestHandler):
         if MODE == "other":
             # Catch-all that echoes the request: must never be reported.
             return self._send(200, '{"defaultEnvironment":{},"defaultArgs":"","echo":"%s"}' % self.path.replace('"', ""), "text/plain")
-        if MODE != "vuln":
+        if MODE not in ("vuln", "vuln_old"):
             return self._send(401, '{"error":"Unauthorized"}')
         if url.path == "/config":
             return self._send(200, '{"defaultEnvironment":{"PATH":"/usr/bin"},"defaultCommand":"","defaultArgs":""}')
-        if url.path == "/stdio":
+        if url.path == ("/sse" if MODE == "vuln_old" else "/stdio"):
             q = parse_qs(url.query)
             # Only the arithmetic of the probe is evaluated; no process is started.
             m = re.search(r"'NOCTIS'\+\((\d+)\*(\d+)\)", q.get("args", [""])[0])
