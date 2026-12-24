@@ -12,7 +12,7 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from mocklib import serve
 
 MODE = os.environ.get("CHAOS_MODE", "patched")
-POD = {"name": "chaos-daemon-x7k2q", "namespace": "chaos-mesh"}
+POD = {"name": "chaos-daemon-x7k2q", "namespace": "chaos-testing"}
 ECHO = re.compile(r";\s*echo NOCTIS\$\(\((\d+)\*(\d+)\)\) >&2 #")
 
 
@@ -74,7 +74,7 @@ class Handler(BaseHTTPRequestHandler):
         if query.startswith("mutation"):
             return self._send(200, json.dumps(mutate(query, request.get("variables") or {}), separators=(",", ":")))
         if "component(component:DAEMON)" in query:
-            data = {"data": {"namespace": [{"component": [POD]}]}}
+            data = {"data": {"namespace": [{"component": []}, {"component": [POD]}]}}
             return self._send(200, json.dumps(data, separators=(",", ":")))
         self._send(200, '{"errors":[{"message":"Cannot query field"}]}')
 

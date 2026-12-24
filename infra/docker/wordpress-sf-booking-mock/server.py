@@ -30,19 +30,16 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         url = urlsplit(self.path)
-        if url.path == "/":
+        if url.path != "/":
+            return self._send(404, "Not found")
+        if "switch_back" not in parse_qs(url.query) or MODE == "noplugin":
             asset = "" if MODE == "noplugin" else (
                 '<script src="/wp-content/plugins/sf-booking/assets/js/custom.js?ver=6.9"></script>')
             return self._send(200, "<html><head>%s</head><body>Service Finder</body></html>" % asset)
-        action = parse_qs(url.query).get("action", [""])[0]
-        if url.path != "/wp-admin/admin-ajax.php":
-            return self._send(404, "Not found")
-        if action != "service_finder_switch_back" or MODE == "noplugin":
-            return self._send(400, "0")
         has_cookie = "original_user_id=1" in self.headers.get("Cookie", "")
         if MODE == "anycookie" or (MODE == "vuln" and has_cookie):
-            return self._send(302, "", [("Set-Cookie", LOGIN), ("Location", "/wp-admin/users.php")])
-        self._send(403 if MODE == "patched" else 200, "0")
+            return self._send(302, "", [("Set-Cookie", LOGIN), ("Location", "/wp-admin/admin.php?page=candidates")])
+        self._send(403 if MODE == "patched" else 200, "Not allowed")
 
 
 if __name__ == "__main__":
