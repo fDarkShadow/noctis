@@ -20874,6 +20874,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## reviewpost-mock
 - reviewpost/CVE-2004-2175
 
+## revo-spice-lot2371-mock
+- wordpress-docket-cache/CVE-2025-39461
+- wordpress-revo-theme/CVE-2025-39476
+- wordpress-smart-agreements/CVE-2025-39462
+- wordpress-spice-blocks/CVE-2025-39532
+- wordpress-storecontrl/CVE-2025-39568
+
 ## revpi-webstatus-41646-mock
 - revpi-webstatus/CVE-2025-41646
 

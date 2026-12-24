@@ -4136,6 +4136,7 @@ group "default" {
     "restrict-content-mock",
     "restropress-wp-mock",
     "reviewpost-mock",
+    "revo-spice-lot2371-mock",
     "revpi-webstatus-41646-mock",
     "revsense-mock",
     "rexec-service-detect-mock",
@@ -43211,6 +43212,15 @@ target "reviewpost-mock" {
   context    = "../docker/reviewpost-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/reviewpost-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "revo-spice-lot2371-mock" {
+  name       = "revo-spice-lot2371-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/revo-spice-lot2371-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/revo-spice-lot2371-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
