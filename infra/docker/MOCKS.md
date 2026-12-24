@@ -24536,6 +24536,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-charitable-73994-mock
 - wordpress-charitable/CVE-2026-73994
 
+## wordpress-chaty-medrx-mock
+- wordpress-ark-core/CVE-2025-26970
+- wordpress-chaty-pro/CVE-2025-26776
+- wordpress-fresh-framework/CVE-2025-26936
+- wordpress-medical-prescription-attachment-plugin-for-woocommerce/CVE-2025-29009
+- wordpress-medical-prescription-attachment-plugin-for-woocommerce/CVE-2025-29009-upload
+
 ## wordpress-cherry-plugin-mock
 - wordpress-cherry-plugin/CVE-2016-20103
 

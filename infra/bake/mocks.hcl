@@ -5345,6 +5345,7 @@ group "default" {
     "wordpress-cf7-upload-mock",
     "wordpress-cf7integrations-6445-mock",
     "wordpress-charitable-73994-mock",
+    "wordpress-chaty-medrx-mock",
     "wordpress-cherry-plugin-mock",
     "wordpress-clasifico-listing-mock",
     "wordpress-click-n-chat-mock",
@@ -53802,6 +53803,15 @@ target "wordpress-charitable-73994-mock" {
   context    = "../docker/wordpress-charitable-73994-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-charitable-73994-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-chaty-medrx-mock" {
+  name       = "wordpress-chaty-medrx-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-chaty-medrx-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-chaty-medrx-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
