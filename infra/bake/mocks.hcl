@@ -902,6 +902,7 @@ group "default" {
     "cups-1748-mock",
     "cups-2856-mock",
     "cups-mock",
+    "customer-support-system-mock",
     "cutenews-1659-mock",
     "cutenews-mock",
     "cutenews-search-path-xss-mock",
@@ -1164,6 +1165,7 @@ group "default" {
     "dockwatch-mock",
     "docmgr-history-mock",
     "docmost-mock",
+    "docsgpt-eval-mock",
     "docsgpt-mock",
     "docuform-mercury-fstate-mock",
     "docusafe-mock",
@@ -2319,6 +2321,7 @@ group "default" {
     "kaseya-vsa-2863-mock",
     "kavita-mock",
     "kayako-mock",
+    "kaysus-ks-wr3600-mock",
     "kazaa-morpheus-detect-mock",
     "kbpublisher-52252-mock",
     "kedacom-phoenix-mock",
@@ -13899,6 +13902,15 @@ target "cups-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "customer-support-system-mock" {
+  name       = "customer-support-system-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/customer-support-system-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/customer-support-system-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "cutenews-1659-mock" {
   name       = "cutenews-1659-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -16238,6 +16250,15 @@ target "docmost-mock" {
   context    = "../docker/docmost-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/docmost-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "docsgpt-eval-mock" {
+  name       = "docsgpt-eval-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/docsgpt-eval-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/docsgpt-eval-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -26564,6 +26585,15 @@ target "kayako-mock" {
   context    = "../docker/kayako-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/kayako-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "kaysus-ks-wr3600-mock" {
+  name       = "kaysus-ks-wr3600-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/kaysus-ks-wr3600-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/kaysus-ks-wr3600-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

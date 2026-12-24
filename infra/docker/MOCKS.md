@@ -3268,6 +3268,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cups-mock
 - cups/cups-webui-xss
 
+## customer-support-system-mock
+- sourcecodester-customer-support-system/CVE-2025-70141
+
 ## cutenews-1659-mock
 - cutenews/CVE-2004-1659
 
@@ -4227,6 +4230,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## docmost-mock
 - docmost/CVE-2025-57231
+
+## docsgpt-eval-mock
+- docsgpt/CVE-2025-0868
+- docsgpt/docsgpt-remote-eval-rce
 
 ## docsgpt-mock
 - docsgpt/CVE-2026-31020
@@ -13524,6 +13531,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## kayako-mock
 - kayako/CVE-2004-1412
+
+## kaysus-ks-wr3600-mock
+- kaysus-ks-wr3600/CVE-2025-68717
 
 ## kazaa-morpheus-detect-mock
 - kazaa/kazaa-morpheus-detect
