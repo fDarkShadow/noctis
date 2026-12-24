@@ -12739,7 +12739,7 @@
   "wordpress-image-export/wordpress-image-export-download-traversal.yaml": "32c32055db1ca77330b9ec59c45a2987f1b8e1707f62d1da93a5addc42ee0c59",
   "wordpress-image-resizer-on-the-fly/CVE-2025-6065.yaml": "8c36361ed2cc72f5a72a6efbece391992824c623a0fe1fdf50ef7dc28dbb1bab",
   "wordpress-image-viewer/CVE-2026-1294.yaml": "35112df399bb8967bd225e40cd698f77acf4c1cd0251e1930f9e5bd2c4d16503",
-  "wordpress-images-optimizer/CVE-2025-25163.yaml": "295d186500301facce0b1ff878253cf290aa37d2a37469816e93a2e16fede866",
+  "wordpress-images-optimizer/CVE-2025-25163.yaml": "e7bd1af4304e3efbc1ff0c93384e9f1acc2b4a6e81b18e6d1bff911bb0ca6442",
   "wordpress-imba-theme/CVE-2025-69106.yaml": "ea903d6444f120874e0cbcdd1a96ffe0ebd03be23a09a94e37135d1bda0f328d",
   "wordpress-imithemes-listing/CVE-2025-2253.yaml": "7e1501aeee9816e6efbe04cff0d37cb92130c147362d11f8f882ebf201088951",
   "wordpress-immersive-shopping-videos/CVE-2026-120569.yaml": "bc30be16fa4b1d7c37182f6f4172368f2be5717e38129ab22b9c8ea6677911f6",
