@@ -1,4 +1,4 @@
-# WordPress HB Audio Gallery Lite audio-download.php file_path directory traversal (no CVE)
+# WordPress HB Audio Gallery Lite audio-download.php file_path directory traversal (CVE-2016-20081)
 #
 # The HB Audio Gallery Lite plugin sends the file named by the "file_path"
 # parameter of gallery/audio-download.php without confining it, so ../ sequences
@@ -31,14 +31,17 @@ description: |
   through the same vector must not carry them, so a server that answers every
   request the same way is not reported. The content of wp-config.php, which holds
   the database credentials, is not copied into the finding.
-cves: []
-severity: medium
+cves: [CVE-2016-20081]
+cvss: 7.5
+severity: high
 category: file-read
 confidence_base: 0.30
 tags: [wordpress, hb-audio-gallery-lite, directory-traversal, path-traversal, file-read, unauthenticated]
 services: [http, https]
 author: noctis
 version: "1.0.0"
+references:
+  - "https://nvd.nist.gov/vuln/detail/CVE-2016-20081"
 
 steps:
   # ── Loop group: every following step runs once per directory. ──────────
