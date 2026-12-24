@@ -2,7 +2,8 @@
 """NEXXT router web interface mock (admin:language cookie authentication bypass).
 
 NEXXT_MODE: vuln (the cookie admin:language=en opens /advance.asp) | patched (a session is required) |
-blanket (honeypot: /advance.asp is served to everybody, every /web/*.cgi POST answers success).
+blanket (honeypot: /advance.asp is served to everybody, every /web/*.cgi POST answers success) |
+refuse (um_open_telnet.cgi answers 200 with a failure naming success).
 POST /web/um_open_telnet.cgi (CVE-2025-52376): accepted without a session in vuln mode only.
 """
 import os
@@ -47,6 +48,8 @@ class Handler(BaseHTTPRequestHandler):
         self.rfile.read(int(self.headers.get("Content-Length") or 0))
         path = urlsplit(self.path).path
         if path.startswith("/web/") and path.endswith(".cgi"):
+            if MODE == "refuse" and path == "/web/um_open_telnet.cgi":
+                return self._send(200, '{"success":false,"error":"login required"}')
             if MODE == "blanket" or (MODE == "vuln" and path == "/web/um_open_telnet.cgi"):
                 return self._send(200, "success")
             if MODE == "patched" and path == "/web/um_open_telnet.cgi":
