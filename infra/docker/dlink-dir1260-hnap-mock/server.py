@@ -34,7 +34,7 @@ class Handler(BaseHTTPRequestHandler):
         if self.path != "/HNAP1/" and MODE != "catchall":
             return self._send(404, "Not found")
         model = "DIR-1360" if MODE == "other" else "DIR-1260"
-        fw = {"vuln": "1.20B05", "catchall": "1.20B05", "other": "1.02", "hotfix": "1.02B06"}.get(MODE, "1.21")
+        fw = {"vuln": "1.20B05", "catchall": "1.20B05", "other": "1.02", "hotfix": "1.02B06", "nobuild": "1.02"}.get(MODE, "1.21")
         self._send(200, '<?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"><soap:Body>'
                    '<GetDeviceSettingsResponse xmlns="http://purenetworks.com/HNAP1/"><GetDeviceSettingsResult>OK</GetDeviceSettingsResult>'
                    f"<ModelName>{model}</ModelName><FirmwareVersion>{fw}</FirmwareVersion><HardwareVersion>A1</HardwareVersion>"
