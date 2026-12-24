@@ -5179,6 +5179,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## feast-registry-mock
 - feast/CVE-2026-56121
 
+## fedify-mock
+- fedify/CVE-2025-54888
+
 ## feedbin-mock
 - feedbin/CVE-2026-65319
 
@@ -17252,6 +17255,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## netstat-service-mock
 - general/netstat-service
 
+## netsupport-gateway-mock
+- netsupport-gateway/CVE-2025-34179
+
 ## netsweeper-mock
 - netsweeper/CVE-2014-9612
 
@@ -22756,6 +22762,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## una-cms-mock
 - una-cms/CVE-2025-66571
+
+## unform-docflow-mock
+- unform-server/CVE-2025-34350
 
 ## unform-mock
 - unform-server-manager/CVE-2025-34154

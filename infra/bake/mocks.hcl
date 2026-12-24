@@ -1467,6 +1467,7 @@ group "default" {
     "fckeditor-spellchecker-xss-mock",
     "fckeditor-uploadtest-mock",
     "feast-registry-mock",
+    "fedify-mock",
     "feedbin-mock",
     "femitter-ftp-mock",
     "femitter-ftp-rootrel-mock",
@@ -3110,6 +3111,7 @@ group "default" {
     "netscape-enterprise-mock",
     "netscape-perf-mock",
     "netstat-service-mock",
+    "netsupport-gateway-mock",
     "netsweeper-mock",
     "netsynt-crd-telnet-mock",
     "nette-mock",
@@ -4821,6 +4823,7 @@ group "default" {
     "ultravnc-repeater-mock",
     "umbraco-mock",
     "una-cms-mock",
+    "unform-docflow-mock",
     "unform-mock",
     "ungallery-source-pic-lfi-mock",
     "ungallery-source-zip-lfi-mock",
@@ -19053,6 +19056,15 @@ target "feast-registry-mock" {
   context    = "../docker/feast-registry-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/feast-registry-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "fedify-mock" {
+  name       = "fedify-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/fedify-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/fedify-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -33732,6 +33744,15 @@ target "netstat-service-mock" {
   context    = "../docker/netstat-service-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/netstat-service-mock:${variant}"]
+}
+
+target "netsupport-gateway-mock" {
+  name       = "netsupport-gateway-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/netsupport-gateway-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/netsupport-gateway-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "netsweeper-mock" {
@@ -49022,6 +49043,15 @@ target "una-cms-mock" {
   context    = "../docker/una-cms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/una-cms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "unform-docflow-mock" {
+  name       = "unform-docflow-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/unform-docflow-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/unform-docflow-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
