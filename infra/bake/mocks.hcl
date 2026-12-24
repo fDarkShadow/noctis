@@ -298,6 +298,7 @@ group "default" {
     "asp-inline-calendar-mock",
     "aspcms-commentlist-mock",
     "aspen-mock",
+    "aspera-httpgw-mock",
     "aspjar-guestbook-mock",
     "aspnet-trace-axd-mock",
     "aspupload-mock",
@@ -514,6 +515,7 @@ group "default" {
     "bonza-digital-cart-xss-mock",
     "booked-scheduler-from-xss-mock",
     "booking-2026-lot345-mock",
+    "booking-bluex-lot2393-mock",
     "booking-calendar-and-notification-mock",
     "booking-calendar-dates-sqli-mock",
     "booklore-media-mock",
@@ -2983,6 +2985,7 @@ group "default" {
     "minishare-mock",
     "miniweb-mock",
     "miniwebsvr-mock",
+    "minova-tta-debug-tcp-mock",
     "mintboard-login-xss-mock",
     "mipl-checkout-mock",
     "mirasvit-cache-warmer-mock",
@@ -3847,6 +3850,7 @@ group "default" {
     "phpraincheck-mock",
     "phprecipebook-mock",
     "phproxy-2604-mock",
+    "phproxy-52362-mock",
     "phpscheduleit-mock",
     "phpshop-cart-mock",
     "phpshop-mock",
@@ -8968,6 +8972,15 @@ target "aspen-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "aspera-httpgw-mock" {
+  name       = "aspera-httpgw-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/aspera-httpgw-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/aspera-httpgw-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "aspjar-guestbook-mock" {
   name       = "aspjar-guestbook-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -10900,6 +10913,15 @@ target "booking-2026-lot345-mock" {
   context    = "../docker/booking-2026-lot345-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/booking-2026-lot345-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "booking-bluex-lot2393-mock" {
+  name       = "booking-bluex-lot2393-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/booking-bluex-lot2393-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/booking-bluex-lot2393-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -32989,6 +33011,15 @@ target "miniwebsvr-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "minova-tta-debug-tcp-mock" {
+  name       = "minova-tta-debug-tcp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/minova-tta-debug-tcp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/minova-tta-debug-tcp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "mintboard-login-xss-mock" {
   name       = "mintboard-login-xss-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -40713,6 +40744,15 @@ target "phproxy-2604-mock" {
   context    = "../docker/phproxy-2604-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phproxy-2604-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phproxy-52362-mock" {
+  name       = "phproxy-52362-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phproxy-52362-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phproxy-52362-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
