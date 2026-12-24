@@ -11472,6 +11472,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-fluent-community/CVE-2025-39550
 - wordpress-fluent-smtp/CVE-2021-24528
 - wordpress-fluent-smtp/CVE-2023-0219
+- wordpress-follow-my-blog-post/CVE-2025-64258
 - wordpress-foogallery/CVE-2023-29439
 - wordpress-foogallery/CVE-2023-44233
 - wordpress-foogallery/CVE-2023-44244
@@ -11678,6 +11679,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-mappress-google-maps-for-wordpress/CVE-2020-12675
 - wordpress-maps-marker-pro/CVE-2026-73183
 - wordpress-mapsvg/CVE-2025-54669
+- wordpress-masterstudy-lms-pro/CVE-2025-64214
+- wordpress-masterstudy-theme/CVE-2025-64209
 - wordpress-maxbuttons/CVE-2022-36346
 - wordpress-maxbuttons/CVE-2022-38703
 - wordpress-maxbuttons/CVE-2023-36503
@@ -12203,6 +12206,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-woocommerce-products-filter/CVE-2022-4489
 - wordpress-woocommerce-products-filter/CVE-2023-40010
 - wordpress-woocommerce-recover-abandoned-cart/CVE-2025-0956
+- wordpress-woocommerce-recover-abandoned-cart/CVE-2025-64222
 - wordpress-woocommerce/CVE-2015-2329
 - wordpress-woocommerce/CVE-2017-18356
 - wordpress-woocommerce/CVE-2018-20714
@@ -23199,6 +23203,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## timelive-filedownload-mock
 - timelive/timelive-filedownload-web-config-disclosure
+
+## timetics-wp-mock
+- wordpress-timetics/CVE-2025-64268
 
 ## timthumb-mock
 - wordpress/CVE-2014-4663
