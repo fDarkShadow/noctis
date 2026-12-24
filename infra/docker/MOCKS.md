@@ -5907,6 +5907,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## gitlab-password-reset-mock
 - gitlab/CVE-2023-7028
 
+## gitlab-saml-2256-mock
+- gitlab/CVE-2025-2256
+
 ## gitlab-uninitialized-admin-mock
 - gitlab/uninitialized-admin-password
 
@@ -7520,6 +7523,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - magento/CVE-2021-28583
 - magento/CVE-2021-28584
 - magento/CVE-2021-28585
+- magento/CVE-2025-24406
 - magento/magento-1-9-1-0-multiple
 - mantisbt/CVE-2009-20001
 - mantisbt/CVE-2009-2802
@@ -20455,6 +20459,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## santafox-mock
 - santafox/CVE-2010-3463
 
+## sante-pacs-2264-mock
+- sante-pacs-server/CVE-2025-2264
+
 ## sanyo-camera-mock
 - sanyo/default-credentials
 
@@ -23865,6 +23872,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## woo-jtl-connector-mock
 - wordpress-woo-jtl-connector/CVE-2026-78193
 - wordpress-woo-jtl-connector/CVE-2026-87855
+
+## woo-product-filter-2317-mock
+- wordpress-woo-product-filter/CVE-2025-2317
 
 ## woo-product-filter-mock
 - wordpress-woo-product-filter/CVE-2026-3830
