@@ -14940,6 +14940,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mlflow-0545-mock
 - mlflow/CVE-2026-0545
 
+## mlflow-11200-mock
+- mlflow/CVE-2025-11200
+- mlflow/CVE-2025-11201
+
 ## mlflow-2652-mock
 - mlflow/CVE-2026-2652
 
@@ -19028,6 +19032,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - ppim/CVE-2008-4425
 
 ## ppom-mock
+- ppom/CVE-2025-11391
 - ppom/CVE-2026-104801
 
 ## pppblog-search-xss-mock
@@ -23692,6 +23697,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-events-manager/CVE-2026-12987
 
 ## wordpress-everest-forms-mock
+- wordpress-everest-forms/CVE-2025-1128
 - wordpress-everest-forms/CVE-2026-115483
 - wordpress-everest-forms/CVE-2026-3296
 - wordpress-everest-forms/CVE-2026-62103
