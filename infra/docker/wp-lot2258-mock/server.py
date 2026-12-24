@@ -2,7 +2,8 @@
 """WordPress mock for CVE-2025-68857, 68865, 69295, 69304 and 69305.
 
 LOT2258_MODE: vuln | patched | noproof (affected releases, injection unanswered) | asset (affected,
-no readme) | libs (no readme, only bundled libraries with low versions) | other (other products).
+no readme, the Paid Downloads injection answers) | libs (no readme, only bundled libraries with low versions) | other (other products) |
+stale (readme never updated, newer assets) | mixed (newer asset beside one stuck at 1.0.0).
 LOT2258_BASE: directory WordPress lives in ("" or "/wordpress"); nothing answers outside it.
 """
 import os
@@ -15,6 +16,7 @@ from mocklib import serve  # provided by noctis/py-mock-base
 
 MODE = os.environ.get("LOT2258_MODE", "patched")
 OLD = MODE in ("vuln", "noproof", "asset")
+NEW = {"coven": "2.0", "allmart": "2.0", "crete": "2.0"}
 BASE = os.environ.get("LOT2258_BASE", "")
 PLUGINS = "/wp-content/plugins/"
 CORE = {"coven": ("1.3", "1.4"), "allmart": ("1.1", "1.2"), "crete": ("1.4.3", "1.4.4")}
@@ -25,12 +27,14 @@ def readme(title, version):
 
 
 def readmes():
-    if MODE in ("asset", "libs"):
+    if MODE in ("asset", "libs", "mixed"):
         return {}
     if MODE == "other":
         out = {"paid-downloads": readme("Paid Downloads Pro Lite", "1.0")}
         out.update({f"{w}-core": readme("Another Plugin", "1.0") for w in CORE})
         return out
+    if MODE == "stale":
+        return {f"{w}-core": readme(f"{w.title()} Core", "1.0") for w in CORE}
     out = {"paid-downloads": readme("Paid Downloads", "3.15" if OLD else "3.16")}
     out.update({f"{w}-core": readme(f"{w.title()} Core", v[0] if OLD else v[1]) for w, v in CORE.items()})
     return out
@@ -42,6 +46,11 @@ def home():
         for w in CORE:
             tags.append(f"{PLUGINS}{w}-core/assets/js/swiper.min.js?ver=1.0.0")
         tags.append(f"{PLUGINS}infility-global/js/jquery.min.js?ver=2.1.0")
+    elif MODE in ("stale", "mixed"):
+        for w in CORE:
+            tags.append(f"{PLUGINS}{w}-core/assets/js/{w}-core.js?ver={NEW[w]}")
+            if MODE == "mixed":
+                tags.append(f"{PLUGINS}{w}-core/assets/js/{w}-addon.js?ver=1.0.0")
     elif MODE == "other":
         tags.append(f"{PLUGINS}another-plugin/js/global.js?ver=1.0.0")
     else:
@@ -89,7 +98,7 @@ class Handler(BaseHTTPRequestHandler):
         # only the harmless probe: an OR branch that can never select a row, with a SLEEP inside
         m = re.fullmatch(r"0' OR \(SELECT COUNT\(\*\) FROM \(SELECT SLEEP\((\d+)\)\)a\d+\)=0 AND '1'='1",
                          form.get("paiddownloads_fileselector", [""])[0])
-        if MODE == "vuln" and m:
+        if MODE in ("vuln", "asset") and m:
             time.sleep(min(int(m[1]), 8))
         self._send(302, "", headers=[("Location", "http://mock/wp-admin/admin.php?page=paid-downloads-add-link")])
 
