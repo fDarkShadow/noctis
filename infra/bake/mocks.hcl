@@ -5510,6 +5510,7 @@ group "default" {
     "wordpress-simple-membership-97337-mock",
     "wordpress-simple-payment-mock",
     "wordpress-simply-poll-mock",
+    "wordpress-site-chat-on-telegram-mock",
     "wordpress-sitevault-log-mock",
     "wordpress-smart-grid-gallery-mock",
     "wordpress-social-discussions-mock",
@@ -55303,6 +55304,15 @@ target "wordpress-simply-poll-mock" {
   context    = "../docker/wordpress-simply-poll-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-simply-poll-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-site-chat-on-telegram-mock" {
+  name       = "wordpress-site-chat-on-telegram-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-site-chat-on-telegram-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-site-chat-on-telegram-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
