@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """REBUILD login page with its X-RB-Server header (CVE-2025-50900).
 
-REBUILD_MODE vuln = build 4.0.4, patched = build 4.0.5; REBUILD_BUILD overrides ("none" = another product).
+REBUILD_MODE vuln = build 4.0.4, patched = build 4.0.5; REBUILD_BUILD overrides ("none" = another product). REBUILD_BYPASS=1 lets a doubly
+encoded /error suffix through the login filter.
 """
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -28,6 +29,10 @@ class Handler(BaseHTTPRequestHandler):
         hdr = [] if BUILD == "none" else [("X-RB-Server", "zVZubOr03p8BJv2m4M7kETCmoXNpisLlt0MkJWNY/" + BUILD)]
         if self.path.split("?")[0] == "/user/login":
             self._send(200, "<html><title>Login</title></html>", headers=hdr)
+        elif self.path == "/admin/metadata/classification/noctis%252Ferror" and os.environ.get("REBUILD_BYPASS"):
+            self._send(200, '<div class="error-description">Invaild id character: noctis%2Ferror</div>', headers=hdr)
+        elif self.path.startswith("/admin/"):
+            self._send(302, "", headers=hdr + [("Location", "/user/login?nexturl=x")])
         else:
             self._send(404, "Not found", headers=hdr)
 
