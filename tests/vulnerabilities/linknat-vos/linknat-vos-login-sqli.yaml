@@ -9,7 +9,7 @@
 # The random marker only reaches the welcome page as the output of the injected query: the request
 # carries it as hex digits, never as the text that is matched. Nothing is written or modified.
 #
-# No CVE is assigned.
+# CVE-2016-20096 (VOS3000 / VOS2009 through 2.1.2.0).
 #
 # Ported from OpenVAS/Greenbone NVT 2016/gb_linknat_vos_sql_inj.nasl (GPL-2.0-only).
 # Improvement over the NASL: the NASL's fixed marker "SQL-Injection-Test" is replaced by a random one.
@@ -21,7 +21,8 @@ description: |
   columns, then opens /eng/welcome.jsp with the session the server issued and reports the manager when
   the marker is displayed. The marker is sent as hexadecimal digits and only shows up in the page if the
   injected query ran. No data is modified.
-cves: []
+cves: [CVE-2016-20096]
+cvss: 9.8
 severity: critical
 category: sqli
 confidence_base: 0.20
@@ -29,7 +30,9 @@ tags: [linknat, vos3000, vos2009, voip, sqli, login, http, intrusive]
 services: [http, https]
 author: noctis
 version: "1.0.0"
-# references: none public
+references:
+  - "https://nvd.nist.gov/vuln/detail/CVE-2016-20096"
+  - "https://www.vulncheck.com/advisories/linknat-vos3000-vos2009-sql-injection-via-login-jsp"
   # OpenVAS/Greenbone NASL 2016/gb_linknat_vos_sql_inj.nasl (GPL-2.0-only)
 
 steps:

@@ -4,7 +4,7 @@
   gather_facts: false
   vars:
     cve_id: "wordpress-hb-audio-gallery-download-traversal"
-    expected_cves: []
+    expected_cves: [CVE-2016-20081]
     feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wordpress-hb-audio-gallery/wordpress-hb-audio-gallery-download-traversal.yaml"
   roles:
     - common_docker
