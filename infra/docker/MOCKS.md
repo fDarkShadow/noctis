@@ -20471,6 +20471,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## qnap-viostor-0143-mock
 - qnap-viostor/CVE-2013-0143
 
+## qode-bzo-themes-mock
+- wordpress-curly-theme/CVE-2025-67936
+- wordpress-mella-theme/CVE-2025-67616
+- wordpress-neoocular-theme/CVE-2025-67920
+- wordpress-optimizewp-theme/CVE-2025-67935
+- wordpress-wellspring-theme/CVE-2025-67934
+
 ## qode-theme-style-mock
 - wordpress-avala-theme/CVE-2026-62077
 - wordpress-chateau-theme/CVE-2026-40757
@@ -26132,6 +26139,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-playful-theme/CVE-2025-58890
 - wordpress-sanger-theme/CVE-2025-58891
 - wordpress-theflash-theme/CVE-2025-58888
+
+## wordpress-themes-2321-mock
+- wordpress-critique-theme/CVE-2025-58923
+- wordpress-fermentio-theme/CVE-2025-58897
+- wordpress-takeout-theme/CVE-2025-58901
+- wordpress-unitravel-theme/CVE-2025-58900
+- wordpress-videopro-theme/CVE-2025-58913
 
 ## wordpress-themes-2325-mock
 - wordpress-agricola-theme/CVE-2025-58943
