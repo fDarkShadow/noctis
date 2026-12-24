@@ -24927,6 +24927,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-bradesco-5916-mock
 - wordpress/CVE-2013-5916
 
+## wp-bravepopup-pro-mock
+- wordpress-bravepopup-pro/CVE-2025-7710
+
 ## wp-browser-rejector-lfi-mock
 - wordpress/wp-browser-rejector-wppath-local-file-inclusion
 
@@ -25121,6 +25124,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-html5avmanager-upload-mock
 - wordpress/wp-html5avmanager-custom-php-upload
 
+## wp-icons-factory-mock
+- wordpress-icons-factory/CVE-2025-7778
+
 ## wp-image-viewer-mock
 - wordpress-image-viewer/CVE-2026-1294
 
@@ -25149,6 +25155,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - joomla-regularlabs-library/CVE-2026-149344
 - wordpress-sonaar-mp3-audio-player/CVE-2026-147781
 - wordpress-vikappointments/CVE-2026-152857
+
+## wp-joomsport-7721-mock
+- wordpress-joomsport/CVE-2025-7721
 
 ## wp-jsrestaurant-mock
 - wordpress/js-restaurant-restuarant-id-sqli
@@ -25647,6 +25656,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-webengage-4574-mock
 - wordpress/CVE-2014-4574
+
+## wp-wpbookit-7852-mock
+- wordpress-wpbookit/CVE-2025-7852
 
 ## wp-wpbookit-mock
 - wordpress-wpbookit/CVE-2025-0357
