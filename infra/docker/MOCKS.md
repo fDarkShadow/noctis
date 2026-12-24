@@ -5936,6 +5936,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## gitlab-password-reset-mock
 - gitlab/CVE-2023-7028
 
+## gitlab-swagger-sandbox-mock
+- gitlab/CVE-2025-12029
+
 ## gitlab-uninitialized-admin-mock
 - gitlab/uninitialized-admin-password
 
@@ -22373,6 +22376,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## tinx-cms-mock
 - tinx-cms/CVE-2009-0825
 
+## tiny-bootstrap-elements-mock
+- wordpress-tiny-bootstrap-elements-light/CVE-2025-9991
+
 ## tiny-http-server-mock
 - tiny-http-server/tiny-http-server-path-traversal
 
@@ -24313,6 +24319,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-amelia-116751-mock
 - wordpress-amelia/CVE-2026-116751
 
+## wordpress-amelia-12482-mock
+- wordpress-amelia/CVE-2025-12482
+
 ## wordpress-amq-20073-mock
 - wordpress-answer-my-question/CVE-2016-20073
 
@@ -24352,11 +24361,17 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-booking-system-eventslist-xss-mock
 - wordpress/wordpress-booking-system-eventslist-xss
 
+## wordpress-bookit-12633-mock
+- wordpress-bookit/CVE-2025-12633
+
 ## wordpress-bookly-96348-mock
 - wordpress-bookly/CVE-2026-96348
 
 ## wordpress-bookly-mock
 - wordpress-bookly/CVE-2026-13395
+
+## wordpress-braintree-12903-mock
+- wordpress-braintree-for-woocommerce/CVE-2025-12903
 
 ## wordpress-broken-link-checker-18937-mock
 - wordpress-broken-link-checker/CVE-2026-18937
@@ -24406,6 +24421,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-cloudsafe365-mock
 - wordpress/wordpress-cloudsafe365-file-disclosure
+
+## wordpress-community-events-12646-mock
+- wordpress-community-events/CVE-2025-12646
 
 ## wordpress-contact-form-by-supsystic-mock
 - wordpress-contact-form-by-supsystic/CVE-2026-4257
@@ -24764,6 +24782,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-music-store-welcart-mock
 - wordpress-music-store/CVE-2026-82304
 - wordpress-welcart/CVE-2026-19887
+
+## wordpress-my-auctions-12850-mock
+- wordpress-my-auctions-allegro/CVE-2025-12850
 
 ## wordpress-newsletter-subscription-xss-mock
 - wordpress/wordpress-newsletter-subscription-xss
@@ -26414,6 +26435,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## yeswiki-46348-mock
 - yeswiki/CVE-2025-46348
+
+## yeswiki-46349-mock
+- yeswiki/CVE-2025-46349
 
 ## yeswiki-52770-mock
 - yeswiki/CVE-2026-52770
