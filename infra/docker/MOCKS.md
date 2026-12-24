@@ -4247,6 +4247,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-drag-and-drop-elementor/CVE-2026-18351
 
 ## dnd-wc-pro-mock
+- wordpress-drag-and-drop-multiple-file-upload-woocommerce/CVE-2025-49885
 - wordpress-drag-and-drop-multiple-file-upload-woocommerce/CVE-2025-5746
 
 ## dnd-wc-upload-mock
@@ -7822,6 +7823,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-education-theme/CVE-2026-66483
 - wordpress-elementra-theme/CVE-2026-39529
 - wordpress-emallshop-theme/CVE-2026-39443
+- wordpress-energia-theme/CVE-2025-50002
 - wordpress-especio-theme/CVE-2025-69124
 - wordpress-essential-widgets/CVE-2026-142685
 - wordpress-eventon/CVE-2026-9711
@@ -7868,6 +7870,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-quirky-theme/CVE-2026-54857
 - wordpress-rccp-free/CVE-2025-7955
 - wordpress-real-spaces-theme/CVE-2025-6758
+- wordpress-reformer-elementor/CVE-2025-49444
 - wordpress-rexcoin-theme/CVE-2026-54856
 - wordpress-seafood-company-theme/CVE-2025-69122
 - wordpress-shiftcv-theme/CVE-2026-66564
@@ -24683,6 +24686,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-fundengine-mock
 - wordpress-fundengine/CVE-2026-32470
+
+## wordpress-fw-upload-mock
+- wordpress-fw-food-menu/CVE-2025-49447
+- wordpress-fw-gallery/CVE-2025-49414
 
 ## wordpress-garagesale-4532-mock
 - wordpress/CVE-2014-4532
