@@ -5803,7 +5803,7 @@
   "mikrotik/mikrotik-routeros-winbox-detect.yaml": "f83b1716be6e096ae180d55b47cb35a92fb613b4909c8e38bb2a613e42752ec2",
   "milesight/CVE-2016-2359.yaml": "5764b6d206b0928065ecaa2cd6d875fcd4b5645c00e7411edcba895b44c7544a",
   "milesight/default-credentials-admin-ms1234.yaml": "fe269607521307a3e824baf739ce61c3cf9eea31deb3fe54fc51105426134cae",
-  "milvus/CVE-2026-158813.yaml": "aa2d58fbf665504343cf8e11c920a4655352a5986860f3ce8ac0f57529b8b58e",
+  "milvus/CVE-2026-158813.yaml": "e09a1fc8cc4fb92e418c3bf9fdd08c1fd762d501316d56022acea8265e1979af",
   "milvus/CVE-2026-26190.yaml": "86a7f507e3c12545b5ab99f30e59e5c9fbebd53019718d485648ff5b4949c5c2",
   "milw0rm-clone/CVE-2015-4137.yaml": "16f82dfb09091f722c896fb4345fcff96f0a5b1ab9878f8d61c371478823a7ff",
   "minalic/minalic-encoded-traversal.yaml": "6d147952ffc825934c8bb4b7eed5c7abd2b443c5aa2c1d977138e80d9b102736",

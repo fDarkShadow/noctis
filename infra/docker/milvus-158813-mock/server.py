@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Milvus management port. vuln: 2.6.24; patched: 2.6.25; blocked: affected version, route not served.
+# Milvus management port. vuln: 2.6.24; patched: 2.6.25; older: 2.6.15; blocked: affected version, route not served.
 import os
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from mocklib import serve
@@ -20,10 +20,10 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(data)
 
     def do_GET(self):
-        version = "2.6.25" if MODE == "patched" else "2.6.24"
+        version = {"patched": "2.6.25", "older": "2.6.15"}.get(MODE, "2.6.24")
         if self.path == "/metrics" and MODE != "other":
             self._send(200, 'milvus_build_info{built="x",git_commit="08c637c143",version="%s"} 1\n' % version)
-        elif self.path == "/management/config/alter" and MODE in ("vuln", "patched", "other"):
+        elif self.path == "/management/config/alter" and MODE in ("vuln", "older", "other"):
             self._send(405, '{"msg":"Method not allowed, use POST"}', "application/json")
         else:
             self._send(404, "404 page not found\n")
