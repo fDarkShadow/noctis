@@ -27,7 +27,9 @@ class Handler(BaseHTTPRequestHandler):
                 self._send(200, "=== Other Docs ===\nStable tag: 2.0.0\n", "text/plain")
                 return
             version = {"vuln": "2.2.0", "first": "1.1.0", "before": "1.0.5"}.get(MODE, "2.3.0")
-            self._send(200, "=== ONLYOFFICE Docs ===\nStable tag: %s\n\n== Changelog ==\n= %s =\n" % (version, version),
+            # Releases up to 1.1.0 title their readme without "Docs".
+            title = "ONLYOFFICE" if MODE in ("first", "before") else "ONLYOFFICE Docs"
+            self._send(200, "=== %s ===\nStable tag: %s\n\n== Changelog ==\n= %s =\n" % (title, version, version),
                        "text/plain")
         else:
             self._send(404, "Not found", "text/plain")

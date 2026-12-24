@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """PocketVJ Control Panel mock for CVE-2025-63334.
-Modes (POCKETVJ_MODE): vuln, patched (the field must be a number), other (another product, slow on POST)."""
+Modes (POCKETVJ_MODE): vuln, patched (the field must be a number), slow (patched, every POST takes 7 s), other (another product)."""
 import os
 import re
 import time
@@ -35,6 +35,8 @@ class Handler(BaseHTTPRequestHandler):
         length = int(self.headers.get("Content-Length", "0"))
         fields = urllib.parse.parse_qs(self.rfile.read(length).decode())
         value = fields.get("opacityValue", [""])[0]
+        if MODE == "slow":
+            time.sleep(7)
         # The real script gives the value to a shell; only the two harmless forms of the probe are emulated.
         if MODE == "vuln" and self.path == "/submit_opacity.php" and value.startswith("</nonexistent-noctis;"):
             command = value.split(";", 1)[1]
