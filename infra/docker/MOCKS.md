@@ -2686,6 +2686,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## citrusdb-mock
 - citrusdb/CVE-2005-0229
 
+## citygov-zita-houzez-mock
+- wordpress-citygov/CVE-2025-52815
+- wordpress-eventlist/CVE-2025-53204
+- wordpress-houzez/CVE-2025-53198
+- wordpress-wp-travel-blocks/CVE-2025-53207
+- wordpress-zita/CVE-2025-52816
+
 ## civicrm-mock
 - civicrm/CVE-2013-5957
 
@@ -26697,13 +26704,6 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-foton-theme/CVE-2025-39458
 - wordpress-wanderland-theme/CVE-2025-39467
 - wordpress-wilmer-theme/CVE-2025-39494
-
-## wp-lot2307-mock
-- wordpress-citygov/CVE-2025-52815
-- wordpress-eventlist/CVE-2025-53204
-- wordpress-houzez/CVE-2025-53198
-- wordpress-wp-travel-blocks/CVE-2025-53207
-- wordpress-zita/CVE-2025-52816
 
 ## wp-lot239-2026-mock
 - wordpress-advance-guest-post/CVE-2026-118063
