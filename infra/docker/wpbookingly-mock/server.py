@@ -22,7 +22,8 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if self.path != "/wp-content/plugins/service-booking-manager/readme.txt":
             return self._send(404, "Not found")
-        version = "1.3.2" if MODE == "patched" else "1.3.1"
+        # like the real releases, the tag lags: fixed 1.3.2 announces 1.3.1
+        version = "1.3.1" if MODE == "patched" else "1.2.7"
         head = "=== Another Plugin ===" if MODE == "other" else "=== Service Booking & Scheduling Solution | All-in-one Booking Systems ==="
         self._send(200, head + "\nStable tag: " + version + "\n")
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""/wp-content/plugins/checkout-mestres-wp/readme.txt. MESTRES_MODE: vuln | patched | other"""
+"""/wp-content/plugins/checkout-mestres-wp/readme.txt. MESTRES_MODE: vuln | vuln_old | patched | other"""
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from mocklib import serve
@@ -22,8 +22,8 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if self.path != "/wp-content/plugins/checkout-mestres-wp/readme.txt":
             return self._send(404, "Not found")
-        version = "8.7.5.1" if MODE == "patched" else "8.7.5"
-        head = "=== Another Plugin ===" if MODE == "other" else "=== Checkout Mestres WP ==="
+        version = {"patched": "8.7.5.1", "vuln_old": "7.3.2"}.get(MODE, "8.7.5")
+        head = "=== Another Plugin ===" if MODE == "other" else ("=== Plugin Name ===\nContributors: mestresdowp" if MODE == "vuln_old" else "=== Checkout Mestres do WP for WooCommerce ===")
         self._send(200, head + "\nStable tag: " + version + "\n")
 
 
