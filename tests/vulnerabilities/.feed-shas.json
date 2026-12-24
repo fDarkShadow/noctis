@@ -1696,7 +1696,7 @@
   "cwp/CVE-2025-67888.yaml": "bdbee6eca0596eee81f9d17919532c12cc3468a2cf396dde2e78b10119271c19",
   "cwp/CVE-2026-57517.yaml": "b52d517c9dfaa2855cd3bcde4f3fffeb9de96d50ff674bd2deeee3ad9491a17e",
   "cwp/cwp-detect.yaml": "f4a0ec3766065452478e633b135c3251dcfb503fa79031b9b1a956bd06ce82cf",
-  "cyberaudit-web/CVE-2025-22375.yaml": "aa69730a4a15dfbb97b7ca49a3c92fb2cddf9ca1e4cca143015afe3d72c0e1aa",
+  "cyberaudit-web/CVE-2025-22375.yaml": "4d748b0af73c3ed863436e62af917875ee75abe58a00002badbc16fadc5dd545",
   "cyberoam-ccc/sophos-cyberoam-central-console-detect.yaml": "f913e6bf9d857a1071fa803e4ae12a40d81f97d3e9c4f021116511a318d0a62e",
   "cyberpanel/CVE-2024-51567.yaml": "ed3d141f24f66437d47acde448d729ea9eb34dce03fb4d4c3e041905a10712e1",
   "cyberstrong-eshop/CVE-2003-0509.yaml": "d3dc30e6ddf23f30262bcd786ad643bebec7001f98f4e8ab87434b5c505480f8",

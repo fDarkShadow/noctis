@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """CyberAudit-Web stand-in for CVE-2025-22375 (request sequence of the DIVD disclosure).
 
-CAW_MODE: vuln | patched | catchall (every path 200) | other (no CyberAudit-Web).
+CAW_MODE: vuln | patched | catchall (every path 200) | other (no CyberAudit-Web) |
+flaky (manage page unavailable once, then a generic 200 page).
 """
 import os
 import uuid
@@ -45,6 +46,11 @@ class Handler(BaseHTTPRequestHandler):
                 MANAGE.add(sid)
             return self._send(404, "Please log in")
         if self.path == "/CyberAuditWeb/manage/ManageHome.act":
+            if MODE == "flaky":
+                if sid not in MANAGE:
+                    MANAGE.add(sid)
+                    return self._send(503, "Busy")
+                return self._send(200, "<html><title>CyberAudit-Web</title><p>Session expired</p></html>")
             if sid in MANAGE:
                 return self._send(200, "<html><title>CyberAudit-Web</title><h1>Manage</h1></html>")
             return self._send(302, "", [("Location", "/CyberAuditWeb/Logon.act")])
