@@ -16426,6 +16426,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## net2ftp-mock
 - net2ftp/net2ftp-admin1-template-lfi
 
+## netalertx-mock
+- netalertx/CVE-2025-32440
+
 ## netapp-ontap-detect-mock
 - netapp/netapp-data-ontap-detect
 
@@ -19789,6 +19792,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## saprouter-7093-mock
 - sap-router/CVE-2013-7093
 
+## sar2html-mock
+- sar2html/CVE-2025-34030
+
 ## sato-printer-http-detect-mock
 - sato-printers/sato-printer-http-detect
 
@@ -21309,6 +21315,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## telestar-radio-mock
 - telestar/CVE-2019-13473
+
+## telex-rdc-mock
+- telex-rdc/CVE-2025-29902
 
 ## telnet-ftp-server-6240-mock
 - telnet-ftp-server/CVE-2006-6240

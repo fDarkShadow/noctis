@@ -2892,6 +2892,7 @@ group "default" {
     "nessusd-detect-mock",
     "net2ftp-errormessage-xss-mock",
     "net2ftp-mock",
+    "netalertx-mock",
     "netapp-ontap-detect-mock",
     "netart-car-portal-login-mock",
     "netart-car-portal-mock",
@@ -3953,6 +3954,7 @@ group "default" {
     "sap-webgui-detect-mock",
     "sapid-get-tree-root-path-lfi-mock",
     "saprouter-7093-mock",
+    "sar2html-mock",
     "sato-printer-http-detect-mock",
     "sato-printers-default-credentials-mock",
     "saurus-cms-1562-mock",
@@ -4413,6 +4415,7 @@ group "default" {
     "telesquare-sdt-cs3b1-systemutil-info-disclosure-mock",
     "telestar-airmusic-mock",
     "telestar-radio-mock",
+    "telex-rdc-mock",
     "telnet-ftp-server-6240-mock",
     "telnet-mock",
     "telpho10-backup-mock",
@@ -31487,6 +31490,15 @@ target "net2ftp-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "netalertx-mock" {
+  name       = "netalertx-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/netalertx-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/netalertx-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "netapp-ontap-detect-mock" {
   name       = "netapp-ontap-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -40957,6 +40969,15 @@ target "saprouter-7093-mock" {
   tags       = ["noctis/saprouter-7093-mock:${variant}"]
 }
 
+target "sar2html-mock" {
+  name       = "sar2html-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sar2html-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sar2html-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "sato-printer-http-detect-mock" {
   name       = "sato-printer-http-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -45062,6 +45083,15 @@ target "telestar-radio-mock" {
   context    = "../docker/telestar-radio-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/telestar-radio-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "telex-rdc-mock" {
+  name       = "telex-rdc-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/telex-rdc-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/telex-rdc-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
