@@ -11087,6 +11087,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-creative-mail-by-constant-contact/CVE-2026-3430
 - wordpress-crelly-slider/CVE-2019-15866
 - wordpress-crm-memberships/CVE-2025-13313
+- wordpress-custom-api-for-wp/CVE-2025-54048
 - wordpress-custom-css-pro/CVE-2019-5984
 - wordpress-custom-facebook-feed/CVE-2021-24508
 - wordpress-custom-facebook-feed/CVE-2021-24918
@@ -11303,6 +11304,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-header-footer-code-manager/CVE-2023-39989
 - wordpress-histudy/CVE-2025-48089
 - wordpress-homey-theme/CVE-2025-0749
+- wordpress-homey-theme/CVE-2025-52834
 - wordpress-hrm/CVE-2019-9574
 - wordpress-html5-maps/CVE-2019-5983
 - wordpress-hydra-booking/CVE-2026-28188
@@ -11372,6 +11374,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-litespeed-cache/CVE-2024-44000
 - wordpress-litespeed-cache/CVE-2024-47374
 - wordpress-litespeed-cache/CVE-2024-50550
+- wordpress-lms-theme/CVE-2025-52833
 - wordpress-loco-translate/CVE-2021-24721
 - wordpress-login-or-logout-menu-item/CVE-2019-15820
 - wordpress-login-with-google/CVE-2026-28185
@@ -11401,6 +11404,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-mappress-google-maps-for-wordpress/CVE-2020-12077
 - wordpress-mappress-google-maps-for-wordpress/CVE-2020-12675
 - wordpress-maps-marker-pro/CVE-2026-73183
+- wordpress-mapsvg/CVE-2025-54669
 - wordpress-maxbuttons/CVE-2022-36346
 - wordpress-maxbuttons/CVE-2022-38703
 - wordpress-maxbuttons/CVE-2023-36503
@@ -24492,7 +24496,6 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-click-pledge-wpjobboard/CVE-2025-49455
 - wordpress-postapanduri/CVE-2025-49452
 - wordpress-sms-alert/CVE-2025-49915
-- wordpress-wp-lead-capture/CVE-2025-49055
 
 ## wordpress-2026-lot112-mock
 - bit-integrations/CVE-2026-15006
@@ -25044,6 +25047,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress/wordpress-dzs-videogallery-ajax-xss
 
 ## wordpress-easy-form-builder-mock
+- wordpress-easy-form-builder/CVE-2025-54678
 - wordpress-easy-form-builder/CVE-2026-13439
 
 ## wordpress-easy-post-submission-mock
@@ -25341,10 +25345,6 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-petito-theme/CVE-2025-27362
 - wordpress-printxtore-theme/CVE-2025-28946
 - wordpress-valen-theme/CVE-2025-28945
-
-## wordpress-lot2283-mock
-- wordpress-wp-food/CVE-2025-31040
-- wordpress-wp-travel-engine/CVE-2025-30870
 
 ## wordpress-lot229-2026-mock
 - wordpress-buddypress-xprofile-image-field/CVE-2026-120518
@@ -26204,6 +26204,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-file-manager-25213-mock
 - wordpress/CVE-2020-25213
+
+## wp-fileinc-2283-mock
+- wordpress-wp-food/CVE-2025-31040
+- wordpress-wp-travel-engine/CVE-2025-30870
 
 ## wp-filemanager-mock
 - wp-filemanager/wordpress-wp-filemanager-file-download

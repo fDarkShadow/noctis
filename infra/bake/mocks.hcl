@@ -5517,7 +5517,6 @@ group "default" {
     "wordpress-lot2230-mock",
     "wordpress-lot2241-mock",
     "wordpress-lot2280-theme-mock",
-    "wordpress-lot2283-mock",
     "wordpress-lot229-2026-mock",
     "wordpress-lot342-2026-mock",
     "wordpress-lot368-mock",
@@ -5743,6 +5742,7 @@ group "default" {
     "wp-fgallery-plus-album-xss-mock",
     "wp-file-delete-actions-mock",
     "wp-file-manager-25213-mock",
+    "wp-fileinc-2283-mock",
     "wp-filemanager-mock",
     "wp-flagem-cid-xss-mock",
     "wp-flash-album-gallery-4624-mock",
@@ -55492,15 +55492,6 @@ target "wordpress-lot2280-theme-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
-target "wordpress-lot2283-mock" {
-  name       = "wordpress-lot2283-mock-${variant}"
-  matrix     = { variant = ["vuln", "patched"] }
-  context    = "../docker/wordpress-lot2283-mock"
-  dockerfile = "Dockerfile.${variant}"
-  tags       = ["noctis/wordpress-lot2283-mock:${variant}"]
-  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
-}
-
 target "wordpress-lot229-2026-mock" {
   name       = "wordpress-lot229-2026-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -57523,6 +57514,15 @@ target "wp-file-manager-25213-mock" {
   context    = "../docker/wp-file-manager-25213-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-file-manager-25213-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-fileinc-2283-mock" {
+  name       = "wp-fileinc-2283-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-fileinc-2283-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-fileinc-2283-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
