@@ -30,6 +30,9 @@ def home():
     tags = ['<meta name="generator" content="WordPress 6.8.3" />',
             '<script src="/wp-includes/js/jquery/jquery.min.js?ver=3.7.1"></script>',
             '<script src="%sassets/vendors/swiper/swiper.min.js?ver=3.4.1"></script>' % BASE]
+    if PRODUCT == "essential-real-estate":
+        tags.append('<link href="%spublic/assets/packages/star-rating/css/star-rating.min.css?ver=4.1.3" rel="stylesheet">' % BASE)
+        tags.append('<script src="%spublic/assets/js/infobox.min.js?ver=1.1.13"></script>' % BASE)
     if PRODUCT == "blog-designer-pro" and MODE != "libs":
         tags.append('<script src="%sjs/designer.js?ver=%s"></script>' % (BASE, VERSION))
     return "<!DOCTYPE html><html><head>%s</head><body>Site</body></html>" % "".join(tags)
@@ -60,12 +63,19 @@ class Handler(BaseHTTPRequestHandler):
             if (PRODUCT == "miniorange-discord-integration" and query.get("option") == ["oauthredirect"]
                     and query.get("wp_nonce") == [NONCE] and query.get("app_name") == [TARGET]):
                 return self._send(200, OPML, "text/xml")
+        # Like the fixed release: the application name is ignored and the visitor is sent to the OAuth provider.
+        if PRODUCT == "miniorange-discord-integration" and query.get("option") == ["oauthredirect"]:
+            self.send_response(302)
+            self.send_header("Location", "https://discord.invalid/api/oauth2/authorize")
+            self.send_header("Content-Length", "0")
+            self.end_headers()
+            return None
         if url.path == "/wp-login.php" and PRODUCT == "miniorange-discord-integration":
             return self._send(200, "<script>var custom_nonce = '%s';</script>" % NONCE)
         if PRODUCT == "blanka-wp":
             if url.path == "/wp-content/themes/blanka-wp/style.css":
                 return self._send(200, "/*\nTheme Name: Blanka\nAuthor: CocoBasic\nVersion: %s\n*/\n" % VERSION, "text/css")
-        elif url.path == BASE + "readme.txt" and PRODUCT != "blog-designer-pro":
+        elif url.path == BASE + "readme.txt" and PRODUCT != "blog-designer-pro" and MODE != "noreadme":
             return self._send(200, "=== %s ===\r\nContributors: vendor\r\nStable tag: %s\r\n\r\n== Description ==\r\n" % (TITLE, VERSION), "text/plain")
         if url.path == "/":
             return self._send(200, home())
