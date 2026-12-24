@@ -1,6 +1,11 @@
 {
   "CVE-2019-25751": {"primary":[],"secondary":[8.2]},
   "CVE-2019-25752": {"primary":[],"secondary":[8.2]},
+  "CVE-2017-20260": {"primary":[],"secondary":[8.2]},
+  "CVE-2017-20261": {"primary":[],"secondary":[8.2]},
+  "CVE-2017-20262": {"primary":[],"secondary":[8.2]},
+  "CVE-2017-20263": {"primary":[],"secondary":[8.2]},
+  "CVE-2017-20264": {"primary":[],"secondary":[7.1]},
   "CVE-2019-25753": {"primary":[],"secondary":[8.2]},
   "CVE-2019-25754": {"primary":[],"secondary":[8.2]},
   "CVE-2021-47941": {"primary":[8.2],"secondary":[]},

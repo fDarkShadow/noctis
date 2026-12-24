@@ -2078,6 +2078,7 @@ group "default" {
     "joomla-5952-mock",
     "joomla-5956-mock",
     "joomla-6939-mock",
+    "joomla-714-mock",
     "joomla-aclassif-xss-mock",
     "joomla-ajax-shoutbox-mock",
     "joomla-alameda-mock",
@@ -24178,6 +24179,15 @@ target "joomla-6939-mock" {
   context    = "../docker/joomla-6939-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/joomla-6939-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "joomla-714-mock" {
+  name       = "joomla-714-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-714-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-714-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
