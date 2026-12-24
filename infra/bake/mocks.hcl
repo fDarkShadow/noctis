@@ -4935,6 +4935,7 @@ group "default" {
     "ultravnc-repeater-mock",
     "umbraco-mock",
     "una-cms-mock",
+    "unfoldwp-loadposts-mock",
     "unform-docflow-mock",
     "unform-mock",
     "ungallery-source-pic-lfi-mock",
@@ -5842,7 +5843,6 @@ group "default" {
     "wp-lot2269-mock",
     "wp-lot2279-mock",
     "wp-lot2286-mock",
-    "wp-lot2297-mock",
     "wp-lot239-2026-mock",
     "wp-lot248-mock",
     "wp-lot250-mock",
@@ -50305,6 +50305,15 @@ target "una-cms-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "unfoldwp-loadposts-mock" {
+  name       = "unfoldwp-loadposts-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/unfoldwp-loadposts-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/unfoldwp-loadposts-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "unform-docflow-mock" {
   name       = "unform-docflow-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -58451,15 +58460,6 @@ target "wp-lot2286-mock" {
   context    = "../docker/wp-lot2286-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-lot2286-mock:${variant}"]
-  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
-}
-
-target "wp-lot2297-mock" {
-  name       = "wp-lot2297-mock-${variant}"
-  matrix     = { variant = ["vuln", "patched"] }
-  context    = "../docker/wp-lot2297-mock"
-  dockerfile = "Dockerfile.${variant}"
-  tags       = ["noctis/wp-lot2297-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

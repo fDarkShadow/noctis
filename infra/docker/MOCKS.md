@@ -23364,6 +23364,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## una-cms-mock
 - una-cms/CVE-2025-66571
 
+## unfoldwp-loadposts-mock
+- wordpress-blogprise-theme/CVE-2025-49277
+- wordpress-blogty-theme/CVE-2025-49278
+- wordpress-blogvy-theme/CVE-2025-49279
+- wordpress-magty-theme/CVE-2025-49280
+- wordpress-magways-theme/CVE-2025-49281
+
 ## unform-docflow-mock
 - unform-server/CVE-2025-34350
 
@@ -26683,13 +26690,6 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-krowd-theme/CVE-2025-32595
 - wordpress-wc-pickupp/CVE-2025-32587
 - wordpress-wpchurch/CVE-2025-32304
-
-## wp-lot2297-mock
-- wordpress-blogprise-theme/CVE-2025-49277
-- wordpress-blogty-theme/CVE-2025-49278
-- wordpress-blogvy-theme/CVE-2025-49279
-- wordpress-magty-theme/CVE-2025-49280
-- wordpress-magways-theme/CVE-2025-49281
 
 ## wp-lot239-2026-mock
 - wordpress-advance-guest-post/CVE-2026-118063
