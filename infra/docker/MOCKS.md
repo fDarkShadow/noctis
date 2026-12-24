@@ -18848,6 +18848,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## paid-memberships-pro-mock
 - wordpress-paid-memberships-pro/paid-memberships-pro-memberslist-csv-disclosure
 
+## paiddl-infility-teconce-mock
+- infility-global/CVE-2025-68865
+- wordpress-allmart-core/CVE-2025-69304
+- wordpress-coven-core/CVE-2025-69295
+- wordpress-crete-core/CVE-2025-69305
+- wordpress-paid-downloads/CVE-2025-68857
+
 ## paisa-mock
 - paisa/CVE-2026-116067
 
@@ -25317,6 +25324,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-whatscart/CVE-2025-31056
 - wordpress-xv-random-quotes/CVE-2025-30971
 
+## wordpress-lot2280-theme-mock
+- wordpress-avaz-theme/CVE-2025-28944
+- wordpress-giftxtore-theme/CVE-2025-28888
+- wordpress-petito-theme/CVE-2025-27362
+- wordpress-printxtore-theme/CVE-2025-28946
+- wordpress-valen-theme/CVE-2025-28945
+
 ## wordpress-lot229-2026-mock
 - wordpress-buddypress-xprofile-image-field/CVE-2026-120518
 - wordpress-easy-digital-downloads/CVE-2026-120538
@@ -25793,6 +25807,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-coinpress-theme/CVE-2026-62012
 - wordpress-edge-decor-theme/CVE-2026-62013
 - wordpress-filmax-theme/CVE-2026-62009
+
+## wordpress-themes-vehicle-wizshop-lfi-mock
+- wordpress-craftxtore-theme/CVE-2025-24770
+- wordpress-js-vehicle-manager/CVE-2025-25109
+- wordpress-nitan-theme/CVE-2025-24768
+- wordpress-wizshop/CVE-2025-25122
+- wordpress-zenny-theme/CVE-2025-24769
 
 ## wordpress-themes-xss-mock
 - wordpress/wp-themes-search-xss
@@ -26446,6 +26467,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-ecommerce-product-catalog/CVE-2026-116851
 - wordpress-email-templates/CVE-2026-107630
 - wordpress-wp-easy-pay/CVE-2026-39734
+
+## wp-lot2279-mock
+- wordpress-lab-theme/CVE-2025-26592
+- wordpress-majestic-support/CVE-2025-26985
+- wordpress-pearl/CVE-2025-26986
+- wordpress-tastyc-theme/CVE-2025-27010
+- wordpress-vidmov-theme/CVE-2025-25172
 
 ## wp-lot239-2026-mock
 - wordpress-advance-guest-post/CVE-2026-118063
