@@ -4,6 +4,7 @@
 CVE_PRODUCT: wplegalpages | yaycurrency | antideo-email-validator | cubewp-framework | wp-event-solution
 CVE_MODE:    vuln (last affected release) | patched (first fixed release)
 CVE_VARIANT: "" | other (another plugin's readme, no route) | catchall (same reply to every URL)
+             | old_readme (affected release with the plugin's earlier title and contributors)
              | readme_only (REST API closed, readme still served)
 """
 import os
@@ -24,6 +25,9 @@ TITLE, AUTHOR, LAST, FIXED = PLUGINS[SLUG]
 VULN = os.environ.get("CVE_MODE", "patched") == "vuln"
 VARIANT = os.environ.get("CVE_VARIANT", "")
 VERSION = LAST if VULN else FIXED
+if VARIANT == "old_readme":
+    TITLE, AUTHOR, VERSION = {"wplegalpages": ("WPLegalPages", "WPEka Club", "3.0.0"),
+                              "wp-event-solution": ("WP Events Manager & Event Tickets Plugin", "ataurr, themewinter", "2.4.0")}[SLUG]
 if VARIANT == "other":
     TITLE, AUTHOR = "Hello Dolly", "matt"
 
