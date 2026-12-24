@@ -77,7 +77,7 @@ class Handler(BaseHTTPRequestHandler):
         if MODE == "catchall":
             self._send(200, page("") + f"<p>{self.path}</p>")
             return
-        readmes = {"depicter": ("depicter", "Depicter \u2014 Popup &amp; Slider Builder"),
+        readmes = {"depicter": ("depicter", "Popup and Slider Builder by Depicter - Add Email collecting Popup"),
                    "scw": ("sticky-chat-widget", "Sticky Chat Widget")}
         if url.path == "/":
             self._send(200, page(url.query))
