@@ -4903,6 +4903,7 @@ group "default" {
     "vasion-print-34223-mock",
     "vasion-print-34224-mock",
     "vasion-print-mock",
+    "vault-ldap-nullbind-mock",
     "vbexperience-sortorder-xss-mock",
     "vbseo-mock",
     "vbulletin-16759-mock",
@@ -49812,6 +49813,15 @@ target "vasion-print-mock" {
   context    = "../docker/vasion-print-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/vasion-print-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "vault-ldap-nullbind-mock" {
+  name       = "vault-ldap-nullbind-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vault-ldap-nullbind-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vault-ldap-nullbind-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
