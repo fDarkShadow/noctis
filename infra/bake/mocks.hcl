@@ -4922,6 +4922,7 @@ group "default" {
     "vasion-print-34223-mock",
     "vasion-print-34224-mock",
     "vasion-print-mock",
+    "vatilon-ipcam-mock",
     "vbexperience-sortorder-xss-mock",
     "vbseo-mock",
     "vbulletin-16759-mock",
@@ -50008,6 +50009,15 @@ target "vasion-print-mock" {
   context    = "../docker/vasion-print-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/vasion-print-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "vatilon-ipcam-mock" {
+  name       = "vatilon-ipcam-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vatilon-ipcam-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vatilon-ipcam-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

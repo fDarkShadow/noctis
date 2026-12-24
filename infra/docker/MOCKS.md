@@ -23096,6 +23096,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## vasion-print-34224-mock
 - vasion-print/CVE-2025-34224
 
+## vatilon-ipcam-mock
+- vatilon-ip-camera/CVE-2025-63667
+
 ## vbexperience-sortorder-xss-mock
 - vbulletin/vbexperience-sortorder-xss
 
