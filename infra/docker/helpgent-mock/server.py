@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""HelpGent readme. HELPGENT_MODE: vuln | patched | other"""
+"""HelpGent readme. HELPGENT_MODE: vuln | patched | other | fixed317 | bom"""
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from mocklib import serve
@@ -25,8 +25,8 @@ class Handler(BaseHTTPRequestHandler):
         if self.path != "/wp-content/plugins/helpgent/readme.txt":
             return self._send(404, "Not found")
         name = "Another Plugin" if MODE == "other" else "HelpGent \u2013 Video Funnels and Conversational Forms for WordPress"
-        version = "3.1.6" if MODE == "patched" else "3.1.5"
-        self._send(200, "=== %s ===\nContributors: wpwax\nStable tag: %s\n" % (name, version), "text/plain; charset=utf-8")
+        version = {"patched": "3.1.6", "fixed317": "3.1.7"}.get(MODE, "3.1.5")
+        self._send(200, ("\ufeff" if MODE == "bom" else "") + "=== %s ===\nContributors: wpwax\nStable tag: %s\n" % (name, version), "text/plain; charset=utf-8")
 
 
 if __name__ == "__main__":

@@ -2378,6 +2378,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## checkcle-112292-mock
 - checkcle/CVE-2026-112292
 
+## checkout-mestres-32695-mock
+- wordpress-checkout-mestres-wp/CVE-2025-32695
+
 ## checkpoint-cpm-mock
 - checkpoint/CVE-2026-18574
 - checkpoint/CVE-2026-93616
@@ -6173,6 +6176,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## grandnews-theme-mock
 - wordpress-grandnews-theme/CVE-2026-42705
 
+## grandrestaurant-theme-mock
+- wordpress-grand-restaurant-theme/CVE-2025-32926
+
 ## grandstream-gxp-2329-mock
 - grandstream-gxp/CVE-2026-2329
 
@@ -6353,6 +6359,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - helpdezk/helpdezk-logo-upload-exposure
 
 ## helpgent-mock
+- helpgent/CVE-2025-32658
 - helpgent/CVE-2026-126674
 
 ## herberlin-bremsserver-mock
@@ -19901,6 +19908,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## projectbutler-mock
 - projectbutler/CVE-2009-2791
 
+## projectopia-mock
+- projectopia/CVE-2025-32648
+
 ## projectsend-4854-mock
 - projectsend/projectsend-actions-log-export
 
@@ -26559,6 +26569,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wpadverts-11801-mock
 - wpadverts/CVE-2026-11801
+
+## wpbookingly-mock
+- wpbookingly/CVE-2025-32607
 
 ## wpcasa-wp-mock
 - wordpress-wpcasa/CVE-2025-9321
