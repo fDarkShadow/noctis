@@ -13115,7 +13115,7 @@
   "wordpress-pdf-for-contact-form-7/CVE-2026-145205.yaml": "e4fff3d7cd6561558321621d425ccc0b6a703cc8886fbc2ccfc614b99ac527ac",
   "wordpress-pdf-for-ninja-forms/CVE-2026-144942.yaml": "7c29e7d93ab11b7ead68e65351507d11f81d86b9bfd92c541eb8d75e96bcf9da",
   "wordpress-pdf-for-woocommerce/CVE-2026-109220.yaml": "7b8d17f580712ec60f5175ff38695632a96c50f836de3495148707a2a3281235",
-  "wordpress-pearl/CVE-2025-26986.yaml": "55709daf771ca0fc8d4018cc49ccc67c26307617eecb2cf71404d064bdf451f7",
+  "wordpress-pearl/CVE-2025-26986.yaml": "e6a328a9b53970f99af6c2db8be171bb245025a2934cc81ce00069c210c2b343",
   "wordpress-pearl/CVE-2026-27412.yaml": "8d174c59b8f03262fe5528ac034233aaa8546a1d822c685481f5966f5ad5f5ac",
   "wordpress-peprodev-ups/CVE-2025-3844.yaml": "0e7cf1c16839efe7d7aea54e8dcc01e9455f7fe40ae7b6786f67117dc6fe365c",
   "wordpress-perfmatters/CVE-2026-13251.yaml": "b2e2425c3b90528a7d5dc2bccbaf00e66e612683a3024b7133bf20a9a89e86b7",
