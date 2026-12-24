@@ -1801,6 +1801,7 @@ group "default" {
     "greenbone-gvm-creds-mock",
     "greenbone-omp-mock",
     "greenstone-users-gdb-mock",
+    "greeny-fitline-harper-theme-mock",
     "greymatter-2816-mock",
     "groupoffice-mock",
     "groupwise-admin-console-detect-mock",
@@ -5546,6 +5547,7 @@ group "default" {
     "wordpress-lot2289-mock",
     "wordpress-lot229-2026-mock",
     "wordpress-lot2300-theme-mock",
+    "wordpress-lot2306-mock",
     "wordpress-lot342-2026-mock",
     "wordpress-lot368-mock",
     "wordpress-lot393-mock",
@@ -22308,6 +22310,15 @@ target "greenstone-users-gdb-mock" {
   context    = "../docker/greenstone-users-gdb-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/greenstone-users-gdb-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "greeny-fitline-harper-theme-mock" {
+  name       = "greeny-fitline-harper-theme-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/greeny-fitline-harper-theme-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/greeny-fitline-harper-theme-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -55798,6 +55809,15 @@ target "wordpress-lot2300-theme-mock" {
   context    = "../docker/wordpress-lot2300-theme-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-lot2300-theme-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-lot2306-mock" {
+  name       = "wordpress-lot2306-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-lot2306-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-lot2306-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
