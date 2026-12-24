@@ -1,4 +1,9 @@
 {
+  "CVE-2018-25395": {"primary":[],"secondary":[8.2]},
+  "CVE-2018-25400": {"primary":[],"secondary":[8.2]},
+  "CVE-2018-25401": {"primary":[],"secondary":[8.2]},
+  "CVE-2018-25412": {"primary":[],"secondary":[9.8]},
+  "CVE-2018-25416": {"primary":[],"secondary":[8.2]},
   "CVE-2019-25751": {"primary":[],"secondary":[8.2]},
   "CVE-2019-25752": {"primary":[],"secondary":[8.2]},
   "CVE-2019-25753": {"primary":[],"secondary":[8.2]},

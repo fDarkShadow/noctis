@@ -3348,6 +3348,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - phptransformer/CVE-2019-25579
 - simplepress-cms/CVE-2019-25575
 
+## cve-2026-lot703-mock
+- aiopmsd/CVE-2018-25416
+- deltasql/CVE-2018-25412
+- kados/CVE-2018-25395
+- tickets-cad/CVE-2018-25400
+- tickets-cad/CVE-2018-25401
+
 ## cve2026-lot468-mock
 - chartbrew/CVE-2026-65980
 - mailu/CVE-2026-85751
