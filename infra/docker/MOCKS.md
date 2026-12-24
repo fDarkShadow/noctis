@@ -10905,6 +10905,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-calendar/CVE-2018-18872
 - wordpress-capability-manager-enhanced/CVE-2021-25032
 - wordpress-capability-manager-enhanced/CVE-2022-3366
+- wordpress-cars4rent-theme/CVE-2025-49434
 - wordpress-cfdb-form-notifier/CVE-2026-125310
 - wordpress-chatbot-chatgpt/CVE-2026-32579
 - wordpress-chatterbug-forms/CVE-2026-130010
@@ -10947,6 +10948,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-count-per-day/CVE-2015-5533
 - wordpress-court-reservation/CVE-2026-1250
 - wordpress-court-reservation/CVE-2026-127001
+- wordpress-cozystay-theme/CVE-2025-49507
 - wordpress-creative-mail-by-constant-contact/CVE-2022-44740
 - wordpress-creative-mail-by-constant-contact/CVE-2026-3430
 - wordpress-crelly-slider/CVE-2019-15866
@@ -11485,6 +11487,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-quiz-master-next/CVE-2020-35949
 - wordpress-quiz-master-next/CVE-2020-35951
 - wordpress-real-time-find-and-replace/CVE-2020-13641
+- wordpress-realhomes-theme/CVE-2025-49867
 - wordpress-recover-exit/CVE-2026-9662
 - wordpress-redsys-gateway-light/CVE-2026-40741
 - wordpress-redux-framework/CVE-2021-38312
@@ -11602,6 +11605,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-sucuri-scanner/CVE-2022-29489
 - wordpress-super-forms/CVE-2026-15989
 - wordpress-super-socializer/CVE-2026-65542
+- wordpress-support-ticket/CVE-2025-49422
 - wordpress-supportcandy/CVE-2019-11223
 - wordpress-suremail/CVE-2025-13516
 - wordpress-suretriggers/CVE-2023-49749
@@ -11736,6 +11740,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-woo-product-bundle/CVE-2026-48883
 - wordpress-woo-product-filter/CVE-2026-32554
 - wordpress-woo-product-filter/CVE-2026-95601
+- wordpress-woo-product-multiaction/CVE-2025-49417
 - wordpress-woo-smart-wishlist/CVE-2023-34386
 - wordpress-woocommerce-abandoned-cart-pro/CVE-2026-66682
 - wordpress-woocommerce-abandoned-cart/CVE-2023-2986
