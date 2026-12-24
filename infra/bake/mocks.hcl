@@ -634,6 +634,7 @@ group "default" {
     "charx-mqtt-mock",
     "chaskiq-mock",
     "chatdev-mock",
+    "chatlive-27302-mock",
     "chatterbug-125055-mock",
     "chatwiki-mock",
     "chatwoot-mock",
@@ -1297,6 +1298,7 @@ group "default" {
     "ea-gbook-mock",
     "easy-file-sharing-mock",
     "easy-paypal-events-tickets-mock",
+    "easy-quotes-26943-mock",
     "easyappointments-108758-mock",
     "easycafe-mock",
     "easyio-bacnet-injection-mock",
@@ -3002,6 +3004,7 @@ group "default" {
     "mssql-browser-udp-detect-mock",
     "mssql-mock",
     "mssql-tcp-detect-mock",
+    "multi-store-locator-26974-mock",
     "multicms-lng-lfi-mock",
     "multilingual-ecommerce-lfi-mock",
     "multiple-dvr-10676-mock",
@@ -4405,6 +4408,7 @@ group "default" {
     "smc2804wbr-mock",
     "smc8024l2-mock",
     "smsalert-116386-mock",
+    "smsalert-26988-mock",
     "smsalert-54802-mock",
     "smtp-mock",
     "smtp-starttls-detect-mock",
@@ -5908,6 +5912,7 @@ group "default" {
     "wu-imapd-1782-mock",
     "wukong-hrm-mock",
     "wukongim-mock",
+    "wwe-small-quotes-27268-mock",
     "wwwboard-mock",
     "wwwcount-mock",
     "x-cart-1178-mock",
@@ -11763,6 +11768,15 @@ target "chatdev-mock" {
   context    = "../docker/chatdev-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/chatdev-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "chatlive-27302-mock" {
+  name       = "chatlive-27302-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/chatlive-27302-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/chatlive-27302-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -17696,6 +17710,15 @@ target "easy-paypal-events-tickets-mock" {
   context    = "../docker/easy-paypal-events-tickets-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/easy-paypal-events-tickets-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "easy-quotes-26943-mock" {
+  name       = "easy-quotes-26943-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/easy-quotes-26943-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/easy-quotes-26943-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -32938,6 +32961,15 @@ target "mssql-tcp-detect-mock" {
   tags       = ["noctis/mssql-tcp-detect-mock:${variant}"]
 }
 
+target "multi-store-locator-26974-mock" {
+  name       = "multi-store-locator-26974-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/multi-store-locator-26974-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/multi-store-locator-26974-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "multicms-lng-lfi-mock" {
   name       = "multicms-lng-lfi-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -45465,6 +45497,15 @@ target "smsalert-116386-mock" {
   context    = "../docker/smsalert-116386-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/smsalert-116386-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "smsalert-26988-mock" {
+  name       = "smsalert-26988-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/smsalert-26988-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/smsalert-26988-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -58952,6 +58993,15 @@ target "wukongim-mock" {
   context    = "../docker/wukongim-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wukongim-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wwe-small-quotes-27268-mock" {
+  name       = "wwe-small-quotes-27268-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wwe-small-quotes-27268-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wwe-small-quotes-27268-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
