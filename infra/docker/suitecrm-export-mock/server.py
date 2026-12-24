@@ -30,7 +30,7 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(200, "<p>Welcome</p>" if MODE == "other" else "<p>Supercharged by SuiteCRM</p>")
         if q.get("entryPoint") != ["export"] or MODE == "patched":
             return self._send(200, "")
-        m = re.search(r"\\,\) OR \(SELECT SLEEP\((\d)\)\)=1-- -$", q.get("uid", [""])[0])
+        m = re.search(r"\\,\) OR \(SELECT \* FROM \(SELECT SLEEP\((\d)\)\)x\)=1-- -$", q.get("uid", [""])[0])
         if m:
             time.sleep(6 if MODE == "slow" else int(m.group(1)))
         self._send(200, '"First Name","Last Name","ID"\n', "text/comma-separated-values")
