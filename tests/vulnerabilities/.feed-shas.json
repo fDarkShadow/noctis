@@ -14052,7 +14052,7 @@
   "wordpress-wp-banners-lite/wp-banners-lite-show-cid-xss.yaml": "bc76ad69a824d18850cedad34e905c4e8d340b32e04539af489d79c9f7b4b886",
   "wordpress-wp-base-booking/CVE-2026-39587.yaml": "e59d9cba25dc29d06946d58cef2b474b115d05bb48160d67e94d42b2fdbde242",
   "wordpress-wp-base-booking/CVE-2026-61962.yaml": "1cc76c0711f5800e75ab970815c65c248ff11a2b9eefc9aa7ffe75d880de6d06",
-  "wordpress-wp-booking-calendar/CVE-2025-14383.yaml": "4ac21f68a7bc3eba8e0c6bd5c815cc9b935cc55b650f684e119e04047331bbc1",
+  "wordpress-wp-booking-calendar/CVE-2025-14383.yaml": "e5440dd0f4331011f90bac1836bc65f83f179e330e3860454ab1b5f02f993559",
   "wordpress-wp-booking-system/CVE-2019-12239.yaml": "810f67c1dc48b4b7279196e1ef4bc1a1a844a9fe069b439866fc342a04f22ca7",
   "wordpress-wp-businessdirectory/CVE-2025-24759.yaml": "0bef8cf1585ddae993ae86a8c4ca6e81d95c2aa1acb245d5c3d1f2a646761046",
   "wordpress-wp-businessdirectory/CVE-2026-6070.yaml": "bbfd142526966d927f40886743d65ca81b6bb0076d8ba599e47509606e3cf415",
