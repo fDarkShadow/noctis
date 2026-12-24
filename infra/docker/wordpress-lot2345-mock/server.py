@@ -7,6 +7,7 @@ WPT_VARIANT: themes: "" | other (another theme) | homonym (same name, another ve
              plugin: "" (readme) | asset (no readme) | libs (only bundled libraries) | other (nothing)
                      stale (old readme, newer plugin asset)
 WPT_PREFIX:  WordPress sub-directory, e.g. /wordpress
+WPT_SLUG:    theme folder when it differs from the default one
 """
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -28,6 +29,7 @@ PREFIX = os.environ.get("WPT_PREFIX", "")
 def pages():
     if PRODUCT in THEMES:
         folder, name, author, last, nxt = THEMES[PRODUCT]
+        folder = os.environ.get("WPT_SLUG", folder)
         if VARIANT == "other":
             name = "Twenty Twenty-Four"
         if VARIANT == "homonym":
