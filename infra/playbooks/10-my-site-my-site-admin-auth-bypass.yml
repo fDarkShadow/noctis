@@ -1,0 +1,10 @@
+---
+- name: "my-site administration access control bypass"
+  hosts: my_site_admin_auth_bypass
+  gather_facts: false
+  vars:
+    cve_id: "CVE-2024-53495"
+    expected_cves: ["CVE-2024-53495", "CVE-2024-57152"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/my-site/my-site-admin-auth-bypass.yaml"
+  roles:
+    - common_docker
