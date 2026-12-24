@@ -5015,6 +5015,7 @@ group "default" {
     "weaver-doc-list-mock",
     "weaver-ebridge-mock",
     "weaver-ecology-50997-mock",
+    "weaver-ecology-getdata-mock",
     "weaver-ecology-mock",
     "weaver-ecology-signature-mock",
     "weaver-ecology-xmlrpc-mock",
@@ -5122,6 +5123,7 @@ group "default" {
     "wegia-mock",
     "weidmueller-ie-sw-mock",
     "weidmueller-router-mock",
+    "weiphp-mock",
     "wekan-mock",
     "weknora-mock",
     "welotec-egos-mock",
@@ -5320,6 +5322,7 @@ group "default" {
     "wordpress-ebook-store-upload-mock",
     "wordpress-ecab-taxi-mock",
     "wordpress-event-tickets-2026-mock",
+    "wordpress-eventin-3419-mock",
     "wordpress-events-manager-12987-mock",
     "wordpress-everest-forms-mock",
     "wordpress-everest-forms-pro-mock",
@@ -50776,6 +50779,15 @@ target "weaver-ecology-50997-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "weaver-ecology-getdata-mock" {
+  name       = "weaver-ecology-getdata-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/weaver-ecology-getdata-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/weaver-ecology-getdata-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "weaver-ecology-mock" {
   name       = "weaver-ecology-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -51733,6 +51745,15 @@ target "weidmueller-router-mock" {
   context    = "../docker/weidmueller-router-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/weidmueller-router-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "weiphp-mock" {
+  name       = "weiphp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/weiphp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/weiphp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -53513,6 +53534,15 @@ target "wordpress-event-tickets-2026-mock" {
   context    = "../docker/wordpress-event-tickets-2026-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-event-tickets-2026-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-eventin-3419-mock" {
+  name       = "wordpress-eventin-3419-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-eventin-3419-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-eventin-3419-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
