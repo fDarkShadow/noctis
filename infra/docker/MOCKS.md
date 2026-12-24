@@ -11284,6 +11284,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-cyr3lat/CVE-2022-4290
 - wordpress-data-tables-generator-by-supsystic/CVE-2020-12075
 - wordpress-data-tables-generator-by-supsystic/CVE-2020-12076
+- wordpress-delete-comments-by-status/CVE-2025-25130
 - wordpress-devkit-pro/CVE-2026-14378
 - wordpress-doccure-core/CVE-2025-8900
 - wordpress-doccure-core/CVE-2025-9113
@@ -11642,6 +11643,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-mw-wp-form/CVE-2026-5436
 - wordpress-mxchat/CVE-2026-110662
 - wordpress-my-calendar/CVE-2019-15713
+- wordpress-news-magazine-x-theme/CVE-2025-24766
 - wordpress-newsletter-subscription-form/CVE-2026-41555
 - wordpress-newsletter/CVE-2020-35933
 - wordpress-newsletter/CVE-2022-1756
@@ -12147,6 +12149,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-cerber/CVE-2022-2939
 - wordpress-wp-cerber/CVE-2022-4417
 - wordpress-wp-cerber/CVE-2022-4712
+- wordpress-wp-cloud/CVE-2025-23819
 - wordpress-wp-content-copy-protector/CVE-2021-24188
 - wordpress-wp-content-copy-protector/CVE-2022-23983
 - wordpress-wp-content-copy-protector/CVE-2023-36678
@@ -24505,6 +24508,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wedgeos-ssgimages-mock
 - wedgeos/wedgeos-ssgimages-name-traversal
 
+## weedles-theme-mock
+- wordpress-indoor-plants-theme/CVE-2025-69066
+- wordpress-petsland-theme/CVE-2025-69064
+- wordpress-snowmountain-theme/CVE-2025-69065
+- wordpress-tails-theme/CVE-2025-69067
+- wordpress-weedles-theme/CVE-2025-69062
+
 ## wegia-control-mock
 - wegia/CVE-2025-30361
 
@@ -25909,6 +25919,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-payu-india-2025-mock
 - wordpress-payu-india/CVE-2025-31022
 
+## wordpress-pdfgen-elementor-mock
+- wordpress-pdf-generator-elementor/CVE-2025-24569
+
 ## wordpress-performancestats-mock
 - wordpress-mywebtonet-performancestats/CVE-2025-22526
 
@@ -26135,6 +26148,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-tagninja-mock
 - wordpress-tagninja/wordpress-tagninja-profile-xss
+
+## wordpress-team-118group-mock
+- wordpress-team-118group-agent/CVE-2025-23512
 
 ## wordpress-theme-my-login-mock
 - wordpress-theme-my-login/CVE-2026-89079
