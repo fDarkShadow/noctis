@@ -18,9 +18,9 @@ def vpro(query):
         cmd = pw.split(";", 1)[1]
         m = re.search(r"Start-Sleep -s (\d+)", cmd)
         if m:
-            time.sleep(min(int(m.group(1)), 10))
+            time.sleep(min(int(m.group(1)), 15))
         m = re.search(r"DownloadString\('([^']+)'\)", cmd)
-        if m:
+        if m and not os.environ.get("URVE_NO_EGRESS"):
             try:
                 urllib.request.urlopen(m.group(1), timeout=5).read()
             except OSError:
