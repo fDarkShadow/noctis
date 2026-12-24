@@ -3,10 +3,12 @@
 
 PROFITORI_MODE:
   vuln        2.1.1.3, route answers anonymous getNucleus (pretty permalinks)
+  vuln_tag10  2.1.1.2, whose readme Stable tag is 1.0 like most releases
+  first       2.0.6.0 (tag 1.0): affected, but getNucleus would be a save, so a POST is a failure
   vuln_plain  same, only reachable through ?rest_route=
   no_route    2.1.1.3 readme present, REST route unavailable (version finding)
   patched     hypothetical fixed release 2.1.2.0, route refuses anonymous callers
-  old         2.0.5.2, before the affected range, no route
+  old         2.0.5.2 (tag 1.0), before the affected range
   other       WordPress without the plugin
 """
 import json
@@ -17,13 +19,19 @@ from urllib.parse import parse_qs, urlsplit
 from mocklib import serve
 
 MODE = os.environ.get("PROFITORI_MODE", "patched")
-VERSION = {"patched": "2.1.2.0", "old": "2.0.5.2"}.get(MODE, "2.1.1.3")
+VERSION = {"patched": "2.1.2.0", "old": "2.0.5.2", "first": "2.0.6.0", "vuln_tag10": "2.1.1.2"}.get(MODE, "2.1.1.3")
+STABLE = "1.0" if MODE in ("old", "first", "vuln_tag10") else VERSION
 README = f"""=== The E-Commerce ERP: Purchasing, Inventory, Fulfillment ===
 Contributors: profitori
 Tags: ERP, stock control
-Stable tag: {VERSION}
+Stable tag: {STABLE}
 
 Profitori extends WooCommerce.
+
+== Changelog ==
+
+= {VERSION} =
+* Release
 """
 
 
