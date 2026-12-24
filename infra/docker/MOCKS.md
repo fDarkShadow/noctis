@@ -24871,6 +24871,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-directory-kit/CVE-2025-13089
 - wordpress-wpforo/CVE-2025-13126
 
+## wordpress-lot2203-mock
+- wordpress-cbx-poll/CVE-2025-31612
+- wordpress-pimp-theme/CVE-2025-31398
+- wordpress-pressgrid-theme/CVE-2025-31429
+- wordpress-the-business-theme/CVE-2025-31430
+- wordpress-umberto-theme/CVE-2025-31423
+
 ## wordpress-lot229-2026-mock
 - wordpress-buddypress-xprofile-image-field/CVE-2026-120518
 - wordpress-easy-digital-downloads/CVE-2026-120538
