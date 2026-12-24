@@ -2843,6 +2843,7 @@ group "default" {
     "moosocial-store-mock",
     "moosocial-tags-view-xss-mock",
     "motion-webcontrol-xss-mock",
+    "movabletype-login-mock",
     "movabletype-mock",
     "movabletype-wizard-mock",
     "moveit-mock",
@@ -4212,6 +4213,7 @@ group "default" {
     "slp-udp-detect-mock",
     "smallftpd-mock",
     "smanga-mock",
+    "smart-gateways-meter-mock",
     "smart-php-poll-auth-bypass-mock",
     "smartermail-24423-mock",
     "smartermail-52691-mock",
@@ -31198,6 +31200,15 @@ target "motion-webcontrol-xss-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "movabletype-login-mock" {
+  name       = "movabletype-login-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/movabletype-login-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/movabletype-login-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "movabletype-mock" {
   name       = "movabletype-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -43414,6 +43425,15 @@ target "smanga-mock" {
   context    = "../docker/smanga-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/smanga-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "smart-gateways-meter-mock" {
+  name       = "smart-gateways-meter-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/smart-gateways-meter-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/smart-gateways-meter-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
