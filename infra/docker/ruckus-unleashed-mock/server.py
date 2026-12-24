@@ -19,6 +19,13 @@ VULN_MODE = MODE == "vuln"
 LOGIN_PAGE = ("<html><head><title>Unleashed Login</title></head><body>Ruckus Unleashed "
               "200.7.10.202.121 <form action=\"/admin/login.jsp\"></form></body></html>")
 REV = "17"
+# /upnp.jsp device description, served only when RUCKUS_UPNP_VERSION is set.
+UPNP_VERSION = os.environ.get("RUCKUS_UPNP_VERSION", "")
+UPNP = ('<?xml version="1.0"?>\n<root xmlns="urn:schemas-upnp-org:device-1-0"><device>'
+        '<manufacturer>%s</manufacturer><modelDescription>%s</modelDescription>'
+        '<modelName>R510</modelName><modelNumber>%s</modelNumber></device></root>\n') % (
+            os.environ.get("RUCKUS_UPNP_MANUFACTURER", "Ruckus Wireless"),
+            os.environ.get("RUCKUS_UPNP_DESCRIPTION", "Ruckus Wireless Unleashed"), UPNP_VERSION)
 CACHE = "/user/wps_tool_cache/var/run/"
 
 
@@ -55,7 +62,9 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         path = self.path.split("?", 1)[0]
-        if VULN_MODE and path == CACHE + "rpmkey.rev":
+        if UPNP_VERSION and path == "/upnp.jsp":
+            self._send(200, UPNP, "text/xml")
+        elif VULN_MODE and path == CACHE + "rpmkey.rev":
             self._send(200, REV + "\n", "text/plain")
         elif VULN_MODE and path == CACHE + "rpmkey" + REV:
             self._send(200, RPMKEY, "application/octet-stream")
