@@ -637,6 +637,7 @@ group "default" {
     "chatwiki-mock",
     "chatwoot-mock",
     "checkcle-112292-mock",
+    "checkout-mestres-32695-mock",
     "checkpoint-cpm-mock",
     "checkpoint-cpmi-mock",
     "checkpoint-fw1-detect-mock",
@@ -1753,6 +1754,7 @@ group "default" {
     "grafana-mock",
     "grand-media-mock",
     "grandnews-theme-mock",
+    "grandrestaurant-theme-mock",
     "grandstream-gxp-2329-mock",
     "grandstream-gxp-http-detect-mock",
     "grandstream-gxp-mock",
@@ -3914,6 +3916,7 @@ group "default" {
     "progauge-maglink-mock",
     "progea-movicon-mock",
     "projectbutler-mock",
+    "projectopia-mock",
     "projectsend-4854-mock",
     "projectsend-detect-mock",
     "projectsend-mock",
@@ -5823,6 +5826,7 @@ group "default" {
     "wp-zingiri-initinc-mock",
     "wpad-mock",
     "wpadverts-11801-mock",
+    "wpbookingly-mock",
     "wpcasa-wp-mock",
     "wpcom-member-mock",
     "wpdatatables-49080-mock",
@@ -11735,6 +11739,15 @@ target "checkcle-112292-mock" {
   context    = "../docker/checkcle-112292-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/checkcle-112292-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "checkout-mestres-32695-mock" {
+  name       = "checkout-mestres-32695-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/checkout-mestres-32695-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/checkout-mestres-32695-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -21718,6 +21731,15 @@ target "grandnews-theme-mock" {
   context    = "../docker/grandnews-theme-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/grandnews-theme-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "grandrestaurant-theme-mock" {
+  name       = "grandrestaurant-theme-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/grandrestaurant-theme-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/grandrestaurant-theme-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -41036,6 +41058,15 @@ target "projectbutler-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "projectopia-mock" {
+  name       = "projectopia-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/projectopia-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/projectopia-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "projectsend-4854-mock" {
   name       = "projectsend-4854-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -58133,6 +58164,15 @@ target "wpadverts-11801-mock" {
   context    = "../docker/wpadverts-11801-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wpadverts-11801-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wpbookingly-mock" {
+  name       = "wpbookingly-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wpbookingly-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wpbookingly-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
