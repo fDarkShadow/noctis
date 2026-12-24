@@ -575,6 +575,7 @@ group "default" {
     "cart-engine-mock",
     "cart32-mock",
     "cartweaver-adminhelp-lfi-mock",
+    "case-theme-user-mock",
     "cassandra-mock",
     "cassandra-thrift-mock",
     "cassandra-web-mock",
@@ -606,6 +607,7 @@ group "default" {
     "chamilo-pens-mock",
     "chamilo-tags-sqli-mock",
     "chanjet-crm-mock",
+    "chaos-mesh-mock",
     "chapterone-40731-mock",
     "chargen-0639-mock",
     "charx-mock",
@@ -1521,6 +1523,7 @@ group "default" {
     "freenac-mock",
     "freenas-mock",
     "freepbx-amp-conf-mock",
+    "freepbx-endpoint-sqli-mock",
     "freepbx-hotelwakeup-mock",
     "freepbx-mock",
     "freepbx-music-upload-mock",
@@ -10909,6 +10912,15 @@ target "cartweaver-adminhelp-lfi-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "case-theme-user-mock" {
+  name       = "case-theme-user-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/case-theme-user-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/case-theme-user-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "cassandra-mock" {
   name       = "cassandra-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -11182,6 +11194,15 @@ target "chanjet-crm-mock" {
   context    = "../docker/chanjet-crm-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/chanjet-crm-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "chaos-mesh-mock" {
+  name       = "chaos-mesh-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/chaos-mesh-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/chaos-mesh-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -19363,6 +19384,15 @@ target "freepbx-amp-conf-mock" {
   context    = "../docker/freepbx-amp-conf-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/freepbx-amp-conf-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "freepbx-endpoint-sqli-mock" {
+  name       = "freepbx-endpoint-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/freepbx-endpoint-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/freepbx-endpoint-sqli-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
