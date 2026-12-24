@@ -38,7 +38,8 @@ class Handler(BaseHTTPRequestHandler):
         elif MODE == "public":
             self._send(200, records, headers=items)
         elif parts[1] == "Submission" and VULN and (MODE != "adminonly" or parts[0] == "admin"):
-            self._send(200, records, headers=items)
+            # several records: Form.io answers 206 when the limit cuts the list
+            self._send(206 if MODE == "adminonly" else 200, records, headers=items)
         else:
             self._send(401, "Unauthorized", "text/plain")
 

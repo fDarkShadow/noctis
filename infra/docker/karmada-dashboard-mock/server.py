@@ -25,7 +25,7 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
     def do_GET(self):
-        if self.path != "/api/v1/namespace":
+        if self.path.split("?")[0] != "/api/v1/namespace":
             self._send(404, "404 page not found", "text/plain")
         elif MODE == "other":
             self._send(200, '{"listMeta":{"totalItems":1},"namespaces":[{"objectMeta":{"name":"default"},"phase":"Active"}]}')

@@ -16,7 +16,8 @@ class Handler(socketserver.BaseRequestHandler):
         elif VULN:
             self.request.sendall((
                 "(Info)15:53:07.433: TraceSettings.TcpTracing (Port: 4502): "
-                "Add new Client to Traceoutput: %s\r\n" % peer).encode())
+                "Add new Client to Traceoutput: %s\r\n"
+                "(Verbose)15:53:08.001: MockReader: Used record: CardID: 0000000000\r\n" % peer).encode())
         # fixed firmware: the connection is closed without a byte of trace
         time.sleep(1)
 
