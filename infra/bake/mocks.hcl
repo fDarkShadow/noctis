@@ -1396,6 +1396,7 @@ group "default" {
     "ethpress-19125-mock",
     "eticket-mock",
     "etiko-cms-mock",
+    "etimetracklite-mock",
     "etomite-mock",
     "etouch-samepage-mock",
     "eurolab-elts-mock",
@@ -18569,6 +18570,15 @@ target "etiko-cms-mock" {
   context    = "../docker/etiko-cms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/etiko-cms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "etimetracklite-mock" {
+  name       = "etimetracklite-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/etimetracklite-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/etimetracklite-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
