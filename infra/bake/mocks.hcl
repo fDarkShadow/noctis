@@ -380,6 +380,7 @@ group "default" {
     "bacnet-device-mock",
     "baconmap-mock",
     "bacula-web-mock",
+    "baggage-freight-mock",
     "balero-cms-mock",
     "bamboo-5229-mock",
     "banner-ftp-mock",
@@ -615,6 +616,7 @@ group "default" {
     "cheops-ng-mock",
     "cherokee-3902-mock",
     "cherokee-40831-mock",
+    "cherryframework-mock",
     "chillycms-mock",
     "chipmunk-board-mock",
     "chipmunk-guestbook-mock",
@@ -1658,6 +1660,7 @@ group "default" {
     "greenbone-omp-mock",
     "greenstone-users-gdb-mock",
     "greymatter-2816-mock",
+    "groupoffice-mock",
     "groupwise-admin-console-detect-mock",
     "gscripts-dns-tools-mock",
     "guardian-34113-mock",
@@ -2650,6 +2653,7 @@ group "default" {
     "meteocontrol-weblog-mock",
     "metersphere-plugin-mock",
     "metinfo-mock",
+    "metinfo-thumb-mock",
     "metis-wic-mock",
     "metz-ewio2-mock",
     "micollab-mock",
@@ -4600,6 +4604,7 @@ group "default" {
     "uebimiau-install-stage-lfi-mock",
     "uebimiau-mock",
     "uebimiau-session-listing-mock",
+    "ueditor-mock",
     "uhttp-traversal-mock",
     "ultimate-member-93428-mock",
     "ultra-protect-mock",
@@ -9019,6 +9024,15 @@ target "bacula-web-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "baggage-freight-mock" {
+  name       = "baggage-freight-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/baggage-freight-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/baggage-freight-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "balero-cms-mock" {
   name       = "balero-cms-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -11117,6 +11131,15 @@ target "cherokee-40831-mock" {
   context    = "../docker/cherokee-40831-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cherokee-40831-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cherryframework-mock" {
+  name       = "cherryframework-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cherryframework-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cherryframework-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -20450,6 +20473,15 @@ target "greymatter-2816-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "groupoffice-mock" {
+  name       = "groupoffice-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/groupoffice-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/groupoffice-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "groupwise-admin-console-detect-mock" {
   name       = "groupwise-admin-console-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -29311,6 +29343,15 @@ target "metinfo-mock" {
   context    = "../docker/metinfo-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/metinfo-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "metinfo-thumb-mock" {
+  name       = "metinfo-thumb-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/metinfo-thumb-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/metinfo-thumb-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -46728,6 +46769,15 @@ target "uebimiau-session-listing-mock" {
   context    = "../docker/uebimiau-session-listing-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/uebimiau-session-listing-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ueditor-mock" {
+  name       = "ueditor-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ueditor-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ueditor-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
