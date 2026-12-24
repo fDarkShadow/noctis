@@ -1,13 +1,10 @@
 {
-<<<<<<< HEAD
   "wordpress-1003-mortgage-application/CVE-2025-22592.yaml": "f083ddd7b4b844fa2f080acc1e0f86e2ab9feaea71418e4ce034c56e584b5df5",
   "wordpress-atarim-visual-collaboration/CVE-2025-22657.yaml": "88a8d929970ce1a9217ed7db91855ade0e3e20ae67230380f267aeeab91abea7",
   "wordpress-attractive-donations-system/CVE-2025-22715.yaml": "342e9a789bdd77af6aab35b8d2c5babd84d70e280989b43c26ac2d8fa2614fcc",
-=======
   "adforest/CVE-2025-67946.yaml": "8ccee6a1e4d0d22a61eb13f0d912ae03d46e966247fca31e0c999fd4f84f4fc6",
   "wordpress-besa-theme/CVE-2025-67981.yaml": "da2a59cdb9ca78464b1930ba89e77306bb5a624955806ec15141df6cc1074aa3",
   "wordpress-booking-activities/CVE-2025-67953.yaml": "8390ed9e3897cf91e4f1554fc359f75c78080d5732d4788ee58667d63ac7d37b",
->>>>>>> origin/main
   "wordpress-chinchilla-theme/CVE-2025-60042.yaml": "64decb0fec87fd82e41941611cc2c019859988ee6f40b9f655bd0ad192a4b826",
   "wordpress-critique-theme/CVE-2025-58923.yaml": "cade29c2c3bf83d125402107eeb7bda608bedd9cff5e5dd8e7e7698e49ffa5d9",
   "wordpress-eximious-magazine-theme/CVE-2025-53248.yaml": "e2c8e6a249e0b6d3bed8ed89548c141963937847d3fb26fe529281cdbd17bcaf",
@@ -37,11 +34,8 @@
   "wordpress-playful-theme/CVE-2025-58890.yaml": "082d2db6e2cb1cbf372269d967efa98f397708bf1c3e5e147e66389e08a90ebc",
   "wordpress-soleil-theme/CVE-2025-60049.yaml": "97020680c9d8c52a3eb15a37de9588444f4d3b5455a3b14beb37b5bf65481540",
   "wordpress-spock-theme/CVE-2025-58949.yaml": "07e797bd5ca7eee00c5be0bc902e1ae09c5281adbca1a54c7d626cd84bca7675",
-<<<<<<< HEAD
   "wordpress-store-locator/CVE-2025-23422.yaml": "7a66e6538b14c6117570c8b31b557ffa5c036a54bfb8d340b980ebd3cf6de32f",
-=======
   "wordpress-takeout-theme/CVE-2025-58901.yaml": "07a90c17db370e7fa8cf08b1d82f247ee0d61af539af554192a67832484862b0",
->>>>>>> origin/main
   "wordpress-theflash-theme/CVE-2025-58888.yaml": "a047b65176a563e85b586f3d476ec1a726cc62075be57c4776007a69b27bcc82",
   "wordpress-pathfinder-theme/CVE-2025-58885.yaml": "e6866d5a4989dfbd1b92bfba616765a5eed13c7bb1aed8089cef4f100443d3a1",
   "wordpress-festy-theme/CVE-2025-58879.yaml": "6eeb4af891beeed7d4656ec064ebb184e53513d0975a9f2290d1f0b2cb3c9510",
