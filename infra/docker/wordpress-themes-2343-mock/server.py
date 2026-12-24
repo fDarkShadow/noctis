@@ -25,7 +25,7 @@ VARIANT = os.environ.get("WPT_VARIANT", "")
 if VARIANT == "other":
     NAME = "Twenty Twenty-Four"
 elif VARIANT == "child":
-    NAME = NAME + " Child"
+    NAME = NAME + " - Child Theme"
 PATH = "%s/wp-content/themes/%s/style.css" % (os.environ.get("WPT_PREFIX", ""), SLUG)
 CSS = "/*\r\n  Theme Name: %s\r\n  Version: %s\r\n*/\r\n" % (NAME, VERSION)
 
