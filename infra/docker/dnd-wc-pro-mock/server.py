@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Mock of Drag and Drop Multiple File Upload (Pro) for WooCommerce (CVE-2025-5746).
+"""Mock of Drag and Drop Multiple File Upload (Pro) for WooCommerce (CVE-2025-5746, CVE-2025-49885).
 
 DNDPRO_MODE  "vuln" readme 1.7.1, "patched" readme 1.7.2, "bundle" readme 5.0.5, "bundlefixed" readme 5.0.7,
+             "v506" readme 5.0.6,
              "assets" no readme but plugin assets at 5.0.3, "libs" no readme, only bundled libraries at old versions,
              "mixed" no readme and plugin assets that disagree (1.1.0 and 1.7.3), "other" no such plugin
 """
@@ -12,7 +13,7 @@ from mocklib import serve
 
 MODE = os.environ.get("DNDPRO_MODE", "patched")
 BASE = "/wp-content/plugins/drag-and-drop-file-uploads-wc-pro/"
-README = {"vuln": "1.7.1", "patched": "1.7.2", "bundle": "5.0.5", "bundlefixed": "5.0.7"}
+README = {"vuln": "1.7.1", "patched": "1.7.2", "bundle": "5.0.5", "bundlefixed": "5.0.7", "v506": "5.0.6"}
 
 
 def asset(path, ver):
