@@ -5291,6 +5291,7 @@ group "default" {
     "wordpress-easy-form-builder-mock",
     "wordpress-easy-post-submission-mock",
     "wordpress-ebook-download-mock",
+    "wordpress-ebook-store-upload-mock",
     "wordpress-ecab-taxi-mock",
     "wordpress-event-tickets-2026-mock",
     "wordpress-events-manager-12987-mock",
@@ -5422,6 +5423,7 @@ group "default" {
     "wordpress-ss-downloads-emailform-xss-mock",
     "wordpress-stageshow-mock",
     "wordpress-store-locator-plus-mock",
+    "wordpress-story-chief-mock",
     "wordpress-tableon-mock",
     "wordpress-tagninja-mock",
     "wordpress-theme-my-login-mock",
@@ -53223,6 +53225,15 @@ target "wordpress-ebook-download-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-ebook-store-upload-mock" {
+  name       = "wordpress-ebook-store-upload-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-ebook-store-upload-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-ebook-store-upload-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-ecab-taxi-mock" {
   name       = "wordpress-ecab-taxi-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -54399,6 +54410,15 @@ target "wordpress-store-locator-plus-mock" {
   context    = "../docker/wordpress-store-locator-plus-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-store-locator-plus-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-story-chief-mock" {
+  name       = "wordpress-story-chief-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-story-chief-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-story-chief-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

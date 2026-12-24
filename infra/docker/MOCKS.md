@@ -7679,6 +7679,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - urbango-membership/CVE-2025-3278
 - wordpress-abelle-theme/CVE-2025-69142
 - wordpress-advanced-posts-listing/CVE-2026-39796
+- wordpress-age-restriction/CVE-2025-7401
 - wordpress-agora-theme/CVE-2026-65578
 - wordpress-agricola-theme/CVE-2026-65579
 - wordpress-ai-engine/CVE-2026-110732
@@ -7710,6 +7711,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-dom-theme/CVE-2025-69146
 - wordpress-drag-and-drop-elementor/CVE-2026-124218
 - wordpress-drone-media-theme/CVE-2026-66482
+- wordpress-ebook-store/CVE-2025-7437
 - wordpress-echo-rss/CVE-2025-4391
 - wordpress-education-theme/CVE-2026-66483
 - wordpress-elementra-theme/CVE-2026-39529
@@ -7733,6 +7735,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-kelly-young-theme/CVE-2025-69141
 - wordpress-lighthouse-theme/CVE-2025-58902
 - wordpress-line-agency-theme/CVE-2025-69175
+- wordpress-loginpress-pro/CVE-2025-7444
 - wordpress-marcell/CVE-2026-62001
 - wordpress-meta-box-aio/CVE-2026-39761
 - wordpress-miniorange-otp-verification/CVE-2026-85984
@@ -7766,6 +7769,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-simple-user-registration/CVE-2025-4334
 - wordpress-spreadsheet-price-changer/CVE-2025-10656
 - wordpress-stifli-backup-tools/CVE-2026-97240
+- wordpress-story-chief/CVE-2025-7441
 - wordpress-taskbot/CVE-2026-39753
 - wordpress-tiger-theme/CVE-2025-13675
 - wordpress-tourfic-pro/CVE-2026-39774
@@ -24324,6 +24328,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-ebook-download-mock
 - wordpress-ebook-download/wordpress-ebook-download-filedownload-traversal
 
+## wordpress-ebook-store-upload-mock
+- wordpress-ebook-store/CVE-2025-7437-upload
+
 ## wordpress-ecab-taxi-mock
 - wordpress-ecab-taxi-booking-manager/CVE-2025-8898
 
@@ -24827,6 +24834,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-store-locator-plus-mock
 - wordpress/wordpress-store-locator-plus-downloadcsv-sqli
+
+## wordpress-story-chief-mock
+- wordpress-story-chief/CVE-2025-7441
 
 ## wordpress-tableon-mock
 - wordpress-tableon/CVE-2026-18881
