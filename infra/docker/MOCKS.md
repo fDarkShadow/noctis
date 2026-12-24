@@ -3051,6 +3051,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## codesys-mock
 - codesys/codesys-runtime-unauthenticated-shell
 
+## codesys-opcua-mock
+- codesys/CVE-2025-1468
+
 ## codethat-shoppingcart-mock
 - codethat-shoppingcart/codethat-shoppingcart-catalog-sqli-xss
 
@@ -12969,6 +12972,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## humax-hg100r-mock
 - humax/humax-hg100r-gatewaysettings-download
 
+## hummingbird-log-mock
+- wordpress-hummingbird-performance/CVE-2025-14437
+
 ## husky-116401-mock
 - wordpress-woocommerce-products-filter/CVE-2026-116401
 
@@ -13171,6 +13177,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## igallery-xss-mock
 - i-gallery/igallery-d-parameter-xss
+
+## igd-drive-mock
+- wordpress-integrate-google-drive/CVE-2025-12139
 
 ## igel-os-mock
 - igel-os/CVE-2025-34082
@@ -13506,6 +13515,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ipecs-nms-detect-mock
 - ipecs-nms/ipecs-nms-detect
+
+## iplocation-blocker-mock
+- wordpress-ip2location-country-blocker/CVE-2025-1361
 
 ## ipmi-mock
 - ipmi/ipmi-cipher-zero-auth-bypass
