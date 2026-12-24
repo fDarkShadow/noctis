@@ -4,7 +4,7 @@
   gather_facts: false
   vars:
     cve_id: "wp-omni-secure-files-upload-php-upload"
-    expected_cves: []
+    expected_cves: [CVE-2012-10064]
     feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wordpress/wp-omni-secure-files-upload-php-upload.yaml"
   roles:
     - common_docker
