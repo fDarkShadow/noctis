@@ -2,7 +2,7 @@
 """Flynax Bridge (CVE-2025-3603/3604/4179) and Frontend Login and Registration Blocks (CVE-2025-3605).
 
 FLYFLR_MODE: vuln, patched, or catchall (every request gets the vulnerable-looking reply).
-Replies copy what WordPress 6.8 with the real plugins answered.
+Replies copy what WordPress 6.8 with the real plugins answered; the 500 page is translated, as on a French site.
 """
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -12,7 +12,7 @@ from mocklib import serve
 
 MODE = os.environ.get("FLYFLR_MODE", "patched")
 INVALID_TOKEN = '{"errors":{"token-exchange-error":["Invalid WP token"]},"error_data":[]}'
-CRITICAL = '<div class="wp-die-message"><p>There has been a critical error on this website.</p></div>'
+CRITICAL = '<div class="wp-die-message"><p>Il y a eu une erreur critique sur ce site.</p></div>'
 
 
 class Handler(BaseHTTPRequestHandler):

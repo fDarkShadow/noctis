@@ -2829,7 +2829,7 @@
   "fritzbox/avm-fritzbox-web-detect.yaml": "2f75b18341cadbfb36db75bfa5bf7b610af0be4079842e2cd42d11a39f977465",
   "frontaccounting/frontaccounting-before-2-3rc3-xss.yaml": "cdca6fffa16aa2693607a0d6a6ef5ab7fdc2f71b9e7b43cd2c0d9587bf9b0676",
   "frontaccounting/frontaccounting-login-sqli.yaml": "1e1f34be395812ebb674385735a548d0628d7b7425afe534db89b1fe0f694b97",
-  "frontend-login-registration-blocks/CVE-2025-3605.yaml": "9b49b3cdf558faf5094794c9f5e6f71db106c6e0570c704f26e8fc92920e0652",
+  "frontend-login-registration-blocks/CVE-2025-3605.yaml": "f7420e2414acb5015b456bf1786e1c8c0a621e381fd1561d2999b4a7649d5fcb",
   "froxlor/CVE-2015-5959.yaml": "a81eafc4ee0b3d5dc07d3087e48fb9a7e69a0d91cff3c9c2671d76bccc747e91",
   "froxlor/CVE-2026-147652.yaml": "91bd44ecd115e150d887c2af7e2ea3db1718807dc010a18db4d23137a7803425",
   "ftplocate/flsearch-fsite-xss.yaml": "88d9dd16da2d16cddd203baf6b9fc143f73290d899074b4aad528da8a7b58029",
