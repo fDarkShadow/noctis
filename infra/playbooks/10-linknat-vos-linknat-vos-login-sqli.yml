@@ -4,7 +4,7 @@
   gather_facts: false
   vars:
     cve_id: "linknat-vos-login-sqli"
-    expected_cves: []
+    expected_cves: [CVE-2016-20096]
     feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/linknat-vos/linknat-vos-login-sqli.yaml"
   roles:
     - common_docker

@@ -4,7 +4,7 @@
   gather_facts: false
   vars:
     cve_id: "linksys-tmunblock-ttcp-rce"
-    expected_cves: []
+    expected_cves: [CVE-2025-34037]
     feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/linksys/linksys-tmunblock-ttcp-rce.yaml"
   roles:
     - common_docker
