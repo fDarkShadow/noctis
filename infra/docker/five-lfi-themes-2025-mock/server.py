@@ -16,7 +16,7 @@ THEMES = {
     "north": ("north-wp", "North", "fuelthemes", "5.7.5", "5.7.6"),
     "werkstatt": ("werkstatt", "Werkstatt", "fuelthemes", "4.8.2", "4.8.3"),
     "peakshops": ("peakshops", "PeakShops", "fuelthemes", "1.5.8", "1.5.9"),
-    "molla": ("molla", "Molla", "don-themes", "1.5.16", "1.5.17"),
+    "molla": ("molla", "Molla", "D-Themes", "1.5.16", "1.5.17"),
 }
 PRODUCT = os.environ.get("WPT_PRODUCT", "remons")
 SLUG, NAME, VENDOR, LAST, NEXT = THEMES[PRODUCT]
