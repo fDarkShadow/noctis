@@ -1934,6 +1934,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-salon-booking/CVE-2026-42666
 - wordpress-simply-schedule-appointments/CVE-2026-42384
 
+## booklore-media-mock
+- booklore/CVE-2025-62614
+
 ## bookreview-mock
 - bookreview/CVE-2005-1782
 
@@ -4396,6 +4399,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dorg-results-mock
 - dorg/dorg-results-q-xss
 
+## dormakaba-trace-mock
+- dormakaba-access-manager/CVE-2025-59098
+
 ## dotclear-3781-mock
 - dotclear/CVE-2014-3781
 
@@ -5417,6 +5423,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## formie-mock
 - formie/CVE-2026-52889
+
+## formio-path-case-mock
+- formio/CVE-2025-67718
 
 ## formmail-mock
 - formmail/CVE-2009-1776
@@ -13653,6 +13662,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## kanboard-default-credentials-mock
 - kanboard/default-credentials
+
+## karmada-dashboard-mock
+- karmada-dashboard/CVE-2025-62714
 
 ## kaseya-install-page-mock
 - kaseya-vsa/install-page-info-disclosure
@@ -22472,6 +22484,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## trac-tracd-mock
 - trac/trac-tracd-ticket-validation-bypass
+
+## traccar-override-mock
+- traccar/CVE-2025-61666
 
 ## traefik-119572-mock
 - traefik/CVE-2026-119572
