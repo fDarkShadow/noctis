@@ -5847,7 +5847,6 @@ group "default" {
     "wp-lot2279-mock",
     "wp-lot2286-mock",
     "wp-lot2288-theme-mock",
-    "wp-lot2303-mock",
     "wp-lot239-2026-mock",
     "wp-lot248-mock",
     "wp-lot250-mock",
@@ -6157,6 +6156,7 @@ group "default" {
     "zeuscms-mock",
     "zikula-6168-mock",
     "zikula-mock",
+    "zikzag-uxper-lfi-mock",
     "zimaos-mock",
     "zimbra-7091-mock",
     "zimbra-9621-mock",
@@ -58504,15 +58504,6 @@ target "wp-lot2288-theme-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
-target "wp-lot2303-mock" {
-  name       = "wp-lot2303-mock-${variant}"
-  matrix     = { variant = ["vuln", "patched"] }
-  context    = "../docker/wp-lot2303-mock"
-  dockerfile = "Dockerfile.${variant}"
-  tags       = ["noctis/wp-lot2303-mock:${variant}"]
-  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
-}
-
 target "wp-lot239-2026-mock" {
   name       = "wp-lot239-2026-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -61284,6 +61275,15 @@ target "zikula-mock" {
   context    = "../docker/zikula-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/zikula-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "zikzag-uxper-lfi-mock" {
+  name       = "zikzag-uxper-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/zikzag-uxper-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/zikzag-uxper-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
