@@ -76,7 +76,8 @@ class Handler(BaseHTTPRequestHandler):
                 if cond:
                     ids = sorted(ids, reverse=cond.group(1) != cond.group(2))
             links = "".join(f'<a href="/designs/{i}/"><img/></a><a href="/designs/{i}/">{i}</a>' for i in ids)
-            return self._send(200, f'<div class="mystyle-design-profile-index-wrapper">{links}</div>')
+            return self._send(200, f'<nav><a href="/designs/55">Featured</a></nav>'
+                                   f'<div class="mystyle-design-profile-index-wrapper">{links}</div>')
         self._send(404, "Not found")
 
     def do_POST(self):
@@ -91,7 +92,12 @@ class Handler(BaseHTTPRequestHandler):
                 and parse_qs(url.query).get("_wpnonce") == ["abcdef0123"] and form.get("field", "").startswith("noctis_"):
             if MODE == "vuln":
                 pause(form.get("id", ""))
-            return self._send(200, "<p>Field has been stored</p>")
+            # the plugin ends in wp_redirect() to the configured site address, unreachable from here
+            self.send_response(302)
+            self.send_header("Location", "http://wordpress.invalid/wp-admin/admin.php?page=majesticsupport_fieldordering")
+            self.send_header("Content-Length", "0")
+            self.end_headers()
+            return
         if PRODUCT == "multicrypto" and parse_qs(url.query).get("wc-api") == ["mccp_check"] \
                 and self.headers.get("X-Requested-With") == "XMLHttpRequest":
             m = re.search(r"UNION SELECT .*FROM DUAL WHERE (\d)=(\d)-- -", raw)
