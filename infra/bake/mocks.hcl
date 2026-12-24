@@ -1437,6 +1437,7 @@ group "default" {
     "flexwatch-mock",
     "flir-brickstream-mock",
     "flir-camera-mock",
+    "flir-stream-mock",
     "floci-mock",
     "flowise-lot638-mock",
     "flussonic-traversal-lfi-mock",
@@ -2017,6 +2018,7 @@ group "default" {
     "java-jmx-mock",
     "java-rmi-detect-mock",
     "java-rmi-mock",
+    "javo-spot-mock",
     "jaws-1800-mock",
     "jaws-2179-mock",
     "jaws-mock",
@@ -2113,6 +2115,7 @@ group "default" {
     "joomla-estateagent-mock",
     "joomla-event-booking-mock",
     "joomla-events-booking-pro-xss-mock",
+    "joomla-extrasearch-jcart-mock",
     "joomla-filter-order-mock",
     "joomla-foto-mock",
     "joomla-gallery-wd-theme-id-sqli-mock",
@@ -3827,6 +3830,7 @@ group "default" {
     "resin-2440-mock",
     "resin-44138-mock",
     "resin-caucho-status-mock",
+    "resin-doc-inputfile-mock",
     "resin-doc-viewfile-mock",
     "responsive-filemanager-mock",
     "rest-api-log-mock",
@@ -18464,6 +18468,15 @@ target "flir-camera-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "flir-stream-mock" {
+  name       = "flir-stream-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/flir-stream-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/flir-stream-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "floci-mock" {
   name       = "floci-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -23643,6 +23656,15 @@ target "java-rmi-mock" {
   tags       = ["noctis/java-rmi-mock:${variant}"]
 }
 
+target "javo-spot-mock" {
+  name       = "javo-spot-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/javo-spot-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/javo-spot-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "jaws-1800-mock" {
   name       = "jaws-1800-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -24498,6 +24520,15 @@ target "joomla-events-booking-pro-xss-mock" {
   context    = "../docker/joomla-events-booking-pro-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/joomla-events-booking-pro-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "joomla-extrasearch-jcart-mock" {
+  name       = "joomla-extrasearch-jcart-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-extrasearch-jcart-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-extrasearch-jcart-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -39813,6 +39844,15 @@ target "resin-caucho-status-mock" {
   context    = "../docker/resin-caucho-status-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/resin-caucho-status-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "resin-doc-inputfile-mock" {
+  name       = "resin-doc-inputfile-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/resin-doc-inputfile-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/resin-doc-inputfile-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
