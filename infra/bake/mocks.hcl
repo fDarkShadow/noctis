@@ -4519,6 +4519,7 @@ group "default" {
     "spybot-identd-mock",
     "sql-ledger-mock",
     "sqlchat-mock",
+    "sqli-lot2249-wp-mock",
     "sqli-probe-2019-mock",
     "sqlitemanager-5105-mock",
     "sqlitemanager-mock",
@@ -5491,7 +5492,7 @@ group "default" {
     "wordpress-lot2210-mock",
     "wordpress-lot2222-mock",
     "wordpress-lot2230-mock",
-    "wordpress-lot2249-sqli-mock",
+    "wordpress-lot2241-mock",
     "wordpress-lot229-2026-mock",
     "wordpress-lot342-2026-mock",
     "wordpress-lot368-mock",
@@ -46501,6 +46502,15 @@ target "sqlchat-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "sqli-lot2249-wp-mock" {
+  name       = "sqli-lot2249-wp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sqli-lot2249-wp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sqli-lot2249-wp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "sqli-probe-2019-mock" {
   name       = "sqli-probe-2019-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -55214,12 +55224,12 @@ target "wordpress-lot2230-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
-target "wordpress-lot2249-sqli-mock" {
-  name       = "wordpress-lot2249-sqli-mock-${variant}"
+target "wordpress-lot2241-mock" {
+  name       = "wordpress-lot2241-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
-  context    = "../docker/wordpress-lot2249-sqli-mock"
+  context    = "../docker/wordpress-lot2241-mock"
   dockerfile = "Dockerfile.${variant}"
-  tags       = ["noctis/wordpress-lot2249-sqli-mock:${variant}"]
+  tags       = ["noctis/wordpress-lot2241-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

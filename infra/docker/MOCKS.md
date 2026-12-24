@@ -21929,6 +21929,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sqlchat-mock
 - sqlchat/CVE-2026-86123
 
+## sqli-lot2249-wp-mock
+- wordpress-easy-guide/CVE-2025-46460
+- wordpress-fable-extra/CVE-2025-46539
+- wordpress-facturante/CVE-2025-47599
+- wordpress-school-management/CVE-2025-47573
+- wordpress-ultimate-gift-card/CVE-2025-47569
+
 ## sqli-probe-2019-mock
 - bootstrapy/CVE-2019-25642
 - meeplace/CVE-2019-25638
@@ -25173,12 +25180,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-prestige-theme/CVE-2025-69329
 - wordpress-workreap-theme/CVE-2025-69101
 
-## wordpress-lot2249-sqli-mock
-- wordpress-easy-guide/CVE-2025-46460
-- wordpress-fable-extra/CVE-2025-46539
-- wordpress-facturante/CVE-2025-47599
-- wordpress-school-management/CVE-2025-47573
-- wordpress-ultimate-gift-card/CVE-2025-47569
+## wordpress-lot2241-mock
+- wordpress-bus-seat-reservation/CVE-2025-31397
+- wordpress-torod/CVE-2025-30936
+- wordpress-wbw-product-table-pro/CVE-2025-31059
+- wordpress-whatscart/CVE-2025-31056
+- wordpress-xv-random-quotes/CVE-2025-30971
 
 ## wordpress-lot229-2026-mock
 - wordpress-buddypress-xprofile-image-field/CVE-2026-120518
