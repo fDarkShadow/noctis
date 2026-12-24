@@ -11092,7 +11092,7 @@
   "virtualizor/CVE-2026-43642.yaml": "03934e0de22a132034eb3cef5a8d69fab0ed2c1aa844ccb4c2d6f25271f637de",
   "visual-synapse/CVE-2010-3743.yaml": "b9da8abe72c6c91cc3593e54df5f14de67699d6a35089249f93a24fde6616f63",
   "visualware-myconnection/CVE-2015-2043.yaml": "71d40a5c09b774f2e4fb17f497fbbd1f6820ae977cce06d225fd7dbc6939c74d",
-  "vite-plugin-rsc/CVE-2025-68155.yaml": "43e927c8e296cdf615452ded8dc508b2299cf85e7c33664e718c2edbe2d1410f",
+  "vite-plugin-rsc/CVE-2025-68155.yaml": "4bef404a01189136db9b7f21f6dfb9ab292f3b48498ddd437dcc33fac567574d",
   "vite/CVE-2026-140097.yaml": "512222a845ace252a1a56a4d896931e410bf5f64ded8a9e7863ef15df1d2f25e",
   "vitec-flamingo/CVE-2026-60121.yaml": "cb22ae7c84eb22f509e117f943610d7ad35a688f9f9faccd4ffcacff8da593cc",
   "vitec-flamingo/CVE-2026-61498.yaml": "4f4db7c96e8f9f6171434aa82292ff699c95ba719529e4c70cc98c2b43160f24",
