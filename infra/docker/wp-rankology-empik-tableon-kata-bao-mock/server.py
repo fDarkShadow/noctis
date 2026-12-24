@@ -5,6 +5,7 @@ WP2205_PRODUCT: rankology | empik | tableon | kata | bao
 WP2205_MODE: vuln | patched | unreachable (vulnerable readme, action not answered)
              | echo (reflects every POST body) | catchall (same answer for every request)
              | opml (Build App Online: the OPML document for any language)
+             | french (vulnerable TableOn on a French site: translated error page)
 """
 import json
 import os
@@ -27,7 +28,10 @@ PRODUCTS = {
     "bao": ("build-app-online", "README.txt", "Build App Online", "1.0.23", "1.0.24"),
 }
 
-CRITICAL = '<p>There has been a critical error on this website.</p>'
+LINK = '<a href="https://wordpress.org/documentation/article/faq-troubleshooting/">Learn more</a>'
+CRITICAL = f'<p>There has been a critical error on this website.</p><p>{LINK}</p>'
+CRITICAL_FR = ('<p>Il y a eu une erreur critique sur ce site.</p><p><a href="https://fr.wordpress.org/documentation/'
+               'article/faq-troubleshooting/">En savoir plus</a></p>')
 OPML = ('<?xml version="1.0"?>\n<opml version="1.0">\n\t<head>\n\t\t<title>Links for Lab</title>\n'
         '\t\t<dateCreated>Thu, 24 Dec 2026 10:11:44 GMT</dateCreated>\n\t</head>\n\t<body>\n</body>\n</opml>\n')
 STORE = '{"dotapp_settings":false,"dotapp_blocks":false,"dotapp_theme":false,"recentProducts":[],"stores":[]}'
@@ -91,8 +95,8 @@ class Handler(BaseHTTPRequestHandler):
         if form.get("action") != ["tableon_get_table_data"]:
             return self._send(400, "0")
         value = form.get("shortcode_args_set", [""])[0]
-        if MODE == "vuln" and value == 'O:8:"stdClass":0:{}':
-            return self._send(500, CRITICAL)
+        if MODE in ("vuln", "french") and value == 'O:8:"stdClass":0:{}':
+            return self._send(500, CRITICAL_FR if MODE == "french" else CRITICAL)
         self._send(200, '{"rows":[{"pid":1}],"count":1}')
 
     def _kata(self, raw):
