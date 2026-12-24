@@ -2240,6 +2240,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cart32-mock
 - cart32/CVE-2004-0675
 
+## cartheme-lot2287-mock
+- wordpress-fat-coming-soon/CVE-2025-32663
+- wordpress-motors/CVE-2025-32654
+- wordpress-real-estate-manager/CVE-2025-32668
+- wordpress-testimonial-slider-showcase-pro/CVE-2025-32656
+- wordpress-ultimate-bootstrap-elements/CVE-2025-32672
+
 ## cartweaver-adminhelp-lfi-mock
 - cartweaver/cartweaver-adminhelp-lfi
 
@@ -26627,13 +26634,6 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-krowd-theme/CVE-2025-32595
 - wordpress-wc-pickupp/CVE-2025-32587
 - wordpress-wpchurch/CVE-2025-32304
-
-## wp-lot2287-mock
-- wordpress-fat-coming-soon/CVE-2025-32663
-- wordpress-motors/CVE-2025-32654
-- wordpress-real-estate-manager/CVE-2025-32668
-- wordpress-testimonial-slider-showcase-pro/CVE-2025-32656
-- wordpress-ultimate-bootstrap-elements/CVE-2025-32672
 
 ## wp-lot239-2026-mock
 - wordpress-advance-guest-post/CVE-2026-118063
