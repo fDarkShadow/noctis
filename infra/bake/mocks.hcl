@@ -597,6 +597,7 @@ group "default" {
     "capella-mock",
     "capgo-mock",
     "capgo-rescind-mock",
+    "capturly-gracemag-mock",
     "care-everywhere-gateway-mock",
     "career-section-6271-mock",
     "carel-pcoweb-http-user-mock",
@@ -4822,6 +4823,7 @@ group "default" {
     "tikiwiki-4602-mock",
     "tikiwiki-flv-stream-mock",
     "timelive-filedownload-mock",
+    "timetics-wp-mock",
     "timthumb-mock",
     "tinacms-mock",
     "tine-jama-xss-mock",
@@ -11610,6 +11612,15 @@ target "capgo-rescind-mock" {
   context    = "../docker/capgo-rescind-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/capgo-rescind-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "capturly-gracemag-mock" {
+  name       = "capturly-gracemag-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/capturly-gracemag-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/capturly-gracemag-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -49370,6 +49381,15 @@ target "timelive-filedownload-mock" {
   context    = "../docker/timelive-filedownload-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/timelive-filedownload-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "timetics-wp-mock" {
+  name       = "timetics-wp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/timetics-wp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/timetics-wp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
