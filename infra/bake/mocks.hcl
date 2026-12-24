@@ -501,6 +501,7 @@ group "default" {
     "bonza-digital-cart-xss-mock",
     "booked-scheduler-from-xss-mock",
     "booking-2026-lot345-mock",
+    "booking-calendar-and-notification-mock",
     "booking-calendar-dates-sqli-mock",
     "booklore-media-mock",
     "bookreview-mock",
@@ -1699,6 +1700,7 @@ group "default" {
     "getsimple-53952-mock",
     "getsimple-6621-mock",
     "getsimple-user-xml-mock",
+    "gf-salesmate-add-on-mock",
     "gfi-archiver-mock",
     "gforge-mock",
     "ghostscripter-amazon-shop-xss-mock",
@@ -1846,6 +1848,7 @@ group "default" {
     "hisilicon-asic-traversal-mock",
     "hisilicon-encoder-mock",
     "hisilicon-telnet-mock",
+    "history-log-by-click5-mock",
     "hive-saml-mock",
     "hnap-detect-mock",
     "home-assistant-backup-mock",
@@ -4305,6 +4308,7 @@ group "default" {
     "shellshock-mock",
     "shibboleth-sp-mock",
     "shinobi-82448-mock",
+    "shopper-mock",
     "shopplus-mock",
     "shopzilla-search-xss-mock",
     "shttp-detect-mock",
@@ -10602,6 +10606,15 @@ target "booking-2026-lot345-mock" {
   context    = "../docker/booking-2026-lot345-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/booking-2026-lot345-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "booking-calendar-and-notification-mock" {
+  name       = "booking-calendar-and-notification-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/booking-calendar-and-notification-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/booking-calendar-and-notification-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -21322,6 +21335,15 @@ target "getsimple-user-xml-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "gf-salesmate-add-on-mock" {
+  name       = "gf-salesmate-add-on-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/gf-salesmate-add-on-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/gf-salesmate-add-on-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "gfi-archiver-mock" {
   name       = "gfi-archiver-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -22636,6 +22658,15 @@ target "hisilicon-telnet-mock" {
   context    = "../docker/hisilicon-telnet-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/hisilicon-telnet-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "history-log-by-click5-mock" {
+  name       = "history-log-by-click5-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/history-log-by-click5-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/history-log-by-click5-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -44602,6 +44633,15 @@ target "shinobi-82448-mock" {
   context    = "../docker/shinobi-82448-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/shinobi-82448-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "shopper-mock" {
+  name       = "shopper-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/shopper-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/shopper-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
