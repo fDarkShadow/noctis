@@ -6341,6 +6341,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## gollem-3447-mock
 - horde/CVE-2010-3447
 
+## golo-civi-altair-pms-mock
+- wordpress-altair-theme/CVE-2024-12922
+- wordpress-civi-theme/CVE-2024-13771
+- wordpress-civi-theme/CVE-2024-13773
+- wordpress-golo-theme/CVE-2024-12876
+- wordpress-paid-member-subscriptions/CVE-2024-12919
+
 ## google-adk-4810-mock
 - google-adk/CVE-2026-4810
 

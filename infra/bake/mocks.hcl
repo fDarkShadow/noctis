@@ -1781,6 +1781,7 @@ group "default" {
     "gogs-25242-mock",
     "golabi-cms-lfi-mock",
     "gollem-3447-mock",
+    "golo-civi-altair-pms-mock",
     "google-adk-4810-mock",
     "google-adk-mock",
     "google-doc-embedder-4915-mock",
@@ -22236,6 +22237,15 @@ target "gollem-3447-mock" {
   context    = "../docker/gollem-3447-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/gollem-3447-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "golo-civi-altair-pms-mock" {
+  name       = "golo-civi-altair-pms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/golo-civi-altair-pms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/golo-civi-altair-pms-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
