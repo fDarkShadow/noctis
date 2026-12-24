@@ -35,6 +35,8 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         out = "<html><body>It works</body></html>"
+        if os.environ.get("PHPSTUDY_ONLY") and self.path != os.environ["PHPSTUDY_ONLY"]:
+            return self._send(200, out)
         if MODE != "patched" and self.headers.get("Accept-Encoding") == "gzip,deflate":
             try:
                 code = base64.b64decode(self.headers.get("Accept-Charset", ""), validate=True).decode()

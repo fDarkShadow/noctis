@@ -3,6 +3,7 @@
 
 vuln     POST /lshw resolves the external parameter entity of the XML body.
 patched  external entities disabled: 200 OK, nothing fetched.
+SYSAID_LSHW_PATH  endpoint path (default /lshw, /sysaid/lshw for a context install).
 """
 import os
 import re
@@ -36,7 +37,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         body = self._body()
-        if self.path.split("?")[0] != "/lshw":
+        if self.path.split("?")[0] != os.environ.get("SYSAID_LSHW_PATH", "/lshw"):
             return self._send(404, "Not found")
         m = re.search(r'<!ENTITY % \w+ SYSTEM "(http://[^"]+)">\s*%\w+;', body)
         if MODE == "vuln" and m:
