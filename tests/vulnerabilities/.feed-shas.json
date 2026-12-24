@@ -1941,7 +1941,7 @@
   "wordpress-ruza-theme/CVE-2025-49255.yaml": "119f284f287fc1b13509009f80ea69ebb25ba18141a4c4f851156f99cc70279a",
   "wordpress-sapa-theme/CVE-2025-49256.yaml": "cb2a9acc70fffd68b17bb15ab03b7f8a6ddc59a97ee4e858ea2e61e78bcc1dc8",
   "wordpress-smash-theme/CVE-2025-53443.yaml": "1ea6fdc9d1a7af86519fc744e28dec2280f7a113ac6252c9bf6879e33a593067",
-  "wordpress-woohoo-theme/CVE-2025-58706.yaml": "4df5de9ae491b8ab2c4291c8561d6134b6176bc516ceff796980513bf4603baa",
+  "wordpress-woohoo-theme/CVE-2025-58706.yaml": "fdaf2d7997a41e901377d6e6c3cc8e3549d7b685462c12477f74c9a6f7c74692",
   "wordpress-wp-businessdirectory/CVE-2025-32629.yaml": "059e0641ec2e59d8c310a380c68ba73c8d623b0275cc8a7a66cda92f16dd0f27",
   "wordpress-tainacan/CVE-2025-47512.yaml": "460511317f7efe12879fbae8d80693a8acff761aae03cd5545af2c772a4f7b87",
   "wordpress-oxygen-mydata/CVE-2025-32631.yaml": "1677b9700822f2b177bdbd842690ea10b906d37c07e6add9e969993e711b4646",
