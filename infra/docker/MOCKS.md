@@ -5128,6 +5128,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## enip-detect-mock
 - general/enip-detect
 
+## eniture-freight-editions-mock
+- ltl-freight-quotes-globaltranz/CVE-2024-13476
+- ltl-freight-quotes-purolator/CVE-2024-13474
+- ltl-freight-quotes-tforce/CVE-2024-13478
+- ltl-freight-quotes-unishippers/CVE-2024-13477
+- small-package-quotes-ups/CVE-2024-13475
+
 ## enquiry-59512-mock
 - wordpress-product-enquiry-for-woocommerce/CVE-2026-59512
 
