@@ -738,6 +738,7 @@ group "default" {
     "citrix-nfuse-1157-mock",
     "citrix-nfuse-mock",
     "citrusdb-mock",
+    "citygov-zita-houzez-mock",
     "civicrm-mock",
     "cjoverkill-2193-mock",
     "ckeditor-posteddata-mock",
@@ -12797,6 +12798,15 @@ target "citrusdb-mock" {
   context    = "../docker/citrusdb-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/citrusdb-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "citygov-zita-houzez-mock" {
+  name       = "citygov-zita-houzez-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/citygov-zita-houzez-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/citygov-zita-houzez-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
