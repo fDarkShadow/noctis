@@ -36,7 +36,7 @@ class Handler(BaseHTTPRequestHandler):
         elif self.path == "/rest/remote-access" and MODE == "protected":
             self._send(401, "Unauthorized", "text/plain")
         elif self.path == "/rest/remote-access":
-            self._send(200, head + "<remoteAccess><preferredRemoteDeliveryQuality>MEDIUM</preferredRemoteDeliveryQuality></remoteAccess>", "application/xml")
+            self._send(200, head + "<remoteAccess><remoteUserPassword>mock-secret</remoteUserPassword><preferredRemoteDeliveryQuality>MEDIUM</preferredRemoteDeliveryQuality></remoteAccess>", "application/xml")
         else:
             self._send(404, "Not found", "text/plain")
 
