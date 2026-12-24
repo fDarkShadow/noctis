@@ -25021,6 +25021,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-document-embedder-mock
 - wordpress-document-embedder/CVE-2025-12384
 
+## wordpress-don-teconce-shinetheme-core-mock
+- wordpress-emerce-core/CVE-2025-69366
+- wordpress-riode-core/CVE-2025-69338
+- wordpress-traveler-code/CVE-2025-22699
+- wordpress-uroan-core/CVE-2025-69365
+- wordpress-wolmart-core/CVE-2025-69337
+
 ## wordpress-duoshuo-mock
 - wordpress-duoshuo/CVE-2026-14482
 
