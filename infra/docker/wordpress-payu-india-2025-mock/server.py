@@ -3,7 +3,7 @@
 
 PAYU_MODE: vuln, unconfigured (token route present, no gateway keys), version (affected readme, no
 token route), patched (3.8.8: route removed),
-first383 (3.8.3 as first released: the feed must not POST), noreadme (route open, no readme: not tested)."""
+first383 (3.8.3 as first released; the no-POST rule is checked by a unit test in runner.rs), noreadme (route open, no readme: not tested)."""
 import os
 import json
 from http.server import BaseHTTPRequestHandler, HTTPServer
