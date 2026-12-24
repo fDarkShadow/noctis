@@ -2731,6 +2731,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## clicknet-cms-mock
 - clicknet-cms/CVE-2009-2325
 
+## client-database-management-mock
+- client-database-management-system/CVE-2025-46191
+
 ## clipbucket-2102-mock
 - clipbucket/CVE-2015-2102
 
@@ -11132,6 +11135,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-profile-builder/CVE-2014-8492
 - wordpress-profile-builder/CVE-2026-15826
 - wordpress-promo-theme/CVE-2026-22325
+- wordpress-psw-login-registration/CVE-2025-4607
 - wordpress-quick-event-manager/CVE-2023-23491
 - wordpress-quick-pagepost-redirect-plugin/CVE-2023-25063
 - wordpress-quiz-master-next/CVE-2019-9575
@@ -11176,6 +11180,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-safe-svg/CVE-2022-1091
 - wordpress-safe-svg/CVE-2024-8378
 - wordpress-sagepay-server-gateway-for-woocommerce/CVE-2018-5316
+- wordpress-sala-theme/CVE-2025-4606
 - wordpress-salon-booking/CVE-2026-105070
 - wordpress-salon-booking/CVE-2026-66453
 - wordpress-sassy-social-share/CVE-2021-39321
@@ -19999,6 +20004,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ruckus-unleashed-mock
 - ruckus-unleashed/CVE-2019-19843
+- ruckus-unleashed/CVE-2025-46120
+- ruckus-unleashed/CVE-2025-46121
 
 ## ruflo-mcp-bridge-mock
 - ruflo/CVE-2026-59726
