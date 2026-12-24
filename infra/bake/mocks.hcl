@@ -811,6 +811,7 @@ group "default" {
     "codemeter-help-traversal-mock",
     "codesys-detect-mock",
     "codesys-mock",
+    "codesys-opcua-mock",
     "codethat-shoppingcart-mock",
     "codoforum-hybridauth-mock",
     "codoforum-mock",
@@ -1994,6 +1995,7 @@ group "default" {
     "hughes-modem-mock",
     "humax-gateway-detect-mock",
     "humax-hg100r-mock",
+    "hummingbird-log-mock",
     "husky-116401-mock",
     "hybris-mock",
     "hyperip-detect-mock",
@@ -2057,6 +2059,7 @@ group "default" {
     "ifm-filemanager-mock",
     "ifm-o3d-mock",
     "igallery-xss-mock",
+    "igd-drive-mock",
     "igel-os-mock",
     "ignition-comment-blog-lfi-mock",
     "ignition-mock",
@@ -2164,6 +2167,7 @@ group "default" {
     "ipb-debug-mock",
     "ipecs-cm-detect-mock",
     "ipecs-nms-detect-mock",
+    "iplocation-blocker-mock",
     "ipmi-mock",
     "ipmi-v15-mock",
     "ipmux-2l-telnet-mock",
@@ -13540,6 +13544,14 @@ target "codesys-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "codesys-opcua-mock" {
+  name       = "codesys-opcua-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/codesys-opcua-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/codesys-opcua-mock:${variant}"]
+}
+
 target "codethat-shoppingcart-mock" {
   name       = "codethat-shoppingcart-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -24128,6 +24140,15 @@ target "humax-hg100r-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "hummingbird-log-mock" {
+  name       = "hummingbird-log-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hummingbird-log-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hummingbird-log-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "husky-116401-mock" {
   name       = "husky-116401-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -24688,6 +24709,15 @@ target "igallery-xss-mock" {
   context    = "../docker/igallery-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/igallery-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "igd-drive-mock" {
+  name       = "igd-drive-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/igd-drive-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/igd-drive-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -25643,6 +25673,15 @@ target "ipecs-nms-detect-mock" {
   context    = "../docker/ipecs-nms-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ipecs-nms-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "iplocation-blocker-mock" {
+  name       = "iplocation-blocker-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/iplocation-blocker-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/iplocation-blocker-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
