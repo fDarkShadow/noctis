@@ -23273,6 +23273,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-bonuspressx-xss-mock
 - wordpress-bonuspressx/wordpress-bonuspressx-ar-submit-xss
 
+## wordpress-booking-calendar-contact-form-mock
+- wordpress-booking-calendar-contact-form/CVE-2016-20069
+
 ## wordpress-booking-system-eventslist-xss-mock
 - wordpress/wordpress-booking-system-eventslist-xss
 
@@ -23441,6 +23444,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-inline-gallery-browser-do-xss-mock
 - wordpress-inline-gallery/wordpress-inline-gallery-browser-do-xss
+
+## wordpress-insert-php-mock
+- wordpress-insert-php/CVE-2017-20251
 
 ## wordpress-ipaymu-mock
 - wordpress-ipaymu-for-woocommerce/CVE-2026-0656
@@ -23713,6 +23719,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-printcart-9725-mock
 - wordpress-printcart/CVE-2026-9725
 
+## wordpress-product-catalog-8-mock
+- wordpress-product-catalog-8/CVE-2016-20065
+
 ## wordpress-product-designer-mock
 - wordpress-product-designer-app/CVE-2026-75098
 
@@ -23774,6 +23783,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-simple-payment-mock
 - wordpress-simple-payment/CVE-2026-81767
+
+## wordpress-simply-poll-mock
+- wordpress-simply-poll/CVE-2016-20062
 
 ## wordpress-sitevault-log-mock
 - wordpress-sitevault/CVE-2026-105071
