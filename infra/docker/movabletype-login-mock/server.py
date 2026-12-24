@@ -5,7 +5,7 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from mocklib import serve
 
 MODE = os.environ.get("MT_MODE", "patched")
-VERSIONS = {"vuln": "9.3.2", "vuln_mt88": "8.8.8", "patched": "9.3.3"}
+VERSIONS = {"vuln": "9.3.2", "vuln_mt88": "8.8.8", "patched": "9.3.3", "old_50": "5.07"}
 
 
 class Handler(BaseHTTPRequestHandler):
