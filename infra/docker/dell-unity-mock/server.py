@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Dell Unity Unisphere REST mock (CVE-2025-22398). MOCK_MODE: vuln (5.4.0), patched (5.5.0), old (4.5.1),
-other (a different product exposing a softwareVersion),
-fixed (5.5.1). In vuln mode the login redirect runs the curl command of CVE-2025-36604 found in the path. basicSystemInfo needs no login on a real array."""
+"""Dell Unity Unisphere REST mock (CVE-2025-22398, CVE-2025-36604). MOCK_MODE: vuln (5.4.0), patched (5.5.0), old (4.5.1),
+fixed (5.5.1), other (a different product exposing a softwareVersion). basicSystemInfo needs no login on a real array.
+In vuln mode the login redirect runs the curl command of CVE-2025-36604 found in the path."""
 import json
 import os
 import re
