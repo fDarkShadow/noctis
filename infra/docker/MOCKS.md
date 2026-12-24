@@ -15385,6 +15385,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## motion-webcontrol-xss-mock
 - motion/motion-webcontrol-config-set-xss
 
+## movabletype-login-mock
+- movabletype/CVE-2026-139968
+- movabletype/CVE-2026-154040
+
 ## movabletype-mock
 - movabletype/CVE-2013-0209
 - movabletype/CVE-2021-20837
@@ -20959,6 +20963,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## smanga-mock
 - smanga/CVE-2025-70831
 - smanga/CVE-2025-70833
+
+## smart-gateways-meter-mock
+- smart-gateways-meter/CVE-2026-158779
 
 ## smart-php-poll-auth-bypass-mock
 - smart-php-poll/smart-php-poll-auth-bypass
