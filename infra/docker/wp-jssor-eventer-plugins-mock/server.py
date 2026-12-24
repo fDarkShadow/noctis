@@ -4,6 +4,7 @@
 WP89_PRODUCT: jssor | scf | dologin | eventer | blocksy
 WP89_MODE:    vuln | patched
 WP89_VARIANT: "" | other (same paths, another product) | assets (blocksy: no readme)
+              | namesake (eventer: the wordpress.org plugin)
 WP89_PREFIX:  WordPress sub-directory, e.g. /wordpress
 """
 import hashlib
@@ -42,6 +43,8 @@ def files():
             return {free + "readme.txt": "=== Blocksy Companion ===\nStable tag: 2.1.28\n",
                     "/": '<link href="%sstatic/bundle/main.min.css?ver=2.1.28">' % free}
         return {base + "readme.txt": "=== Another Plugin ===\nStable tag: 1.0\n"}
+    if VARIANT == "namesake" and PRODUCT == "eventer":
+        return {base + "readme.txt": "=== Eventer ===\nStable tag: 0.1.1\nShortcodes\n* [eventer_submit_form]\n"}
     link = '<html><link rel="stylesheet" href="%s%sstatic/bundle/main.min.css?ver=%s" /></html>' % (PREFIX, base, version)
     if VARIANT == "assets":
         return {"/": link}

@@ -108,7 +108,7 @@ Feeds in `general/` use only `exposure`, `hardening` or `default-credentials`.
 | `tcp_syn` | TCP SYN probe (port state, reply TCP options as `options_hex`, reply IP header as `ip_id` / `ttl`, optional `window:`) |
 | `tcp_syn_ttl` | TTL-limited SYN sweep (`ttl_min`/`ttl_max`, a `ttl_max` below `ttl_min` is raised to it; `timeout_ms` = ICMP collection window after the last SYN); result `hops: [{ttl, icmp_src, inner_dst}]`, `state` (`ok` / `unprivileged` / `error`). Needs CAP_NET_RAW, not run in CI |
 | `udp_probe` | UDP datagram probe; `source_port: 68` binds the local port first for services that only answer a fixed client port (DHCP 68, RIP 520; ports < 1024 need root or `CAP_NET_BIND_SERVICE`, else an ephemeral port, see `resp.local_port`); result: `resp.response`, `resp.response_hex`, `resp.local_port` |
-| `tls_check` | TLS version, cipher, certificate inspection |
+| `tls_check` | TLS version, cipher, certificate inspection (`cert_sha1` identifies a known default certificate) |
 | `ssh_check` | SSH banner + auth methods |
 | `ssh_exec` | Authenticated SSH command |
 | `snmp_get` | SNMP v2c GET |
@@ -119,7 +119,7 @@ Feeds in `general/` use only `exposure`, `hardening` or `default-credentials`.
 | `sleep` | Pause between steps (`duration_ms`) |
 
 Expression helpers available in `match`/`script` include string/regex/byte functions, crypto
-(`md5`, `sha256`, `hmac_sha256`, `hmac_sha1_hex`, `md5_hex`, `sha1_hex`, `rc4_hex`, `rsa_public_le_hex`, `rsa_pkcs1_encrypt_hex`, `aes128_cbc_encrypt_hex`, `des_ecb_encrypt_hex`, `tls12_prf_hex` over hex-encoded raw bytes, `scram_sha256_proof`, `base64_*`), binary `pack`/`unpack`, `rand_*`, and query building (`url_encode`, `with_param`).
+(`md5`, `sha256`, `hmac_sha256`, `hmac_sha1_hex`, `md5_hex`, `sha1_hex`, `rc4_hex`, `rsa_public_le_hex`, `rsa_pkcs1_encrypt_hex`, `aes128_cbc_encrypt_hex`, `aes256_cbc_decrypt_hex`, `des_ecb_encrypt_hex`, `tls12_prf_hex` over hex-encoded raw bytes, `scram_sha256_proof`, `base64_*`), binary `pack`/`unpack`, `rand_*`, and query building (`url_encode`, `with_param`).
 
 {: .note }
 > In `condition:` and `script` code, read a stored result with dot notation —
