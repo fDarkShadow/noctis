@@ -27306,6 +27306,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-mobile-pack-5337-mock
 - wordpress/CVE-2014-5337
 
+## wp-mortgage-tickets-locator-mock
+- wordpress-1003-mortgage-application/CVE-2025-22592
+- wordpress-atarim-visual-collaboration/CVE-2025-22657
+- wordpress-attractive-donations-system/CVE-2025-22715
+- wordpress-my-tickets/CVE-2025-22717
+- wordpress-store-locator/CVE-2025-23422
+
 ## wp-moxa-lot560-mock
 - moxa-eds/CVE-2026-130493
 - wordpress-rtmedia/CVE-2026-128102
