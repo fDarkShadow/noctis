@@ -727,6 +727,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## appserv-appservlang-mock
 - appserv/appserv-appservlang-xss
 
+## apptha-mac-gallery-mock
+- wordpress-apptha-slider-gallery/CVE-2017-20249
+- wordpress-mac-photo-gallery/CVE-2017-20250
+
 ## appweb-3008-mock
 - mbedthis-appweb/CVE-2007-3008
 
@@ -3500,6 +3504,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dashboard-builder-14615-mock
 - wordpress-dashboard-builder/CVE-2025-14615
 
+## data-center-audit-mock
+- data-center-audit/CVE-2018-25189
+
 ## databasus-mock
 - databasus/CVE-2026-110770
 
@@ -5499,6 +5506,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## geekybot-mock
 - wordpress-geeky-bot/CVE-2026-40772
+
+## gegabyte-nge-joomla-mock
+- joomla-myprojects/CVE-2017-20253
+- joomla-nextgen-editor/CVE-2017-20252
+- joomla-userbench/CVE-2017-20254
 
 ## gemitel-mock
 - gemitel/CVE-2004-1934
@@ -12918,6 +12930,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## joomla-kp-mock
 - joomla/CVE-2011-4804
 
+## joomla-lot713-mock
+- joomla-jb-visa/CVE-2017-20255
+- joomla-osdownloads/CVE-2017-20259
+- joomla-quiz-deluxe/CVE-2017-20257
+- joomla-responsive-portfolio/CVE-2017-20258
+- joomla-survey-force/CVE-2017-20256
+
 ## joomla-lqm-mock
 - joomla/joomla-lqm-itemid-sqli
 
@@ -14022,6 +14041,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-with-spritz/CVE-2018-25329
 - zechat/CVE-2018-25338
 - zechat/CVE-2018-25339
+
+## lot702-sqli-mock
+- eregistrasi-pencak-silat/CVE-2018-25385
+- hape-pkh/CVE-2018-25389
+- kados/CVE-2018-25394
+- zechat/CVE-2018-25382
 
 ## lot704-sqli-mock
 - aiopmsd/CVE-2018-25420
@@ -16413,6 +16438,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## nessusd-detect-mock
 - nessus/nessusd-detect
+
+## net-billetterie-mock
+- net-billetterie/CVE-2018-25167
 
 ## net2ftp-errormessage-xss-mock
 - net2ftp/login-small-errormessage-xss
@@ -19947,6 +19975,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## serva32-traversal-mock
 - serva32/serva32-backslash-traversal
 
+## servedir-mock
+- servedir/CVE-2018-25446
+
 ## serverzilla-mock
 - serverzilla/CVE-2018-25196
 
@@ -19971,6 +20002,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## servicenow-ssti-mock
 - servicenow/CVE-2024-4879
+
+## serviio-mock
+- serviio/CVE-2017-20220
 
 ## servision-mock
 - servision/CVE-2015-0930
@@ -24922,6 +24956,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## xaraya-detect-mock
 - xaraya/xaraya-detect
+
+## xataboost-nordex-cubi-mock
+- nordex-n149/CVE-2018-25333
+- openbiz-cubi/CVE-2018-25209
+- wordpress-wp-google-drive/CVE-2018-25326
+- xataboost-cms/CVE-2018-25300
 
 ## xataface-48552-mock
 - xataface/xataface-webauction-librariandb
