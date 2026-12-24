@@ -3414,6 +3414,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-winnex-theme/CVE-2025-32302
 - wordpress-yozi-theme/CVE-2025-32289
 
+## cve-2025-lot2299-mock
+- wordpress-gracioza-theme/CVE-2025-49362
+- wordpress-kings-queens-theme/CVE-2025-49363
+- wordpress-ludos-paradise-theme/CVE-2025-49364
+- wordpress-mamita-theme/CVE-2025-49361
+- wordpress-militarology-theme/CVE-2025-49360
+
 ## cve-2025-lot606-mock
 - dokans/CVE-2025-70841
 - newgen-omnidocs/CVE-2025-69907
