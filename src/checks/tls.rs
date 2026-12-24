@@ -6,6 +6,7 @@ use rustls::client::WebPkiServerVerifier;
 use rustls::pki_types::{CertificateDer, ServerName, UnixTime};
 use rustls::{CertificateError, ClientConfig, DigitallySignedStruct, SignatureScheme};
 use serde::{Deserialize, Serialize};
+use sha1::{Digest, Sha1};
 use tokio::net::TcpStream;
 
 use super::legacy_tls;
@@ -24,6 +25,8 @@ pub struct TlsResult {
     pub cert_issuer: Option<String>,
     pub cert_expiry: Option<String>,
     pub cert_sans: Vec<String>,
+    /// SHA-1 of the leaf certificate (DER), lowercase hex — identifies a known (default) certificate.
+    pub cert_sha1: Option<String>,
     pub duration_ms: u64,
 }
 
@@ -71,8 +74,16 @@ pub async fn inspect(host: &str, port: u16, timeout_secs: u64) -> Result<TlsResu
         cert_issuer: cert.issuer,
         cert_expiry: cert.expiry,
         cert_sans: cert.sans,
+        cert_sha1: leaf.map(sha1_hex),
         duration_ms,
     })
+}
+
+fn sha1_hex(der: &[u8]) -> String {
+    Sha1::digest(der)
+        .iter()
+        .map(|b| format!("{b:02x}"))
+        .collect()
 }
 
 /// The Mozilla-root (webpki-roots) verifier `tls_check` judges certificates by.
@@ -252,6 +263,7 @@ mod tests {
         );
         assert!(!r.cert_valid);
         assert_eq!(r.cert_subject.as_deref(), Some("CN=legacy.test"));
+        assert_eq!(r.cert_sha1.map(|h| h.len()), Some(40));
     }
 
     /// A modern server with a self-signed certificate used to fail the
