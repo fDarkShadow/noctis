@@ -1576,6 +1576,7 @@ group "default" {
     "foosun-dotnetcms-mock",
     "forgerock-openam-mock",
     "fork-cms-1207-mock",
+    "formality-caliris-lfi-mock",
     "formality-morkva-mock",
     "formie-mock",
     "formio-path-case-mock",
@@ -20301,6 +20302,15 @@ target "fork-cms-1207-mock" {
   context    = "../docker/fork-cms-1207-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/fork-cms-1207-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "formality-caliris-lfi-mock" {
+  name       = "formality-caliris-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/formality-caliris-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/formality-caliris-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
