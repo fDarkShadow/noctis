@@ -89,7 +89,7 @@ class Handler(BaseHTTPRequestHandler):
             if not email or not password or password != form.get("confirmpassword"):
                 return self._send(200, '{"status":false,"msg":"Please fill all fields."}', "application/json")
             role = form.get("role", "wp_freeio_candidate")
-            # 1.2.22 only grants the plugin's own roles.
+            # Assumed fixed behaviour: only the plugin's own roles are granted.
             if not VULN and role not in ("wp_freeio_employer", "wp_freeio_freelancer"):
                 role = "wp_freeio_freelancer"
             ACCOUNTS[email] = {"password": password, "role": role}
