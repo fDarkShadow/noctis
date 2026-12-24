@@ -11894,7 +11894,7 @@
   "wordpress-code-snippets/CVE-2020-8417.yaml": "6818d380351e43398557733f62cedd84d243d3d4c4a944108560730813611d76",
   "wordpress-code-snippets/CVE-2021-25008.yaml": "8886b0645a114baecffac2e5d1bd0bee8cd1e37ebafe0b33b767db88eb0b64a6",
   "wordpress-code-snippets/CVE-2022-25617.yaml": "5017c1a25bab5fb83f99f3454399fcf858f02c48b9659d183ab55e8ce456e9e0",
-  "wordpress-coinpayments/CVE-2025-47532.yaml": "aa2a0eeea8644eb49e27290cfc91247683ee3e21e62c8cde757c0a98d3270557",
+  "wordpress-coinpayments/CVE-2025-47532.yaml": "e21924c61ffd44391a4b1df42108b5657f47507455c0de63519b359a881ed7b7",
   "wordpress-coinpress-theme/CVE-2026-62012.yaml": "e0627c19d7be8e59a113e5c309bf833ccb65787e495dba35834b320f36caa315",
   "wordpress-colibri-page-builder/CVE-2023-2188.yaml": "6227ac7d26b13f0ec4a4e0b26b2e4bd020f1ad755b52c58905c2952074521c3b",
   "wordpress-colibri-page-builder/CVE-2023-50833.yaml": "4ad5e7bacb483d515710ef7b0f67c84dd0c748348b91d334eae7b0c4cb9f193c",
