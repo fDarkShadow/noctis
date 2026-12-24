@@ -3,7 +3,7 @@
 
 vuln: the REST download route needs no login and reads order_id as a folder name (before 15.0).
 patched: the route asks for a login (15.1 and later behaviour). LOT_VARIANT: auth (15.1: login needed, version
-still affected), catchall (passwd returned whatever is asked), other (another plugin's site)."""
+still affected), oldreadme (15.0 readme layout), catchall (passwd returned whatever is asked), other (another plugin's site)."""
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from urllib.parse import parse_qs, urlsplit
@@ -23,8 +23,10 @@ def route(path, query):
         if query.get("rest_route") == "/wooconvo/v1":
             return 200, '{"namespace":"wooconvo\\/v1","routes":{}}', "application/json"
         return 200, PASSWD, "text/plain"
-    auth_only = VARIANT == "auth" or not VULN
+    auth_only = VARIANT in ("auth", "oldreadme") or not VULN
     if path == README:
+        if VARIANT == "oldreadme":  # header and markdown Stable tag of releases 13.5 to 15.0
+            return 200, "===Admin and Customer Messages After Order for WooCommerce: OrderConvo===\n**Stable tag**: 15  \n", "text/plain"
         ver = "15.1" if VARIANT == "auth" else ("14.0" if VULN else "15.2")
         return 200, "=== OrderConvo - Vendor & Customer Messages After Orders ===\nStable tag: %s\n" % ver, "text/plain"
     route_name = query.get("rest_route", "")
