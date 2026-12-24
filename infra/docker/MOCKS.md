@@ -15837,6 +15837,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## miniorange-78074-mock
 - joomla-miniorange/CVE-2026-78074
 
+## miniorange-estate-blanka-mock
+- wordpress-blanka-theme/CVE-2025-48090
+- wordpress-blog-designer-pro/CVE-2025-47696
+- wordpress-essential-real-estate/CVE-2025-48126
+- wordpress-miniorange-discord-integration/CVE-2025-47672
+- wordpress-wp-event-manager/CVE-2025-48125
+
 ## minishare-mock
 - minishare/CVE-2004-2271
 
@@ -26775,13 +26782,6 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-foton-theme/CVE-2025-39458
 - wordpress-wanderland-theme/CVE-2025-39467
 - wordpress-wilmer-theme/CVE-2025-39494
-
-## wp-lot2292-mock
-- wordpress-blanka-theme/CVE-2025-48090
-- wordpress-blog-designer-pro/CVE-2025-47696
-- wordpress-essential-real-estate/CVE-2025-48126
-- wordpress-miniorange-discord-integration/CVE-2025-47672
-- wordpress-wp-event-manager/CVE-2025-48125
 
 ## wp-lot2298-mock
 - wordpress-grandprix-theme/CVE-2025-49296
