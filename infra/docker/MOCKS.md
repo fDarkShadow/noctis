@@ -13547,6 +13547,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## kace-mock
 - kace/CVE-2025-32975
 
+## kafbat-ui-mock
+- kafbat-ui/CVE-2025-49127
+
 ## kafka-connect-admin-mock
 - kafka-connect/CVE-2026-115644
 
@@ -24943,6 +24946,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-catgrid-4117-mock
 - wordpress/CVE-2013-4117
 
+## wp-ccb-12529-mock
+- wordpress-cost-calculator-builder/CVE-2025-12529
+
 ## wp-cforms-3977-mock
 - wordpress/CVE-2010-3977
 
@@ -25653,6 +25659,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-w3tc-9282-mock
 - wordpress-w3-total-cache/CVE-2026-9282-file-read
+
+## wp-w3tc-9501-mock
+- wordpress-w3-total-cache/CVE-2025-9501
 
 ## wp-webengage-4574-mock
 - wordpress/CVE-2014-4574
