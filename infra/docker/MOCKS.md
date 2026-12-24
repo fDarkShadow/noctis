@@ -452,6 +452,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## alienform-mock
 - alienform/CVE-2002-0934
 
+## alienor-mock
+- alienor-web-libre/CVE-2018-25175
+
 ## alienvault-ossim-5967-mock
 - alienvault-ossim/CVE-2013-5967
 
@@ -864,6 +867,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## asp-inline-calendar-mock
 - asp-inline-calendar/CVE-2005-1481
+
+## aspcms-commentlist-mock
+- aspcms/CVE-2019-25765
 
 ## aspen-mock
 - aspen/CVE-2013-2619
@@ -4056,6 +4062,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## doc-browsable-mock
 - general/CVE-1999-0678
+
+## docebo-lesson-mock
+- docebo/CVE-2018-25170
 
 ## docebo-mock
 - docebo/CVE-2006-2576
@@ -13985,6 +13994,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - seacms/CVE-2019-25778
 - weaver-ecology/CVE-2019-25776
 
+## lot690-mock
+- pegasus-cms/CVE-2019-25687
+- sapido-rb1732/CVE-2019-25487
+- wordpress-hybrid-composer/CVE-2019-25738
+
 ## lot698-mock
 - wordpress-peugeot-music/CVE-2018-25335
 - wordpress-wp-with-spritz/CVE-2018-25329
@@ -13996,6 +14010,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - tickets-cad/CVE-2018-25398
 - tickets-cad/CVE-2018-25402
 - tickets-cad/CVE-2018-25404
+
+## lot707-mock
+- joomla/CVE-2018-25433
+- mogg/CVE-2018-25422
+- paroiciel/CVE-2018-25428
+- wordpress-wp-autosuggest/CVE-2018-25434
+- yot-cms/CVE-2018-25425
 
 ## lotus-domino-0009-mock
 - lotus-domino/CVE-2001-0009
@@ -19377,6 +19398,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - request-tracker/CVE-2011-1690
 - request-tracker/rt-pre-3-8-9
 
+## require-node-mock
+- require-node/CVE-2019-25787
+
 ## reservo-5705-mock
 - reservo/CVE-2018-5705
 
@@ -21383,6 +21407,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## thinkphp-20062-mock
 - thinkphp/CVE-2018-20062
+
+## thinkphp-25782-mock
+- thinkphp/CVE-2019-25782
 
 ## thirtybees-mock
 - thirtybees/CVE-2026-109394
