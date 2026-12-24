@@ -3211,6 +3211,7 @@ group "default" {
     "net2ftp-errormessage-xss-mock",
     "net2ftp-mock",
     "netalertx-46506-mock",
+    "netalertx-48766-mock",
     "netalertx-mock",
     "netapp-ontap-detect-mock",
     "netart-car-portal-login-mock",
@@ -3445,6 +3446,7 @@ group "default" {
     "opac-kpwinsql-detect-mock",
     "opac-kpwinsql-zaznam-mock",
     "opcua-detect-mock",
+    "opcua-netstandard-mock",
     "open-audit-list-xss-mock",
     "open-event-server-mock",
     "open-ftpd-mock",
@@ -35071,6 +35073,15 @@ target "netalertx-46506-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "netalertx-48766-mock" {
+  name       = "netalertx-48766-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/netalertx-48766-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/netalertx-48766-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "netalertx-mock" {
   name       = "netalertx-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -37157,6 +37168,14 @@ target "opcua-detect-mock" {
   context    = "../docker/opcua-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/opcua-detect-mock:${variant}"]
+}
+
+target "opcua-netstandard-mock" {
+  name       = "opcua-netstandard-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/opcua-netstandard-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/opcua-netstandard-mock:${variant}"]
 }
 
 target "open-audit-list-xss-mock" {
