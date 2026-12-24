@@ -40,6 +40,15 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(200, "\n\n")
         if url.path == "/timetable/admin/add_course.php":
             return self._send(200, '<h2>Add Department</h2><form method="POST"><input type="submit" name="save"/></form>')
+        if url.path in ("/timetable/admin/student.php", "/timetable/admin/teacher.php"):
+            who = "Student" if "student" in url.path else "Teacher"
+            row = ""
+            if MODE != "empty":
+                row = ("<tr><td>1</td><td>demo</td><td>demo@example.test</td><td>demo</td>"
+                       "<td><a href='admindashboard.php?info=update%s&%s_id=1'>Update</a></td></tr>"
+                       % (who.lower(), "stu" if who == "Student" else "teacher"))
+            return self._send(200, "<script>delete%s.php</script><table><tr><th>%s Id</th><th>Password</th></tr>%s</table>"
+                              % (who.lower(), who, row))
         self._send(404, "Not found")
 
 
