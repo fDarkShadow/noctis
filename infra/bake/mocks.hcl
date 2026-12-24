@@ -190,6 +190,7 @@ group "default" {
     "anti-web-mock",
     "anyquery-mock",
     "anyshare-mock",
+    "aomei-cyber-backup-mock",
     "apache-answer-2026-mock",
     "apache-archiva-mock",
     "apache-cve-2021-41773",
@@ -5249,8 +5250,10 @@ group "default" {
     "wordpress-clasifico-listing-mock",
     "wordpress-click-n-chat-mock",
     "wordpress-clockstone-upload-mock",
+    "wordpress-cloudflare-image-resizing-mock",
     "wordpress-cloudsafe365-mock",
     "wordpress-contact-form-by-supsystic-mock",
+    "wordpress-copypress-rest-api-mock",
     "wordpress-cpi-upload-mock",
     "wordpress-crawlrate-yolink-mock",
     "wordpress-cron-22622-mock",
@@ -7584,6 +7587,15 @@ target "anyshare-mock" {
   context    = "../docker/anyshare-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/anyshare-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "aomei-cyber-backup-mock" {
+  name       = "aomei-cyber-backup-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/aomei-cyber-backup-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/aomei-cyber-backup-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -52818,6 +52830,15 @@ target "wordpress-clockstone-upload-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-cloudflare-image-resizing-mock" {
+  name       = "wordpress-cloudflare-image-resizing-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-cloudflare-image-resizing-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-cloudflare-image-resizing-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-cloudsafe365-mock" {
   name       = "wordpress-cloudsafe365-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -52833,6 +52854,15 @@ target "wordpress-contact-form-by-supsystic-mock" {
   context    = "../docker/wordpress-contact-form-by-supsystic-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-contact-form-by-supsystic-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-copypress-rest-api-mock" {
+  name       = "wordpress-copypress-rest-api-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-copypress-rest-api-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-copypress-rest-api-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
