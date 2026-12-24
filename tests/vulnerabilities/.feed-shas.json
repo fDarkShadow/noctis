@@ -1,4 +1,5 @@
 {
+  "nexus-repository/CVE-2025-9868.yaml": "f92b0fd3f3e9b6d52d6d1e5c3e646747447b64297c7c594985c110d121d86957",
   "wordpress-aardvark-plugin/CVE-2025-69297.yaml": "87cce314cd86f7e12c207aaef788b34ab5b50e0cab8e4e0a866d3183b7f2f54a",
   "wordpress-anona-theme/CVE-2025-68902.yaml": "8944d70186490aa91ddba276be7ced80e968fb87cd564c5714cd3c88c30033b5",
   "wordpress-gauge-theme/CVE-2025-69298.yaml": "d9c1cd587aa7695eb19fbfaf115cd2613f2f22d01c951e960a29b7a41490007d",

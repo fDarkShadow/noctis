@@ -3266,6 +3266,7 @@ group "default" {
     "nextgen-smooth-gallery-xss-mock",
     "nextjs-mock",
     "nextjs-version-mock",
+    "nexus-repository-mock",
     "nexxt-router-mock",
     "nforum-mock",
     "nfs-mock",
@@ -35503,6 +35504,15 @@ target "nextjs-version-mock" {
   context    = "../docker/nextjs-version-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/nextjs-version-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "nexus-repository-mock" {
+  name       = "nexus-repository-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/nexus-repository-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/nexus-repository-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
