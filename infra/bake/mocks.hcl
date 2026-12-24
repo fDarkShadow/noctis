@@ -373,6 +373,7 @@ group "default" {
     "axel-gstfcgi-mock",
     "axigen-3459-mock",
     "axigen-webadmin-mock",
+    "axiom-five-lfi-themes-mock",
     "axiom-lfi-themes-mock",
     "axiomthemes-lot2323-mock",
     "axis-camera-8256-mock",
@@ -9548,6 +9549,15 @@ target "axigen-webadmin-mock" {
   context    = "../docker/axigen-webadmin-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/axigen-webadmin-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "axiom-five-lfi-themes-mock" {
+  name       = "axiom-five-lfi-themes-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/axiom-five-lfi-themes-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/axiom-five-lfi-themes-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
