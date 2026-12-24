@@ -131,6 +131,7 @@ group "default" {
     "aitemi-m300-mock",
     "aiwu-mock",
     "aj-report-mock",
+    "aj-report-tokenfilter-mock",
     "ajax-load-more-mock",
     "ajax-store-locator-download-lfi-mock",
     "ajaxplorer-10013-mock",
@@ -166,6 +167,7 @@ group "default" {
     "allegro-rompager-mock",
     "allocpsa-sessid-xss-mock",
     "allsky-mock",
+    "allsky-savefile-mock",
     "allwebmenus-mock",
     "alpha-asl26555-mock",
     "alstrasoft-askme-mock",
@@ -2796,6 +2798,7 @@ group "default" {
     "majordomo2-mock",
     "mako-detect-mock",
     "mako-server-examples-mock",
+    "mall-authfilter-mock",
     "mall4j-mock",
     "maltrail-mock",
     "mambo-1203-mock",
@@ -7494,6 +7497,15 @@ target "aj-report-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "aj-report-tokenfilter-mock" {
+  name       = "aj-report-tokenfilter-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/aj-report-tokenfilter-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/aj-report-tokenfilter-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "ajax-load-more-mock" {
   name       = "ajax-load-more-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -7805,6 +7817,15 @@ target "allsky-mock" {
   context    = "../docker/allsky-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/allsky-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "allsky-savefile-mock" {
+  name       = "allsky-savefile-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/allsky-savefile-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/allsky-savefile-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -31327,6 +31348,15 @@ target "mako-server-examples-mock" {
   context    = "../docker/mako-server-examples-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mako-server-examples-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mall-authfilter-mock" {
+  name       = "mall-authfilter-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mall-authfilter-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mall-authfilter-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
