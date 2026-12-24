@@ -5125,6 +5125,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - fonality-trixbox/CVE-2014-5110
 - fonality-trixbox/CVE-2014-5112
 
+## foosun-dotnetcms-mock
+- foosun-dotnetcms/CVE-2015-20128
+
 ## forgerock-openam-mock
 - forgerock-openam/CVE-2021-35464
 
@@ -24152,6 +24155,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-dokan-mock
 - wordpress-dokan/CVE-2026-119220
+
+## wp-download-scripts-2014-mock
+- wordpress-churchope/CVE-2014-125134
+- wordpress-google-mp3-audio-player/CVE-2014-125130
+- wordpress-nativechurch/CVE-2014-125133
+- wordpress-tinymce-thumbnail-gallery/CVE-2012-20002
 
 ## wp-download-shortcode-mock
 - wordpress/CVE-2014-5465
