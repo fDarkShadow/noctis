@@ -10876,6 +10876,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-checkout-files-upload/CVE-2026-103688
 - wordpress-checkout-files-upload/CVE-2026-123122
 - wordpress-cibeles-ai/CVE-2025-13595
+- wordpress-clever-radio-player/CVE-2025-3103
 - wordpress-click-to-chat-for-whatsapp/CVE-2022-4480
 - wordpress-clink-gateway/CVE-2026-66431
 - wordpress-clockinator-lite/CVE-2026-124815
@@ -23561,6 +23562,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## weaver-ecology-50997-mock
 - weaver-ecology/CVE-2022-50997
 
+## weaver-ecology-getdata-mock
+- weaver-ecology/CVE-2025-34038
+
 ## weaver-ecology-mock
 - weaver-ecology/CVE-2021-48013
 - weaver-ecology/CVE-2026-22679
@@ -23912,6 +23916,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## weidmueller-router-mock
 - weidmueller-ie-sr-2tx/CVE-2026-63586
+
+## weiphp-mock
+- weiphp/CVE-2025-34045
 
 ## wekan-mock
 - wekan/CVE-2026-30845
@@ -24657,6 +24664,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-event-tickets-2026-mock
 - wordpress-event-tickets/CVE-2026-3174
+
+## wordpress-eventin-3419-mock
+- wordpress-eventin/CVE-2025-3419
 
 ## wordpress-events-manager-12987-mock
 - wordpress-events-manager/CVE-2026-12987
