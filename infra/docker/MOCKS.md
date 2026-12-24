@@ -5498,6 +5498,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - fortimanager/CVE-2026-126170
 - fortimanager/CVE-2026-149136
 - fortimanager/CVE-2026-149137
+- rockwell-stratix/CVE-2025-7350
 
 ## fortios-13379-mock
 - fortios/CVE-2018-13379
@@ -13698,6 +13699,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## kanboard-default-credentials-mock
 - kanboard/default-credentials
+
+## karapace-mock
+- karapace/CVE-2025-61673
 
 ## karmada-dashboard-mock
 - karmada-dashboard/CVE-2025-62714
@@ -21969,6 +21973,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## tapflow-mock
 - tapflow/CVE-2026-155382
+
+## targetsms-behance-mock
+- ctl-behance-importer-lite/CVE-2025-9587
+- verification-sms-targetsms/CVE-2025-3776
 
 ## taskcluster-mock
 - taskcluster/CVE-2026-55094
