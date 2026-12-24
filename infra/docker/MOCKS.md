@@ -5577,6 +5577,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## fork-cms-1207-mock
 - fork-cms/CVE-2012-1207
 
+## formality-morkva-mock
+- wordpress-formality/CVE-2025-24690
+- wordpress-morkva-ua-shipping/CVE-2025-24685
+
 ## formie-mock
 - formie/CVE-2026-52889
 
@@ -7942,6 +7946,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-drag-and-drop-elementor/CVE-2026-124218
 - wordpress-drone-media-theme/CVE-2026-66482
 - wordpress-drop-uploader-cf7/CVE-2025-53283
+- wordpress-dsk/CVE-2025-24761
 - wordpress-dzs-videogallery/CVE-2025-47552
 - wordpress-easyeat-theme/CVE-2025-53433
 - wordpress-ebook-store/CVE-2025-7437
@@ -8017,6 +8022,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-noo-jobmonster-theme/CVE-2025-5397
 - wordpress-noo-jobmonster-theme/CVE-2025-54738
 - wordpress-nuts-theme/CVE-2026-62006
+- wordpress-one-login/CVE-2025-23974
 - wordpress-orpheus-theme/CVE-2026-62008
 - wordpress-pdf-for-woocommerce/CVE-2026-109220
 - wordpress-piotnet-addons-for-elementor-pro/CVE-2026-28192
@@ -8050,6 +8056,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-simple-form/CVE-2026-118235
 - wordpress-simple-user-registration/CVE-2025-4334
 - wordpress-smartseo-theme/CVE-2025-49401
+- wordpress-sofass/CVE-2025-24760
 - wordpress-spreadsheet-price-changer/CVE-2025-10656
 - wordpress-spreadsheet-price-changer/CVE-2025-48123
 - wordpress-stifli-backup-tools/CVE-2026-97240
