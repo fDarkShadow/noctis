@@ -944,6 +944,7 @@ group "default" {
     "dahua-default-creds-mock",
     "dahua-mock",
     "dahua-web-service-detect-mock",
+    "daikin-sgw-mock",
     "dalfox-45088-mock",
     "dalim-es-password-jsp-mock",
     "daloradius-dologin-xss-mock",
@@ -5352,6 +5353,7 @@ group "default" {
     "wp-flagem-cid-xss-mock",
     "wp-flash-album-gallery-4624-mock",
     "wp-flash-album-gallery-mock",
+    "wp-flex-qr-mock",
     "wp-flexolio-thumb-xss-mock",
     "wp-forms-connector-mock",
     "wp-forum-server-1047-mock",
@@ -5425,6 +5427,7 @@ group "default" {
     "wp-nmedia-website-contact-form-upload-mock",
     "wp-omni-secure-files-upload-mock",
     "wp-optinfirex-mock",
+    "wp-ownid-mock",
     "wp-paypal-converter-mock",
     "wp-photo-album-plus-search-xss-mock",
     "wp-photo-gallery-mock",
@@ -14151,6 +14154,15 @@ target "dahua-web-service-detect-mock" {
   context    = "../docker/dahua-web-service-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dahua-web-service-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "daikin-sgw-mock" {
+  name       = "daikin-sgw-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/daikin-sgw-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/daikin-sgw-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -53570,6 +53582,15 @@ target "wp-flash-album-gallery-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wp-flex-qr-mock" {
+  name       = "wp-flex-qr-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-flex-qr-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-flex-qr-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wp-flexolio-thumb-xss-mock" {
   name       = "wp-flexolio-thumb-xss-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -54224,6 +54245,15 @@ target "wp-optinfirex-mock" {
   context    = "../docker/wp-optinfirex-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-optinfirex-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-ownid-mock" {
+  name       = "wp-ownid-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-ownid-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-ownid-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
