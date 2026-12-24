@@ -1424,6 +1424,7 @@ group "default" {
     "falkordb-browser-mock",
     "famd-mock",
     "family-connections-mock",
+    "fanvil-x210-mock",
     "fanvil-x7a-mock",
     "faqmanager-mock",
     "fastapiadmin-mock",
@@ -2783,6 +2784,7 @@ group "default" {
     "mikrotik-winbox-mock",
     "milesight-default-credentials-mock",
     "milesight-mock",
+    "millensys-vision-tools-mock",
     "milvus-158813-mock",
     "milvus-mock",
     "milw0rm-clone-mock",
@@ -5031,6 +5033,7 @@ group "default" {
     "wedgeos-ssgimages-mock",
     "wegia-control-mock",
     "wegia-login-mock",
+    "wegia-mock",
     "weidmueller-ie-sw-mock",
     "weidmueller-router-mock",
     "wekan-mock",
@@ -5342,6 +5345,7 @@ group "default" {
     "wordpress-social-discussions-mock",
     "wordpress-software-issue-manager-mock",
     "wordpress-spider-calendar-xss-mock",
+    "wordpress-spirit-wcdp-mock",
     "wordpress-ss-downloads-emailform-xss-mock",
     "wordpress-stageshow-mock",
     "wordpress-store-locator-plus-mock",
@@ -18564,6 +18568,15 @@ target "family-connections-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "fanvil-x210-mock" {
+  name       = "fanvil-x210-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/fanvil-x210-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/fanvil-x210-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "fanvil-x7a-mock" {
   name       = "fanvil-x7a-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -30710,6 +30723,15 @@ target "milesight-mock" {
   context    = "../docker/milesight-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/milesight-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "millensys-vision-tools-mock" {
+  name       = "millensys-vision-tools-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/millensys-vision-tools-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/millensys-vision-tools-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -50799,6 +50821,15 @@ target "wegia-login-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wegia-mock" {
+  name       = "wegia-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wegia-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wegia-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "weidmueller-ie-sw-mock" {
   name       = "weidmueller-ie-sw-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -53592,6 +53623,15 @@ target "wordpress-spider-calendar-xss-mock" {
   context    = "../docker/wordpress-spider-calendar-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-spider-calendar-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-spirit-wcdp-mock" {
+  name       = "wordpress-spirit-wcdp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-spirit-wcdp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-spirit-wcdp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
