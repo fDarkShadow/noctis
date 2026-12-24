@@ -2368,6 +2368,7 @@ group "default" {
     "joomla-youtube-gallery-search-mock",
     "joomla-yvhotels-sqli-mock",
     "joomla-zimbcomment-mock",
+    "joomsky-wp-mock",
     "joomsport-6929-mock",
     "joostina-search-xss-mock",
     "jotty-mock",
@@ -5301,6 +5302,7 @@ group "default" {
     "wordpress-2025-lot2212-mock",
     "wordpress-2025-lot2217-mock",
     "wordpress-2025-lot2247-mock",
+    "wordpress-2025-lot2252-mock",
     "wordpress-2026-lot112-mock",
     "wordpress-2026-lot128-mock",
     "wordpress-2026-lot139-mock",
@@ -5789,6 +5791,7 @@ group "default" {
     "wp-lot2234-mock",
     "wp-lot2244-mock",
     "wp-lot2248-mock",
+    "wp-lot2251-mock",
     "wp-lot2258-mock",
     "wp-lot226-mock",
     "wp-lot239-2026-mock",
@@ -27311,6 +27314,15 @@ target "joomla-zimbcomment-mock" {
   context    = "../docker/joomla-zimbcomment-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/joomla-zimbcomment-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "joomsky-wp-mock" {
+  name       = "joomsky-wp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomsky-wp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomsky-wp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -53531,6 +53543,15 @@ target "wordpress-2025-lot2247-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-2025-lot2252-mock" {
+  name       = "wordpress-2025-lot2252-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-2025-lot2252-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-2025-lot2252-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-2026-lot112-mock" {
   name       = "wordpress-2026-lot112-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -57920,6 +57941,15 @@ target "wp-lot2248-mock" {
   context    = "../docker/wp-lot2248-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-lot2248-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-lot2251-mock" {
+  name       = "wp-lot2251-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-lot2251-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-lot2251-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

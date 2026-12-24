@@ -13855,6 +13855,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## joomla-zimbcomment-mock
 - joomla/CVE-2010-1602
 
+## joomsky-wp-mock
+- wordpress-js-jobs/CVE-2025-32626
+- wordpress-js-jobs/CVE-2025-32627
+- wordpress-js-support-ticket/CVE-2025-30878
+- wordpress-js-support-ticket/CVE-2025-30886
+- wordpress-js-support-ticket/CVE-2025-30901
+
 ## joomsport-6929-mock
 - joomsport/CVE-2026-6929
 
@@ -24453,6 +24460,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-eventer/CVE-2025-39481
 - wordpress-woo-product-filter/CVE-2025-39496
 
+## wordpress-2025-lot2252-mock
+- wordpress-click-pledge-wpjobboard/CVE-2025-49455
+- wordpress-postapanduri/CVE-2025-49452
+- wordpress-sms-alert/CVE-2025-49915
+- wordpress-wp-lead-capture/CVE-2025-49055
+
 ## wordpress-2026-lot112-mock
 - bit-integrations/CVE-2026-15006
 - formgent/CVE-2026-3141
@@ -26375,6 +26388,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-cost-calculator-builder/CVE-2025-39587
 - wordpress-frontend-dashboard/CVE-2025-46248
 - wp-hrm-lite/CVE-2025-46455
+
+## wp-lot2251-mock
+- wordpress-majestic-support/CVE-2025-48283
+- wordpress-multi-crypto-currency-payment/CVE-2025-48141
+- wordpress-mystyle-custom-product-designer/CVE-2025-48281
+- wordpress-spreadsheet-price-changer/CVE-2025-48122
+- wordpress-wp-job-portal/CVE-2025-48274
 
 ## wp-lot2258-mock
 - infility-global/CVE-2025-68865
