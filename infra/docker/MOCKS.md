@@ -5760,6 +5760,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## formmail-mock
 - formmail/CVE-2009-1776
 
+## formupload-2024-wp-mock
+- wordpress-dhvc-form/CVE-2024-8420
+- wordpress-post-grid/CVE-2024-9636
+- wordpress-ultimate-gift-card/CVE-2024-8425
+- wordpress-ultimate-gift-card/CVE-2024-8425-upload
+- wordpress-whmpress/CVE-2024-9193
+
 ## formychat-mock
 - wordpress-social-contact-form/CVE-2026-28571
 
@@ -5847,6 +5854,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## fotoweb-login-xss-mock
 - fotoweb/fotoweb-login-to-xss
+
+## four-faith-mock
+- four-faith/CVE-2024-9644
 
 ## foxel-mock
 - foxel/CVE-2026-121555
