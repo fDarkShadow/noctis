@@ -1,6 +1,10 @@
 {
   "CVE-2025-0105": {"primary":[9.1],"secondary":[]},
   "CVE-2025-10134": {"primary":[],"secondary":[9.1]},
+  "CVE-2025-2101": {"primary":[],"secondary":[8.1]},
+  "CVE-2025-2105": {"primary":[],"secondary":[8.1]},
+  "CVE-2025-2270": {"primary":[],"secondary":[8.1]},
+  "CVE-2025-25246": {"primary":[],"secondary":[8.1]},
   "CVE-2025-53120": {"primary":[],"secondary":[9.4]},
   "CVE-2025-53825": {"primary":[9.8],"secondary":[9.4]},
   "CVE-2025-61777": {"primary":[9.1],"secondary":[9.4]},
