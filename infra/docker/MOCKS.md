@@ -15198,6 +15198,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## lucent-vitalsuite-mock
 - lucent-vitalsuite/CVE-2002-0236
 
+## lunna-catamaran-theme-mock
+- wordpress-basil-theme/CVE-2025-58940
+- wordpress-catamaran-theme/CVE-2025-58936
+- wordpress-fabric-theme/CVE-2025-58941
+- wordpress-lunna-theme/CVE-2025-58935
+- wordpress-tacticool-theme/CVE-2025-58937
+
 ## lupsonline-link-netwerk-15285-mock
 - wordpress-lupsonline-link-netwerk/CVE-2025-15285
 
