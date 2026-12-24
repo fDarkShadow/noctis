@@ -1,18 +1,18 @@
 # NetArtMedia PHP scripts, loginaction.php "Email" SQL injection (Jobs Portal 6.1, PHP Dating Site, Event Portal 2.0,
-# PHP Mall 4.1). One feed: the four products receive the same login request and, their
+# PHP Mall 4.1, Deals Portal). One feed: the five products receive the same login request and, their
 # source not being public, nothing tells them apart from outside. The parameter is the one of the published proofs of
-# concept (Exploit-DB 46575, 46576, 46560, 46562), with the XOR condition of 46575. The PHP Mall "id" parameter is not
+# concept (Exploit-DB 46575, 46576, 46560, 46562, 46582), with the XOR condition of 46575. The PHP Mall "id" parameter is not
 # probed: without a product marker any site with an injectable index.php?id= would be reported. SLEEP sits in a derived table, so it runs once per request. Read-only.
 uid: c9487d8c-3018-4f76-a94b-581b201f59a6
-name: "NetArtMedia PHP Mall, Jobs Portal, Event Portal and Dating Site unauthenticated SQL injection"
+name: "NetArtMedia PHP Mall, Jobs Portal, Event Portal, Dating Site and Deals Portal unauthenticated SQL injection"
 description: |
-  NetArtMedia Jobs Portal 6.1, PHP Dating Site, Event Portal 2.0 and PHP Mall 4.1 place the Email field of
-  loginaction.php in an SQL query without authentication. The finding proves the injection; which of the four
+  NetArtMedia Jobs Portal 6.1, PHP Dating Site, Event Portal 2.0, PHP Mall 4.1 and Deals Portal place the Email field of
+  loginaction.php in an SQL query without authentication. The finding proves the injection; which of the five
   products is installed cannot be told from outside. The test sends the same request with a condition that makes the database wait four seconds only
   when it is true, and reports the flaw when the true condition is answered at least three seconds later than
   the false one, twice. The web root and the usual installation folders are tried. The statements only read.
 category: sqli
-cves: [CVE-2019-25532, CVE-2019-25535, CVE-2019-25537, CVE-2019-25540, CVE-2019-25541]
+cves: [CVE-2019-25531, CVE-2019-25532, CVE-2019-25535, CVE-2019-25537, CVE-2019-25540, CVE-2019-25541]
 cvss: 8.2
 severity: high
 confidence_base: 0.30
@@ -21,6 +21,7 @@ services: [http, https]
 author: noctis
 version: "1.0.0"
 references:
+  - "https://nvd.nist.gov/vuln/detail/CVE-2019-25531"
   - "https://nvd.nist.gov/vuln/detail/CVE-2019-25532"
   - "https://nvd.nist.gov/vuln/detail/CVE-2019-25535"
   - "https://nvd.nist.gov/vuln/detail/CVE-2019-25537"
@@ -30,6 +31,7 @@ references:
   - "https://www.exploit-db.com/exploits/46576"
   - "https://www.exploit-db.com/exploits/46560"
   - "https://www.exploit-db.com/exploits/46562"
+  - "https://www.exploit-db.com/exploits/46582"
 
 steps:
   - id: init-hit
@@ -57,7 +59,7 @@ steps:
     var_value: {status: 0, body: "", duration_ms: 0}
     loop:
       var: dir
-      over: ["", "/jobsportal", "/eventportal", "/events", "/dating", "/datingsite", "/mall"]
+      over: ["", "/jobsportal", "/eventportal", "/events", "/dating", "/datingsite", "/mall", "/deals", "/dealsportal"]
   - id: login-reset-slow1
     action: set_var
     var_name: slow1
@@ -142,7 +144,7 @@ steps:
     on_match:
       finding:
         title: "SQL injection in loginaction.php (NetArtMedia PHP scripts)"
-        description: "The database waited only when the injected condition was true, so the Email parameter of loginaction.php is injected into SQL without authentication. The request matches the flaw reported in NetArtMedia Jobs Portal, Dating Site, Event Portal and PHP Mall; the product itself was not identified."
+        description: "The database waited only when the injected condition was true, so the Email parameter of loginaction.php is injected into SQL without authentication. The request matches the flaw reported in NetArtMedia Jobs Portal, Dating Site, Event Portal, Deals Portal and PHP Mall; the product itself was not identified."
         remediation: "Update or replace the script; until then use prepared statements for the parameter and filter it at the reverse proxy."
         confidence_delta: 0.67
         qod: 97
