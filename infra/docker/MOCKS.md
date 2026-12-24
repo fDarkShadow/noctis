@@ -26129,6 +26129,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-db-backup-4029-mock
 - wordpress-wp-db-backup/CVE-2026-4029
 
+## wp-delete-handlers-2025-mock
+- wordpress-buddypress-xprofile-image-field/CVE-2025-48158
+- wordpress-fw-food-menu/CVE-2025-49448
+- wordpress-fw-gallery/CVE-2025-49415
+- wordpress-opal-woo-custom-product-variation/CVE-2025-47535
+- wordpress-wp-pipes/CVE-2025-48267
+
 ## wp-dhtmlxspreadsheet-page-xss-mock
 - wordpress-dhtmlxspreadsheet/dhtmlxspreadsheet-page-xss
 

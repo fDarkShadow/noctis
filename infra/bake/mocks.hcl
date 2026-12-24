@@ -5719,6 +5719,7 @@ group "default" {
     "wp-cta-4661-mock",
     "wp-custom-pages-mock",
     "wp-db-backup-4029-mock",
+    "wp-delete-handlers-2025-mock",
     "wp-dhtmlxspreadsheet-page-xss-mock",
     "wp-directory-kit-mock",
     "wp-directorybox-mock",
@@ -57306,6 +57307,15 @@ target "wp-db-backup-4029-mock" {
   context    = "../docker/wp-db-backup-4029-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-db-backup-4029-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-delete-handlers-2025-mock" {
+  name       = "wp-delete-handlers-2025-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-delete-handlers-2025-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-delete-handlers-2025-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
