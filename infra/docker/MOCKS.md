@@ -1908,6 +1908,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## blackjumbodog-ftp-mock
 - blackjumbodog/CVE-2004-1439
 
+## blackmagic-web-presenter-mock
+- blackmagic-web-presenter/CVE-2025-57437
+
 ## blackstratus-logstorm-detect-mock
 - blackstratus/blackstratus-logstorm-detect
 
@@ -20849,6 +20852,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## realty-web-base-mock
 - realty-web-base/CVE-2009-1658
 
+## rebuild-mock
+- rebuild/CVE-2025-50900
+
 ## redatam-detect-mock
 - redatam/redatam-detect
 
@@ -21347,6 +21353,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## sapid-get-tree-root-path-lfi-mock
 - sapid/sapid-get-tree-root-path-lfi
+
+## sapido-config-mock
+- sapido-router/CVE-2025-6560
 
 ## saprouter-7093-mock
 - sap-router/CVE-2013-7093
@@ -23141,6 +23150,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## threecx-phone-system-mock
 - 3cx/3cx-phone-system-detect
+
+## thrivex-mock
+- thrivex/CVE-2025-57266
 
 ## thttpd-2628-mock
 - thttpd/CVE-2004-2628
