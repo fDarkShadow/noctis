@@ -1,0 +1,2 @@
+FROM noctis/py-mock-base:latest
+COPY server.py /app/server.py
