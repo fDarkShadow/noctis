@@ -3174,6 +3174,7 @@ group "default" {
     "net-billetterie-mock",
     "net2ftp-errormessage-xss-mock",
     "net2ftp-mock",
+    "netalertx-46506-mock",
     "netalertx-mock",
     "netapp-ontap-detect-mock",
     "netart-car-portal-login-mock",
@@ -34684,6 +34685,15 @@ target "net2ftp-mock" {
   context    = "../docker/net2ftp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/net2ftp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "netalertx-46506-mock" {
+  name       = "netalertx-46506-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/netalertx-46506-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/netalertx-46506-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

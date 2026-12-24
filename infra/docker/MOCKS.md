@@ -17897,6 +17897,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## net2ftp-mock
 - net2ftp/net2ftp-admin1-template-lfi
 
+## netalertx-46506-mock
+- netalertx/CVE-2024-46506
+
 ## netalertx-mock
 - netalertx/CVE-2025-32440
 
