@@ -4,7 +4,8 @@
 WP_PRODUCT: dhvc | giftcard | whmpress | postgrid. WP_MODE: vuln | patched.
 WP_VARIANT: "" (readme), assets (no readme, ?ver= on the home page), libs (no readme, only libraries),
 other (another product), noinc (WHMpress: vulnerable version, include not reachable),
-catchall (WHMpress: every include request answers the OPML), noexec (upload served as source).
+catchall (WHMpress: every include request answers the OPML), noexec (upload served as source),
+blocked (upload never served), revision (WHMpress older release with a revision, under /blog).
 """
 import os
 import re
@@ -46,12 +47,21 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         path = self.path.split("?")[0]
+        if VARIANT == "revision":
+            if path == "/":
+                return self._send(200, '<html><script src="/blog/wp-content/plugins/%s/js/whmpress.js"></script></html>' % SLUG)
+            if path == "/blog/wp-content/plugins/%s/readme.txt" % SLUG:
+                version = "5.9-revision-2" if VULN else "6.3-revision-1"
+                return self._send(200, "=== %s ===\nStable tag: %s\n" % (TITLE, version), "text/plain")
+            return self._send(404, "Not found")
         if VARIANT == "other":
             if path.endswith("/readme.txt"):
                 return self._send(200, "=== Another Plugin ===\nStable tag: 1.0.0\n", "text/plain")
             return self._send(200, "<html><body>A blog</body></html>")
         m = re.match(r"^/wp-content/uploads/mwb_browse/([\w.-]+)$", path)
         if m and m.group(1) in UPLOADS:
+            if VARIANT == "blocked":
+                return self._send(403, "Forbidden")
             data = UPLOADS[m.group(1)]
             if VARIANT == "noexec":
                 return self._send(200, data, "text/plain")
@@ -76,7 +86,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         path, _, query = self.path.partition("?")
         body = self.rfile.read(int(self.headers.get("Content-Length") or 0))
-        if path != "/wp-admin/admin-ajax.php" or VARIANT == "other":
+        if path != ("/blog" if VARIANT == "revision" else "") + "/wp-admin/admin-ajax.php" or VARIANT == "other":
             return self._send(404, "Not found")
         if PRODUCT == "giftcard" and query == "action=mwb_wgm_preview_mail":
             name = re.search(rb'name="file"; filename="([\w.-]+)"\r\nContent-Type: [^\r]*\r\n\r\n', body)
