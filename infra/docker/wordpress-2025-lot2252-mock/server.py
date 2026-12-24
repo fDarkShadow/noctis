@@ -8,7 +8,7 @@ from urllib.parse import parse_qs, unquote, urlsplit
 from mocklib import serve
 
 MODE = os.environ.get("LOT_MODE", "patched")
-VULNERABLE = MODE in ("vuln", "version_only", "assets")
+VULNERABLE = MODE in ("vuln", "version_only", "assets", "tax")
 
 # slug: (readme file, readme title, vulnerable version, fixed version)
 PLUGINS = {
@@ -44,6 +44,8 @@ class Handler(BaseHTTPRequestHandler):
                     break
                 if MODE == "other":
                     return self._send(200, "=== Another Plugin ===\nStable tag: %s\n" % old)
+                if slug == "click-pledge-wpjobboard" and not VULNERABLE:
+                    title = "Click & Pledge WPJobBoard"
                 return self._send(200, "=== %s ===\nStable tag: %s\n" % (title, old if VULNERABLE else new))
         if path == "/":
             tags = ""
@@ -64,20 +66,21 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(400, "0", "text/html")
         if action == "ajax_get_pachetomat":
             m = re.fullmatch(r"-1 OR (\d+)=(\d+)", form.get("pachetomat", ""))
-            if MODE == "vuln" and m and m.group(1) == m.group(2):
+            if MODE in ("vuln", "tax") and m and m.group(1) == m.group(2):
                 return self._send(200, '{"pachetomat":{"dp_id":"1","dp_denumire":"Locker A"}}', "text/html")
             return self._send(200, "", "text/html")
         if action == "process_campaign":
             m = re.search(r"SELECT SLEEP\((\d)\)", form.get("post_ids", ""))
-            if MODE == "vuln" and m and form.get("type") == "abandoned_data" and form.get("phone") == "x":
+            if MODE in ("vuln", "tax") and m and form.get("type") == "abandoned_data" and form.get("phone") == "x":
                 time.sleep(int(m.group(1)))
             return self._send(200, "0", "text/html")
         if action == "cnp_jbcnpgettotal":
             inner = dict(p.split("=", 1) for p in form.get("cnpfrmid", "").split("&") if "=" in p)
             code = unquote(inner.get("clickandpledge_coupon_code", ""))
             m = re.search(r'^x" AND 1=0 UNION SELECT -\((\d+)\*(\d+)\),2 -- a$', code)
-            if MODE == "vuln" and m:
-                return self._send(200, str(int(m.group(1)) * int(m.group(2)) * 100), "text/html")
+            if MODE in ("vuln", "tax") and m:
+                rate = 120 if MODE == "tax" else 100
+                return self._send(200, str(int(m.group(1)) * int(m.group(2)) * rate), "text/html")
             return self._send(200, "0", "text/html")
         return self._send(400, "0", "text/html")
 
