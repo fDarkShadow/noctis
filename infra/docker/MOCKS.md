@@ -7785,6 +7785,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - tomee/CVE-2026-111264
 - urbango-membership/CVE-2025-3278
 - wordpress-abelle-theme/CVE-2025-69142
+- wordpress-addify-registration-fields/CVE-2025-60207
 - wordpress-advanced-posts-listing/CVE-2026-39796
 - wordpress-age-restriction/CVE-2025-7401
 - wordpress-agora-theme/CVE-2026-65578
@@ -7792,6 +7793,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-ai-engine/CVE-2026-110732
 - wordpress-ai-website-builder/CVE-2026-82923
 - wordpress-ajax-load-more-cache/CVE-2026-61991
+- wordpress-alone-theme/CVE-2025-60206
 - wordpress-ann-theme/CVE-2026-65581
 - wordpress-authorizer/CVE-2026-103752
 - wordpress-automation-web-platform/CVE-2026-14281
@@ -7818,6 +7820,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-dom-theme/CVE-2025-69146
 - wordpress-drag-and-drop-elementor/CVE-2026-124218
 - wordpress-drone-media-theme/CVE-2026-66482
+- wordpress-drop-uploader-cf7/CVE-2025-53283
 - wordpress-ebook-store/CVE-2025-7437
 - wordpress-echo-rss/CVE-2025-4391
 - wordpress-education-theme/CVE-2026-66483
@@ -7833,6 +7836,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-front-end-only-users/CVE-2025-2005
 - wordpress-gat-theme/CVE-2025-69145
 - wordpress-geodirectory/CVE-2026-84813
+- wordpress-global-dns/CVE-2025-53577
 - wordpress-golo-theme/CVE-2025-4797
 - wordpress-goza-theme/CVE-2025-10134
 - wordpress-goza-theme/CVE-2025-10690
@@ -7844,6 +7848,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-line-agency-theme/CVE-2025-69175
 - wordpress-loginpress-pro/CVE-2025-7444
 - wordpress-marcell/CVE-2026-62001
+- wordpress-medcity-theme/CVE-2025-58963
 - wordpress-meta-box-aio/CVE-2026-39761
 - wordpress-miniorange-otp-verification/CVE-2026-85984
 - wordpress-mission-theme/CVE-2025-69143
