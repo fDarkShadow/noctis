@@ -3849,6 +3849,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - dell-unity/CVE-2025-22398
 - dell-unity/CVE-2025-24382
 - dell-unity/CVE-2025-24383
+- dell-unity/CVE-2025-36604
 
 ## delta-dvp12se-mock
 - delta-dvp12se/CVE-2026-12819
@@ -6287,6 +6288,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## hastymail-4542-mock
 - hastymail/CVE-2011-4542
+
+## haxcms-mock
+- haxcms/CVE-2025-54137
 
 ## hcl-domino-detect-mock
 - lotus-domino/hcl-domino-http-detect

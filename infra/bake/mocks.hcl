@@ -1796,6 +1796,7 @@ group "default" {
     "hassan-shopping-cart-mock",
     "hastymail-4541-mock",
     "hastymail-4542-mock",
+    "haxcms-mock",
     "hcl-domino-detect-mock",
     "headlessx-redis-mock",
     "healthd-detect-mock",
@@ -22059,6 +22060,15 @@ target "hastymail-4542-mock" {
   context    = "../docker/hastymail-4542-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/hastymail-4542-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "haxcms-mock" {
+  name       = "haxcms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/haxcms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/haxcms-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
