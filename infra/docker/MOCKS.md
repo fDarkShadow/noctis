@@ -25326,6 +25326,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-object-sync-mock
 - wordpress-object-sync-for-salesforce/CVE-2026-15162
 
+## wordpress-officelocator-analyticswp-mock
+- wordpress-analyticswp/CVE-2025-39389
+- wordpress-hospital-management/CVE-2025-39386
+- wordpress-local-magic/CVE-2025-32636
+- wordpress-office-locator/CVE-2025-32665
+- wordpress-wpgym/CVE-2025-32643
+
 ## wordpress-online-contact-widget-mock
 - wordpress-online-contact-widget/CVE-2026-32472
 
