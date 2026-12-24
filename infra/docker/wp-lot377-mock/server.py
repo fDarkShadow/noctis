@@ -3,7 +3,7 @@
 
 WP377_PRODUCT: learn-manager | tainacan | my-calendar | eventer | bookingpress
 WP377_MODE:    vuln | patched
-WP377_VARIANT: "" | other (another product on the same paths)
+WP377_VARIANT: "" | other (another product on the same paths) | namesake (eventer: the wordpress.org plugin)
 """
 import os
 import re
@@ -15,6 +15,7 @@ from mocklib import serve
 PRODUCT = os.environ.get("WP377_PRODUCT", "learn-manager")
 VULN = os.environ.get("WP377_MODE", "patched") == "vuln"
 OTHER = os.environ.get("WP377_VARIANT", "") == "other"
+NAMESAKE = os.environ.get("WP377_VARIANT", "") == "namesake"
 
 # product -> (slug, readme header, vulnerable version, fixed version)
 PLUGINS = {
@@ -50,6 +51,8 @@ class Handler(BaseHTTPRequestHandler):
             if OTHER:
                 header = "Another Plugin"
             if parts.path == "/wp-content/plugins/%s/readme.txt" % slug:
+                if NAMESAKE and PRODUCT == "eventer":
+                    return self._send(200, "=== Eventer ===\nStable tag: 0.1.1\nShortcodes\n* [eventer_submit_form]\n", "text/plain")
                 return self._send(200, "=== %s ===\nStable tag: %s\n" % (header, vuln if VULN else fixed), "text/plain")
         query = parse_qs(parts.query)
         if PRODUCT == "tainacan" and parts.path == "/wp-json/tainacan/v2/items":
