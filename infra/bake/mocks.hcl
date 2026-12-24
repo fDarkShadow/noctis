@@ -1918,6 +1918,7 @@ group "default" {
     "hisilicon-telnet-mock",
     "history-log-by-click5-mock",
     "hive-saml-mock",
+    "hlr-kel-arp-fpd-sslw-mock",
     "hnap-detect-mock",
     "home-assistant-backup-mock",
     "home-assistant-detect-mock",
@@ -23526,6 +23527,15 @@ target "hive-saml-mock" {
   context    = "../docker/hive-saml-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/hive-saml-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "hlr-kel-arp-fpd-sslw-mock" {
+  name       = "hlr-kel-arp-fpd-sslw-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hlr-kel-arp-fpd-sslw-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hlr-kel-arp-fpd-sslw-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
