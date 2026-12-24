@@ -6514,6 +6514,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## guppy-3156-mock
 - guppy/CVE-2005-3156
 
+## gutenberg-data-lot2413-mock
+- wordpress-multivendorx/CVE-2025-48261
+- wordpress-otter-blocks/CVE-2025-55715
+- wordpress-permalink-manager/CVE-2025-59010
+- wordpress-simple-job-board/CVE-2025-59579
+- wordpress-woocommerce-orders-customers-exporter/CVE-2025-48331
+
 ## gw-security-camera-default-mock
 - gw-security/gw-security-camera-default-credentials
 

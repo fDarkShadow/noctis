@@ -1834,6 +1834,7 @@ group "default" {
     "guppy-2026-mock",
     "guppy-2853-mock",
     "guppy-3156-mock",
+    "gutenberg-data-lot2413-mock",
     "gw-security-camera-default-mock",
     "gwpmergetags-49271-mock",
     "gym-management-mock",
@@ -22699,6 +22700,15 @@ target "guppy-3156-mock" {
   context    = "../docker/guppy-3156-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/guppy-3156-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "gutenberg-data-lot2413-mock" {
+  name       = "gutenberg-data-lot2413-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/gutenberg-data-lot2413-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/gutenberg-data-lot2413-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
