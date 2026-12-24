@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # Mock of WordPress version files for Spirit Framework and WooCommerce Designer Pro.
-# LOT_PRODUCT: spirit | wcdp | wcdp-read (CVE-2025-10897 bounds); LOT_MODE: vuln | patched; LOT_VARIANT: assets (no readme, the version is only on the
+# LOT_PRODUCT: spirit | wcdp | wcdp-read (CVE-2025-10897 bounds) | wcdp-upload (CVE-2025-60219 bounds); LOT_MODE: vuln | patched; LOT_VARIANT: assets (no readme, the version is only on the
 # home page), libs (home page carries bundled libraries only), other (another product under the same paths),
 # mixed (assets disagree on the version), single (one unlisted library is the only versioned asset).
 import os
@@ -13,6 +13,7 @@ PRODUCT = os.environ.get("LOT_PRODUCT", "")
 VARIANT = os.environ.get("LOT_VARIANT", "")
 PRODUCTS = {"spirit": ("spirit-framework", "Spirit Framework", "1.2.14", "1.2.15"),
             "wcdp": ("wc-designer-pro", "WooCommerce Designer Pro", "1.9.26", "1.9.27"),
+            "wcdp-upload": ("wc-designer-pro", "WooCommerce Designer Pro", "1.9.24", "1.9.25"),
             "wcdp-read": ("wc-designer-pro", "WooCommerce Designer Pro", "1.9.28", "1.9.31")}
 
 
