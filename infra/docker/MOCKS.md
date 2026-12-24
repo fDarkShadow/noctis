@@ -586,6 +586,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-mamita-theme/CVE-2025-49361
 - wordpress-militarology-theme/CVE-2025-49360
 
+## ancora-lot2320-theme-mock
+- wordpress-frame-theme/CVE-2025-58899
+- wordpress-healthhub-theme/CVE-2025-58898
+- wordpress-integro-theme/CVE-2025-58895
+- wordpress-otaku-theme/CVE-2025-58896
+- wordpress-tourimo-theme/CVE-2025-58892
+
 ## andromeda-xss-mock
 - andromeda-mp3-server/andromeda-mp3-server-xss
 
@@ -24707,6 +24714,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-multivendorx/CVE-2025-49916
 - wordpress-wp-pipes/CVE-2025-60227
 
+## wordpress-2025-lot2309-mock
+- wordpress-berger-theme/CVE-2025-53335
+- wordpress-etta-theme/CVE-2025-53430
+- wordpress-eximious-magazine-theme/CVE-2025-53248
+- wordpress-exit-game-theme/CVE-2025-53429
+- wordpress-jannah-theme/CVE-2025-53334
+
 ## wordpress-2026-lot112-mock
 - bit-integrations/CVE-2026-15006
 - formgent/CVE-2026-3141
@@ -26084,6 +26098,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-oshine-theme/CVE-2025-14359
 - wordpress-rozy-theme/CVE-2025-12549
 
+## wordpress-themes-lfi-2304-mock
+- wordpress-amuli-theme/CVE-2025-50003
+- wordpress-athens-theme/CVE-2025-49994
+- wordpress-femme-theme/CVE-2025-49943
+- wordpress-gardis-theme/CVE-2025-49942
+- wordpress-networker-theme/CVE-2025-52723
+
 ## wordpress-themes-poi-2026-mock
 - wordpress-alloggio/CVE-2026-39539
 - wordpress-fidalgo/CVE-2026-39554
@@ -26859,6 +26880,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-paragon-theme/CVE-2025-58225
 - wordpress-rally-theme/CVE-2025-53448
 - wordpress-woohoo-theme/CVE-2025-58706
+
+## wp-lot2326-mock
+- wordpress-aromatica-theme/CVE-2025-58948
+- wordpress-athos-theme/CVE-2025-58947
+- wordpress-heartstar-theme/CVE-2025-60046
+- wordpress-lione-theme/CVE-2025-58950
+- wordpress-spock-theme/CVE-2025-58949
 
 ## wp-lot239-2026-mock
 - wordpress-advance-guest-post/CVE-2026-118063
