@@ -1597,6 +1597,7 @@ group "default" {
     "floci-mock",
     "flowise-8943-mock",
     "flowise-lot638-mock",
+    "fluent-async-ssrf-mock",
     "flussonic-traversal-lfi-mock",
     "flynax-flr-mock",
     "fnwc-saferpay-mock",
@@ -1853,6 +1854,7 @@ group "default" {
     "gwpmergetags-49271-mock",
     "gym-management-mock",
     "h2ogpt-mock",
+    "h5ap-stream-mock",
     "ha-bridge-detect-mock",
     "ha-bridge-mock",
     "habari-config-path-mock",
@@ -2550,6 +2552,7 @@ group "default" {
     "kyocera-1026-mock",
     "kyocera-50932-mock",
     "kyocera-printer-http-detect-mock",
+    "laborator-route-mock",
     "labwiki-recentchanges-xss-mock",
     "labwiki-xss-mock",
     "lam-selfservicesaveok-xss-mock",
@@ -20619,6 +20622,15 @@ target "flowise-lot638-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "fluent-async-ssrf-mock" {
+  name       = "fluent-async-ssrf-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/fluent-async-ssrf-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/fluent-async-ssrf-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "flussonic-traversal-lfi-mock" {
   name       = "flussonic-traversal-lfi-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -22908,6 +22920,15 @@ target "h2ogpt-mock" {
   context    = "../docker/h2ogpt-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/h2ogpt-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "h5ap-stream-mock" {
+  name       = "h5ap-stream-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/h5ap-stream-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/h5ap-stream-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -29138,6 +29159,15 @@ target "kyocera-printer-http-detect-mock" {
   context    = "../docker/kyocera-printer-http-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/kyocera-printer-http-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "laborator-route-mock" {
+  name       = "laborator-route-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/laborator-route-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/laborator-route-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
