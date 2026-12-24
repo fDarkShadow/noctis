@@ -490,6 +490,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## allocpsa-sessid-xss-mock
 - allocpsa/allocpsa-login-sessid-xss
 
+## allsky-mock
+- allsky/CVE-2025-63414
+
 ## allwebmenus-mock
 - wordpress/CVE-2011-3981
 
@@ -4224,6 +4227,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## dotnetnuke-5117-mock
 - dotnetnuke/CVE-2013-5117
+
+## dotnetnuke-64095-mock
+- dotnetnuke/CVE-2025-64095
 
 ## dotnetnuke-ajaxfbs-mock
 - dotnetnuke/dotnetnuke-ajaxfbs-browser-exposure

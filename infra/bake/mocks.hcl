@@ -156,6 +156,7 @@ group "default" {
     "allegro-rompager-6786-mock",
     "allegro-rompager-mock",
     "allocpsa-sessid-xss-mock",
+    "allsky-mock",
     "allwebmenus-mock",
     "alpha-asl26555-mock",
     "alstrasoft-askme-mock",
@@ -1169,6 +1170,7 @@ group "default" {
     "dotnetnuke-4514-mock",
     "dotnetnuke-4649-mock",
     "dotnetnuke-5117-mock",
+    "dotnetnuke-64095-mock",
     "dotnetnuke-ajaxfbs-mock",
     "dotnetnuke-detect-mock",
     "dotnetnuke-mock",
@@ -7049,6 +7051,15 @@ target "allocpsa-sessid-xss-mock" {
   context    = "../docker/allocpsa-sessid-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/allocpsa-sessid-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "allsky-mock" {
+  name       = "allsky-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/allsky-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/allsky-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -16110,6 +16121,15 @@ target "dotnetnuke-5117-mock" {
   context    = "../docker/dotnetnuke-5117-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dotnetnuke-5117-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dotnetnuke-64095-mock" {
+  name       = "dotnetnuke-64095-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dotnetnuke-64095-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dotnetnuke-64095-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
