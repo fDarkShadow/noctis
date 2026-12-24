@@ -6864,6 +6864,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## horos-web-portal-traversal-mock
 - horos/horos-web-portal-directory-traversal
 
+## horovod-mock
+- horovod/CVE-2024-10190
+
 ## hospital-finaluser-jobbank-mock
 - wordpress-final-user/CVE-2025-69187
 - wordpress-fitness-trainer/CVE-2025-69188
@@ -8476,6 +8479,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-stats-manager/CVE-2026-96267
 - wordpress-wp-user-manager/CVE-2025-60245
 - wordpress-wp-webhooks/CVE-2025-66074
+- wordpress-wpbot-pro/CVE-2024-13091
 - wordpress-wpbot-pro/CVE-2025-47582
 - wordpress-wpeventplus/CVE-2025-47581
 - wordpress-wplms/CVE-2025-49925
@@ -13651,6 +13655,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ivanti-epm-mock
 - ivanti-epm/CVE-2024-10811
+- ivanti-epm/CVE-2024-13159
+- ivanti-epm/CVE-2024-13160
+- ivanti-epm/CVE-2024-13161
 - ivanti-epm/CVE-2024-29824
 - ivanti-epm/CVE-2026-1603
 
@@ -15185,6 +15192,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## logitech-slimproto-udp-mock
 - logitech-media-server/logitech-media-server-udp-detect
+
+## logitime-webclock-mock
+- logitime-webclock/CVE-2024-55971
 
 ## logrhythm-netmon-mock
 - logrhythm/logrhythm-netmon-forged-token-auth-bypass
@@ -25988,6 +25998,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-iwantonebutton/wordpress-iwantonebutton-post-id-xss
 
 ## wordpress-javo-foodbakery-mock
+- wordpress-foodbakery/CVE-2024-13011
 - wordpress-foodbakery/CVE-2025-0180
 - wordpress-foodbakery/CVE-2025-0181
 - wordpress-foodbakery/CVE-2025-32927
