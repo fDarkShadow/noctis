@@ -185,6 +185,7 @@ group "default" {
     "anaconda-mock",
     "analogx-simpleserver-mock",
     "ancora-lfi-themes-mock",
+    "ancora-lot2320-theme-mock",
     "andromeda-xss-mock",
     "anima-gallery-mock",
     "annuaire-0899-mock",
@@ -5860,7 +5861,6 @@ group "default" {
     "wp-lot2288-theme-mock",
     "wp-lot2298-mock",
     "wp-lot2313-mock",
-    "wp-lot2320-theme-mock",
     "wp-lot239-2026-mock",
     "wp-lot248-mock",
     "wp-lot250-mock",
@@ -7858,6 +7858,15 @@ target "ancora-lfi-themes-mock" {
   context    = "../docker/ancora-lfi-themes-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ancora-lfi-themes-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ancora-lot2320-theme-mock" {
+  name       = "ancora-lot2320-theme-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ancora-lot2320-theme-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ancora-lot2320-theme-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -58632,15 +58641,6 @@ target "wp-lot2313-mock" {
   context    = "../docker/wp-lot2313-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-lot2313-mock:${variant}"]
-  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
-}
-
-target "wp-lot2320-theme-mock" {
-  name       = "wp-lot2320-theme-mock-${variant}"
-  matrix     = { variant = ["vuln", "patched"] }
-  context    = "../docker/wp-lot2320-theme-mock"
-  dockerfile = "Dockerfile.${variant}"
-  tags       = ["noctis/wp-lot2320-theme-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
