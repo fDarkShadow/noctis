@@ -10,7 +10,7 @@ MODE = os.environ.get("WOOLENTOR_MODE", "patched")
 
 
 NONCE = "a1b2c3d4e5"
-OPML = '<?xml version="1.0"?>\n<opml version="1.0">\n\t<head>\n\t\t<title>\n\t\tLinks for Shop\t\t</title>\n\t</head>\n\t<body>\n</body>\n</opml>\n'
+OPML = '<?xml version="1.0"?>\n<opml version="1.0">\n\t<head>\n\t\t<title>\n\t\tLiens pour Boutique\t\t</title>\n\t</head>\n\t<body>\n</body>\n</opml>\n'
 GRID = '<div class="woolentor-product-item" data-product-id="12">Product</div>'
 
 
