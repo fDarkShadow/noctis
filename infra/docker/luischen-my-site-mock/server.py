@@ -3,6 +3,7 @@
 
 MYSITE_MODE: vuln      /;/admin/links and /admin/css/../links reach the controller
   patched   the path is normalised first: both are redirected to the login
+  path_parameter / dot_segment  only that one of the two spellings gets through
   other     same flaw behind a different product's login page
   catchall  every admin path, the plain one too, answers the template error
 """
@@ -47,7 +48,8 @@ class Handler(BaseHTTPRequestHandler):
             else:
                 self._login()
         elif path in ("/;/admin/links", "/admin/css/../links"):
-            if MODE == "patched":
+            spelling = "path_parameter" if path.startswith("/;/") else "dot_segment"
+            if MODE == "patched" or MODE in ("path_parameter", "dot_segment") and MODE != spelling:
                 self._login()
             else:
                 self._send(500, ERROR, "application/json")

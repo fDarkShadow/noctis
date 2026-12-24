@@ -5794,7 +5794,7 @@
   "wordpress-wp-abstracts/CVE-2025-48338.yaml": "30af30b1ce81cd121d76344d751420907f0c2e896b5911054912ffe16dc7277c",
   "maian-gallery/maian-gallery-search-type-sqli.yaml": "b89eb85e44b0e243efba33104cf0c7518ddb97c8bf143263020daf06e2bcb39b",
   "my-site/my-site-admin-auth-bypass.yaml": "46ed34ede7fa77c7e1150600af43fc500967f2f8e9654eff05cfdb0d681c3acf",
-  "siemens-siprotec5/CVE-2024-54015.yaml": "aadcbbd2d7f7ee84c0d0f2af3c34448de95ce594c90db29b240a11f66a16deed",
+  "siemens-siprotec5/CVE-2024-54015.yaml": "ccf1e3558437b467a41438c5485112d4cfe67b9e9e0785286ceaaa585ff98de5",
   "springbootblog/CVE-2024-53494.yaml": "eb5afdb572472e5b44dbbaa408ae3d13c7a63f7af925d307ecc472d69f348643",
   "mailenable/CVE-2012-0389.yaml": "09945c1ed1a872d80525b4717d875f1bec22bfc10a0cc1be3d89c1a5404a812f",
   "mailenable/CVE-2015-9277.yaml": "a0a2b707f6ca22baddbb612d849c86e5f16eebe3630b06b9d2ad1a0aafde8a15",
