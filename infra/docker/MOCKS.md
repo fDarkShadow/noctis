@@ -3276,6 +3276,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cua-computer-server-mock
 - cua-computer-server/CVE-2026-86121
 
+## cubeapm-mock
+- cubeapm/CVE-2025-57564
+
 ## cubecart-3152-mock
 - cubecart/CVE-2005-3152
 
@@ -3597,6 +3600,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## dahua-33045-mock
 - dahua/CVE-2021-33045
+
+## dahua-34059-mock
+- dahua/CVE-2025-34059
 
 ## dahua-9680-mock
 - dahua/CVE-2019-9680
@@ -3935,6 +3941,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## direct-news-mock
 - direct-news/CVE-2010-1342
+
+## directadmin-mock
+- directadmin/CVE-2025-56551
 
 ## directory-listing-mock
 - general/directory-listing
@@ -8143,6 +8152,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - checkmk/CVE-2023-6251
 - churchcrm/CVE-2026-39337
 - churchcrm/CVE-2026-42288
+- cisco-asa/CVE-2025-20363
 - cleantalk-anti-spam/CVE-2026-1490
 - cloud-controller/CVE-2026-59387
 - cms-made-simple/CVE-2016-7904
@@ -10304,6 +10314,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - serendipity/CVE-2017-5609
 - serendipity/CVE-2019-11870
 - shiny/CVE-2026-123729
+- sitecore/CVE-2025-34139
 - siyuan/CVE-2026-134245
 - siyuan/CVE-2026-134247
 - siyuan/CVE-2026-134249
@@ -10974,6 +10985,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-forminator/CVE-2024-1794
 - wordpress-forminator/CVE-2024-29777
 - wordpress-forminator/CVE-2024-3053
+- wordpress-forminator/CVE-2025-6463
 - wordpress-forminator/CVE-2025-6464
 - wordpress-forminator/CVE-2026-15748
 - wordpress-forminator/CVE-2026-5192
@@ -11133,6 +11145,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-loops-and-logic/loops-logic-unauthenticated-data-read
 - wordpress-lumise/CVE-2026-15323
 - wordpress-lumise/CVE-2026-9713
+- wordpress-madara-core/CVE-2025-7712
 - wordpress-magic-login-mail/CVE-2026-126721
 - wordpress-mail-mint/CVE-2026-10196
 - wordpress-mailchimp-for-woocommerce/CVE-2022-2267
@@ -14161,6 +14174,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## limbo-cms-mock
 - limbo-cms/CVE-2005-4317
+
+## limesurvey-34120-mock
+- limesurvey/CVE-2025-34120
 
 ## limesurvey-detect-mock
 - limesurvey/limesurvey-detect
@@ -20846,6 +20862,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## shellshock-mock
 - shellshock/CVE-2014-6271
 
+## shibboleth-sp-mock
+- shibboleth-sp/CVE-2025-9943
+
 ## shinobi-82448-mock
 - shinobi/CVE-2026-82448
 
@@ -23034,6 +23053,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## versa-concerto-mock
 - versa-concerto/CVE-2025-34026
+- versa-concerto/CVE-2025-34027
 
 ## vertrigoserv-5102-mock
 - vertrigoserv/CVE-2012-5102
