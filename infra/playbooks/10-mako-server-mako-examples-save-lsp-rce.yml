@@ -4,7 +4,7 @@
   gather_facts: false
   vars:
     cve_id: "mako-examples-save-lsp-rce"
-    expected_cves: []
+    expected_cves: [CVE-2025-34095]
     feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/mako-server/mako-examples-save-lsp-rce.yaml"
   roles:
     - common_docker
