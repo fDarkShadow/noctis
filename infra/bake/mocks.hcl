@@ -374,6 +374,7 @@ group "default" {
     "axigen-3459-mock",
     "axigen-webadmin-mock",
     "axiom-five-lfi-themes-mock",
+    "axiom-lfi-themes-mock",
     "axiomthemes-lot2323-mock",
     "axis-camera-8256-mock",
     "axis-camera-mock",
@@ -5672,6 +5673,7 @@ group "default" {
     "wordpress-themes-2318-mock",
     "wordpress-themes-2319-mock",
     "wordpress-themes-2325-mock",
+    "wordpress-themes-2336-mock",
     "wordpress-themes-lfi-198-mock",
     "wordpress-themes-lfi-2026-mock",
     "wordpress-themes-lfi-2273-mock",
@@ -9560,6 +9562,15 @@ target "axiom-five-lfi-themes-mock" {
   context    = "../docker/axiom-five-lfi-themes-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/axiom-five-lfi-themes-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "axiom-lfi-themes-mock" {
+  name       = "axiom-lfi-themes-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/axiom-lfi-themes-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/axiom-lfi-themes-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -56953,6 +56964,15 @@ target "wordpress-themes-2325-mock" {
   context    = "../docker/wordpress-themes-2325-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-themes-2325-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-themes-2336-mock" {
+  name       = "wordpress-themes-2336-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-themes-2336-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-themes-2336-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
