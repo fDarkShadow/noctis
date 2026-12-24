@@ -166,6 +166,7 @@ group "default" {
     "alt-n-webadmin-mock",
     "alya-cgi-backdoor-mock",
     "amanda-udp-mock",
+    "amansuryawanshi-gym-mock",
     "amasty-orderattr-mock",
     "amcrest-12984-mock",
     "amcrest-3948-mock",
@@ -5185,6 +5186,7 @@ group "default" {
     "wordpress-avada-2340-mock",
     "wordpress-bbs-20072-mock",
     "wordpress-bccf-20068-mock",
+    "wordpress-bit-form-mock",
     "wordpress-blog-floating-button-mock",
     "wordpress-bonuspressx-xss-mock",
     "wordpress-booking-calendar-contact-form-mock",
@@ -7312,6 +7314,15 @@ target "amanda-udp-mock" {
   context    = "../docker/amanda-udp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/amanda-udp-mock:${variant}"]
+}
+
+target "amansuryawanshi-gym-mock" {
+  name       = "amansuryawanshi-gym-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/amansuryawanshi-gym-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/amansuryawanshi-gym-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "amasty-orderattr-mock" {
@@ -52181,6 +52192,15 @@ target "wordpress-bccf-20068-mock" {
   context    = "../docker/wordpress-bccf-20068-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-bccf-20068-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-bit-form-mock" {
+  name       = "wordpress-bit-form-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-bit-form-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-bit-form-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

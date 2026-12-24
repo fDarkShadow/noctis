@@ -523,6 +523,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## amanda-udp-mock
 - amanda/amanda-client-version
 
+## amansuryawanshi-gym-mock
+- amansuryawanshi-gym-management-system/CVE-2025-67147
+
 ## amasty-orderattr-mock
 - amasty-order-attributes/CVE-2026-53787
 
@@ -23945,6 +23948,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-bccf-20068-mock
 - wordpress-booking-calendar-contact-form/CVE-2016-20068
 
+## wordpress-bit-form-mock
+- wordpress-bit-form/CVE-2025-6679
+
 ## wordpress-blog-floating-button-mock
 - wordpress-blog-floating-button/CVE-2026-131841
 
@@ -24508,6 +24514,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-simple-membership/CVE-2026-97337
 
 ## wordpress-simple-payment-mock
+- wordpress-simple-payment/CVE-2025-6688
 - wordpress-simple-payment/CVE-2026-81767
 
 ## wordpress-simply-poll-mock
