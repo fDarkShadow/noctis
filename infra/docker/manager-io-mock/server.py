@@ -19,7 +19,7 @@ OLD_PAGE = (
     '<form method="POST"><label>Username</label><input type="text" name="Username" value="administrator" />'
     "<button>Next</button></form></body></html>"
 )
-# Builds of June 2024 load no htmx.js.
+# Builds of early to mid 2024 load no htmx.js.
 OLDEST_PAGE = OLD_PAGE.replace('<script src="resources/htmx/htmx.js?{v}"></script>', "")
 VERSION = "25.11.1.3085" if MODE == "vuln" else "25.11.1.3086"
 
@@ -56,13 +56,12 @@ class Handler(BaseHTTPRequestHandler):
         if MODE == "other":
             # Another application with a versioned favicon on its own login page.
             return self._send(200, '<title>Login</title><link href="favicon.ico?version=1.0.0.1">'
-                                   '<link href="resources/fontawesome/all.css?1.0.0.1">'
-                                   '<link href="resources/tailwind/output.css?1.0.0.1">'
+                                   '<link href="resources/tailwind/output.css?12.0.0.1">'
                                    '<input name="Username">')
         if self.path == "/login" and MODE in OLD:
             return self._send(200, OLD_PAGE.format(v=OLD[MODE]))
         if self.path == "/" and MODE == "vuln_2406":
-            # June 2024 builds redirect /login to the root, which serves the login page.
+            # Some 2024 and 2025 builds redirect /login to the root, which serves the login page.
             return self._send(200, OLDEST_PAGE.format(v="24.6.30.1707"))
         if self.path == "/login" and MODE != "vuln_2406":
             return self._send(200, PAGE.format(v=VERSION))

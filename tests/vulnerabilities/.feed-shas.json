@@ -5823,7 +5823,7 @@
   "manager-io/CVE-2025-54122.yaml": "f00682626ebd18f525349db9e09ec319b36f01bc9fd76cee3de5627daba42cfc",
   "wordpress-alone-theme/CVE-2025-52718.yaml": "f2f9b38d173a4021ad00ffee7c764eb6168624f0c09217f1b2115e6537fd961c",
   "wordpress-ce21-suite/CVE-2025-11008.yaml": "c4e5c9cd5831ca576d81be93bae449593a93f8ae232a675f61810c42e8e264ba",
-  "manager-io/CVE-2025-64180.yaml": "d43b84d18f6a1c5c4d1ae5ab6a6aa0f7a3778cc0e167286de5edc5d2661924f5",
+  "manager-io/CVE-2025-64180.yaml": "7cf2924acc46af180f2a110b23220aa47a07f69ad274d8214bf02155c455b66e",
   "manageupsnet/manageupsnet-ftp-default-credentials.yaml": "4906691508a750ee07101147785a0f45435cc20ee2b4ba6800e26223d6249bf0",
   "manageupsnet/manageupsnet-telnet-default-credentials.yaml": "f261d76d08712f1eb0c31324e3ec7a0c12920f13c4061269d3401bb0d79a2315",
   "manga-image-translator/CVE-2026-26215.yaml": "396db9fdf7e69d8eaf21d4f9cc37574f2d739dcb50137e42c2e8a62619829728",
