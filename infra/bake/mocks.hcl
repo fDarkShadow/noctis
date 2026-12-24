@@ -2825,6 +2825,7 @@ group "default" {
     "multiple-dvr-mock",
     "multiple-dvr-thttpd-traversal-mock",
     "multiple-dvr-webgui-mock",
+    "multivendorx-0493-mock",
     "multivendorx-mock",
     "mundi-mail-mypid-injection-mock",
     "musebot-mock",
@@ -30915,6 +30916,15 @@ target "multiple-dvr-webgui-mock" {
   context    = "../docker/multiple-dvr-webgui-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/multiple-dvr-webgui-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "multivendorx-0493-mock" {
+  name       = "multivendorx-0493-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/multivendorx-0493-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/multivendorx-0493-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
