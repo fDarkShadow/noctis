@@ -24260,6 +24260,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-online-contact-widget-mock
 - wordpress-online-contact-widget/CVE-2026-32472
 
+## wordpress-opal-estate-pro-mock
+- wordpress-opal-estate-pro/CVE-2025-6934
+
 ## wordpress-paymob-sqli-mock
 - wordpress-paymob-for-woocommerce/CVE-2026-15205
 
@@ -24373,6 +24376,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-registrationmagic-mock
 - wordpress-registrationmagic/CVE-2026-73341
+
+## wordpress-reveal-listing-mock
+- wordpress-reveal-listing/CVE-2025-6994
 
 ## wordpress-riaxe-mock
 - wordpress-riaxe-product-customizer/CVE-2026-3596
