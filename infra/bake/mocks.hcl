@@ -1087,7 +1087,9 @@ group "default" {
     "digital-scribe-sqli-mock",
     "digital-watchdog-spectrum-mock",
     "digitalisierungsbox-detect-mock",
+    "dir868l-a1-hnap-mock",
     "dir868l-hnap-mock",
+    "dir882-hnap-mock",
     "direct-connect-hub-mock",
     "direct-news-mock",
     "directadmin-mock",
@@ -1479,6 +1481,7 @@ group "default" {
     "fastchat-mock",
     "fastgpt-login-mock",
     "fastify-http-proxy-mock",
+    "fastx-mock",
     "fatpipe-mock",
     "favicon-fingerprint-mock",
     "fckeditor-connectors-mock",
@@ -2494,6 +2497,7 @@ group "default" {
     "lasernet-cms-sqli-mock",
     "latepoint-sqli-mock",
     "latest-registered-users-mock",
+    "laundry-system-mock",
     "lazyown-mock",
     "lcdproc-detect-mock",
     "ldap-mock",
@@ -15763,12 +15767,30 @@ target "digitalisierungsbox-detect-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "dir868l-a1-hnap-mock" {
+  name       = "dir868l-a1-hnap-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dir868l-a1-hnap-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dir868l-a1-hnap-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "dir868l-hnap-mock" {
   name       = "dir868l-hnap-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
   context    = "../docker/dir868l-hnap-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dir868l-hnap-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dir882-hnap-mock" {
+  name       = "dir882-hnap-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dir882-hnap-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dir882-hnap-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -19263,6 +19285,15 @@ target "fastify-http-proxy-mock" {
   context    = "../docker/fastify-http-proxy-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/fastify-http-proxy-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "fastx-mock" {
+  name       = "fastx-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/fastx-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/fastx-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -28336,6 +28367,15 @@ target "latest-registered-users-mock" {
   context    = "../docker/latest-registered-users-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/latest-registered-users-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "laundry-system-mock" {
+  name       = "laundry-system-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/laundry-system-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/laundry-system-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
