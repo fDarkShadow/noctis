@@ -20430,6 +20430,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ruoyi-login-mock
 - ruoyi/CVE-2025-70985
+- ruoyi/CVE-2025-70986
 
 ## rusersd-mock
 - nfs-utils/CVE-1999-0626
@@ -24338,6 +24339,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-ads-pro/CVE-2025-4689
 - wordpress-ads-pro/CVE-2025-5339
 - wordpress-ads-pro/CVE-2025-6437
+- wordpress-ads-pro/CVE-2025-7402
 
 ## wordpress-adsense-49713-mock
 - wordpress/adsense-extreme-lang-lfi
@@ -24369,6 +24371,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-asset-manager-52326-mock
 - wordpress/asset-manager-upload-version
+
+## wordpress-assistant-nextgen-mock
+- wordpress-assistant-for-nextgen-gallery/CVE-2025-7641
 
 ## wordpress-author-enum-mock
 - wordpress/author-id-user-disclosure
@@ -25206,6 +25211,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-wpguppy-mock
 - wordpress-wpguppy/CVE-2026-107654
+
+## wordpress-wpgym-mock
+- wordpress-wpgym/CVE-2025-7442
 
 ## wordpress-wpss-mock
 - wordpress/CVE-2014-8363
