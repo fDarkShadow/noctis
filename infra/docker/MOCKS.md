@@ -5578,6 +5578,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## gate-pass-management-mock
 - gate-pass-management/CVE-2018-25424
 
+## gbforms-alone-bears-mock
+- wordpress-alone-theme/CVE-2025-5394
+- wordpress-bears-backup/CVE-2025-5396
+- wordpress-gb-forms-db/CVE-2025-5392
+
 ## gcards-mock
 - gcards/CVE-2006-1346
 
@@ -19345,6 +19350,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## pygeoapi-stac-mock
 - pygeoapi/CVE-2026-42351
+
+## pyload-captcha-mock
+- pyload/CVE-2025-53890
 
 ## python-http-detect-mock
 - python/python-http-detect
