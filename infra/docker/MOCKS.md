@@ -5851,6 +5851,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## freewebshop-xss-mock
 - freewebshop/freewebshop-searchfor-xss
 
+## freightco-belletrist-themes-mock
+- wordpress-belletrist-theme/CVE-2025-69410
+- wordpress-freightco-theme/CVE-2025-69406
+- wordpress-healthfirst-theme/CVE-2025-69408
+- wordpress-pj-theme/CVE-2025-69409
+- wordpress-struktur-theme/CVE-2025-69407
+
 ## fretsweb-lfi-mock
 - fretsweb/charts-lfi
 
