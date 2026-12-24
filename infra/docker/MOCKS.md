@@ -593,6 +593,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-otaku-theme/CVE-2025-58896
 - wordpress-tourimo-theme/CVE-2025-58892
 
+## ancora-lot2346-theme-mock
+- wordpress-diveit-theme/CVE-2025-69059
+- wordpress-eldon-theme/CVE-2025-69057
+- wordpress-moveme-theme/CVE-2025-69061
+- wordpress-partymaker-theme/CVE-2025-69058
+- wordpress-ureach-theme/CVE-2025-69060
+
 ## ancora-rareradio-to-fabrica-lfi-mock
 - wordpress-fabrica-theme/CVE-2025-60055
 - wordpress-maxcube-theme/CVE-2025-60053
@@ -13543,6 +13550,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## jet-smart-filters-48875-mock
 - wordpress-jet-smart-filters/CVE-2026-48875
 
+## jetblog-26958-mock
+- wordpress-jet-blog/CVE-2025-26958
+
 ## jetblog-52696-mock
 - wordpress-jet-blog/CVE-2026-52696
 
@@ -13563,6 +13573,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## jetformbuilder-12793-mock
 - jetformbuilder/CVE-2026-12793
+
+## jetmenu-26953-mock
+- wordpress-jet-menu/CVE-2025-26953
+
+## jetpopup-26944-mock
+- wordpress-jet-popup/CVE-2025-26944
 
 ## jetsmartfilters-56067-mock
 - wordpress-jet-smart-filters/CVE-2026-56067
@@ -21842,6 +21858,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## siteminder-mock
 - siteminder/CVE-2011-4054
 
+## sitemode-26894-mock
+- wordpress-site-mode/CVE-2025-26894
+
 ## sitescope-1726-mock
 - hp-sitescope/CVE-2011-1726
 
@@ -24113,6 +24132,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wcdp-upload-mock
 - wordpress-wc-designer-pro/CVE-2025-6440
+
+## wcplaceorder-26933-mock
+- wordpress-wc-place-order-without-payment/CVE-2025-26933
 
 ## wd-mybooklive-mock
 - wd-mybooklive/CVE-2018-18472
