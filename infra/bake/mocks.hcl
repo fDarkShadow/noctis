@@ -5512,6 +5512,7 @@ group "default" {
     "wordpress-qrcdr-mock",
     "wordpress-radius-booking-mock",
     "wordpress-rapisafe-recaptcha-mock",
+    "wordpress-rapyd-payments-mock",
     "wordpress-rb-agency-mock",
     "wordpress-readabler-dinatur-mock",
     "wordpress-realteo-mock",
@@ -5534,6 +5535,7 @@ group "default" {
     "wordpress-simple-payment-mock",
     "wordpress-simplified-mock",
     "wordpress-simply-poll-mock",
+    "wordpress-site-chat-on-telegram-mock",
     "wordpress-sitevault-log-mock",
     "wordpress-smart-grid-gallery-mock",
     "wordpress-social-discussions-mock",
@@ -55351,6 +55353,15 @@ target "wordpress-rapisafe-recaptcha-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-rapyd-payments-mock" {
+  name       = "wordpress-rapyd-payments-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-rapyd-payments-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-rapyd-payments-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-rb-agency-mock" {
   name       = "wordpress-rb-agency-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -55546,6 +55557,15 @@ target "wordpress-simply-poll-mock" {
   context    = "../docker/wordpress-simply-poll-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-simply-poll-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-site-chat-on-telegram-mock" {
+  name       = "wordpress-site-chat-on-telegram-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-site-chat-on-telegram-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-site-chat-on-telegram-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
