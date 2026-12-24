@@ -3853,6 +3853,7 @@ group "default" {
     "python-http-detect-mock",
     "qa-heatmap-analytics-27544-mock",
     "qcadoo-mes-mock",
+    "qconvergeconsole-traversal-mock",
     "qexo-mock",
     "qianbo-search-mock",
     "qianbo-search-xss-mock",
@@ -4925,6 +4926,7 @@ group "default" {
     "wavelog-mock",
     "wavlink-sync-mock",
     "wazuh-authd-mock",
+    "wcdp-upload-mock",
     "wd-mybooklive-mock",
     "wd-mycloud-17153-mock",
     "wd-mycloud-17560-mock",
@@ -4998,6 +5000,7 @@ group "default" {
     "webid-loader-1046-mock",
     "webid-loader-mock",
     "webid-mock",
+    "webinarignition-mock",
     "webjump-mock",
     "weblibs-mock",
     "weblogic-0682-mock",
@@ -40295,6 +40298,15 @@ target "qcadoo-mes-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "qconvergeconsole-traversal-mock" {
+  name       = "qconvergeconsole-traversal-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/qconvergeconsole-traversal-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/qconvergeconsole-traversal-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "qexo-mock" {
   name       = "qexo-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -49869,6 +49881,15 @@ target "wazuh-authd-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wcdp-upload-mock" {
+  name       = "wcdp-upload-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wcdp-upload-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wcdp-upload-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wd-mybooklive-mock" {
   name       = "wd-mybooklive-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -50523,6 +50544,15 @@ target "webid-mock" {
   context    = "../docker/webid-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/webid-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "webinarignition-mock" {
+  name       = "webinarignition-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/webinarignition-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/webinarignition-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
