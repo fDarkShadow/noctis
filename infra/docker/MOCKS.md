@@ -3664,6 +3664,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## db-mozart-mock
 - mozart-dds-next/CVE-2025-63228
 
+## db-mozart-tdf-mock
+- mozart-dds-next/CVE-2025-66250
+- mozart-dds-next/CVE-2025-66253
+- mozart-dds-next/CVE-2025-66255
+- mozart-dds-next/CVE-2025-66256
+- mozart-dds-next/CVE-2025-66261
+
 ## db2-monitoring-console-mock
 - db2-monitoring-console/CVE-2008-7130
 
