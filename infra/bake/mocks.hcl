@@ -895,6 +895,7 @@ group "default" {
     "craftcms-56145-mock",
     "craftcms-graphql-mock",
     "craftcms-mock",
+    "crafti-spin-ziston-mock",
     "crawl4ai-mock",
     "crawlab-mock",
     "crawltrack-mock",
@@ -14220,6 +14221,15 @@ target "craftcms-mock" {
   context    = "../docker/craftcms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/craftcms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "crafti-spin-ziston-mock" {
+  name       = "crafti-spin-ziston-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/crafti-spin-ziston-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/crafti-spin-ziston-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

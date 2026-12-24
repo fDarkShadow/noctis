@@ -3270,6 +3270,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## craftcms-mock
 - craftcms/CVE-2025-32432
 
+## crafti-spin-ziston-mock
+- wordpress-crafti-theme/CVE-2025-58705
+- wordpress-spin-theme/CVE-2025-58707
+- wordpress-translatepress-multilingual/CVE-2025-58592
+- wordpress-triple-seven-theme/CVE-2025-58708
+- wordpress-ziston-theme/CVE-2025-58215
+
 ## crawl4ai-mock
 - crawl4ai/CVE-2026-26216
 - crawl4ai/CVE-2026-26217
