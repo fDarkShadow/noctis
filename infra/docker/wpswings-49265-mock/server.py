@@ -2,7 +2,7 @@
 """Mock of a WordPress site using Membership For WooCommerce (CVE-2025-49265). admin-ajax.php answers
 like WordPress: 403 "-1" when the handler runs and fails its nonce check, 400 "0" for an action with
 no handler. Modes: vuln (2.8.1, whose README says 2.8.2), patched (2.8.2), subdir (under /blog),
-old (2.7.0 without the handler), catchall (403 -1 to every action), other (no such plugin)."""
+old (2.1.2, without the handler), catchall (403 -1 to every action), other (no such plugin)."""
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from urllib.parse import parse_qs, urlsplit
@@ -11,7 +11,7 @@ from mocklib import serve
 
 MODE = os.environ.get("MS49265_MODE", "patched")
 PREFIX = "/blog" if MODE == "subdir" else ""
-VERSION = "2.7.0" if MODE == "old" else "2.8.2"
+VERSION = "2.1.2" if MODE == "old" else "2.8.2"
 README = "=== Membership For WooCommerce ===\nStable tag: " + VERSION + "\n"
 
 
