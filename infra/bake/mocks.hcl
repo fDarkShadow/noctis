@@ -730,6 +730,7 @@ group "default" {
     "clever-copy-mock",
     "click5-crm-mock",
     "clicknet-cms-mock",
+    "client-database-management-mock",
     "clipbucket-2102-mock",
     "clipbucket-4187-mock",
     "clipbucket-45060-mock",
@@ -2511,6 +2512,7 @@ group "default" {
     "lot131-2026-mock",
     "lot170-2026-mock",
     "lot2020-mock",
+    "lot2060-2025-mock",
     "lot234-2026-mock",
     "lot244-2026-mock",
     "lot258-2026-mock",
@@ -3694,6 +3696,8 @@ group "default" {
     "plain-http-on-tls-mock",
     "plane-30244-mock",
     "planet-ip-camera-mock",
+    "planet-uni-nms-mock",
+    "planet-wgs-switch-mock",
     "planex-csw50hd-detect-mock",
     "planex-mock",
     "plano-mock",
@@ -3784,6 +3788,7 @@ group "default" {
     "production-ssm-mock",
     "profilegrid-mock",
     "profilepress-66047-mock",
+    "profitori-mock",
     "proftpd-backdoor-mock",
     "proftpd-mock",
     "progauge-maglink-mock",
@@ -12323,6 +12328,15 @@ target "clicknet-cms-mock" {
   context    = "../docker/clicknet-cms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/clicknet-cms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "client-database-management-mock" {
+  name       = "client-database-management-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/client-database-management-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/client-database-management-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -28245,6 +28259,15 @@ target "lot2020-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "lot2060-2025-mock" {
+  name       = "lot2060-2025-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lot2060-2025-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lot2060-2025-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "lot234-2026-mock" {
   name       = "lot234-2026-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -38834,6 +38857,24 @@ target "planet-ip-camera-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "planet-uni-nms-mock" {
+  name       = "planet-uni-nms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/planet-uni-nms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/planet-uni-nms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "planet-wgs-switch-mock" {
+  name       = "planet-wgs-switch-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/planet-wgs-switch-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/planet-wgs-switch-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "planex-csw50hd-detect-mock" {
   name       = "planex-csw50hd-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -39626,6 +39667,15 @@ target "profilepress-66047-mock" {
   context    = "../docker/profilepress-66047-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/profilepress-66047-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "profitori-mock" {
+  name       = "profitori-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/profitori-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/profitori-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

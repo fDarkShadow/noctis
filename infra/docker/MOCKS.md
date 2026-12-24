@@ -2731,6 +2731,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## clicknet-cms-mock
 - clicknet-cms/CVE-2009-2325
 
+## client-database-management-mock
+- client-database-management-system/CVE-2025-46191
+
 ## clipbucket-2102-mock
 - clipbucket/CVE-2015-2102
 
@@ -11132,6 +11135,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-profile-builder/CVE-2014-8492
 - wordpress-profile-builder/CVE-2026-15826
 - wordpress-promo-theme/CVE-2026-22325
+- wordpress-psw-login-registration/CVE-2025-4607
 - wordpress-quick-event-manager/CVE-2023-23491
 - wordpress-quick-pagepost-redirect-plugin/CVE-2023-25063
 - wordpress-quiz-master-next/CVE-2019-9575
@@ -11176,6 +11180,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-safe-svg/CVE-2022-1091
 - wordpress-safe-svg/CVE-2024-8378
 - wordpress-sagepay-server-gateway-for-woocommerce/CVE-2018-5316
+- wordpress-sala-theme/CVE-2025-4606
 - wordpress-salon-booking/CVE-2026-105070
 - wordpress-salon-booking/CVE-2026-66453
 - wordpress-sassy-social-share/CVE-2021-39321
@@ -14118,6 +14123,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-search-and-go-theme/CVE-2025-11522
 - wordpress-tablesome/CVE-2025-11499
 - wordpress-wp-freeio/CVE-2025-11533
+
+## lot2060-2025-mock
+- novelsat/CVE-2025-45814
+- wordpress-file-provider/CVE-2025-4578
+- wordpress-ticketbai/CVE-2025-4564
 
 ## lot234-2026-mock
 - bird-lg-go/CVE-2026-63644
@@ -19041,6 +19051,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## planet-ip-camera-mock
 - planet/planet-ip-camera-default-credentials
 
+## planet-uni-nms-mock
+- planet-uni-nms/CVE-2025-46273
+- planet-uni-nms/CVE-2025-46274
+
+## planet-wgs-switch-mock
+- planet-wgs-switch/CVE-2025-46275
+
 ## planex-csw50hd-detect-mock
 - planex/planex-csw50hd-detect
 
@@ -19315,6 +19332,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## profilepress-66047-mock
 - wordpress-wp-user-avatar/CVE-2026-66047
+
+## profitori-mock
+- profitori/CVE-2025-4631
 
 ## proftpd-backdoor-mock
 - proftpd/CVE-2010-20103
@@ -19991,6 +20011,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ruckus-unleashed-mock
 - ruckus-unleashed/CVE-2019-19843
+- ruckus-unleashed/CVE-2025-46120
+- ruckus-unleashed/CVE-2025-46121
 
 ## ruflo-mcp-bridge-mock
 - ruflo/CVE-2026-59726
