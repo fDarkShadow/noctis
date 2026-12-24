@@ -28,7 +28,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         model = "BR270n" if VULN else "RB-1732"
         if VARIANT == "article":
-            self._send(200, "<html><title>Sapido BR270n review</title><p>A router test.</p></html>")
+            self._send(200, "<html><title>Sapido BR270n review</title><p>A router test.</p><form><input type=password></form></html>")
         elif VARIANT == "realm":
             self._send(401, "Unauthorized", headers=[("WWW-Authenticate", 'Basic realm="%s"' % model)])
         elif self.path == "/":
