@@ -14922,6 +14922,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## lg-smart-ip-default-credentials-mock
 - lg-smart-ip/smart-ip-default-credentials
 
+## librechat-realchar-uvp-mock
+- librechat/CVE-2024-11169
+- realchar/CVE-2024-10051
+- wordpress-all-in-one-wp-migration/CVE-2024-10942
+- wordpress-fwduvp/CVE-2024-10804
+- wordpress-quiz-maker-pro/CVE-2024-10628
+
 ## librecrawl-mock
 - librecrawl/CVE-2026-154369
 

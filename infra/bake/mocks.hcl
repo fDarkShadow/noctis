@@ -2612,6 +2612,7 @@ group "default" {
     "lexmark-printer-detect-mock",
     "lexmark-snf-13771-mock",
     "lg-smart-ip-default-credentials-mock",
+    "librechat-realchar-uvp-mock",
     "librecrawl-mock",
     "librenms-mock",
     "libupnp-detect-mock",
@@ -29698,6 +29699,15 @@ target "lg-smart-ip-default-credentials-mock" {
   context    = "../docker/lg-smart-ip-default-credentials-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/lg-smart-ip-default-credentials-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "librechat-realchar-uvp-mock" {
+  name       = "librechat-realchar-uvp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/librechat-realchar-uvp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/librechat-realchar-uvp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
