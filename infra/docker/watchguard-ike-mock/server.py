@@ -11,6 +11,7 @@ import struct
 
 MODE = os.environ.get("IKE_MODE", "patched")
 VERSION = os.environ.get("IKE_VERSION", "12.11.3" if MODE != "patched" else "12.11.7")
+BUILD = os.environ.get("IKE_BUILD", "700000")
 MARK = bytes.fromhex("bfc22e9856ba9936") + bytes(24)
 
 
@@ -39,7 +40,7 @@ def reply(pkt):
         return message(ispi, [(41, struct.pack(">BBHH", 0, 0, 17, 2))])
     payloads = [(33, bytes(8)), (34, bytes(36)), (40, os.urandom(32))]
     if MODE != "novid":
-        payloads.append((43, MARK + base64.b64encode(("VN=%s BN=700000" % VERSION).encode())))
+        payloads.append((43, MARK + base64.b64encode(("VN=%s BN=%s" % (VERSION, BUILD)).encode())))
     return message(ispi, payloads)
 
 

@@ -51,6 +51,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## 9router-63732-mock
 - 9router/CVE-2026-63732
 
+## a-blog-cms-mock
+- a-blog-cms/CVE-2025-36560
+
 ## a-blog-mock
 - a-blog/CVE-2010-4917
 
@@ -547,6 +550,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## amasty-orderattr-mock
 - amasty-order-attributes/CVE-2026-53787
+
+## amazon2wc-5817-mock
+- wordpress-import-products-to-wc/CVE-2025-5817
 
 ## amcrest-12984-mock
 - amcrest/CVE-2024-12984
@@ -3048,6 +3054,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## codesys-mock
 - codesys/codesys-runtime-unauthenticated-shell
 
+## codesys-opcua-mock
+- codesys/CVE-2025-1468
+
 ## codethat-shoppingcart-mock
 - codethat-shoppingcart/codethat-shoppingcart-catalog-sqli-xss
 
@@ -4049,6 +4058,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - dell-storage-manager/CVE-2025-43995
 
 ## dell-unity-mock
+- dell-unity/CVE-2024-49601
 - dell-unity/CVE-2025-22398
 - dell-unity/CVE-2025-24381
 - dell-unity/CVE-2025-24382
@@ -10931,6 +10941,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - splunk/CVE-2016-4859
 - splunk/CVE-2017-5607
 - splunk/CVE-2017-5880
+- splunk/CVE-2025-20371
 - splunk/CVE-2026-76262
 - splunk/CVE-2026-76321
 - squid/CVE-2016-10003
@@ -12971,6 +12982,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## humax-hg100r-mock
 - humax/humax-hg100r-gatewaysettings-download
 
+## hummingbird-log-mock
+- wordpress-hummingbird-performance/CVE-2025-14437
+
 ## husky-116401-mock
 - wordpress-woocommerce-products-filter/CVE-2026-116401
 
@@ -13096,6 +13110,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## icecms-mock
 - icecms/CVE-2026-111685
 
+## icecms-square-mock
+- icecms/CVE-2025-22983
+- icecms/CVE-2025-22984
+
 ## icecoder-mock
 - icecoder/CVE-2026-63722
 
@@ -13169,6 +13187,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## igallery-xss-mock
 - i-gallery/igallery-d-parameter-xss
+
+## igd-drive-mock
+- wordpress-integrate-google-drive/CVE-2025-12139
 
 ## igel-os-mock
 - igel-os/CVE-2025-34082
@@ -13504,6 +13525,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ipecs-nms-detect-mock
 - ipecs-nms/ipecs-nms-detect
+
+## iplocation-blocker-mock
+- wordpress-ip2location-country-blocker/CVE-2025-1361
 
 ## ipmi-mock
 - ipmi/ipmi-cipher-zero-auth-bypass
@@ -14856,6 +14880,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## liferay-mock
 - liferay/CVE-2020-7961
+
+## liferay-opensso-mock
+- liferay/CVE-2025-4581
 
 ## liferay-upload-progress-xss-mock
 - liferay/liferay-upload-progress-poller-xss
@@ -18572,6 +18599,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## octopi-detect-mock
 - octopi/octopi-detect
+
+## octosts-scart-popupkit-autoamazon-targa-mock
+- octo-sts/CVE-2025-52477
+- popup-builder-block/CVE-2025-10861
+- selea-targa/CVE-2025-34021
+- wordpress-auto-amazon-links/CVE-2025-11451
+- wordpress-simple-shopping-cart/CVE-2025-3529
 
 ## odbc-tools-mock
 - odbc-tools/odbc-tools-test-cgi-exposure
@@ -22410,6 +22444,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## sonicwall-sma1000-mock
 - sonicwall-sma1000/CVE-2025-23006
+- sonicwall-sma1000/CVE-2025-40595
 - sonicwall-sma1000/CVE-2026-83548
 
 ## sonicwall-soho-1006-mock
@@ -24042,6 +24077,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## vasion-print-34224-mock
 - vasion-print/CVE-2025-34224
 
+## vasion-print-console-ssrf-mock
+- vasion-print/CVE-2025-34225
+- vasion-print/CVE-2025-34228
+- vasion-print/CVE-2025-34231
+
 ## vatilon-ipcam-mock
 - vatilon-ip-camera/CVE-2025-63667
 
@@ -24413,6 +24453,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - watchguard-firebox/watchguard-firebox-web-detect
 
 ## watchguard-ike-mock
+- watchguard-firebox/CVE-2025-1545
 - watchguard-firebox/CVE-2026-1498
 - watchguard-firebox/CVE-2026-93865
 
