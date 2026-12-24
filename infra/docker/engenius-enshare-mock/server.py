@@ -10,7 +10,7 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from mocklib import serve
 
 MODE = os.environ.get("ENSHARE_MODE", "patched")
-INJ = re.compile(rb'^action=7&path="noctis[0-9a-f]+"\|echo (NOCTIS)\$\(\((\d+)\*(\d+)\)\)\|\|"$')
+INJ = re.compile(rb'^action=7&path=noctis[0-9a-f]+"\|echo (NOCTIS)\$\(\((\d+)\*(\d+)\)\)\|\|"$')
 
 
 class Handler(BaseHTTPRequestHandler):
