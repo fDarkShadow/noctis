@@ -28,7 +28,7 @@ READMES = {
     "cbs": ("course-booking-system", "readme.txt", "Course Booking System", "6.0.6", "6.0.7"),
 }
 DELAY = r"-1-\(SELECT count\(\*\)-1 FROM \(SELECT SLEEP\((\d)\)\)a\)"
-ECHO = r"0 UNION SELECT 999999999,CONCAT\(0x6e6f63746973,1337\*7331\),0,0,0,0"
+ECHO = r"-1 UNION SELECT 999999999,CONCAT\(0x6e6f63746973,1337\*7331\),0,0,0,0"
 RAW = r"/x'OR\(SELECT\(0\)FROM\(SELECT\(SLEEP\((\d)\)\)\)`a`\)OR''<>'$"
 
 
