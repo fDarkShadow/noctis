@@ -77,6 +77,9 @@ class Handler(BaseHTTPRequestHandler):
         if MODE == "vuln":
             name = "shop_example_full_23_15_51__2026_12_24_" + "ab" * 32 + ".zip"
             return self._send(200, listing(path, ["/wp-content/plugins/xagio-seo/", name]))
+        if MODE == "old_folders":
+            name = "shop_example_com_backup_mysql_12-24-2026_23-15_" + "cd" * 32 + ".zip"
+            return self._send(200, listing(path, ["/wp-content/plugins/xagio-seo/", name]))
         if MODE == "other_files":
             return self._send(200, listing(path, ["/wp-content/plugins/xagio-seo/", "release_2026_12_24.zip"]))
         return self._send(200, "Access Denied")
