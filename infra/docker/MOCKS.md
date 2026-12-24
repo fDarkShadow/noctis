@@ -19957,6 +19957,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## securitydbdata-xml-disclosure-mock
 - general/securitydbdata-xml-disclosure
 
+## seeyon-a6-mock
+- seeyon-oa/CVE-2015-20122
+
 ## segue-cms-mock
 - segue-cms/CVE-2006-5497
 
@@ -24231,6 +24234,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-aprils-100026-mock
 - wordpress/CVE-2014-100026
+
+## wp-aspose-mock
+- wordpress-aspose-doc-exporter/CVE-2015-20123
+- wordpress-aspose-importer-exporter/CVE-2015-20124
+- wordpress-aspose-pdf-exporter/CVE-2015-20125
 
 ## wp-banners-lite-cid-xss-mock
 - wordpress-wp-banners-lite/wp-banners-lite-show-cid-xss

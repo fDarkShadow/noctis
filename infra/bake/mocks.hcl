@@ -4001,6 +4001,7 @@ group "default" {
     "seaweedfs-mock",
     "security-txt-mock",
     "securitydbdata-xml-disclosure-mock",
+    "seeyon-a6-mock",
     "segue-cms-mock",
     "selena-sol-guestbook-mock",
     "semantic-mediawiki-1212-mock",
@@ -5266,6 +5267,7 @@ group "default" {
     "wp-amerisale-re-edit-xss-mock",
     "wp-anyfont-4515-mock",
     "wp-aprils-100026-mock",
+    "wp-aspose-mock",
     "wp-banners-lite-cid-xss-mock",
     "wp-bib2html-3870-mock",
     "wp-bradesco-5916-mock",
@@ -41423,6 +41425,15 @@ target "securitydbdata-xml-disclosure-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "seeyon-a6-mock" {
+  name       = "seeyon-a6-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/seeyon-a6-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/seeyon-a6-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "segue-cms-mock" {
   name       = "segue-cms-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -52756,6 +52767,15 @@ target "wp-aprils-100026-mock" {
   context    = "../docker/wp-aprils-100026-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-aprils-100026-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-aspose-mock" {
+  name       = "wp-aspose-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-aspose-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-aspose-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
