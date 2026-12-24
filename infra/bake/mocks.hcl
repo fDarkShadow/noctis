@@ -4653,6 +4653,7 @@ group "default" {
     "sophos-xg-firewall-admin-detect-mock",
     "sophos-xg-firewall-user-detect-mock",
     "soplanning-mock",
+    "sound4-username-mock",
     "sourcebans-xajax-mock",
     "sourcefire-report-cgi-lfi-mock",
     "sp-client-document-manager-mock",
@@ -4750,6 +4751,7 @@ group "default" {
     "sugarcrm-25034-mock",
     "sugarcrm-mock",
     "suggestarr-113703-mock",
+    "suitecrm-export-mock",
     "sun-cobalt-adaptive-firewall-exposed-mock",
     "sun-directory-server-detect-mock",
     "sun-portal-4187-mock",
@@ -5196,6 +5198,7 @@ group "default" {
     "videoiq-camera-lfi-mock",
     "videoiq-camera-mock",
     "viewcvs-mock",
+    "viewpower-web-mock",
     "viewvc-0736-mock",
     "viewvc-mock",
     "vigorconnect-mock",
@@ -6181,6 +6184,7 @@ group "default" {
     "wpdm-61948-mock",
     "wpforo-49767-mock",
     "wpforo-revision-read-mock",
+    "wpgateway-mock",
     "wpl-yaycurrency-cubewp-mock",
     "wpma-coupons-mock",
     "wpn-xm-xss-mock",
@@ -48001,6 +48005,15 @@ target "soplanning-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "sound4-username-mock" {
+  name       = "sound4-username-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sound4-username-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sound4-username-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "sourcebans-xajax-mock" {
   name       = "sourcebans-xajax-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -48866,6 +48879,15 @@ target "suggestarr-113703-mock" {
   context    = "../docker/suggestarr-113703-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/suggestarr-113703-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "suitecrm-export-mock" {
+  name       = "suitecrm-export-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/suitecrm-export-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/suitecrm-export-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -52859,6 +52881,15 @@ target "viewcvs-mock" {
   context    = "../docker/viewcvs-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/viewcvs-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "viewpower-web-mock" {
+  name       = "viewpower-web-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/viewpower-web-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/viewpower-web-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -61714,6 +61745,15 @@ target "wpforo-revision-read-mock" {
   context    = "../docker/wpforo-revision-read-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wpforo-revision-read-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wpgateway-mock" {
+  name       = "wpgateway-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wpgateway-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wpgateway-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
