@@ -1328,6 +1328,7 @@ group "default" {
     "easy-quotes-26943-mock",
     "easyappointments-108758-mock",
     "easycafe-mock",
+    "easyform-entry-report-mock",
     "easyio-bacnet-injection-mock",
     "easyio-signin-mock",
     "easyphp-phpinfo-exposure-mock",
@@ -2565,6 +2566,7 @@ group "default" {
     "ldap-null-base-mock",
     "lead-capture-0932-mock",
     "leaguemanager-mock",
+    "learnpress-ajax-nonce-mock",
     "leemons-mock",
     "legacy-2021-rce-sqli-mock",
     "lerobot-mock",
@@ -4003,6 +4005,7 @@ group "default" {
     "prolink-prn2001-default-mock",
     "prometheus-mock",
     "promotic-mock",
+    "propertyhive-applicant-export-mock",
     "proquiz-mock",
     "prosolution-wp-client-19053-mock",
     "prosolution-wp-client-mock",
@@ -6064,6 +6067,7 @@ group "default" {
     "wpdirectorykit-idfield-mock",
     "wpdm-61948-mock",
     "wpforo-49767-mock",
+    "wpforo-revision-read-mock",
     "wpl-yaycurrency-cubewp-mock",
     "wpma-coupons-mock",
     "wpn-xm-xss-mock",
@@ -18165,6 +18169,15 @@ target "easycafe-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "easyform-entry-report-mock" {
+  name       = "easyform-entry-report-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/easyform-entry-report-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/easyform-entry-report-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "easyio-bacnet-injection-mock" {
   name       = "easyio-bacnet-injection-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -29219,6 +29232,15 @@ target "leaguemanager-mock" {
   context    = "../docker/leaguemanager-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/leaguemanager-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "learnpress-ajax-nonce-mock" {
+  name       = "learnpress-ajax-nonce-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/learnpress-ajax-nonce-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/learnpress-ajax-nonce-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -42075,6 +42097,15 @@ target "promotic-mock" {
   context    = "../docker/promotic-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/promotic-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "propertyhive-applicant-export-mock" {
+  name       = "propertyhive-applicant-export-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/propertyhive-applicant-export-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/propertyhive-applicant-export-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -60544,6 +60575,15 @@ target "wpforo-49767-mock" {
   context    = "../docker/wpforo-49767-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wpforo-49767-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wpforo-revision-read-mock" {
+  name       = "wpforo-revision-read-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wpforo-revision-read-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wpforo-revision-read-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
