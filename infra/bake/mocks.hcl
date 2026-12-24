@@ -4817,6 +4817,7 @@ group "default" {
     "weaver-ebridge-mock",
     "weaver-ecology-50997-mock",
     "weaver-ecology-mock",
+    "weaver-ecology-signature-mock",
     "weaver-ecology-xmlrpc-mock",
     "weaver-eoffice-mock",
     "weaver-exportimport-mock",
@@ -5201,6 +5202,7 @@ group "default" {
     "wordpress-shared-files-mock",
     "wordpress-shuffle-theme-mock",
     "wordpress-silverorchid-xss-mock",
+    "wordpress-simple-backup-mock",
     "wordpress-simple-membership-97337-mock",
     "wordpress-simple-payment-mock",
     "wordpress-simply-poll-mock",
@@ -48730,6 +48732,15 @@ target "weaver-ecology-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "weaver-ecology-signature-mock" {
+  name       = "weaver-ecology-signature-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/weaver-ecology-signature-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/weaver-ecology-signature-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "weaver-ecology-xmlrpc-mock" {
   name       = "weaver-ecology-xmlrpc-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -52179,6 +52190,15 @@ target "wordpress-silverorchid-xss-mock" {
   context    = "../docker/wordpress-silverorchid-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-silverorchid-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-simple-backup-mock" {
+  name       = "wordpress-simple-backup-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-simple-backup-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-simple-backup-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
