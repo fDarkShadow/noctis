@@ -1858,6 +1858,7 @@ group "default" {
     "horde-imp-mock",
     "horde-mock",
     "horde-test-php-mock",
+    "horilla-mock",
     "horizon-qcms-mock",
     "horos-web-portal-traversal-mock",
     "hosting-controller-mock",
@@ -4130,6 +4131,7 @@ group "default" {
     "safenet-sas-owa-agent-detect-mock",
     "safenet-sas-owa-mock",
     "safenet-sentinel-mock",
+    "sage-dpw-mock",
     "sahana-accesscontroller-approot-lfi-mock",
     "sahana-mock",
     "sahana-stream-lfi-mock",
@@ -22624,6 +22626,15 @@ target "horde-test-php-mock" {
   context    = "../docker/horde-test-php-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/horde-test-php-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "horilla-mock" {
+  name       = "horilla-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/horilla-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/horilla-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -42918,6 +42929,15 @@ target "safenet-sentinel-mock" {
   context    = "../docker/safenet-sentinel-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/safenet-sentinel-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sage-dpw-mock" {
+  name       = "sage-dpw-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sage-dpw-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sage-dpw-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
