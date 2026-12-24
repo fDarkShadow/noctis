@@ -2,7 +2,7 @@
 """Mock for CVE-2025-1661 (HUSKY), 1562 (FunnelKit Automations), 1638 (Alloggio) and 1671 (Academist).
 
 LOT2033_PRODUCT picks the product, LOT2033_MODE vuln|patched, LOT2033_VARIANT another behaviour.
- Variant "localized" answers in Danish.
+ Variant "localized" answers in Danish. LOT2033_VERSION overrides the theme version.
 """
 import json
 import os
@@ -18,7 +18,7 @@ NONCE = "7ce289c202"
 TEMPLATES = "/var/www/html/wp-content/plugins/woocommerce-products-filter/ext/by_text/views/templates/"
 THEMES = {
     "alloggio": ("Alloggio", "2.0", "2.1"),
-    "academist": ("Academist", "1.13", "1.2"),
+    "academist": ("Academist", "1.12", "1.2"),
 }
 READMES = {
     "husky": ("woocommerce-products-filter", "HUSKY - Products Filter Professional for WooCommerce",
@@ -66,7 +66,7 @@ class Handler(BaseHTTPRequestHandler):
             if path == "/":
                 return self._send(200, "<p>Hotel</p>")
             if path == "/wp-content/themes/%s/style.css" % PRODUCT:
-                version = old if VULN else new
+                version = os.environ.get("LOT2033_VERSION") or (old if VULN else new)
                 return self._send(200, "/*\nTheme Name: %s\nVersion: %s\n*/\n" % (theme, version), "text/css")
         self._send(404, "Not found")
 

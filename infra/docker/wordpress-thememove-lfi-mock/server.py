@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """style.css of ThemeMove WordPress themes (static pages only).
 
-TM_PRODUCT: mitech | healsoul | makeaholic | unicamp | maxcoach
+TM_PRODUCT: mitech | healsoul | makeaholic | unicamp | maxcoach | smilepure | businext
 TM_MODE:    vuln (highest affected version) | patched (first version outside the range)
 TM_VARIANT: "" | other (same path, another theme) | starred (" * " header lines)
 TM_PREFIX:  WordPress sub-directory, e.g. /wordpress
@@ -11,7 +11,7 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from mocklib import serve
 
 # slug -> (theme name, highest affected version, first version outside the range)
-THEMES = {"mitech": ("Mitech", "2.3.4", "2.3.5"), "healsoul": ("HealSoul", "2.2.3", "2.2.4"), "makeaholic": ("Makeaholic", "1.8.4", "1.8.5"), "unicamp": ("Unicamp", "2.6.3", "2.6.4"), "maxcoach": ("MaxCoach", "3.2.5", "3.2.6")}
+THEMES = {"mitech": ("Mitech", "2.3.4", "2.3.5"), "healsoul": ("HealSoul", "2.2.3", "2.2.4"), "makeaholic": ("Makeaholic", "1.8.4", "1.8.5"), "unicamp": ("Unicamp", "2.6.3", "2.6.4"), "maxcoach": ("MaxCoach", "3.2.5", "3.2.6"), "smilepure": ("SmilePure", "1.8.4", "1.8.5"), "businext": ("Businext", "2.4.3", "2.4.4")}
 
 PRODUCT = os.environ.get("TM_PRODUCT", "mitech")
 NAME, AFFECTED, FIXED = THEMES[PRODUCT]
