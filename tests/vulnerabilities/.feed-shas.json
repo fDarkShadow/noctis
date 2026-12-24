@@ -1920,7 +1920,7 @@
   "database-toolset/CVE-2025-3065.yaml": "4eb918d0e06cff0ab178cfa628b82e94a839afe51df939ab97de7d77b3cb411d",
   "wordpress-grandprix-theme/CVE-2025-49296.yaml": "6eaccd2ba4f668c403b10da58b81e07d787765c35fbebc1b6926cd73a01d9972",
   "wordpress-grillandchow-theme/CVE-2025-49297.yaml": "344bfe0b93aeb1a5b7c304cd7f5240f4660c1c31d6f2c93239236510c55dec4e",
-  "wordpress-magze-theme/CVE-2025-49282.yaml": "d4bec54acda91a1ebfda2bbba784f1f534826d8e725fa1682ab48310c4608660",
+  "wordpress-magze-theme/CVE-2025-49282.yaml": "57a07808dd231d55ea4afdcf1bd6e38b07fef4ef1324474f17023ef40dd4dc7c",
   "wordpress-mediclinic-theme/CVE-2025-49295.yaml": "c56691ff5a985faedce616e03be362c869f410988a518872943baacbd4c5852e",
   "wordpress-shieldgroup-theme/CVE-2025-49359.yaml": "9b614d5c3148063662355ab3577b55518164dba887320cf4c1f3020d8a1a93dc",
   "wordpress-wp-businessdirectory/CVE-2025-32629.yaml": "059e0641ec2e59d8c310a380c68ba73c8d623b0275cc8a7a66cda92f16dd0f27",
