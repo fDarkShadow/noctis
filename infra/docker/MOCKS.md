@@ -25370,6 +25370,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-kali-forms-mock
 - wordpress-kali-forms/CVE-2026-3584
 
+## wordpress-karzo-greenify-leblix-mock
+- wordpress-greenify-theme/CVE-2025-58994
+- wordpress-karzo-theme/CVE-2025-58955
+- wordpress-leblix-theme/CVE-2025-58995
+
 ## wordpress-kuantokusta-mock
 - wordpress-feed-kuantokusta-for-woocommerce/CVE-2026-39441
 
@@ -25923,10 +25928,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-theme-my-login/CVE-2026-89079
 
 ## wordpress-thememove-lfi-mock
+- wordpress-businext-theme/CVE-2025-58967
 - wordpress-healsoul-theme/CVE-2025-32309
 - wordpress-makeaholic-theme/CVE-2025-54700
 - wordpress-maxcoach-theme/CVE-2025-58206
 - wordpress-mitech-theme/CVE-2025-22708
+- wordpress-smilepure-theme/CVE-2025-58958
 - wordpress-unicamp-theme/CVE-2025-54701
 
 ## wordpress-themerex-505-mock
