@@ -4300,6 +4300,7 @@ group "default" {
     "servu-4800-mock",
     "servu-mock",
     "setseed-mock",
+    "seur-nasa-hotel-booking-wp-mock",
     "sfs-ez-hotscripts-mock",
     "sgallery-mock",
     "sgdynamo-htname-mock",
@@ -5838,7 +5839,6 @@ group "default" {
     "wp-lot2269-mock",
     "wp-lot2279-mock",
     "wp-lot2286-mock",
-    "wp-lot2290-mock",
     "wp-lot239-2026-mock",
     "wp-lot248-mock",
     "wp-lot250-mock",
@@ -44620,6 +44620,15 @@ target "setseed-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "seur-nasa-hotel-booking-wp-mock" {
+  name       = "seur-nasa-hotel-booking-wp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/seur-nasa-hotel-booking-wp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/seur-nasa-hotel-booking-wp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "sfs-ez-hotscripts-mock" {
   name       = "sfs-ez-hotscripts-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -58411,15 +58420,6 @@ target "wp-lot2286-mock" {
   context    = "../docker/wp-lot2286-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-lot2286-mock:${variant}"]
-  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
-}
-
-target "wp-lot2290-mock" {
-  name       = "wp-lot2290-mock-${variant}"
-  matrix     = { variant = ["vuln", "patched"] }
-  context    = "../docker/wp-lot2290-mock"
-  dockerfile = "Dockerfile.${variant}"
-  tags       = ["noctis/wp-lot2290-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

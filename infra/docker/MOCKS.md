@@ -21272,6 +21272,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## setseed-mock
 - setseed/CVE-2011-5116
 
+## seur-nasa-hotel-booking-wp-mock
+- wordpress-ads-pro/CVE-2025-46444
+- wordpress-cmsmasters-content-composer/CVE-2025-4414
+- wordpress-nasa-core/CVE-2025-39506
+- wordpress-nd-booking/CVE-2025-39526
+- wordpress-seur/CVE-2025-46474
+
 ## sfs-ez-hotscripts-mock
 - sfs-ez-hotscripts/CVE-2008-6237
 
@@ -26655,13 +26662,6 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-krowd-theme/CVE-2025-32595
 - wordpress-wc-pickupp/CVE-2025-32587
 - wordpress-wpchurch/CVE-2025-32304
-
-## wp-lot2290-mock
-- wordpress-ads-pro/CVE-2025-46444
-- wordpress-cmsmasters-content-composer/CVE-2025-4414
-- wordpress-nasa-core/CVE-2025-39506
-- wordpress-nd-booking/CVE-2025-39526
-- wordpress-seur/CVE-2025-46474
 
 ## wp-lot239-2026-mock
 - wordpress-advance-guest-post/CVE-2026-118063
