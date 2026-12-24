@@ -21973,6 +21973,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## tapflow-mock
 - tapflow/CVE-2026-155382
 
+## targetsms-behance-mock
+- ctl-behance-importer-lite/CVE-2025-9587
+- verification-sms-targetsms/CVE-2025-3776
+
 ## taskcluster-mock
 - taskcluster/CVE-2026-55094
 
@@ -23938,10 +23942,6 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - formgent/CVE-2025-10916
 - simple-wp-events/CVE-2025-2004
 - wprecovery/CVE-2025-10726
-
-## wordpress-2025-lot2131-mock
-- ctl-behance-importer-lite/CVE-2025-9587
-- verification-sms-targetsms/CVE-2025-3776
 
 ## wordpress-2025-lot2136-mock
 - wordpress-academy/CVE-2025-11086

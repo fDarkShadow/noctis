@@ -4571,6 +4571,7 @@ group "default" {
     "tangocms-mock",
     "tapestry-mock",
     "tapflow-mock",
+    "targetsms-behance-mock",
     "taskcluster-mock",
     "taskfreak-mock",
     "tautulli-21031-mock",
@@ -5192,7 +5193,6 @@ group "default" {
     "wordpress-1233-mock",
     "wordpress-1409-mock",
     "wordpress-2025-lot2113-mock",
-    "wordpress-2025-lot2131-mock",
     "wordpress-2025-lot2136-mock",
     "wordpress-2025-lot2138-mock",
     "wordpress-2026-lot112-mock",
@@ -46796,6 +46796,15 @@ target "tapflow-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "targetsms-behance-mock" {
+  name       = "targetsms-behance-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/targetsms-behance-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/targetsms-behance-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "taskcluster-mock" {
   name       = "taskcluster-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -52360,15 +52369,6 @@ target "wordpress-2025-lot2113-mock" {
   context    = "../docker/wordpress-2025-lot2113-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-2025-lot2113-mock:${variant}"]
-  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
-}
-
-target "wordpress-2025-lot2131-mock" {
-  name       = "wordpress-2025-lot2131-mock-${variant}"
-  matrix     = { variant = ["vuln", "patched"] }
-  context    = "../docker/wordpress-2025-lot2131-mock"
-  dockerfile = "Dockerfile.${variant}"
-  tags       = ["noctis/wordpress-2025-lot2131-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
