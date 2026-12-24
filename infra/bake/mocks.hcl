@@ -894,6 +894,7 @@ group "default" {
     "corehttp-mock",
     "coreshop-mock",
     "cost-calculator-builder-pro-mock",
+    "cost-calculator-pro-11939-mock",
     "cotonti-91939-mock",
     "cotonti-mock",
     "coturn-mock",
@@ -1451,6 +1452,7 @@ group "default" {
     "event-horizon-mock",
     "eventlog-16900-mock",
     "events-calendar-sqli-mock",
+    "events-manager-11260-mock",
     "events-manager-118203-mock",
     "events-manager-6970-mock",
     "eventum-forgot-password-xss-mock",
@@ -1753,6 +1755,7 @@ group "default" {
     "gfi-archiver-mock",
     "gforge-mock",
     "ghostscripter-amazon-shop-xss-mock",
+    "gift-cards-lite-11423-mock",
     "gigs-6901-mock",
     "github-enterprise-mock",
     "gitlab-4191-mock",
@@ -2676,6 +2679,7 @@ group "default" {
     "livezilla-6224-mock",
     "livezilla-7033-mock",
     "livezilla-mock",
+    "llava-12070-mock",
     "lm-starmail-mock",
     "lmcache-mock",
     "lmdeploy-mock",
@@ -3010,6 +3014,7 @@ group "default" {
     "minova-tta-debug-tcp-mock",
     "mintboard-login-xss-mock",
     "mipl-checkout-mock",
+    "mipl-sync-12152-mock",
     "mirasvit-cache-warmer-mock",
     "mirth-connect-mock",
     "misaka-111644-mock",
@@ -14342,6 +14347,15 @@ target "cost-calculator-builder-pro-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "cost-calculator-pro-11939-mock" {
+  name       = "cost-calculator-pro-11939-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cost-calculator-pro-11939-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cost-calculator-pro-11939-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "cotonti-91939-mock" {
   name       = "cotonti-91939-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -19324,6 +19338,15 @@ target "events-calendar-sqli-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "events-manager-11260-mock" {
+  name       = "events-manager-11260-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/events-manager-11260-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/events-manager-11260-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "events-manager-118203-mock" {
   name       = "events-manager-118203-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -22023,6 +22046,15 @@ target "ghostscripter-amazon-shop-xss-mock" {
   context    = "../docker/ghostscripter-amazon-shop-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ghostscripter-amazon-shop-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "gift-cards-lite-11423-mock" {
+  name       = "gift-cards-lite-11423-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/gift-cards-lite-11423-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/gift-cards-lite-11423-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -30276,6 +30308,15 @@ target "livezilla-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "llava-12070-mock" {
+  name       = "llava-12070-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/llava-12070-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/llava-12070-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "lm-starmail-mock" {
   name       = "lm-starmail-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -33267,6 +33308,15 @@ target "mipl-checkout-mock" {
   context    = "../docker/mipl-checkout-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mipl-checkout-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mipl-sync-12152-mock" {
+  name       = "mipl-sync-12152-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mipl-sync-12152-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mipl-sync-12152-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
