@@ -4,6 +4,7 @@
 # Modes (ALLSKY_MODE env):
 #   vuln    — v2024.12.06_06 with the login disabled: "allsky-config <cmd>" runs
 #             <cmd>. Only "expr A + B" is simulated, nothing is executed.
+#             ALLSKY_WARN=1 puts a sudo warning line before the output.
 #   patched — the login is required: 401.
 #   refused — login disabled, but allsky-config accepts only its own commands.
 #   echo    — a page that reflects the ID value back; must stay clean.
@@ -45,7 +46,8 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(200, "ERROR: Unknown command ID: '%s'.\n" % ident)
         m = re.fullmatch(r"expr (\d+) \+ (\d+)", args)
         if MODE == "vuln" and m:
-            return self._send(200, str(int(m[1]) + int(m[2])))
+            warn = "sudo: unable to resolve host allsky\n" if os.environ.get("ALLSKY_WARN") else ""
+            return self._send(200, warn + str(int(m[1]) + int(m[2])))
         self._send(200, "ERROR while executing:\nallsky-config: Unknown command.\n")
 
 
