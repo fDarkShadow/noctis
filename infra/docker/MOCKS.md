@@ -23352,6 +23352,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wegia-login-mock
 - wegia/CVE-2026-28411
 
+## wegia-mock
+- wegia/CVE-2025-46828
+- wegia/CVE-2025-50201
+- wegia/CVE-2025-53091
+- wegia/CVE-2025-53529
+- wegia/CVE-2025-53938
+
 ## weidmueller-ie-sw-mock
 - weidmueller-ie-sw/CVE-2025-41651
 - weidmueller-ie-sw/CVE-2025-41652
