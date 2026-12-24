@@ -6340,6 +6340,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## gestioip-mock
 - gestioip/CVE-2013-10039
 
+## getshop-locatoraid-monetag-mock
+- wordpress-getshop-ecommerce/CVE-2024-54362
+- wordpress-locatoraid/CVE-2024-56283
+- wordpress-monetag-official/CVE-2024-52500
+- wordpress-powerpack-elements/CVE-2024-24844
+- wordpress-z-inventory-manager/CVE-2024-56291
+
 ## getsimple-53952-mock
 - getsimple/CVE-2026-53952
 
