@@ -5666,6 +5666,7 @@ group "default" {
     "wp-browser-rejector-lfi-mock",
     "wp-business-intelligence-mock",
     "wp-businessdirectory-mock",
+    "wp-captivate-rabbit-mock",
     "wp-catgrid-4117-mock",
     "wp-ccb-12529-mock",
     "wp-cforms-3977-mock",
@@ -56787,6 +56788,15 @@ target "wp-businessdirectory-mock" {
   context    = "../docker/wp-businessdirectory-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-businessdirectory-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-captivate-rabbit-mock" {
+  name       = "wp-captivate-rabbit-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-captivate-rabbit-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-captivate-rabbit-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
