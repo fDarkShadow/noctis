@@ -27422,6 +27422,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-hash-form-mock
 - wordpress-hash-form/CVE-2026-81780
 
+## wp-helpdesk-uploads-mock
+- wordpress-better-messages/CVE-2024-13611
+- wordpress-fluent-support/CVE-2024-13568
+- wordpress-js-support-ticket/CVE-2024-13606
+- wordpress-kb-support/CVE-2024-13604
+- wordpress-majestic-support/CVE-2024-13600
+
 ## wp-hide-my-wp-lite-mock
 - wordpress-hide-my-wp-lite/CVE-2026-13347
 
