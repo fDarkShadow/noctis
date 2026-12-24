@@ -4,6 +4,7 @@
 ADS_PRO_MODE: vuln (preview includes ../ paths), patched (refuses them), catchall (answers every
 request with the example ad text), other (WordPress without the plugin).
 ADS_PRO_README: when set, readme.txt is served with that Stable tag.
+ADS_PRO_PREFIX: sub-directory the site is installed in.
 """
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -12,6 +13,7 @@ from mocklib import serve
 
 MODE = os.environ.get("ADS_PRO_MODE", "patched")
 README = os.environ.get("ADS_PRO_README", "")
+PREFIX = os.environ.get("ADS_PRO_PREFIX", "")
 EXAMPLE = "<div class=\"bsaProItem\">Example PHP Ad</div>"
 
 
@@ -31,7 +33,7 @@ class Handler(BaseHTTPRequestHandler):
         path = urlsplit(self.path).path
         if MODE == "catchall":
             self._send(200, EXAMPLE)
-        elif README and path == "/wp-content/plugins/ap-plugin-scripteo/readme.txt":
+        elif README and path == PREFIX + "/wp-content/plugins/ap-plugin-scripteo/readme.txt":
             self._send(200, "=== Ads Pro Plugin ===\nStable tag: %s\n" % README, "text/plain")
         else:
             self._send(404, "Not found")
@@ -41,7 +43,7 @@ class Handler(BaseHTTPRequestHandler):
         form = parse_qs(self.rfile.read(length).decode("utf-8", "replace"))
         if MODE == "catchall":
             self._send(200, EXAMPLE)
-        elif urlsplit(self.path).path != "/wp-admin/admin-ajax.php":
+        elif urlsplit(self.path).path != PREFIX + "/wp-admin/admin-ajax.php":
             self._send(404, "Not found")
         elif MODE == "other" or form.get("action") != ["bsa_preview_callback"]:
             self._send(400, "0")
