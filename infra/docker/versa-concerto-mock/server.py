@@ -3,7 +3,8 @@ import os, ssl, threading
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from mocklib import serve
 
-VULN_MODE = os.environ.get("VERSA_MODE", "patched") == "vuln"
+VERSA_MODE = os.environ.get("VERSA_MODE", "patched")
+VULN_MODE = VERSA_MODE == "vuln"
 
 ACTUATOR_BODY = b'{"_links":{"self":{"href":"/portalapi/actuator","templated":false},"heapdump":{"href":"/portalapi/actuator/heapdump","templated":false},"env":{"href":"/portalapi/actuator/env","templated":false},"health":{"href":"/portalapi/actuator/health","templated":false}}}'
 
@@ -28,7 +29,9 @@ class Handler(BaseHTTPRequestHandler):
         # ";%2fv1%2fping" as the public ping endpoint while the application serves the protected one.
         if path.split(";")[0] == "/portalapi/v1/roles/option":
             suffixed = path.lower().endswith(";%2fv1%2fping")
-            if VULN_MODE and suffixed:
+            if VERSA_MODE == "open_error" and not suffixed:
+                self._send(500, b'{"error": "Internal Server Error"}')
+            elif (VULN_MODE or VERSA_MODE == "open_error") and suffixed:
                 self._send(200, b'[{"key":"ENTERPRISE_ADMINISTRATOR","value":"Enterprise Administrator"}]',
                            extra_headers={"EECP-CSRF-TOKEN": "noctis-csrf-token"})
             else:
