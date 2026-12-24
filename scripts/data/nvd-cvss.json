@@ -1,4 +1,9 @@
 {
+  "CVE-2025-34218": {"primary":[9.8],"secondary":[]},
+  "CVE-2025-34221": {"primary":[9.8],"secondary":[]},
+  "CVE-2025-34222": {"primary":[9.1],"secondary":[]},
+  "CVE-2025-34223": {"primary":[9.8],"secondary":[]},
+  "CVE-2025-34224": {"primary":[9.1],"secondary":[]},
   "CVE-2025-64180": {"primary":[],"secondary":[10.0]},
   "CVE-2025-70518": {"primary":[],"secondary":[10.0]},
   "CVE-2025-71389": {"primary":[],"secondary":[10.0]},
