@@ -5,7 +5,9 @@ import os, ssl, threading
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from mocklib import serve
 
-VULN = os.environ.get("CVE_2018_17786_MODE", "patched") == "vuln"
+MODE = os.environ.get("CVE_2018_17786_MODE", "patched")
+# catchall: every path hands out the same attachment (must stay clean)
+VULN = MODE in ("vuln", "catchall")
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -39,7 +41,7 @@ class Handler(BaseHTTPRequestHandler):
         body = self._read_body()
         vuln = VULN
         cookie = self.headers.get("Cookie", "")
-        if (vuln and (path == '/cgi-bin/ExportSettings.sh')):
+        if (vuln and (path == '/cgi-bin/ExportSettings.sh' or MODE == 'catchall')):
             self._start(200)
             self._h('Content-Type', 'application/octet-stream')
             self._h('Content-Disposition', 'attachment; filename="config.dat"')

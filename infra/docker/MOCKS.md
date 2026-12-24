@@ -4355,6 +4355,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dlink-dir-detect-mock
 - dlink-dir/dlink-dir-detect
 
+## dlink-dir-servicecgi-mock
+- dlink-dir/CVE-2018-25115
+
 ## dlink-dir-session-cgi-mock
 - dlink-routers/dlink-dir-default-credentials
 
@@ -4367,6 +4370,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dlink-dir100-mock
 - dlink-routers/CVE-2013-7052
 - dlink-routers/CVE-2013-7054
+
+## dlink-dir1260-hnap-mock
+- dlink-dir/CVE-2022-50596
 
 ## dlink-dir3040-mock
 - dlink-dir3040/CVE-2021-21816
@@ -4428,6 +4434,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## dlink-dns320-sms-test-mock
 - dlink-dns320/dlink-dns-cgi-sms-test-rce
+
+## dlink-dns343-mailtest-mock
+- dlink-dns343/CVE-2018-25120
 
 ## dlink-dsl-15655-mock
 - dlink-dsl/CVE-2019-15655
@@ -22788,6 +22797,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## soplanning-mock
 - soplanning/CVE-2026-40543
+
+## sound4-upgfile-mock
+- sound4/CVE-2022-50796
 
 ## sourcebans-xajax-mock
 - sourcebans/xajax-refreshserver-sqli
