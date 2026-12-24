@@ -11176,7 +11176,7 @@
   "whd/CVE-2025-26399.yaml": "0a9fad46408d2c3b0e6b2efdb82f1a41e6dbfc7a2729f0e218da15ab06afb16b",
   "whd/CVE-2025-40551.yaml": "6ab1a38de2c4112364f1aa222197fccb0d7920f01e7ff0e27080d06368fb8335",
   "whd/CVE-2025-40553.yaml": "9d7ce747fd8feb95608eb443d6098742f4057ba9c010f5c1bd24bcb18587a307",
-  "white-jotter/CVE-2025-60803.yaml": "212ee45c9f73367ad19ff1a1fae427d71822edba3f5aee49c477424aa21f72e1",
+  "white-jotter/CVE-2025-60803.yaml": "bb2dbb5da3bd9c2af0bacf58b88342bc7b6b8d79e14204291272593e7c3b8875",
   "whizzy-cms/whizzy-cms-index-traversal.yaml": "8c48a7f00058f9838f11aafda8293e8816e15db10e863d98ff5c38a25cc8bd89",
   "whmcs/whmcs-cart-templatefile-traversal.yaml": "a265296d871a93af1e65988f5c6d858f9e6f3b092c15a57e393017c775cdbff5",
   "whmcs/whmcs-detect.yaml": "cdb9955df22c03679ef669f2e81c9a03f008ba9cd1bf3e70ccdabd4177146c6f",
