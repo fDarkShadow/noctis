@@ -3322,6 +3322,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cost-calculator-builder-pro-mock
 - wordpress-cost-calculator-builder-pro/CVE-2026-14900
 
+## cost-calculator-pro-11939-mock
+- wordpress-cost-calculator-builder-pro/CVE-2024-11939
+
 ## cotonti-91939-mock
 - cotonti/CVE-2026-91939
 
@@ -5264,6 +5267,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## events-calendar-sqli-mock
 - wordpress-the-events-calendar/CVE-2025-12197
 
+## events-manager-11260-mock
+- wordpress-events-manager/CVE-2024-11260
+
 ## events-manager-118203-mock
 - wordpress-events-manager/CVE-2026-118203
 
@@ -6315,6 +6321,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ghostscripter-amazon-shop-xss-mock
 - ghostscripter-amazon-shop/ghostscripter-amazon-shop-search-xss
+
+## gift-cards-lite-11423-mock
+- wordpress-gift-cards-lite/CVE-2024-11423
 
 ## gigs-6901-mock
 - gigs/CVE-2008-6901
@@ -15230,6 +15239,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## livezilla-mock
 - livezilla/CVE-2013-7034
 
+## llava-12070-mock
+- llava/CVE-2024-12070
+
 ## lm-starmail-mock
 - lm-starmail/CVE-2009-4992
 - lm-starmail/CVE-2009-4993
@@ -16430,6 +16442,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## mipl-checkout-mock
 - wordpress-mipl-wc-checkout-fields/CVE-2026-8778
+
+## mipl-sync-12152-mock
+- wordpress-mipl-wc-multisite-sync/CVE-2024-12152
 
 ## mirasvit-cache-warmer-mock
 - mirasvit-cache-warmer/CVE-2026-45247
