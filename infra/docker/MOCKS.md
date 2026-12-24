@@ -5605,6 +5605,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## fork-cms-1207-mock
 - fork-cms/CVE-2012-1207
 
+## formality-caliris-lfi-mock
+- wordpress-caliris-theme/CVE-2025-48160
+- wordpress-cena-theme/CVE-2025-48171
+- wordpress-cookandmeal-theme/CVE-2025-48149
+- wordpress-formality/CVE-2025-48157
+- wordpress-kinsley-theme/CVE-2025-48290
+
 ## formality-morkva-mock
 - wordpress-formality/CVE-2025-24690
 - wordpress-morkva-ua-shipping/CVE-2025-24685
@@ -26768,13 +26775,6 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-foton-theme/CVE-2025-39458
 - wordpress-wanderland-theme/CVE-2025-39467
 - wordpress-wilmer-theme/CVE-2025-39494
-
-## wp-lot2293-mock
-- wordpress-caliris-theme/CVE-2025-48160
-- wordpress-cena-theme/CVE-2025-48171
-- wordpress-cookandmeal-theme/CVE-2025-48149
-- wordpress-formality/CVE-2025-48157
-- wordpress-kinsley-theme/CVE-2025-48290
 
 ## wp-lot2298-mock
 - wordpress-grandprix-theme/CVE-2025-49296
