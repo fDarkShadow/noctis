@@ -25,7 +25,7 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
     def do_GET(self):
-        version = "4.5.1" if MODE == "vuln" else "4.5.2"
+        version = os.environ.get("MOCK_VERSION") or ("4.5.1" if MODE == "vuln" else "4.5.2")
         base = "/wp-content/plugins/podlove-podcasting-plugin-for-wordpress"
         if VARIANT == "other":
             self._send(200, "<html><head><title>Blog</title></head></html>") if self.path == "/" else self._send(404, "Not found")
