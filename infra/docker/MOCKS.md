@@ -19884,7 +19884,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - general/securitydbdata-xml-disclosure
 
 ## seeyon-a6-mock
-- seeyon/CVE-2015-20122
+- seeyon-oa/CVE-2015-20122
 
 ## segue-cms-mock
 - segue-cms/CVE-2006-5497
