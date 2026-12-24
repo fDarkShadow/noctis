@@ -440,6 +440,7 @@ resp.cipher_suite      string | null
 resp.cert_valid        bool
 resp.cert_subject      string | null  (also cert_issuer, cert_expiry)
 resp.cert_sans         [string]
+resp.cert_sha1         string | null  ← SHA-1 of the leaf certificate (DER), lowercase hex, no colons
 ```
 
 ### `tcp_syn` — result fields (raw SYN half-open; needs CAP_NET_RAW, **not run in CI**)
