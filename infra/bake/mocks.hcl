@@ -431,6 +431,7 @@ group "default" {
     "beyondtrust-mock",
     "bgp-service-mock",
     "bhabishya-ecommerce-mock",
+    "bianque-mock",
     "bifrost-mock",
     "bigace-cms-404-url-xss-mock",
     "bigant-mock",
@@ -1125,6 +1126,7 @@ group "default" {
     "dlink-dsl-password-cgi-auth-bypass-mock",
     "dlink-dsl320b-config-mock",
     "dlink-dsl6850u-mock",
+    "dlink-dsp-mock",
     "dlink-dsr-default-credentials-mock",
     "dlink-dsr-http-detect-mock",
     "dlink-dsr-mock",
@@ -4665,6 +4667,7 @@ group "default" {
     "toshiba-printer-http-detect-mock",
     "totalcalendar-mock",
     "totaljs-mock",
+    "totolink-n300rt-mock",
     "totolink-shttpd-mock",
     "totolink-t6-mock",
     "towerblog-admin-bypass-mock",
@@ -4780,6 +4783,7 @@ group "default" {
     "upnp-tcp-mock",
     "upsnap-mock",
     "uptime-firsttime-mock",
+    "uptime-post2file-mock",
     "uraf-mock",
     "urcs-mock",
     "urve-web-manager-mock",
@@ -5048,6 +5052,7 @@ group "default" {
     "wekan-mock",
     "weknora-mock",
     "welotec-egos-mock",
+    "wepresent-rdfs-mock",
     "wepresent-wipg-detect-mock",
     "wepresent-wipg-mock",
     "werss-mock",
@@ -9691,6 +9696,15 @@ target "bhabishya-ecommerce-mock" {
   context    = "../docker/bhabishya-ecommerce-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/bhabishya-ecommerce-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "bianque-mock" {
+  name       = "bianque-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/bianque-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/bianque-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -15908,6 +15922,15 @@ target "dlink-dsl6850u-mock" {
   context    = "../docker/dlink-dsl6850u-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dlink-dsl6850u-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dlink-dsp-mock" {
+  name       = "dlink-dsp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dlink-dsp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dlink-dsp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -47532,6 +47555,15 @@ target "totaljs-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "totolink-n300rt-mock" {
+  name       = "totolink-n300rt-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/totolink-n300rt-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/totolink-n300rt-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "totolink-shttpd-mock" {
   name       = "totolink-shttpd-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -48562,6 +48594,15 @@ target "uptime-firsttime-mock" {
   context    = "../docker/uptime-firsttime-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/uptime-firsttime-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "uptime-post2file-mock" {
+  name       = "uptime-post2file-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/uptime-post2file-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/uptime-post2file-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -50963,6 +51004,15 @@ target "welotec-egos-mock" {
   context    = "../docker/welotec-egos-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/welotec-egos-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wepresent-rdfs-mock" {
+  name       = "wepresent-rdfs-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wepresent-rdfs-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wepresent-rdfs-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
