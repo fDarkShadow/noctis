@@ -3,7 +3,8 @@
 
 BOOKING_MODE=vuln|patched. BOOKING_VARIANT: "nonce" (the calendar request requires a security token),
 "other" (no plugin, every page answers), "slow" (every calendar request takes the same three seconds),
-"noreadme" (the plugin readme is blocked)."""
+"noreadme" (the plugin readme is blocked). BOOKING_BASE: directory WordPress lives in ("" or "/blog");
+nothing answers outside it."""
 import os
 import re
 import time
@@ -14,6 +15,7 @@ from mocklib import serve
 
 VULN = os.environ.get("BOOKING_MODE", "patched") == "vuln"
 VARIANT = os.environ.get("BOOKING_VARIANT", "")
+BASE = os.environ.get("BOOKING_BASE", "")
 VERSION = "10.14.8" if VULN else "10.14.9"
 README = f"""\ufeff=== Booking Calendar ===
 Contributors: wpdevelop, oplugins
@@ -38,7 +40,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if VARIANT == "other":
             self._send(200, "<html><body>Welcome</body></html>")
-        elif self.path == "/wp-content/plugins/booking/readme.txt" and VARIANT != "noreadme":
+        elif self.path == BASE + "/wp-content/plugins/booking/readme.txt" and VARIANT != "noreadme":
             self._send(200, README, "text/plain")
         else:
             self._send(404, "Not found")
@@ -49,7 +51,7 @@ class Handler(BaseHTTPRequestHandler):
         if VARIANT == "other":
             self._send(200, "<html><body>Welcome</body></html>")
             return
-        if self.path != "/wp-admin/admin-ajax.php" or form.get("action") != ["WPBC_AJX_CALENDAR_LOAD"]:
+        if self.path != BASE + "/wp-admin/admin-ajax.php" or form.get("action") != ["WPBC_AJX_CALENDAR_LOAD"]:
             self._send(400, "0")
             return
         if VARIANT == "nonce":
