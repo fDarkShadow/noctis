@@ -299,6 +299,34 @@ mod tests {
         }
     }
 
+    /// CVE-2025-41744: no mock can present the vendor's certificate (its key is
+    /// not public), so the feed runs against a test certificate swapped in for
+    /// the published fingerprint.
+    #[tokio::test]
+    async fn sprecon_default_certificate_feed_matches_by_fingerprint() {
+        const FEED: &str =
+            include_str!("../../tests/vulnerabilities/sprecon-e/CVE-2025-41744.yaml");
+        const DEFAULT_SHA1: &str = "e9aff4f190833c5b0be2dfe1df3169b5c1ec9052";
+        let (port, _h) = crate::checks::raw_socket::starttls_test_server::spawn_direct_tls().await;
+        let sha1 = crate::checks::tls::inspect("127.0.0.1", port, 5)
+            .await
+            .unwrap()
+            .cert_sha1
+            .unwrap();
+        assert!(FEED.contains(DEFAULT_SHA1));
+        for (yaml, expected) in [
+            (FEED.replace(DEFAULT_SHA1, &sha1), 1),
+            (FEED.to_string(), 0),
+        ] {
+            let def: TestDef = serde_saphyr::from_str(&yaml).unwrap();
+            let f = Runner::new(None)
+                .run(&def, "127.0.0.1", Some(port), "https")
+                .await
+                .unwrap();
+            assert_eq!(f.len(), expected);
+        }
+    }
+
     #[tokio::test]
     async fn requires_credentials_without_creds_is_skipped() {
         let f = Runner::new(None)
