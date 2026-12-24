@@ -17,6 +17,7 @@ group "default" {
     "9router-59800-mock",
     "9router-62328-mock",
     "9router-63732-mock",
+    "a-blog-cms-mock",
     "a-blog-mock",
     "a2billing-entity-backup-mock",
     "a4desk-event-calendar-mock",
@@ -2582,6 +2583,7 @@ group "default" {
     "liebert-intellislot-mock",
     "liferay-detect-mock",
     "liferay-mock",
+    "liferay-opensso-mock",
     "liferay-upload-progress-xss-mock",
     "lifterlms-52717-mock",
     "light-4j-113682-mock",
@@ -5038,6 +5040,7 @@ group "default" {
     "vasion-print-34222-mock",
     "vasion-print-34223-mock",
     "vasion-print-34224-mock",
+    "vasion-print-console-ssrf-mock",
     "vasion-print-mock",
     "vatilon-ipcam-mock",
     "vault-ldap-nullbind-mock",
@@ -6430,6 +6433,15 @@ target "9router-63732-mock" {
   context    = "../docker/9router-63732-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/9router-63732-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "a-blog-cms-mock" {
+  name       = "a-blog-cms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/a-blog-cms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/a-blog-cms-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -29371,6 +29383,15 @@ target "liferay-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "liferay-opensso-mock" {
+  name       = "liferay-opensso-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/liferay-opensso-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/liferay-opensso-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "liferay-upload-progress-xss-mock" {
   name       = "liferay-upload-progress-xss-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -51322,6 +51343,15 @@ target "vasion-print-34224-mock" {
   context    = "../docker/vasion-print-34224-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/vasion-print-34224-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "vasion-print-console-ssrf-mock" {
+  name       = "vasion-print-console-ssrf-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vasion-print-console-ssrf-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vasion-print-console-ssrf-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

@@ -51,6 +51,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## 9router-63732-mock
 - 9router/CVE-2026-63732
 
+## a-blog-cms-mock
+- a-blog-cms/CVE-2025-36560
+
 ## a-blog-mock
 - a-blog/CVE-2010-4917
 
@@ -14763,6 +14766,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## liferay-mock
 - liferay/CVE-2020-7961
 
+## liferay-opensso-mock
+- liferay/CVE-2025-4581
+
 ## liferay-upload-progress-xss-mock
 - liferay/liferay-upload-progress-poller-xss
 
@@ -23906,6 +23912,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## vasion-print-34224-mock
 - vasion-print/CVE-2025-34224
+
+## vasion-print-console-ssrf-mock
+- vasion-print/CVE-2025-34225
+- vasion-print/CVE-2025-34228
+- vasion-print/CVE-2025-34231
 
 ## vatilon-ipcam-mock
 - vatilon-ip-camera/CVE-2025-63667
