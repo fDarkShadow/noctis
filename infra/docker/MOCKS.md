@@ -6034,6 +6034,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## hikvision-7921-mock
 - hikvision/CVE-2017-7921
 
+## hikvision-applyct-mock
+- hikvision/CVE-2025-34067
+
 ## hikvision-default-credentials-mock
 - hikvision/hikvision-default-credentials
 
@@ -14336,6 +14339,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mall4j-mock
 - mall4j/CVE-2026-102361
 
+## maltrail-mock
+- maltrail/CVE-2025-34073
+
 ## mambo-1203-mock
 - mambo-site-server/CVE-2003-1203
 
@@ -17246,6 +17252,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## omnistar-mailer-sqli-mock
 - omnistar-mailer/register-nav-id-sqli
 
+## onbase-mock
+- hyland-onbase/CVE-2025-34153
+
 ## oncam-ip360-web-mock
 - oncam-ip360/oncam-ip360-default-credentials
 
@@ -18755,6 +18764,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## pickplugins-qa-mock
 - wordpress-pickplugins-question-answer/CVE-2026-10207
+
+## pie-register-34077-mock
+- wordpress-pie-register/CVE-2025-34077
 
 ## pie-register-7377-mock
 - wordpress/CVE-2015-7377

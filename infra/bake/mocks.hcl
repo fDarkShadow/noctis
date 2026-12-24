@@ -1723,6 +1723,7 @@ group "default" {
     "hidden-www-server-mock",
     "hikvision-36260-mock",
     "hikvision-7921-mock",
+    "hikvision-applyct-mock",
     "hikvision-default-credentials-mock",
     "hinemos-mock",
     "hippoo-mock",
@@ -2562,6 +2563,7 @@ group "default" {
     "mako-detect-mock",
     "mako-server-examples-mock",
     "mall4j-mock",
+    "maltrail-mock",
     "mambo-1203-mock",
     "mambo-site-server-1825-mock",
     "mambo-site-server-mock",
@@ -3133,6 +3135,7 @@ group "default" {
     "omnipro-httpd-mock",
     "omnistar-dms-xss-mock",
     "omnistar-mailer-sqli-mock",
+    "onbase-mock",
     "oncam-ip360-web-mock",
     "one-api-mock",
     "onecms-mock",
@@ -3616,6 +3619,7 @@ group "default" {
     "pialert-44888-mock",
     "pialert-mock",
     "pickplugins-qa-mock",
+    "pie-register-34077-mock",
     "pie-register-7377-mock",
     "pihole-dns-detect-mock",
     "pineapp-4067-mock",
@@ -21110,6 +21114,15 @@ target "hikvision-7921-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "hikvision-applyct-mock" {
+  name       = "hikvision-applyct-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hikvision-applyct-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hikvision-applyct-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "hikvision-default-credentials-mock" {
   name       = "hikvision-default-credentials-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -28605,6 +28618,15 @@ target "mall4j-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "maltrail-mock" {
+  name       = "maltrail-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/maltrail-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/maltrail-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "mambo-1203-mock" {
   name       = "mambo-1203-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -33703,6 +33725,15 @@ target "omnistar-mailer-sqli-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "onbase-mock" {
+  name       = "onbase-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/onbase-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/onbase-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "oncam-ip360-web-mock" {
   name       = "oncam-ip360-web-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -38031,6 +38062,15 @@ target "pickplugins-qa-mock" {
   context    = "../docker/pickplugins-qa-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/pickplugins-qa-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "pie-register-34077-mock" {
+  name       = "pie-register-34077-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pie-register-34077-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pie-register-34077-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
