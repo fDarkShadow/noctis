@@ -358,6 +358,7 @@ group "default" {
     "awstats-rawlog-mock",
     "awstats-totals-mock",
     "axdcms-mock",
+    "axel-gstfcgi-mock",
     "axigen-3459-mock",
     "axigen-webadmin-mock",
     "axis-camera-8256-mock",
@@ -982,6 +983,7 @@ group "default" {
     "datatrack-mock",
     "datum-psm-mock",
     "db-gpt-73034-mock",
+    "db-mozart-mock",
     "db2-monitoring-console-mock",
     "db4web-mock",
     "db4web-relay-mock",
@@ -1341,6 +1343,7 @@ group "default" {
     "etiko-cms-mock",
     "etomite-mock",
     "etouch-samepage-mock",
+    "eurolab-elts-mock",
     "eusurvey-authz-mock",
     "evaria-ecms-poll-config-traversal-mock",
     "event-horizon-mock",
@@ -3988,6 +3991,7 @@ group "default" {
     "runtipi-mock",
     "rusersd-mock",
     "ruubikcms-image-mock",
+    "rvr-tex-mock",
     "rvx-bulk-mock",
     "s3-bucket-listing-mock",
     "s3-proxy-mock",
@@ -8971,6 +8975,15 @@ target "axdcms-mock" {
   context    = "../docker/axdcms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/axdcms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "axel-gstfcgi-mock" {
+  name       = "axel-gstfcgi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/axel-gstfcgi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/axel-gstfcgi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -14560,6 +14573,15 @@ target "db-gpt-73034-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "db-mozart-mock" {
+  name       = "db-mozart-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/db-mozart-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/db-mozart-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "db2-monitoring-console-mock" {
   name       = "db2-monitoring-console-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -17764,6 +17786,15 @@ target "etouch-samepage-mock" {
   context    = "../docker/etouch-samepage-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/etouch-samepage-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "eurolab-elts-mock" {
+  name       = "eurolab-elts-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/eurolab-elts-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/eurolab-elts-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -41411,6 +41442,15 @@ target "ruubikcms-image-mock" {
   context    = "../docker/ruubikcms-image-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ruubikcms-image-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "rvr-tex-mock" {
+  name       = "rvr-tex-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/rvr-tex-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/rvr-tex-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
