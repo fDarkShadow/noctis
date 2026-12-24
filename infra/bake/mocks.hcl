@@ -5455,6 +5455,7 @@ group "default" {
     "wordpress-issuu-panel-mock",
     "wordpress-iwantonebutton-xss-mock",
     "wordpress-javo-foodbakery-mock",
+    "wordpress-jobhunt-mock",
     "wordpress-jsmultihotel-mock",
     "wordpress-kali-forms-mock",
     "wordpress-kuantokusta-mock",
@@ -5475,6 +5476,7 @@ group "default" {
     "wordpress-lot2190-mock",
     "wordpress-lot2193-mock",
     "wordpress-lot2203-mock",
+    "wordpress-lot2210-mock",
     "wordpress-lot229-2026-mock",
     "wordpress-lot342-2026-mock",
     "wordpress-lot368-mock",
@@ -54867,6 +54869,15 @@ target "wordpress-javo-foodbakery-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-jobhunt-mock" {
+  name       = "wordpress-jobhunt-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-jobhunt-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-jobhunt-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-jsmultihotel-mock" {
   name       = "wordpress-jsmultihotel-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -55044,6 +55055,15 @@ target "wordpress-lot2203-mock" {
   context    = "../docker/wordpress-lot2203-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-lot2203-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-lot2210-mock" {
+  name       = "wordpress-lot2210-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-lot2210-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-lot2210-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
