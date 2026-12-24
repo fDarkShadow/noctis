@@ -5391,6 +5391,7 @@ group "default" {
     "wp-anyfont-4515-mock",
     "wp-aprils-100026-mock",
     "wp-aspose-mock",
+    "wp-baiduseo-mock",
     "wp-banners-lite-cid-xss-mock",
     "wp-bib2html-3870-mock",
     "wp-bradesco-5916-mock",
@@ -5462,6 +5463,7 @@ group "default" {
     "wp-instasqueeze-9176-mock",
     "wp-ip-logger-mock",
     "wp-is-human-mock",
+    "wp-job-listings-mock",
     "wp-jobsearch-54186-mock",
     "wp-joomla-lot276-mock",
     "wp-jsrestaurant-mock",
@@ -5521,6 +5523,7 @@ group "default" {
     "wp-otpless-mock",
     "wp-ownid-mock",
     "wp-paypal-converter-mock",
+    "wp-peprodev-ups-mock",
     "wp-photo-album-plus-search-xss-mock",
     "wp-photo-gallery-mock",
     "wp-photoracer-mock",
@@ -54016,6 +54019,15 @@ target "wp-aspose-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wp-baiduseo-mock" {
+  name       = "wp-baiduseo-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-baiduseo-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-baiduseo-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wp-banners-lite-cid-xss-mock" {
   name       = "wp-banners-lite-cid-xss-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -54655,6 +54667,15 @@ target "wp-is-human-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wp-job-listings-mock" {
+  name       = "wp-job-listings-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-job-listings-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-job-listings-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wp-jobsearch-54186-mock" {
   name       = "wp-jobsearch-54186-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -55183,6 +55204,15 @@ target "wp-paypal-converter-mock" {
   context    = "../docker/wp-paypal-converter-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-paypal-converter-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-peprodev-ups-mock" {
+  name       = "wp-peprodev-ups-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-peprodev-ups-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-peprodev-ups-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
