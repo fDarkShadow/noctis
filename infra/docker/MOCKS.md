@@ -27559,6 +27559,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## xinference-mock
 - xinference/CVE-2026-85668
 
+## xinterio-youtube-showcase-mock
+- wordpress-indutri-theme/CVE-2025-58214
+- wordpress-ireca-theme/CVE-2025-54716
+- wordpress-sala-theme/CVE-2025-54709
+- wordpress-xinterio-theme/CVE-2025-54690
+- wordpress-youtube-showcase/CVE-2025-54731
+
 ## xiongmai-dvr-mock
 - xiongmai-dvr/CVE-2016-1000245
 

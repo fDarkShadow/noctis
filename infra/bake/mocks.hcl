@@ -6065,6 +6065,7 @@ group "default" {
     "xikestor-25070-mock",
     "xinference-61539-mock",
     "xinference-mock",
+    "xinterio-youtube-showcase-mock",
     "xiongmai-dvr-mock",
     "xm-easy-ftp-35239-mock",
     "xm-events-diary-mock",
@@ -60482,6 +60483,15 @@ target "xinference-mock" {
   context    = "../docker/xinference-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/xinference-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "xinterio-youtube-showcase-mock" {
+  name       = "xinterio-youtube-showcase-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/xinterio-youtube-showcase-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/xinterio-youtube-showcase-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
