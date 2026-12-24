@@ -1,8 +1,6 @@
 #!/usr/bin/env python3
 import os
-import re
 from http.server import BaseHTTPRequestHandler, HTTPServer
-from urllib.parse import parse_qsl, urlsplit
 from mocklib import serve   # provided by noctis/py-mock-base
 
 MODE = os.environ.get("DONGSHENG_MODE", "patched")

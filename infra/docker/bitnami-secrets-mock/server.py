@@ -1,8 +1,6 @@
 #!/usr/bin/env python3
 import os
-import re
 from http.server import BaseHTTPRequestHandler, HTTPServer
-from urllib.parse import parse_qsl, urlsplit
 from mocklib import serve   # provided by noctis/py-mock-base
 
 MODE = os.environ.get("BITNAMI_MODE", "patched")
@@ -22,7 +20,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         drupal = MODE == "vuln_drupal"
-        secrets = {("drupal" if drupal else "wordpress") + "-password": b"Mock-Admin-Pass-1", "mariadb-password": b"Mock-Db-Pass-2"}
+        secrets = {("drupal" if drupal else "wordpress") + "-password": b"Mock-Admin-Pass-1", "mariadb-password": b"Mock-Db-Pass-2\n"}
         if self.path == "/":
             if drupal:
                 self._send(200, "<html><head><title>Mock site</title></head><body>node</body></html>",
