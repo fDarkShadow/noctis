@@ -5679,6 +5679,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - flowise/CVE-2025-71334
 - flowise/CVE-2025-71336
 
+## fluent-async-ssrf-mock
+- wordpress-ninja-tables/CVE-2025-2940
+
 ## flussonic-traversal-lfi-mock
 - flussonic/flussonic-media-server-path-traversal
 
@@ -6525,6 +6528,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## h2ogpt-mock
 - h2ogpt/CVE-2026-65700
+
+## h5ap-stream-mock
+- wordpress-html5-audio-player/CVE-2025-13999
 
 ## ha-bridge-detect-mock
 - ha-bridge/ha-bridge-detect
@@ -14584,6 +14590,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## kyocera-printer-http-detect-mock
 - kyocera/kyocera-printer-http-detect
 
+## laborator-route-mock
+- wordpress-oxygen-theme/CVE-2025-12886
+
 ## labwiki-recentchanges-xss-mock
 - labwiki/labwiki-recentchanges-page-no-xss
 
@@ -22305,6 +22314,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - sonicwall-sma/CVE-2024-38475
 
 ## sonicwall-sma1000-mock
+- sonicwall-sma1000/CVE-2025-2170
 - sonicwall-sma1000/CVE-2025-23006
 - sonicwall-sma1000/CVE-2026-83548
 
