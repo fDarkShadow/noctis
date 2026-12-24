@@ -6789,6 +6789,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## horos-web-portal-traversal-mock
 - horos/horos-web-portal-directory-traversal
 
+## horovod-mock
+- horovod/CVE-2024-10190
+
 ## hospital-finaluser-jobbank-mock
 - wordpress-final-user/CVE-2025-69187
 - wordpress-fitness-trainer/CVE-2025-69188
@@ -15065,6 +15068,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## logitech-slimproto-udp-mock
 - logitech-media-server/logitech-media-server-udp-detect
+
+## logitime-webclock-mock
+- logitime-webclock/CVE-2024-55971
 
 ## logrhythm-netmon-mock
 - logrhythm/logrhythm-netmon-forged-token-auth-bypass

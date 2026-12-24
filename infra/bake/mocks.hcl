@@ -1921,6 +1921,7 @@ group "default" {
     "horilla-mock",
     "horizon-qcms-mock",
     "horos-web-portal-traversal-mock",
+    "horovod-mock",
     "hospital-finaluser-jobbank-mock",
     "hosting-controller-mock",
     "hostinger-migrator-mock",
@@ -2668,6 +2669,7 @@ group "default" {
     "logitech-media-server-detect-mock",
     "logitech-slimproto-detect-mock",
     "logitech-slimproto-udp-mock",
+    "logitime-webclock-mock",
     "logrhythm-netmon-mock",
     "logrover-mock",
     "logscale-mock",
@@ -23492,6 +23494,15 @@ target "horos-web-portal-traversal-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "horovod-mock" {
+  name       = "horovod-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/horovod-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/horovod-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "hospital-finaluser-jobbank-mock" {
   name       = "hospital-finaluser-jobbank-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -30157,6 +30168,15 @@ target "logitech-slimproto-udp-mock" {
   context    = "../docker/logitech-slimproto-udp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/logitech-slimproto-udp-mock:${variant}"]
+}
+
+target "logitime-webclock-mock" {
+  name       = "logitime-webclock-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/logitime-webclock-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/logitime-webclock-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "logrhythm-netmon-mock" {
