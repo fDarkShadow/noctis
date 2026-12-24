@@ -26080,6 +26080,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-proplayer-mock
 - wordpress/proplayer-pp-playlist-id-sqli
 
+## wp-rankology-empik-tableon-kata-bao-mock
+- wordpress-build-app-online/CVE-2025-32577
+- wordpress-empikplace/CVE-2025-32568
+- wordpress-kata-plus/CVE-2025-32572
+- wordpress-rankology-seo/CVE-2025-32491
+- wordpress-tableon/CVE-2025-32569
+
 ## wp-realestate-manager-mock
 - wordpress-wp-realestate-manager/CVE-2025-1515
 
