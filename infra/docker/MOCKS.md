@@ -24579,6 +24579,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - mobile-builder/CVE-2026-103695
 - tcard-wp/CVE-2026-81420
 
+## wp-lot2024-2025-mock
+- wordpress-easy-upload-files-during-checkout/CVE-2025-12682
+- wordpress-holiday-class-post-calendar/CVE-2025-12813
+- wordpress-injob/CVE-2025-1315
+- wordpress-kiotvietsync/CVE-2025-12674
+- wordpress-lazytasks/CVE-2025-12963
+
 ## wp-lot226-mock
 - wordpress-acf-extended/CVE-2026-110305
 - wordpress-ecommerce-product-catalog/CVE-2026-116851
