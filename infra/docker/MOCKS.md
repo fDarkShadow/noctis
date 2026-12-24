@@ -5933,6 +5933,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## gitlab-password-reset-mock
 - gitlab/CVE-2023-7028
 
+## gitlab-swagger-sandbox-mock
+- gitlab/CVE-2025-12029
+
 ## gitlab-uninitialized-admin-mock
 - gitlab/uninitialized-admin-password
 
@@ -22369,6 +22372,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## tinx-cms-mock
 - tinx-cms/CVE-2009-0825
 
+## tiny-bootstrap-elements-mock
+- wordpress-tiny-bootstrap-elements-light/CVE-2025-9991
+
 ## tiny-http-server-mock
 - tiny-http-server/tiny-http-server-path-traversal
 
@@ -26416,6 +26422,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## yeswiki-46348-mock
 - yeswiki/CVE-2025-46348
+
+## yeswiki-46349-mock
+- yeswiki/CVE-2025-46349
 
 ## yeswiki-52770-mock
 - yeswiki/CVE-2026-52770
