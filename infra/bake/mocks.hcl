@@ -1590,6 +1590,7 @@ group "default" {
     "gate-one-detect-mock",
     "gate-one-mock",
     "gate-pass-management-mock",
+    "gbforms-alone-bears-mock",
     "gcards-mock",
     "gdl-download-mock",
     "gdl-search-keyword-xss-mock",
@@ -3827,6 +3828,7 @@ group "default" {
     "pydio-mock",
     "pyftpd-mock",
     "pygeoapi-stac-mock",
+    "pyload-captcha-mock",
     "python-http-detect-mock",
     "qa-heatmap-analytics-27544-mock",
     "qcadoo-mes-mock",
@@ -20029,6 +20031,15 @@ target "gate-pass-management-mock" {
   context    = "../docker/gate-pass-management-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/gate-pass-management-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "gbforms-alone-bears-mock" {
+  name       = "gbforms-alone-bears-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/gbforms-alone-bears-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/gbforms-alone-bears-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -40023,6 +40034,15 @@ target "pygeoapi-stac-mock" {
   context    = "../docker/pygeoapi-stac-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/pygeoapi-stac-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "pyload-captcha-mock" {
+  name       = "pyload-captcha-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pyload-captcha-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pyload-captcha-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
