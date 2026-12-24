@@ -25916,6 +25916,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-hide-my-wp-lite-mock
 - wordpress-hide-my-wp-lite/CVE-2026-13347
 
+## wp-hmwp-woc-ltl-schedule-mock
+- ltl-freight-quotes-freightquote/CVE-2025-22290
+- wordpress-hide-my-wp/CVE-2025-26909
+- wordpress-lorem-ipsum-books-theme/CVE-2025-69405
+- wordpress-order-listener/CVE-2025-68018
+- wordpress-schedule/CVE-2025-22523
+
 ## wp-html5-mp3-9177-mock
 - wordpress/CVE-2014-9177
 
