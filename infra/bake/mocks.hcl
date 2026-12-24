@@ -4140,6 +4140,7 @@ group "default" {
     "servicenow-ssti-mock",
     "serviio-config-api-mock",
     "serviio-mock",
+    "serviio-stream-mock",
     "servision-mock",
     "servletexec-mock",
     "servor-mock",
@@ -42837,6 +42838,15 @@ target "serviio-mock" {
   context    = "../docker/serviio-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/serviio-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "serviio-stream-mock" {
+  name       = "serviio-stream-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/serviio-stream-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/serviio-stream-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
