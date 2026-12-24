@@ -184,6 +184,7 @@ group "default" {
     "an-image-gallery-mock",
     "anaconda-mock",
     "analogx-simpleserver-mock",
+    "ancora-lfi-themes-mock",
     "andromeda-xss-mock",
     "anima-gallery-mock",
     "annuaire-0899-mock",
@@ -945,7 +946,6 @@ group "default" {
     "cve-2025-lot2285-mock",
     "cve-2025-lot2295-mock",
     "cve-2025-lot2296-mock",
-    "cve-2025-lot2299-mock",
     "cve-2025-lot606-mock",
     "cve-2025-lot610-mock",
     "cve-2025-lot618-mock",
@@ -7838,6 +7838,15 @@ target "analogx-simpleserver-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "ancora-lfi-themes-mock" {
+  name       = "ancora-lfi-themes-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ancora-lfi-themes-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ancora-lfi-themes-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "andromeda-xss-mock" {
   name       = "andromeda-xss-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -14646,15 +14655,6 @@ target "cve-2025-lot2296-mock" {
   context    = "../docker/cve-2025-lot2296-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cve-2025-lot2296-mock:${variant}"]
-  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
-}
-
-target "cve-2025-lot2299-mock" {
-  name       = "cve-2025-lot2299-mock-${variant}"
-  matrix     = { variant = ["vuln", "patched"] }
-  context    = "../docker/cve-2025-lot2299-mock"
-  dockerfile = "Dockerfile.${variant}"
-  tags       = ["noctis/cve-2025-lot2299-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
