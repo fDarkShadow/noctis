@@ -7,6 +7,8 @@ L2427_PREFIX   web root of the install, e.g. /wordpress
 L2427_VARIANT  other     another product in the same folder
                catchall  answers the probe whatever is asked (must stay clean)
                readme    vulnerable version announced, probe not reproducible (version finding)
+               split     home page at the web root, WordPress under /wordpress
+               drop      the probe request is cut without a reply (version finding)
 """
 import base64
 import json
@@ -22,6 +24,8 @@ PREFIX = os.environ.get("L2427_PREFIX", "")
 VARIANT = os.environ.get("L2427_VARIANT", "")
 NONCE = "6fbd905ef6"
 OPML = '<?xml version="1.0"?>\n<opml version="1.0">\n\t<head>\n\t\t<title>\n\t\tLinks for Lab\t\t</title>\n\t\t<!-- generator="WordPress/6.7.2" -->\n\t</head>\n\t<body>\n</body>\n</opml>\n{"error":"Invalid email"}'
+WP = "/wordpress" if VARIANT == "split" else PREFIX
+WPJS = WP.replace("/", "\\/")
 CRITICAL = "<p>There has been a critical error on this website.</p>"
 
 
@@ -59,9 +63,9 @@ def static(path):
 
 def home():
     if PRODUCT == "tagdiv" and VARIANT != "other":
-        return '<link href="/wp-content/plugins/td-composer/td-multi-purpose/style.css?ver=81c32cdb"><body>News</body>'
+        return f'<link href="{WP}/wp-content/plugins/td-composer/td-multi-purpose/style.css?ver=81c32cdb"><body>News</body>'
     if PRODUCT == "keap" and VARIANT not in ("readme", "other"):
-        return f'<script>var infusionsoftSettings = {{"ajaxurl":"\\/wp-admin\\/admin-ajax.php","pageurl":"","stats_nonce":"fc0ef817de","subscribe_nonce":"{NONCE}"}};</script>'
+        return f'<script>var infusionsoftSettings = {{"ajaxurl":"{WPJS}\\/wp-admin\\/admin-ajax.php","pageurl":"","stats_nonce":"fc0ef817de","subscribe_nonce":"{NONCE}"}};</script>'
     return "<body>Blog</body>"
 
 
@@ -79,6 +83,10 @@ class Handler(BaseHTTPRequestHandler):
 
     def _path(self):
         url = urlsplit(self.path)
+        if VARIANT == "split":
+            if url.path == "/":
+                return "/", url
+            return (url.path[len(WP):], url) if url.path.startswith(WP + "/") else (None, url)
         if not url.path.startswith(PREFIX):
             return None, url
         return url.path[len(PREFIX):], url
@@ -91,6 +99,9 @@ class Handler(BaseHTTPRequestHandler):
             reqpars = parse_qs(url.query).get("reqpars", [""])[0]
             if PRODUCT == "icontrolwp" and reqpars and VARIANT != "readme":
                 data = base64.b64decode(reqpars).decode("latin-1")
+                if VARIANT == "drop" and data.startswith('O:7:"Closure"'):
+                    self.close_connection = True
+                    return None
                 if VARIANT == "catchall" or (VULN and data.startswith('O:7:"Closure"')):
                     return self._send(500, CRITICAL)
             return self._send(200, home())
@@ -107,6 +118,9 @@ class Handler(BaseHTTPRequestHandler):
         if form.get("subscribe_nonce") != [NONCE]:
             return self._send(200, "-1")
         service = json.loads(form["subscribe_data_array"][0])["service"]
+        if VARIANT == "drop":
+            self.close_connection = True
+            return None
         if VARIANT == "catchall":
             return self._send(200, OPML, "text/xml; charset=UTF-8")
         if VULN and service == "/../../../../../../../wp-links-opml":
