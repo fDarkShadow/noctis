@@ -24,6 +24,9 @@ SOAP_RESPONSE = """<?xml version="1.0" encoding="utf-8"?>
 </soap12:Envelope>"""
 
 
+HASH_METHODS = re.compile(r"<(GetHashForSingleFile|GetHashForWildcard|GetHashForWildcardRecursive) ")
+
+
 def _fetch_url(url):
     try:
         urllib.request.urlopen(url, timeout=10)
@@ -73,6 +76,22 @@ class Handler(BaseHTTPRequestHandler):
                        '<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"><soap:Body>'
                        '<GetHashForFileResponse xmlns="http://tempuri.org/"><GetHashForFileResult>%s'
                        '</GetHashForFileResult></GetHashForFileResponse></soap:Body></soap:Envelope>' % result,
+                       "text/xml; charset=utf-8")
+        elif self.path == "/WSVulnerabilityCore/VulCore.asmx" and HASH_METHODS.search(body):
+            # CVE-2024-13159/13160/13161 — same behaviour as GetHashForFile:
+            # only the probed Windows files yield a digest.
+            if MODE not in ("vuln", "catchall"):
+                self._send(401, json.dumps({"error": "Unauthorized"}))
+                return
+            method = HASH_METHODS.search(body).group(1)
+            m = re.search(r"<(?:strFileName|wildcard)>([^<]*)<", body)
+            path = m.group(1).lower() if m else ""
+            known = path in (r"c:\windows\win.ini", r"c:\windows\system32\drivers\etc\host*")
+            digest = hashlib.md5(path.encode()).hexdigest() if known or MODE == "catchall" else ""
+            self._send(200, '<?xml version="1.0" encoding="utf-8"?>'
+                       '<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"><soap:Body>'
+                       '<%sResponse xmlns="http://tempuri.org/"><%sResult>%s</%sResult></%sResponse>'
+                       '</soap:Body></soap:Envelope>' % (method, method, digest, method, method),
                        "text/xml; charset=utf-8")
         elif self.path.startswith("/WSStatusEvents/EventHandler.asmx"):
             # Every EPM core answers UpdateStatusEvents, fixed or not.
