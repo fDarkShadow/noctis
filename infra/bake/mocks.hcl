@@ -1049,6 +1049,7 @@ group "default" {
     "demium-cms-lfi-mock",
     "denver-sho110-mock",
     "deonix-web-templates-mock",
+    "depicter-2011-mock",
     "design-scuole-circolari-mock",
     "desknow-mock",
     "devana-mock",
@@ -1790,6 +1791,7 @@ group "default" {
     "hfs-mock",
     "hfs-session-61500-mock",
     "hidden-www-server-mock",
+    "hide-my-wp-2056-mock",
     "hikvision-36260-mock",
     "hikvision-7921-mock",
     "hikvision-applyct-mock",
@@ -2173,6 +2175,7 @@ group "default" {
     "jira-mock",
     "jobhut-mock",
     "jobscheduler-mock",
+    "jobwp-2010-mock",
     "jojo-cms-mock",
     "jooan-mock",
     "joodb-2026-mock",
@@ -4809,6 +4812,7 @@ group "default" {
     "uebimiau-session-listing-mock",
     "ueditor-mock",
     "uhttp-traversal-mock",
+    "ultimate-member-1702-mock",
     "ultimate-member-93428-mock",
     "ultra-protect-mock",
     "ultraseek-mock",
@@ -5824,6 +5828,7 @@ group "default" {
     "yap-blog-mock",
     "yapig-mock",
     "yapig-version-mock",
+    "yawave-1648-mock",
     "yawcam-mock",
     "yaws-4181-mock",
     "yaws-4495-mock",
@@ -15311,6 +15316,15 @@ target "deonix-web-templates-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "depicter-2011-mock" {
+  name       = "depicter-2011-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/depicter-2011-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/depicter-2011-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "design-scuole-circolari-mock" {
   name       = "design-scuole-circolari-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -21935,6 +21949,15 @@ target "hidden-www-server-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "hide-my-wp-2056-mock" {
+  name       = "hide-my-wp-2056-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hide-my-wp-2056-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hide-my-wp-2056-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "hikvision-36260-mock" {
   name       = "hikvision-36260-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -25349,6 +25372,15 @@ target "jobscheduler-mock" {
   context    = "../docker/jobscheduler-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/jobscheduler-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "jobwp-2010-mock" {
+  name       = "jobwp-2010-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/jobwp-2010-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/jobwp-2010-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -48909,6 +48941,15 @@ target "uhttp-traversal-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "ultimate-member-1702-mock" {
+  name       = "ultimate-member-1702-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ultimate-member-1702-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ultimate-member-1702-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "ultimate-member-93428-mock" {
   name       = "ultimate-member-93428-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -58020,6 +58061,15 @@ target "yapig-version-mock" {
   context    = "../docker/yapig-version-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/yapig-version-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "yawave-1648-mock" {
+  name       = "yawave-1648-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/yawave-1648-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/yawave-1648-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

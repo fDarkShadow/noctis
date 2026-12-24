@@ -3835,6 +3835,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## deonix-web-templates-mock
 - deonix-web-templates/CVE-2007-5233
 
+## depicter-2011-mock
+- wordpress-depicter/CVE-2025-2011
+
 ## design-scuole-circolari-mock
 - design-scuole-italia/CVE-2026-87792
 
@@ -6266,6 +6269,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## hidden-www-server-mock
 - general/hidden-www-server
+
+## hide-my-wp-2056-mock
+- wordpress-hide-my-wp/CVE-2025-2056
 
 ## hikvision-36260-mock
 - hikvision/CVE-2021-36260
@@ -13091,6 +13097,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## jobscheduler-mock
 - jobscheduler/jobscheduler-xxe-5391-5393
+
+## jobwp-2010-mock
+- wordpress-jobwp/CVE-2025-2010
 
 ## jojo-cms-mock
 - jojo-cms/CVE-2013-3082
@@ -22721,6 +22730,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## uhttp-traversal-mock
 - uhttp/uhttp-directory-traversal
 
+## ultimate-member-1702-mock
+- wordpress-ultimate-member/CVE-2025-1702
+
 ## ultimate-member-93428-mock
 - wordpress-ultimate-member/CVE-2026-93428
 
@@ -26255,6 +26267,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## yapig-version-mock
 - yapig/yapig-version-password-directory-access
+
+## yawave-1648-mock
+- wordpress-yawave/CVE-2025-1648
 
 ## yawcam-mock
 - yawcam/CVE-2005-1230
