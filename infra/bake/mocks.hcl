@@ -5516,6 +5516,7 @@ group "default" {
     "wordpress-lot2230-mock",
     "wordpress-lot2241-mock",
     "wordpress-lot2280-theme-mock",
+    "wordpress-lot2288-theme-mock",
     "wordpress-lot229-2026-mock",
     "wordpress-lot342-2026-mock",
     "wordpress-lot368-mock",
@@ -55476,6 +55477,15 @@ target "wordpress-lot2280-theme-mock" {
   context    = "../docker/wordpress-lot2280-theme-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-lot2280-theme-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-lot2288-theme-mock" {
+  name       = "wordpress-lot2288-theme-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-lot2288-theme-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-lot2288-theme-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
