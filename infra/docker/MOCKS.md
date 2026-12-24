@@ -4909,6 +4909,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## eventum-login-xss-mock
 - eventum/eventum-login-email-xss
 
+## everest-forms-pro-5927-mock
+- wordpress-everest-forms-pro/CVE-2025-5927
+
+## everest-frontend-listing-mock
+- wordpress-everest-forms-frontend-listing/CVE-2025-60210
+
 ## everfocus-lfi-mock
 - everfocus/directory-traversal
 
@@ -5845,6 +5851,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## getsimple-user-xml-mock
 - getsimple/getsimple-user-xml-disclosure
+
+## gfi-archiver-mock
+- gfi-archiver/CVE-2025-35940
 
 ## gforge-mock
 - gforge/CVE-2008-6189
@@ -22769,6 +22778,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-user-registration/CVE-2026-1779
 - wordpress-user-registration/CVE-2026-25425
 
+## user-registration-2563-mock
+- wordpress-user-registration/CVE-2025-2563
+
 ## userpro-mock
 - userpro/CVE-2026-120523
 
@@ -26278,6 +26290,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## zabbix-tcp-detect-mock
 - zabbix/zabbix-tcp-detect
+
+## zagg-theme-mock
+- wordpress-zagg-theme/CVE-2025-4200
 
 ## zavio-ip-camera-mock
 - zavio/zavio-ip-camera-default-credentials

@@ -1382,6 +1382,8 @@ group "default" {
     "events-manager-118203-mock",
     "eventum-forgot-password-xss-mock",
     "eventum-login-xss-mock",
+    "everest-forms-pro-5927-mock",
+    "everest-frontend-listing-mock",
     "everfocus-lfi-mock",
     "evershop-mock",
     "eversync-mock",
@@ -1656,6 +1658,7 @@ group "default" {
     "getsimple-53952-mock",
     "getsimple-6621-mock",
     "getsimple-user-xml-mock",
+    "gfi-archiver-mock",
     "gforge-mock",
     "ghostscripter-amazon-shop-xss-mock",
     "gigs-6901-mock",
@@ -4830,6 +4833,7 @@ group "default" {
     "urve-web-manager-mock",
     "usc-e-shop-27539-mock",
     "user-registration-1779-mock",
+    "user-registration-2563-mock",
     "userpro-mock",
     "usvn-4719-mock",
     "uz801-mock",
@@ -5838,6 +5842,7 @@ group "default" {
     "zabbix-mock",
     "zabbix-popup-bitem-sqli-mock",
     "zabbix-tcp-detect-mock",
+    "zagg-theme-mock",
     "zavio-ip-camera-mock",
     "zavio-mock",
     "zbtlink-infosrvd-mock",
@@ -18267,6 +18272,24 @@ target "eventum-login-xss-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "everest-forms-pro-5927-mock" {
+  name       = "everest-forms-pro-5927-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/everest-forms-pro-5927-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/everest-forms-pro-5927-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "everest-frontend-listing-mock" {
+  name       = "everest-frontend-listing-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/everest-frontend-listing-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/everest-frontend-listing-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "everfocus-lfi-mock" {
   name       = "everfocus-lfi-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -20714,6 +20737,15 @@ target "getsimple-user-xml-mock" {
   context    = "../docker/getsimple-user-xml-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/getsimple-user-xml-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "gfi-archiver-mock" {
+  name       = "gfi-archiver-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/gfi-archiver-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/gfi-archiver-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -49078,6 +49110,15 @@ target "user-registration-1779-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "user-registration-2563-mock" {
+  name       = "user-registration-2563-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/user-registration-2563-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/user-registration-2563-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "userpro-mock" {
   name       = "userpro-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -58128,6 +58169,15 @@ target "zabbix-tcp-detect-mock" {
   context    = "../docker/zabbix-tcp-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/zabbix-tcp-detect-mock:${variant}"]
+}
+
+target "zagg-theme-mock" {
+  name       = "zagg-theme-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/zagg-theme-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/zagg-theme-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "zavio-ip-camera-mock" {
