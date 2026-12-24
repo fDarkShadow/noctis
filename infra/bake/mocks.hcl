@@ -4643,6 +4643,7 @@ group "default" {
     "toshiba-printer-http-detect-mock",
     "totalcalendar-mock",
     "totaljs-mock",
+    "totolink-shttpd-mock",
     "totolink-t6-mock",
     "towerblog-admin-bypass-mock",
     "tp-link-3949-mock",
@@ -47299,6 +47300,15 @@ target "totaljs-mock" {
   context    = "../docker/totaljs-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/totaljs-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "totolink-shttpd-mock" {
+  name       = "totolink-shttpd-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/totolink-shttpd-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/totolink-shttpd-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
