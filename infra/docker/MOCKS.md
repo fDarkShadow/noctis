@@ -1018,6 +1018,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## audemat-fmb80-telnet-mock
 - audemat/fmb80-telnet-default-credentials
 
+## audi-utr-mock
+- audi-utr/CVE-2025-45584
+
 ## audiobookshelf-mock
 - audiobookshelf/CVE-2025-25205
 
@@ -20616,6 +20619,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - saurus-cms/CVE-2015-1562
 
 ## sauter-modulo-mock
+- sauter-modulo/CVE-2025-41722
 - sauter-modulo/CVE-2025-41723
 
 ## savant-mock
@@ -24983,6 +24987,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-registrationmagic-mock
 - wordpress-registrationmagic/CVE-2026-73341
 
+## wordpress-relevanssi-sqli-mock
+- wordpress-relevanssi/CVE-2025-4396
+
 ## wordpress-reveal-listing-mock
 - wordpress-reveal-listing/CVE-2025-6994
 
@@ -25165,6 +25172,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-udraw/CVE-2026-128857
 - wordpress-udraw/CVE-2026-128857-upload
 
+## wordpress-ultimate-auction-pro-mock
+- wordpress-ultimate-auction-pro/CVE-2025-4204
+
 ## wordpress-videowall-xss-mock
 - wordpress-videowall/wordpress-videowall-page-id-xss
 
@@ -25210,6 +25220,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-wpforo-119155-mock
 - wordpress-wpforo/CVE-2026-119155
+
+## wordpress-wpforo-4203-mock
+- wordpress-wpforo/CVE-2025-4203
 
 ## wordpress-wpforo-5097-mock
 - wordpress-wpforo/CVE-2026-5097
