@@ -264,6 +264,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## advantech-5152-mock
 - advantech/CVE-2017-5152
 
+## advantech-deviceon-mock
+- advantech/CVE-2025-34256
+
 ## advantech-eki-mock
 - advantech/CVE-2026-73172
 - advantech/CVE-2026-73173
@@ -995,6 +998,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## audemat-fmb80-telnet-mock
 - audemat/fmb80-telnet-default-credentials
+
+## audiocodes-fax-mock
+- audiocodes-fax/CVE-2025-34329
 
 ## audistat-mock
 - audistat/CVE-2010-1050
@@ -12272,6 +12278,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ilevia-eve-34184-mock
 - ilevia-eve-x1/CVE-2025-34184
 
+## ilevia-eve-x1-34513-mock
+- ilevia-eve-x1/CVE-2025-34513
+
 ## ileys-sqli-mock
 - ileys-web-control/view-id-sqli
 
@@ -15135,6 +15144,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## monoscope-mock
 - monoscope/CVE-2026-154827
+
+## monsta-ftp-34299-mock
+- monsta-ftp/CVE-2025-34299
 
 ## monsta-ftp-openfolder-xss-mock
 - monsta-ftp/monsta-ftp-openfolder-xss
@@ -23812,6 +23824,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-everest-forms-mock
 - wordpress-everest-forms/CVE-2025-1128
+- wordpress-everest-forms/CVE-2025-3439
 - wordpress-everest-forms/CVE-2026-115483
 - wordpress-everest-forms/CVE-2026-3296
 - wordpress-everest-forms/CVE-2026-62103

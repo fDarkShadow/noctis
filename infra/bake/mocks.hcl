@@ -85,6 +85,7 @@ group "default" {
     "advanced-guestbook-mock",
     "advanced-image-hosting-report-img-id-xss-mock",
     "advantech-5152-mock",
+    "advantech-deviceon-mock",
     "advantech-eki-mock",
     "advantech-mesr901-mock",
     "advantech-mock",
@@ -312,6 +313,7 @@ group "default" {
     "atutor-mock",
     "atutor-social-index-public-xss-mock",
     "audemat-fmb80-telnet-mock",
+    "audiocodes-fax-mock",
     "audistat-mock",
     "autel-maxicharger-mock",
     "authenex-asas-mock",
@@ -1937,6 +1939,7 @@ group "default" {
     "ike-detect-mock",
     "ikiwiki-detect-mock",
     "ilevia-eve-34184-mock",
+    "ilevia-eve-x1-34513-mock",
     "ileys-sqli-mock",
     "ilias-80428-mock",
     "ilias-default-credentials-mock",
@@ -2817,6 +2820,7 @@ group "default" {
     "moniwiki-login-xss-mock",
     "monkey-httpd-mock",
     "monoscope-mock",
+    "monsta-ftp-34299-mock",
     "monsta-ftp-openfolder-xss-mock",
     "monster-top-list-mock",
     "montonio-connection-mock",
@@ -6517,6 +6521,15 @@ target "advantech-5152-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "advantech-deviceon-mock" {
+  name       = "advantech-deviceon-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/advantech-deviceon-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/advantech-deviceon-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "advantech-eki-mock" {
   name       = "advantech-eki-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -8539,6 +8552,15 @@ target "audemat-fmb80-telnet-mock" {
   context    = "../docker/audemat-fmb80-telnet-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/audemat-fmb80-telnet-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "audiocodes-fax-mock" {
+  name       = "audiocodes-fax-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/audiocodes-fax-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/audiocodes-fax-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -23080,6 +23102,15 @@ target "ilevia-eve-34184-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "ilevia-eve-x1-34513-mock" {
+  name       = "ilevia-eve-x1-34513-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ilevia-eve-x1-34513-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ilevia-eve-x1-34513-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "ileys-sqli-mock" {
   name       = "ileys-sqli-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -30940,6 +30971,15 @@ target "monoscope-mock" {
   context    = "../docker/monoscope-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/monoscope-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "monsta-ftp-34299-mock" {
+  name       = "monsta-ftp-34299-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/monsta-ftp-34299-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/monsta-ftp-34299-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
