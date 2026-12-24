@@ -5218,6 +5218,7 @@ group "default" {
     "wordpress-readabler-dinatur-mock",
     "wordpress-register-plus-4402-mock",
     "wordpress-register-plus-redux-path-disclosure-mock",
+    "wordpress-registrationmagic-15403-mock",
     "wordpress-registrationmagic-mock",
     "wordpress-riaxe-mock",
     "wordpress-sagepay-4549-mock",
@@ -52357,6 +52358,15 @@ target "wordpress-register-plus-redux-path-disclosure-mock" {
   context    = "../docker/wordpress-register-plus-redux-path-disclosure-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-register-plus-redux-path-disclosure-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-registrationmagic-15403-mock" {
+  name       = "wordpress-registrationmagic-15403-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-registrationmagic-15403-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-registrationmagic-15403-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
