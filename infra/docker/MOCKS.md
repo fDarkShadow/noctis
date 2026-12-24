@@ -3496,6 +3496,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-diza-theme/CVE-2025-49261
 - wordpress-hara-theme/CVE-2025-49259
 
+## cve-2025-lot2340-mock
+- adforest/CVE-2025-67946
+- wordpress-besa-theme/CVE-2025-67981
+- wordpress-booking-activities/CVE-2025-67953
+- wordpress-hara-theme/CVE-2025-67980
+- wordpress-listivo-core/CVE-2025-67957
+
 ## cve-2025-lot606-mock
 - dokans/CVE-2025-70841
 - newgen-omnidocs/CVE-2025-69907
