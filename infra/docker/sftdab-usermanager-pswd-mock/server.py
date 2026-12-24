@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Screen SFT DAB userManager API (CVE-2023-53969).
+"""Screen SFT DAB userManager API, used to identify the transmitter (CVE-2023-53969).
 
 MOCK_MODE: catchall (every .cgx name answers the same object)
 """
