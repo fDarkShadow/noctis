@@ -166,6 +166,7 @@ group "default" {
     "alt-n-webadmin-mock",
     "alya-cgi-backdoor-mock",
     "amanda-udp-mock",
+    "amansuryawanshi-gym-mock",
     "amasty-orderattr-mock",
     "amcrest-12984-mock",
     "amcrest-3948-mock",
@@ -738,6 +739,7 @@ group "default" {
     "clipbucket-45060-mock",
     "clipbucket-96272-mock",
     "clipbucket-mock",
+    "clipbucket-v5-mock",
     "clipperz-rpc-rce-mock",
     "clipshare-ugroup-sqli-mock",
     "cloakbrowser-mock",
@@ -987,6 +989,7 @@ group "default" {
     "datatrack-mock",
     "datum-psm-mock",
     "db-gpt-73034-mock",
+    "db-mozart-files-mock",
     "db2-monitoring-console-mock",
     "db4web-mock",
     "db4web-relay-mock",
@@ -3692,6 +3695,7 @@ group "default" {
     "ping-asp-exposed-mock",
     "pingsheng-reservoir-mock",
     "pinnacle-1700-mock",
+    "pipeshub-mock",
     "pirelli-age-mb-telnet-mock",
     "pithcms-lfi-mock",
     "pivot-mock",
@@ -5182,6 +5186,7 @@ group "default" {
     "wordpress-avada-2340-mock",
     "wordpress-bbs-20072-mock",
     "wordpress-bccf-20068-mock",
+    "wordpress-bit-form-mock",
     "wordpress-blog-floating-button-mock",
     "wordpress-bonuspressx-xss-mock",
     "wordpress-booking-calendar-contact-form-mock",
@@ -7310,6 +7315,15 @@ target "amanda-udp-mock" {
   context    = "../docker/amanda-udp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/amanda-udp-mock:${variant}"]
+}
+
+target "amansuryawanshi-gym-mock" {
+  name       = "amansuryawanshi-gym-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/amansuryawanshi-gym-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/amansuryawanshi-gym-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "amasty-orderattr-mock" {
@@ -12425,6 +12439,15 @@ target "clipbucket-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "clipbucket-v5-mock" {
+  name       = "clipbucket-v5-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/clipbucket-v5-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/clipbucket-v5-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "clipperz-rpc-rce-mock" {
   name       = "clipperz-rpc-rce-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -14655,6 +14678,15 @@ target "db-gpt-73034-mock" {
   context    = "../docker/db-gpt-73034-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/db-gpt-73034-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "db-mozart-files-mock" {
+  name       = "db-mozart-files-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/db-mozart-files-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/db-mozart-files-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -38843,6 +38875,15 @@ target "pinnacle-1700-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "pipeshub-mock" {
+  name       = "pipeshub-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pipeshub-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pipeshub-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "pirelli-age-mb-telnet-mock" {
   name       = "pirelli-age-mb-telnet-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -52152,6 +52193,15 @@ target "wordpress-bccf-20068-mock" {
   context    = "../docker/wordpress-bccf-20068-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-bccf-20068-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-bit-form-mock" {
+  name       = "wordpress-bit-form-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-bit-form-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-bit-form-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
