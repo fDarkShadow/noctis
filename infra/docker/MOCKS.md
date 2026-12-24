@@ -21963,6 +21963,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sqlchat-mock
 - sqlchat/CVE-2026-86123
 
+## sqli-lot2249-wp-mock
+- wordpress-easy-guide/CVE-2025-46460
+- wordpress-fable-extra/CVE-2025-46539
+- wordpress-facturante/CVE-2025-47599
+- wordpress-school-management/CVE-2025-47573
+- wordpress-ultimate-gift-card/CVE-2025-47569
+
 ## sqli-probe-2019-mock
 - bootstrapy/CVE-2019-25642
 - meeplace/CVE-2019-25638
