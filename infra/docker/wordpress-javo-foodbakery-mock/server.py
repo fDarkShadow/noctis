@@ -22,7 +22,8 @@ CORE = VERSION if VARIANT == "core" else "6.7.1"
 PAGE = ('<html><meta name="generator" content="WordPress %s" />'
         '<script src="/wp-includes/js/jquery/jquery-migrate.min.js?ver=%s"></script>'
         '<link rel="stylesheet" href="%s%s?ver=%s" />'
-        '<script src="%sassets/swiper/swiper.min.js?ver=2.0.0"></script></html>') % (CORE, CORE, BASE, ASSET, VERSION, BASE)
+        '<script src="%sassets/swiper/swiper.min.js?ver=2.0.0"></script>'
+        '<script src="%sassets/js/helper.js?ver=1.0.0"></script></html>') % (CORE, CORE, BASE, ASSET, VERSION, BASE, BASE)
 FILES = {"/": PAGE}
 if VARIANT not in ("assets", "core"):
     FILES[BASE + "readme.txt"] = "=== %s ===\nStable tag: %s\n" % (NAME, VERSION)
