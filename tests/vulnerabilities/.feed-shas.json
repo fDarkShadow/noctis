@@ -12354,12 +12354,9 @@
   "wordpress-getastra/CVE-2025-11521.yaml": "c8f314a4034f405532d84bf2d4d9594d4e44c9d68e49fb941ca43a317e2278c9",
   "wordpress-getaway/CVE-2026-39547.yaml": "6cf7c6a45acc0c11423fe0710b634690661d197d2b8a51827b4c42dd4a96d75c",
   "wordpress-geya-theme/CVE-2025-58924.yaml": "c6301074ef2dd3267d869f2deee1cc416e6edd310443ae46d09051bc9f5727de",
-<<<<<<< HEAD
-  "wordpress-gf-infusionsoft/CVE-2025-58636.yaml": "7df118ae2d48b34ec40d8134123d7489626ba0d85462a4c8a3e86884c7f1a524",
-=======
   "wordpress-gf-constant-contact/CVE-2025-60174.yaml": "3e808bacd5419802271abd120961da7d20c565cd9ee278ae60964b54301d537c",
   "wordpress-gf-hubspot/CVE-2025-60178.yaml": "3a8c7cac5c8315b93b136e2666d273f7438bc1bb9b193373f3b299cb8124b796",
->>>>>>> origin/main
+  "wordpress-gf-infusionsoft/CVE-2025-58636.yaml": "7df118ae2d48b34ec40d8134123d7489626ba0d85462a4c8a3e86884c7f1a524",
   "wordpress-gf-multi-uploader/CVE-2025-14344.yaml": "eeeae17f2a45e3eed72f3146f94bea7121bf4f17e5200c32265c6eda9d9376d5",
   "wordpress-gf-multi-uploader/CVE-2026-5581.yaml": "0e173967d09a9a4fc01b86dd30e6db1cc0c2b85a8d5e3be96fd486af1c561324",
   "wordpress-gf-multi-uploader/CVE-2026-87796.yaml": "59c522a179512063508389a03f66c06895ee6a42e1f59e7e75ac56340801d75b",
@@ -12771,11 +12768,8 @@
   "wordpress-miniorange-saml/CVE-2026-15013.yaml": "72e1101820b9fd244c09f9ce344221154521dd6ea6c17c12bfaae86e2236953e",
   "wordpress-miniorange-social-login/CVE-2026-12761.yaml": "0235be69c53c0ef0ba96ffc8777e7261af04ccc8d7145ebd5e90c58d9983e105",
   "wordpress-mipl-wc-checkout-fields/CVE-2026-8778.yaml": "1fa1fd3499e8619499ef133a9f8f7b5144031821ba184dbd440870a8a7295f6f",
-<<<<<<< HEAD
-  "wordpress-miraculouscore/CVE-2025-58627.yaml": "e7ec5b862e53c9dbff5dfcc0115089a8807199a5e10dc05438b7a0ea4112d330",
-=======
   "wordpress-miraculouscore/CVE-2025-49388.yaml": "a2891693605b84ec44592bda6920d39e01f07d6fec89d8f6852b0f71b339e866",
->>>>>>> origin/main
+  "wordpress-miraculouscore/CVE-2025-58627.yaml": "1d8358c524de6b52a0e0fab6fdd23b25740f2caaa1e294b4ec8ab988592549b2",
   "wordpress-mission-theme/CVE-2025-69143.yaml": "490179f3404367b75fa4e46da54a76e66a2b89df63dc63ae898f97de165f4687",
   "wordpress-mission-theme/CVE-2026-62003.yaml": "119c4b7ec186845125f0c6e9123816c5ecc07234716dfa8251b7cb7349e694ad",
   "wordpress-ml-slider/CVE-2025-26763.yaml": "58c7a965e86a8f378f8ef7c0fdb8ae53438f8e72f1da287891b0b821887b0832",
