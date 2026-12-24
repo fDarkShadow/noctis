@@ -109,6 +109,7 @@ group "default" {
     "aihs-mock",
     "aio-sandbox-mock",
     "aiocp-mock",
+    "aiopmsd-mock",
     "aircontrol-mock",
     "airflow-13927-mock",
     "airleader-mock",
@@ -1538,6 +1539,7 @@ group "default" {
     "garrettcom-switch-detect-mock",
     "gate-one-detect-mock",
     "gate-one-mock",
+    "gate-pass-management-mock",
     "gcards-mock",
     "gdl-download-mock",
     "gdl-search-keyword-xss-mock",
@@ -6589,6 +6591,15 @@ target "aiocp-mock" {
   context    = "../docker/aiocp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/aiocp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "aiopmsd-mock" {
+  name       = "aiopmsd-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/aiopmsd-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/aiopmsd-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -19365,6 +19376,15 @@ target "gate-one-mock" {
   context    = "../docker/gate-one-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/gate-one-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "gate-pass-management-mock" {
+  name       = "gate-pass-management-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/gate-pass-management-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/gate-pass-management-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
