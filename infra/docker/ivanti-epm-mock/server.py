@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-import json, os, re, threading, time, urllib.request
+import hashlib, json, os, re, threading, time, urllib.request
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from mocklib import serve
 
-VULN_MODE = os.environ.get("IVANTI_EPM_MODE", "patched") == "vuln"
+MODE = os.environ.get("IVANTI_EPM_MODE", "patched")
+VULN_MODE = MODE == "vuln"
 
 AUTH_SUCCESS = json.dumps({
     "sessionid": "a1b2c3d4e5f6789012345678901234567890",
@@ -57,6 +58,22 @@ class Handler(BaseHTTPRequestHandler):
                     self._send(200, AUTH_DENIED)
             except (json.JSONDecodeError, AttributeError):
                 self._send(400, json.dumps({"error": "Invalid request"}))
+        elif self.path == "/WSVulnerabilityCore/VulCore.asmx" and "<GetHashForFile " in body:
+            # CVE-2024-10811 — the fixed server wants authentication;
+            # "catchall" answers a digest for any path (must stay clean).
+            if MODE not in ("vuln", "catchall"):
+                self._send(401, json.dumps({"error": "Unauthorized"}))
+                return
+            paths = re.findall(r"<string>([^<]*)</string>", body)
+            result = "".join(
+                "<string>%s</string>" % hashlib.md5(x.encode()).hexdigest()
+                for x in paths
+                if MODE == "catchall" or x.lower() == r"c:\windows\win.ini")
+            self._send(200, '<?xml version="1.0" encoding="utf-8"?>'
+                       '<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"><soap:Body>'
+                       '<GetHashForFileResponse xmlns="http://tempuri.org/"><GetHashForFileResult>%s'
+                       '</GetHashForFileResult></GetHashForFileResponse></soap:Body></soap:Envelope>' % result,
+                       "text/xml; charset=utf-8")
         elif self.path.startswith("/WSStatusEvents/EventHandler.asmx"):
             # Every EPM core answers UpdateStatusEvents, fixed or not.
             if VULN_MODE:
