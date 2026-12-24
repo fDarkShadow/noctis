@@ -6054,6 +6054,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - gate-pass-management/CVE-2018-25424
 
 ## gbforms-alone-bears-mock
+- wordpress-alone-theme/CVE-2025-52718
 - wordpress-alone-theme/CVE-2025-5393
 - wordpress-alone-theme/CVE-2025-5394
 - wordpress-bears-backup/CVE-2025-5396
@@ -15578,6 +15579,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## manageengine-servicedesk-plus-detect-mock
 - manageengine/manageengine-servicedesk-plus-detect
+
+## manager-io-mock
+- manager-io/CVE-2025-54122
 
 ## manageupsnet-ftp-mock
 - manageupsnet/manageupsnet-ftp-default-credentials
@@ -25378,6 +25382,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-ce21-aihub-felan-mock
 - wordpress-aihub-theme/CVE-2025-1093
 - wordpress-ce21-suite/CVE-2025-11007
+- wordpress-ce21-suite/CVE-2025-11008
 - wordpress-felan-framework/CVE-2025-10850
 
 ## wordpress-cf7-salesforce-mock
