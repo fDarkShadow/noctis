@@ -5431,6 +5431,7 @@ group "default" {
     "wordpress-foxypress-mock",
     "wordpress-foxypress-upload-mock",
     "wordpress-fundengine-mock",
+    "wordpress-fundpress-savepdf-flexmls-mock",
     "wordpress-fw-upload-mock",
     "wordpress-g-ffl-checkout-mock",
     "wordpress-garagesale-4532-mock",
@@ -54647,6 +54648,15 @@ target "wordpress-fundengine-mock" {
   context    = "../docker/wordpress-fundengine-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-fundengine-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-fundpress-savepdf-flexmls-mock" {
+  name       = "wordpress-fundpress-savepdf-flexmls-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-fundpress-savepdf-flexmls-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-fundpress-savepdf-flexmls-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
