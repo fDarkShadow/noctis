@@ -4,7 +4,8 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from urllib.parse import parse_qs, urlsplit
 from mocklib import serve
 
-# vuln: affected release, injectable; patched: fixed behaviour; version: affected release without the injectable answer; other: another product.
+# vuln: affected release, injectable; patched: fixed behaviour; version: affected release without the injectable answer; other: another product;
+# echo: every URL answers 200 and repeats the request.
 MODE = os.environ.get("EQ_MODE", "patched")
 VERSION = "1.2.3" if MODE == "patched" else "1.2.2"
 README = "=== Easy Quotes ===\nStable tag: %s\n"
@@ -24,6 +25,8 @@ class Handler(BaseHTTPRequestHandler):
     def _route(self, form):
         url = urlsplit(self.path)
         query = parse_qs(url.query)
+        if MODE == "echo":
+            return self._send(200, "%s %s" % (self.path, form))
         if MODE == "other":
             return self._send(404, "Not found")
         if url.path == "/wp-content/plugins/easy-quotes/readme.txt":
