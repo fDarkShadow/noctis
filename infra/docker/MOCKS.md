@@ -19559,6 +19559,17 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## qcadoo-mes-mock
 - qcadoo-mes/CVE-2026-148632
 
+## qconvergeconsole-traversal-mock
+- qconvergeconsole/CVE-2025-6793
+- qconvergeconsole/CVE-2025-6793-delete
+- qconvergeconsole/CVE-2025-6795
+- qconvergeconsole/CVE-2025-6798
+- qconvergeconsole/CVE-2025-6798-delete
+- qconvergeconsole/CVE-2025-6805
+- qconvergeconsole/CVE-2025-6805-delete
+- qconvergeconsole/CVE-2025-8426
+- qconvergeconsole/CVE-2025-8426-zip
+
 ## qexo-mock
 - qexo/CVE-2026-44828
 

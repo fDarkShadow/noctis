@@ -3853,6 +3853,7 @@ group "default" {
     "python-http-detect-mock",
     "qa-heatmap-analytics-27544-mock",
     "qcadoo-mes-mock",
+    "qconvergeconsole-traversal-mock",
     "qexo-mock",
     "qianbo-search-mock",
     "qianbo-search-xss-mock",
@@ -40292,6 +40293,15 @@ target "qcadoo-mes-mock" {
   context    = "../docker/qcadoo-mes-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/qcadoo-mes-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "qconvergeconsole-traversal-mock" {
+  name       = "qconvergeconsole-traversal-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/qconvergeconsole-traversal-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/qconvergeconsole-traversal-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
