@@ -13861,6 +13861,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## joomla-zimbcomment-mock
 - joomla/CVE-2010-1602
 
+## joomsky-wp-mock
+- wordpress-js-jobs/CVE-2025-32626
+- wordpress-js-jobs/CVE-2025-32627
+- wordpress-js-support-ticket/CVE-2025-30878
+- wordpress-js-support-ticket/CVE-2025-30886
+- wordpress-js-support-ticket/CVE-2025-30901
+
 ## joomsport-6929-mock
 - joomsport/CVE-2026-6929
 
@@ -24459,6 +24466,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-eventer/CVE-2025-39481
 - wordpress-woo-product-filter/CVE-2025-39496
 
+## wordpress-2025-lot2252-mock
+- wordpress-click-pledge-wpjobboard/CVE-2025-49455
+- wordpress-postapanduri/CVE-2025-49452
+- wordpress-sms-alert/CVE-2025-49915
+- wordpress-wp-lead-capture/CVE-2025-49055
+
 ## wordpress-2026-lot112-mock
 - bit-integrations/CVE-2026-15006
 - formgent/CVE-2026-3141
@@ -24872,6 +24885,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-broken-link-checker-18937-mock
 - wordpress-broken-link-checker/CVE-2026-18937
 
+## wordpress-bsecure-52830-mock
+- wordpress-bsecure/CVE-2025-52830
+
 ## wordpress-buddystream-sharebox-content-xss-mock
 - wordpress-buddystream/wordpress-buddystream-sharebox-content-xss
 
@@ -24976,6 +24992,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-designfolio-plus-mock
 - wordpress/wordpress-designfolio-plus-upload-file
+
+## wordpress-directiq-mock
+- wordpress-directiq/CVE-2025-52829
 
 ## wordpress-dirtrav-mock
 - wordpress/CVE-2007-6369
@@ -25100,6 +25119,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-hd-webplayer-mock
 - wordpress-hd-webplayer/hd-webplayer-playlist-videoid-sqli
+
+## wordpress-hiecor-mock
+- wordpress-hiecor-payment-gateway/CVE-2025-52773
 
 ## wordpress-hippoo-mock
 - wordpress-hippoo/CVE-2026-49065
@@ -25406,6 +25428,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-newsletters-consent-mock
 - wordpress-newsletters-lite/CVE-2025-67911
+
+## wordpress-ngg-52832-mock
+- wordpress-ngg-smart-image-search/CVE-2025-52832
 
 ## wordpress-nmedia-uploader-53132-mock
 - wordpress/nmedia-uploader-upload-version
@@ -25791,6 +25816,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-user-files-mock
 - wordpress-user-files/CVE-2025-23953
 - wordpress-user-files/CVE-2025-23953-upload
+
+## wordpress-video-list-mock
+- wordpress-video-list-manager/CVE-2025-52831
 
 ## wordpress-videowall-xss-mock
 - wordpress-videowall/wordpress-videowall-page-id-xss
@@ -26381,6 +26409,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-cost-calculator-builder/CVE-2025-39587
 - wordpress-frontend-dashboard/CVE-2025-46248
 - wp-hrm-lite/CVE-2025-46455
+
+## wp-lot2251-mock
+- wordpress-majestic-support/CVE-2025-48283
+- wordpress-multi-crypto-currency-payment/CVE-2025-48141
+- wordpress-mystyle-custom-product-designer/CVE-2025-48281
+- wordpress-spreadsheet-price-changer/CVE-2025-48122
+- wordpress-wp-job-portal/CVE-2025-48274
 
 ## wp-lot226-mock
 - wordpress-acf-extended/CVE-2026-110305
