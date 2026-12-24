@@ -8077,6 +8077,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-childhope-theme/CVE-2025-53434
 - wordpress-clanora-theme/CVE-2025-48106
 - wordpress-classiera-theme/CVE-2025-52722
+- wordpress-clearblue-ovulation-calculator/CVE-2025-60196
 - wordpress-click-pledge-connect/CVE-2025-28983
 - wordpress-cm-download-manager/CVE-2025-30910
 - wordpress-copypress-theme/CVE-2025-69118
@@ -8198,6 +8199,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-planmyday-theme/CVE-2025-53435
 - wordpress-popup-builder/CVE-2026-89270
 - wordpress-popup-by-supsystic/CVE-2026-18322
+- wordpress-premmerce-search/CVE-2025-60194
+- wordpress-premmerce-user-roles/CVE-2025-60193
+- wordpress-premmerce-wholesale-pricing/CVE-2025-60192
+- wordpress-premmerce-wishlist/CVE-2025-60191
 - wordpress-preservation-theme/CVE-2026-54859
 - wordpress-printy-theme/CVE-2026-54858
 - wordpress-privatecontent/CVE-2025-26966
