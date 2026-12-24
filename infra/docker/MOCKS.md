@@ -8173,6 +8173,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - flatpress/CVE-2025-44108
 - free5gc/CVE-2026-42083
 - fuint/CVE-2026-110128
+- geutebruck-gcam/CVE-2025-12463
 - ghostfolio/CVE-2026-59708
 - github-enterprise/CVE-2026-17556
 - github-enterprise/CVE-2026-9312
@@ -10669,6 +10670,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-googleanalytics/CVE-2021-24438
 - wordpress-gotmls/CVE-2021-25101
 - wordpress-gotmls/CVE-2022-2599
+- wordpress-gravityforms/CVE-2025-12352
 - wordpress-gravityforms/CVE-2026-103039
 - wordpress-gravityforms/CVE-2026-118130
 - wordpress-gravityforms/CVE-2026-12997
@@ -11201,6 +11203,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-use-any-font/CVE-2021-24977
 - wordpress-user-forms/CVE-2026-115234
 - wordpress-user-registration-pro/CVE-2026-74001
+- wordpress-user-verification/CVE-2025-12374
 - wordpress-userfeedback-lite/CVE-2023-39308
 - wordpress-users-customers-import-export-for-wp-woocommerce/CVE-2020-12074
 - wordpress-vavo-core/CVE-2026-28570
@@ -21483,6 +21486,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - tetrinet/tetrinet-detect
 
 ## textgen-mock
+- text-generation-webui/CVE-2025-12487
+- text-generation-webui/CVE-2025-12488
 - text-generation-webui/CVE-2026-35485
 
 ## textor-listrec-mock
