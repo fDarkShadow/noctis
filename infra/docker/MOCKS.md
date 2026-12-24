@@ -24241,6 +24241,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - upb/upb-users-dat-disclosure
 - upb/upb-viewforum-xss-path-disclosure
 
+## upc-woomotiv-cfil-safeai-mock
+- wordpress-internal-link-shortcode/CVE-2024-12404
+- wordpress-safe-ai-malware-protection/CVE-2024-12269
+- wordpress-school-management/CVE-2024-12612
+- wordpress-ultimate-popup-creator/CVE-2024-12157
+- wordpress-woomotiv/CVE-2024-12416
+
 ## updraftplus-10795-mock
 - wordpress-updraftplus/CVE-2026-10795
 
