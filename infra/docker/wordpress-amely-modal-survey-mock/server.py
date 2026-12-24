@@ -4,7 +4,6 @@
 WP_PRODUCT: amely (theme) | wpams | storefinder | modalsurvey | smartnotification (plugins)
 WP_VERSION: version the product announces
 WP_VARIANT: "" (style.css / readme.txt) | other (same path, another product)
-            | assets (no readme, versioned assets on the home page) | libs (only bundled libraries versioned)
 """
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -23,31 +22,13 @@ PLUGINS = {
 }
 
 
-def home():
-    tags = ['<meta name="generator" content="WordPress 6.8.1" />',
-            '<script src="/wp-includes/js/jquery/jquery.min.js?ver=3.7.1"></script>']
-    if PRODUCT in PLUGINS:
-        base = "/wp-content/plugins/%s/assets" % PLUGINS[PRODUCT][0]
-        if VARIANT == "assets":
-            tags.append('<link rel="stylesheet" href="%s/css/style.css?ver=%s">' % (base, VERSION))
-            tags.append('<script src="%s/js/functions.js?ver=%s"></script>' % (base, VERSION))
-            tags.append('<script src="%s/js/select2.min.js?ver=4.0.3"></script>' % base)
-        elif VARIANT == "libs":
-            tags.append('<link rel="stylesheet" href="%s/css/select2.css?ver=1.1.3">' % base)
-            tags.append('<script src="%s/js/jquery.validate.js?ver=1.1.3"></script>' % base)
-            tags.append('<script src="%s/js/functions.js?ver=6.8.1"></script>' % base)
-            tags.append('<link rel="stylesheet" href="%s/css/toastr.css?ver=2.1.3">' % base)
-            tags.append('<script src="%s/js/smoothscroll.js?ver=2.1.3"></script>' % base)
-    return "<!DOCTYPE html><html><head>%s</head><body></body></html>" % "".join(tags)
-
-
 def files():
-    out = {"/": (home(), "text/html")}
+    out = {"/": ("<!DOCTYPE html><html><body></body></html>", "text/html")}
     if PRODUCT == "amely":
         name = "Twenty Twenty-Four" if VARIANT == "other" else "Amely"
         css = "/*\nTheme Name: %s\nAuthor: ThemeMove\nVersion: %s\n*/\n" % (name, VERSION)
         out["/wp-content/themes/amely/style.css"] = (css, "text/css")
-    elif VARIANT in ("", "other"):
+    else:
         slug, title = PLUGINS[PRODUCT]
         if VARIANT == "other":
             title = "Hello Dolly"
