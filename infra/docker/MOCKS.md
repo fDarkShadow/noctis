@@ -3667,6 +3667,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dell-powerprotect-detect-mock
 - dell-powerprotect/dell-powerprotect-dd-detect
 
+## dell-unity-mock
+- dell-unity/CVE-2025-22398
+
 ## delta-dvp12se-mock
 - delta-dvp12se/CVE-2026-12819
 
@@ -23736,6 +23739,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-image-export-download-traversal-mock
 - wordpress-image-export/wordpress-image-export-download-traversal
 
+## wordpress-imithemes-listing-mock
+- wordpress-imithemes-listing/CVE-2025-2253
+
 ## wordpress-inline-gallery-browser-do-xss-mock
 - wordpress-inline-gallery/wordpress-inline-gallery-browser-do-xss
 
@@ -24053,6 +24059,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-readabler/CVE-2026-74015
 - wordpress-simple-file-list/CVE-2026-16616
 
+## wordpress-realteo-mock
+- wordpress-realteo/CVE-2025-2232
+
 ## wordpress-register-plus-4402-mock
 - wordpress/CVE-2010-4402
 
@@ -24253,6 +24262,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-wp-members-mock
 - wordpress-wp-members/wp-members-register-xss
+
+## wordpress-wp-realestate-mock
+- wordpress-wp-realestate/CVE-2025-2237
 
 ## wordpress-wp-rest-cache-mock
 - wordpress-wp-rest-cache/CVE-2026-116862
