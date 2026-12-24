@@ -1161,6 +1161,7 @@
   "cisco-hyperflex/CVE-2021-1497.yaml": "c479576317f766138f59103053c91721881fd0a3d171153737a3b237c8655411",
   "cisco-hyperflex/CVE-2021-1498.yaml": "b2c6b211560a57054671aa3e18ae74b1efe43f9726dda582fb950d27638a6a91",
   "cisco-ids/cisco-ids-device-manager-detection.yaml": "139a91788ec3916d69ac4d1b539f6da553ca9de644f2517b22000f6b74e8c909",
+  "cisco-ios-xe/CVE-2025-20188.yaml": "54fa49c0f4005c0c877e120f54182c68fee4795d0908ec0cc49aa0f7718002ed",
   "cisco-ios/CVE-2007-2586.yaml": "fc3802ed9f66c55ac0b8272263430b4294f780ab4e975a75ad2590be178f1b81",
   "cisco-ios/synful-knock-implant.yaml": "290dbe96f55d85f11c05efe8fd3594ec378a4aae5101f8eb7c9a2d92aa831da7",
   "cisco-ip-phone/cisco-ip-phone-detection.yaml": "b704507cfdd4406f447c1d23231cfddf0bbe2cb7bad2f1ee539d725aedb4720e",

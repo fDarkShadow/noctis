@@ -6174,6 +6174,7 @@
   "CVE-2025-1338": {"primary":[],"secondary":[7.3]},
   "CVE-2025-1743": {"primary":[],"secondary":[5.3]},
   "CVE-2025-1974": {"primary":[],"secondary":[9.8]},
+  "CVE-2025-20188": {"primary":[],"secondary":[10.0]},
   "CVE-2025-20281": {"primary":[],"secondary":[10.0]},
   "CVE-2025-22457": {"primary":[9.8],"secondary":[9.0]},
   "CVE-2025-23006": {"primary":[9.8],"secondary":[9.8]},

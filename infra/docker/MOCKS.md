@@ -2434,6 +2434,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cisco-ios-ftp-mock
 - cisco-ios/CVE-2007-2586
 
+## cisco-ios-xe-wlc-mock
+- cisco-ios-xe/CVE-2025-20188
+
 ## cisco-ip-phone-detection-mock
 - cisco-ip-phone/cisco-ip-phone-detection
 
