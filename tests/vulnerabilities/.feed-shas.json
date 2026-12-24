@@ -3224,7 +3224,7 @@
   "wordpress-foton-theme/CVE-2025-39458.yaml": "4a19ef7bac234225f038c1a19c850450a8f6a19c4a27c5a0afbba8ba63188b21",
   "wordpress-takeout-theme/CVE-2025-58901.yaml": "07a90c17db370e7fa8cf08b1d82f247ee0d61af539af554192a67832484862b0",
   "wordpress-unitravel-theme/CVE-2025-58900.yaml": "e9ae989f004527f18fecf6a00ba49493d16bbabb3a358ae472a4818f5fd48b63",
-  "wordpress-videopro-theme/CVE-2025-58913.yaml": "1087990960d642cd097147d269d60ba591ba156add7327f675feba59a146c3f6",
+  "wordpress-videopro-theme/CVE-2025-58913.yaml": "8f4b0acda47548eb8e7a623210c132268f9c099fae9e76375316db63f0efc1ae",
   "wordpress-wanderland-theme/CVE-2025-39467.yaml": "3b1ea43a7905cb7f64518193b987c6160922ceb03cb53cced31bb67eabf824d9",
   "wordpress-wilmer-theme/CVE-2025-39494.yaml": "98c6210fcf36f7f8e6baeaed10a7c02a62c68022d6cd0d9eeed066af2d4221d1",
   "gitea/CVE-2018-1000803.yaml": "9780dfb58edb4afda19f541751de458de20f922570d30c6456ae999f74ad3ab4",
