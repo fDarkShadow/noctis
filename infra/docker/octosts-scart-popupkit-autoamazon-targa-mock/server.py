@@ -147,7 +147,8 @@ class Handler(BaseHTTPRequestHandler):
         if PRODUCT == "popupkit" and route.startswith("/pbb/v1/"):
             return self._popupkit(method, route, query, body)
         if PRODUCT == "aal" and route == "/wp/v2/aal_ajax_unit_loading":
-            return self._json(200, {"success": False, "result": "<p>Failed to load product links.</p>"})
+            text = "Failed to load product links." if MODE != "noreadme" else "Produktlinks konnten nicht geladen werden."
+            return self._json(200, {"success": False, "result": "<p>%s</p>" % text})
         if path != "/":
             return self._send(404, "Not found")
         head = ""
@@ -163,6 +164,10 @@ class Handler(BaseHTTPRequestHandler):
                     '<input type="hidden" name="wspsc_product" value="E-book" />'
                     '<input type="hidden" name="addcart" value="1" />' + link +
                     '<input type="submit" name="wspsc_add_cart_submit" value="Add to Cart" /></form>')
+            if link:
+                page = ('<form method="post" action=""><input type="hidden" name="wspsc_product" value="Shirt" />'
+                        '<input type="hidden" name="addcart" value="1" /><input type="hidden" name="file_url" value="" />'
+                        '<input type="submit" name="wspsc_add_cart_submit" value="Add to Cart" /></form>') + page
         return self._send(200, "<html><head>%s</head><body>%s</body></html>" % (head, page))
 
     def _popupkit(self, method, route, query, body):
