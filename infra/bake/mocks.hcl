@@ -4639,6 +4639,7 @@ group "default" {
     "tickets-cad-guest-tables-mock",
     "tickets-cad-sqli-mock",
     "tiger-dms-mock",
+    "tigo-cca-mock",
     "tiki-type-xss-mock",
     "tikiwiki-0911-mock",
     "tikiwiki-1204-mock",
@@ -4795,6 +4796,7 @@ group "default" {
     "ultravnc-repeater-mock",
     "umbraco-mock",
     "una-cms-mock",
+    "unform-mock",
     "ungallery-source-pic-lfi-mock",
     "ungallery-source-zip-lfi-mock",
     "unifi-mock",
@@ -47354,6 +47356,15 @@ target "tiger-dms-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "tigo-cca-mock" {
+  name       = "tigo-cca-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tigo-cca-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tigo-cca-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "tiki-type-xss-mock" {
   name       = "tiki-type-xss-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -48753,6 +48764,15 @@ target "una-cms-mock" {
   context    = "../docker/una-cms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/una-cms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "unform-mock" {
+  name       = "unform-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/unform-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/unform-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

@@ -4955,6 +4955,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## expedition-5910-mock
 - expedition/CVE-2024-5910
+- expedition/CVE-2025-0105
 - expedition/CVE-2025-0107
 
 ## expedition-mock
@@ -7708,6 +7709,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-gat-theme/CVE-2025-69145
 - wordpress-geodirectory/CVE-2026-84813
 - wordpress-golo-theme/CVE-2025-4797
+- wordpress-goza-theme/CVE-2025-10134
 - wordpress-goza-theme/CVE-2025-10690
 - wordpress-hot-coffee-theme/CVE-2025-69108
 - wordpress-ingenioso-theme/CVE-2025-69117
@@ -11489,6 +11491,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-ultimate-social-media-icons/CVE-2023-41238
 - wordpress-ultimate-social-media-icons/CVE-2023-5070
 - wordpress-ultimate-social-media-icons/CVE-2023-5602
+- wordpress-uncanny-automator/CVE-2025-3623
 - wordpress-uncanny-automator/CVE-2026-15008
 - wordpress-uncanny-toolkit/CVE-2026-107127
 - wordpress-under-construction-page/CVE-2023-0831
@@ -21870,6 +21873,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## tbea-tlogger-mock
 - tbea-tlogger/CVE-2025-13294
+- tbea-tlogger/CVE-2025-15681
 
 ## tbea-tlogger-ssh-mock
 - tbea-tlogger/CVE-2025-13293
@@ -22166,6 +22170,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## tiger-dms-mock
 - tiger-dms/CVE-2009-1503
+
+## tigo-cca-mock
+- tigo-cca/CVE-2025-7768
 
 ## tiki-type-xss-mock
 - tikiwiki/tiki-edit-wiki-section-type-xss
@@ -22656,6 +22663,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## una-cms-mock
 - una-cms/CVE-2025-66571
+
+## unform-mock
+- unform-server-manager/CVE-2025-34154
 
 ## ungallery-source-pic-lfi-mock
 - wordpress-ungallery/ungallery-source-pic-lfi
