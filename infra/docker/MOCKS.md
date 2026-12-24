@@ -18320,6 +18320,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - pacsgear-pacs-scan/CVE-2026-58126
 
 ## pad-cms-photo-mock
+- pad-cms/CVE-2025-7063
 - pad-cms/CVE-2025-7065
 - pad-cms/CVE-2025-8120
 
