@@ -5014,6 +5014,7 @@ group "default" {
     "user-registration-67956-mock",
     "userpro-mock",
     "usvn-4719-mock",
+    "uxper-leyka-maya-youtube-mock",
     "uz801-mock",
     "v-webmail-mock",
     "vacron-mock",
@@ -51098,6 +51099,15 @@ target "usvn-4719-mock" {
   context    = "../docker/usvn-4719-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/usvn-4719-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "uxper-leyka-maya-youtube-mock" {
+  name       = "uxper-leyka-maya-youtube-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/uxper-leyka-maya-youtube-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/uxper-leyka-maya-youtube-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

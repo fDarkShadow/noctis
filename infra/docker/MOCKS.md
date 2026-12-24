@@ -23811,6 +23811,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## usvn-4719-mock
 - user-friendly-svn/CVE-2014-4719
 
+## uxper-leyka-maya-youtube-mock
+- wordpress-import-youtube-videos/CVE-2025-52802
+- wordpress-leyka/CVE-2025-52805
+- wordpress-maya-business/CVE-2025-53208
+- wordpress-nuss-theme/CVE-2025-52804
+- wordpress-sala-theme/CVE-2025-52803
+
 ## uz801-mock
 - elinktek-uz801/CVE-2026-105104
 
