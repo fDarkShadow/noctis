@@ -4,7 +4,8 @@
 MOCK_MODE:
   wpp_vuln (7.1.0, renders a shortcode sent in id), wpp_patched (7.2.0, id refused), wpp_noroute (7.1.0, route
   refused: version only), wpp_home (7.1.0 seen only through the home page assets), wpp_echo (patched, echoes the
-  decoded request), wpp_other (another plugin's readme)
+  decoded request), wpp_other (another plugin's readme),
+  wpp_inline (7.1.0, readme blocked, assets bundled: only the plugin's inline style on the home page)
   qm_vuln (Business 8.8.0), qm_asset (Developer 21.8.0, home assets only), qm_patched (8.8.1), qm_free (6.6.0),
   qm_other
   ab_vuln (3.11.13), ab_patched (3.11.14), ab_pot (3.11.13, translation template only), ab_other
@@ -60,10 +61,12 @@ class Handler(BaseHTTPRequestHandler):
                 text += ('<figure id="%s" style="width: 10px" class="wp-caption alignnone">y<figcaption '
                          'class="wp-caption-text">x</figcaption></figure>' % m.group(1))
             return self._send(200, json.dumps({"text": text}).replace("/", "\\/"), "application/json")
-        if url.path == WPP + "readme.txt" and MODE not in ("wpp_home",):
+        if url.path == WPP + "readme.txt" and MODE not in ("wpp_home", "wpp_inline"):
             if MODE == "wpp_other":
                 return self._send(200, readme("Some Other Plugin", "1.0.0"), "text/plain")
             return self._send(200, readme("WordPress Popular Posts", version), "text/plain")
+        if url.path == "/" and MODE == "wpp_inline":
+            return self._send(200, '<style id="wpp-loading-animation-styles"></style>')
         if url.path == "/" and MODE != "wpp_other":
             return self._send(200, '<script src="%sassets/js/wpp.min.js?ver=%s"></script>' % (WPP, version))
         return self._missing()
