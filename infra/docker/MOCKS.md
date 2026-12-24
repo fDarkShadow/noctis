@@ -8054,6 +8054,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - checkmk/CVE-2023-6251
 - churchcrm/CVE-2026-39337
 - churchcrm/CVE-2026-42288
+- cisco-asa/CVE-2025-20363
 - cleantalk-anti-spam/CVE-2026-1490
 - cloud-controller/CVE-2026-59387
 - cms-made-simple/CVE-2016-7904
@@ -11035,6 +11036,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-loops-and-logic/loops-logic-unauthenticated-data-read
 - wordpress-lumise/CVE-2026-15323
 - wordpress-lumise/CVE-2026-9713
+- wordpress-madara-core/CVE-2025-7712
 - wordpress-magic-login-mail/CVE-2026-126721
 - wordpress-mail-mint/CVE-2026-10196
 - wordpress-mailchimp-for-woocommerce/CVE-2022-2267
@@ -20666,6 +20668,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## shellshock-mock
 - shellshock/CVE-2014-6271
 
+## shibboleth-sp-mock
+- shibboleth-sp/CVE-2025-9943
+
 ## shinobi-82448-mock
 - shinobi/CVE-2026-82448
 
@@ -22822,6 +22827,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## versa-concerto-mock
 - versa-concerto/CVE-2025-34026
+- versa-concerto/CVE-2025-34027
 
 ## vertrigoserv-5102-mock
 - vertrigoserv/CVE-2012-5102

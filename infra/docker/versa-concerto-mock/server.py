@@ -24,6 +24,16 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         path = self.path.split("?")[0]
+        # Role list (CVE-2025-34027): the authentication filter of an affected build treats a path ending in
+        # ";%2fv1%2fping" as the public ping endpoint while the application serves the protected one.
+        if path.split(";")[0] == "/portalapi/v1/roles/option":
+            suffixed = path.lower().endswith(";%2fv1%2fping")
+            if VULN_MODE and suffixed:
+                self._send(200, b'[{"key":"ENTERPRISE_ADMINISTRATOR","value":"Enterprise Administrator"}]',
+                           extra_headers={"EECP-CSRF-TOKEN": "noctis-csrf-token"})
+            else:
+                self._send(401, b'{"error": "Unauthorized"}', extra_headers={"EECP-CSRF-TOKEN": "noctis-csrf-token"})
+            return
         if path != "/portalapi/actuator":
             self._send(404, b"Not found")
             return
