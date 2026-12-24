@@ -3582,6 +3582,7 @@ group "default" {
     "palmr-mock",
     "paltalk-admin-bot-mock",
     "panasonic-camera-mock",
+    "panda-rosalinda-themes-mock",
     "pandora-fms-mock",
     "pandora-fms-search-xss-mock",
     "pandora-itsm-mock",
@@ -5667,7 +5668,6 @@ group "default" {
     "wordpress-themes-2318-mock",
     "wordpress-themes-2319-mock",
     "wordpress-themes-2325-mock",
-    "wordpress-themes-2330-mock",
     "wordpress-themes-lfi-198-mock",
     "wordpress-themes-lfi-2026-mock",
     "wordpress-themes-lfi-2273-mock",
@@ -38248,6 +38248,15 @@ target "panasonic-camera-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "panda-rosalinda-themes-mock" {
+  name       = "panda-rosalinda-themes-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/panda-rosalinda-themes-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/panda-rosalinda-themes-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "pandora-fms-mock" {
   name       = "pandora-fms-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -56903,15 +56912,6 @@ target "wordpress-themes-2325-mock" {
   context    = "../docker/wordpress-themes-2325-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-themes-2325-mock:${variant}"]
-  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
-}
-
-target "wordpress-themes-2330-mock" {
-  name       = "wordpress-themes-2330-mock-${variant}"
-  matrix     = { variant = ["vuln", "patched"] }
-  context    = "../docker/wordpress-themes-2330-mock"
-  dockerfile = "Dockerfile.${variant}"
-  tags       = ["noctis/wordpress-themes-2330-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
