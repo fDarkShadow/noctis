@@ -12822,6 +12822,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - ivanti-csa/CVE-2024-8963
 
 ## ivanti-epm-mock
+- ivanti-epm/CVE-2024-10811
 - ivanti-epm/CVE-2024-29824
 - ivanti-epm/CVE-2026-1603
 
