@@ -27727,6 +27727,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wpforo-49767-mock
 - wordpress-wpforo/CVE-2026-49767
 
+## wpl-yaycurrency-cubewp-mock
+- wordpress-antideo-email-validator/CVE-2025-68017
+- wordpress-cubewp-framework/CVE-2025-68036
+- wordpress-eventin/CVE-2025-68045
+- wordpress-wplegalpages/CVE-2025-67974
+- wordpress-yaycurrency/CVE-2025-67994
+
 ## wpma-coupons-mock
 - wordpress-wp-marketing-automations/CVE-2025-2186
 
