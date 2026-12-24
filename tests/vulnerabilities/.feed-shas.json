@@ -11844,7 +11844,7 @@
   "wordpress-capability-manager-enhanced/CVE-2021-25032.yaml": "ce72da0b3cf10f86b72a93c8418c003f14ff456cff089bbac8e786b8baac483d",
   "wordpress-capability-manager-enhanced/CVE-2022-3366.yaml": "5639e054fe179c3baf016806fccf51a0ec1353f203fee88bd65a1bbdf142e07a",
   "wordpress-capella-theme/CVE-2025-15689.yaml": "775a96df777e174c683aeba046ad70862bc7380e0d37d24286a6295b56b6b96b",
-  "wordpress-captivate-sync/CVE-2025-60221.yaml": "8e9c808e566b2094e8cd42b38df5ac549b14f689fdd898eaad63d2bf01cd0b64",
+  "wordpress-captivate-sync/CVE-2025-60221.yaml": "092f5211bee00b300443fd082d149e12c40a832c74d747f7de66305d7aafdb32",
   "wordpress-car-park-booking/CVE-2017-20243.yaml": "193e7cbb369166362359ff28d2ec9c393c5d40971ea047795c3bd394e92ffe86",
   "wordpress-car-zone/CVE-2025-69139.yaml": "8667b872e8914b7c40fc2ba0e6118f0df4718d7db7c4a742b6ae9bf250a1f253",
   "wordpress-cardea/CVE-2026-62065.yaml": "6c4711a629d276f8fee50148f62c865666beb8e27cfb6c18c3ee8103f0f061e5",

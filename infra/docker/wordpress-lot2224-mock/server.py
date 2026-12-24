@@ -7,6 +7,7 @@ WPL_MODE:    vuln (last affected version) | patched (first version outside the r
 WPL_VARIANT: "" | other (another product at the same path)
              | asset (no readme, version on an asset ?ver=) | libonly (only library assets) | lite (the Lite plugin)
              | noloadmore (no "Load More" button) | echo (replies "no_more" to everything) | old (2.x release)
+             | noreadme (readme.txt blocked)
 WPL_PREFIX:  WordPress sub-directory, e.g. /wordpress
 """
 import base64
@@ -47,9 +48,12 @@ elif PRODUCT == "subscribe-to-download":
 else:
     version = "2.0.26" if VARIANT == "old" else ("3.0.3" if VULN else "3.2.2")
     title = "Another Plugin" if VARIANT == "other" else "Captivate Sync"
-    PAGES["/wp-content/plugins/captivatesync-trade/readme.txt"] = (
-        "text/plain", "=== %s ===\nStable tag: %s\n" % (title, version))
-    PAGES["/"] = ("text/html", '<html><body><a href="/podcast/">Podcast</a></body></html>')
+    if VARIANT != "noreadme":
+        PAGES["/wp-content/plugins/captivatesync-trade/readme.txt"] = (
+            "text/plain", "=== %s ===\nStable tag: %s\n" % (title, version))
+    asset = "" if VARIANT == "other" else (
+        '<link rel="stylesheet" href="/wp-content/plugins/captivatesync-trade/captivate-sync-assets/css/dist/shortcode-min.css">')
+    PAGES["/"] = ("text/html", '<html><head>%s</head><body><a href="/podcast/">Podcast</a></body></html>' % asset)
     button = ""
     if VARIANT != "noloadmore":
         button = ('<script>\nvar cfmsync_front = {"ajaxurl":"/wp-admin/admin-ajax.php","ajaxnonce":"%s"};\n'
