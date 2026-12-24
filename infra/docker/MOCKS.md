@@ -10950,6 +10950,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-backup-backup/CVE-2023-6553
 - wordpress-backup-backup/CVE-2023-6972
 - wordpress-backuply/CVE-2024-0697
+- wordpress-barber-shop-theme/CVE-2025-60230
 - wordpress-bbpress/CVE-2020-13487
 - wordpress-bbpress/CVE-2020-13693
 - wordpress-better-font-awesome/CVE-2022-37405
@@ -11039,6 +11040,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-court-reservation/CVE-2026-1250
 - wordpress-court-reservation/CVE-2026-127001
 - wordpress-cozystay-theme/CVE-2025-49507
+- wordpress-creatify-theme/CVE-2025-60236
 - wordpress-creative-mail-by-constant-contact/CVE-2022-44740
 - wordpress-creative-mail-by-constant-contact/CVE-2026-3430
 - wordpress-crelly-slider/CVE-2019-15866
@@ -11293,6 +11295,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-kadence-woocommerce-email-designer/CVE-2022-3335
 - wordpress-kadence-woocommerce-email-designer/CVE-2023-47186
 - wordpress-kadence-woocommerce-email-designer/CVE-2026-28005
+- wordpress-kbx-pro/CVE-2025-60232
 - wordpress-kute-boutique-theme/CVE-2026-62099
 - wordpress-kuteshop-theme/CVE-2026-62115
 - wordpress-latepoint/CVE-2025-7038
@@ -11739,6 +11742,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-the-events-calendar/CVE-2019-15109
 - wordpress-the-events-calendar/CVE-2023-6203
 - wordpress-the-events-calendar/CVE-2025-9807
+- wordpress-the-hospital-theme/CVE-2025-60231
 - wordpress-thegov-core/CVE-2026-34893
 - wordpress-throws-spam-away/CVE-2026-81763
 - wordpress-ti-woocommerce-wishlist/CVE-2022-0412
@@ -12096,6 +12100,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-yop-poll/CVE-2019-9914
 - wordpress-youtube-embed-plus/CVE-2017-1000224
 - wordpress-zoho-flow/CVE-2026-62131
+- wordpress-zuut-theme/CVE-2025-60233
 - wordpress/CVE-2010-0682
 - wordpress/CVE-2012-3383
 - wordpress/CVE-2012-4448
