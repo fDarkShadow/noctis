@@ -30,7 +30,7 @@ LOCA_KEY = hashlib.sha1(b"mock-locatoraid-key").hexdigest().encode()
 def readme():
     _, name, old, new = READMES[PRODUCT]
     stable = old if VULN or PRODUCT == "z-inventory-manager" else new
-    log = [old] if VULN else [new, old]
+    log = [old] if VULN else [old, new]
     return "=== %s ===\nStable tag: %s\n\n== Changelog ==\n\n%s" % (name, stable, "".join("= %s =\n* x\n" % v for v in log))
 
 
