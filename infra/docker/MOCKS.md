@@ -27319,6 +27319,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wp-total-donations/CVE-2026-73390
 - wp-total-donations/CVE-2026-73391
 
+## zoo-project-mock
+- zoo-project/CVE-2025-25284
+
 ## zookeeper-mock
 - general/zookeeper-4lw-exposed
 
