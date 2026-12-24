@@ -2534,6 +2534,7 @@ group "default" {
     "liferay-detect-mock",
     "liferay-mock",
     "liferay-upload-progress-xss-mock",
+    "lifterlms-52717-mock",
     "light-4j-113682-mock",
     "lighthouse-studio-mock",
     "lightllm-103040-mock",
@@ -5523,6 +5524,7 @@ group "default" {
     "wordpress-notification-master-mock",
     "wordpress-nrgfashion-mock",
     "wordpress-object-sync-mock",
+    "wordpress-officelocator-analyticswp-mock",
     "wordpress-online-contact-widget-mock",
     "wordpress-opal-estate-pro-mock",
     "wordpress-orderconvo-mock",
@@ -5726,6 +5728,7 @@ group "default" {
     "wp-google-maps-10692-mock",
     "wp-hash-form-mock",
     "wp-hide-my-wp-lite-mock",
+    "wp-hmwp-woc-ltl-schedule-mock",
     "wp-html5-mp3-9177-mock",
     "wp-html5avmanager-upload-mock",
     "wp-icons-factory-mock",
@@ -28763,6 +28766,15 @@ target "liferay-upload-progress-xss-mock" {
   context    = "../docker/liferay-upload-progress-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/liferay-upload-progress-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "lifterlms-52717-mock" {
+  name       = "lifterlms-52717-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lifterlms-52717-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lifterlms-52717-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -55504,6 +55516,15 @@ target "wordpress-object-sync-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-officelocator-analyticswp-mock" {
+  name       = "wordpress-officelocator-analyticswp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-officelocator-analyticswp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-officelocator-analyticswp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-online-contact-widget-mock" {
   name       = "wordpress-online-contact-widget-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -57328,6 +57349,15 @@ target "wp-hide-my-wp-lite-mock" {
   context    = "../docker/wp-hide-my-wp-lite-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-hide-my-wp-lite-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-hmwp-woc-ltl-schedule-mock" {
+  name       = "wp-hmwp-woc-ltl-schedule-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-hmwp-woc-ltl-schedule-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-hmwp-woc-ltl-schedule-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
