@@ -4065,6 +4065,7 @@ group "default" {
     "ruby-webrick-mock",
     "ruckus-unleashed-mock",
     "ruflo-mcp-bridge-mock",
+    "ruijie-nbr-mock",
     "runtipi-mock",
     "ruoyi-login-mock",
     "rusersd-mock",
@@ -42247,6 +42248,15 @@ target "ruflo-mcp-bridge-mock" {
   context    = "../docker/ruflo-mcp-bridge-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ruflo-mcp-bridge-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ruijie-nbr-mock" {
+  name       = "ruijie-nbr-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ruijie-nbr-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ruijie-nbr-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

@@ -11775,6 +11775,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wpcf7-redirect/CVE-2021-24281
 - wordpress-wpcf7-redirect/CVE-2021-24282
 - wordpress-wpcf7-redirect/CVE-2022-0250
+- wordpress-wpcf7-redirect/CVE-2025-8141
+- wordpress-wpcf7-redirect/CVE-2025-8145
 - wordpress-wpconnect/CVE-2026-135202
 - wordpress-wpdiscuz/CVE-2020-13640
 - wordpress-wpdiscuz/CVE-2020-24186
@@ -20295,6 +20297,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ruflo-mcp-bridge-mock
 - ruflo/CVE-2026-59726
+
+## ruijie-nbr-mock
+- ruijie/CVE-2025-34057
 
 ## runtipi-mock
 - runtipi/CVE-2026-25116
