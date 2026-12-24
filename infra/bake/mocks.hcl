@@ -5725,6 +5725,7 @@ group "default" {
     "wp-google-maps-10692-mock",
     "wp-hash-form-mock",
     "wp-hide-my-wp-lite-mock",
+    "wp-hmwp-woc-ltl-schedule-mock",
     "wp-html5-mp3-9177-mock",
     "wp-html5avmanager-upload-mock",
     "wp-icons-factory-mock",
@@ -57318,6 +57319,15 @@ target "wp-hide-my-wp-lite-mock" {
   context    = "../docker/wp-hide-my-wp-lite-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-hide-my-wp-lite-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-hmwp-woc-ltl-schedule-mock" {
+  name       = "wp-hmwp-woc-ltl-schedule-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-hmwp-woc-ltl-schedule-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-hmwp-woc-ltl-schedule-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
