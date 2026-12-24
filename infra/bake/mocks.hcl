@@ -318,6 +318,7 @@ group "default" {
     "atutor-mock",
     "atutor-social-index-public-xss-mock",
     "audemat-fmb80-telnet-mock",
+    "audiobookshelf-mock",
     "audiocodes-fax-mock",
     "audistat-mock",
     "autel-maxicharger-mock",
@@ -1038,6 +1039,7 @@ group "default" {
     "dell-omsa-6272-mock",
     "dell-powerprotect-36594-mock",
     "dell-powerprotect-detect-mock",
+    "dell-sonic-snmp-mock",
     "dell-storage-manager-mock",
     "dell-unity-mock",
     "delta-dvp12se-mock",
@@ -1520,6 +1522,7 @@ group "default" {
     "flowise-lot638-mock",
     "flussonic-traversal-lfi-mock",
     "flynax-flr-mock",
+    "fog-getfiles-mock",
     "fog-server-sqli-mock",
     "fonality-trixbox-mock",
     "foosun-dotnetcms-mock",
@@ -2412,6 +2415,7 @@ group "default" {
     "kubeflow-pipelines-mock",
     "kubernetes-mock",
     "kusabax-animation-id-xss-mock",
+    "kuwfi-cpf908-mock",
     "kuwfi-gc111-mock",
     "kyocera-1026-mock",
     "kyocera-50932-mock",
@@ -4061,6 +4065,7 @@ group "default" {
     "ruby-webrick-mock",
     "ruckus-unleashed-mock",
     "ruflo-mcp-bridge-mock",
+    "ruijie-nbr-mock",
     "runtipi-mock",
     "ruoyi-login-mock",
     "rusersd-mock",
@@ -5289,6 +5294,7 @@ group "default" {
     "wordpress-easy-form-builder-mock",
     "wordpress-easy-post-submission-mock",
     "wordpress-ebook-download-mock",
+    "wordpress-ebook-store-upload-mock",
     "wordpress-ecab-taxi-mock",
     "wordpress-event-tickets-2026-mock",
     "wordpress-events-manager-12987-mock",
@@ -5420,6 +5426,7 @@ group "default" {
     "wordpress-ss-downloads-emailform-xss-mock",
     "wordpress-stageshow-mock",
     "wordpress-store-locator-plus-mock",
+    "wordpress-story-chief-mock",
     "wordpress-tableon-mock",
     "wordpress-tagninja-mock",
     "wordpress-theme-my-login-mock",
@@ -8750,6 +8757,15 @@ target "audemat-fmb80-telnet-mock" {
   context    = "../docker/audemat-fmb80-telnet-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/audemat-fmb80-telnet-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "audiobookshelf-mock" {
+  name       = "audiobookshelf-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/audiobookshelf-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/audiobookshelf-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -15202,6 +15218,14 @@ target "dell-powerprotect-detect-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "dell-sonic-snmp-mock" {
+  name       = "dell-sonic-snmp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dell-sonic-snmp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dell-sonic-snmp-mock:${variant}"]
+}
+
 target "dell-storage-manager-mock" {
   name       = "dell-storage-manager-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -19507,6 +19531,15 @@ target "flynax-flr-mock" {
   context    = "../docker/flynax-flr-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/flynax-flr-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "fog-getfiles-mock" {
+  name       = "fog-getfiles-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/fog-getfiles-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/fog-getfiles-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -27480,6 +27513,15 @@ target "kusabax-animation-id-xss-mock" {
   context    = "../docker/kusabax-animation-id-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/kusabax-animation-id-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "kuwfi-cpf908-mock" {
+  name       = "kuwfi-cpf908-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/kuwfi-cpf908-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/kuwfi-cpf908-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -42210,6 +42252,15 @@ target "ruflo-mcp-bridge-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "ruijie-nbr-mock" {
+  name       = "ruijie-nbr-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ruijie-nbr-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ruijie-nbr-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "runtipi-mock" {
   name       = "runtipi-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -53204,6 +53255,15 @@ target "wordpress-ebook-download-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-ebook-store-upload-mock" {
+  name       = "wordpress-ebook-store-upload-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-ebook-store-upload-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-ebook-store-upload-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-ecab-taxi-mock" {
   name       = "wordpress-ecab-taxi-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -54380,6 +54440,15 @@ target "wordpress-store-locator-plus-mock" {
   context    = "../docker/wordpress-store-locator-plus-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-store-locator-plus-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-story-chief-mock" {
+  name       = "wordpress-story-chief-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-story-chief-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-story-chief-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
