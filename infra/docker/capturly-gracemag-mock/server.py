@@ -4,6 +4,7 @@
 PRODUCT: barcode, cww, gracemag, spreadsheet or capturly. MODE: vuln (last affected version) or patched.
 PREFIX: subdirectory WordPress is installed in. OTHER: another product under the same path.
 CATCHALL: (barcode) every script name is served.
+OLD: (barcode, spreadsheet) readme of an early release, under the plugin's former title.
 """
 import os
 import re
@@ -17,6 +18,7 @@ PREFIX = os.environ.get("PREFIX", "")
 VULN = os.environ.get("MODE") == "vuln"
 OTHER = os.environ.get("OTHER")
 CATCHALL = os.environ.get("CATCHALL")
+OLD = os.environ.get("OLD")
 
 PLUGINS = {
     "barcode": ("embedding-barcodes-into-product-pages-and-orders",
@@ -42,10 +44,18 @@ if PRODUCT in THEMES:
 else:
     slug, name, affected, fixed = PLUGINS[PRODUCT]
     PATH = f"{PREFIX}/wp-content/plugins/{slug}/readme.txt"
-    BODY = f"=== {'Bookstore' if OTHER else name} ===\nContributors: someone\nStable tag: {affected if VULN else fixed}\n"
+    author = "someone"
+    stable = affected if VULN else fixed
+    if PRODUCT == "barcode" and not OTHER:
+        author = "UkrSolution"
+    if OLD:
+        name = {"barcode": "Embed barcodes into products and orders",
+                "spreadsheet": "Excel-Like Price Changer for WooCommerce and WP E-commerce - Light"}[PRODUCT]
+        stable = "trunk" if PRODUCT == "barcode" else "5.9.3"
+    BODY = f"=== {'Bookstore' if OTHER else name} ===\nContributors: {author}\nStable tag: {stable}\n"
     CTYPE = "text/plain"
     if PRODUCT == "barcode":
-        build = "2.0.4-gf536e91" if VULN else "2.0.5-g19904ff"
+        build = "1.2.1-6c674c9d" if OLD else "2.0.4-gf536e91" if VULN else "2.0.5-g19904ff"
         SCRIPT = f"{PREFIX}/wp-content/plugins/{slug}/assets/js/index-{build}.js"
 
 
