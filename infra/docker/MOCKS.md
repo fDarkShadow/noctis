@@ -7805,6 +7805,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-bsecure/CVE-2025-6187
 - wordpress-buddyboss-platform-pro/CVE-2025-1909
 - wordpress-capella-theme/CVE-2025-15689
+- wordpress-clanora-theme/CVE-2025-48106
 - wordpress-copypress-theme/CVE-2025-69118
 - wordpress-corbesier-theme/CVE-2025-69119
 - wordpress-crawlomatic/CVE-2025-4389
@@ -7836,6 +7837,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-goza-theme/CVE-2025-10134
 - wordpress-goza-theme/CVE-2025-10690
 - wordpress-hot-coffee-theme/CVE-2025-69108
+- wordpress-in5-embed/CVE-2025-47642
 - wordpress-ingenioso-theme/CVE-2025-69117
 - wordpress-kapee-theme/CVE-2026-39446
 - wordpress-kelly-young-theme/CVE-2025-69141
@@ -7874,7 +7876,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-simple-form/CVE-2026-118235
 - wordpress-simple-user-registration/CVE-2025-4334
 - wordpress-spreadsheet-price-changer/CVE-2025-10656
+- wordpress-spreadsheet-price-changer/CVE-2025-48123
 - wordpress-stifli-backup-tools/CVE-2026-97240
+- wordpress-storekeeper/CVE-2025-47687
 - wordpress-story-chief/CVE-2025-7441
 - wordpress-taskbot/CVE-2026-39753
 - wordpress-the-wound/CVE-2025-2558
@@ -24718,6 +24722,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-imithemes-listing-mock
 - wordpress-imithemes-listing/CVE-2025-2253
 
+## wordpress-in5-embed-upload-mock
+- wordpress-in5-embed/CVE-2025-47642-upload
+
 ## wordpress-inline-gallery-browser-do-xss-mock
 - wordpress-inline-gallery/wordpress-inline-gallery-browser-do-xss
 
@@ -25150,6 +25157,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-store-locator-plus-mock
 - wordpress/wordpress-store-locator-plus-downloadcsv-sqli
+
+## wordpress-storekeeper-upload-mock
+- wordpress-storekeeper/CVE-2025-47687-upload
 
 ## wordpress-story-chief-mock
 - wordpress-story-chief/CVE-2025-7441
