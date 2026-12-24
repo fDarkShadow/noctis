@@ -9,7 +9,7 @@ MODE, _, PRODUCT = os.environ.get("MOCK_MODE", "patched-xews").partition("-")
 # kind, slug, file, name, vulnerable version, fixed (or next) version
 PRODUCTS = {
     "xews": ("theme", "xews-lite", "style.css", "Xews Lite", "1.0.9", "1.1.0"),
-    "ebay": ("plugin", "product-lister-ebay", "README.txt", "Product Lister for eBay", "2.0.6", "3.0"),
+    "ebay": ("plugin", "product-lister-ebay", "README.txt", "Product Lister for eBay", "3.1.1", "3.1.2"),
     "opstore": ("theme", "opstore", "style.css", "Opstore", "1.4.5", "1.4.6"),
     "cfv": ("plugin", "checkout-field-visibility-for-woocommerce", "README.txt",
             "Checkout Field Visibility for eCommerce", "1.3.0", "1.4.0"),
