@@ -3954,8 +3954,15 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## digitalisierungsbox-detect-mock
 - digitalisierungsbox/digitalisierungsbox-detect
 
+## dir868l-a1-hnap-mock
+- dlink-dir/CVE-2025-63932
+
 ## dir868l-hnap-mock
 - dlink-dir/CVE-2025-55583
+
+## dir882-hnap-mock
+- dlink-dir/CVE-2025-60697
+- dlink-dir/CVE-2025-60698
 
 ## direct-connect-hub-mock
 - general/direct-connect-hub
@@ -5209,6 +5216,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## fastify-http-proxy-mock
 - fastify-http-proxy/CVE-2026-85124
+
+## fastx-mock
+- fastx/CVE-2025-57618
 
 ## fatpipe-mock
 - fatpipe/CVE-2026-90822
@@ -14108,6 +14118,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## latest-registered-users-mock
 - wordpress-latest-registered-users/CVE-2025-13493
+
+## laundry-system-mock
+- laundry-system/CVE-2025-5906
 
 ## lazyown-mock
 - lazyown/CVE-2026-68502
