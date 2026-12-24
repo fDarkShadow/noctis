@@ -33,7 +33,7 @@ class Handler(BaseHTTPRequestHandler):
         if version:
             self._send(200, f'<html><body><footer><a href="https://opensolution.org/">CMS by Quick.Cms v{version}</a></footer></body></html>')
         else:
-            self._send(200, "<html><body>Another CMS 6.7 (compatible with Quick.Cms v6.7.1 imports)</body></html>")
+            self._send(200, "<html><body>Advisory: Quick.Cms v6.7 login SQL injection, upgrade now.</body></html>")
 
 
 if __name__ == "__main__":

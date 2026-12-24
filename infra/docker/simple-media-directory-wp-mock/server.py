@@ -27,7 +27,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         if self.path == "/wp-content/plugins/simple-media-directory/readme.txt":
-            version = "1.4.1" if MODE in ("vuln", "slow") else "1.4.3"
+            version = "1.4.1" if MODE == "vuln" else "1.4.3"
             self._send(200, f"=== Simple Video Directory ===\nContributors: x\nStable tag: {version}\n", "text/plain")
         else:
             self._send(404, "Not found")

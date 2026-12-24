@@ -27,7 +27,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         if self.path == "/wp-content/plugins/push-notification-for-post-and-buddypress/readme.txt":
-            version = "1.93" if MODE in ("vuln", "slow") else "1.94"
+            version = "1.93" if MODE == "vuln" else "1.94"
             self._send(200, f"=== Push Notification for Post and BuddyPress ===\nContributors: x\nStable tag: {version}\n", "text/plain")
         else:
             self._send(404, "Not found")
