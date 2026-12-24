@@ -6072,6 +6072,7 @@ group "default" {
     "zoneminder-5367-mock",
     "zoneminder-mock",
     "zoo-donations-2026-mock",
+    "zoo-project-mock",
     "zookeeper-mock",
     "zoom-telephonics-toolbox-mock",
     "zoomsounds-wp-mock",
@@ -60411,6 +60412,15 @@ target "zoo-donations-2026-mock" {
   context    = "../docker/zoo-donations-2026-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/zoo-donations-2026-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "zoo-project-mock" {
+  name       = "zoo-project-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/zoo-project-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/zoo-project-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
