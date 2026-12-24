@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # WordPress sites carrying one of the themes of CVE-2025-67616/67920/67934/67935/67936.
 # MOCK_PRODUCT selects the slug. MOCK_MODE: vuln (last affected version) or patched (first version outside the range).
-# MOCK_VARIANT: other serves a different theme under the same path, vendor the same name by another author.
+# MOCK_VARIANT: other serves another theme of the same author under the same path, vendor the same theme name by another author.
 # MOCK_PREFIX: sub-directory install.
 import os
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -22,7 +22,7 @@ KIND, TITLE, VENDOR, BAD, GOOD = {
 }[PRODUCT]
 VERSION = GOOD if MODE == "patched" else BAD
 if OTHER:
-    TITLE, VENDOR = "Some Other Product", "Somebody"
+    TITLE = "Some Other Product"
 elif os.environ.get("MOCK_VARIANT", "") == "vendor":
     VENDOR = "Somebody"
 
