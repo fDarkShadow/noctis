@@ -2776,6 +2776,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## clever-copy-mock
 - clever-copy/results-calendar-xss
 
+## cleverreach-wp-mock
+- wordpress-cleverreach-wp/CVE-2025-7036
+
 ## click5-crm-mock
 - click5-crm-contact-form-7/CVE-2026-84261
 - click5-crm-gravity-forms/CVE-2026-84260
@@ -4948,6 +4951,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## events-manager-118203-mock
 - wordpress-events-manager/CVE-2026-118203
+
+## events-manager-6970-mock
+- wordpress-events-manager/CVE-2025-6970
 
 ## eventum-forgot-password-xss-mock
 - eventum/eventum-forgot-password-xss
@@ -19722,6 +19728,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## projectworlds-timetable-mock
 - projectworlds-timetable/CVE-2025-70146
+- projectworlds-timetable/CVE-2025-70147
 
 ## prolink-prn2001-default-mock
 - prolink/prolink-prn2001-default-credentials
@@ -23164,6 +23171,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## vite-mock
 - vite/CVE-2026-140097
+
+## vite-plugin-rsc-mock
+- vite-plugin-rsc/CVE-2025-68155
 
 ## vitec-flamingo-mock
 - vitec-flamingo/CVE-2026-60121

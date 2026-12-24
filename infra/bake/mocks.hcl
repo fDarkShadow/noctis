@@ -745,6 +745,7 @@ group "default" {
     "cleo-55956-mock",
     "cleo-mock",
     "clever-copy-mock",
+    "cleverreach-wp-mock",
     "click5-crm-mock",
     "clicknet-cms-mock",
     "client-database-management-mock",
@@ -1394,6 +1395,7 @@ group "default" {
     "event-horizon-mock",
     "eventlog-16900-mock",
     "events-manager-118203-mock",
+    "events-manager-6970-mock",
     "eventum-forgot-password-xss-mock",
     "eventum-login-xss-mock",
     "everest-forms-pro-5927-mock",
@@ -4948,6 +4950,7 @@ group "default" {
     "visual-synapse-mock",
     "visualware-2043-mock",
     "vite-mock",
+    "vite-plugin-rsc-mock",
     "vitec-flamingo-mock",
     "vivotek-mock",
     "vlc-9743-mock",
@@ -12634,6 +12637,15 @@ target "clever-copy-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "cleverreach-wp-mock" {
+  name       = "cleverreach-wp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cleverreach-wp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cleverreach-wp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "click5-crm-mock" {
   name       = "click5-crm-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -18439,6 +18451,15 @@ target "events-manager-118203-mock" {
   context    = "../docker/events-manager-118203-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/events-manager-118203-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "events-manager-6970-mock" {
+  name       = "events-manager-6970-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/events-manager-6970-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/events-manager-6970-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -50201,6 +50222,15 @@ target "vite-mock" {
   context    = "../docker/vite-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/vite-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "vite-plugin-rsc-mock" {
+  name       = "vite-plugin-rsc-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vite-plugin-rsc-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vite-plugin-rsc-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
