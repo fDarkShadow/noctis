@@ -2575,6 +2575,7 @@ group "default" {
     "lot2060-2025-mock",
     "lot2104-2025-mock",
     "lot2114-2025-mock",
+    "lot2162-likes-scriptcase-wivia-mock",
     "lot234-2026-mock",
     "lot244-2026-mock",
     "lot258-2026-mock",
@@ -28962,6 +28963,15 @@ target "lot2114-2025-mock" {
   context    = "../docker/lot2114-2025-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/lot2114-2025-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "lot2162-likes-scriptcase-wivia-mock" {
+  name       = "lot2162-likes-scriptcase-wivia-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lot2162-likes-scriptcase-wivia-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lot2162-likes-scriptcase-wivia-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

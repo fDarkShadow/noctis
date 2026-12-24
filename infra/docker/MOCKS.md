@@ -14397,6 +14397,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - greaterwms/CVE-2025-26201
 - jmbroadcast-jmb0150/CVE-2025-28232
 
+## lot2162-likes-scriptcase-wivia-mock
+- scriptcase/CVE-2025-47227
+- wivia/CVE-2025-47697
+- wordpress-likes-and-dislikes/CVE-2025-4840
+
 ## lot234-2026-mock
 - bird-lg-go/CVE-2026-63644
 - craftcms/CVE-2026-115934
@@ -21072,6 +21077,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - asterisk/CVE-2022-26499
 - asterisk/CVE-2022-26651
 - audiocodes/CVE-2025-32106
+- mitel-sip-phone/CVE-2025-47187
 
 ## sit-2235-mock
 - support-incident-tracker/CVE-2012-2235
