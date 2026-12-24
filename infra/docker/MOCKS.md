@@ -13112,6 +13112,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## hughes-modem-mock
 - hughes-satellite-modem/CVE-2016-9497
 
+## huijietong-mock
+- huijietong/CVE-2024-13991
+
 ## humax-gateway-detect-mock
 - humax/humax-gateway-detect
 
@@ -15257,6 +15260,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - adiscon-loganalyzer/adiscon-loganalyzer-filter-xss
 
 ## logicaldoc-mock
+- logicaldoc/CVE-2024-12245
+- logicaldoc/CVE-2024-54445
 - logicaldoc/CVE-2025-45869
 - logicaldoc/CVE-2026-109205
 
@@ -18747,6 +18752,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## nvidia-dynamo-mock
 - nvidia-dynamo/CVE-2026-67467
+
+## nvms9000-mock
+- tvt-dvr/CVE-2024-14007
 
 ## oauth2-proxy-mock
 - oauth2-proxy/CVE-2026-34457
@@ -22804,6 +22812,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## splunk-pg-mock
 - splunk/CVE-2026-20253
+
+## spon-broadcast-mock
+- spon-broadcast/CVE-2024-13982
 
 ## sports-rankings-lists-mock
 - wordpress-sports-rankings-lists/CVE-2025-25162

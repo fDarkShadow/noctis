@@ -2030,6 +2030,7 @@ group "default" {
     "hue-bridge-pro-mock",
     "hugegraph-mock",
     "hughes-modem-mock",
+    "huijietong-mock",
     "humax-gateway-detect-mock",
     "humax-hg100r-mock",
     "hummingbird-log-mock",
@@ -3406,6 +3407,7 @@ group "default" {
     "nuxt-island-mock",
     "nuxt-vitenode-mock",
     "nvidia-dynamo-mock",
+    "nvms9000-mock",
     "oauth2-proxy-mock",
     "obby-service-detect-mock",
     "obm-mock",
@@ -4656,6 +4658,7 @@ group "default" {
     "splunk-8380-mock",
     "splunk-mock",
     "splunk-pg-mock",
+    "spon-broadcast-mock",
     "sports-rankings-lists-mock",
     "spring-boot-error-json-detect-mock",
     "spring-cloud-function-mock",
@@ -24535,6 +24538,15 @@ target "hughes-modem-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "huijietong-mock" {
+  name       = "huijietong-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/huijietong-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/huijietong-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "humax-gateway-detect-mock" {
   name       = "humax-gateway-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -36828,6 +36840,15 @@ target "nvidia-dynamo-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "nvms9000-mock" {
+  name       = "nvms9000-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/nvms9000-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/nvms9000-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "oauth2-proxy-mock" {
   name       = "oauth2-proxy-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -47993,6 +48014,15 @@ target "splunk-pg-mock" {
   context    = "../docker/splunk-pg-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/splunk-pg-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "spon-broadcast-mock" {
+  name       = "spon-broadcast-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/spon-broadcast-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/spon-broadcast-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
