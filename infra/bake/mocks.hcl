@@ -4244,6 +4244,7 @@ group "default" {
     "repomix-web-mock",
     "reportico-52608-mock",
     "request-a-quote-14249-mock",
+    "request-f3-msglog-mock",
     "request-tracker-mock",
     "require-node-mock",
     "reservo-5705-mock",
@@ -4674,6 +4675,7 @@ group "default" {
     "sphider-mock",
     "sphpblog-mock",
     "spikster-mock",
+    "spinetix-fusion-mock",
     "spip-4557-mock",
     "spip-72708-mock",
     "spip-72709-mock",
@@ -4996,6 +4998,7 @@ group "default" {
     "toshiba-estudio-topaccess-mock",
     "toshiba-printer-finger-detect-mock",
     "toshiba-printer-http-detect-mock",
+    "total-upkeep-36848-mock",
     "totalcalendar-mock",
     "totaljs-mock",
     "totolink-n300rt-mock",
@@ -5951,6 +5954,7 @@ group "default" {
     "wp-cta-4661-mock",
     "wp-custom-field-list-widget-lfi-mock",
     "wp-custom-pages-mock",
+    "wp-db-backup-25224-mock",
     "wp-db-backup-4029-mock",
     "wp-delete-handlers-2025-mock",
     "wp-dhtmlxspreadsheet-page-xss-mock",
@@ -44359,6 +44363,15 @@ target "request-a-quote-14249-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "request-f3-msglog-mock" {
+  name       = "request-f3-msglog-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/request-f3-msglog-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/request-f3-msglog-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "request-tracker-mock" {
   name       = "request-tracker-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -48196,6 +48209,15 @@ target "spikster-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "spinetix-fusion-mock" {
+  name       = "spinetix-fusion-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/spinetix-fusion-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/spinetix-fusion-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "spip-4557-mock" {
   name       = "spip-4557-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -51071,6 +51093,15 @@ target "toshiba-printer-http-detect-mock" {
   context    = "../docker/toshiba-printer-http-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/toshiba-printer-http-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "total-upkeep-36848-mock" {
+  name       = "total-upkeep-36848-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/total-upkeep-36848-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/total-upkeep-36848-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -59651,6 +59682,15 @@ target "wp-custom-pages-mock" {
   context    = "../docker/wp-custom-pages-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-custom-pages-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-db-backup-25224-mock" {
+  name       = "wp-db-backup-25224-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-db-backup-25224-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-db-backup-25224-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
