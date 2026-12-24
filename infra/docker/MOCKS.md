@@ -15137,6 +15137,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## madong-mock
 - madong/CVE-2026-120446
 
+## magazine-glamer-employee-mock
+- wordpress-blogmarks-theme/CVE-2025-53247
+- wordpress-employee-directory/CVE-2025-53243
+- wordpress-glamer-theme/CVE-2025-53216
+- wordpress-magazine-elite-theme/CVE-2025-53244
+- wordpress-magazine-saga-theme/CVE-2025-53227
+
 ## magento-2461-mock
 - magento/CVE-2011-2461
 
