@@ -8084,6 +8084,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-couponxxl-theme/CVE-2025-60220
 - wordpress-crawlomatic/CVE-2025-4389
 - wordpress-creative-mail/CVE-2026-3985
+- wordpress-customer-area/CVE-2025-60201
 - wordpress-deliciosa-theme/CVE-2025-69121
 - wordpress-denticare-theme/CVE-2025-54723
 - wordpress-depot-theme/CVE-2025-54003
@@ -8119,6 +8120,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-exact-links/CVE-2025-28965
 - wordpress-faith-hope-theme/CVE-2025-52768
 - wordpress-farmagrico-theme/CVE-2025-52745
+- wordpress-favorites/CVE-2025-60202
 - wordpress-fcunited-theme/CVE-2026-66565
 - wordpress-finag-theme/CVE-2025-60237
 - wordpress-flex-store-users/CVE-2025-13619
@@ -8154,6 +8156,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-kiamo-theme/CVE-2025-31633
 - wordpress-kossy-theme/CVE-2025-52807
 - wordpress-laboom-theme/CVE-2025-31632
+- wordpress-learnpress-import-export/CVE-2025-60200
 - wordpress-lighthouse-theme/CVE-2025-58902
 - wordpress-line-agency-theme/CVE-2025-69175
 - wordpress-listingpro/CVE-2025-64377
@@ -8234,6 +8237,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-spreadsheet-price-changer/CVE-2025-48123
 - wordpress-standard-box-sizes/CVE-2025-22318
 - wordpress-stifli-backup-tools/CVE-2026-97240
+- wordpress-store-exporter/CVE-2025-60203
+- wordpress-store-toolkit/CVE-2025-60204
 - wordpress-storekeeper/CVE-2025-47687
 - wordpress-story-chief/CVE-2025-7441
 - wordpress-super-store-finder/CVE-2025-52720
