@@ -22533,6 +22533,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - theia/CVE-2026-60009
 - theia/CVE-2026-61891
 
+## themegoods-theme-poi-mock
+- wordpress-altair-theme/CVE-2025-32928
+- wordpress-grandconference-theme/CVE-2025-39354
+- wordpress-grandrestaurant-theme/CVE-2025-39348
+- wordpress-grandtour-theme/CVE-2025-39485
+- wordpress-photography-theme/CVE-2025-47579
+
 ## themerex-lfi-lot616-mock
 - wordpress-choreo-theme/CVE-2025-69165
 - wordpress-eros-theme/CVE-2025-69167
