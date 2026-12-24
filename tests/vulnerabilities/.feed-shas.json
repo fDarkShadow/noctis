@@ -1,5 +1,5 @@
 {
-  "fortimanager/CVE-2024-35277.yaml": "dc8c8f07ed6ec6690d047242d2284814ee37758e5fef7f885d3da942578af613",
+  "fortimanager/CVE-2024-35277.yaml": "89ca729b49f8b990672e40e655c24ac31f4817c6c74eb39e3ccda06712463dcb",
   "nexus-repository/CVE-2025-9868.yaml": "f92b0fd3f3e9b6d52d6d1e5c3e646747447b64297c7c594985c110d121d86957",
   "wordpress-aardvark-plugin/CVE-2025-69297.yaml": "87cce314cd86f7e12c207aaef788b34ab5b50e0cab8e4e0a866d3183b7f2f54a",
   "wordpress-anona-theme/CVE-2025-68902.yaml": "8944d70186490aa91ddba276be7ced80e968fb87cd564c5714cd3c88c30033b5",

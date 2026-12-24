@@ -5824,7 +5824,6 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - fortimail/CVE-2026-126164
 
 ## fortimanager-mock
-- fortimanager/CVE-2024-35277
 - fortimanager/CVE-2024-47575
 
 ## fortinet-snmp-mock
@@ -5834,6 +5833,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - fortiauthenticator/CVE-2026-126238
 - fortiauthenticator/CVE-2026-126257
 - fortiauthenticator/CVE-2026-149138
+- fortimanager/CVE-2024-35277
 - fortimanager/CVE-2026-126170
 - fortimanager/CVE-2026-149136
 - fortimanager/CVE-2026-149137
