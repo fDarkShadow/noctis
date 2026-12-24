@@ -8325,6 +8325,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - ei-tube/CVE-2019-25732
 - erlang-inets/CVE-2026-28808
 - eusurvey/CVE-2026-101871
+- faction/CVE-2025-66022
 - fastgpt/CVE-2026-42302
 - flagr/CVE-2026-130860
 - flatpress/CVE-2020-35241
@@ -8621,6 +8622,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - joomla/CVE-2026-73337
 - joomla/CVE-2026-73372
 - joomla/CVE-2026-73373
+- kace/CVE-2025-32977
 - kibana/CVE-2018-17245
 - kibana/CVE-2018-17246
 - kibana/CVE-2018-3818
@@ -9740,6 +9742,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - piwigo/CVE-2026-27834
 - piwigo/CVE-2026-27885
 - piwigo/CVE-2026-44642
+- planet-icg/CVE-2025-9972
 - prestashop/CVE-2018-19126
 - prestashop/CVE-2018-20717
 - prestashop/CVE-2020-11074
@@ -10652,6 +10655,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-contact-form-7/CVE-2026-114432
 - wordpress-contact-form-builder/CVE-2019-11557
 - wordpress-contact-form-cfdb7/CVE-2021-36885
+- wordpress-contact-form-cfdb7/CVE-2025-4665
 - wordpress-contact-form-extender-for-divi-builder/CVE-2026-40769
 - wordpress-contact-form-maker/CVE-2019-11591
 - wordpress-contest-gallery/CVE-2026-3180
