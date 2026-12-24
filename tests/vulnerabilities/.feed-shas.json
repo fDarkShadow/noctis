@@ -9700,7 +9700,7 @@
   "sap-solman/CVE-2020-6207.yaml": "30130b51683bc75ad1153ac01a14297c80e2437db44310758cc324230847cf9d",
   "sapid/sapid-get-tree-root-path-lfi.yaml": "34e3300746a23f3f16bc3edd8e6650d2ea8765ad2fe863c7eab752ffe176e320",
   "sapido-rb1732/CVE-2019-25487.yaml": "19a7ffc0f0f7abda50cd2a777b83ea01d8a8d178567af7d4671fc45a667749e8",
-  "sapido-router/CVE-2025-6559.yaml": "541d16c167183d6001f57fd9a305fa84867525116dcc19bb1c4043ae599a3dbb",
+  "sapido-router/CVE-2025-6559.yaml": "11946f8a6b8f5e65bdcd9a2d400c707b62f9d5bb680e69ab4b3115189c2766b8",
   "sar2html/CVE-2025-34030.yaml": "ebe273d235066fd098938c56c5cbc32b71533be3ec3a448b30d252b07b7bc0c7",
   "sato-printers/sato-printer-http-detect.yaml": "45dcd04f729774fc85687189aaba1e9fb15551d1c8b3f0c5c3879f41e562a286",
   "sato-printers/sato-printers-default-credentials.yaml": "1f57ea4fb91016cfd1d02ad87a90c21dc996204d5fd5e5c1bc7f8a9c18c56c5b",
