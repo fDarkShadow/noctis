@@ -5161,12 +5161,22 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## enip-detect-mock
 - general/enip-detect
 
+## eniture-carrier-editions-mock
+- wordpress-ltl-freight-quotes-abf/CVE-2024-13485
+- wordpress-ltl-freight-quotes-fedex/CVE-2024-13480
+- wordpress-ltl-freight-quotes-rnl/CVE-2024-13481
+- wordpress-ltl-freight-quotes-saia/CVE-2024-13483
+- wordpress-ltl-freight-quotes-sefl/CVE-2024-13479
+
 ## eniture-carrier-quotes-mock
 - ltl-freight-quotes-estes/CVE-2024-13488
 - ltl-freight-quotes-xpo/CVE-2024-13490
 - ltl-freight-quotes/CVE-2024-13489
 - shipengine-shipping-quotes/CVE-2024-13531
 - small-package-quotes-fedex/CVE-2024-13491
+
+## eniture-usps-rules-mock
+- wordpress-small-package-quotes-usps/CVE-2024-13533
 
 ## enquiry-59512-mock
 - wordpress-product-enquiry-for-woocommerce/CVE-2026-59512
@@ -5902,6 +5912,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - fortimanager/CVE-2026-149136
 - fortimanager/CVE-2026-149137
 - fortios/CVE-2024-26009
+- fortios/CVE-2024-46668
 - rockwell-stratix/CVE-2025-7350
 
 ## fortios-13379-mock
@@ -20656,6 +20667,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## poll-it-mock
 - poll-it/CVE-2000-0590
 
+## polyaxon-mock
+- polyaxon/CVE-2024-9362
+
 ## polycom-getlog-mock
 - polycom/polycom-a-getlog-directory-traversal
 
@@ -24191,6 +24205,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## una-cms-mock
 - una-cms/CVE-2025-66571
 
+## uncode-theme-mock
+- wordpress-uncode-theme/CVE-2024-13681
+
 ## unfoldwp-loadposts-mock
 - wordpress-blogprise-theme/CVE-2025-49277
 - wordpress-blogty-theme/CVE-2025-49278
@@ -25213,6 +25230,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## werss-mock
 - werss/CVE-2026-111687
+
+## wfu-9939-mock
+- wordpress-wp-file-upload/CVE-2024-9939
 
 ## wgdashboard-mock
 - wgdashboard/CVE-2026-44343
