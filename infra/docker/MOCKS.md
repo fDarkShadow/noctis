@@ -5912,6 +5912,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - fortiauthenticator/CVE-2026-126238
 - fortiauthenticator/CVE-2026-126257
 - fortiauthenticator/CVE-2026-149138
+- fortimanager/CVE-2024-35277
 - fortimanager/CVE-2024-48884
 - fortimanager/CVE-2026-126170
 - fortimanager/CVE-2026-149136
@@ -6859,6 +6860,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## hive-saml-mock
 - apache-hive/CVE-2026-53561
+
+## hlr-kel-arp-fpd-sslw-mock
+- wordpress-arprice/CVE-2024-49655
+- wordpress-fancy-product-designer/CVE-2024-51818
+- wordpress-k-elements/CVE-2024-56000
+- wordpress-ssl-wireless-sms/CVE-2024-56284
 
 ## hnap-detect-mock
 - hnap/hnap-detect
@@ -23421,6 +23428,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## tbk-dvr-mock
 - tbk-dvr/CVE-2018-9995
 - tbk-dvr/CVE-2024-3721
+
+## tc-ecommerce-mock
+- wordpress-tc-ecommerce/CVE-2024-13726
 
 ## tcexam-mock
 - tcexam/CVE-2010-2153
