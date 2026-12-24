@@ -40,6 +40,11 @@ class Handler(BaseHTTPRequestHandler):
             if MODE == "vuln":
                 return self._send(500, '{"statusCode":500,"success":false,"message":"File %s not found","stack":{}}' % q["fileName"][0], js)
             return self._send(404, '{"statusCode":404,"success":false,"message":"Chatflow %s not found"}' % q["chatflowId"][0], js)
+        if path == "/api/v1/account/forgot-password":
+            # 3.x only; both 3.0.5 and 3.0.6 answer this for an address they do not know
+            if MODE in ("login", "patched"):
+                return self._send(404, '{"statusCode":404,"success":false,"message":"User Not Found","stack":{}}', js)
+            return self._send(401, '{"message":"Invalid or Missing token"}', js)
         if path == "/api/v1/node-load-method/customMCP":
             if MODE != "vuln":
                 return self._send(401, '{"message":"Invalid or Missing token"}', js)
