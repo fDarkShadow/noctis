@@ -898,6 +898,7 @@ group "default" {
     "ctek-skyrouter-mock",
     "ctrlpanel-34234-mock",
     "cua-computer-server-mock",
+    "cubeapm-mock",
     "cubecart-3152-mock",
     "cubecart-catid-sqli-mock",
     "cubecart-mock",
@@ -1074,6 +1075,7 @@ group "default" {
     "dir868l-hnap-mock",
     "direct-connect-hub-mock",
     "direct-news-mock",
+    "directadmin-mock",
     "directory-listing-mock",
     "directory-manager-mock",
     "directory-php-mock",
@@ -13932,6 +13934,15 @@ target "cua-computer-server-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "cubeapm-mock" {
+  name       = "cubeapm-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cubeapm-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cubeapm-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "cubecart-3152-mock" {
   name       = "cubecart-3152-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -15506,6 +15517,15 @@ target "direct-news-mock" {
   context    = "../docker/direct-news-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/direct-news-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "directadmin-mock" {
+  name       = "directadmin-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/directadmin-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/directadmin-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

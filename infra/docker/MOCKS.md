@@ -3256,6 +3256,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cua-computer-server-mock
 - cua-computer-server/CVE-2026-86121
 
+## cubeapm-mock
+- cubeapm/CVE-2025-57564
+
 ## cubecart-3152-mock
 - cubecart/CVE-2005-3152
 
@@ -3909,6 +3912,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## direct-news-mock
 - direct-news/CVE-2010-1342
+
+## directadmin-mock
+- directadmin/CVE-2025-56551
 
 ## directory-listing-mock
 - general/directory-listing
