@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""OpenBao web UI and health endpoint. Modes: vuln (2.6.4), vuln_27 (2.7.1), patched (2.6.5), patched_27 (2.7.2), other (HashiCorp Vault)."""
+"""OpenBao web UI and health endpoint. Modes: vuln (2.6.4), vuln_27 (2.7.1), patched (2.6.5), patched_27 (2.7.2), vuln_24 (2.4.0), patched_24 (2.4.1), other (HashiCorp Vault)."""
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from mocklib import serve
@@ -24,7 +24,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         version = {"vuln": "2.6.4", "vuln_27": "2.7.1", "patched": "2.6.5",
-                   "patched_27": "2.7.2", "other": "1.20.4"}[MODE]
+                   "patched_27": "2.7.2", "vuln_24": "2.4.0", "patched_24": "2.4.1", "other": "1.20.4"}[MODE]
         path = self.path.split("?")[0]
         if path == "/ui/":
             title = "Vault" if MODE == "other" else "OpenBao"
