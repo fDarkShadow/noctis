@@ -4479,6 +4479,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ecava-integraxor-mock
 - ecava-integraxor/CVE-2010-4598
 
+## eccube-154041-mock
+- eccube/CVE-2026-154041
+
 ## echelon-ilon-detect-mock
 - echelon-ilon/echelon-ilon-detect
 
@@ -13198,6 +13201,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## joomla-query-string-xss-mock
 - joomla/joomla-query-string-param-xss
 
+## joomla-quix-154968-mock
+- joomla-quix/CVE-2026-154968
+
 ## joomla-quix-mock
 - joomla-quix/CVE-2026-58078
 
@@ -14988,6 +14994,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## milesight-mock
 - milesight/CVE-2016-2359
+
+## milvus-158813-mock
+- milvus/CVE-2026-158813
 
 ## milvus-mock
 - milvus/CVE-2026-26190
@@ -22948,6 +22957,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## web-shopper-mock
 - web-shopper/CVE-2000-0922
 
+## web2project-158821-mock
+- web2project/CVE-2026-158821
+
 ## webadmin-php-show-mock
 - webadmin-php/webadmin-php-show-file-read
 
@@ -24205,6 +24217,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-pma-mod-mock
 - wordpress/CVE-2012-5469
+
+## wordpress-pods-115511-mock
+- wordpress-pods/CVE-2026-115511
 
 ## wordpress-pods-ajax-mock
 - wordpress-pods/CVE-2026-19598
