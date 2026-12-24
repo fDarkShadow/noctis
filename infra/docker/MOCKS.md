@@ -20666,6 +20666,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## poll-it-mock
 - poll-it/CVE-2000-0590
 
+## polyaxon-mock
+- polyaxon/CVE-2024-9362
+
 ## polycom-getlog-mock
 - polycom/polycom-a-getlog-directory-traversal
 
@@ -25223,6 +25226,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## werss-mock
 - werss/CVE-2026-111687
+
+## wfu-9939-mock
+- wordpress-wp-file-upload/CVE-2024-9939
 
 ## wgdashboard-mock
 - wgdashboard/CVE-2026-44343

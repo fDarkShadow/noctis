@@ -4009,6 +4009,7 @@ group "default" {
     "podlove-13001-mock",
     "policyd-weight-detect-mock",
     "poll-it-mock",
+    "polyaxon-mock",
     "polycom-getlog-mock",
     "polycom-hdx-telnet-mock",
     "polycom-soundpoint-mock",
@@ -5409,6 +5410,7 @@ group "default" {
     "wepresent-wipg-detect-mock",
     "wepresent-wipg-mock",
     "werss-mock",
+    "wfu-9939-mock",
     "wgdashboard-mock",
     "whaticket-mock",
     "whatsup-gold-detect-mock",
@@ -42259,6 +42261,15 @@ target "poll-it-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "polyaxon-mock" {
+  name       = "polyaxon-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/polyaxon-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/polyaxon-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "polycom-getlog-mock" {
   name       = "polycom-getlog-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -54761,6 +54772,15 @@ target "werss-mock" {
   context    = "../docker/werss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/werss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wfu-9939-mock" {
+  name       = "wfu-9939-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wfu-9939-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wfu-9939-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
