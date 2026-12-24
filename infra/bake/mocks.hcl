@@ -2638,6 +2638,7 @@ group "default" {
     "lot2181-wp-mock",
     "lot2186-mock",
     "lot2270-wp-mock",
+    "lot2274-wp-mock",
     "lot234-2026-mock",
     "lot244-2026-mock",
     "lot258-2026-mock",
@@ -2917,6 +2918,7 @@ group "default" {
     "minibb-mock",
     "minicms-update-mock",
     "minio-mock",
+    "miniorange-47670-mock",
     "miniorange-78074-mock",
     "minishare-mock",
     "miniweb-mock",
@@ -29766,6 +29768,15 @@ target "lot2270-wp-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "lot2274-wp-mock" {
+  name       = "lot2274-wp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lot2274-wp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lot2274-wp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "lot234-2026-mock" {
   name       = "lot234-2026-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -32267,6 +32278,15 @@ target "minio-mock" {
   context    = "../docker/minio-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/minio-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "miniorange-47670-mock" {
+  name       = "miniorange-47670-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/miniorange-47670-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/miniorange-47670-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
