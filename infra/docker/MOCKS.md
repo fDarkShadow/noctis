@@ -6842,6 +6842,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## html5-video-player-4534-mock
 - wordpress/CVE-2014-4534
 
+## html5radio-debounce-instawp-fami-mock
+- wordpress-debounce-email-validator/CVE-2025-31098
+- wordpress-fami-woocommerce-compare/CVE-2025-31405
+- wordpress-instawp-connect/CVE-2025-31387
+- wordpress-lbg-cleverbakery/CVE-2025-31070
+- wordpress-woo-product-feed-marketing-channels/CVE-2025-31377
+
 ## http-client-cert-required-mock
 - general/http-client-certificate-required
 
