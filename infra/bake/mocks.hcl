@@ -5438,6 +5438,7 @@ group "default" {
     "wordpress-directiq-mock",
     "wordpress-dirtrav-mock",
     "wordpress-document-embedder-mock",
+    "wordpress-don-teconce-shinetheme-core-mock",
     "wordpress-duoshuo-mock",
     "wordpress-duplicator-installer-mock",
     "wordpress-dyapress-mock",
@@ -54779,6 +54780,15 @@ target "wordpress-document-embedder-mock" {
   context    = "../docker/wordpress-document-embedder-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-document-embedder-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-don-teconce-shinetheme-core-mock" {
+  name       = "wordpress-don-teconce-shinetheme-core-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-don-teconce-shinetheme-core-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-don-teconce-shinetheme-core-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
