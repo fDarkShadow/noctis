@@ -25,7 +25,7 @@ class Handler(BaseHTTPRequestHandler):
         rss = urllib.parse.parse_qs(url.query).get("rss", [""])[0]
         if url.path != "/rss-mp3.php":
             return self._send(404, "Not found", "text/html")
-        if rss.startswith('O:7:"Closure"'):
+        if rss.startswith('C:7:"Closure"'):
             if MODE in ("vuln", "other"):
                 return self._send(200, "<br />\n<b>Fatal error</b>:  Uncaught Exception: Unserialization of 'Closure' "
                                        "is not allowed in /home/pi/RPi-Jukebox-RFID/htdocs/rss-mp3.php:35\n", "text/html")
