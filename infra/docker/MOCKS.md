@@ -594,7 +594,6 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - anyshare/CVE-2024-58403
 
 ## aomei-cyber-backup-mock
-- aomei-cyber-backup/CVE-2025-8610
 - aomei-cyber-backup/CVE-2025-8611
 
 ## apache-answer-2026-mock
