@@ -29,8 +29,13 @@ NONCE = "fcca18b0bd"
 SITE_HASH = "9fac8d79062b8ae209703bf36389f5d2"
 
 
-def sleep_of(sql):
-    m = re.search(r"SLEEP\((\d)\)", sql)
+# only the non-deleting id and the row-less 6-column UNION delay: any other payload answers at once
+POPUP_ID = r"0-1-\(SELECT a FROM \(SELECT SLEEP\((\d)\) a\) t\)"
+UNION = r"999999999\) UNION SELECT 1,1,1,1,1,1 FROM DUAL WHERE SLEEP\((\d)\)-- -"
+
+
+def sleep_of(pattern, sql):
+    m = re.fullmatch(pattern, sql)
     return int(m.group(1)) if m else 0
 
 
@@ -91,7 +96,7 @@ class Handler(BaseHTTPRequestHandler):
         if PRODUCT == "popup" and action == "upc_delete_db_record":
             record = form.get("id", [""])[0]
             if VULN:
-                time.sleep(sleep_of(record))
+                time.sleep(sleep_of(POPUP_ID, record))
             return self._send(200, "")
         if PRODUCT == "woomotiv" and action == "woomotiv_get_items":
             if form.get("nonce") != [NONCE]:
@@ -99,7 +104,7 @@ class Handler(BaseHTTPRequestHandler):
             cookie = self.headers.get("Cookie", "")
             m = re.search(rf"woomotiv_seen_products_{SITE_HASH}=([^;]*)", cookie)
             if VULN and m:
-                time.sleep(sleep_of(unquote(m[1])))
+                time.sleep(sleep_of(UNION, unquote(m[1])))
             return self._send(200, '{"success":true,"data":[]}', "application/json")
         self._send(400, "0")
 
