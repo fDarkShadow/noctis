@@ -24105,6 +24105,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-ebook-download-mock
 - wordpress-ebook-download/wordpress-ebook-download-filedownload-traversal
 
+## wordpress-ecab-taxi-mock
+- wordpress-ecab-taxi-booking-manager/CVE-2025-8898
+
 ## wordpress-event-tickets-2026-mock
 - wordpress-event-tickets/CVE-2026-3174
 

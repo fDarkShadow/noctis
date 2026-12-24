@@ -11784,6 +11784,7 @@
   "wordpress-easymeals-theme/CVE-2026-40753.yaml": "d5d90b0d77dfdb4fd2b9754a5446d8af6ea9a00a5857437da6fd2497324921ad",
   "wordpress-ebook-download/wordpress-ebook-download-filedownload-traversal.yaml": "edf417394f391dcc02c50652c89800b888e416165bce6d245f72dd942327b58d",
   "wordpress-ebook-store/CVE-2026-59529.yaml": "1b257539a57ed857aec813932e2293159e2678ae543b0eec55010084c86d8b80",
+  "wordpress-ecab-taxi-booking-manager/CVE-2025-8898.yaml": "ec3006dac905f294311514798b025c2446b8de134c327c3bdbb6b5924a064594",
   "wordpress-ecab-taxi-booking-manager/CVE-2026-27345.yaml": "c235d5b93042a5781d1c3942c2599a2fce5c1819eadbc93f6e260809c2c6e2c4",
   "wordpress-echo-rss/CVE-2025-4391.yaml": "d9b2b915cdbf6d48f83e5201dcf223bbd1b553c5698e6a252de2debe78959038",
   "wordpress-ecoblue-theme/CVE-2026-22338.yaml": "d76c4fcbff94a51f1a56ba54ffe65ec606ad8ea443ef3e4df88caf84b069b9c9",
