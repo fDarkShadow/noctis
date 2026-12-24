@@ -596,6 +596,7 @@ group "default" {
     "carello-mock",
     "cart-engine-mock",
     "cart32-mock",
+    "cartheme-lot2287-mock",
     "cartweaver-adminhelp-lfi-mock",
     "case-theme-user-mock",
     "cassandra-mock",
@@ -5720,6 +5721,7 @@ group "default" {
     "wp-baiduseo-mock",
     "wp-banners-lite-cid-xss-mock",
     "wp-bib2html-3870-mock",
+    "wp-blog-designer-pack-31082-mock",
     "wp-bradesco-5916-mock",
     "wp-bravepopup-pro-mock",
     "wp-browser-rejector-lfi-mock",
@@ -11515,6 +11517,15 @@ target "cart32-mock" {
   context    = "../docker/cart32-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cart32-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cartheme-lot2287-mock" {
+  name       = "cartheme-lot2287-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cartheme-lot2287-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cartheme-lot2287-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -57350,6 +57361,15 @@ target "wp-bib2html-3870-mock" {
   context    = "../docker/wp-bib2html-3870-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-bib2html-3870-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-blog-designer-pack-31082-mock" {
+  name       = "wp-blog-designer-pack-31082-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-blog-designer-pack-31082-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-blog-designer-pack-31082-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
