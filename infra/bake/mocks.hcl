@@ -597,6 +597,7 @@ group "default" {
     "capella-mock",
     "capgo-mock",
     "capgo-rescind-mock",
+    "capturly-gracemag-mock",
     "care-everywhere-gateway-mock",
     "career-section-6271-mock",
     "carel-pcoweb-http-user-mock",
@@ -4822,6 +4823,7 @@ group "default" {
     "tikiwiki-4602-mock",
     "tikiwiki-flv-stream-mock",
     "timelive-filedownload-mock",
+    "timetics-wp-mock",
     "timthumb-mock",
     "tinacms-mock",
     "tine-jama-xss-mock",
@@ -6166,6 +6168,7 @@ group "default" {
     "yawcam-mock",
     "yaws-4181-mock",
     "yaws-4495-mock",
+    "yaypricing-wpvc-polopag-mock",
     "yealink-ip-phone-detect-mock",
     "yealink-mock",
     "yealink-servlet-login-mock",
@@ -11609,6 +11612,15 @@ target "capgo-rescind-mock" {
   context    = "../docker/capgo-rescind-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/capgo-rescind-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "capturly-gracemag-mock" {
+  name       = "capturly-gracemag-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/capturly-gracemag-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/capturly-gracemag-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -49372,6 +49384,15 @@ target "timelive-filedownload-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "timetics-wp-mock" {
+  name       = "timetics-wp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/timetics-wp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/timetics-wp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "timthumb-mock" {
   name       = "timthumb-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -61443,6 +61464,15 @@ target "yaws-4495-mock" {
   context    = "../docker/yaws-4495-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/yaws-4495-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "yaypricing-wpvc-polopag-mock" {
+  name       = "yaypricing-wpvc-polopag-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/yaypricing-wpvc-polopag-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/yaypricing-wpvc-polopag-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
