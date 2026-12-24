@@ -17481,6 +17481,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - ollama-mcp-server/CVE-2025-15063
 
 ## ollama-mock
+- ollama/CVE-2025-63389
 - ollama/CVE-2026-103663
 - ollama/CVE-2026-5757
 
@@ -17533,6 +17534,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## online-grades-mock
 - online-grades/CVE-2009-2037
+
+## onlyoffice-wp-mock
+- wordpress-onlyoffice/CVE-2025-6380
 
 ## op5-monitor-mock
 - op5-monitor/op5-monitor-license-welcome-rce
@@ -19161,6 +19165,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## pmwiki-mock
 - pmwiki/CVE-2011-4453
+
+## pocketvj-mock
+- pocketvj/CVE-2025-63334
 
 ## podcast-generator-xss-mock
 - podcast-generator/podcast-generator-themes-xss
@@ -22461,6 +22468,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## unitrends-bpserverd-mock
 - unitrends/CVE-2017-12477
+
+## university-bbs-mock
+- university-bbs/CVE-2025-63807
 
 ## unla-mock
 - unla/CVE-2026-108865

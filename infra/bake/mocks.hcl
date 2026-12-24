@@ -3205,6 +3205,7 @@ group "default" {
     "oneorzero-mock",
     "oneuptime-mock",
     "online-grades-mock",
+    "onlyoffice-wp-mock",
     "op5-monitor-mock",
     "opac-kpwinsql-detect-mock",
     "opac-kpwinsql-zaznam-mock",
@@ -3726,6 +3727,7 @@ group "default" {
     "plume-cms-mock",
     "pmwiki-4748-mock",
     "pmwiki-mock",
+    "pocketvj-mock",
     "podcast-generator-xss-mock",
     "podlove-13001-mock",
     "policyd-weight-detect-mock",
@@ -4748,6 +4750,7 @@ group "default" {
     "unifi-mock",
     "uniform-server-2113-mock",
     "unitrends-bpserverd-mock",
+    "university-bbs-mock",
     "unla-mock",
     "unraid-detect-mock",
     "unraid-mock",
@@ -34469,6 +34472,15 @@ target "online-grades-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "onlyoffice-wp-mock" {
+  name       = "onlyoffice-wp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/onlyoffice-wp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/onlyoffice-wp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "op5-monitor-mock" {
   name       = "op5-monitor-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -39138,6 +39150,15 @@ target "pmwiki-mock" {
   context    = "../docker/pmwiki-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/pmwiki-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "pocketvj-mock" {
+  name       = "pocketvj-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pocketvj-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pocketvj-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -48252,6 +48273,15 @@ target "unitrends-bpserverd-mock" {
   context    = "../docker/unitrends-bpserverd-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/unitrends-bpserverd-mock:${variant}"]
+}
+
+target "university-bbs-mock" {
+  name       = "university-bbs-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/university-bbs-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/university-bbs-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "unla-mock" {
