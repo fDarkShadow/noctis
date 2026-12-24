@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # .NET Remoting over TCP on 6031. ONBASE_MODE: vuln (TimerServer registered and deserializing), patched
-# (no TimerServer endpoint), echo (every endpoint answers the same remoting error).
+# (no TimerServer endpoint), echo (custom errors:
+# every endpoint answers the same remoting error).
 import os
 import socketserver
 import struct
