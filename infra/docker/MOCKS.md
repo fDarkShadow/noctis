@@ -24883,6 +24883,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-cloudsafe365-mock
 - wordpress/wordpress-cloudsafe365-file-disclosure
 
+## wordpress-codiqa-consultaid-patiotime-tuturn-mock
+- wordpress-codiqa/CVE-2025-64233
+- wordpress-consultaid/CVE-2025-67617
+- wordpress-patiotime/CVE-2025-67995
+- wordpress-tuturn/CVE-2025-64236
+
 ## wordpress-community-events-12646-mock
 - wordpress-community-events/CVE-2025-12646
 
@@ -25348,6 +25354,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-newsletter-subscription-xss-mock
 - wordpress/wordpress-newsletter-subscription-xss
+
+## wordpress-newsletters-consent-mock
+- wordpress-newsletters-lite/CVE-2025-67911
 
 ## wordpress-nmedia-uploader-53132-mock
 - wordpress/nmedia-uploader-upload-version

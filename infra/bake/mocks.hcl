@@ -5409,6 +5409,7 @@ group "default" {
     "wordpress-clockstone-upload-mock",
     "wordpress-cloudflare-image-resizing-mock",
     "wordpress-cloudsafe365-mock",
+    "wordpress-codiqa-consultaid-patiotime-tuturn-mock",
     "wordpress-community-events-12646-mock",
     "wordpress-contact-form-by-supsystic-mock",
     "wordpress-copypress-rest-api-mock",
@@ -5523,6 +5524,7 @@ group "default" {
     "wordpress-music-store-welcart-mock",
     "wordpress-my-auctions-12850-mock",
     "wordpress-newsletter-subscription-xss-mock",
+    "wordpress-newsletters-consent-mock",
     "wordpress-nmedia-uploader-53132-mock",
     "wordpress-nospampti-mock",
     "wordpress-notification-master-mock",
@@ -54489,6 +54491,15 @@ target "wordpress-cloudsafe365-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-codiqa-consultaid-patiotime-tuturn-mock" {
+  name       = "wordpress-codiqa-consultaid-patiotime-tuturn-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-codiqa-consultaid-patiotime-tuturn-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-codiqa-consultaid-patiotime-tuturn-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-community-events-12646-mock" {
   name       = "wordpress-community-events-12646-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -55512,6 +55523,15 @@ target "wordpress-newsletter-subscription-xss-mock" {
   context    = "../docker/wordpress-newsletter-subscription-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-newsletter-subscription-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-newsletters-consent-mock" {
+  name       = "wordpress-newsletters-consent-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-newsletters-consent-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-newsletters-consent-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
