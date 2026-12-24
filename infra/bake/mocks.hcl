@@ -3936,6 +3936,7 @@ group "default" {
     "restaurant-seafile-2026-mock",
     "restrict-content-mock",
     "reviewpost-mock",
+    "revpi-webstatus-41646-mock",
     "revsense-mock",
     "rexec-service-detect-mock",
     "rezervi-mock",
@@ -4473,6 +4474,7 @@ group "default" {
     "tbea-tlogger-ssh-mock",
     "tbk-dvr-mock",
     "tcexam-mock",
+    "tcman-gim-40664-mock",
     "tcman-gim-mock",
     "tcpbx-detect-mock",
     "tcpbx-lang-mock",
@@ -5414,6 +5416,7 @@ group "default" {
     "wp-flexolio-thumb-xss-mock",
     "wp-forms-connector-mock",
     "wp-forum-server-1047-mock",
+    "wp-frontend-dashboard-4104-mock",
     "wp-frontend-dashboard-mock",
     "wp-fsml-lfi-mock",
     "wp-gametabs-4531-mock",
@@ -40956,6 +40959,15 @@ target "reviewpost-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "revpi-webstatus-41646-mock" {
+  name       = "revpi-webstatus-41646-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/revpi-webstatus-41646-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/revpi-webstatus-41646-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "revsense-mock" {
   name       = "revsense-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -45741,6 +45753,15 @@ target "tcexam-mock" {
   context    = "../docker/tcexam-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/tcexam-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "tcman-gim-40664-mock" {
+  name       = "tcman-gim-40664-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tcman-gim-40664-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tcman-gim-40664-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -54190,6 +54211,15 @@ target "wp-forum-server-1047-mock" {
   context    = "../docker/wp-forum-server-1047-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-forum-server-1047-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-frontend-dashboard-4104-mock" {
+  name       = "wp-frontend-dashboard-4104-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-frontend-dashboard-4104-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-frontend-dashboard-4104-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

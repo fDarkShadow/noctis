@@ -19801,6 +19801,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## reviewpost-mock
 - reviewpost/CVE-2004-2175
 
+## revpi-webstatus-41646-mock
+- revpi-webstatus/CVE-2025-41646
+
 ## revsense-mock
 - revsense/CVE-2008-6385
 
@@ -21560,6 +21563,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## tcexam-mock
 - tcexam/CVE-2010-2153
+
+## tcman-gim-40664-mock
+- tcman-gim/CVE-2025-40664
 
 ## tcman-gim-mock
 - tcman-gim/CVE-2025-40620
@@ -24748,6 +24754,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-forum-server-1047-mock
 - wp-forum-server/CVE-2011-1047
+
+## wp-frontend-dashboard-4104-mock
+- wordpress-frontend-dashboard/CVE-2025-4104
 
 ## wp-frontend-dashboard-mock
 - wordpress-frontend-dashboard/CVE-2026-103693
