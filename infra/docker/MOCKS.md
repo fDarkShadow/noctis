@@ -5033,6 +5033,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## family-connections-mock
 - family-connections/CVE-2011-5130
 
+## fanvil-x210-mock
+- fanvil/CVE-2025-64055
+
 ## faqmanager-mock
 - faqmanager/CVE-2002-2033
 
@@ -15066,6 +15069,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## milesight-mock
 - milesight/CVE-2016-2359
 
+## millensys-vision-tools-mock
+- millensys-vision-tools-workspace/CVE-2025-63958
+
 ## milvus-mock
 - milvus/CVE-2026-26190
 
@@ -20939,6 +20945,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - snapstream-pvs/CVE-2001-1108
 
 ## sneeit-framework-mock
+- wordpress-sneeit-framework/CVE-2025-6389
 - wordpress-sneeit-framework/CVE-2026-106125
 
 ## snif-path-xss-mock
@@ -24497,6 +24504,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-spider-calendar-xss-mock
 - wordpress-spider-calendar/wordpress-spider-calendar-date-xss
+
+## wordpress-spirit-wcdp-mock
+- wordpress-spirit-framework/CVE-2025-6388
+- wordpress-wc-designer-pro/CVE-2025-6439
 
 ## wordpress-ss-downloads-emailform-xss-mock
 - wordpress/wordpress-ss-downloads-emailform-xss
