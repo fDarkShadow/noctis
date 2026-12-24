@@ -3,7 +3,8 @@
 
 WPL_PRODUCT: urna | cozystay | patiotime | photography | docket
 WPL_MODE:    vuln | patched
-WPL_VARIANT: "" | other (same path, another product)
+WPL_VARIANT: "" | other (same path, another product) |
+             foundry (The Theme Foundry's own "Photography" theme)
 WPL_PREFIX:  WordPress sub-directory, e.g. /blog
 """
 import os
@@ -34,6 +35,8 @@ if PRODUCT == "docket":
 else:
     PATH = "/wp-content/themes/%s/style.css" % PRODUCT
     AUTHOR = "Thembay" if PRODUCT == "urna" and VARIANT != "other" else "Example"
+    if VARIANT == "foundry":
+        AUTHOR, VERSION = "The Theme Foundry", "1.2"
     BODY = "/*\nTheme Name: %s\nAuthor: %s\nVersion: %s\n*/\n" % (NAME, AUTHOR, VERSION)
 
 
