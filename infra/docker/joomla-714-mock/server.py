@@ -44,6 +44,7 @@ class Handler(BaseHTTPRequestHandler):
         if MODE == "reflect":
             return self._send(500, "<p>Database error near " + escape(self.path) + " " + escape(str(params)) + "</p>")
         if MOCK == "focalpoint" and url.path == "/administrator/components/com_focalpoint/focalpoint.xml":
+            # 1.2.4 is only outside the advisory range: the public 1.2.4 to 1.2.7 packages keep the query.
             return self._send(200, MANIFEST % ("1.2.3" if VULN else "1.2.4"), "application/xml")
         required, name = ROUTES[MOCK]
         if url.path != "/index.php" or any(params.get(k) != v for k, v in required.items()) or name not in params:
