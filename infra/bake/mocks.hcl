@@ -495,6 +495,7 @@ group "default" {
     "bonza-digital-cart-xss-mock",
     "booked-scheduler-from-xss-mock",
     "booking-2026-lot345-mock",
+    "booklore-media-mock",
     "bookreview-mock",
     "boonex-dolphin-detect-mock",
     "botsharp-mock",
@@ -1213,6 +1214,7 @@ group "default" {
     "dongsheng-logistics-mock",
     "dorg-detect-mock",
     "dorg-results-mock",
+    "dormakaba-trace-mock",
     "dotclear-3781-mock",
     "dotclear-mock",
     "dotcms-3484-mock",
@@ -1525,6 +1527,7 @@ group "default" {
     "forgerock-openam-mock",
     "fork-cms-1207-mock",
     "formie-mock",
+    "formio-path-case-mock",
     "formmail-mock",
     "formychat-mock",
     "forticlientems-21643-mock",
@@ -2342,6 +2345,7 @@ group "default" {
     "kaltura-mwembed-mock",
     "kan-mock",
     "kanboard-default-credentials-mock",
+    "karmada-dashboard-mock",
     "kaseya-install-page-mock",
     "kaseya-vsa-2863-mock",
     "kavita-mock",
@@ -4714,6 +4718,7 @@ group "default" {
     "tplink-td-w8951nd-mock",
     "trac-mock",
     "trac-tracd-mock",
+    "traccar-override-mock",
     "traefik-119572-mock",
     "traffic-analyzer-3526-mock",
     "trane-tracer-0870-mock",
@@ -10320,6 +10325,15 @@ target "booking-2026-lot345-mock" {
   context    = "../docker/booking-2026-lot345-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/booking-2026-lot345-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "booklore-media-mock" {
+  name       = "booklore-media-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/booklore-media-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/booklore-media-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -16749,6 +16763,15 @@ target "dorg-results-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "dormakaba-trace-mock" {
+  name       = "dormakaba-trace-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dormakaba-trace-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dormakaba-trace-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "dotclear-3781-mock" {
   name       = "dotclear-3781-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -19535,6 +19558,15 @@ target "formie-mock" {
   context    = "../docker/formie-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/formie-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "formio-path-case-mock" {
+  name       = "formio-path-case-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/formio-path-case-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/formio-path-case-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -26838,6 +26870,15 @@ target "kanboard-default-credentials-mock" {
   context    = "../docker/kanboard-default-credentials-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/kanboard-default-credentials-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "karmada-dashboard-mock" {
+  name       = "karmada-dashboard-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/karmada-dashboard-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/karmada-dashboard-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -48024,6 +48065,15 @@ target "trac-tracd-mock" {
   context    = "../docker/trac-tracd-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/trac-tracd-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "traccar-override-mock" {
+  name       = "traccar-override-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/traccar-override-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/traccar-override-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
