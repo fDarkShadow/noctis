@@ -15,7 +15,7 @@ from urllib.parse import parse_qs, urlsplit
 from mocklib import serve
 
 MODE = os.environ.get("BCN_MODE", "patched")
-VERSION = "4.0.4" if MODE in ("patched", "slow") else "4.0.3"
+VERSION = "4.0.4" if MODE == "patched" else "4.0.3"
 
 
 class Server(ThreadingMixIn, HTTPServer):

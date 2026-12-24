@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""History Log by click5 + WP Mail Log mock. nomail: WP Mail Log absent (404). slow: patched, every route answer takes 4 s. The sleep only runs when id is larger than a TEXT column, as the feed must send it to leave no log line.
+"""History Log by click5 + WP Mail Log mock. nomail: WP Mail Log absent (404). slow: affected version whose route does not run the sleep, every answer takes 4 s (the delay judge must refuse it). The sleep only runs when id is larger than a TEXT column, as the feed must send it to leave no log line.
 
 HLC_MODE: vuln, patched (version 1.0.14, the injection is refused), blocked (vulnerable version, the
 injectable route answers 403: version branch only), absent (plugin not installed).
@@ -15,7 +15,7 @@ from urllib.parse import parse_qs, urlsplit
 from mocklib import serve
 
 MODE = os.environ.get("HLC_MODE", "patched")
-VERSION = "1.0.14" if MODE in ("patched", "slow") else "1.0.13"
+VERSION = "1.0.14" if MODE == "patched" else "1.0.13"
 
 
 class Server(ThreadingMixIn, HTTPServer):

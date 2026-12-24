@@ -15,7 +15,7 @@ from urllib.parse import parse_qs, urlsplit
 from mocklib import serve
 
 MODE = os.environ.get("GFSM_MODE", "patched")
-VERSION = "2.0.4" if MODE in ("patched", "slow") else "2.0"
+VERSION = "2.0.4" if MODE == "patched" else "2.0"
 
 
 class Server(ThreadingMixIn, HTTPServer):
@@ -50,7 +50,7 @@ class Handler(BaseHTTPRequestHandler):
                 if MODE == "blocked":
                     return self._send(403, "Forbidden", "text/html")
                 return self._send(200, "Permission denied", "text/html")
-            m = re.match(r"0 UNION SELECT IF\((\d+)\*(\d+)=(\d+),CHAR\(97\),SPACE\(0\)\),CHAR\(110\)$", form.get("myID", [""])[0])
+            m = re.match(r"0 AND 1=0 UNION SELECT IF\((\d+)\*(\d+)=(\d+),CHAR\(97\),SPACE\(0\)\),CHAR\(110\)$", form.get("myID", [""])[0])
             ok = bool(m) and int(m.group(1)) * int(m.group(2)) == int(m.group(3))
             return self._send(200, "" if ok else "4", "text/html")
         return self._send(404, "Not found", "text/plain")
