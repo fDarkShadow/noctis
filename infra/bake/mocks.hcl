@@ -595,6 +595,7 @@ group "default" {
     "cambium-cnpilot-detect-mock",
     "cambium-nss-sensitive-files-disclosure-mock",
     "campaign-enterprise-mock",
+    "campress-mock",
     "campsite-mock",
     "camunda-setup-mock",
     "candid-mock",
@@ -1057,6 +1058,7 @@ group "default" {
     "datalore-mock",
     "datatrack-mock",
     "datum-psm-mock",
+    "db-gpt-10902-mock",
     "db-gpt-73034-mock",
     "db-mozart-files-mock",
     "db-mozart-mock",
@@ -1854,6 +1856,7 @@ group "default" {
     "gw-security-camera-default-mock",
     "gwpmergetags-49271-mock",
     "gym-management-mock",
+    "h2o-3-mock",
     "h2ogpt-mock",
     "h5ap-stream-mock",
     "ha-bridge-detect-mock",
@@ -2196,6 +2199,7 @@ group "default" {
     "ipmi-v15-mock",
     "ipmux-2l-telnet-mock",
     "ipp-detect-mock",
+    "iptanus-11613-mock",
     "iq-invision-oidtable-mock",
     "irc-server-detect-mock",
     "irc-starttls-detect-mock",
@@ -11660,6 +11664,15 @@ target "campaign-enterprise-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "campress-mock" {
+  name       = "campress-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/campress-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/campress-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "campsite-mock" {
   name       = "campsite-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -15792,6 +15805,15 @@ target "datum-psm-mock" {
   context    = "../docker/datum-psm-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/datum-psm-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "db-gpt-10902-mock" {
+  name       = "db-gpt-10902-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/db-gpt-10902-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/db-gpt-10902-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -22924,6 +22946,15 @@ target "gym-management-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "h2o-3-mock" {
+  name       = "h2o-3-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/h2o-3-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/h2o-3-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "h2ogpt-mock" {
   name       = "h2ogpt-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -25977,6 +26008,15 @@ target "ipp-detect-mock" {
   context    = "../docker/ipp-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ipp-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "iptanus-11613-mock" {
+  name       = "iptanus-11613-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/iptanus-11613-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/iptanus-11613-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
