@@ -7,7 +7,7 @@ from mocklib import serve
 
 MODE = os.environ.get("HJT_MODE", "patched")
 METHOD = os.environ.get("HJT_METHOD", "GET")
-PASSWD = "root:x:0:0:root:/root:/bin/bash\n"
+VERSION = "Linux version 3.10.0-1160.el7.x86_64 (mockbuild@kbuilder) (gcc version 4.8.5) #1 SMP\n"
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -23,9 +23,9 @@ class Handler(BaseHTTPRequestHandler):
 
     def download(self, params):
         if MODE == "catchall":
-            return self._send(200, PASSWD, "application/octet-stream")
-        if MODE in ("vuln", "other") and self.command == METHOD and params.get("fullPath", [""])[0] == "/etc/passwd":
-            return self._send(200, PASSWD, "application/octet-stream")
+            return self._send(200, VERSION, "application/octet-stream")
+        if MODE in ("vuln", "other") and self.command == METHOD and params.get("fullPath", [""])[0] == "/proc/version":
+            return self._send(200, VERSION, "application/octet-stream")
         self._send(302 if MODE == "patched" else 404, "")
 
     def do_GET(self):
