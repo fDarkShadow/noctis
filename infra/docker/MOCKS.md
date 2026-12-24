@@ -8070,6 +8070,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-echo-rss/CVE-2025-4391
 - wordpress-echo-theme/CVE-2025-53432
 - wordpress-education-theme/CVE-2026-66483
+- wordpress-ele-blog/CVE-2025-69374
 - wordpress-electio-core/CVE-2025-69306
 - wordpress-elementra-theme/CVE-2026-39529
 - wordpress-emallshop-theme/CVE-2026-39443
@@ -8091,6 +8092,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-food-drop-theme/CVE-2025-69125
 - wordpress-form-block/CVE-2025-54693
 - wordpress-front-end-only-users/CVE-2025-2005
+- wordpress-gable-theme/CVE-2025-69395
 - wordpress-gat-theme/CVE-2025-69145
 - wordpress-geodirectory/CVE-2026-84813
 - wordpress-gf-freshdesk/CVE-2025-60089
@@ -8167,6 +8169,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-puca-theme/CVE-2025-30992
 - wordpress-putter-theme/CVE-2025-69147
 - wordpress-quirky-theme/CVE-2026-54857
+- wordpress-racquet-theme/CVE-2025-69369
 - wordpress-rccp-free/CVE-2025-7955
 - wordpress-real-spaces-theme/CVE-2025-6758
 - wordpress-realtyelite-theme/CVE-2025-52808
@@ -8189,12 +8192,14 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-simple-user-registration/CVE-2025-4334
 - wordpress-smartseo-theme/CVE-2025-49401
 - wordpress-sofass/CVE-2025-24760
+- wordpress-splendour-theme/CVE-2025-69396
 - wordpress-spreadsheet-price-changer/CVE-2025-10656
 - wordpress-spreadsheet-price-changer/CVE-2025-48123
 - wordpress-stifli-backup-tools/CVE-2026-97240
 - wordpress-storekeeper/CVE-2025-47687
 - wordpress-story-chief/CVE-2025-7441
 - wordpress-super-store-finder/CVE-2025-52720
+- wordpress-swp-portfolio/CVE-2025-69375
 - wordpress-taskbot/CVE-2026-39753
 - wordpress-tf-woo-product-grid/CVE-2025-59007
 - wordpress-the-wound/CVE-2025-2558
@@ -14206,6 +14211,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## kaseya-vsa-2863-mock
 - kaseya-vsa/CVE-2015-2863
+
+## katelyn-riode-minimog-anchor-mock
+- wordpress-anchor-smooth-scroll/CVE-2025-60072
+- wordpress-giardino-theme/CVE-2025-60067
+- wordpress-katelyn-theme/CVE-2025-60066
+- wordpress-minimog-theme/CVE-2025-60069
+- wordpress-riode-theme/CVE-2025-60071
 
 ## kavita-mock
 - kavita/CVE-2022-51024
@@ -25716,6 +25728,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-inhype-theme/CVE-2025-60199
 - wordpress-saxon-theme/CVE-2025-60198
 - wordpress-simple-contact-forms/CVE-2025-60197
+
+## wordpress-lot2339-theme-mock
+- wordpress-biagiotti-theme/CVE-2025-67938
+- wordpress-hendon-theme/CVE-2025-67937
+- wordpress-lekker-theme/CVE-2025-69034
+- wordpress-powerlift-theme/CVE-2025-67940
+- wordpress-theaisle-theme/CVE-2025-67941
 
 ## wordpress-lot342-2026-mock
 - wordpress-backup-backup/CVE-2026-39480
