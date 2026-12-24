@@ -1677,6 +1677,7 @@ group "default" {
     "hacs-mock",
     "hadoop-yarn-mock",
     "ham3d-4302-mock",
+    "hape-pkh-mock",
     "haproxy-dpapi-mock",
     "harmonic-nsg-9000-detect-mock",
     "hassan-shopping-cart-mock",
@@ -2764,6 +2765,7 @@ group "default" {
     "mooncake-106040-mock",
     "moonlit-backdoor-mock",
     "moos-mock",
+    "moosocial-store-mock",
     "moosocial-tags-view-xss-mock",
     "motion-webcontrol-xss-mock",
     "movabletype-mock",
@@ -4457,6 +4459,7 @@ group "default" {
     "ti-wishlist-sqli-mock",
     "tiandy-ipcam-mock",
     "tickets-cad-guest-tables-mock",
+    "tickets-cad-sqli-mock",
     "tiger-dms-mock",
     "tiki-type-xss-mock",
     "tikiwiki-0911-mock",
@@ -20622,6 +20625,15 @@ target "ham3d-4302-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "hape-pkh-mock" {
+  name       = "hape-pkh-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hape-pkh-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hape-pkh-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "haproxy-dpapi-mock" {
   name       = "haproxy-dpapi-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -30333,6 +30345,15 @@ target "moos-mock" {
   context    = "../docker/moos-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/moos-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "moosocial-store-mock" {
+  name       = "moosocial-store-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/moosocial-store-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/moosocial-store-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -45445,6 +45466,15 @@ target "tickets-cad-guest-tables-mock" {
   context    = "../docker/tickets-cad-guest-tables-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/tickets-cad-guest-tables-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "tickets-cad-sqli-mock" {
+  name       = "tickets-cad-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tickets-cad-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tickets-cad-sqli-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
