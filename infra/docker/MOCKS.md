@@ -1721,6 +1721,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## bgp-service-mock
 - general/bgp-service
 
+## bhabishya-ecommerce-mock
+- bhabishya-ecommerce/CVE-2025-61455
+
 ## bifrost-mock
 - bifrost/CVE-2026-86242
 
@@ -14793,6 +14796,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## media-in-spot-page-lfi-mock
 - media-in-spot/media-in-spot-page-lfi
 
+## mediacrush-mock
+- mediacrush/CVE-2025-61506
+
 ## mediahouse-statistics-server-mock
 - mediahouse-statistics-server/CVE-2000-0776
 
@@ -23368,6 +23374,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## whd-mock
 - whd/CVE-2024-28986
+
+## white-jotter-mock
+- white-jotter/CVE-2025-60803
 
 ## whizzy-cms-index-traversal-mock
 - whizzy-cms/whizzy-cms-index-traversal
