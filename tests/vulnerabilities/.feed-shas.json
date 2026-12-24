@@ -1934,7 +1934,7 @@
   "dell-powerprotect/CVE-2025-36594.yaml": "ba9fcc53de1d5dd6745dbb98d92403bef8ec47bbf9fdfe8cb524c55967814810",
   "dell-powerprotect/dell-powerprotect-dd-detect.yaml": "3bc5b73319bdcea64c0675ebcadfd5f2be54f54e58df1599ad17da71d56b650c",
   "dell-powerscale/CVE-2025-27690.yaml": "93ee8ddda14c7da9403e345509d6d78083c370abc8610b7aee440b86aeb431e7",
-  "dell-storage-manager/CVE-2025-43995.yaml": "e5eacbc635cbef0e22131ff78d697c1c5a58b1d34ad9364c39a8dbd6a3c14096",
+  "dell-storage-manager/CVE-2025-43995.yaml": "e7067e1f38a566c9a129c3954d9fce6ce11aff85d7ad7408ca397b218a3767fd",
   "dell-unity/CVE-2025-22398.yaml": "0e2be82169608cfbd421ca38cecd062449f4bbba275b0d1b5116c00e3e606485",
   "dell-unity/CVE-2025-24383.yaml": "b6164828489a4455c1bdefad99834a1f900761915967a657d55f5a8e0c424101",
   "delta-dvp12se/CVE-2026-12819.yaml": "880d1526113e81d9b3057dee482543d95f39918eda22648cf1adfe25e7d5d302",
