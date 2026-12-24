@@ -57,6 +57,8 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(500, CRITICAL)  # every admin-ajax call fails
         div_id = query.get("div_id", [""])[0].split("-")
         # 3.5.1 instantiates whatever class div_id names; 3.5.2 only its own widgets.
+        if MODE == "verbose" and len(div_id) > 1:  # PHP display_errors and html_errors on
+            return self._send(200, "<b>Fatal error</b>: Uncaught Error: Class &quot;%s&quot; not found" % div_id[1])
         if MODE != "patched" and len(div_id) > 1:
             return self._send(500, CRITICAL)
         self._send(200, "")
