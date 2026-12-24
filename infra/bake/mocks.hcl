@@ -986,6 +986,7 @@ group "default" {
     "dcshop-mock",
     "dd-wrt-info-live-mock",
     "dd-wrt-mock",
+    "dedecms-carbuyaction-mock",
     "dedecms-referer-mock",
     "deepaudit-mock",
     "deepcode-mock",
@@ -4519,6 +4520,7 @@ group "default" {
     "thin-webserver-detect-mock",
     "thingino-mock",
     "thinglinks-mock",
+    "thinkphp-20007-mock",
     "thinkphp-20062-mock",
     "thinkphp-25782-mock",
     "thirtybees-mock",
@@ -4701,6 +4703,7 @@ group "default" {
     "upb-chat-xss-mock",
     "upb-mock",
     "updraftplus-10795-mock",
+    "uploadify-cve-2011-10041-mock",
     "upnp-ssdp-detect-mock",
     "upnp-tcp-mock",
     "upsnap-mock",
@@ -14550,6 +14553,15 @@ target "dd-wrt-mock" {
   context    = "../docker/dd-wrt-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dd-wrt-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dedecms-carbuyaction-mock" {
+  name       = "dedecms-carbuyaction-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dedecms-carbuyaction-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dedecms-carbuyaction-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -46113,6 +46125,15 @@ target "thinglinks-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "thinkphp-20007-mock" {
+  name       = "thinkphp-20007-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/thinkphp-20007-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/thinkphp-20007-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "thinkphp-20062-mock" {
   name       = "thinkphp-20062-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -47743,6 +47764,15 @@ target "updraftplus-10795-mock" {
   context    = "../docker/updraftplus-10795-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/updraftplus-10795-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "uploadify-cve-2011-10041-mock" {
+  name       = "uploadify-cve-2011-10041-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/uploadify-cve-2011-10041-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/uploadify-cve-2011-10041-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
