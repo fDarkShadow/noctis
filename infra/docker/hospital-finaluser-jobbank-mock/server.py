@@ -4,6 +4,7 @@
 E2395_PRODUCT: hospital-doctor-directory | final-user | fitness-trainer | jobbank | listihub
 E2395_MODE:    vuln (last affected version) | patched (first version above the affected range)
 E2395_VARIANT: "" | other (same path, another product)
+E2395_BOM:     "1" makes the file start with a UTF-8 byte order mark
 E2395_PREFIX:  WordPress sub-directory, e.g. /wordpress
 """
 import os
@@ -30,6 +31,9 @@ if THEME:
     BODY = "/*\n  Theme Name: %s\n  Version: %s\n*/\n" % (NAME, VERSION)
 else:
     BODY = "=== %s ===\nRequires at least: 5.0\nStable tag: %s\n" % (NAME, VERSION)
+
+if os.environ.get("E2395_BOM") == "1":
+    BODY = "\ufeff" + BODY
 
 
 class Handler(BaseHTTPRequestHandler):
