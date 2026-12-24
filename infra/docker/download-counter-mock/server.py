@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Download Counter mock. DC_MODE: vuln (1.4), patched (1.4.1), other (another plugin), catchall (the readme of
-another plugin and the same page for every other request). DC_MODE_VERSION overrides the announced version."""
+another plugin). DC_MODE_VERSION overrides the announced version."""
 import os
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Premmerce mock. PM_MODE: vuln (1.3.19), patched (1.3.20), other (another plugin), catchall (the readme of
-another plugin and the same page for every other request). PM_MODE_VERSION overrides the announced version."""
+another plugin). PM_MODE_VERSION overrides the announced version."""
 import os
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 

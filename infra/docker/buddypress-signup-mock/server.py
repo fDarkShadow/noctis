@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """BuddyPress mock. BPS_MODE: vuln (14.3.4), patched (14.4.0), other (another plugin), catchall (the readme of
-another plugin and the same page for every other request). BPS_MODE_VERSION overrides the announced version."""
+another plugin). BPS_MODE_VERSION overrides the announced version."""
 import os
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 

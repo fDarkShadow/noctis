@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """AnyComment mock. AC_MODE: vuln (0.3.6), patched (0.3.7), other (another plugin), catchall (the readme of
-another plugin and the same page for every other request). AC_MODE_VERSION overrides the announced version."""
+another plugin). AC_MODE_VERSION overrides the announced version."""
 import os
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
