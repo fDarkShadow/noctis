@@ -12836,6 +12836,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## jag-mock
 - jag/CVE-2010-0665
 
+## jalios-jplatform-mock
+- jalios-jplatform/CVE-2025-0942
+
 ## jamon-6235-mock
 - jamon/CVE-2013-6235
 
@@ -22944,6 +22947,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## vmware-authd-detect-mock
 - vmware/vmware-authd-detect
 
+## vmware-avi-mock
+- vmware-avi/CVE-2025-22217
+
 ## vmware-nsx-default-credentials-mock
 - vmware-nsx/vmware-nsx-default-credentials
 
@@ -24185,6 +24191,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-dirtrav-mock
 - wordpress/CVE-2007-6369
 
+## wordpress-document-embedder-mock
+- wordpress-document-embedder/CVE-2025-12384
+
 ## wordpress-duoshuo-mock
 - wordpress-duoshuo/CVE-2026-14482
 
@@ -24528,6 +24537,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-opal-estate-pro-mock
 - wordpress-opal-estate-pro/CVE-2025-6934
 
+## wordpress-orderconvo-mock
+- wordpress-orderconvo/CVE-2025-10162
+
 ## wordpress-paymob-sqli-mock
 - wordpress-paymob-for-woocommerce/CVE-2026-15205
 
@@ -24699,6 +24711,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-spirit-wcdp-mock
 - wordpress-spirit-framework/CVE-2025-6388
+- wordpress-wc-designer-pro/CVE-2025-10897
 - wordpress-wc-designer-pro/CVE-2025-6439
 
 ## wordpress-ss-downloads-emailform-xss-mock
