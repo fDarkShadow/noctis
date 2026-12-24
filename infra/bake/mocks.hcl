@@ -580,6 +580,7 @@ group "default" {
     "cctiddly-mock",
     "cdp-storage-lot573-mock",
     "celerbb-mock",
+    "centreon-awie-15026-mock",
     "centreon-awie-15029-mock",
     "centreon-awie-mock",
     "centreon-login-injection-mock",
@@ -10916,6 +10917,15 @@ target "celerbb-mock" {
   context    = "../docker/celerbb-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/celerbb-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "centreon-awie-15026-mock" {
+  name       = "centreon-awie-15026-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/centreon-awie-15026-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/centreon-awie-15026-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
