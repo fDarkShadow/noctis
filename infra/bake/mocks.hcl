@@ -184,6 +184,7 @@ group "default" {
     "an-image-gallery-mock",
     "anaconda-mock",
     "analogx-simpleserver-mock",
+    "ancora-lfi-themes-mock",
     "andromeda-xss-mock",
     "anima-gallery-mock",
     "annuaire-0899-mock",
@@ -7836,6 +7837,15 @@ target "analogx-simpleserver-mock" {
   context    = "../docker/analogx-simpleserver-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/analogx-simpleserver-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ancora-lfi-themes-mock" {
+  name       = "ancora-lfi-themes-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ancora-lfi-themes-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ancora-lfi-themes-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
