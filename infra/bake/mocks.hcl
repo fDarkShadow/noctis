@@ -27,6 +27,7 @@ group "default" {
     "aastra-opencom-detect-mock",
     "aastra-telnet-mock",
     "ab-ethernet-csp-mock",
+    "abandoned-contact-form-7-mock",
     "abantecart-limit-xss-mock",
     "abtp-portal-mock",
     "acastellon-auth-mock",
@@ -111,6 +112,7 @@ group "default" {
     "agora-project-fileread-mock",
     "agora-project-mock",
     "ai-goofish-monitor-mock",
+    "ai-image-alt-text-mock",
     "aihs-mock",
     "aio-sandbox-mock",
     "aiocp-mock",
@@ -1813,6 +1815,7 @@ group "default" {
     "hadoop-yarn-mock",
     "ham3d-4302-mock",
     "hape-pkh-mock",
+    "happy-helpdesk-67977-mock",
     "haproxy-dpapi-mock",
     "harmonic-nsg-9000-detect-mock",
     "hassan-shopping-cart-mock",
@@ -4868,6 +4871,7 @@ group "default" {
     "truebooker-61950-mock",
     "trust-payments-28942-mock",
     "trustport-webfilter-mock",
+    "trusty-whistleblowing-mock",
     "tt-web-site-manager-mock",
     "tts-be-mock",
     "tugtainer-agent-mock",
@@ -4950,6 +4954,7 @@ group "default" {
     "usc-e-shop-27539-mock",
     "user-registration-1779-mock",
     "user-registration-2563-mock",
+    "user-registration-67956-mock",
     "userpro-mock",
     "usvn-4719-mock",
     "uz801-mock",
@@ -6372,6 +6377,15 @@ target "ab-ethernet-csp-mock" {
   tags       = ["noctis/ab-ethernet-csp-mock:${variant}"]
 }
 
+target "abandoned-contact-form-7-mock" {
+  name       = "abandoned-contact-form-7-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/abandoned-contact-form-7-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/abandoned-contact-form-7-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "abantecart-limit-xss-mock" {
   name       = "abantecart-limit-xss-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -7120,6 +7134,15 @@ target "ai-goofish-monitor-mock" {
   context    = "../docker/ai-goofish-monitor-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ai-goofish-monitor-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ai-image-alt-text-mock" {
+  name       = "ai-image-alt-text-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ai-image-alt-text-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ai-image-alt-text-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -22347,6 +22370,15 @@ target "hape-pkh-mock" {
   context    = "../docker/hape-pkh-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/hape-pkh-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "happy-helpdesk-67977-mock" {
+  name       = "happy-helpdesk-67977-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/happy-helpdesk-67977-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/happy-helpdesk-67977-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -49647,6 +49679,15 @@ target "trustport-webfilter-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "trusty-whistleblowing-mock" {
+  name       = "trusty-whistleblowing-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/trusty-whistleblowing-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/trusty-whistleblowing-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "tt-web-site-manager-mock" {
   name       = "tt-web-site-manager-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -50380,6 +50421,15 @@ target "user-registration-2563-mock" {
   context    = "../docker/user-registration-2563-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/user-registration-2563-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "user-registration-67956-mock" {
+  name       = "user-registration-67956-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/user-registration-67956-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/user-registration-67956-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
