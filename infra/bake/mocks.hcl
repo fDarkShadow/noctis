@@ -2911,6 +2911,7 @@ group "default" {
     "minibb-mock",
     "minicms-update-mock",
     "minio-mock",
+    "miniorange-47670-mock",
     "miniorange-78074-mock",
     "minishare-mock",
     "miniweb-mock",
@@ -32183,6 +32184,15 @@ target "minio-mock" {
   context    = "../docker/minio-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/minio-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "miniorange-47670-mock" {
+  name       = "miniorange-47670-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/miniorange-47670-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/miniorange-47670-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
