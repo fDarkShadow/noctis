@@ -437,6 +437,7 @@ group "default" {
     "bisheng-mock",
     "bisonftp-mock",
     "bitdefender-mock",
+    "bitnami-secrets-mock",
     "bitweaver-5086-mock",
     "bitweaver-5192-mock",
     "bitweaver-mock",
@@ -1163,6 +1164,7 @@ group "default" {
     "dolphin-viewfriends-xss-mock",
     "domain-for-sale-mock",
     "domoticz-mock",
+    "dongsheng-logistics-mock",
     "dorg-detect-mock",
     "dorg-results-mock",
     "dotclear-3781-mock",
@@ -2391,6 +2393,7 @@ group "default" {
     "liferay-mock",
     "liferay-upload-progress-xss-mock",
     "light-4j-113682-mock",
+    "lighthouse-studio-mock",
     "lightllm-103040-mock",
     "lightllm-embed-cache-mock",
     "lightllm-mock",
@@ -2621,6 +2624,7 @@ group "default" {
     "maxun-mock",
     "maygion-ipcamera-mock",
     "maygion-mock",
+    "mb-gateway-mock",
     "mcafee-epo-console-mock",
     "mcafee-intrushield-console-mock",
     "mcafee-mycio-detect-mock",
@@ -9600,6 +9604,15 @@ target "bitdefender-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "bitnami-secrets-mock" {
+  name       = "bitnami-secrets-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/bitnami-secrets-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/bitnami-secrets-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "bitweaver-5086-mock" {
   name       = "bitweaver-5086-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -16095,6 +16108,15 @@ target "domoticz-mock" {
   context    = "../docker/domoticz-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/domoticz-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dongsheng-logistics-mock" {
+  name       = "dongsheng-logistics-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dongsheng-logistics-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dongsheng-logistics-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -27067,6 +27089,15 @@ target "light-4j-113682-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "lighthouse-studio-mock" {
+  name       = "lighthouse-studio-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lighthouse-studio-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lighthouse-studio-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "lightllm-103040-mock" {
   name       = "lightllm-103040-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -29126,6 +29157,15 @@ target "maygion-mock" {
   context    = "../docker/maygion-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/maygion-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mb-gateway-mock" {
+  name       = "mb-gateway-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mb-gateway-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mb-gateway-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

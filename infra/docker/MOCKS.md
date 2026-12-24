@@ -1747,6 +1747,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## bitdefender-mock
 - bitdefender/CVE-2014-5350
 
+## bitnami-secrets-mock
+- bitnami/CVE-2025-41240
+
 ## bitweaver-5086-mock
 - bitweaver/CVE-2010-5086
 
@@ -4210,6 +4213,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## domoticz-mock
 - domoticz/no-password
+
+## dongsheng-logistics-mock
+- dongsheng-logistics/CVE-2025-34163
 
 ## dorg-detect-mock
 - dorg/dorg-detect
@@ -13686,6 +13692,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## light-4j-113682-mock
 - light-4j/CVE-2026-113682
 
+## lighthouse-studio-mock
+- lighthouse-studio/CVE-2025-34300
+
 ## lightllm-103040-mock
 - lightllm/CVE-2026-103040
 
@@ -14515,6 +14524,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## maygion-mock
 - maygion/CVE-2013-1604
+
+## mb-gateway-mock
+- automationdirect-mb-gateway/CVE-2025-36535
 
 ## mcafee-epo-console-mock
 - mcafee-epo/epo-console-detect
