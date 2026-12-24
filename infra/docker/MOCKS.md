@@ -17,6 +17,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## 12planet-chat-0678-mock
 - 12planet-chat/CVE-2004-0678
 
+## 2clickportal-mock
+- 2clickportal/CVE-2025-4568
+
 ## 3com-nbx-1977-mock
 - 3com-nbx/CVE-2004-1977
 
@@ -4777,6 +4780,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## enswitch-mock
 - enswitch/CVE-2026-107640
+
+## entrust-ifi-mock
+- entrust-ifi/CVE-2025-34414
 
 ## eocms-index-theme-lfi-mock
 - eocms/eocms-index-theme-lfi

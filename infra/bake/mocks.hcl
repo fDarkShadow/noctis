@@ -6,6 +6,7 @@ group "default" {
     "1024cms-mock",
     "11in1-mock",
     "12planet-chat-0678-mock",
+    "2clickportal-mock",
     "3com-nbx-1977-mock",
     "3com-officeconnect-mock",
     "4images-mock",
@@ -1342,6 +1343,7 @@ group "default" {
     "enip-detect-mock",
     "enquiry-59512-mock",
     "enswitch-mock",
+    "entrust-ifi-mock",
     "eocms-index-theme-lfi-mock",
     "episodex-guestbook-mock",
     "epmd-detect-mock",
@@ -5922,6 +5924,15 @@ target "12planet-chat-0678-mock" {
   context    = "../docker/12planet-chat-0678-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/12planet-chat-0678-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "2clickportal-mock" {
+  name       = "2clickportal-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/2clickportal-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/2clickportal-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -17874,6 +17885,15 @@ target "enswitch-mock" {
   context    = "../docker/enswitch-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/enswitch-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "entrust-ifi-mock" {
+  name       = "entrust-ifi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/entrust-ifi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/entrust-ifi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
