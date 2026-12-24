@@ -13605,7 +13605,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - ipp/ipp-detect
 
 ## iptanus-11613-mock
+- wordpress-file-upload/CVE-2026-17044
 - wordpress-wp-file-upload/CVE-2024-11613
+- wordpress-wp-file-upload/CVE-2026-134173
 
 ## iq-invision-oidtable-mock
 - iq-invision/oidtable-command-injection
