@@ -3,6 +3,7 @@
 
 LOT2232_MODE: vuln | patched | noproof (affected versions, probes unanswered) |
 refused (affected Order Listener, REST API still protected) | other (other products).
+LOT2232_BASE: directory WordPress lives in ("" or "/wordpress"); nothing answers outside it.
 """
 import os
 import re
@@ -14,6 +15,7 @@ from mocklib import serve  # provided by noctis/py-mock-base
 
 MODE = os.environ.get("LOT2232_MODE", "patched")
 OLD = MODE in ("vuln", "noproof", "refused")
+BASE = os.environ.get("LOT2232_BASE", "")
 PLUGINS = "/wp-content/plugins/"
 THEME = "/wp-content/themes/lorem-ipsum-books-media-store/style.css"
 
@@ -54,8 +56,12 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         url = urlsplit(self.path)
+        if not url.path.startswith(BASE + "/"):
+            self._send(404, "Not found")
+            return
+        url = url._replace(path=url.path[len(BASE):])
         query = parse_qs(url.query)
-        if query.get("rest_route") == ["/wc/v3/settings"]:
+        if url.path == "/" and query.get("rest_route") == ["/wc/v3/settings"]:
             if MODE == "vuln":
                 self._send(200, '[{"id":"wc_admin","sub_groups":[]},{"id":"general","label":"General","sub_groups":[]}]', "application/json")
             else:
@@ -76,10 +82,12 @@ class Handler(BaseHTTPRequestHandler):
         length = int(self.headers.get("Content-Length") or 0)
         form = parse_qs(self.rfile.read(length).decode("utf-8", "replace"))
         action = form.get("action", [""])[0]
-        if self.path != "/wp-admin/admin-ajax.php" or action != "en_wd_delete_dropship" or MODE in ("patched", "other"):
+        if self.path != BASE + "/wp-admin/admin-ajax.php" or action != "en_wd_delete_dropship" or MODE in ("patched", "other"):
             self._send(400, "0")
             return
-        m = re.search(r"SLEEP\((\d+)\)", form.get("dropship_delete_id", [""])[0])
+        # only the harmless form of the probe: an id no row can have, and an empty first SELECT
+        m = re.fullmatch(r"999999999'\) AND 1=0 UNION SELECT NULL FROM \(SELECT SLEEP\((\d+)\)\)x-- -",
+                         form.get("dropship_delete_id", [""])[0])
         if MODE == "vuln" and m:
             time.sleep(min(int(m[1]), 8))
         self._send(200, '"<div class=\\"en_wd_dropship\\"></div>"', "application/json")
