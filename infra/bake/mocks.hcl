@@ -205,7 +205,9 @@ group "default" {
     "anycomment-lfi-mock",
     "anyquery-mock",
     "anyshare-mock",
+    "anythingllm-setup-mock",
     "aomei-cyber-backup-mock",
+    "ap-page-builder-mock",
     "apache-answer-2026-mock",
     "apache-archiva-mock",
     "apache-cve-2021-41773",
@@ -3039,6 +3041,7 @@ group "default" {
     "mod-rootme-mock",
     "modbus-detect-mock",
     "modern-image-gallery-app-mock",
+    "modernwms-mock",
     "modicon-m340-web-mock",
     "modula-9003-mock",
     "modx-4883-mock",
@@ -5103,6 +5106,7 @@ group "default" {
     "vanilla-forum-lfi-mock",
     "vanilla-mock",
     "vanna-mock",
+    "vanna-sqlapi-mock",
     "vanus-111999-mock",
     "vasion-print-34205-mock",
     "vasion-print-34218-mock",
@@ -6182,6 +6186,7 @@ group "default" {
     "xataface-48552-mock",
     "xataface-dataface-lfi-mock",
     "xboard-view-post-lfi-mock",
+    "xbtitfm-nfogen-mock",
     "xcart-5455-mock",
     "xceedium-xsuite-detect-mock",
     "xceedium-xsuite-mock",
@@ -8192,12 +8197,30 @@ target "anyshare-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "anythingllm-setup-mock" {
+  name       = "anythingllm-setup-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/anythingllm-setup-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/anythingllm-setup-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "aomei-cyber-backup-mock" {
   name       = "aomei-cyber-backup-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
   context    = "../docker/aomei-cyber-backup-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/aomei-cyber-backup-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ap-page-builder-mock" {
+  name       = "ap-page-builder-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ap-page-builder-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ap-page-builder-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -33544,6 +33567,15 @@ target "modern-image-gallery-app-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "modernwms-mock" {
+  name       = "modernwms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/modernwms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/modernwms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "modicon-m340-web-mock" {
   name       = "modicon-m340-web-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -51985,6 +52017,15 @@ target "vanna-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "vanna-sqlapi-mock" {
+  name       = "vanna-sqlapi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vanna-sqlapi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vanna-sqlapi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "vanus-111999-mock" {
   name       = "vanus-111999-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -61678,6 +61719,15 @@ target "xboard-view-post-lfi-mock" {
   context    = "../docker/xboard-view-post-lfi-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/xboard-view-post-lfi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "xbtitfm-nfogen-mock" {
+  name       = "xbtitfm-nfogen-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/xbtitfm-nfogen-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/xbtitfm-nfogen-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

@@ -663,8 +663,14 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## anyshare-mock
 - anyshare/CVE-2024-58403
 
+## anythingllm-setup-mock
+- anythingllm/CVE-2024-6842
+
 ## aomei-cyber-backup-mock
 - aomei-cyber-backup/CVE-2025-8611
+
+## ap-page-builder-mock
+- ap-page-builder/CVE-2024-6648
 
 ## apache-answer-2026-mock
 - apache-answer/CVE-2026-24735
@@ -16434,6 +16440,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## modern-image-gallery-app-mock
 - modern-image-gallery-app/CVE-2025-70457
 
+## modernwms-mock
+- modernwms/CVE-2024-57698
+
 ## modicon-m340-web-mock
 - schneider-modicon/modicon-m340-default-web-credentials
 
@@ -24209,6 +24218,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## vanna-mock
 - vanna/CVE-2026-65702
 
+## vanna-sqlapi-mock
+- vanna/CVE-2024-8055
+
 ## vanus-111999-mock
 - vanus/CVE-2026-111999
 
@@ -28262,6 +28274,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## xboard-view-post-lfi-mock
 - xboard/xboard-view-post-lfi
+
+## xbtitfm-nfogen-mock
+- xbtitfm/CVE-2024-58312
 
 ## xcart-5455-mock
 - x-cart/CVE-2015-5455
