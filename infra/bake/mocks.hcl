@@ -5064,6 +5064,7 @@ group "default" {
     "upb-2217-mock",
     "upb-chat-xss-mock",
     "upb-mock",
+    "upc-woomotiv-cfil-safeai-mock",
     "updraftplus-10795-mock",
     "uploadify-cve-2011-10041-mock",
     "upnp-ssdp-detect-mock",
@@ -51617,6 +51618,15 @@ target "upb-mock" {
   context    = "../docker/upb-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/upb-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "upc-woomotiv-cfil-safeai-mock" {
+  name       = "upc-woomotiv-cfil-safeai-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/upc-woomotiv-cfil-safeai-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/upc-woomotiv-cfil-safeai-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
