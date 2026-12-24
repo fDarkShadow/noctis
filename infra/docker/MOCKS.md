@@ -3690,11 +3690,18 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dell-omsa-6272-mock
 - dell-omsa/CVE-2012-6272
 
+## dell-powerprotect-36594-mock
+- dell-powerprotect/CVE-2025-36594
+
 ## dell-powerprotect-detect-mock
 - dell-powerprotect/dell-powerprotect-dd-detect
 
+## dell-storage-manager-mock
+- dell-storage-manager/CVE-2025-43995
+
 ## dell-unity-mock
 - dell-unity/CVE-2025-22398
+- dell-unity/CVE-2025-24383
 
 ## delta-dvp12se-mock
 - delta-dvp12se/CVE-2026-12819

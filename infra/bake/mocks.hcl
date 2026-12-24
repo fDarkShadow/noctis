@@ -1008,7 +1008,9 @@ group "default" {
     "dell-laser-mfp-15748-mock",
     "dell-omnm-detection-mock",
     "dell-omsa-6272-mock",
+    "dell-powerprotect-36594-mock",
     "dell-powerprotect-detect-mock",
+    "dell-storage-manager-mock",
     "dell-unity-mock",
     "delta-dvp12se-mock",
     "delta-ups-daemon-exposed-mock",
@@ -14774,12 +14776,30 @@ target "dell-omsa-6272-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "dell-powerprotect-36594-mock" {
+  name       = "dell-powerprotect-36594-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dell-powerprotect-36594-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dell-powerprotect-36594-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "dell-powerprotect-detect-mock" {
   name       = "dell-powerprotect-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
   context    = "../docker/dell-powerprotect-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dell-powerprotect-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dell-storage-manager-mock" {
+  name       = "dell-storage-manager-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dell-storage-manager-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dell-storage-manager-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
