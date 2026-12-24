@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 import os
-from http.server import BaseHTTPRequestHandler, HTTPServer
+import re
+import time
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlsplit
 from mocklib import serve
 
@@ -40,16 +42,35 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(404, "Not found")
         self._send(200, "Sorry, got this error: %s\n\nPlease look at the logs for more details.\n" % err, "text/plain")
 
+    def logout(self):
+        # CVE-2024-12245: up to 9.2.2 the session id is concatenated into SQL; on MySQL a backslash ends the string.
+        sid = parse_qs(urlsplit(self.path).query).get("sid", [""])[0]
+        sleep = re.match(r"x\\' AND \(SELECT 1 FROM \(SELECT SLEEP\((\d)\)\)t\)=2-- $", sid)
+        if VARIANT == "slow":
+            time.sleep(5)
+        elif sleep and VULN and VARIANT != "postgresql":
+            time.sleep(int(sleep.group(1)))
+        self.send_response(204)
+        self.end_headers()
+
     def route(self):
         prefix = "/logicaldoc" if VARIANT == "context" else ""
         if urlsplit(self.path).path == prefix + "/sharefile-callback":
             return self.sharefile()
-        if self.path != prefix + "/androidstatus.jsp":
+        if urlsplit(self.path).path == prefix + "/services/rest/system/getInfo" and VARIANT == "rest":
+            return self._send(200, '{"productName":"LogicalDOC Community","product":"LogicalDOC","release":"%s"}' % VERSION, "application/json")
+        if self.path != prefix + "/androidstatus.jsp" or VARIANT == "rest":
             return self._send(404, "Not found")
         self._send(200, '\n\n{"installed":true,"maintenance":false,"version":"%s","versionstring":"%s","productname":"%s","product":"%s"}\n'
                    % (VERSION[:3], VERSION + ".0", PRODUCT, PRODUCT))
 
     def do_GET(self): self.route()
+
+    def do_DELETE(self):
+        prefix = "/logicaldoc" if VARIANT == "context" else ""
+        if urlsplit(self.path).path == prefix + "/services/rest/auth/logout":
+            return self.logout()
+        self._send(404, "Not found")
 
     def do_POST(self):
         self.data = self.rfile.read(int(self.headers.get("Content-Length") or 0)).decode("latin-1")
@@ -57,4 +78,4 @@ class Handler(BaseHTTPRequestHandler):
 
 
 if __name__ == "__main__":
-    serve(Handler, HTTPServer)
+    serve(Handler, ThreadingHTTPServer)
