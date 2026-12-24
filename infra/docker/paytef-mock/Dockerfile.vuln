@@ -1,3 +1,4 @@
 FROM noctis/py-mock-base:latest
 COPY server.py /app/server.py
-EXPOSE 8888\nENV PAYTEF_MODE=vuln
+EXPOSE 8888
+ENV PAYTEF_MODE=vuln
