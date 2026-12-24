@@ -13039,7 +13039,7 @@
   "wordpress-jacqueline-theme/CVE-2026-78531.yaml": "986b57bbd7347ce490b40986fa608cbbb17edbaa45b664f992c8e3c53cfdef8d",
   "wordpress-jannah-theme/CVE-2025-64206.yaml": "13eee6820b939c4801b85c436d50c5eede2c5f0e4ebd5ad16fcc753dee8af58b",
   "wordpress-jarvis-theme/CVE-2025-32292.yaml": "f835d7a676ecc0de07c24f528f371b73c3fc241914afe262ba993627fdf67d2d",
-  "wordpress-javo-core/CVE-2025-0177.yaml": "e95aee28f58ae20611a0b6ed374c6f399a588c643ae408d7cbc69b213dd4b651",
+  "wordpress-javo-core/CVE-2025-0177.yaml": "561a07b10a37aa3c24996e45d2bac07dbf0d5eb11d5d1b2bc11af3ba9c91dd91",
   "wordpress-javo-spot/CVE-2017-20287.yaml": "757adbe896812b46a38da376087b61c747b4ef2daedd77de4da6318602fef947",
   "wordpress-jawn-theme/CVE-2026-66648.yaml": "f7482febdd3b8eadcaf395dbf0a8f765ffab68b9d5b7d44e4785c6349a22312b",
   "wordpress-jet-appointments/CVE-2026-144346.yaml": "b69ca323e99816b2b0d78e3e538e42ba18aa60e2da0f71c304bdf3ad4d66ac9b",
