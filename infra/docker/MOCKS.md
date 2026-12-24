@@ -3856,6 +3856,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - dell-unity/CVE-2025-22398
 - dell-unity/CVE-2025-24382
 - dell-unity/CVE-2025-24383
+- dell-unity/CVE-2025-36604
 
 ## delta-dvp12se-mock
 - delta-dvp12se/CVE-2026-12819
@@ -6300,6 +6301,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## hastymail-4542-mock
 - hastymail/CVE-2011-4542
+
+## haxcms-mock
+- haxcms/CVE-2025-54137
 
 ## hcl-domino-detect-mock
 - lotus-domino/hcl-domino-http-detect
@@ -17984,6 +17988,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - forgerock-openam/CVE-2026-62379
 
 ## openbao-mock
+- openbao/CVE-2025-59043
 - openbao/CVE-2026-126310
 
 ## openbb-board-fid-xss-mock
@@ -18410,6 +18415,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ordasoft-cck-upload-mock
 - ordasoft-joomla-cck/CVE-2026-102427-upload
+
+## order-tip-woo-mock
+- wordpress-order-tip-woo/CVE-2025-6025
 
 ## order-up-mock
 - order-up-online-ordering/CVE-2026-24494

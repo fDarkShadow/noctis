@@ -1800,6 +1800,7 @@ group "default" {
     "hassan-shopping-cart-mock",
     "hastymail-4541-mock",
     "hastymail-4542-mock",
+    "haxcms-mock",
     "hcl-domino-detect-mock",
     "headlessx-redis-mock",
     "healthd-detect-mock",
@@ -3461,6 +3462,7 @@ group "default" {
     "orbit-mcp-mock",
     "orbit-voice-mock",
     "ordasoft-cck-upload-mock",
+    "order-tip-woo-mock",
     "order-up-mock",
     "orientdb-default-creds-mock",
     "orion-4493-mock",
@@ -22123,6 +22125,15 @@ target "hastymail-4542-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "haxcms-mock" {
+  name       = "haxcms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/haxcms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/haxcms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "hcl-domino-detect-mock" {
   name       = "hcl-domino-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -36966,6 +36977,15 @@ target "ordasoft-cck-upload-mock" {
   context    = "../docker/ordasoft-cck-upload-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ordasoft-cck-upload-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "order-tip-woo-mock" {
+  name       = "order-tip-woo-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/order-tip-woo-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/order-tip-woo-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
