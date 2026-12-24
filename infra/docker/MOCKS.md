@@ -17978,6 +17978,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - forgerock-openam/CVE-2026-62379
 
 ## openbao-mock
+- openbao/CVE-2025-59043
 - openbao/CVE-2026-126310
 
 ## openbb-board-fid-xss-mock
@@ -18404,6 +18405,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ordasoft-cck-upload-mock
 - ordasoft-joomla-cck/CVE-2026-102427-upload
+
+## order-tip-woo-mock
+- wordpress-order-tip-woo/CVE-2025-6025
 
 ## order-up-mock
 - order-up-online-ordering/CVE-2026-24494
