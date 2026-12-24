@@ -111,6 +111,7 @@ group "default" {
     "agora-mock",
     "agora-project-fileread-mock",
     "agora-project-mock",
+    "ai-engine-mcp-mock",
     "ai-goofish-monitor-mock",
     "ai-image-alt-text-mock",
     "aihs-mock",
@@ -942,6 +943,7 @@ group "default" {
     "cups-1748-mock",
     "cups-2856-mock",
     "cups-mock",
+    "current-students-mock",
     "customer-support-system-mock",
     "cutenews-1659-mock",
     "cutenews-mock",
@@ -1465,6 +1467,7 @@ group "default" {
     "exponent-cms-6635-mock",
     "exponent-cms-8690-mock",
     "exponent-cms-9284-mock",
+    "export-wp-cookie-mock",
     "exposed-paths-mock",
     "expressionengine-mock",
     "expressjs-detect-mock",
@@ -2120,6 +2123,7 @@ group "default" {
     "intelbras-ncloud-mock",
     "intelbras-ncloud300-telnet-mock",
     "intelbras-rf301k-mock",
+    "intelbras-rx-mock",
     "intelbras-wrn-detect-mock",
     "intelbras-wrn-mock",
     "intellio-visus-mock",
@@ -7260,6 +7264,15 @@ target "agora-project-mock" {
   context    = "../docker/agora-project-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/agora-project-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ai-engine-mcp-mock" {
+  name       = "ai-engine-mcp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ai-engine-mcp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ai-engine-mcp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -14701,6 +14714,15 @@ target "cups-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "current-students-mock" {
+  name       = "current-students-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/current-students-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/current-students-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "customer-support-system-mock" {
   name       = "customer-support-system-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -19375,6 +19397,15 @@ target "exponent-cms-9284-mock" {
   context    = "../docker/exponent-cms-9284-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/exponent-cms-9284-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "export-wp-cookie-mock" {
+  name       = "export-wp-cookie-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/export-wp-cookie-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/export-wp-cookie-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -25232,6 +25263,15 @@ target "intelbras-rf301k-mock" {
   context    = "../docker/intelbras-rf301k-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/intelbras-rf301k-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "intelbras-rx-mock" {
+  name       = "intelbras-rx-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/intelbras-rx-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/intelbras-rx-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
