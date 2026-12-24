@@ -2153,6 +2153,7 @@ group "default" {
     "joomla-jooproperty-mock",
     "joomla-jresearch-mock",
     "joomla-kp-mock",
+    "joomla-lot713-mock",
     "joomla-lqm-mock",
     "joomla-mac-gallery-mock",
     "joomla-machine-mock",
@@ -24879,6 +24880,15 @@ target "joomla-kp-mock" {
   context    = "../docker/joomla-kp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/joomla-kp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "joomla-lot713-mock" {
+  name       = "joomla-lot713-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-lot713-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-lot713-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
