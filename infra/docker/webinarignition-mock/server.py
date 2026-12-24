@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """WebinarIgnition admin-ajax mock (CVE-2025-6441).
 
-WI_MODE: vuln | patched | absent (plugin not active) | catchall (same answer to every action).
+WI_MODE: vuln | vuln_fr (French site) | patched | absent (plugin not active) | catchall (same answer to every action).
 """
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -37,6 +37,8 @@ class Handler(BaseHTTPRequestHandler):
             self._send(200, FORM_ERROR)
         elif action != "webinarignition_register_support" or MODE == "absent":
             self._send(400, "0")
+        elif MODE == "vuln_fr":
+            self._send(200, '{"success":0,"error":1,"message":"Erreur\\u00a0: Tricher, hein !!!"}')
         elif MODE == "vuln":
             self._send(200, FORM_ERROR)
         else:

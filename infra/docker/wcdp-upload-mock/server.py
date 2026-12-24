@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """WooCommerce Designer Pro canvas upload mock (CVE-2025-6440). Nothing is written to disk.
 
-WCDP_MODE: vuln | noexec (stores PHP but serves it as text) | patched (refuses .php) | absent.
+WCDP_MODE: vuln | noexec (stores PHP but serves it as text) | forbidden (stores PHP, 403 on request) | patched (refuses .php) | absent.
 """
 import json
 import os
@@ -32,6 +32,8 @@ class Handler(BaseHTTPRequestHandler):
         source = FILES.get(self.path)
         if source is None:
             self._send(404, "Not found")
+        elif MODE == "forbidden":
+            self._send(403, "Forbidden")
         elif MODE == "noexec":
             self._send(200, source, "text/plain")
         else:
