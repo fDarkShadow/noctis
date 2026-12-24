@@ -17,6 +17,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## 12planet-chat-0678-mock
 - 12planet-chat/CVE-2004-0678
 
+## 1panel-mock
+- 1panel/CVE-2025-66507
+
 ## 2clickportal-mock
 - 2clickportal/CVE-2025-4568
 
@@ -3553,6 +3556,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-edumall-theme/CVE-2025-2101
 - wordpress-jupiterx-core/CVE-2025-2105
 
+## cve2025-lot2177-mock
+- wordpress-all-in-one-minifier/CVE-2025-9073
+- wordpress-all-in-one-minifier/CVE-2025-9073-sqli
+- wordpress-vibes/CVE-2025-9172
+- wordpress-wp-full-stripe-free/CVE-2025-9322
+
 ## cve2026-lot468-mock
 - chartbrew/CVE-2026-65980
 - mailu/CVE-2026-85751
@@ -6114,6 +6123,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## gotenberg-2026-mock
 - gotenberg/CVE-2026-42589
+
+## gozen-forms-mock
+- wordpress-gozen-forms/CVE-2025-6782
+- wordpress-gozen-forms/CVE-2025-6783
 
 ## gpac-mock
 - gpac/CVE-2026-138294
@@ -11039,6 +11052,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-file-uploader-for-woocommerce/CVE-2025-13329
 - wordpress-fileorganizer/CVE-2023-3664
 - wordpress-flatastic-theme/CVE-2026-66672
+- wordpress-flozen-theme/CVE-2025-49071
 - wordpress-fluent-affiliate/CVE-2026-39789
 - wordpress-fluent-booking-pro/CVE-2026-105072
 - wordpress-fluent-smtp/CVE-2021-24528
@@ -11690,6 +11704,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-w3-total-cache/CVE-2024-12365
 - wordpress-w3-total-cache/CVE-2026-9282
 - wordpress-waiting/CVE-2023-28659
+- wordpress-wastia-theme/CVE-2025-49060
 - wordpress-wc-product-table-lite/CVE-2026-34902
 - wordpress-wc-product-table-lite/CVE-2026-96814
 - wordpress-wcfm-membership/CVE-2026-120526
@@ -21559,6 +21574,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sollae-mock
 - sollae/CVE-2018-12924
 
+## solstice-pod-mock
+- mersive-solstice/CVE-2025-66573
+
 ## sonarr-30976-mock
 - sonarr/CVE-2026-30976
 
@@ -24455,6 +24473,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-48836-mock
 - wordpress-easy-invoice/CVE-2026-48836
 
+## wordpress-4ecps-webforms-mock
+- wordpress-4ecps-webforms/CVE-2025-22504
+- wordpress-4ecps-webforms/CVE-2025-22504-upload
+
 ## wordpress-5151-mock
 - wordpress/CVE-2015-5151
 
@@ -24565,6 +24587,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-bccf-20068-mock
 - wordpress-booking-calendar-contact-form/CVE-2016-20068
+
+## wordpress-beeteam368-extensions-mock
+- wordpress-beeteam368-extensions/CVE-2025-25174
 
 ## wordpress-bit-form-mock
 - wordpress-bit-form/CVE-2025-6679
@@ -24914,6 +24939,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-ovatheme-events-manager/CVE-2025-32510
 - wordpress-sumo-affiliates-pro/CVE-2025-32291
 
+## wordpress-lot2193-mock
+- wordpress-drag-and-drop-elementor/CVE-2025-49387
+- wordpress-easy-stripe/CVE-2025-49302
+- wordpress-happy-helpdesk/CVE-2025-49372
+
 ## wordpress-lot229-2026-mock
 - wordpress-buddypress-xprofile-image-field/CVE-2026-120518
 - wordpress-easy-digital-downloads/CVE-2026-120538
@@ -25218,6 +25248,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-simple-payment/CVE-2025-6688
 - wordpress-simple-payment/CVE-2026-81767
 
+## wordpress-simplified-mock
+- wordpress-simplified/CVE-2025-22654
+- wordpress-simplified/CVE-2025-22654-upload
+
 ## wordpress-simply-poll-mock
 - wordpress-simply-poll/CVE-2016-20062
 
@@ -25368,6 +25402,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-ultimate-auction-pro-mock
 - wordpress-ultimate-auction-pro/CVE-2025-4204
+
+## wordpress-user-files-mock
+- wordpress-user-files/CVE-2025-23953
+- wordpress-user-files/CVE-2025-23953-upload
 
 ## wordpress-videowall-xss-mock
 - wordpress-videowall/wordpress-videowall-page-id-xss
