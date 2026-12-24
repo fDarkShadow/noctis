@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Flowise custom MCP (CVE-2025-8943). FLOWISE_MODE: vuln (2.2.8, open) | login (3.0.0) | patched (3.0.1) | other | echo"""
+"""Flowise custom MCP (CVE-2025-8943). FLOWISE_MODE: vuln (2.2.8, open) | login (3.0.0 with authentication) | patched (3.0.1) | other | echo"""
 import json
 import os
 import re

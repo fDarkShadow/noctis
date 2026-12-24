@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""WSO2 API Manager DCR (CVE-2025-9152). WSO2_MODE: vuln | patched | other | catchall"""
+"""WSO2 API Manager DCR (CVE-2025-9152). WSO2_MODE: vuln | patched | other | catchall | newer"""
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from mocklib import serve
@@ -30,12 +30,12 @@ class Handler(BaseHTTPRequestHandler):
         if MODE == "catchall":
             return self._send(415)
         if self.path == "/services/Version" and MODE != "other":
-            return self._send(200, "<ns:getVersionResponse><return>WSO2 API Manager-4.0.0</return></ns:getVersionResponse>",
+            return self._send(200, "<ns:getVersionResponse><return>WSO2 API Manager-%s</return></ns:getVersionResponse>" % ("4.6.0" if MODE == "newer" else "4.0.0"),
                               "application/xml")
         if self.path == "/keymanager-operations/dcr/register" and self.command == "POST":
             return self._send(401)
         if self.path.startswith("/keymanager-operations/dcr/register/") and self.command == "PUT":
-            return self._send(401 if MODE == "patched" else 415)
+            return self._send(401 if MODE == "patched" else 415)  # newer: 415 but outside the range
         self._send(404)
 
     def do_GET(self):
