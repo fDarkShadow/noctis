@@ -3296,6 +3296,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-store-manager-connector/CVE-2025-5058
 - wordpress-store-manager-connector/CVE-2025-5058-upload
 
+## cve-2025-lot2080-mock
+- sapido-router/CVE-2025-6559
+- wordpress-ovatheme-events-manager/CVE-2025-6553
+- xiongmai-xm530/CVE-2025-65856
+
 ## cve-2025-lot606-mock
 - dokans/CVE-2025-70841
 - newgen-omnidocs/CVE-2025-69907
