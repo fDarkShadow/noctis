@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
 """Masa CMS mock. MASA_MODE: vuln (7.5.2) | patched (7.5.3) | other (a different CMS).
-MASA_API: on | hidden (errors without database detail, JSON API of a vulnerable release)."""
+MASA_API: on | hidden (errors without database detail, JSON API of a vulnerable release).
+MASA_IDS: eval (content ids evaluate [m]sleep(n)[/m], CVE-2024-32641) | literal. MASA_SLOW: delay in ms added to every reply."""
 import json
 import os
-from http.server import BaseHTTPRequestHandler, HTTPServer
+import re
+import time
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlsplit
 
 from mocklib import serve
@@ -13,6 +16,8 @@ VERSION = os.environ.get("MASA_VERSION", "7.5.2" if MODE == "vuln" else "7.5.3")
 
 
 HIDDEN = os.environ.get("MASA_API") == "hidden"
+IDS_EVAL = os.environ.get("MASA_IDS") == "eval"
+SLOW = int(os.environ.get("MASA_SLOW", "0"))
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -36,7 +41,12 @@ class Handler(BaseHTTPRequestHandler):
     def _api(self, entity, params):
         sort = params.get("sortBy", [""])[0]
         table = params.get("altTable", [""])[0]
-        if entity == "category" and " " in sort:
+        if entity == "" and params.get("entityname", [""])[0] == "content":
+            m = re.fullmatch(r"\[m\]sleep\((\d{1,5})\)\[/m\]", params.get("ids", [""])[0])
+            if IDS_EVAL and m:
+                time.sleep(min(int(m.group(1)), 15000) / 1000)
+            self._json(200, {"data": {"entityname": "content", "items": []}, "method": "findQuery", "apiversion": "v1"})
+        elif entity == "category" and " " in sort:
             if MODE != "vuln":
                 self._error("Invalid sort by field: '%s'" % sort)
             else:
@@ -49,6 +59,7 @@ class Handler(BaseHTTPRequestHandler):
             self._json(200, {"data": {"entityname": entity, "items": []}, "method": "findQuery", "apiversion": "v1"})
 
     def do_GET(self):
+        time.sleep(SLOW / 1000)
         url = urlsplit(self.path)
         prefix = "/index.cfm/_api/json/v1/default/"
         if MODE != "other" and url.path.startswith(prefix):
@@ -65,4 +76,4 @@ class Handler(BaseHTTPRequestHandler):
 
 
 if __name__ == "__main__":
-    serve(Handler, HTTPServer)
+    serve(Handler, ThreadingHTTPServer)
