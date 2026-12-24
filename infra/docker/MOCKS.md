@@ -25422,6 +25422,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-orion-sms-otp-verification/CVE-2025-9967
 - wordpress-post-by-email/CVE-2025-9762
 
+## wp-lot2143-mock
+- wordpress-emarket-design/CVE-2025-8420
+- wordpress-helpdesk-integration/CVE-2025-9990
+- wordpress-login-with-phone-number/CVE-2025-8342
+- wordpress-miniorange-firebase-otp/CVE-2025-7665
+- wordpress-orion-login-with-sms/CVE-2025-7692
+
 ## wp-lot226-mock
 - wordpress-acf-extended/CVE-2026-110305
 - wordpress-ecommerce-product-catalog/CVE-2026-116851
