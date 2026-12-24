@@ -246,6 +246,7 @@ group "default" {
     "arcadedb-mock",
     "arcane-mock",
     "archibus-mock",
+    "arcserve-udp-34520-mock",
     "areca-raid-default-credentials-mock",
     "arecont-vision-nvr-default-mock",
     "arecont-vision-nvr-mock",
@@ -1930,6 +1931,7 @@ group "default" {
     "ike-aggressive-mock",
     "ike-detect-mock",
     "ikiwiki-detect-mock",
+    "ilevia-eve-x1-34516-34183-mock",
     "ileys-sqli-mock",
     "ilias-80428-mock",
     "ilias-default-credentials-mock",
@@ -3023,6 +3025,8 @@ group "default" {
     "netwin-webnews-mock",
     "network-ai-mock",
     "network-query-tool-1964-mock",
+    "newforma-35050-mock",
+    "newforma-35051-mock",
     "newscoop-1935-mock",
     "newsletters-lite-3018-mock",
     "newsportal-post-xss-mock",
@@ -7927,6 +7931,15 @@ target "archibus-mock" {
   context    = "../docker/archibus-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/archibus-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "arcserve-udp-34520-mock" {
+  name       = "arcserve-udp-34520-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/arcserve-udp-34520-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/arcserve-udp-34520-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -22991,6 +23004,15 @@ target "ikiwiki-detect-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "ilevia-eve-x1-34516-34183-mock" {
+  name       = "ilevia-eve-x1-34516-34183-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ilevia-eve-x1-34516-34183-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ilevia-eve-x1-34516-34183-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "ileys-sqli-mock" {
   name       = "ileys-sqli-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -32746,6 +32768,24 @@ target "network-query-tool-1964-mock" {
   context    = "../docker/network-query-tool-1964-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/network-query-tool-1964-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "newforma-35050-mock" {
+  name       = "newforma-35050-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/newforma-35050-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/newforma-35050-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "newforma-35051-mock" {
+  name       = "newforma-35051-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/newforma-35051-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/newforma-35051-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
