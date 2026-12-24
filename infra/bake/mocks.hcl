@@ -1935,6 +1935,7 @@ group "default" {
     "ike-aggressive-mock",
     "ike-detect-mock",
     "ikiwiki-detect-mock",
+    "ilevia-eve-34184-mock",
     "ilevia-eve-x1-34513-mock",
     "ileys-sqli-mock",
     "ilias-80428-mock",
@@ -2307,6 +2308,7 @@ group "default" {
     "kerberos-agent-mock",
     "kerberos-detect-mock",
     "kerberos-tcp-detect-mock",
+    "kerio-control-34070-mock",
     "kerio-control-detect-mock",
     "kerio-control-dologin-xss-mock",
     "kerio-winroute-mock",
@@ -4731,6 +4733,7 @@ group "default" {
     "vanilla-mock",
     "vanna-mock",
     "vanus-111999-mock",
+    "vasion-print-34205-mock",
     "vbexperience-sortorder-xss-mock",
     "vbseo-mock",
     "vbulletin-16759-mock",
@@ -23053,6 +23056,15 @@ target "ikiwiki-detect-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "ilevia-eve-34184-mock" {
+  name       = "ilevia-eve-34184-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ilevia-eve-34184-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ilevia-eve-34184-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "ilevia-eve-x1-34513-mock" {
   name       = "ilevia-eve-x1-34513-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -26373,6 +26385,15 @@ target "kerberos-tcp-detect-mock" {
   context    = "../docker/kerberos-tcp-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/kerberos-tcp-detect-mock:${variant}"]
+}
+
+target "kerio-control-34070-mock" {
+  name       = "kerio-control-34070-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/kerio-control-34070-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/kerio-control-34070-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "kerio-control-detect-mock" {
@@ -48028,6 +48049,15 @@ target "vanus-111999-mock" {
   context    = "../docker/vanus-111999-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/vanus-111999-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "vasion-print-34205-mock" {
+  name       = "vasion-print-34205-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vasion-print-34205-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vasion-print-34205-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
