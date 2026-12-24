@@ -11927,6 +11927,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-miniorange-oauth-20-server/CVE-2026-65520
 - wordpress-miniorange-otp-verification/CVE-2026-14245
 - wordpress-miniorange-saml/CVE-2026-15013
+- wordpress-miniorange-social-login/CVE-2024-11087
 - wordpress-miniorange-social-login/CVE-2026-12761
 - wordpress-ml-slider/CVE-2025-26763
 - wordpress-modern-events-calendar-lite/CVE-2020-9459
@@ -12275,6 +12276,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-sucuri-scanner/CVE-2022-29489
 - wordpress-super-forms/CVE-2026-15989
 - wordpress-super-socializer/CVE-2026-65542
+- wordpress-super-store-finder/CVE-2024-13440
 - wordpress-super-store-finder/CVE-2025-47571
 - wordpress-support-ticket/CVE-2025-49422
 - wordpress-supportcandy/CVE-2019-11223
@@ -12459,6 +12461,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wordpress-seo/CVE-2024-4041
 - wordpress-wordpress-seo/CVE-2024-4984
 - wordpress-workreap-theme/CVE-2024-13446
+- wordpress-wp-all-export-pro/CVE-2024-7419
 - wordpress-wp-all-import/CVE-2018-20978
 - wordpress-wp-all-import/CVE-2022-2268
 - wordpress-wp-all-import/CVE-2022-2711
@@ -18120,6 +18123,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## netalertx-46506-mock
 - netalertx/CVE-2024-46506
 
+## netalertx-48766-mock
+- netalertx/CVE-2024-48766
+
 ## netalertx-mock
 - netalertx/CVE-2025-32440
 
@@ -18891,6 +18897,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## opcua-detect-mock
 - opc-ua/opcua-detect
+
+## opcua-netstandard-mock
+- opc-ua-net-standard/CVE-2024-42512
 
 ## open-audit-list-xss-mock
 - open-audit/open-audit-list-view-xss
