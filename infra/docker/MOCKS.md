@@ -17151,7 +17151,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - open-ftpd/open-ftpd-retr-traversal
 
 ## open-ises-mock
-- open-ises/CVE-2018-25408
+- tickets-cad/CVE-2018-25408
 
 ## open-realty-mock
 - open-realty/open-realty-select-users-template-lfi
