@@ -523,6 +523,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## amanda-udp-mock
 - amanda/amanda-client-version
 
+## amansuryawanshi-gym-mock
+- amansuryawanshi-gym-management-system/CVE-2025-67147
+
 ## amasty-orderattr-mock
 - amasty-order-attributes/CVE-2026-53787
 
@@ -2757,6 +2760,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - clipbucket/CVE-2012-5849
 - clipbucket/clipbucket-multiple-vulns
 
+## clipbucket-v5-mock
+- clipbucket/CVE-2025-21623
+- clipbucket/CVE-2025-55912
+- clipbucket/CVE-2025-67418
+
 ## clipperz-rpc-rce-mock
 - clipperz/clipperz-rpc-rce
 
@@ -3629,6 +3637,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## db-gpt-73034-mock
 - db-gpt/CVE-2026-73034
+
+## db-mozart-files-mock
+- mozart-dds-next/CVE-2025-66251
+- mozart-dds-next/CVE-2025-66254
+- mozart-dds-next/CVE-2025-66257
+- mozart-dds-next/CVE-2025-66262
+- mozart-dds-next/CVE-2025-66263
 
 ## db2-monitoring-console-mock
 - db2-monitoring-console/CVE-2008-7130
@@ -7638,6 +7653,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-printy-theme/CVE-2026-54858
 - wordpress-putter-theme/CVE-2025-69147
 - wordpress-quirky-theme/CVE-2026-54857
+- wordpress-real-spaces-theme/CVE-2025-6758
 - wordpress-rexcoin-theme/CVE-2026-54856
 - wordpress-seafood-company-theme/CVE-2025-69122
 - wordpress-shiftcv-theme/CVE-2026-66564
@@ -19059,6 +19075,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## pinnacle-1700-mock
 - pinnacle-showcenter/CVE-2004-1700
 
+## pipeshub-mock
+- pipeshub/CVE-2025-67506
+
 ## pirelli-age-mb-telnet-mock
 - pirelli/pirelli-age-mb-default-credentials
 
@@ -23936,6 +23955,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-bccf-20068-mock
 - wordpress-booking-calendar-contact-form/CVE-2016-20068
 
+## wordpress-bit-form-mock
+- wordpress-bit-form/CVE-2025-6679
+
 ## wordpress-blog-floating-button-mock
 - wordpress-blog-floating-button/CVE-2026-131841
 
@@ -24499,6 +24521,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-simple-membership/CVE-2026-97337
 
 ## wordpress-simple-payment-mock
+- wordpress-simple-payment/CVE-2025-6688
 - wordpress-simple-payment/CVE-2026-81767
 
 ## wordpress-simply-poll-mock
