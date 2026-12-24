@@ -2806,6 +2806,7 @@ group "default" {
     "memberfindme-mock",
     "memcached-mock",
     "memcached-tcp-mock",
+    "memos-mock",
     "memphis-mdocs-traversal-mock",
     "memphis-mock",
     "meneame-pligg-mock",
@@ -3596,6 +3597,7 @@ group "default" {
     "phd-help-desk-mock",
     "phlymail-lite-mock",
     "phoenix-storybook-mock",
+    "phoniebox-mock",
     "phorum-4561-mock",
     "photopost-mock",
     "photosmash-action-xss-mock",
@@ -4839,6 +4841,7 @@ group "default" {
     "twiki-9367-mock",
     "twiki-mock",
     "twitter-clone-25364-mock",
+    "twittodon-mock",
     "twonky-7171-mock",
     "twonky-console-mock",
     "twonky-mock",
@@ -4975,6 +4978,7 @@ group "default" {
     "vite-mock",
     "vite-plugin-rsc-mock",
     "vitec-flamingo-mock",
+    "vivotek-ip7137-mock",
     "vivotek-mock",
     "vlc-9743-mock",
     "vlife-jwt-mock",
@@ -31102,6 +31106,15 @@ target "memcached-tcp-mock" {
   tags       = ["noctis/memcached-tcp-mock:${variant}"]
 }
 
+target "memos-mock" {
+  name       = "memos-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/memos-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/memos-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "memphis-mdocs-traversal-mock" {
   name       = "memphis-mdocs-traversal-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -38158,6 +38171,15 @@ target "phoenix-storybook-mock" {
   context    = "../docker/phoenix-storybook-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phoenix-storybook-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phoniebox-mock" {
+  name       = "phoniebox-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phoniebox-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phoniebox-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -49262,6 +49284,15 @@ target "twitter-clone-25364-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "twittodon-mock" {
+  name       = "twittodon-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/twittodon-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/twittodon-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "twonky-7171-mock" {
   name       = "twonky-7171-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -50478,6 +50509,15 @@ target "vitec-flamingo-mock" {
   context    = "../docker/vitec-flamingo-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/vitec-flamingo-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "vivotek-ip7137-mock" {
+  name       = "vivotek-ip7137-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vivotek-ip7137-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vivotek-ip7137-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

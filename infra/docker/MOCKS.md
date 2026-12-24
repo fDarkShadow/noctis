@@ -10851,6 +10851,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-bp-profile-search/CVE-2026-6436
 - wordpress-breeze/CVE-2022-29444
 - wordpress-breeze/CVE-2026-3844
+- wordpress-bricks-theme/CVE-2025-6495
 - wordpress-bricks-theme/CVE-2026-118803
 - wordpress-bricks-theme/CVE-2026-118804
 - wordpress-bricks-theme/CVE-2026-119325
@@ -15217,6 +15218,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## memcached-tcp-mock
 - general/memcached-tcp-exposed
 
+## memos-mock
+- memos/CVE-2025-65795
+
 ## memphis-mdocs-traversal-mock
 - wordpress/memphis-documents-library-traversal
 
@@ -18824,6 +18828,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## phoenix-storybook-mock
 - phoenix-storybook/CVE-2026-8467
+
+## phoniebox-mock
+- phoniebox/CVE-2025-63951
 
 ## phorum-4561-mock
 - phorum/CVE-2011-4561
@@ -22831,6 +22838,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## twitter-clone-25364-mock
 - twitter-clone/CVE-2018-25364
 
+## twittodon-mock
+- twittodon/CVE-2025-63950
+
 ## twonky-7171-mock
 - twonky/CVE-2018-7171
 
@@ -23262,6 +23272,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## vitec-flamingo-mock
 - vitec-flamingo/CVE-2026-60121
 - vitec-flamingo/CVE-2026-61498
+
+## vivotek-ip7137-mock
+- vivotek/CVE-2025-66049
 
 ## vivotek-mock
 - vivotek/CVE-2013-1594
