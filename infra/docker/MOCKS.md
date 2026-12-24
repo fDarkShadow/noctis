@@ -11316,6 +11316,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-html5-maps/CVE-2019-5983
 - wordpress-hydra-booking/CVE-2026-28188
 - wordpress-i-love-it-theme/index-path-disclosure
+- wordpress-idonate-pro/CVE-2025-30635
 - wordpress-iframe/CVE-2020-12696
 - wordpress-igniteup/CVE-2019-17235
 - wordpress-igniteup/CVE-2019-17236
@@ -11712,6 +11713,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-shortcodes-ultimate/CVE-2024-1808
 - wordpress-shortcodes-ultimate/CVE-2024-2583
 - wordpress-shortcodes-ultimate/CVE-2024-3550
+- wordpress-simen-theme/CVE-2025-29002
 - wordpress-simple-301-redirects/CVE-2021-24352
 - wordpress-simple-301-redirects/CVE-2021-24353
 - wordpress-simple-301-redirects/CVE-2021-24354
@@ -25051,6 +25053,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-duplicator-installer-mock
 - wordpress-duplicator/installer-files-exposed
 
+## wordpress-dyapress-mock
+- wordpress-dyapress/CVE-2025-30582
+
 ## wordpress-dzs-videogallery-source-xss-mock
 - wordpress/wordpress-dzs-videogallery-source-xss
 
@@ -25072,6 +25077,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-ecab-taxi-mock
 - wordpress-ecab-taxi-booking-manager/CVE-2025-8898
+
+## wordpress-essential-real-estate-mock
+- wordpress-essential-real-estate/CVE-2025-30849
 
 ## wordpress-event-ticket-scanner-mock
 - wordpress-event-tickets-with-ticket-scanner/CVE-2025-68015
@@ -25663,6 +25671,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-sagepay-4549-mock
 - wordpress/CVE-2014-4549
+
+## wordpress-serped-net-mock
+- wordpress-serped-net/CVE-2025-28998
 
 ## wordpress-setup-config-mock
 - wordpress/wordpress-setup-config-xss
