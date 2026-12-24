@@ -5787,6 +5787,7 @@ group "default" {
     "wp-prime-mover-mock",
     "wp-property-uploadify-upload-mock",
     "wp-proplayer-mock",
+    "wp-rankology-empik-tableon-kata-bao-mock",
     "wp-realestate-manager-mock",
     "wp-realty-xss-mock",
     "wp-recommend-7276-mock",
@@ -57845,6 +57846,15 @@ target "wp-proplayer-mock" {
   context    = "../docker/wp-proplayer-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-proplayer-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-rankology-empik-tableon-kata-bao-mock" {
+  name       = "wp-rankology-empik-tableon-kata-bao-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-rankology-empik-tableon-kata-bao-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-rankology-empik-tableon-kata-bao-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
