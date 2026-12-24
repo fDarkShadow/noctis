@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Hospital Management System jQuery File Upload handler. Modes: vuln, patched (handler removed), noexec."""
+"""Hospital Management System jQuery File Upload handler. Modes: vuln, patched (handler removed), noexec, blocked (500 on the file)."""
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
 import json
@@ -42,7 +42,7 @@ class HMS(Handler):
                 del FILES[name]
                 self._send(200, "NOCTIS%dEND" % (int(m.group(1)) * int(m.group(2))))
             else:
-                self._send(200, src, "application/octet-stream")
+                self._send(500 if MODE == "blocked" else 200, src, "application/octet-stream")
         else:
             self._send(404, "Not Found")
 

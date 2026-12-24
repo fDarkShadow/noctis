@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Billing Software loginCheck.php. Modes: vuln (SLEEP runs), patched (parameterised), slow (every login slow)."""
+"""Billing Software loginCheck.php. Modes: vuln (SLEEP runs), patched (parameterised), slow (every login slow), tarpit (delay grows after
+failed logins)."""
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
 import re
@@ -27,6 +28,9 @@ class Handler(BaseHTTPRequestHandler):
         return self.rfile.read(int(self.headers.get("Content-Length", 0))).decode("utf-8", "replace")
 
 
+FAILS = [0]
+
+
 class Billing(Handler):
     def do_GET(self):
         if self.path == "/":
@@ -40,6 +44,9 @@ class Billing(Handler):
             return
         user = parse_qs(self._body()).get("username", [""])[0]
         m = re.search(r"' OR \(SELECT 1 FROM \(SELECT SLEEP\((\d)\)\)x\)=2-- -$", user)
+        FAILS[0] += 1
+        if MODE == "tarpit" and FAILS[0] > 1:
+            time.sleep(4)
         if MODE == "slow":
             time.sleep(4)
         elif MODE == "vuln" and m:

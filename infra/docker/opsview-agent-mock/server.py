@@ -2,7 +2,7 @@
 """NRPE v2 agent over TLS with anonymous Diffie-Hellman (the NSClient++ default).
 
 Modes: vuln (evaluates the argument), patched (rejects nasty characters), old (old build, arguments
-refused), other (plain NSClient++).
+refused), refused (meta characters disabled), other (plain NSClient++).
 """
 import os
 import re
@@ -16,6 +16,7 @@ BANNER = {
     "vuln": "OpsviewAgent 0.3.9.700 2022-09-28; osname=windows",
     "old": "OpsviewAgent 0.3.9.700 2022-09-28; osname=windows",
     "patched": "OpsviewAgent 0.3.9.701 2023-03-09; osname=windows",
+    "refused": "OpsviewAgent 0.3.9.700 2022-09-28; osname=windows",
     "other": "I (0.5.2.35 2018-01-28) seem to be doing fine...",
 }
 
@@ -34,9 +35,11 @@ def answer(command):
     m = re.match(r"check_file_age!a;'NOCTIS'\+\((\d+)\*(\d+)\)\+'END'$", command)
     if not m:
         return "NRPE: Command not defined"
+    if MODE == "old":
+        return "NRPE: Command not defined"
     if MODE == "vuln":
         return "CRITICAL: File a does not exist\nNOCTIS%dEND" % (int(m.group(1)) * int(m.group(2)))
-    return "Request contained illegal metachars!"
+    return "Request contained illegal metachars!"  # patched and refused
 
 
 class Handler(socketserver.BaseRequestHandler):
