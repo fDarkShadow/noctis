@@ -42,6 +42,9 @@ class Handler(BaseHTTPRequestHandler):
                 self._send(200, "The archive " + name + " does not contain an index.html!")
                 return
             folder = next(n for n in names if n.endswith("/index.html"))[: -len("index.html")]
+            if not any(n.startswith(folder) and ".php" in n for n in names):
+                self._send(200, '{"files":[]}', "application/json")
+                return
             for n in names:
                 if not n.startswith(folder):
                     FILES[root + n] = archive.read(n)
