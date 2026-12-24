@@ -3579,6 +3579,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-vibes/CVE-2025-9172
 - wordpress-wp-full-stripe-free/CVE-2025-9322
 
+## cve2025-lot2233-mock
+- wordpress-course-booking-system/CVE-2025-22785
+- wordpress-cwd-stealth-links/CVE-2025-22655
+- wordpress-email-suscripcion/CVE-2025-22540
+- wordpress-multicarousel/CVE-2025-22553
+- wordpress-virtual-bot/CVE-2025-22542
+
 ## cve2025-lot2239-mock
 - wordpress-displayproduct/CVE-2025-30524
 - wordpress-nextcart-woocommerce-migration/CVE-2025-30807
@@ -8009,6 +8016,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-tmm-content-composer/CVE-2025-53299
 - wordpress-tourfic-pro/CVE-2026-39774
 - wordpress-traveler-theme/CVE-2025-1771
+- wordpress-traveler-theme/CVE-2025-26898
 - wordpress-traveler-theme/CVE-2025-52714
 - wordpress-ultimate-addons-contact-form-7/CVE-2026-100386
 - wordpress-ultimate-addons-contact-form-7/CVE-2026-82901
@@ -23193,6 +23201,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## uicore-elements-mock
 - uicore-elements/CVE-2025-6253
 
+## ulisting-church-sqli-mock
+- wordpress-altcoin-payment-gateway/CVE-2025-26535
+- wordpress-church-admin/CVE-2025-26941
+- wordpress-multiple-shipping-billing-address/CVE-2025-26875
+- wordpress-ulisting/CVE-2025-25150
+
 ## ultimate-member-1702-mock
 - wordpress-ultimate-member/CVE-2025-1702
 
@@ -26348,6 +26362,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-local-seo/CVE-2025-23931
 - wordpress-ltl-freight-quotes-wwe/CVE-2025-24664
 - wordpress-nova-poshta/CVE-2025-24612
+
+## wp-lot2244-mock
+- wordpress-arsocial/CVE-2025-31911
+- wordpress-neon-product-designer/CVE-2025-32565
+- wordpress-online-users-stats/CVE-2025-32603
+- wordpress-pixel-formbuilder/CVE-2025-31914
+- wordpress-wpchurch/CVE-2025-32303
 
 ## wp-lot2248-mock
 - quentn-wp/CVE-2025-39595
