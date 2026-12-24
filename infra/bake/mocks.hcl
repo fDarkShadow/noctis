@@ -5135,6 +5135,7 @@ group "default" {
     "wordpress-acymailing-118495-mock",
     "wordpress-acymailing-120466-mock",
     "wordpress-ad-manager-wd-mock",
+    "wordpress-ads-pro-mock",
     "wordpress-adsense-49713-mock",
     "wordpress-advance-product-search-mock",
     "wordpress-advanced-301-redirect-mock",
@@ -51687,6 +51688,15 @@ target "wordpress-ad-manager-wd-mock" {
   context    = "../docker/wordpress-ad-manager-wd-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-ad-manager-wd-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-ads-pro-mock" {
+  name       = "wordpress-ads-pro-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-ads-pro-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-ads-pro-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
