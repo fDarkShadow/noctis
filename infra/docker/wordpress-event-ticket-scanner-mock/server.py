@@ -2,6 +2,7 @@
 """WordPress with Event Tickets with Ticket Scanner. ETS_MODE: vuln (2.8.5) or patched (2.8.6).
 
 ETS_PLAIN=1 serves only ?rest_route=, ETS_LOGIN_REQUIRED=1 closes the routes on the vulnerable build,
+ETS_VERSION sets the readme version (an old one checks that the feed does not probe it),
 ETS_CATCHALL=1 answers every path with the same empty 200, ETS_OTHER=1 is a WordPress without the plugin.
 """
 import json
@@ -14,7 +15,7 @@ from mocklib import serve
 VULN = os.environ.get("ETS_MODE", "patched") == "vuln"
 ROUTE = "/event-tickets-with-ticket-scanner/ticket/scanner"
 NONCE = "91cb1a4548"
-VERSION = "2.8.5" if VULN else "2.8.6"
+VERSION = os.environ.get("ETS_VERSION") or ("2.8.5" if VULN else "2.8.6")
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -53,7 +54,7 @@ class Handler(BaseHTTPRequestHandler):
                                         "data": {"status": 401}})
             if query.get("nonce", [""])[0] != NONCE:
                 return self._json(200, {"success": False, "data": "Security check failed"})
-            return self._send(200, "")
+            return self._send(200, "null")
         self._send(404, "Not found", "text/html")
 
 
