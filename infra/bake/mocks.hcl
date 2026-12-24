@@ -3349,6 +3349,7 @@ group "default" {
     "octagon-thembay-lfi-mock",
     "octavocms-4331-mock",
     "octopi-detect-mock",
+    "octosts-scart-popupkit-autoamazon-targa-mock",
     "odbc-tools-mock",
     "ofbiz-0432-mock",
     "ofbiz-32113-mock",
@@ -36217,6 +36218,15 @@ target "octopi-detect-mock" {
   context    = "../docker/octopi-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/octopi-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "octosts-scart-popupkit-autoamazon-targa-mock" {
+  name       = "octosts-scart-popupkit-autoamazon-targa-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/octosts-scart-popupkit-autoamazon-targa-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/octosts-scart-popupkit-autoamazon-targa-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

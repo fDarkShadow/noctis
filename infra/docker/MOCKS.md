@@ -18446,6 +18446,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## octopi-detect-mock
 - octopi/octopi-detect
 
+## octosts-scart-popupkit-autoamazon-targa-mock
+- octo-sts/CVE-2025-52477
+- popup-builder-block/CVE-2025-10861
+- selea-targa/CVE-2025-34021
+- wordpress-auto-amazon-links/CVE-2025-11451
+- wordpress-simple-shopping-cart/CVE-2025-3529
+
 ## odbc-tools-mock
 - odbc-tools/odbc-tools-test-cgi-exposure
 
