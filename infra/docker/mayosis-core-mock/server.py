@@ -24,7 +24,8 @@ def home():
         links = [f"{BASE}/public/css/mayosis-public.css?ver={VERSION}"]
     elif VARIANT == "libs":
         links = [f"{BASE}/assets/js/swiper.min.js?ver=4.5.1", f"{BASE}/library/select2/select2.js?ver=4.0.13",
-                 f"{BASE}/public/css/mayosis-public.css?ver=5.2.1"]
+                 f"{BASE}/public/css/mayosis-public.css?ver=5.2.1",
+                 f"{BASE}/assets/js/wavesurfer.min.js?ver=4.6.0", f"{BASE}/public/js/mayosis-public.js?ver=1.0.0"]
     tags = "".join(f'<link rel="stylesheet" href="{href}" />' for href in links)
     return f'<html><head><meta name="generator" content="WordPress 5.2.1" />{tags}</head><body>Store</body></html>'
 

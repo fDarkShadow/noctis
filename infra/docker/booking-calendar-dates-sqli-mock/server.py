@@ -2,7 +2,8 @@
 """WordPress with Booking Calendar (slug booking) for CVE-2025-14383.
 
 BOOKING_MODE=vuln|patched. BOOKING_VARIANT: "nonce" (the calendar request requires a security token),
-"other" (no plugin, every page answers), "slow" (every calendar request takes the same three seconds)."""
+"other" (no plugin, every page answers), "slow" (every calendar request takes the same three seconds),
+"noreadme" (the plugin readme is blocked)."""
 import os
 import re
 import time
@@ -37,7 +38,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if VARIANT == "other":
             self._send(200, "<html><body>Welcome</body></html>")
-        elif self.path == "/wp-content/plugins/booking/readme.txt":
+        elif self.path == "/wp-content/plugins/booking/readme.txt" and VARIANT != "noreadme":
             self._send(200, README, "text/plain")
         else:
             self._send(404, "Not found")
