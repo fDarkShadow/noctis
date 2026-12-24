@@ -20,6 +20,12 @@ def pages():
         name = "Another Suite" if VARIANT == "other" else "CE21 Suite"
         ver = "2.3.1" if VULN else "2.3.8"
         out["/wp-content/plugins/ce21-suite/README.txt"] = "=== %s ===\nStable tag:        %s\n" % (name, ver)
+        if VARIANT == "log":
+            # CVE-2025-11008: the sign-on log written by 2.3.1, left in the site root (made-up token)
+            out["/plugin-log.txt"] = ("Updated on December 24, 2026, 8:00:00 pm\n TOKEN: not-a-real-token\n try\n"
+                                      "catch: \n ======================\n")
+        elif VARIANT == "catchall":
+            out["/plugin-log.txt"] = "<html>Updated on our site. TOKEN: none, try again.</html>\n"
     elif PRODUCT == "aihub":
         name = "Another Theme" if VARIANT == "other" else "AI Hub"
         ver = "1.3.7" if VULN else "1.3.8"
