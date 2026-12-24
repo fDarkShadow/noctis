@@ -456,6 +456,7 @@ group "default" {
     "bisheng-mock",
     "bisonftp-mock",
     "bitdefender-mock",
+    "bitnami-pgpool-mock",
     "bitnami-secrets-mock",
     "bitweaver-5086-mock",
     "bitweaver-5192-mock",
@@ -4942,6 +4943,7 @@ group "default" {
     "vigorconnect-mock",
     "vikappointments-guest-mock",
     "vikunja-mock",
+    "viralad-mock",
     "viralator-mock",
     "virtualizor-mock",
     "visa-acceptance-mock",
@@ -5765,6 +5767,7 @@ group "default" {
     "wpdirectorykit-idfield-mock",
     "wpdm-61948-mock",
     "wpforo-49767-mock",
+    "wpma-coupons-mock",
     "wpn-xm-xss-mock",
     "wppa-6379-mock",
     "wpquiz-mock",
@@ -10046,6 +10049,15 @@ target "bitdefender-mock" {
   context    = "../docker/bitdefender-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/bitdefender-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "bitnami-pgpool-mock" {
+  name       = "bitnami-pgpool-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/bitnami-pgpool-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/bitnami-pgpool-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -50150,6 +50162,15 @@ target "vikunja-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "viralad-mock" {
+  name       = "viralad-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/viralad-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/viralad-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "viralator-mock" {
   name       = "viralator-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -57544,6 +57565,15 @@ target "wpforo-49767-mock" {
   context    = "../docker/wpforo-49767-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wpforo-49767-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wpma-coupons-mock" {
+  name       = "wpma-coupons-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wpma-coupons-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wpma-coupons-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

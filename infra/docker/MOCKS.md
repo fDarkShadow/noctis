@@ -1803,6 +1803,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## bitdefender-mock
 - bitdefender/CVE-2014-5350
 
+## bitnami-pgpool-mock
+- bitnami/CVE-2025-22248
+
 ## bitnami-secrets-mock
 - bitnami/CVE-2025-41240
 
@@ -23145,6 +23148,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## vikunja-mock
 - vikunja/CVE-2026-91973
 
+## viralad-mock
+- wordpress-arielbrailovsky-viralad/CVE-2025-2106
+- wordpress-arielbrailovsky-viralad/CVE-2025-2107
+
 ## viralator-mock
 - viralator/CVE-2001-0849
 
@@ -26075,6 +26082,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wpcom-member-mock
 - wpcom-member/CVE-2025-14002
 - wpcom-member/CVE-2025-1475
+- wpcom-member/CVE-2025-2221
 - wpcom-member/CVE-2026-104803
 
 ## wpdatatables-49080-mock
@@ -26092,6 +26100,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wpforo-49767-mock
 - wordpress-wpforo/CVE-2026-49767
+
+## wpma-coupons-mock
+- wordpress-wp-marketing-automations/CVE-2025-2186
 
 ## wpn-xm-xss-mock
 - wpn-xm/wpn-xm-webinterface-page-xss
