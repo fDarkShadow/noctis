@@ -4,7 +4,7 @@
   gather_facts: false
   vars:
     cve_id: "memphis-documents-library-traversal"
-    expected_cves: []
+    expected_cves: [CVE-2016-20100]
     feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wordpress/memphis-documents-library-traversal.yaml"
   roles:
     - common_docker
