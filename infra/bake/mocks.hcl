@@ -1457,6 +1457,7 @@ group "default" {
     "flussonic-traversal-lfi-mock",
     "fog-server-sqli-mock",
     "fonality-trixbox-mock",
+    "foosun-dotnetcms-mock",
     "forgerock-openam-mock",
     "fork-cms-1207-mock",
     "formie-mock",
@@ -5292,6 +5293,7 @@ group "default" {
     "wp-dhtmlxspreadsheet-page-xss-mock",
     "wp-directory-kit-mock",
     "wp-dokan-mock",
+    "wp-download-scripts-2014-mock",
     "wp-download-shortcode-mock",
     "wp-dsidxpress-4521-mock",
     "wp-duplicator-11738-mock",
@@ -18696,6 +18698,15 @@ target "fonality-trixbox-mock" {
   context    = "../docker/fonality-trixbox-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/fonality-trixbox-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "foosun-dotnetcms-mock" {
+  name       = "foosun-dotnetcms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/foosun-dotnetcms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/foosun-dotnetcms-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -52988,6 +52999,15 @@ target "wp-dokan-mock" {
   context    = "../docker/wp-dokan-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-dokan-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-download-scripts-2014-mock" {
+  name       = "wp-download-scripts-2014-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-download-scripts-2014-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-download-scripts-2014-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
