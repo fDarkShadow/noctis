@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Mock of the Mozart FM transmitter upload script (never runs the upload: it computes what the probe would print). MODE: vuln | patched | other.
+# Mock of the Mozart FM transmitter upload script (never runs the upload: it computes what the probe would print). MODE: vuln | noexec | patched | other.
 import os
 import re
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -22,16 +22,18 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
     def _other(self):
-        # Another product that answers 200 to every path.
-        self._send(200, "<html><title>Router</title><form><input name='PSW' type='password'></form>Welcome</html>")
+        # Another product that answers 200 to every path and mentions an FM transmitter.
+        self._send(200, "<html><title>Router</title><form><input name='PSW' type='password'></form>Buy our FM transmitter kits</html>")
 
     def do_GET(self):
         if MODE == "other":
             return self._other()
         if self.path == "/":
-            return self._send(200, "<html><title>FM TRANSMITTER</title>Main Page</html>")
+            return self._send(200, "<html><title>Main</title>FM TRANSMITTER<td>MACHINE MODEL</td></html>")
         if self.path.startswith("/upload/") and self.path[8:] in FILES:
             src = FILES.pop(self.path[8:])
+            if MODE == "noexec":
+                return self._send(200, src.decode(), "text/plain")
             m = re.search(rb"\((\d+)\*(\d+)\)", src)
             if m:
                 return self._send(200, "NOCTIS%dEND" % (int(m[1]) * int(m[2])))
@@ -43,7 +45,7 @@ class Handler(BaseHTTPRequestHandler):
             return self._other()
         if self.path != "/upload_file.php":
             return self._send(404, "Not found")
-        if MODE != "vuln":
+        if MODE not in ("vuln", "noexec"):
             return self._send(401, "Login required")
         m = re.search(rb'name="file"; filename="([^"/\\]+)"\r\n[^\r]*\r\n\r\n(.*?)\r\n--', body, re.S)
         if not m or b'name="fileupload"' not in body:

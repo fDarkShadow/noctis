@@ -3,10 +3,11 @@
 uid: 73ebf0c5-b7aa-43cc-8b34-7baf2b2bdf7d
 name: "Axel Technology WOLF1MS / WOLF2MS / StreamerMAX MK II user list without login (CVE-2025-63218, CVE-2025-63223)"
 description: |
-  Axel Technology WOLF1MS, WOLF2MS and StreamerMAX MK II devices with firmware 0.8.5 to 1.0.3 accept commands on /cgi-
-  bin/gstFcgi.fcgi without authentication, including creating and deleting administrator accounts. The check sends
-  only the read command that lists user accounts and reports the device when the list is returned to an anonymous
-  request. Nothing is changed. Both product families answer the same way, so the finding carries both CVE identifiers.
+  Axel Technology WOLF1MS, WOLF2MS and StreamerMAX MK II devices with firmware 0.8.5 to 1.0.3 accept commands on
+  /cgi-bin/gstFcgi.fcgi without authentication, including creating and deleting administrator accounts. The check
+  sends only the read command that lists user accounts and reports the device when the list is returned to an
+  anonymous request. Nothing is changed. Both product families answer the same way, so the finding carries both CVE
+  identifiers.
 category: auth-bypass
 cves: [CVE-2025-63218, CVE-2025-63223]
 cvss: 9.8
@@ -45,7 +46,7 @@ steps:
     store_as: hit
     code: |
       let b = if type_of(users.body) == "string" { users.body } else { "" };
-      if users.status == 200 && egrep("\"USERS\"\\s*:\\s*\\[", b) != "" && egrep("\"USER\"\\s*:\\s*\"", b) != "" && egrep("\"ADMIN\"\\s*:\\s*[01]", b) != "" && egrep("\"SETUP\"\\s*:\\s*[01]", b) != "" {
+      if users.status == 200 && ereg("\"USERS\"\\s*:\\s*\\[", b) && ereg("\"USER\"\\s*:\\s*\"", b) && ereg("\"ADMIN\"\\s*:\\s*[01]", b) && ereg("\"SETUP\"\\s*:\\s*[01]", b) {
         "anonymous POST /cgi-bin/gstFcgi.fcgi {\"LIST\":\"USERS\"} returned the user accounts and their rights"
       } else { "" }
 
