@@ -2188,6 +2188,7 @@ group "default" {
     "joomla-spider-random-article-mock",
     "joomla-spider-video-player-mock",
     "joomla-spidercalendar-mock",
+    "joomla-sqli-2017-lot715-mock",
     "joomla-sqli-may17-mock",
     "joomla-teams-mock",
     "joomla-techfolio-mock",
@@ -25183,6 +25184,15 @@ target "joomla-spidercalendar-mock" {
   context    = "../docker/joomla-spidercalendar-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/joomla-spidercalendar-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "joomla-sqli-2017-lot715-mock" {
+  name       = "joomla-sqli-2017-lot715-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-sqli-2017-lot715-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-sqli-2017-lot715-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

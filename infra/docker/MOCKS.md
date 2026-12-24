@@ -13014,6 +13014,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## joomla-spidercalendar-mock
 - joomla/spidercalendar-calendar-id-sqli
 
+## joomla-sqli-2017-lot715-mock
+- joomla-calendar-planner/CVE-2017-20267
+- joomla-flip-wall/CVE-2017-20265
+- joomla-kissgallery/CVE-2017-20269
+- joomla-sp-movie-database/CVE-2017-20266
+- joomla-zap-calendar/CVE-2017-20268
+
 ## joomla-sqli-may17-mock
 - joomla/CVE-2017-8917
 
