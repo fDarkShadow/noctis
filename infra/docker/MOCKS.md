@@ -13897,6 +13897,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - kimai/CVE-2013-10033
 
 ## king-addons-mock
+- king-addons/CVE-2025-6327
 - king-addons/CVE-2025-8489
 
 ## kirki-mock
@@ -24693,6 +24694,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-fundengine-mock
 - wordpress-fundengine/CVE-2026-32470
 
+## wordpress-g-ffl-checkout-mock
+- wordpress-g-ffl-checkout/CVE-2025-68001
+
 ## wordpress-garagesale-4532-mock
 - wordpress/CVE-2014-4532
 
@@ -24985,6 +24989,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-payplug-mock
 - wordpress-payplug/CVE-2026-39751
 
+## wordpress-performancestats-mock
+- wordpress-mywebtonet-performancestats/CVE-2025-22526
+
 ## wordpress-personal-qr-message-mock
 - wordpress-personal-qr-message/CVE-2026-16250
 - wordpress-personal-qr-message/CVE-2026-16250-rce
@@ -25154,6 +25161,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-spirit-wcdp-mock
 - wordpress-spirit-framework/CVE-2025-6388
 - wordpress-wc-designer-pro/CVE-2025-10897
+- wordpress-wc-designer-pro/CVE-2025-60219
 - wordpress-wc-designer-pro/CVE-2025-6439
 
 ## wordpress-ss-downloads-emailform-xss-mock
@@ -25167,6 +25175,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-story-chief-mock
 - wordpress-story-chief/CVE-2025-7441
+
+## wordpress-support-ticket-system-mock
+- wordpress-support-ticket-system/CVE-2025-60235
 
 ## wordpress-sureforms-berqwp-cf7-mock
 - wordpress-extensions-for-cf7/CVE-2025-7645
