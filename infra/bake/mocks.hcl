@@ -251,6 +251,7 @@ group "default" {
     "apprain-mock",
     "appserv-appservlang-mock",
     "apptha-mac-gallery-mock",
+    "apptivo-business-site-mock",
     "appweb-3008-mock",
     "appweb-ejs-xss-mock",
     "appy-pie-wp-mock",
@@ -8524,6 +8525,15 @@ target "apptha-mac-gallery-mock" {
   context    = "../docker/apptha-mac-gallery-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/apptha-mac-gallery-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "apptivo-business-site-mock" {
+  name       = "apptivo-business-site-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/apptivo-business-site-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/apptivo-business-site-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
