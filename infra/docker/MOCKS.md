@@ -409,6 +409,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ait-core-mock
 - ait-core/CVE-2026-105105
 
+## ait-csv-upload-mock
+- wordpress-ait-csv-import-export/CVE-2020-36849-upload
+
 ## ait-dsn-mock
 - ait-dsn/CVE-2026-60113
 
@@ -11491,6 +11494,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-ai-engine/CVE-2026-15988
 - wordpress-ai-feeds/CVE-2025-13597
 - wordpress-air-supply-theme/CVE-2025-69110
+- wordpress-ait-csv-import-export/CVE-2020-36849
 - wordpress-aiwu/CVE-2026-65507
 - wordpress-ajax-search-lite/CVE-2026-16258
 - wordpress-alisha-williams-theme/CVE-2026-65572
@@ -12294,6 +12298,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-simple-301-redirects/CVE-2021-24356
 - wordpress-simple-business-directory-pro/CVE-2025-31918
 - wordpress-simple-fields/CVE-2013-7476
+- wordpress-simple-file-list/CVE-2020-36847
 - wordpress-simple-login-log/CVE-2025-49438
 - wordpress-simple-membership/CVE-2016-10884
 - wordpress-simple-membership/CVE-2019-14328
@@ -13498,6 +13503,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## imap-starttls-detect-mock
 - general/imap-starttls-detect
+
+## imedia-mock
+- eibiz-imedia/CVE-2020-36892
 
 ## impresspages-mock
 - impresspages/CVE-2011-4932
@@ -19075,6 +19083,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## openbb-mock
 - openbb/openbb-read-sqli-member-xss
 
+## openbmcs-mock
+- openbmcs/CVE-2021-47703
+- openbmcs/CVE-2021-47718
+
 ## openc3-68271-mock
 - openc3-cosmos/CVE-2025-68271
 
@@ -22310,6 +22322,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## simple-ads-manager-mock
 - simple-ads-manager/CVE-2015-2825
+
+## simple-file-list-rename-mock
+- wordpress-simple-file-list/CVE-2020-36847-upload
 
 ## simple-filemanager-mock
 - simple-filemanager/simple-filemanager-login-bypass

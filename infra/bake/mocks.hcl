@@ -128,6 +128,7 @@ group "default" {
     "airplay-info-mock",
     "aistore-mock",
     "ait-core-mock",
+    "ait-csv-upload-mock",
     "ait-dsn-mock",
     "aitemi-m300-mock",
     "aiwu-mock",
@@ -2149,6 +2150,7 @@ group "default" {
     "imageview-admin-page-lfi-mock",
     "imap-mock",
     "imap-starttls-detect-mock",
+    "imedia-mock",
     "impresspages-mock",
     "improveseo-mock",
     "includer-mock",
@@ -3500,6 +3502,7 @@ group "default" {
     "openbao-mock",
     "openbb-board-fid-xss-mock",
     "openbb-mock",
+    "openbmcs-mock",
     "openc3-68271-mock",
     "opencart-1621-mock",
     "opencart-error-log-mock",
@@ -4513,6 +4516,7 @@ group "default" {
     "simatic-scalance-http-detect-mock",
     "simple-admin-mock",
     "simple-ads-manager-mock",
+    "simple-file-list-rename-mock",
     "simple-filemanager-mock",
     "simple-flash-video-xss-mock",
     "simple-form-ajax-mock",
@@ -7550,6 +7554,15 @@ target "ait-core-mock" {
   context    = "../docker/ait-core-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ait-core-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ait-csv-upload-mock" {
+  name       = "ait-csv-upload-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ait-csv-upload-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ait-csv-upload-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -25637,6 +25650,15 @@ target "imap-starttls-detect-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "imedia-mock" {
+  name       = "imedia-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/imedia-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/imedia-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "impresspages-mock" {
   name       = "impresspages-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -37709,6 +37731,15 @@ target "openbb-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "openbmcs-mock" {
+  name       = "openbmcs-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/openbmcs-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/openbmcs-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "openc3-68271-mock" {
   name       = "openc3-68271-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -46753,6 +46784,15 @@ target "simple-ads-manager-mock" {
   context    = "../docker/simple-ads-manager-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/simple-ads-manager-mock:${variant}"]
+}
+
+target "simple-file-list-rename-mock" {
+  name       = "simple-file-list-rename-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/simple-file-list-rename-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/simple-file-list-rename-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "simple-filemanager-mock" {
