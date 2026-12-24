@@ -24446,6 +24446,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-aspose-importer-exporter/CVE-2015-20124
 - wordpress-aspose-pdf-exporter/CVE-2015-20125
 
+## wp-baiduseo-mock
+- wordpress-baiduseo/CVE-2025-3917
+
 ## wp-banners-lite-cid-xss-mock
 - wordpress-wp-banners-lite/wp-banners-lite-show-cid-xss
 
@@ -24663,6 +24666,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-is-human-mock
 - wordpress/is-human-code-injection
+
+## wp-job-listings-mock
+- wordpress-job-listings/CVE-2025-3918
 
 ## wp-jobsearch-54186-mock
 - wordpress-wp-jobsearch/CVE-2026-54186
@@ -24935,6 +24941,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-paypal-converter-mock
 - wordpress/paypal-currency-converter-proxy-file-read
 
+## wp-peprodev-ups-mock
+- wordpress-peprodev-ups/CVE-2025-3844
+
 ## wp-photo-album-plus-search-xss-mock
 - wordpress/wp-photo-album-plus-search-xss
 
@@ -25150,6 +25159,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-wpbookit-mock
 - wordpress-wpbookit/CVE-2025-0357
 - wordpress-wpbookit/CVE-2025-0357-file-upload
+- wordpress-wpbookit/CVE-2025-3811
+- wordpress-wpbookit/CVE-2025-6058
+- wordpress-wpbookit/CVE-2025-6058-file-upload
 
 ## wp-wpml-mock
 - wordpress/CVE-2015-2315
