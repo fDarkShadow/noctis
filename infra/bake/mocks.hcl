@@ -111,6 +111,7 @@ group "default" {
     "agora-mock",
     "agora-project-fileread-mock",
     "agora-project-mock",
+    "ai-engine-mcp-mock",
     "ai-goofish-monitor-mock",
     "ai-image-alt-text-mock",
     "aihs-mock",
@@ -946,6 +947,7 @@ group "default" {
     "cups-1748-mock",
     "cups-2856-mock",
     "cups-mock",
+    "current-students-mock",
     "customer-support-system-mock",
     "cutenews-1659-mock",
     "cutenews-mock",
@@ -1471,6 +1473,7 @@ group "default" {
     "exponent-cms-6635-mock",
     "exponent-cms-8690-mock",
     "exponent-cms-9284-mock",
+    "export-wp-cookie-mock",
     "exposed-paths-mock",
     "expressionengine-mock",
     "expressjs-detect-mock",
@@ -1918,6 +1921,7 @@ group "default" {
     "horilla-mock",
     "horizon-qcms-mock",
     "horos-web-portal-traversal-mock",
+    "hospital-finaluser-jobbank-mock",
     "hosting-controller-mock",
     "hostinger-migrator-mock",
     "hotel-portal-xss-mock",
@@ -2129,6 +2133,7 @@ group "default" {
     "intelbras-ncloud-mock",
     "intelbras-ncloud300-telnet-mock",
     "intelbras-rf301k-mock",
+    "intelbras-rx-mock",
     "intelbras-wrn-detect-mock",
     "intelbras-wrn-mock",
     "intellio-visus-mock",
@@ -3087,6 +3092,7 @@ group "default" {
     "murrelektronik-impact67-mock",
     "musebot-mock",
     "music-daemon-mock",
+    "music-sheet-viewer-mock",
     "musicbox-xss-mock",
     "musicco-mock",
     "muster-mock",
@@ -3953,6 +3959,7 @@ group "default" {
     "postgresql-trust-mock",
     "postgresql-weak-password-mock",
     "postiz-19264-mock",
+    "postx-eventprime-wpshop-mock",
     "power-phlogger-mock",
     "powerjob-mock",
     "powerportal-mock",
@@ -4591,6 +4598,7 @@ group "default" {
     "splunk-8380-mock",
     "splunk-mock",
     "splunk-pg-mock",
+    "sports-rankings-lists-mock",
     "spring-boot-error-json-detect-mock",
     "spring-cloud-function-mock",
     "spring-cloud-gateway-actuator-detect-mock",
@@ -4935,6 +4943,7 @@ group "default" {
     "trendnet-tv-ip-ptcmd-mock",
     "tribiq-2727-mock",
     "tribisur-mock",
+    "tribulant-themebyname-mock",
     "tridium-niagara-detect-mock",
     "trihedral-vtscada-detect-mock",
     "trilium-68621-mock",
@@ -7285,6 +7294,15 @@ target "agora-project-mock" {
   context    = "../docker/agora-project-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/agora-project-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ai-engine-mcp-mock" {
+  name       = "ai-engine-mcp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ai-engine-mcp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ai-engine-mcp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -14762,6 +14780,15 @@ target "cups-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "current-students-mock" {
+  name       = "current-students-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/current-students-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/current-students-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "customer-support-system-mock" {
   name       = "customer-support-system-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -19457,6 +19484,15 @@ target "exponent-cms-9284-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "export-wp-cookie-mock" {
+  name       = "export-wp-cookie-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/export-wp-cookie-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/export-wp-cookie-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "exposed-paths-mock" {
   name       = "exposed-paths-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -23459,6 +23495,15 @@ target "horos-web-portal-traversal-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "hospital-finaluser-jobbank-mock" {
+  name       = "hospital-finaluser-jobbank-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hospital-finaluser-jobbank-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hospital-finaluser-jobbank-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "hosting-controller-mock" {
   name       = "hosting-controller-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -25338,6 +25383,15 @@ target "intelbras-rf301k-mock" {
   context    = "../docker/intelbras-rf301k-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/intelbras-rf301k-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "intelbras-rx-mock" {
+  name       = "intelbras-rx-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/intelbras-rx-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/intelbras-rx-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -33904,6 +33958,15 @@ target "music-daemon-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "music-sheet-viewer-mock" {
+  name       = "music-sheet-viewer-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/music-sheet-viewer-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/music-sheet-viewer-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "musicbox-xss-mock" {
   name       = "musicbox-xss-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -41651,6 +41714,15 @@ target "postiz-19264-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "postx-eventprime-wpshop-mock" {
+  name       = "postx-eventprime-wpshop-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/postx-eventprime-wpshop-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/postx-eventprime-wpshop-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "power-phlogger-mock" {
   name       = "power-phlogger-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -47339,6 +47411,15 @@ target "splunk-pg-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "sports-rankings-lists-mock" {
+  name       = "sports-rankings-lists-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sports-rankings-lists-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sports-rankings-lists-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "spring-boot-error-json-detect-mock" {
   name       = "spring-boot-error-json-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -50412,6 +50493,15 @@ target "tribisur-mock" {
   context    = "../docker/tribisur-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/tribisur-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "tribulant-themebyname-mock" {
+  name       = "tribulant-themebyname-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tribulant-themebyname-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tribulant-themebyname-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
