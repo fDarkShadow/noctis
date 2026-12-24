@@ -5,6 +5,7 @@ FASTX_MODE  "vuln" serves any file through /error/assets/, "patched" answers 200
             "catchall" returns a passwd file for every path, "other" is another product that serves passwd there
 """
 import os
+import posixpath
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from urllib.parse import unquote
 
@@ -31,10 +32,11 @@ class Handler(BaseHTTPRequestHandler):
         if self.path == "/":
             self._send(200, "<html><head><title>%s</title></head><body>Sign in</body></html>" % PRODUCT, "text/html")
         elif self.path.startswith("/error/assets/"):
-            wanted = unquote(self.path[len("/error/assets/"):])
+            name = unquote(self.path[len("/error/assets/"):])
+            wanted = posixpath.normpath(posixpath.join("/usr/lib/fastx3/client/assets", name))
             if MODE == "patched":
                 self._send(200, "")
-            elif MODE == "catchall" or wanted == "/etc/passwd":
+            elif MODE == "catchall" or (name.startswith("../") and wanted == "/etc/passwd"):
                 self._send(200, PASSWD)
             else:
                 self._send(404, "Not found")
