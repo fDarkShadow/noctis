@@ -2,6 +2,7 @@
 """Mock for CVE-2025-1661 (HUSKY), 1562 (FunnelKit Automations), 1638 (Alloggio) and 1671 (Academist).
 
 LOT2033_PRODUCT picks the product, LOT2033_MODE vuln|patched, LOT2033_VARIANT another behaviour.
+ Variant "localized" answers in Danish.
 """
 import json
 import os
@@ -52,7 +53,7 @@ class Handler(BaseHTTPRequestHandler):
         if PRODUCT == "husky" and VARIANT not in ("other", "noform"):
             # The search form sits on a page reached through the menu, not on the home or shop page.
             if path == "/":
-                return self._send(200, '<a href="/find/">Find</a>')
+                return self._send(200, '<link href="/wp-content/themes/shop/style.css"><a href="/find/">Find</a>')
             if path == "/find/":
                 return self._send(200, '<input type="hidden" class="woof_text_search_nonce" value="%s">' % NONCE)
         if PRODUCT in THEMES:
@@ -84,8 +85,8 @@ class Handler(BaseHTTPRequestHandler):
         if template in ("default", "../templates/default"):
             option = '<img src="" class="woof_husky_txt-option-thumbnail" alt="" />' + title
         else:
-            option = title + '<div class="woof_husky_txt-option-text">&nbsp;Wrong path to template%s%s.php</div>' % (
-                TEMPLATES, template)
+            option = title + '<div class="woof_husky_txt-option-text">&nbsp;%s%s%s.php</div>' % (
+                "Forkert sti til skabelon" if VARIANT == "localized" else "Wrong path to template", TEMPLATES, template)
         self._send(200, json.dumps({"options": [option], "pagination": {"pages": 1, "page": 1}}), "application/json")
 
 
