@@ -2225,9 +2225,11 @@ group "default" {
     "jet-engine-54187-mock",
     "jet-search-49079-mock",
     "jet-smart-filters-48875-mock",
+    "jetblocks-39451-mock",
     "jetblog-52696-mock",
     "jetbooking-mock",
     "jetbrains-ide-mock",
+    "jetelements-39447-mock",
     "jetengine-4352-mock",
     "jetengine-56068-mock",
     "jetformbuilder-12793-mock",
@@ -2239,6 +2241,7 @@ group "default" {
     "jetty-28169-mock",
     "jetty-test-webapp-mock",
     "jetty-webinf-mock",
+    "jetwoobuilder-39449-mock",
     "jgs-portal-mock",
     "jhttpd-traversal-mock",
     "jibble-web-server-mock",
@@ -4681,6 +4684,7 @@ group "default" {
     "sysaid-lshw-mock",
     "sysaid-mock",
     "syspass-mock",
+    "szechenyi-39429-mock",
     "ta-cms-lang-lfi-mock",
     "tabbycat-mock",
     "taifajobs-mock",
@@ -6028,6 +6032,7 @@ group "default" {
     "wpticket-15011-mock",
     "wptouch-path-disclosure-mock",
     "wptouch-redirect-mock",
+    "wptwhatsapp-39411-mock",
     "wpvivid-1357-mock",
     "wrenam-mock",
     "writesrv-mock",
@@ -26129,6 +26134,15 @@ target "jet-smart-filters-48875-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "jetblocks-39451-mock" {
+  name       = "jetblocks-39451-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/jetblocks-39451-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/jetblocks-39451-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "jetblog-52696-mock" {
   name       = "jetblog-52696-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -26153,6 +26167,15 @@ target "jetbrains-ide-mock" {
   context    = "../docker/jetbrains-ide-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/jetbrains-ide-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "jetelements-39447-mock" {
+  name       = "jetelements-39447-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/jetelements-39447-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/jetelements-39447-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -26252,6 +26275,15 @@ target "jetty-webinf-mock" {
   context    = "../docker/jetty-webinf-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/jetty-webinf-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "jetwoobuilder-39449-mock" {
+  name       = "jetwoobuilder-39449-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/jetwoobuilder-39449-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/jetwoobuilder-39449-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -48074,6 +48106,15 @@ target "syspass-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "szechenyi-39429-mock" {
+  name       = "szechenyi-39429-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/szechenyi-39429-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/szechenyi-39429-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "ta-cms-lang-lfi-mock" {
   name       = "ta-cms-lang-lfi-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -60171,6 +60212,15 @@ target "wptouch-redirect-mock" {
   context    = "../docker/wptouch-redirect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wptouch-redirect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wptwhatsapp-39411-mock" {
+  name       = "wptwhatsapp-39411-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wptwhatsapp-39411-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wptwhatsapp-39411-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
