@@ -210,6 +210,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - adcon-a840/adcon-a840-telnet-default-root
 
 ## adforest-mock
+- adforest/CVE-2025-8359
 - adforest/CVE-2026-1729
 
 ## adguard-h2c-mock
@@ -1729,6 +1730,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## beward-mock
 - beward/CVE-2025-34042
+
+## beyondcart-mock
+- beyondcart/CVE-2025-8570
 
 ## beyondtrust-2026-mock
 - beyondtrust/CVE-2026-1731
@@ -13721,6 +13725,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## kimai-mock
 - kimai/CVE-2013-10033
+
+## king-addons-mock
+- king-addons/CVE-2025-8489
 
 ## kirki-mock
 - kirki/CVE-2026-8206
