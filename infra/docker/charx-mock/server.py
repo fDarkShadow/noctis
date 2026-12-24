@@ -33,9 +33,13 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(401, {"error": "unauthorized"})
         if os.environ.get("CHARX_OTHER"):
             return self._send(200, {"a1": {"device_uid": "a1", "firmware_version": "1.0.0"}})
-        self._send(200, {"a1b2c3": {
+        body = {"a1b2c3": {
             "device_name": "ev1", "device_type": "CHARX SEC-3100", "device_uid": "a1b2c3",
-            "firmware_version": FW, "hardware_version": "02", "parent_device_uid": "a1b2c3", "position": 1}})
+            "firmware_version": FW, "hardware_version": "02", "parent_device_uid": "a1b2c3", "position": 1}}
+        if os.environ.get("CHARX_FW2"):  # a second controller of the same station
+            body["d4e5f6"] = dict(body["a1b2c3"], device_uid="d4e5f6", position=2,
+                                  firmware_version=os.environ["CHARX_FW2"])
+        self._send(200, body)
 
 
 if __name__ == "__main__":
