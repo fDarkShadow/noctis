@@ -1169,6 +1169,7 @@ group "default" {
     "dokeos-latex-xss-mock",
     "dokeos-mock",
     "dokploy-mock",
+    "dokploy-preview-mock",
     "dokuwiki-18123-mock",
     "dokuwiki-1960-mock",
     "dokuwiki-2129-mock",
@@ -1477,6 +1478,7 @@ group "default" {
     "fishcart-mock",
     "fitnesse-mock",
     "fiyo-cms-4032-mock",
+    "flagforge-mock",
     "flashcard-mock",
     "flashchat-topcmm-mock",
     "flashlight-mock",
@@ -3821,6 +3823,7 @@ group "default" {
     "psychoblogger-mock",
     "psychostats-1417-mock",
     "ptzoptics-mock",
+    "pubnet-mock",
     "pulsar-manager-mock",
     "pulse-cms-mock",
     "pulse-secure-mock",
@@ -16282,6 +16285,15 @@ target "dokploy-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "dokploy-preview-mock" {
+  name       = "dokploy-preview-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dokploy-preview-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dokploy-preview-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "dokuwiki-18123-mock" {
   name       = "dokuwiki-18123-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -19032,6 +19044,15 @@ target "fiyo-cms-4032-mock" {
   context    = "../docker/fiyo-cms-4032-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/fiyo-cms-4032-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "flagforge-mock" {
+  name       = "flagforge-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/flagforge-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/flagforge-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -39981,6 +40002,15 @@ target "ptzoptics-mock" {
   context    = "../docker/ptzoptics-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ptzoptics-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "pubnet-mock" {
+  name       = "pubnet-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pubnet-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pubnet-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
