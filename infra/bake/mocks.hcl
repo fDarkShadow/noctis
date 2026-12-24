@@ -596,6 +596,7 @@ group "default" {
     "carello-mock",
     "cart-engine-mock",
     "cart32-mock",
+    "cartheme-lot2287-mock",
     "cartweaver-adminhelp-lfi-mock",
     "case-theme-user-mock",
     "cassandra-mock",
@@ -5644,6 +5645,7 @@ group "default" {
     "wordpress-thememove-lfi-mock",
     "wordpress-themerex-505-mock",
     "wordpress-themes-2214-mock",
+    "wordpress-themes-2312-mock",
     "wordpress-themes-lfi-198-mock",
     "wordpress-themes-lfi-2026-mock",
     "wordpress-themes-lfi-2273-mock",
@@ -11516,6 +11518,15 @@ target "cart32-mock" {
   context    = "../docker/cart32-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cart32-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cartheme-lot2287-mock" {
+  name       = "cartheme-lot2287-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cartheme-lot2287-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cartheme-lot2287-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -56667,6 +56678,15 @@ target "wordpress-themes-2214-mock" {
   context    = "../docker/wordpress-themes-2214-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-themes-2214-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-themes-2312-mock" {
+  name       = "wordpress-themes-2312-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-themes-2312-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-themes-2312-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
