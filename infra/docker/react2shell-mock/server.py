@@ -3,7 +3,8 @@
 
 REACT2SHELL_MODE: vuln     — evaluates the payload's multiplication and answers
                              303 with x-action-redirect, like React 19.2.0
-                  patched  — the Server Function call fails (500)
+                  patched  — the Server Function call fails (404)
+                  redirect — vuln, behind a middleware redirect of / to /en
                   reflect  — not React: echoes the request body back
 """
 import os
@@ -41,13 +42,16 @@ class Handler(BaseHTTPRequestHandler):
         if not self.headers.get("Next-Action"):
             self.do_GET()
             return
+        if MODE == "redirect" and self.path == "/":
+            self._send(307, "", {"Location": "http://localhost:3000/en"})
+            return
         m = re.search(r'"_prefix":"var r=(\d{1,9})\*(\d{1,9});', body)
-        if (MODE == "vuln" and m and '"$1:__proto__:then"' in body
+        if (MODE in ("vuln", "redirect") and m and '"$1:__proto__:then"' in body
                 and "$1:constructor:constructor" in body and '"$@0"' in body):
             product = int(m.group(1)) * int(m.group(2))
             self._send(303, "0:{}\n", {"x-action-redirect": f"/noctis-probe?r={product};push"})
             return
-        self._send(500, '1:E{"digest":"2971658870"}\n')
+        self._send(404, "Server action not found.")
 
 
 if __name__ == "__main__":
