@@ -1,0 +1,5 @@
+FROM python:3.11-slim
+COPY server.py /app/server.py
+ENV WM_PRODUCT=IE-SW-VL08M WM_FIRMWARE=3.5.36.0
+EXPOSE 502
+CMD ["python3", "/app/server.py"]

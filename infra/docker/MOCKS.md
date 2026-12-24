@@ -20040,6 +20040,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## saurus-cms-1562-mock
 - saurus-cms/CVE-2015-1562
 
+## sauter-modulo-mock
+- sauter-modulo/CVE-2025-41723
+
 ## savant-mock
 - savant/CVE-2000-0521
 
@@ -23096,6 +23099,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wegia-login-mock
 - wegia/CVE-2026-28411
 
+## weidmueller-ie-sw-mock
+- weidmueller-ie-sw/CVE-2025-41651
+- weidmueller-ie-sw/CVE-2025-41652
+
 ## weidmueller-router-mock
 - weidmueller-ie-sr-2tx/CVE-2026-63586
 
@@ -23106,6 +23113,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## weknora-mock
 - weknora/CVE-2026-30860
 - weknora/CVE-2026-30861
+
+## welotec-egos-mock
+- welotec-egos/CVE-2025-41702
 
 ## wepresent-wipg-detect-mock
 - wepresent-wipg/wepresent-wipg-detect
