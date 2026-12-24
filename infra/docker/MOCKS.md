@@ -1705,6 +1705,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## bigace-cms-404-url-xss-mock
 - bigace-cms/bigace-cms-404-url-xss
 
+## bigant-mock
+- bigant-server/CVE-2025-0364
+
 ## bigcommerce-mcp-mock
 - bigcommerce-api-mcp/CVE-2026-138034
 
@@ -24306,6 +24309,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-directory-kit-mock
 - wordpress-wp-directory-kit/CVE-2026-18473
 
+## wp-directorybox-mock
+- wordpress-directorybox-manager/CVE-2025-0316
+
 ## wp-dokan-mock
 - wordpress-dokan/CVE-2026-119220
 
@@ -24905,6 +24911,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-webengage-4574-mock
 - wordpress/CVE-2014-4574
+
+## wp-wpbookit-mock
+- wordpress-wpbookit/CVE-2025-0357
+- wordpress-wpbookit/CVE-2025-0357-file-upload
 
 ## wp-wpml-mock
 - wordpress/CVE-2015-2315
