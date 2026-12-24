@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Mock of the RuoYi login page. MODE: vuln (4.8.2) | patched (4.8.3) | other (another application with ?v= assets).
+# Mock of the RuoYi login page. MODE: vuln (4.8.2) | patched (4.8.3, outside the advisory's range) | other (another application with ?v= assets).
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from urllib.parse import parse_qs, urlsplit
