@@ -1427,6 +1427,7 @@ group "default" {
     "engenius-enshare-mock",
     "enigma2-mock",
     "enip-detect-mock",
+    "eniture-carrier-quotes-mock",
     "eniture-usps-rules-mock",
     "enquiry-59512-mock",
     "enswitch-mock",
@@ -6015,6 +6016,7 @@ group "default" {
     "wp-lot2367-mock",
     "wp-lot239-2026-mock",
     "wp-lot2425-mock",
+    "wp-lot2446-mock",
     "wp-lot248-mock",
     "wp-lot250-mock",
     "wp-lot287-mock",
@@ -19135,6 +19137,15 @@ target "enip-detect-mock" {
   context    = "../docker/enip-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/enip-detect-mock:${variant}"]
+}
+
+target "eniture-carrier-quotes-mock" {
+  name       = "eniture-carrier-quotes-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/eniture-carrier-quotes-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/eniture-carrier-quotes-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "eniture-usps-rules-mock" {
@@ -60188,6 +60199,15 @@ target "wp-lot2425-mock" {
   context    = "../docker/wp-lot2425-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-lot2425-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-lot2446-mock" {
+  name       = "wp-lot2446-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-lot2446-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-lot2446-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

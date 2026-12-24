@@ -5146,6 +5146,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## enip-detect-mock
 - general/enip-detect
 
+## eniture-carrier-quotes-mock
+- ltl-freight-quotes-estes/CVE-2024-13488
+- ltl-freight-quotes-xpo/CVE-2024-13490
+- ltl-freight-quotes/CVE-2024-13489
+- shipengine-shipping-quotes/CVE-2024-13531
+- small-package-quotes-fedex/CVE-2024-13491
+
 ## eniture-usps-rules-mock
 - wordpress-small-package-quotes-usps/CVE-2024-13533
 
@@ -27679,6 +27686,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-cleantalk-security/CVE-2024-13365-file-upload
 - wordpress-cozystay-theme/CVE-2024-13410
 - wordpress-realestate-7/CVE-2024-13421
+
+## wp-lot2446-mock
+- wordpress-cozystay-theme/CVE-2024-13412
+- wordpress-designthemes-core-features/CVE-2024-13471
+- wordpress-ebook-downloader/CVE-2024-13435
+- wordpress-ltl-freight-quotes-wwe/CVE-2024-13473
+- wordpress-trash-duplicate-and-301-redirect/CVE-2024-13468
 
 ## wp-lot248-mock
 - wordpress-give/CVE-2026-82675
