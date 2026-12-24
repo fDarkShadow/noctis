@@ -372,6 +372,7 @@ group "default" {
     "axel-gstfcgi-mock",
     "axigen-3459-mock",
     "axigen-webadmin-mock",
+    "axiomthemes-lot2323-mock",
     "axis-camera-8256-mock",
     "axis-camera-mock",
     "axis-commerce-search-xss-mock",
@@ -5330,6 +5331,7 @@ group "default" {
     "wordpress-2025-lot2247-mock",
     "wordpress-2025-lot2252-mock",
     "wordpress-2025-lot2267-mock",
+    "wordpress-2025-lot2309-mock",
     "wordpress-2026-lot112-mock",
     "wordpress-2026-lot128-mock",
     "wordpress-2026-lot139-mock",
@@ -5663,6 +5665,7 @@ group "default" {
     "wordpress-themes-2312-mock",
     "wordpress-themes-2318-mock",
     "wordpress-themes-2319-mock",
+    "wordpress-themes-2325-mock",
     "wordpress-themes-lfi-198-mock",
     "wordpress-themes-lfi-2026-mock",
     "wordpress-themes-lfi-2273-mock",
@@ -9531,6 +9534,15 @@ target "axigen-webadmin-mock" {
   context    = "../docker/axigen-webadmin-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/axigen-webadmin-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "axiomthemes-lot2323-mock" {
+  name       = "axiomthemes-lot2323-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/axiomthemes-lot2323-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/axiomthemes-lot2323-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -53867,6 +53879,15 @@ target "wordpress-2025-lot2267-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-2025-lot2309-mock" {
+  name       = "wordpress-2025-lot2309-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-2025-lot2309-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-2025-lot2309-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-2026-lot112-mock" {
   name       = "wordpress-2026-lot112-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -56861,6 +56882,15 @@ target "wordpress-themes-2319-mock" {
   context    = "../docker/wordpress-themes-2319-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-themes-2319-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-themes-2325-mock" {
+  name       = "wordpress-themes-2325-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-themes-2325-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-themes-2325-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
