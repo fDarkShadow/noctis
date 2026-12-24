@@ -1951,6 +1951,7 @@ group "default" {
     "includer-mock",
     "indusoft-web-studio-detect-mock",
     "infility-global-mock",
+    "infoblox-netmri-32814-mock",
     "infoblox-netmri-detect-mock",
     "infoblox-netmri-mock",
     "informix-detect-mock",
@@ -23194,6 +23195,15 @@ target "infility-global-mock" {
   context    = "../docker/infility-global-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/infility-global-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "infoblox-netmri-32814-mock" {
+  name       = "infoblox-netmri-32814-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/infoblox-netmri-32814-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/infoblox-netmri-32814-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
