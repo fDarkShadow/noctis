@@ -7804,6 +7804,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - urbango-membership/CVE-2025-3278
 - wordpress-abelle-theme/CVE-2025-69142
 - wordpress-advanced-posts-listing/CVE-2026-39796
+- wordpress-affiliatewp/CVE-2025-8877
 - wordpress-age-restriction/CVE-2025-7401
 - wordpress-agora-theme/CVE-2026-65578
 - wordpress-agricola-theme/CVE-2026-65579
@@ -7883,6 +7884,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-popup-by-supsystic/CVE-2026-18322
 - wordpress-preservation-theme/CVE-2026-54859
 - wordpress-printy-theme/CVE-2026-54858
+- wordpress-propovoice/CVE-2025-8422
 - wordpress-putter-theme/CVE-2025-69147
 - wordpress-quirky-theme/CVE-2026-54857
 - wordpress-rccp-free/CVE-2025-7955
@@ -24145,6 +24147,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## woo-product-filter-2317-mock
 - wordpress-woo-product-filter/CVE-2025-2317
+
+## woo-product-filter-8416-mock
+- wordpress-woo-product-filter/CVE-2025-8416
 
 ## woo-product-filter-mock
 - wordpress-woo-product-filter/CVE-2026-3830

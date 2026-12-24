@@ -5249,6 +5249,7 @@ group "default" {
     "wonderdesk-1788-mock",
     "woo-jtl-connector-mock",
     "woo-product-filter-2317-mock",
+    "woo-product-filter-8416-mock",
     "woo-product-filter-mock",
     "woocommerce-blocks-mock",
     "woolentor-lfi-mock",
@@ -52966,6 +52967,15 @@ target "woo-product-filter-2317-mock" {
   context    = "../docker/woo-product-filter-2317-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/woo-product-filter-2317-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "woo-product-filter-8416-mock" {
+  name       = "woo-product-filter-8416-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/woo-product-filter-8416-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/woo-product-filter-8416-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
