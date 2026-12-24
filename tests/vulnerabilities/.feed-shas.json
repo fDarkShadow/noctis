@@ -14191,7 +14191,7 @@
   "zyxel/zyxel-rompager-rpauth-xss.yaml": "70b02020c6f699f9695c1c4d9f1b920792503b13e16c706a392f549f3a021cb3",
   "zyxel/zyxel-router-http-detect.yaml": "f418f7a97d1d6210e0fedf115b3d0fc53f529f7900c742a6d5e05021ea872143",
   "wordpress-aihub-theme/CVE-2025-1093.yaml": "ba28857eab7bd17e15670fff9ee391ee06f508f347f818ac22d87e75deca6254",
-  "wordpress-cpi-wp-migration/CVE-2025-11170.yaml": "4e8f2d4d5b1f8c076e628abc63c2aa9a41614f0691f0ce0f8886d7a0590049d4",
-  "wordpress-felan-framework/CVE-2025-10850.yaml": "ebcb67010648c8d8f0d4405c32fd5852895f69a7c9448988d5d64e35e94038b2",
+  "wordpress-cpi-wp-migration/CVE-2025-11170.yaml": "8b3948780a3a588e00f6132754a7a617cafc9cd463d654cde3bbdc256c2c7cb1",
+  "wordpress-felan-framework/CVE-2025-10850.yaml": "4d571b44b91d412d6d633014580c861765510ce0a12e845636bc18545082df70",
   "wordpress-ce21-suite/CVE-2025-11007.yaml": "d5a503a37f1c64ad51d49d68ad3689acea125aed1fe81279bd795527faaf2ed8"
 }

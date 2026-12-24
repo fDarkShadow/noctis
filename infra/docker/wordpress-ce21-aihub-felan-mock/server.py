@@ -2,7 +2,7 @@
 # Mock of WordPress version files for CE21 Suite, the AI Hub theme and Felan Framework.
 # LOT_PRODUCT: ce21 | aihub | felan; LOT_MODE: vuln | patched; LOT_VARIANT: assets (no readme, the
 # version is only on the home page), libs (home page carries bundled libraries only), other (another
-# product under the same paths).
+# product under the same paths), mixed (assets disagree on the version).
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
@@ -26,7 +26,7 @@ def pages():
         out["/wp-content/themes/aihub/style.css"] = "/*\nTheme Name: %s\nVersion: %s\n*/\n" % (name, ver)
     elif PRODUCT == "felan":
         ver = "1.1.4" if VULN else "1.1.5"
-        if VARIANT not in ("assets", "libs"):
+        if VARIANT not in ("assets", "libs", "mixed"):
             name = "Another Framework" if VARIANT == "other" else "Felan Framework"
             out[FELAN + "readme.txt"] = "=== %s ===\nStable tag: %s\n" % (name, ver)
         libs = ('<script src="/wp-includes/js/jquery/jquery.min.js?ver=3.7.1"></script>\n'
@@ -35,6 +35,10 @@ def pages():
         own = '<script src="%sassets/js/frontend.min.js?ver=%s"></script>\n' % (FELAN, ver)
         if VARIANT == "assets":
             out["/"] = "<html>\n" + libs + own + "</html>\n"
+        elif VARIANT == "mixed":
+            # an unlisted bundled library next to the plugin's own asset
+            lib = '<script src="%sassets/js/unlisted-widget.js?ver=1.0.0"></script>\n' % FELAN
+            out["/"] = "<html>\n" + lib + own + "</html>\n"
         elif VARIANT == "libs":
             out["/"] = "<html>\n" + libs + "</html>\n"
     return out

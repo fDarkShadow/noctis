@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # Mock of WordPress with the "WP for CPI" migration plugin. CPI_MODE: vuln (upload stored and run),
-# noexec (stored, served as text), patched (import action refused), other (no such plugin).
+# noexec (stored, served as text),
+# denied (stored, request refused), patched (import action refused), other (no such plugin).
 import base64
 import os
 import re
@@ -34,6 +35,9 @@ class Handler(BaseHTTPRequestHandler):
             self._send(200, "=== WP移行専用プラグイン for CPI ===\nStable tag: 1.0.2\n")
         elif self.path.startswith(BASE + "/storage/") and self.path.rsplit("/", 1)[1] in FILES:
             name = self.path.rsplit("/", 1)[1]
+            if MODE == "denied":
+                self._send(403, "Forbidden")
+                return
             if MODE == "noexec":
                 self._send(200, FILES[name])
                 return
@@ -46,7 +50,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         length = int(self.headers.get("Content-Length") or 0)
         form = parse_qs(self.rfile.read(length).decode("latin-1"))
-        if self.path != "/wp-admin/admin-ajax.php?action=cpiwm_import" or MODE not in ("vuln", "noexec"):
+        if self.path != "/wp-admin/admin-ajax.php?action=cpiwm_import" or MODE not in ("vuln", "noexec", "denied"):
             self._send(400, "0")
             return
         try:
