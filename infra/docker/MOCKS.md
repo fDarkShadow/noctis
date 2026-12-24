@@ -4808,6 +4808,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## easycafe-mock
 - easycafe/CVE-2025-34119
 
+## easyform-entry-report-mock
+- wordpress-easy-form/CVE-2025-66117
+
 ## easyio-bacnet-injection-mock
 - easyio/easyio-bacnet-discover-devices-command-injection
 
@@ -11655,6 +11658,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-media-from-ftp/CVE-2018-5310
 - wordpress-medicenter-theme/CVE-2025-54014
 - wordpress-membership-by-supsystic/CVE-2020-37244
+- wordpress-membership-for-woocommerce/CVE-2025-67909
 - wordpress-mentoring/CVE-2025-13618
 - wordpress-meta-box/CVE-2019-14793
 - wordpress-meta-box/CVE-2019-14794
@@ -14639,6 +14643,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## leaguemanager-mock
 - leaguemanager/CVE-2013-1852
+
+## learnpress-ajax-nonce-mock
+- wordpress-learnpress/CVE-2025-66054
 
 ## leemons-mock
 - leemons/CVE-2026-157314
@@ -20424,6 +20431,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## promotic-mock
 - promotic/CVE-2011-4518
+
+## propertyhive-applicant-export-mock
+- wordpress-propertyhive/CVE-2025-66088
 
 ## proquiz-mock
 - proquiz/proquiz-admin-login-sqli
@@ -27657,6 +27667,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wpforo-49767-mock
 - wordpress-wpforo/CVE-2026-49767
+
+## wpforo-revision-read-mock
+- wordpress-wpforo/CVE-2025-66070
 
 ## wpma-coupons-mock
 - wordpress-wp-marketing-automations/CVE-2025-2186
