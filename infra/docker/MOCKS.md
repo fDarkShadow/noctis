@@ -2266,6 +2266,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - general/CVE-1999-0639
 
 ## charx-mock
+- phoenix-charx/CVE-2025-25270
 - phoenix-charx/CVE-2026-44098
 
 ## charx-mqtt-mock
@@ -2734,6 +2735,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## clockify-lite-mock
 - wordpress-clockinator-lite/CVE-2026-124815
+
+## cloudclassroom-cve-2025-26198-mock
+- cloudclassroom/CVE-2025-26198
 
 ## cloudcmd-mock
 - cloud-commander/CVE-2026-130072
