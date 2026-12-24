@@ -53,6 +53,8 @@ class Handler(BaseHTTPRequestHandler):
         else:
             ok = target == "/etc/passwd"
         if not ok:
+            if MODE == "windows":  # display_errors=On: the fatal error of the missing file is answered with 200
+                return self._send(200, "<br />\n<b>Fatal error</b>: Failed opening required '/wp-load.php'")
             return self._send(500, "")
         return self._attach(target.rsplit("/", 1)[1], FILES[target])
 

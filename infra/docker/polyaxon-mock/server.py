@@ -2,7 +2,7 @@
 """Polyaxon artifacts API: vuln (traversal), patched (400), catch-all (passwd everywhere), other product."""
 import os
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-from urllib.parse import parse_qs, urlsplit
+from urllib.parse import parse_qs, unquote, urlsplit
 from mocklib import serve
 
 MODE = os.environ.get("POLYAXON_MODE", "patched")
@@ -27,11 +27,11 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(200, PASSWD, "application/octet-stream")
         if MODE == "other" or not (url.path.startswith("/streams/v1/") and url.path.endswith("/artifact")):
             return self._send(404, "Not found")
-        run = url.path.split("/")[-2]
+        run = unquote(url.path.split("/")[-2])
         path = parse_qs(url.query).get("path", [""])[0]
         if MODE == "patched" and path.startswith(".."):
             return self._send(400, "Invalid path: path traversal")
-        if path.startswith("../") and path.endswith("/etc/passwd"):
+        if run == ".." and path.startswith("../") and path.endswith("/etc/passwd"):
             return self._send(200, PASSWD, "application/octet-stream")
         return self._send(404, "Artifact not found: filepath=%s/%s" % (run, path))
 
