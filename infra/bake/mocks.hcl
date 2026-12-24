@@ -3693,6 +3693,8 @@ group "default" {
     "plain-http-on-tls-mock",
     "plane-30244-mock",
     "planet-ip-camera-mock",
+    "planet-uni-nms-mock",
+    "planet-wgs-switch-mock",
     "planex-csw50hd-detect-mock",
     "planex-mock",
     "plano-mock",
@@ -3782,6 +3784,7 @@ group "default" {
     "production-ssm-mock",
     "profilegrid-mock",
     "profilepress-66047-mock",
+    "profitori-mock",
     "proftpd-backdoor-mock",
     "proftpd-mock",
     "progauge-maglink-mock",
@@ -38822,6 +38825,24 @@ target "planet-ip-camera-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "planet-uni-nms-mock" {
+  name       = "planet-uni-nms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/planet-uni-nms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/planet-uni-nms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "planet-wgs-switch-mock" {
+  name       = "planet-wgs-switch-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/planet-wgs-switch-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/planet-wgs-switch-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "planex-csw50hd-detect-mock" {
   name       = "planex-csw50hd-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -39605,6 +39626,15 @@ target "profilepress-66047-mock" {
   context    = "../docker/profilepress-66047-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/profilepress-66047-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "profitori-mock" {
+  name       = "profitori-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/profitori-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/profitori-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

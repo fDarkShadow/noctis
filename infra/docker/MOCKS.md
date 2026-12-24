@@ -19037,6 +19037,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## planet-ip-camera-mock
 - planet/planet-ip-camera-default-credentials
 
+## planet-uni-nms-mock
+- planet-uni-nms/CVE-2025-46273
+- planet-uni-nms/CVE-2025-46274
+
+## planet-wgs-switch-mock
+- planet-wgs-switch/CVE-2025-46275
+
 ## planex-csw50hd-detect-mock
 - planex/planex-csw50hd-detect
 
@@ -19308,6 +19315,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## profilepress-66047-mock
 - wordpress-wp-user-avatar/CVE-2026-66047
+
+## profitori-mock
+- profitori/CVE-2025-4631
 
 ## proftpd-backdoor-mock
 - proftpd/CVE-2010-20103
