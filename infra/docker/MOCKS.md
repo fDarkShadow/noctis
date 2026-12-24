@@ -10928,6 +10928,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - splunk/CVE-2016-4859
 - splunk/CVE-2017-5607
 - splunk/CVE-2017-5880
+- splunk/CVE-2025-20371
 - splunk/CVE-2026-76262
 - splunk/CVE-2026-76321
 - squid/CVE-2016-10003
@@ -13092,6 +13093,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## icecms-mock
 - icecms/CVE-2026-111685
+
+## icecms-square-mock
+- icecms/CVE-2025-22983
+- icecms/CVE-2025-22984
 
 ## icecoder-mock
 - icecoder/CVE-2026-63722
@@ -24414,6 +24419,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - watchguard-firebox/watchguard-firebox-web-detect
 
 ## watchguard-ike-mock
+- watchguard-firebox/CVE-2025-1545
 - watchguard-firebox/CVE-2026-1498
 - watchguard-firebox/CVE-2026-93865
 
