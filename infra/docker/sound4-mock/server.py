@@ -30,7 +30,11 @@ class Handler(BaseHTTPRequestHandler):
             '<input name="username"><input type="password" name="password"></form></body></html>')
 
     def do_GET(self):
-        if MODE == "other":
+        if "restorefactory" in self.path:
+            os._exit(1)  # a test must never call it
+        if MODE == "index_only" and self.path == "/login.php":
+            self._send(404, "Not found")
+        elif MODE == "other":
             self._send(200, '<html><form><input name="username"><input name="password"></form></html>')
         elif MODE == "mention":
             self._send(200, "<html><body>We are a SOUND4 reseller.</body></html>")
@@ -47,7 +51,7 @@ class Handler(BaseHTTPRequestHandler):
         if MODE == "slow":
             time.sleep(3)
         sleep = re.match(r"\$\(sleep (\d+)\)$", password)
-        if sleep and MODE in ("vuln", "other", "mention"):
+        if sleep and MODE in ("vuln", "index_only", "other", "mention"):
             time.sleep(min(int(sleep.group(1)), 20))
         self.do_GET()
 

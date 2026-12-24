@@ -2584,7 +2584,7 @@
   "easyphp/CVE-2023-53941.yaml": "d34f93955f1bccd8255011026a24fb3f9230bd586509f89a80ff45f6f6f3f1d5",
   "sound4/CVE-2023-53963.yaml": "92c8e50c432e707268d65c61be7319d5bc5b70e6a18c7678e80bd7c3ba721bcd",
   "sound4/CVE-2023-53964.yaml": "81a8a9905dfa6f19ba04eba530953329e86ff743523b0846acf0f5cb30810eb2",
-  "screen-sft-dab/CVE-2023-53968.yaml": "7ee89c7c85c0bfa5ec2bec4195e49fb89d538870dec2a040bca4a599e32ae765",
+  "screen-sft-dab/CVE-2023-53968.yaml": "d0d5283a798bb7deb35252dcc57113e072686683b1c13618903a357d12dee5a7",
   "easyphp/easyphp-phpinfo-exposure.yaml": "a0b8915ef635e5d77f24558d731647bba2bbaab28393884434aeb466c96f0abd",
   "easysiteedit/sublink-lfi.yaml": "f0d2a0c09033b346586e68b98b770261f0d8f5db74c6fc30ad813bdb258369e0",
   "eaton-network-shutdown-module/eaton-nsm-view-list-code-execution.yaml": "7717813ee75b67dc14bf61c49bad68e55848887ef761f990bd5813edebcc5481",
