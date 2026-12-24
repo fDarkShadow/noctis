@@ -13941,6 +13941,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - pepperl-fuchs-io-link-master/CVE-2026-27546
 - wordpress-ni-woocommerce-sales-report/CVE-2026-78472
 
+## lot2020-mock
+- wordpress-easycommerce/CVE-2025-11457
+- wordpress-elex-helpdesk/CVE-2025-11456
+- wordpress-search-and-go-theme/CVE-2025-11522
+- wordpress-tablesome/CVE-2025-11499
+- wordpress-wp-freeio/CVE-2025-11533
+
 ## lot234-2026-mock
 - bird-lg-go/CVE-2026-63644
 - craftcms/CVE-2026-115934
