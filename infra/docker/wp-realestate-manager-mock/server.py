@@ -30,9 +30,12 @@ class Handler(BaseHTTPRequestHandler):
         if path == plugin + "readme.txt" and VARIANT == "":
             return self._send(200, "=== WP Real Estate Manager ===\nStable tag: %s\n" % version)
         if path == "/":
-            if VARIANT == "libs":
+            if VARIANT == "mixed":
+                tags = [plugin + "assets/css/iconmoon.css?ver=1.0.0", plugin + "assets/js/wp-rem-front.js?ver=3.1",
+                        plugin + "assets/js/responsive-calendar.js?ver=2.2"]
+            elif VARIANT == "libs":
                 tags = [plugin + "assets/js/swiper.min.js?ver=2.5.1", plugin + "assets/vendor/x.js?ver=1.0.0",
-                        plugin + "assets/js/main.js?ver=6.7.1"]
+                        plugin + "assets/js/main.js?ver=6.7.1", plugin + "assets/js/map-clusterer.js?ver=1.0.1"]
             else:
                 tags = [plugin + "assets/js/select2.min.js?ver=1.0.0",
                         plugin + "assets/js/wp-rem-front.js?ver=" + version]

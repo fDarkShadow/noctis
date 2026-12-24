@@ -27,6 +27,8 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         raw = self.rfile.read(int(self.headers.get("Content-Length", 0))).decode("utf-8", "replace")
+        if VARIANT == "figma" and self.path.startswith("/messages"):
+            return self._send(400, "No transport found for sessionId noctis")
         if self.path != "/mcp":
             return self._send(404, "Not found")
         try:
