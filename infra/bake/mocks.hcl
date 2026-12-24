@@ -569,6 +569,7 @@ group "default" {
     "canon-lbp6030w-mock",
     "canon-mf-access-bypass-mock",
     "canon-printer-http-detect-mock",
+    "cap-collectif-mock",
     "capella-mock",
     "capgo-mock",
     "capgo-rescind-mock",
@@ -981,6 +982,7 @@ group "default" {
     "dasblog-mock",
     "dashboard-builder-14615-mock",
     "data-center-audit-mock",
+    "data-center-expert-mock",
     "databasus-mock",
     "databuff-mock",
     "datacycle-32820-mock",
@@ -2699,6 +2701,7 @@ group "default" {
     "mcp-atlassian-77242-mock",
     "mcp-atlassian-mock",
     "mcp-gitlab-mock",
+    "mcp-inspector-mock",
     "mcp-memory-service-mock",
     "mcp-python-interpreter-mock",
     "mcp-toolbox-115487-mock",
@@ -10944,6 +10947,15 @@ target "canon-printer-http-detect-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "cap-collectif-mock" {
+  name       = "cap-collectif-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cap-collectif-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cap-collectif-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "capella-mock" {
   name       = "capella-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -14627,6 +14639,15 @@ target "data-center-audit-mock" {
   context    = "../docker/data-center-audit-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/data-center-audit-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "data-center-expert-mock" {
+  name       = "data-center-expert-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/data-center-expert-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/data-center-expert-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -29986,6 +30007,15 @@ target "mcp-gitlab-mock" {
   context    = "../docker/mcp-gitlab-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mcp-gitlab-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mcp-inspector-mock" {
+  name       = "mcp-inspector-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mcp-inspector-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mcp-inspector-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
