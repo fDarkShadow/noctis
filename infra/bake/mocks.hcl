@@ -4304,6 +4304,7 @@ group "default" {
     "servu-4800-mock",
     "servu-mock",
     "setseed-mock",
+    "seur-nasa-hotel-booking-wp-mock",
     "sfs-ez-hotscripts-mock",
     "sgallery-mock",
     "sgdynamo-htname-mock",
@@ -4938,6 +4939,7 @@ group "default" {
     "ultravnc-repeater-mock",
     "umbraco-mock",
     "una-cms-mock",
+    "unfoldwp-loadposts-mock",
     "unform-docflow-mock",
     "unform-mock",
     "ungallery-source-pic-lfi-mock",
@@ -44663,6 +44665,15 @@ target "setseed-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "seur-nasa-hotel-booking-wp-mock" {
+  name       = "seur-nasa-hotel-booking-wp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/seur-nasa-hotel-booking-wp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/seur-nasa-hotel-booking-wp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "sfs-ez-hotscripts-mock" {
   name       = "sfs-ez-hotscripts-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -50332,6 +50343,15 @@ target "una-cms-mock" {
   context    = "../docker/una-cms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/una-cms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "unfoldwp-loadposts-mock" {
+  name       = "unfoldwp-loadposts-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/unfoldwp-loadposts-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/unfoldwp-loadposts-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
