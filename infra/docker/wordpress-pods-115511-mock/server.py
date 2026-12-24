@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Pods form handler. vuln: 3.3.9.2, pod "book" runs the query; nopod: 3.3.9.2, no usable content type; patched: 3.3.9.3.
+# Pods form handler. vuln: 3.3.9.2, pod "book" runs the query; nopod: 3.3.9.2, no usable content type; patched: 3.3.9.3; backport: 3.2.8.5.
 import os
 import re
 import time
@@ -26,7 +26,7 @@ class Handler(BaseHTTPRequestHandler):
         if MODE == "other":
             self._send(404, "Not found")
         elif self.path == "/wp-content/plugins/pods/readme.txt":
-            version = "3.3.9.3" if MODE == "patched" else "3.3.9.2"
+            version = {"patched": "3.3.9.3", "backport": "3.2.8.5"}.get(MODE, "3.3.9.2")
             self._send(200, "=== Pods - Custom Content Types and Fields ===\nStable tag: %s\n" % version)
         elif self.path == "/?rest_route=/wp/v2/types":
             self._send(200, '{"post":{"slug":"post"},"page":{"slug":"page"},"wp_block":{"slug":"wp_block"},"book":{"slug":"book"}}', "application/json")

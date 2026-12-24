@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # EC-CUBE 3 storefront under /html and its /_fragment signature check (Symfony UriSigner).
-# vuln: Silex default key md5(<root>/vendor/...); patched: random key.
+# vuln: Silex default key md5(<root>/vendor/...); patched: random key; old: vulnerable 3.0.5 storefront (no ?v= on assets).
 import os
 import base64
 import hashlib
@@ -15,7 +15,7 @@ MODE = os.environ.get("ECCUBE_MODE", "patched")
 
 ROOT = "/var/www/app"
 KEY = hashlib.md5((ROOT + "/vendor/silex/silex/src/Silex/Provider").encode()).hexdigest()
-if MODE != "vuln":
+if MODE not in ("vuln", "old"):
     KEY = secrets.token_hex(32)
 
 
@@ -34,6 +34,8 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         path, _, query = self.path.partition("?")
         page = '<html><head><title>EC-CUBE SHOP</title><link rel="stylesheet" href="/template/default/css/style.css?v=3.0.18"></head><body>%s</body></html>'
+        if MODE == "old":
+            page = page.replace("?v=3.0.18", "").replace("</head>", '<script src="/template/default/js/eccube.js"></script></head>')
         if MODE == "other":
             self._send(404, "Not found")
         elif path == "/html/":
