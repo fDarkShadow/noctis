@@ -4678,6 +4678,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## enet-smart-home-mock
 - enet-smart-home/CVE-2026-26366
 
+## engenius-enshare-mock
+- engenius-enshare/CVE-2025-34035
+
 ## enigma2-mock
 - enigma2/CVE-2012-1024
 
@@ -13494,6 +13497,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## kerio-control-dologin-xss-mock
 - kerio-control/kerio-control-dologin-hash-xss
+
+## kerio-control-gfiagent-mock
+- kerio-control/CVE-2025-34069
 
 ## kerio-winroute-mock
 - kerio-control/kerio-winroute-php-source-disclosure
