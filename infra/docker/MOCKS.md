@@ -5465,7 +5465,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - ganglia/CVE-2013-6395
 
 ## garrettcom-getsysteminformation-mock
-- garrettcom/garrettcom-getsysteminformation-auth-bypass
+- garrettcom/CVE-2017-20234
 
 ## garrettcom-switch-detect-mock
 - garrettcom/garrettcom-switch-detect
@@ -19996,6 +19996,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## servicenow-ssti-mock
 - servicenow/CVE-2024-4879
 
+## serviio-config-api-mock
+- serviio/CVE-2017-20217
+
 ## serviio-mock
 - serviio/CVE-2017-20220
 
@@ -21324,6 +21327,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## telesquare-sdt-cs3b1-systemutil-info-disclosure-mock
 - telesquare-sdt-cs3b1/telesquare-sdt-cs3b1-systemutil-info-disclosure
+
+## telesquare-sdt-cs3b1-webdav-mock
+- telesquare-sdt-cs3b1/CVE-2017-20224
 
 ## telestar-airmusic-mock
 - telestar/CVE-2019-13474
@@ -23386,6 +23392,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-buddystream-sharebox-content-xss-mock
 - wordpress-buddystream/wordpress-buddystream-sharebox-content-xss
+
+## wordpress-car-park-booking-mock
+- wordpress-car-park-booking/CVE-2017-20243
 
 ## wordpress-cargo-events-2026-mock
 - wordpress-events-manager/CVE-2026-18050
