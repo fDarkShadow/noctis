@@ -11449,6 +11449,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-backstage/CVE-2026-9842
 - wordpress-backup-backup/CVE-2023-6553
 - wordpress-backup-backup/CVE-2023-6972
+- wordpress-backup-backup/CVE-2024-10932
 - wordpress-backuply/CVE-2024-0697
 - wordpress-barber-shop-theme/CVE-2025-60230
 - wordpress-bbpress/CVE-2020-13487
@@ -12252,6 +12253,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-stops-core-theme-and-plugin-updates/CVE-2019-15650
 - wordpress-string-locator/CVE-2022-0493
 - wordpress-string-locator/CVE-2022-2434
+- wordpress-string-locator/CVE-2024-10936
 - wordpress-string-locator/CVE-2026-97188
 - wordpress-strong-testimonials/CVE-2020-8549
 - wordpress-strong-testimonials/CVE-2022-4717
@@ -12350,6 +12352,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-updraftplus/CVE-2022-0864
 - wordpress-updraftplus/CVE-2023-32960
 - wordpress-updraftplus/CVE-2023-5982
+- wordpress-updraftplus/CVE-2024-10957
 - wordpress-usc-e-shop/CVE-2025-27130
 - wordpress-use-any-font/CVE-2021-24977
 - wordpress-user-forms/CVE-2026-115234
@@ -21143,6 +21146,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## raritan-poweriq-secret-token-mock
 - raritan-poweriq/raritan-poweriq-rails-secret-token
+
+## rasa-mock
+- rasa/CVE-2024-49375
 
 ## raytha-mock
 - raytha/CVE-2026-12076

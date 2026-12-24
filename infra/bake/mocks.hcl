@@ -4165,6 +4165,7 @@ group "default" {
     "raritan-poweriq-detect-mock",
     "raritan-poweriq-mock",
     "raritan-poweriq-secret-token-mock",
+    "rasa-mock",
     "raytha-mock",
     "rcblog-mock",
     "rclone-mock",
@@ -43598,6 +43599,15 @@ target "raritan-poweriq-secret-token-mock" {
   context    = "../docker/raritan-poweriq-secret-token-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/raritan-poweriq-secret-token-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "rasa-mock" {
+  name       = "rasa-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/rasa-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/rasa-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
