@@ -5207,6 +5207,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## flussonic-traversal-lfi-mock
 - flussonic/flussonic-media-server-path-traversal
 
+## flynax-flr-mock
+- flynax-bridge/CVE-2025-3603
+- flynax-bridge/CVE-2025-3604
+- flynax-bridge/CVE-2025-4179
+- frontend-login-registration-blocks/CVE-2025-3605
+
 ## fog-server-sqli-mock
 - fog-server/fog-server-updates-sqli
 
@@ -8260,6 +8266,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - hadoop/CVE-2018-8009
 - hexpm/CVE-2026-129514
 - hortusfox/CVE-2026-134034
+- ibm-elm/CVE-2025-36157
 - ibm-elm/CVE-2026-3660
 - idoit/CVE-2019-25581
 - iobroker-lovelace/CVE-2026-130841
