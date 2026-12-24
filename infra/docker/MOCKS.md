@@ -3579,6 +3579,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-vibes/CVE-2025-9172
 - wordpress-wp-full-stripe-free/CVE-2025-9322
 
+## cve2025-lot2233-mock
+- wordpress-course-booking-system/CVE-2025-22785
+- wordpress-cwd-stealth-links/CVE-2025-22655
+- wordpress-email-suscripcion/CVE-2025-22540
+- wordpress-multicarousel/CVE-2025-22553
+- wordpress-virtual-bot/CVE-2025-22542
+
 ## cve2025-lot2239-mock
 - wordpress-displayproduct/CVE-2025-30524
 - wordpress-nextcart-woocommerce-migration/CVE-2025-30807
@@ -24786,6 +24793,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-amelia-12482-mock
 - wordpress-amelia/CVE-2025-12482
+
+## wordpress-amely-modal-survey-mock
+- wordpress-amely-theme/CVE-2025-39474
+- wordpress-modal-survey/CVE-2025-39471
+- wordpress-smart-notification/CVE-2025-39479
+- wordpress-super-store-finder/CVE-2025-39445
+- wordpress-wpams/CVE-2025-39395
 
 ## wordpress-amq-20073-mock
 - wordpress-answer-my-question/CVE-2016-20073
