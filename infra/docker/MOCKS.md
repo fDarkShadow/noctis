@@ -1698,6 +1698,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## betsy-ress-page-lfi-mock
 - betsy/betsy-ress-page-lfi
 
+## better-auth-61928-mock
+- better-auth/CVE-2025-61928
+
 ## better-auth-mock
 - better-auth/CVE-2026-110862
 - better-auth/CVE-2026-110864
@@ -15122,6 +15125,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## milvus-158813-mock
 - milvus/CVE-2026-158813
 
+## milvus-64513-mock
+- milvus/CVE-2025-64513
+
 ## milvus-mock
 - milvus/CVE-2026-26190
 
@@ -22520,6 +22526,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## umbraco-mock
 - umbraco/CVE-2026-117553
+
+## una-cms-mock
+- una-cms/CVE-2025-66571
 
 ## ungallery-source-pic-lfi-mock
 - wordpress-ungallery/ungallery-source-pic-lfi
