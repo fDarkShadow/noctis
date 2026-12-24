@@ -5605,6 +5605,7 @@ group "default" {
     "wordpress-paymob-sqli-mock",
     "wordpress-payplug-mock",
     "wordpress-payu-india-2025-mock",
+    "wordpress-pdfgen-elementor-mock",
     "wordpress-performancestats-mock",
     "wordpress-personal-qr-message-mock",
     "wordpress-phastpress-mock",
@@ -5669,6 +5670,7 @@ group "default" {
     "wordpress-sureforms-berqwp-cf7-mock",
     "wordpress-tableon-mock",
     "wordpress-tagninja-mock",
+    "wordpress-team-118group-mock",
     "wordpress-theme-my-login-mock",
     "wordpress-thememove-lfi-mock",
     "wordpress-themerex-505-mock",
@@ -56360,6 +56362,15 @@ target "wordpress-payu-india-2025-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-pdfgen-elementor-mock" {
+  name       = "wordpress-pdfgen-elementor-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-pdfgen-elementor-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-pdfgen-elementor-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-performancestats-mock" {
   name       = "wordpress-performancestats-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -56933,6 +56944,15 @@ target "wordpress-tagninja-mock" {
   context    = "../docker/wordpress-tagninja-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-tagninja-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-team-118group-mock" {
+  name       = "wordpress-team-118group-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-team-118group-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-team-118group-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
