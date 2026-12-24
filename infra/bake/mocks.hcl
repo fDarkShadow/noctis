@@ -5555,6 +5555,7 @@ group "default" {
     "wordpress-printcart-preview-mock",
     "wordpress-product-catalog-8-mock",
     "wordpress-product-designer-mock",
+    "wordpress-product-sales-reporting-mock",
     "wordpress-project-notebooks-mock",
     "wordpress-qode-themes-poi-mock",
     "wordpress-qrcdr-mock",
@@ -5628,6 +5629,7 @@ group "default" {
     "wordpress-whois-5194-mock",
     "wordpress-woo-social-login-mock",
     "wordpress-work-the-flow-mock",
+    "wordpress-wp-autokeyword-mock",
     "wordpress-wp-job-portal-mock",
     "wordpress-wp-js-external-link-info-mock",
     "wordpress-wp-members-mock",
@@ -55805,6 +55807,15 @@ target "wordpress-product-designer-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-product-sales-reporting-mock" {
+  name       = "wordpress-product-sales-reporting-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-product-sales-reporting-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-product-sales-reporting-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-project-notebooks-mock" {
   name       = "wordpress-project-notebooks-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -56459,6 +56470,15 @@ target "wordpress-work-the-flow-mock" {
   context    = "../docker/wordpress-work-the-flow-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-work-the-flow-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-wp-autokeyword-mock" {
+  name       = "wordpress-wp-autokeyword-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-wp-autokeyword-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-wp-autokeyword-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
