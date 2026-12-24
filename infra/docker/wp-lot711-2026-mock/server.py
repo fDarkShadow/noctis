@@ -44,6 +44,13 @@ def evaluate(expr):
     return expr
 
 
+def casts_to_a_row(value):
+    """True when an integer cast of the value selects row 1 or more. A fixed plugin would then act on a
+    real record (mail, new subscriber): the patched mock answers with the marker so the test run fails."""
+    m = re.match(r"\s*-?(\d+)", value or "")
+    return bool(m) and int(m.group(1)) != 0
+
+
 def union(value, width):
     """Row returned by "... WHERE id=<value>" when value is a UNION SELECT of the right width."""
     m = re.fullmatch(r"-?\d+ UNION SELECT (.*?)(?:-- -)?", value or "")
@@ -69,13 +76,16 @@ class Handler(BaseHTTPRequestHandler):
         url = urlsplit(self.path)
         path = url.path
         query = {k: v[0] for k, v in parse_qs(url.query).items()}
-        if VARIANT == "echo":
+        gate = path.endswith(("/Readme.txt", "/readme.txt")) or (path == "/" and "aid" not in query)
+        if VARIANT == "echo" and not gate:
             sent = unquote_plus(self.path) + " " + " ".join(form.values())
             return self._send(200, "<p>%s</p>" % sent)
         if PRODUCT == "signup":
             if path == PLUGINS + "mwp-viral-signup/Readme.txt":
                 return self._send(200, "=== Wow Viral Signups ===\nStable tag: trunk\n", "text/plain")
             if path == "/wp-admin/admin-ajax.php" and form.get("action") == "wow_signup_send_free":
+                if not VULN and casts_to_a_row(form.get("idsignup")):
+                    return self._send(200, '{"status":"OK","facebook_des":"NOCTIS4011"}', "application/json")
                 row = union(form.get("idsignup"), 20) if VULN else None
                 if row:
                     return self._send(200, '{"status":"OK","facebook_des":"%s"}' % row[17], "application/json")
@@ -84,6 +94,8 @@ class Handler(BaseHTTPRequestHandler):
             if path == PLUGINS + "mwp-forms/Readme.txt":
                 return self._send(200, "=== Wow Forms ===\nStable tag: trunk\n", "text/plain")
             if path == "/wp-admin/admin-ajax.php" and form.get("action") == "send_wow_form":
+                if not VULN and casts_to_a_row(form.get("wowformid")):
+                    return self._send(200, "<span>9NOCTIS4011</span>")
                 row = union(form.get("wowformid"), 27 if VARIANT == "upgraded" else 20) if VULN else None
                 if row:
                     return self._send(200, "<span>%s</span>" % row[15])
