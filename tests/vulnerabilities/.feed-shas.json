@@ -12858,7 +12858,7 @@
   "wordpress-stifli-backup-tools/CVE-2026-97240.yaml": "9f0f18de63fea17ff2abc21ca895c28c2d6f9a0d4bc8f3d022a07b6940858d45",
   "wordpress-stops-core-theme-and-plugin-updates/CVE-2019-15650.yaml": "8c2e8338ece2d15f1ee3bcae9e39640d4562f531ce3fd94a8c35ee0b1591fce7",
   "wordpress-store-manager-connector/CVE-2025-5058-upload.yaml": "99a0e81beb41df84481ce0aa08680acb7a649557c9b8fa29a1821b632e69f80a",
-  "wordpress-store-manager-connector/CVE-2025-5058.yaml": "79ab9ea651a379dad517daccb7f9c3358959f18b096553c2d0574b128ac7b28f",
+  "wordpress-store-manager-connector/CVE-2025-5058.yaml": "6fa063359aace2a47ce15406f05ea71fa7eea8fe7cd63be401099c22210728e0",
   "wordpress-storegrowth-sales-booster/CVE-2026-66466.yaml": "374b79cb438f62be848054217758fc8e6fb3edf82662a0a56742704ea3eb6c16",
   "wordpress-streamit/CVE-2026-126119.yaml": "28f4d1ff562cd41e46bdc94741fe4312aac053cc0959c218dc9e1ae725da78a8",
   "wordpress-streamit/CVE-2026-13423.yaml": "5d8dcd2efcd3d49434a1fbe7cd3b8eeb42c898a2b2f3239348718a89b5916d57",
