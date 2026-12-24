@@ -4771,6 +4771,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## expedition-5910-mock
 - expedition/CVE-2024-5910
+- expedition/CVE-2025-0107
 
 ## expedition-mock
 - expedition/CVE-2024-9463
@@ -15089,6 +15090,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## moxa-mgate-detect-mock
 - moxa-mgate/moxa-mgate-detect
 
+## moxa-mxros-snmp-mock
+- moxa-edr/CVE-2025-6950
+
 ## moxa-mxview-detect-mock
 - moxa-mxview/moxa-mxview-detect
 
@@ -23698,6 +23702,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-iwantonebutton-xss-mock
 - wordpress-iwantonebutton/wordpress-iwantonebutton-post-id-xss
+
+## wordpress-javo-foodbakery-mock
+- wordpress-foodbakery/CVE-2025-0180
+- wordpress-foodbakery/CVE-2025-0181
+- wordpress-javo-core/CVE-2025-0177
 
 ## wordpress-jsmultihotel-mock
 - wordpress/js-multihotel-delete-img-xss
