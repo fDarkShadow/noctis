@@ -950,6 +950,7 @@ group "default" {
     "cwp-57517-mock",
     "cwp-67888-mock",
     "cwp-detect-mock",
+    "cyberaudit-web-mock",
     "cyberpanel-mock",
     "cyberstrong-eshop-mock",
     "cyclades-detect-mock",
@@ -14369,6 +14370,15 @@ target "cwp-detect-mock" {
   context    = "../docker/cwp-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cwp-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cyberaudit-web-mock" {
+  name       = "cyberaudit-web-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cyberaudit-web-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cyberaudit-web-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
