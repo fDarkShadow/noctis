@@ -4793,7 +4793,7 @@
   "kaseya-vsa/install-page-info-disclosure.yaml": "1e998ff20d6b13fa2b9a410ab183f90369d869caf075aeea9671ecf9b141dda7",
   "kavita/CVE-2022-51024.yaml": "236a5a92ab967665b41be6d49b23f462900c47c2dabace9b869b070e6d55fcf6",
   "kayako/CVE-2004-1412.yaml": "96392ffd4552f82c96416363cafe6654d9bf941811b883d9d6c1546b110c88ff",
-  "kaysus-ks-wr3600/CVE-2025-68717.yaml": "36897e685775319d0a1a041e0c8ade142ec9c106141ac865a05db45ffd3db53e",
+  "kaysus-ks-wr3600/CVE-2025-68717.yaml": "d6d92c05a242cd2e6a330491e5b893c6f5acffd5e5b2b8cd06a59ce861b88dd0",
   "kazaa/kazaa-morpheus-detect.yaml": "2174572ec4ffb0012b71a1d444dbe7f0e75eadbe7c87ec42548acca2f50affea",
   "kbpublisher/kbpublisher-sid-xss.yaml": "38a15751864ed47acae365d0ee2f6a5ba9959b40a2fbf3d77b1dec776e590ed6",
   "kedacom-phoenix/CVE-2023-54425.yaml": "edc6c515cda09be4879a681b8e0d8c1c8cf5948c07fe4fef76cb0bee40b68d90",
