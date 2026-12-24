@@ -62,7 +62,13 @@ class Handler(BaseHTTPRequestHandler):
             if route == "/wc/store/v1/products":
                 return self._json(200, [{"id": 10, "name": "Neon sign"}])
             if route == "/wp/v2/pages":
+                if "search" not in query:
+                    return self._json(200, [{"id": 2, "link": "/sample-page/"}, {"id": 12, "link": "/design-page/"}])
+                if VARIANT == "auto":
+                    return self._json(200, [])
                 return self._send(200, 'Error: Invalid product: <br>[{"id":12,"slug":"design-page"}]', "application/json")
+            if url.path == "/" and query.get("page_id") == ["2"]:
+                return self._send(200, "<p>Sample page</p>")
             if url.path == "/" and query.get("page_id") == ["12"]:
                 return self._design_page(query.get("vcid", [""])[0])
         return self._send(404, "Not found")
@@ -71,7 +77,7 @@ class Handler(BaseHTTPRequestHandler):
         sleep = re.fullmatch(r"0 UNION SELECT SLEEP\((\d)\)#", vcid)
         if VULN and sleep and VARIANT != "no-proof":
             time.sleep(int(sleep.group(1)))
-        self._send(200, "<div class='npd-editor'><script>var npd;</script></div>")
+        self._send(200, "<div class='npd-editor'><script>var npd; var npd_design_data = {};</script></div>")
 
     def do_POST(self):
         body = self.rfile.read(int(self.headers.get("Content-Length", 0) or 0)).decode("latin-1")
