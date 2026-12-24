@@ -1422,6 +1422,7 @@ group "default" {
     "fibaro-home-center-mock",
     "fiberhome-15647-mock",
     "fiftyone-80426-mock",
+    "figma-mcp-server-mock",
     "file-read-honeypot-mock",
     "file-replication-pro-detect-mock",
     "file-replication-pro-lfi-mock",
@@ -2328,6 +2329,7 @@ group "default" {
     "krayin-inbound-mock",
     "krayin-mock",
     "kronos-telnet-mock",
+    "ksenia-lares-mock",
     "ktransformers-sched-mock",
     "kuang2-mock",
     "kubeflow-pipelines-mock",
@@ -3126,6 +3128,7 @@ group "default" {
     "ogx-mock",
     "oim-mock",
     "old-post-spinner-logview-lfi-mock",
+    "ollama-mcp-server-mock",
     "ollama-mock",
     "ollance-member-login-mock",
     "omni-secure-browse-mock",
@@ -5426,6 +5429,7 @@ group "default" {
     "wp-prime-mover-mock",
     "wp-property-uploadify-upload-mock",
     "wp-proplayer-mock",
+    "wp-realestate-manager-mock",
     "wp-realty-xss-mock",
     "wp-recommend-7276-mock",
     "wp-reflex-gallery-mock",
@@ -18420,6 +18424,15 @@ target "fiftyone-80426-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "figma-mcp-server-mock" {
+  name       = "figma-mcp-server-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/figma-mcp-server-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/figma-mcp-server-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "file-read-honeypot-mock" {
   name       = "file-read-honeypot-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -26516,6 +26529,15 @@ target "kronos-telnet-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "ksenia-lares-mock" {
+  name       = "ksenia-lares-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ksenia-lares-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ksenia-lares-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "ktransformers-sched-mock" {
   name       = "ktransformers-sched-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -33637,6 +33659,15 @@ target "old-post-spinner-logview-lfi-mock" {
   context    = "../docker/old-post-spinner-logview-lfi-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/old-post-spinner-logview-lfi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ollama-mcp-server-mock" {
+  name       = "ollama-mcp-server-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ollama-mcp-server-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ollama-mcp-server-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -54225,6 +54256,15 @@ target "wp-proplayer-mock" {
   context    = "../docker/wp-proplayer-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-proplayer-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-realestate-manager-mock" {
+  name       = "wp-realestate-manager-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-realestate-manager-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-realestate-manager-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
