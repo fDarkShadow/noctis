@@ -24,6 +24,15 @@ SINKS = {
     "com_osdownloads": ("id", "1 AND "),
 }
 
+# component -> the other query parameters that reach the sink
+ROUTES = {
+    "com_bookpro": {"view": "popup"},
+    "com_surveyforce": {"task": "start_invited"},
+    "com_joomlaquiz": {"task": "ajaxaction.flag_question"},
+    "com_pofos": {"view": "pofo"},
+    "com_osdownloads": {"view": "item"},
+}
+
 # component -> (manifest file, <name>, affected release, fixed release)
 MANIFESTS = {
     "com_surveyforce": ("surveyforce.xml", "COM_SURVEYFORCE", "3.2.4", "3.2.5"),
@@ -70,7 +79,8 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(404, "Not found")
         param, prefix = SINKS[comp]
         value = query.get(param, [""])[0]
-        if MODE in ("vuln", "subdir") and value.startswith(prefix + EXPR):
+        route = all(query.get(k, [""])[0] == v for k, v in ROUTES[comp].items())
+        if MODE in ("vuln", "subdir") and route and value.startswith(prefix + EXPR):
             return self._send(500, "<title>Error: 1105 XPATH syntax error: &#039;%s...&#039;</title>" % MARK)
         self._send(200, "<html><body>Component page</body></html>")
 
