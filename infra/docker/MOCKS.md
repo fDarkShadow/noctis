@@ -6752,6 +6752,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## horos-web-portal-traversal-mock
 - horos/horos-web-portal-directory-traversal
 
+## hospital-finaluser-jobbank-mock
+- wordpress-final-user/CVE-2025-69187
+- wordpress-fitness-trainer/CVE-2025-69188
+- wordpress-hospital-doctor-directory/CVE-2025-69186
+- wordpress-jobbank/CVE-2025-69189
+- wordpress-listihub-theme/CVE-2025-69190
+
 ## hosting-controller-mock
 - hosting-controller/CVE-2002-0466
 
