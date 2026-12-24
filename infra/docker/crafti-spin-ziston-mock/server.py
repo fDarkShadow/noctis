@@ -13,7 +13,7 @@ from mocklib import serve
 # slug -> (kind, name, last affected version, first unaffected version)
 PRODUCTS = {
     "ziston": ("theme", "Ziston", "1.4.4", "1.4.5"),
-    "translatepress-multilingual": ("plugin", "TranslatePress", "2.10.2", "2.10.3"),
+    "translatepress-multilingual": ("plugin", "Translate Multilingual sites - TranslatePress", "2.10.2", "2.10.3"),
     "crafti": ("theme", "Crafti", "1.12", "1.13"),
     "spin": ("theme", "Spin", "1.8", "1.9"),
     "triple-seven": ("theme", "777", "1.3", "1.4"),
