@@ -5060,6 +5060,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## fiftyone-80426-mock
 - fiftyone/CVE-2026-80426
 
+## figma-mcp-server-mock
+- figma-mcp-server/CVE-2025-15061
+
 ## file-read-honeypot-mock
 - apache-httpd/CVE-2021-41773
 - apache-httpd/CVE-2021-42013
@@ -13573,6 +13576,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## kronos-telnet-mock
 - kronos/kronos-4500-telnet-default-credentials
 
+## ksenia-lares-mock
+- ksenia-lares/CVE-2025-15111
+
 ## ktransformers-sched-mock
 - ktransformers/CVE-2026-63767
 
@@ -17340,6 +17346,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## old-post-spinner-logview-lfi-mock
 - wordpress-old-post-spinner/old-post-spinner-logview-lfi
+
+## ollama-mcp-server-mock
+- ollama-mcp-server/CVE-2025-15063
 
 ## ollama-mock
 - ollama/CVE-2026-103663
@@ -25028,6 +25037,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-proplayer-mock
 - wordpress/proplayer-pp-playlist-id-sqli
+
+## wp-realestate-manager-mock
+- wordpress-wp-realestate-manager/CVE-2025-1515
 
 ## wp-realty-xss-mock
 - wordpress-wp-realty/wp-realty-listing-id-xss
