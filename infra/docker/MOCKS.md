@@ -593,6 +593,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-otaku-theme/CVE-2025-58896
 - wordpress-tourimo-theme/CVE-2025-58892
 
+## ancora-lot2349-theme-mock
+- wordpress-hobo-theme/CVE-2025-69077
+- wordpress-malta-theme/CVE-2025-69078
+- wordpress-modern-housewife-theme/CVE-2025-69076
+- wordpress-pearson-specter-theme/CVE-2025-69074
+- wordpress-yolox-theme/CVE-2025-69075
+
 ## andromeda-xss-mock
 - andromeda-mp3-server/andromeda-mp3-server-xss
 
