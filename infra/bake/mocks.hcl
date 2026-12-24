@@ -3987,6 +3987,7 @@ group "default" {
     "portkey-gateway-mock",
     "posh-login-xss-mock",
     "posh-mock",
+    "post-grid-master-mock",
     "postgres-mock",
     "postgresql-detect-mock",
     "postgresql-ssl-detect-mock",
@@ -42004,6 +42005,15 @@ target "posh-mock" {
   context    = "../docker/posh-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/posh-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "post-grid-master-mock" {
+  name       = "post-grid-master-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/post-grid-master-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/post-grid-master-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
