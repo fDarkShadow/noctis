@@ -20,7 +20,7 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
-    WININI = "; for 16-bit app support\r\n[fonts]\r\n[extensions]\r\n"
+    SOURCE = "<?php\ndefine('M_NAME', 'include');\ndefine('M_CLASS', 'old_thumb');\n"
 
     def do_GET(self):
         u = urlsplit(self.path)
@@ -29,11 +29,11 @@ class Handler(BaseHTTPRequestHandler):
             return
         name = parse_qs(u.query).get("dir", [""])[0]
         if VARIANT == "everywhere":
-            self._send(200, self.WININI, "image/jpeg")
+            self._send(200, self.SOURCE, "image/jpeg")
         elif VARIANT == "other":
-            self._send(200, self.WININI, "text/plain")
-        elif VULN and name.startswith("http\\..\\") and name.endswith("\\windows\\win.ini"):
-            self._send(200, self.WININI, "image/jpeg")
+            self._send(200, self.SOURCE, "text/plain")
+        elif VULN and name.startswith("http\\..\\") and name.endswith("\\thumb.php"):
+            self._send(200, self.SOURCE, "image/jpeg")
         else:
             self._send(200, "", "image/jpeg")
 

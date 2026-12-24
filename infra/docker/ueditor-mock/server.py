@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-import json
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from urllib.parse import parse_qs, urlsplit
@@ -27,17 +26,19 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         u = urlsplit(self.path)
         body = self.rfile.read(int(self.headers.get("Content-Length", "0"))).decode()
-        source = parse_qs(body).get("source[]", [""])[0]
+        sources = parse_qs(body).get("source[]", [])
         if VARIANT == "echo":
             self._send(200, body)
         elif u.path != "/ueditor/net/controller.ashx" or u.query != "action=catchimage":
             self._send(404, "Not found")
+        elif sources:
+            self._send(500, "The scanner must not send a source")
         elif VARIANT == "other":
-            self._send(200, json.dumps({"state": "SUCCESS", "list": [{"state": "\u975e\u6cd5 IP", "source": source}]}, separators=(",", ":")))
+            self._send(200, '{"state":"ERROR"}')
+        elif VULN:
+            self._send(200, '{"state":"\u53c2\u6570\u9519\u8bef\uff1a\u6ca1\u6709\u6307\u5b9a\u6293\u53d6\u6e90"}', "text/plain; charset=utf-8")
         else:
-            state = "INVALID_URL" if VULN else "File type not allowed"
-            entry = {"state": state, "source": source, "url": None}
-            self._send(200, json.dumps({"state": "SUCCESS", "list": [entry]}, separators=(",", ":")))
+            self._send(200, '{"state":"Login required"}')
 
 
 if __name__ == "__main__":
