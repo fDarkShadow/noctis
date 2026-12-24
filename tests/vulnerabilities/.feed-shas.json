@@ -1,4 +1,7 @@
 {
+  "support-board/CVE-2025-54031.yaml": "04908c186a7395e3b6b5e4bfe76ac188b97479202f74adc75c2a563b965a1903",
+  "wordpress-depot-theme/CVE-2025-54003.yaml": "561ed12d1369af58b04fcca26e161f18fbb06099720280b1dc6bbe053576400d",
+  "wordpress-employee-spotlight/CVE-2025-53583.yaml": "7c1bb70939eec869467b374ad3934d0f7cba9b43074cfbc36ae664a2ba3e3d12",
   "wordpress-sanger-theme/CVE-2025-58891.yaml": "a7dea08f1a40b0781bf4b62f1493503a81c8f917978f074ae53cf47c71b45a8c",
   "wordpress-playful-theme/CVE-2025-58890.yaml": "082d2db6e2cb1cbf372269d967efa98f397708bf1c3e5e147e66389e08a90ebc",
   "wordpress-theflash-theme/CVE-2025-58888.yaml": "a047b65176a563e85b586f3d476ec1a726cc62075be57c4776007a69b27bcc82",
@@ -3247,6 +3250,7 @@
   "wordpress-foton-theme/CVE-2025-39458.yaml": "4a19ef7bac234225f038c1a19c850450a8f6a19c4a27c5a0afbba8ba63188b21",
   "wordpress-monki-theme/CVE-2025-53436.yaml": "69d81efcb863878a62b4b28059e8ce681075c93b0d7fdd4beb85449ba59e66bd",
   "wordpress-planmyday-theme/CVE-2025-53435.yaml": "971d44fa41708b6e419e7f0aa6e23a14aafca32e37d43d862a7992421113e16c",
+  "wordpress-urna-theme/CVE-2025-54689.yaml": "f28e2855a1f029f9779513e4ac2aaf8c66666db52161651541b9c0091c60f1dc",
   "wordpress-wanderland-theme/CVE-2025-39467.yaml": "3b1ea43a7905cb7f64518193b987c6160922ceb03cb53cced31bb67eabf824d9",
   "wordpress-wilmer-theme/CVE-2025-39494.yaml": "98c6210fcf36f7f8e6baeaed10a7c02a62c68022d6cd0d9eeed066af2d4221d1",
   "gitea/CVE-2018-1000803.yaml": "9780dfb58edb4afda19f541751de458de20f922570d30c6456ae999f74ad3ab4",
@@ -14479,6 +14483,7 @@
   "wordpress-wp-super-cache/CVE-2021-24209.yaml": "3c2347457eb5935312b6878945f487acd65c916742f10a6bec4eb42214511304",
   "wordpress-wp-super-cache/CVE-2021-24312.yaml": "2a0f4eea822af5e7b16d7de7f62642d433501e9393e98d47b8a281185736a48b",
   "wordpress-wp-super-cache/CVE-2021-24329.yaml": "ad07dc179bc726cf30404e9617d8a55a7c7e4559c0ba4986d5074f142b2df090",
+  "wordpress-wp-ticket/CVE-2025-53584.yaml": "0d52aa8f20b3efa3696d80f6cd2d526d13d425e5ffd8c69ab68125b7dde713f0",
   "wordpress-wp-ticket/CVE-2026-15011.yaml": "0afbbbb180a130829c94d6b6d5d7d0e2bbd932e052c103981e088bb28b76f6fd",
   "wordpress-wp-time-capsule/CVE-2020-37255-login.yaml": "7be567a1b4a9a756fd3c88c3fa9a417b7ac15a6df66e88a5be0dcf1ea062d55d",
   "wordpress-wp-time-capsule/CVE-2020-37255.yaml": "1d6d6189fe9a66fdec19323e9ad6e2718feead111661a3cf4fb121471df9c2f4",
