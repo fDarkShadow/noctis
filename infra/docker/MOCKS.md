@@ -14896,6 +14896,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## micollab-mock
 - micollab/CVE-2024-41713
+- micollab/CVE-2025-52913
 
 ## microasp-portal-mock
 - microasp-portal/CVE-2019-25366
@@ -19305,6 +19306,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## proftpd-mock
 - proftpd/CVE-2015-3306
 
+## progauge-maglink-mock
+- dover-progauge/CVE-2025-5310
+
 ## progea-movicon-mock
 - progea-movicon/CVE-2011-2963
 
@@ -20222,6 +20226,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## seaweedfs-mock
 - seaweedfs/CVE-2026-73080
+
+## securden-pam-mock
+- securden-unified-pam/CVE-2025-53118
 
 ## security-txt-mock
 - general/security-txt-detect
@@ -23869,6 +23876,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-cron-22622-mock
 - wordpress/CVE-2023-22622
 
+## wordpress-custom-api-generator-mock
+- wordpress-custom-api-generator/CVE-2025-5288
+
 ## wordpress-custom-css-js-php-mock
 - wordpress-custom-css-js-php/CVE-2026-6433
 
@@ -24280,6 +24290,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-product-designer-mock
 - wordpress-product-designer-app/CVE-2026-75098
+
+## wordpress-project-notebooks-mock
+- wordpress-project-notebooks/CVE-2025-5304
 
 ## wordpress-qode-themes-poi-mock
 - wordpress-ashtanga-theme/CVE-2026-40751

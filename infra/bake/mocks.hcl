@@ -3784,6 +3784,7 @@ group "default" {
     "profilepress-66047-mock",
     "proftpd-backdoor-mock",
     "proftpd-mock",
+    "progauge-maglink-mock",
     "progea-movicon-mock",
     "projectbutler-mock",
     "projectsend-4854-mock",
@@ -4072,6 +4073,7 @@ group "default" {
     "search-network-query-xss-mock",
     "searchblox-3597-mock",
     "seaweedfs-mock",
+    "securden-pam-mock",
     "security-txt-mock",
     "securitydbdata-xml-disclosure-mock",
     "seeyon-a6-mock",
@@ -5175,6 +5177,7 @@ group "default" {
     "wordpress-cpi-upload-mock",
     "wordpress-crawlrate-yolink-mock",
     "wordpress-cron-22622-mock",
+    "wordpress-custom-api-generator-mock",
     "wordpress-custom-css-js-php-mock",
     "wordpress-debugger-troubleshooter-mock",
     "wordpress-designfolio-plus-mock",
@@ -5280,6 +5283,7 @@ group "default" {
     "wordpress-printcart-9725-mock",
     "wordpress-product-catalog-8-mock",
     "wordpress-product-designer-mock",
+    "wordpress-project-notebooks-mock",
     "wordpress-qode-themes-poi-mock",
     "wordpress-qrcdr-mock",
     "wordpress-radius-booking-mock",
@@ -39615,6 +39619,15 @@ target "proftpd-mock" {
   tags       = ["noctis/proftpd-mock:${variant}"]
 }
 
+target "progauge-maglink-mock" {
+  name       = "progauge-maglink-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/progauge-maglink-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/progauge-maglink-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "progea-movicon-mock" {
   name       = "progea-movicon-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -42173,6 +42186,15 @@ target "seaweedfs-mock" {
   context    = "../docker/seaweedfs-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/seaweedfs-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "securden-pam-mock" {
+  name       = "securden-pam-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/securden-pam-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/securden-pam-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -52053,6 +52075,15 @@ target "wordpress-cron-22622-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-custom-api-generator-mock" {
+  name       = "wordpress-custom-api-generator-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-custom-api-generator-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-custom-api-generator-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-custom-css-js-php-mock" {
   name       = "wordpress-custom-css-js-php-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -52995,6 +53026,15 @@ target "wordpress-product-designer-mock" {
   context    = "../docker/wordpress-product-designer-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-product-designer-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-project-notebooks-mock" {
+  name       = "wordpress-project-notebooks-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-project-notebooks-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-project-notebooks-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
