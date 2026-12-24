@@ -11405,7 +11405,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-frontend-admin/CVE-2026-6226
 - wordpress-frontend-admin/CVE-2026-66662
 - wordpress-frontend-admin/CVE-2026-75816
+- wordpress-funnel-builder/CVE-2025-26979
 - wordpress-funnel-builder/CVE-2026-42381
+- wordpress-fwdevp/CVE-2025-28955
 - wordpress-gamezone-theme/CVE-2026-62015
 - wordpress-gamic-theme/CVE-2026-62016
 - wordpress-gamipress/CVE-2026-59538
@@ -12018,6 +12020,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-uncanny-toolkit/CVE-2026-107127
 - wordpress-under-construction-page/CVE-2023-0831
 - wordpress-under-construction-page/CVE-2023-0832
+- wordpress-unlimited-timeline/CVE-2025-27008
 - wordpress-unyson/CVE-2022-2219
 - wordpress-updraftplus/CVE-2021-24423
 - wordpress-updraftplus/CVE-2021-25022
@@ -26499,6 +26502,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-checkout-files-upload-mock
 - wordpress-checkout-files-upload/CVE-2026-103688-file-upload
 - wordpress-checkout-files-upload/CVE-2026-123122-file-upload
+
+## wp-cloak-contact-export-mock
+- wordpress-cloak-front-end-email/CVE-2025-26968
+- wordpress-responsive-contact-form/CVE-2025-29000
 
 ## wp-cm-download-manager-mock
 - wordpress/CVE-2014-8877
