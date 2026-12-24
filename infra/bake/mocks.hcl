@@ -2223,12 +2223,15 @@ group "default" {
     "jet-engine-54187-mock",
     "jet-search-49079-mock",
     "jet-smart-filters-48875-mock",
+    "jetblog-26958-mock",
     "jetblog-52696-mock",
     "jetbooking-mock",
     "jetbrains-ide-mock",
     "jetengine-4352-mock",
     "jetengine-56068-mock",
     "jetformbuilder-12793-mock",
+    "jetmenu-26953-mock",
+    "jetpopup-26944-mock",
     "jetsmartfilters-56067-mock",
     "jetspeed-mock",
     "jettweb-haber-mock",
@@ -4413,6 +4416,7 @@ group "default" {
     "siteleads-mock",
     "sitemagic-smtpl-traversal-mock",
     "siteminder-mock",
+    "sitemode-26894-mock",
     "sitescope-1726-mock",
     "sitescope-admin-server-mock",
     "sitescope-mgmt-mock",
@@ -5131,6 +5135,7 @@ group "default" {
     "wavlink-sync-mock",
     "wazuh-authd-mock",
     "wcdp-upload-mock",
+    "wcplaceorder-26933-mock",
     "wd-mybooklive-mock",
     "wd-mycloud-17153-mock",
     "wd-mycloud-17560-mock",
@@ -26104,6 +26109,15 @@ target "jet-smart-filters-48875-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "jetblog-26958-mock" {
+  name       = "jetblog-26958-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/jetblog-26958-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/jetblog-26958-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "jetblog-52696-mock" {
   name       = "jetblog-52696-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -26155,6 +26169,24 @@ target "jetformbuilder-12793-mock" {
   context    = "../docker/jetformbuilder-12793-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/jetformbuilder-12793-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "jetmenu-26953-mock" {
+  name       = "jetmenu-26953-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/jetmenu-26953-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/jetmenu-26953-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "jetpopup-26944-mock" {
+  name       = "jetpopup-26944-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/jetpopup-26944-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/jetpopup-26944-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -45675,6 +45707,15 @@ target "siteminder-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "sitemode-26894-mock" {
+  name       = "sitemode-26894-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sitemode-26894-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sitemode-26894-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "sitescope-1726-mock" {
   name       = "sitescope-1726-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -52096,6 +52137,15 @@ target "wcdp-upload-mock" {
   context    = "../docker/wcdp-upload-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wcdp-upload-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wcplaceorder-26933-mock" {
+  name       = "wcplaceorder-26933-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wcplaceorder-26933-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wcplaceorder-26933-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
