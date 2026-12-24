@@ -14959,6 +14959,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## linknat-vos-sqli-mock
 - linknat-vos/linknat-vos-login-sqli
 
+## linknotifier-eventin-wpdbexport-mock
+- wordpress-broken-link-notifier/CVE-2025-6851
+- wordpress-eventin/CVE-2025-7813
+- wordpress-templately/CVE-2025-49408
+- wordpress-wm-options-import-export/CVE-2025-23781
+- wordpress-wpdb-to-sql/CVE-2025-23774
+
 ## linkpi-encoder-mock
 - linkpi-encoder/CVE-2026-155911
 - linkpi-encoder/CVE-2026-155912
