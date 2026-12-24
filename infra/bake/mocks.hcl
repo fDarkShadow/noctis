@@ -5245,6 +5245,7 @@ group "default" {
     "weddingshare-mock",
     "wedgeos-management-console-detect-mock",
     "wedgeos-ssgimages-mock",
+    "weedles-theme-mock",
     "wegia-control-mock",
     "wegia-login-mock",
     "wegia-mock",
@@ -53108,6 +53109,15 @@ target "wedgeos-ssgimages-mock" {
   context    = "../docker/wedgeos-ssgimages-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wedgeos-ssgimages-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "weedles-theme-mock" {
+  name       = "weedles-theme-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/weedles-theme-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/weedles-theme-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
