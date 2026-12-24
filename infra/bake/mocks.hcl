@@ -1548,6 +1548,7 @@ group "default" {
     "garrettcom-switch-detect-mock",
     "gate-one-detect-mock",
     "gate-one-mock",
+    "gate-pass-management-mock",
     "gcards-mock",
     "gdl-download-mock",
     "gdl-search-keyword-xss-mock",
@@ -19488,6 +19489,15 @@ target "gate-one-mock" {
   context    = "../docker/gate-one-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/gate-one-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "gate-pass-management-mock" {
+  name       = "gate-pass-management-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/gate-pass-management-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/gate-pass-management-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

@@ -343,6 +343,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## aiopmsd-mock
 - aiopmsd/CVE-2018-25413
 - aiopmsd/CVE-2018-25414
+- aiopmsd/CVE-2018-25415
+- aiopmsd/CVE-2018-25417
+- aiopmsd/CVE-2018-25418
+- aiopmsd/CVE-2018-25419
 
 ## aircontrol-mock
 - ubiquiti-aircontrol/CVE-2020-37052
@@ -5481,6 +5485,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## gate-one-mock
 - gate-one/CVE-2020-35736
+
+## gate-pass-management-mock
+- gate-pass-management/CVE-2018-25424
 
 ## gcards-mock
 - gcards/CVE-2006-1346
