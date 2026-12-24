@@ -2,6 +2,7 @@
 """Next.js release read from the client runtime (CVE-2025-55184). NEXTVER_MODE:
   vuln     App Router, 15.5.7
   patched  App Router, 15.5.8
+  export   static export of an App Router 15.5.7 site: no React payload (not affected)
   pages    Pages Router, 15.5.7 (not affected)
   other    a page naming the release without being a Next.js App Router application
 """
@@ -30,6 +31,8 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         path = self.path.split("?", 1)[0]
+        if path == "/" and self.headers.get("RSC") == "1" and MODE in ("vuln", "patched"):
+            return self._send(200, '0:{"b":"mock"}', "text/x-component")
         if path == "/":
             flight = "" if MODE in ("pages", "other") else '<script>(self.__next_f=self.__next_f||[]).push([0])</script>'
             return self._send(200, f'<!DOCTYPE html><html><head><script src="{FIRST}" async=""></script>'
