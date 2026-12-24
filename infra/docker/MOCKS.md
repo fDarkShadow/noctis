@@ -20734,6 +20734,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## school-erp-mock
 - school-erp/CVE-2020-37088
 
+## school-management-system-mock
+- school-management-system/CVE-2025-11661
+
 ## scm-files-mock
 - general/scm-files-accessible-http
 
@@ -24455,6 +24458,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-abtest-mock
 - wordpress-abtest/wordpress-abtest-lfi
 
+## wordpress-active-products-tables-1514-mock
+- wordpress-active-products-tables/CVE-2025-1514
+
 ## wordpress-activitypub-mock
 - wordpress-activitypub/CVE-2026-131965
 
@@ -24618,6 +24624,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-cpi-upload-mock
 - wordpress-cpi-wp-migration/CVE-2025-11170
+
+## wordpress-cptda-mock
+- wordpress-custom-post-type-date-archives/CVE-2025-1510
 
 ## wordpress-crawlrate-yolink-mock
 - wordpress/wordpress-crawlrate-yolink-sqli
@@ -25142,6 +25151,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-shared-files-mock
 - wordpress-shared-files/CVE-2026-49112
+
+## wordpress-show-me-the-cookies-mock
+- wordpress-show-me-the-cookies/CVE-2025-1509
 
 ## wordpress-shuffle-theme-mock
 - wordpress-shuffle-theme/CVE-2025-15637

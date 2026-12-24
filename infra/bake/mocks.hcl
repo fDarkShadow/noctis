@@ -4194,6 +4194,7 @@ group "default" {
     "schneider-modicon-m340-detect-mock",
     "schneider-quantum-ftp-mock",
     "school-erp-mock",
+    "school-management-system-mock",
     "scm-files-mock",
     "screenconnect-mock",
     "scripteen-image-hosting-mock",
@@ -5316,6 +5317,7 @@ group "default" {
     "wordpress-8801-mock",
     "wordpress-abc-20084-mock",
     "wordpress-abtest-mock",
+    "wordpress-active-products-tables-1514-mock",
     "wordpress-activitypub-mock",
     "wordpress-acymailing-118495-mock",
     "wordpress-acymailing-120466-mock",
@@ -5367,6 +5369,7 @@ group "default" {
     "wordpress-contact-form-by-supsystic-mock",
     "wordpress-copypress-rest-api-mock",
     "wordpress-cpi-upload-mock",
+    "wordpress-cptda-mock",
     "wordpress-crawlrate-yolink-mock",
     "wordpress-cron-22622-mock",
     "wordpress-custom-api-generator-mock",
@@ -5504,6 +5507,7 @@ group "default" {
     "wordpress-setup-config-mock",
     "wordpress-sf-booking-mock",
     "wordpress-shared-files-mock",
+    "wordpress-show-me-the-cookies-mock",
     "wordpress-shuffle-theme-mock",
     "wordpress-silverorchid-xss-mock",
     "wordpress-simple-backup-mock",
@@ -43513,6 +43517,15 @@ target "school-erp-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "school-management-system-mock" {
+  name       = "school-management-system-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/school-management-system-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/school-management-system-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "scm-files-mock" {
   name       = "scm-files-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -53560,6 +53573,15 @@ target "wordpress-abtest-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-active-products-tables-1514-mock" {
+  name       = "wordpress-active-products-tables-1514-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-active-products-tables-1514-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-active-products-tables-1514-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-activitypub-mock" {
   name       = "wordpress-activitypub-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -54016,6 +54038,15 @@ target "wordpress-cpi-upload-mock" {
   context    = "../docker/wordpress-cpi-upload-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-cpi-upload-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-cptda-mock" {
+  name       = "wordpress-cptda-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-cptda-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-cptda-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -55249,6 +55280,15 @@ target "wordpress-shared-files-mock" {
   context    = "../docker/wordpress-shared-files-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-shared-files-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-show-me-the-cookies-mock" {
+  name       = "wordpress-show-me-the-cookies-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-show-me-the-cookies-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-show-me-the-cookies-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
