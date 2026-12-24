@@ -452,6 +452,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## alienform-mock
 - alienform/CVE-2002-0934
 
+## alienor-mock
+- alienor-web-libre/CVE-2018-25175
+
 ## alienvault-ossim-5967-mock
 - alienvault-ossim/CVE-2013-5967
 
@@ -864,6 +867,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## asp-inline-calendar-mock
 - asp-inline-calendar/CVE-2005-1481
+
+## aspcms-commentlist-mock
+- aspcms/CVE-2019-25765
 
 ## aspen-mock
 - aspen/CVE-2013-2619
@@ -3344,6 +3350,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - phptransformer/CVE-2019-25579
 - simplepress-cms/CVE-2019-25575
 
+## cve-2026-lot703-mock
+- aiopmsd/CVE-2018-25416
+- deltasql/CVE-2018-25412
+- kados/CVE-2018-25395
+- tickets-cad/CVE-2018-25400
+- tickets-cad/CVE-2018-25401
+
 ## cve2026-lot468-mock
 - chartbrew/CVE-2026-65980
 - mailu/CVE-2026-85751
@@ -4049,6 +4062,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## doc-browsable-mock
 - general/CVE-1999-0678
+
+## docebo-lesson-mock
+- docebo/CVE-2018-25170
 
 ## docebo-mock
 - docebo/CVE-2006-2576
@@ -6581,6 +6597,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - getsimple/CVE-2026-53953
 - ghost/CVE-2026-103271
 - ghost/CVE-2026-103272
+- gitbucket/CVE-2018-25332
 - gitea/CVE-2018-1000803
 - gitea/CVE-2018-18926
 - gitea/CVE-2019-1000002
@@ -12184,6 +12201,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## innoedit-mock
 - innoedit/innoedit-cgi-command-execution
 
+## inout-easyrooms-mock
+- inout-easyrooms/CVE-2019-25527
+
 ## inserter-cgi-mock
 - inserter-cgi/inserter-cgi-file-inclusion
 
@@ -12584,6 +12604,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## jetspeed-mock
 - jetspeed/CVE-2016-0712
 - jetspeed/CVE-2016-2171
+
+## jettweb-haber-mock
+- jettweb-haber-sitesi/CVE-2019-25515
 
 ## jettweb-mock
 - jettweb-haber-sitesi/CVE-2019-25510
@@ -13964,11 +13987,24 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - news-website-script/CVE-2019-25668
 - resourcespace/CVE-2019-25662
 
+## lot698-mock
+- wordpress-peugeot-music/CVE-2018-25335
+- wordpress-wp-with-spritz/CVE-2018-25329
+- zechat/CVE-2018-25338
+- zechat/CVE-2018-25339
+
 ## lot704-sqli-mock
 - aiopmsd/CVE-2018-25420
 - tickets-cad/CVE-2018-25398
 - tickets-cad/CVE-2018-25402
 - tickets-cad/CVE-2018-25404
+
+## lot707-mock
+- joomla/CVE-2018-25433
+- mogg/CVE-2018-25422
+- paroiciel/CVE-2018-25428
+- wordpress-wp-autosuggest/CVE-2018-25434
+- yot-cms/CVE-2018-25425
 
 ## lotus-domino-0009-mock
 - lotus-domino/CVE-2001-0009
@@ -19350,6 +19386,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - request-tracker/CVE-2011-1690
 - request-tracker/rt-pre-3-8-9
 
+## require-node-mock
+- require-node/CVE-2019-25787
+
 ## reservo-5705-mock
 - reservo/CVE-2018-5705
 
@@ -21362,6 +21401,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## thinkphp-20062-mock
 - thinkphp/CVE-2018-20062
+
+## thinkphp-25782-mock
+- thinkphp/CVE-2019-25782
 
 ## thirtybees-mock
 - thirtybees/CVE-2026-109394
@@ -24957,7 +24999,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - xoodigital/CVE-2019-25509
 
 ## xoogallery-mock
+- xoogallery/CVE-2019-25521
+- xoogallery/CVE-2019-25522
 - xoogallery/CVE-2019-25523
+- xoogallery/CVE-2019-25524
 
 ## xoops-2756-mock
 - xoops/CVE-2004-2756
