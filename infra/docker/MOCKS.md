@@ -7996,6 +7996,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-events-made-easy/CVE-2026-152858
 - wordpress-exact-links/CVE-2025-28961
 - wordpress-exact-links/CVE-2025-28965
+- wordpress-fabrica-theme/CVE-2025-60055
 - wordpress-faith-hope-theme/CVE-2025-52768
 - wordpress-farmagrico-theme/CVE-2025-52745
 - wordpress-fcunited-theme/CVE-2026-66565
@@ -8036,6 +8037,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-massive-dynamic-theme/CVE-2025-26916
 - wordpress-masteriyo/CVE-2025-53209
 - wordpress-material-dashboard/CVE-2025-31097
+- wordpress-maxcube-theme/CVE-2025-60053
 - wordpress-mdtf/CVE-2025-54707
 - wordpress-medcity-theme/CVE-2025-58963
 - wordpress-medinik-core/CVE-2025-69307
@@ -8063,6 +8065,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-noo-jobmonster-theme/CVE-2025-54738
 - wordpress-nuts-theme/CVE-2026-62006
 - wordpress-one-login/CVE-2025-23974
+- wordpress-onleash-theme/CVE-2025-60054
 - wordpress-orpheus-theme/CVE-2026-62008
 - wordpress-pdf-for-woocommerce/CVE-2026-109220
 - wordpress-piotnet-addons-for-elementor-pro/CVE-2026-28192
@@ -8077,6 +8080,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-puca-theme/CVE-2025-30992
 - wordpress-putter-theme/CVE-2025-69147
 - wordpress-quirky-theme/CVE-2026-54857
+- wordpress-rare-radio-theme/CVE-2025-60051
 - wordpress-rccp-free/CVE-2025-7955
 - wordpress-real-spaces-theme/CVE-2025-6758
 - wordpress-realtyelite-theme/CVE-2025-52808
@@ -8125,6 +8129,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-vizeon-theme/CVE-2025-31064
 - wordpress-wanium-theme/CVE-2025-69136
 - wordpress-wc-pagaleve/CVE-2025-48287
+- wordpress-wd-theme/CVE-2025-60052
 - wordpress-windsor-theme/CVE-2026-66563
 - wordpress-woo-vehicle-parts-finder/CVE-2025-49380
 - wordpress-woocommerce-abandoned-cart-pro/CVE-2026-66682
