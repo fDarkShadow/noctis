@@ -7484,6 +7484,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-bricksforge/CVE-2026-147724
 - wordpress-bricksforge/CVE-2026-34888
 - wordpress-bricksforge/CVE-2026-85097
+- wordpress-buddyboss-platform-pro/CVE-2025-1909
 - wordpress-capella-theme/CVE-2025-15689
 - wordpress-copypress-theme/CVE-2025-69118
 - wordpress-corbesier-theme/CVE-2025-69119
@@ -7505,6 +7506,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-fcunited-theme/CVE-2026-66565
 - wordpress-flex-store-users/CVE-2025-13619
 - wordpress-food-drop-theme/CVE-2025-69125
+- wordpress-front-end-only-users/CVE-2025-2005
 - wordpress-gat-theme/CVE-2025-69145
 - wordpress-geodirectory/CVE-2026-84813
 - wordpress-goza-theme/CVE-2025-10690
@@ -7545,6 +7547,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-taskbot/CVE-2026-39753
 - wordpress-tiger-theme/CVE-2025-13675
 - wordpress-tourfic-pro/CVE-2026-39774
+- wordpress-traveler-theme/CVE-2025-1771
 - wordpress-ultimate-addons-contact-form-7/CVE-2026-100386
 - wordpress-ultimate-addons-contact-form-7/CVE-2026-82901
 - wordpress-uni-cpo/CVE-2025-10412
