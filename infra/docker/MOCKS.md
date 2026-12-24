@@ -27328,6 +27328,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-theme-tuner-mock
 - wordpress/CVE-2012-0934
 
+## wp-themes-lot2342-mock
+- wordpress-cookiteer-theme/CVE-2025-68886
+- wordpress-diza-theme/CVE-2025-68543
+- wordpress-fana-theme/CVE-2025-68539
+- wordpress-nika-theme/CVE-2025-68545
+- wordpress-zota-theme/CVE-2025-68536
+
 ## wp-time-capsule-mock
 - wordpress-wp-time-capsule/CVE-2020-37255
 - wordpress-wp-time-capsule/CVE-2020-37255-login

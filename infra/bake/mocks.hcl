@@ -5976,6 +5976,7 @@ group "default" {
     "wp-team-vcard-mock",
     "wp-theme-method-mock",
     "wp-theme-tuner-mock",
+    "wp-themes-lot2342-mock",
     "wp-time-capsule-mock",
     "wp-titan-6444-mock",
     "wp-tlp-team-mock",
@@ -59697,6 +59698,15 @@ target "wp-theme-tuner-mock" {
   context    = "../docker/wp-theme-tuner-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-theme-tuner-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-themes-lot2342-mock" {
+  name       = "wp-themes-lot2342-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-themes-lot2342-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-themes-lot2342-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
