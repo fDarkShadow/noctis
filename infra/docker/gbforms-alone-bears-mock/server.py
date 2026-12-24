@@ -53,7 +53,7 @@ class Handler(BaseHTTPRequestHandler):
             self._send(200, "=== %s ===\nStable tag: %s\n" % (name, "1.0.0" if VULN_MODE else "2.0.0"), "text/plain")
         elif APP == "alone" and path == "/wp-content/themes/alone/style.css":
             name = "Alone Again" if OTHER else "Alone"
-            css = "/*\nTheme Name: %s\nVersion: %s\n*/\n" % (name, "7.8.3" if VULN_MODE else "7.8.5")
+            css = "/*\nTheme Name: %s\nVersion: %s\n*/\n" % (name, os.environ.get("ALONE_VERSION") or ("7.8.3" if VULN_MODE else "7.8.5"))
             self._send(200, css, "text/css")
         elif APP == "bears" and path == "/wp-content/plugins/bears-backup/readme.txt":
             name = "Another Backup" if OTHER else "Bears Backup"
