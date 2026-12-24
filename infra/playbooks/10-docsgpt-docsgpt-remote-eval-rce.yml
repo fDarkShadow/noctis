@@ -1,0 +1,10 @@
+---
+- name: "CVE-2025-0868 — docsgpt-remote-eval-rce"
+  hosts: dgeval
+  gather_facts: false
+  vars:
+    cve_id: "CVE-2025-0868"
+    expected_cves: [CVE-2025-0868]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/docsgpt/docsgpt-remote-eval-rce.yaml"
+  roles:
+    - common_docker

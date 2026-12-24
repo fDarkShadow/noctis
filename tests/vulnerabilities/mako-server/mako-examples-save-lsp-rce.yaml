@@ -1,6 +1,6 @@
-# Mako Server 2.5 — unauthenticated Lua code upload and execution through the examples application (no CVE)
+# Mako Server 2.5 — unauthenticated Lua code upload and execution through the examples application (CVE-2025-34095)
 #
-# The "examples" application of Mako Server 2.5 (and possibly other versions) lets anyone save a Lua file with
+# The "examples" application of Mako Server 2.5 and 2.6 lets anyone save a Lua file with
 # PUT /examples/save.lsp?ex=<name> and run it with GET /examples/manage.lsp?execute=true&ex=<name>&type=lua. Lua's
 # os.execute then runs a shell command.
 #
@@ -13,19 +13,20 @@
 # Ported from OpenVAS/Greenbone NVT 2017/gb_mako_web_server_mult_vuln.nasl (GPL-2.0-only). Improvement over the NVT:
 # an HTTP callback instead of an ICMP echo (no raw packet capture needed), random example name.
 uid: d587c0ec-6a45-4bd4-a011-ff51328d6014
-name: "Mako Server examples application unauthenticated Lua code execution"
+name: "Mako Server examples application unauthenticated Lua code execution (CVE-2025-34095)"
 description: |
-  Detects the unauthenticated Lua code upload and execution in the examples application of Mako Server 2.5, which
+  Detects the unauthenticated Lua code upload and execution in the examples application of Mako Server 2.5 and 2.6, which
   saves a posted Lua file and runs it with os.execute.
 
   The test saves a short Lua file that makes the server request the scanner's callback URL, runs it and reports the
   vulnerability when the callback arrives. It needs the scanner's out-of-band server and does nothing otherwise. A
-  small example file with a random name remains on the server.
-cves: []
+  small example file with a random name remains on the server, so the test only runs when the scan request
+  allows destructive tests.
+cves: [CVE-2025-34095]
 severity: critical
 category: rce
 confidence_base: 0.30
-tags: [mako-server, lua, code-execution, rce, intrusive, oob]
+tags: [mako-server, lua, code-execution, rce, intrusive, destructive, oob]
 services: [http, https]
 author: noctis
 version: "1.0.0"

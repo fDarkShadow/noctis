@@ -1,0 +1,10 @@
+---
+- name: "axel-gstfcgi-missing-auth — axel-technology"
+  hosts: axel_gstfcgi_missing_auth
+  gather_facts: false
+  vars:
+    cve_id: "axel-gstfcgi-missing-auth"
+    expected_cves: ["CVE-2025-63218", "CVE-2025-63221", "CVE-2025-63223"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/axel-technology/axel-gstfcgi-missing-auth.yaml"
+  roles:
+    - common_docker
