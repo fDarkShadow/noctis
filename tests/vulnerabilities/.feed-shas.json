@@ -13410,7 +13410,7 @@
   "wordpress-woocommerce-products-filter/CVE-2025-1661.yaml": "505034f36fcad3b0932de0b70349dc18fe9223d5d2ef7d97ed9c2bf2288e6c7d",
   "wordpress-woocommerce-products-filter/CVE-2026-116401.yaml": "681002ee13705c4d768c74a56df55b0a21b8fbf152f3ef188976bfa6098308cc",
   "wordpress-woocommerce-products-filter/CVE-2026-92969.yaml": "39f428a86696582189df94eb5fd2505055cce359c6952d4dd83a6af4ebcf638f",
-  "wordpress-woocommerce-recover-abandoned-cart/CVE-2025-0956.yaml": "07e8049857b270ad068800fa49ed439cb68a386c31c5408a5f627531baeade5b",
+  "wordpress-woocommerce-recover-abandoned-cart/CVE-2025-0956.yaml": "65e60640c4f518a63f9cb8a23aa0b7d05b953106885b666f5c59989cd364a255",
   "wordpress-woocommerce-refund-and-exchange/CVE-2025-6222.yaml": "a626c13f9dcd73a4bbc11b23afcac0e3016442e1d6e5dfe4bc5019e5ac3b3b05",
   "wordpress-woocommerce-request-a-quote/CVE-2026-18143.yaml": "de202e3f742123001a482d2de5cad2ecb74626230c5a204edf1ed6114655741c",
   "wordpress-woocommerce-subscriptions/CVE-2026-18391.yaml": "320bf4020f6c1677591655a53c2ba2e591ed332cd4576d4f58b88ed9801f165c",
