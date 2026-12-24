@@ -5565,6 +5565,7 @@ group "default" {
     "wordpress-themes-poi-531-mock",
     "wordpress-themes-xss-mock",
     "wordpress-thumbpress-mock",
+    "wordpress-ti-staggs-printcart-upload-mock",
     "wordpress-tillkit-mock",
     "wordpress-tinyhttp-lot588-2026-mock",
     "wordpress-toolspack-53366-mock",
@@ -55830,6 +55831,15 @@ target "wordpress-thumbpress-mock" {
   context    = "../docker/wordpress-thumbpress-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-thumbpress-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-ti-staggs-printcart-upload-mock" {
+  name       = "wordpress-ti-staggs-printcart-upload-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-ti-staggs-printcart-upload-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-ti-staggs-printcart-upload-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
