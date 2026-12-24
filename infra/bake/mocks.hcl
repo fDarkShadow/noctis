@@ -5538,6 +5538,7 @@ group "default" {
     "wordpress-jobhunt-notifications-mock",
     "wordpress-jsmultihotel-mock",
     "wordpress-kali-forms-mock",
+    "wordpress-karzo-greenify-leblix-mock",
     "wordpress-kuantokusta-mock",
     "wordpress-leadsnap-mock",
     "wordpress-learnpress-mock",
@@ -55758,6 +55759,15 @@ target "wordpress-kali-forms-mock" {
   context    = "../docker/wordpress-kali-forms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-kali-forms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-karzo-greenify-leblix-mock" {
+  name       = "wordpress-karzo-greenify-leblix-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-karzo-greenify-leblix-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-karzo-greenify-leblix-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
