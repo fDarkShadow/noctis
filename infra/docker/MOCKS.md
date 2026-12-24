@@ -7009,6 +7009,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - grafana/CVE-2026-33382
 - grafana/CVE-2026-8595
 - grafana/CVE-2026-8609
+- hashtech/CVE-2025-65276
 - hestiacp/CVE-2026-43633
 - hestiacp/CVE-2026-43634
 - hp-smh/CVE-2006-1023
@@ -7679,6 +7680,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-printy-theme/CVE-2026-54858
 - wordpress-putter-theme/CVE-2025-69147
 - wordpress-quirky-theme/CVE-2026-54857
+- wordpress-rccp-free/CVE-2025-7955
 - wordpress-real-spaces-theme/CVE-2025-6758
 - wordpress-rexcoin-theme/CVE-2026-54856
 - wordpress-seafood-company-theme/CVE-2025-69122
@@ -7718,6 +7720,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-yith-woocommerce-subscription/CVE-2026-132205
 - wso2/CVE-2025-10611
 - yeswiki/CVE-2026-104445
+- zitadel/CVE-2025-64717
 - zitadel/CVE-2026-105211
 - zitadel/CVE-2026-119128
 - zitadel/CVE-2026-44671
@@ -19561,6 +19564,17 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## qcadoo-mes-mock
 - qcadoo-mes/CVE-2026-148632
 
+## qconvergeconsole-traversal-mock
+- qconvergeconsole/CVE-2025-6793
+- qconvergeconsole/CVE-2025-6793-delete
+- qconvergeconsole/CVE-2025-6795
+- qconvergeconsole/CVE-2025-6798
+- qconvergeconsole/CVE-2025-6798-delete
+- qconvergeconsole/CVE-2025-6805
+- qconvergeconsole/CVE-2025-6805-delete
+- qconvergeconsole/CVE-2025-8426
+- qconvergeconsole/CVE-2025-8426-zip
+
 ## qexo-mock
 - qexo/CVE-2026-44828
 
@@ -23029,6 +23043,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wazuh-authd-mock
 - wazuh/CVE-2026-74038
 
+## wcdp-upload-mock
+- wordpress-wc-designer-pro/CVE-2025-6440
+
 ## wd-mybooklive-mock
 - wd-mybooklive/CVE-2018-18472
 
@@ -23269,6 +23286,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## webid-mock
 - webid/CVE-2014-5101
+
+## webinarignition-mock
+- wordpress-webinar-ignition/CVE-2025-6441
 
 ## webjump-mock
 - webjump/CVE-2009-4892
@@ -23990,6 +24010,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-avada-2340-mock
 - wordpress/CVE-2024-2340
+
+## wordpress-b-blocks-8059-mock
+- wordpress-b-blocks/CVE-2025-8059
 
 ## wordpress-bbs-20072-mock
 - wordpress-bbs-e-franchise/CVE-2016-20072
