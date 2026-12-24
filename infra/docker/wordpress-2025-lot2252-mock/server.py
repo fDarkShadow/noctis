@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""WordPress-like mock for the lot 2252 CVE-2025 tests (four plugins)."""
+"""WordPress-like mock for the lot 2252 CVE-2025 tests (three plugins)."""
 import os
 import re
 import time
@@ -8,7 +8,7 @@ from urllib.parse import parse_qs, unquote, urlsplit
 from mocklib import serve
 
 MODE = os.environ.get("LOT_MODE", "patched")
-VULNERABLE = MODE in ("vuln", "version_only", "assets", "tax")
+VULNERABLE = MODE in ("vuln", "version_only", "tax")
 
 # slug: (readme file, readme title, vulnerable version, fixed version)
 PLUGINS = {
@@ -16,9 +16,7 @@ PLUGINS = {
     "sms-alert": ("readme.txt", "SMS Alert - WooCommerce", "3.8.5", "3.8.6"),
     "click-pledge-wpjobboard": ("readme.txt", "WordPress-WPJobBoard",
                                 "25.07010000-WP6.8.1-JB5.11.5", "25.09000000-WP6.8.2-JB5.12.0"),
-    "wp-lead-capture": ("readme.txt", "WP Lead Capturing Pages", "2.5", "2.6"),
 }
-LEAD = "/wp-content/plugins/wp-lead-capture/assets/"
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -33,27 +31,15 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
-    def _asset(self, path, ver):
-        return "<link rel='stylesheet' href='%s%s?ver=%s' />" % (LEAD, path, ver)
-
     def do_GET(self):
         path = urlsplit(self.path).path
         for slug, (readme, title, old, new) in PLUGINS.items():
             if path == "/wp-content/plugins/%s/%s" % (slug, readme):
-                if slug == "wp-lead-capture" and MODE in ("assets", "libs"):
-                    break
                 if MODE == "other":
                     return self._send(200, "=== Another Plugin ===\nStable tag: %s\n" % old)
                 if slug == "click-pledge-wpjobboard" and not VULNERABLE:
                     title = "Click & Pledge WPJobBoard"
                 return self._send(200, "=== %s ===\nStable tag: %s\n" % (title, old if VULNERABLE else new))
-        if path == "/":
-            tags = ""
-            if MODE == "assets":
-                tags = self._asset("css/style.css", "2.5")
-            elif MODE == "libs":
-                tags = self._asset("js/swiper.min.js", "2.0.1") + self._asset("lib/select2/select2.css", "1.4.0")
-            return self._send(200, "<html><head>%s</head><body>Home</body></html>" % tags, "text/html")
         return self._send(404, "Not found")
 
     def do_POST(self):
