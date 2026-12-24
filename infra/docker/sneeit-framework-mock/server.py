@@ -2,7 +2,8 @@
 """WordPress admin-ajax.php with the Sneeit Framework compact menu action (CVE-2026-106125).
 
 SNEEIT_MODE: vuln (8.7), patched (8.8: empty reply without a registered menu location), absent (action not registered),
-echo (sends the request body back).
+echo (sends the request body back), vuln83 (8.3, article pagination action calls the named function,
+CVE-2025-6389).
 """
 import json
 import os
@@ -36,6 +37,12 @@ class Handler(BaseHTTPRequestHandler):
             self._send(404, "Not found")
         elif MODE == "echo":
             self._send(200, raw + " " + json.dumps(form))
+        elif form.get("action") == "sneeit_articles_pagination" and MODE != "absent":
+            if MODE == "vuln83" and form.get("callback") == "print_r":
+                args = json.loads(form.get("args") or "{}")
+                self._send(200, "Array\n(\n%s)\n" % "".join("    [%s] => %s\n" % kv for kv in args.items()))
+            else:
+                self._send(200, "")
         elif MODE == "absent" or form.get("action") != "sneeit_compact_menu_mega_content":
             self._send(400, "0")
         elif MODE == "patched" or form.get("callback") != "http_build_query":
