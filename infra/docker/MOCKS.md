@@ -2275,6 +2275,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## capgo-rescind-mock
 - capgo/CVE-2026-56339
 
+## capturly-gracemag-mock
+- wordpress-barcode-generator/CVE-2025-32929
+- wordpress-capturly/CVE-2025-39379
+- wordpress-cww-portfolio-theme/CVE-2025-39359
+- wordpress-grace-mag-theme/CVE-2025-39360
+- wordpress-spreadsheet-price-changer/CVE-2025-39378
+
 ## care-everywhere-gateway-mock
 - care-everywhere-gateway/CVE-2026-41939
 
