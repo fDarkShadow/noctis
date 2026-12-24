@@ -624,6 +624,7 @@
   "atutor/atutor-multiple-flaws.yaml": "7867a3beabe26886965de0b372879371a35411efc8ba1727c67f57ca7b5a5212",
   "atutor/atutor-social-index-public-xss.yaml": "cffdff1fb4a8aa9989f57615be83e25ff69668bfdac786630cd611f6fc5ec54a",
   "audemat/fmb80-telnet-default-credentials.yaml": "47378a255a01cdebb8cbf8d374f46294d05305ff2a698f62c9e92e5aa0da70cb",
+  "audiobookshelf/CVE-2025-25205.yaml": "34f760d250e1173caac4f7afe31e66074e4c58f0e8f3ba8915a7fc8c56cf9823",
   "audiocodes-fax/CVE-2025-34329.yaml": "35b36ffca02405b36a2c8cfe3c84f4128f34a8b344449720063100b84e13baa8",
   "audiocodes/CVE-2025-32106.yaml": "dce4d91f55296b9eeed469f746541236e45f5dbf5a861cd5d1a6b389a479f584",
   "audistat/CVE-2010-1050.yaml": "e8b1cc20e4f54f1b112c7f73ab3ed32a6e253990b8b729a712299091839b3a5c",
