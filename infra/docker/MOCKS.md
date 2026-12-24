@@ -14292,6 +14292,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-file-provider/CVE-2025-4578
 - wordpress-ticketbai/CVE-2025-4564
 
+## lot2104-2025-mock
+- aquatronica/CVE-2025-25037
+- ictbroadcast/CVE-2025-2611
+- kaleris-navis-n4/CVE-2025-2566
+- sysaid/CVE-2025-2775
+- sysaid/CVE-2025-2776
+
 ## lot234-2026-mock
 - bird-lg-go/CVE-2026-63644
 - craftcms/CVE-2026-115934
