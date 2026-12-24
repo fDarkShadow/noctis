@@ -7935,6 +7935,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-tiger-theme/CVE-2025-13675
 - wordpress-tourfic-pro/CVE-2026-39774
 - wordpress-traveler-theme/CVE-2025-1771
+- wordpress-traveler-theme/CVE-2025-26898
 - wordpress-ultimate-addons-contact-form-7/CVE-2026-100386
 - wordpress-ultimate-addons-contact-form-7/CVE-2026-82901
 - wordpress-uni-cpo/CVE-2025-10412
@@ -25065,6 +25066,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-couponxl-theme/CVE-2025-39489
 - wordpress-iwjob/CVE-2025-39477
 - wordpress-medicare-theme/CVE-2025-39499
+
+## wordpress-lot2236-mock
+- wordpress-altcoin-payment-gateway/CVE-2025-26535
+- wordpress-church-admin/CVE-2025-26941
+- wordpress-multiple-shipping-billing-address/CVE-2025-26875
+- wordpress-ulisting/CVE-2025-25150
 
 ## wordpress-lot229-2026-mock
 - wordpress-buddypress-xprofile-image-field/CVE-2026-120518
