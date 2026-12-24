@@ -878,6 +878,7 @@ group "default" {
     "cutenews-1659-mock",
     "cutenews-mock",
     "cutenews-search-path-xss-mock",
+    "cve-2018-lot693-mock",
     "cve-2019-lot687-mock",
     "cve-2025-lot606-mock",
     "cve-2025-lot610-mock",
@@ -902,6 +903,7 @@ group "default" {
     "cve-2026-lot572-mock",
     "cve-2026-lot576-mock",
     "cve-2026-lot680-mock",
+    "cve-2026-lot703-mock",
     "cve2026-lot468-mock",
     "cvs-pserver-mock",
     "cvsweb-detect-mock",
@@ -1924,6 +1926,7 @@ group "default" {
     "inim-smartlan-telnet-mock",
     "innbox-mock",
     "innoedit-mock",
+    "inout-easyrooms-mock",
     "inserter-cgi-mock",
     "inspur-hcm-cloud-mock",
     "instantforum-9468-mock",
@@ -2051,6 +2054,7 @@ group "default" {
     "jetformbuilder-12793-mock",
     "jetsmartfilters-56067-mock",
     "jetspeed-mock",
+    "jettweb-haber-mock",
     "jettweb-mock",
     "jetty-2080-mock",
     "jetty-28169-mock",
@@ -2463,6 +2467,7 @@ group "default" {
     "lot678-sqli-mock",
     "lot682-sqli-mock",
     "lot683-2026-mock",
+    "lot698-mock",
     "lot704-sqli-mock",
     "lotus-domino-0009-mock",
     "lotus-domino-1567-mock",
@@ -13468,6 +13473,15 @@ target "cutenews-search-path-xss-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "cve-2018-lot693-mock" {
+  name       = "cve-2018-lot693-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cve-2018-lot693-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cve-2018-lot693-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "cve-2019-lot687-mock" {
   name       = "cve-2019-lot687-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -13681,6 +13695,15 @@ target "cve-2026-lot680-mock" {
   context    = "../docker/cve-2026-lot680-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cve-2026-lot680-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cve-2026-lot703-mock" {
+  name       = "cve-2026-lot703-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cve-2026-lot703-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cve-2026-lot703-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -22815,6 +22838,15 @@ target "innoedit-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "inout-easyrooms-mock" {
+  name       = "inout-easyrooms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/inout-easyrooms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/inout-easyrooms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "inserter-cgi-mock" {
   name       = "inserter-cgi-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -23942,6 +23974,15 @@ target "jetspeed-mock" {
   context    = "../docker/jetspeed-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/jetspeed-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "jettweb-haber-mock" {
+  name       = "jettweb-haber-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/jettweb-haber-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/jettweb-haber-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -27624,6 +27665,15 @@ target "lot683-2026-mock" {
   context    = "../docker/lot683-2026-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/lot683-2026-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "lot698-mock" {
+  name       = "lot698-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lot698-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lot698-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
