@@ -895,6 +895,7 @@ group "default" {
     "craftcms-56145-mock",
     "craftcms-graphql-mock",
     "craftcms-mock",
+    "crafti-spin-ziston-mock",
     "crawl4ai-mock",
     "crawlab-mock",
     "crawltrack-mock",
@@ -1664,6 +1665,7 @@ group "default" {
     "fuxa-67441-mock",
     "fuxa-mock",
     "fuzzylime-cms-mock",
+    "fw-gallery-themes-lfi-mock",
     "fxc-router-default-mock",
     "fxc-router-detect-mock",
     "galilery-index-d-traversal-mock",
@@ -14224,6 +14226,15 @@ target "craftcms-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "crafti-spin-ziston-mock" {
+  name       = "crafti-spin-ziston-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/crafti-spin-ziston-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/crafti-spin-ziston-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "crawl4ai-mock" {
   name       = "crawl4ai-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -21097,6 +21108,15 @@ target "fuzzylime-cms-mock" {
   context    = "../docker/fuzzylime-cms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/fuzzylime-cms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "fw-gallery-themes-lfi-mock" {
+  name       = "fw-gallery-themes-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/fw-gallery-themes-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/fw-gallery-themes-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
