@@ -2342,6 +2342,7 @@ group "default" {
     "kaltura-mwembed-mock",
     "kan-mock",
     "kanboard-default-credentials-mock",
+    "karapace-mock",
     "kaseya-install-page-mock",
     "kaseya-vsa-2863-mock",
     "kavita-mock",
@@ -5154,6 +5155,7 @@ group "default" {
     "wordpress-1233-mock",
     "wordpress-1409-mock",
     "wordpress-2025-lot2113-mock",
+    "wordpress-2025-lot2131-mock",
     "wordpress-2026-lot112-mock",
     "wordpress-2026-lot128-mock",
     "wordpress-2026-lot139-mock",
@@ -26838,6 +26840,15 @@ target "kanboard-default-credentials-mock" {
   context    = "../docker/kanboard-default-credentials-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/kanboard-default-credentials-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "karapace-mock" {
+  name       = "karapace-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/karapace-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/karapace-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -51969,6 +51980,15 @@ target "wordpress-2025-lot2113-mock" {
   context    = "../docker/wordpress-2025-lot2113-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-2025-lot2113-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-2025-lot2131-mock" {
+  name       = "wordpress-2025-lot2131-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-2025-lot2131-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-2025-lot2131-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

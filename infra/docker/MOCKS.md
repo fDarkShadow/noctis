@@ -5450,6 +5450,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - fortimanager/CVE-2026-126170
 - fortimanager/CVE-2026-149136
 - fortimanager/CVE-2026-149137
+- rockwell-stratix/CVE-2025-7350
 
 ## fortios-13379-mock
 - fortios/CVE-2018-13379
@@ -13615,6 +13616,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## kanboard-default-credentials-mock
 - kanboard/default-credentials
+
+## karapace-mock
+- karapace/CVE-2025-61673
 
 ## kaseya-install-page-mock
 - kaseya-vsa/install-page-info-disclosure
@@ -23789,6 +23793,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - formgent/CVE-2025-10916
 - simple-wp-events/CVE-2025-2004
 - wprecovery/CVE-2025-10726
+
+## wordpress-2025-lot2131-mock
+- ctl-behance-importer-lite/CVE-2025-9587
+- verification-sms-targetsms/CVE-2025-3776
 
 ## wordpress-2026-lot112-mock
 - bit-integrations/CVE-2026-15006
