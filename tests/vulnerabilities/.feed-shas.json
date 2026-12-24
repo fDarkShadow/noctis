@@ -1,4 +1,8 @@
 {
+  "controlid-idsecure/CVE-2025-49852.yaml": "a4fa0d0363d80f930890fb54ae8d1b90950dcde0ea63a1ee8f83e729dc1f65b4",
+  "elca-star-transmitter/CVE-2025-63209.yaml": "209a13b96ceb4c45d418293a177da9f346437ff107d7977d6f1781cbcb4bc5e1",
+  "hoverfly/CVE-2025-54376.yaml": "d7d50e3d51cd53b3a41345c16322f7f6d40201700f8c7f5d93cadcbfacf92192",
+  "sourcecodester-online-book-store/CVE-2025-63891.yaml": "6496d201cd358070594311668851f2b8ad7124ac184d1e29dc02590d6b149b97",
   "wordpress-aardvark-plugin/CVE-2025-69297.yaml": "87cce314cd86f7e12c207aaef788b34ab5b50e0cab8e4e0a866d3183b7f2f54a",
   "wordpress-anona-theme/CVE-2025-68902.yaml": "8944d70186490aa91ddba276be7ced80e968fb87cd564c5714cd3c88c30033b5",
   "wordpress-gauge-theme/CVE-2025-69298.yaml": "d9c1cd587aa7695eb19fbfaf115cd2613f2f22d01c951e960a29b7a41490007d",
@@ -15740,6 +15744,7 @@
   "yonyou-u8-crm/CVE-2023-54403.yaml": "953d1425592e55ef6c987de74569010672122bd1bdcde2e892a69ce961a922e7",
   "yonyou-u8-crm/CVE-2024-58385.yaml": "0394cd56069a49cf7e5d26cdd48ab6d5a935856e560f87475ca806590ca9212e",
   "yootheme/CVE-2026-102785.yaml": "b7b791cfddccb52382374f198abad85c8b896eb9a4e7e560a7de00ff3116d5b6",
+  "yoshop/CVE-2025-56161.yaml": "393821113c21cca5c0b3aea526f0570edce2be7a7eb5b594c333ff2dc9e0fd6a",
   "yot-cms/CVE-2018-25425.yaml": "f269631fe67a395fc080d4eeea9b16b4e759dfe50963f36baef03c944fcec1ae",
   "youdatasum-cpas/CVE-2024-58396.yaml": "bd38e74b9f613595f102d5de3356d8016bb1d31bf6201774728e27fbd0fcf190",
   "youdatasum-cpas/CVE-2025-57529.yaml": "f96b4bc1524c2063057f86b30340f637847ec6dd4838b5cbdfe0cdf71290f980",
