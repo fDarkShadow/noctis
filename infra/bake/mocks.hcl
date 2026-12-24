@@ -372,6 +372,7 @@ group "default" {
     "axel-gstfcgi-mock",
     "axigen-3459-mock",
     "axigen-webadmin-mock",
+    "axiomthemes-lot2323-mock",
     "axis-camera-8256-mock",
     "axis-camera-mock",
     "axis-commerce-search-xss-mock",
@@ -1576,6 +1577,7 @@ group "default" {
     "foosun-dotnetcms-mock",
     "forgerock-openam-mock",
     "fork-cms-1207-mock",
+    "formality-caliris-lfi-mock",
     "formality-morkva-mock",
     "formie-mock",
     "formio-path-case-mock",
@@ -5293,6 +5295,7 @@ group "default" {
     "windows-ce-telnet-mock",
     "wing-ftp-mock",
     "wing-ftp-web-detect-mock",
+    "winger-detailx-renewal-themes-mock",
     "winmail-server-mock",
     "winsatan-ftp-mock",
     "winstone-mock",
@@ -5552,6 +5555,7 @@ group "default" {
     "wordpress-lot229-2026-mock",
     "wordpress-lot2300-theme-mock",
     "wordpress-lot2306-mock",
+    "wordpress-lot2328-theme-mock",
     "wordpress-lot342-2026-mock",
     "wordpress-lot368-mock",
     "wordpress-lot393-mock",
@@ -9528,6 +9532,15 @@ target "axigen-webadmin-mock" {
   context    = "../docker/axigen-webadmin-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/axigen-webadmin-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "axiomthemes-lot2323-mock" {
+  name       = "axiomthemes-lot2323-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/axiomthemes-lot2323-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/axiomthemes-lot2323-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -20302,6 +20315,15 @@ target "fork-cms-1207-mock" {
   context    = "../docker/fork-cms-1207-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/fork-cms-1207-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "formality-caliris-lfi-mock" {
+  name       = "formality-caliris-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/formality-caliris-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/formality-caliris-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -53532,6 +53554,15 @@ target "wing-ftp-web-detect-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "winger-detailx-renewal-themes-mock" {
+  name       = "winger-detailx-renewal-themes-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/winger-detailx-renewal-themes-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/winger-detailx-renewal-themes-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "winmail-server-mock" {
   name       = "winmail-server-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -55859,6 +55890,15 @@ target "wordpress-lot2306-mock" {
   context    = "../docker/wordpress-lot2306-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-lot2306-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-lot2328-theme-mock" {
+  name       = "wordpress-lot2328-theme-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-lot2328-theme-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-lot2328-theme-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
