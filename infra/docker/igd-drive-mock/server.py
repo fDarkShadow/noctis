@@ -6,7 +6,9 @@ IGD_MODE:
   vuln_empty     / 1.5.3 with no account connected (accounts is an empty list)
   vuln_sub       / like vuln, on a page only reachable through a link
   version        / 1.5.3 readme, no page loads the plugin script
-  patched        / 1.5.4: the script settings have no accounts field
+  vuln_preview   / 1.5.6: the accounts appear only when the page is asked with elementor-preview
+  preview_empty  / 1.5.6 with no account connected (reported from the readme only)
+  patched        / 1.5.7: the script settings have no accounts field
 """
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -17,11 +19,15 @@ PLUGIN = "/wp-content/plugins/integrate-google-drive"
 README = "=== File Manager for Google Drive - Integrate Google Drive with WordPress ===\nStable tag: %s\n"
 
 
-def settings():
+def settings(preview=False):
     base = '"isAdmin":"","pluginUrl":"http:\\/\\/site\\/wp-content\\/plugins\\/integrate-google-drive","nonce":"0a1b2c3d4e"'
     if MODE.startswith("vuln"):
         accounts = "W10=" if MODE == "vuln_empty" else "eyIxIjp7ImlkIjoiMSIsImVtYWlsIjoibGFiQGV4YW1wbGUuY29tIn19"
         base += ',"accounts":"%s","activeAccount":"W10="' % accounts
+    if preview and MODE == "vuln_preview":
+        base += ',"accounts":{"111":{"id":"111","name":"","email":""}}'
+    elif preview and MODE == "preview_empty":
+        base += ',"accounts":[]'
     return "<script>var igd = {" + base + ',"settings":{}};</script>'
 
 class Handler(BaseHTTPRequestHandler):
@@ -39,11 +45,11 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         path = self.path.split("?")[0]
         if path == PLUGIN + "/readme.txt":
-            self._send(200, README % ("1.5.4" if MODE == "patched" else "1.5.3"), "text/plain")
+            self._send(200, README % {"patched": "1.5.7", "vuln_preview": "1.5.6", "preview_empty": "1.5.6"}.get(MODE, "1.5.3"), "text/plain")
         elif path == "/":
             body = '<html><a href="/files/">Files</a>'
-            if MODE in ("vuln", "vuln_empty", "patched"):
-                body += settings()
+            if MODE in ("vuln", "vuln_empty", "patched", "vuln_preview", "preview_empty"):
+                body += settings("elementor-preview=" in self.path)
             self._send(200, body + "</html>")
         elif path == "/files/" and MODE == "vuln_sub":
             self._send(200, "<html>" + settings() + "</html>")
