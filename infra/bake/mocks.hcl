@@ -1013,7 +1013,9 @@ group "default" {
     "dell-laser-mfp-15748-mock",
     "dell-omnm-detection-mock",
     "dell-omsa-6272-mock",
+    "dell-powerprotect-36594-mock",
     "dell-powerprotect-detect-mock",
+    "dell-storage-manager-mock",
     "dell-unity-mock",
     "delta-dvp12se-mock",
     "delta-ups-daemon-exposed-mock",
@@ -1315,6 +1317,7 @@ group "default" {
     "endonesia-mod-mock",
     "energine-mock",
     "enet-smart-home-mock",
+    "engenius-enshare-mock",
     "enigma2-mock",
     "enip-detect-mock",
     "enquiry-59512-mock",
@@ -2321,6 +2324,7 @@ group "default" {
     "kerio-control-34070-mock",
     "kerio-control-detect-mock",
     "kerio-control-dologin-xss-mock",
+    "kerio-control-gfiagent-mock",
     "kerio-winroute-mock",
     "kestra-73246-mock",
     "kestra-mock",
@@ -4044,6 +4048,7 @@ group "default" {
     "sato-printer-http-detect-mock",
     "sato-printers-default-credentials-mock",
     "saurus-cms-1562-mock",
+    "sauter-modulo-mock",
     "savant-mock",
     "sawmill-users-cfg-mock",
     "scadabr-mock",
@@ -4477,6 +4482,7 @@ group "default" {
     "tbk-dvr-mock",
     "tcexam-mock",
     "tcman-gim-40664-mock",
+    "tcman-gim-mock",
     "tcpbx-detect-mock",
     "tcpbx-lang-mock",
     "tcpdb-mock",
@@ -4994,9 +5000,11 @@ group "default" {
     "wedgeos-ssgimages-mock",
     "wegia-control-mock",
     "wegia-login-mock",
+    "weidmueller-ie-sw-mock",
     "weidmueller-router-mock",
     "wekan-mock",
     "weknora-mock",
+    "welotec-egos-mock",
     "wepresent-wipg-detect-mock",
     "wepresent-wipg-mock",
     "werss-mock",
@@ -5129,6 +5137,7 @@ group "default" {
     "wordpress-acymailing-118495-mock",
     "wordpress-acymailing-120466-mock",
     "wordpress-ad-manager-wd-mock",
+    "wordpress-ads-pro-mock",
     "wordpress-adsense-49713-mock",
     "wordpress-advance-product-search-mock",
     "wordpress-advanced-301-redirect-mock",
@@ -14843,12 +14852,30 @@ target "dell-omsa-6272-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "dell-powerprotect-36594-mock" {
+  name       = "dell-powerprotect-36594-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dell-powerprotect-36594-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dell-powerprotect-36594-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "dell-powerprotect-detect-mock" {
   name       = "dell-powerprotect-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
   context    = "../docker/dell-powerprotect-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dell-powerprotect-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dell-storage-manager-mock" {
+  name       = "dell-storage-manager-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dell-storage-manager-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dell-storage-manager-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -17539,6 +17566,15 @@ target "enet-smart-home-mock" {
   context    = "../docker/enet-smart-home-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/enet-smart-home-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "engenius-enshare-mock" {
+  name       = "engenius-enshare-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/engenius-enshare-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/engenius-enshare-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -26530,6 +26566,15 @@ target "kerio-control-dologin-xss-mock" {
   context    = "../docker/kerio-control-dologin-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/kerio-control-dologin-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "kerio-control-gfiagent-mock" {
+  name       = "kerio-control-gfiagent-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/kerio-control-gfiagent-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/kerio-control-gfiagent-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -41917,6 +41962,14 @@ target "saurus-cms-1562-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "sauter-modulo-mock" {
+  name       = "sauter-modulo-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sauter-modulo-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sauter-modulo-mock:${variant}"]
+}
+
 target "savant-mock" {
   name       = "savant-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -45781,6 +45834,15 @@ target "tcman-gim-40664-mock" {
   context    = "../docker/tcman-gim-40664-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/tcman-gim-40664-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "tcman-gim-mock" {
+  name       = "tcman-gim-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tcman-gim-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tcman-gim-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -50419,6 +50481,14 @@ target "wegia-login-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "weidmueller-ie-sw-mock" {
+  name       = "weidmueller-ie-sw-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/weidmueller-ie-sw-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/weidmueller-ie-sw-mock:${variant}"]
+}
+
 target "weidmueller-router-mock" {
   name       = "weidmueller-router-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -50443,6 +50513,15 @@ target "weknora-mock" {
   context    = "../docker/weknora-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/weknora-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "welotec-egos-mock" {
+  name       = "welotec-egos-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/welotec-egos-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/welotec-egos-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -51629,6 +51708,15 @@ target "wordpress-ad-manager-wd-mock" {
   context    = "../docker/wordpress-ad-manager-wd-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-ad-manager-wd-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-ads-pro-mock" {
+  name       = "wordpress-ads-pro-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-ads-pro-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-ads-pro-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

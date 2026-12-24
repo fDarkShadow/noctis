@@ -3703,11 +3703,18 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dell-omsa-6272-mock
 - dell-omsa/CVE-2012-6272
 
+## dell-powerprotect-36594-mock
+- dell-powerprotect/CVE-2025-36594
+
 ## dell-powerprotect-detect-mock
 - dell-powerprotect/dell-powerprotect-dd-detect
 
+## dell-storage-manager-mock
+- dell-storage-manager/CVE-2025-43995
+
 ## dell-unity-mock
 - dell-unity/CVE-2025-22398
+- dell-unity/CVE-2025-24383
 
 ## delta-dvp12se-mock
 - delta-dvp12se/CVE-2026-12819
@@ -4677,6 +4684,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## enet-smart-home-mock
 - enet-smart-home/CVE-2026-26366
+
+## engenius-enshare-mock
+- engenius-enshare/CVE-2025-34035
 
 ## enigma2-mock
 - enigma2/CVE-2012-1024
@@ -13500,6 +13510,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## kerio-control-dologin-xss-mock
 - kerio-control/kerio-control-dologin-hash-xss
 
+## kerio-control-gfiagent-mock
+- kerio-control/CVE-2025-34069
+
 ## kerio-winroute-mock
 - kerio-control/kerio-winroute-php-source-disclosure
 
@@ -20139,6 +20152,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## saurus-cms-1562-mock
 - saurus-cms/CVE-2015-1562
 
+## sauter-modulo-mock
+- sauter-modulo/CVE-2025-41723
+
 ## savant-mock
 - savant/CVE-2000-0521
 
@@ -21579,6 +21595,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## tcman-gim-40664-mock
 - tcman-gim/CVE-2025-40664
+
+## tcman-gim-mock
+- tcman-gim/CVE-2025-40620
+- tcman-gim/CVE-2025-40621
+- tcman-gim/CVE-2025-40622
+- tcman-gim/CVE-2025-40623
+- tcman-gim/CVE-2025-40624
 
 ## tcpbx-detect-mock
 - tcpbx/tcpbx-detect
@@ -23208,6 +23231,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wegia-login-mock
 - wegia/CVE-2026-28411
 
+## weidmueller-ie-sw-mock
+- weidmueller-ie-sw/CVE-2025-41651
+- weidmueller-ie-sw/CVE-2025-41652
+
 ## weidmueller-router-mock
 - weidmueller-ie-sr-2tx/CVE-2026-63586
 
@@ -23218,6 +23245,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## weknora-mock
 - weknora/CVE-2026-30860
 - weknora/CVE-2026-30861
+
+## welotec-egos-mock
+- welotec-egos/CVE-2025-41702
 
 ## wepresent-wipg-detect-mock
 - wepresent-wipg/wepresent-wipg-detect
@@ -23720,6 +23750,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-ad-manager-wd-mock
 - wordpress-ad-manager-wd/CVE-2019-25727
+
+## wordpress-ads-pro-mock
+- wordpress-ads-pro/CVE-2025-4380
+- wordpress-ads-pro/CVE-2025-4381
+- wordpress-ads-pro/CVE-2025-4689
+- wordpress-ads-pro/CVE-2025-5339
+- wordpress-ads-pro/CVE-2025-6437
 
 ## wordpress-adsense-49713-mock
 - wordpress/adsense-extreme-lang-lfi

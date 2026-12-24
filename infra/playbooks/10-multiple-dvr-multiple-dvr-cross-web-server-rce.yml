@@ -4,7 +4,7 @@
   gather_facts: false
   vars:
     cve_id: "multiple-dvr-cross-web-server-rce"
-    expected_cves: []
+    expected_cves: [CVE-2025-34036]
     feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/multiple-dvr/multiple-dvr-cross-web-server-rce.yaml"
   roles:
     - common_docker
