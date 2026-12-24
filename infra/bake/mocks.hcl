@@ -5719,6 +5719,7 @@ group "default" {
     "wp-baiduseo-mock",
     "wp-banners-lite-cid-xss-mock",
     "wp-bib2html-3870-mock",
+    "wp-blog-designer-pack-31082-mock",
     "wp-bradesco-5916-mock",
     "wp-bravepopup-pro-mock",
     "wp-browser-rejector-lfi-mock",
@@ -57340,6 +57341,15 @@ target "wp-bib2html-3870-mock" {
   context    = "../docker/wp-bib2html-3870-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-bib2html-3870-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-blog-designer-pack-31082-mock" {
+  name       = "wp-blog-designer-pack-31082-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-blog-designer-pack-31082-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-blog-designer-pack-31082-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
