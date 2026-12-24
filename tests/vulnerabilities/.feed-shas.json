@@ -11705,7 +11705,7 @@
   "wordpress-abelle-theme/CVE-2026-65573.yaml": "ae4663ea63ce74f63db5f84a148509f8393edb9a4a70963e3b6c1cea621d8411",
   "wordpress-abogado-theme/CVE-2026-65574.yaml": "550251213b04ffd76911d33eb259b5b8d8c89c53489ac4c1e942d99d2bf4daf0",
   "wordpress-abtest/wordpress-abtest-lfi.yaml": "e3391e3e80fd37bea0be1f17b9355b1102c3fdf510cc4fb81f7f3f56aa7b4af1",
-  "wordpress-academist/CVE-2025-1671.yaml": "c3d1a0ad75d6ab8db406172cdf3bc5db8b48097e98c63d72f08687894ddb4645",
+  "wordpress-academist/CVE-2025-1671.yaml": "ff27d56ba773ea208837f1b5b61c6c5cb623a448efd6497c3172ac9a95e1eba8",
   "wordpress-academy/CVE-2025-11086.yaml": "2f14699e00ff6456ce4c6ffd2565c99c8b6b77755fc811539212c613f36c9a70",
   "wordpress-academy/CVE-2025-15521.yaml": "3fbcb3d20ae64ce1a561400a76138e32c74a2fd2f99ec1b84d2191e5a0ca1b8b",
   "wordpress-accalia-theme/CVE-2026-65575.yaml": "fb8ee7951dfc82b33c0cac5460ce290b61a5911b58273a73d0169ebbeac4f4ff",
