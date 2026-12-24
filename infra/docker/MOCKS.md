@@ -2512,6 +2512,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## chatdev-mock
 - chatdev/CVE-2026-58166
 
+## chatfiles-seobackup-export-mock
+- wordpress-post-page-copying-tool/CVE-2024-56300
+- wordpress-wise-chat/CVE-2024-13613
+- wordpress-woo-addon-uploads/CVE-2024-13622
+- wordpress-xagio-seo/CVE-2024-13807
+
 ## chatlive-27302-mock
 - wordpress-chatlive/CVE-2025-27302
 
