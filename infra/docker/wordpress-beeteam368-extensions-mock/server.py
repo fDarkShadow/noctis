@@ -2,7 +2,8 @@
 """BeeTeam368 Extensions version mock (CVE-2025-25174). The asset URL is a guess: the paid package is not public.
 
 BT_MODE: vuln (readme 1.9.4), patched (readme 1.9.5), asset (no readme, the home page links a plugin asset of 1.9.4),
-  libs (no readme, only bundled libraries and core assets), other (another plugin's readme).
+  libs (no readme, only bundled libraries and core assets),
+  newer (no readme, a plugin asset of 2.3.0 next to a library of 1.0.0), other (another plugin's readme).
 """
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -39,6 +40,9 @@ class Handler(BaseHTTPRequestHandler):
         if path == "/" and MODE == "asset":
             return self._send(200, link("assets/front-end/swiper/swiper-bundle.min.css", "1.4.0")
                               + link("assets/front-end/main.css", "1.9.4"))
+        if path == "/" and MODE == "newer":
+            return self._send(200, link("assets/front-end/main.css", "2.3.0")
+                              + link("assets/front-end/notify/notify.min.js", "1.0.0"))
         if path == "/" and MODE == "libs":
             return self._send(200, link("assets/front-end/swiper/swiper-bundle.min.css", "1.4.0")
                               + link("assets/front-end/select2/select2.min.css", "1.0.8")
