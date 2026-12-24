@@ -1,4 +1,6 @@
 {
+  "ibm-aspera-http-gateway/CVE-2025-36274.yaml": "002d16c2131b95911dd285daa92d18f3a4c78d9517a6f1e6d1783762465c4be3",
+  "inaba-ac-wps/CVE-2025-27934.yaml": "afba8f46a57dc476827a72418fb7b24426d0001c7de833bc3d634617bd5b19a9",
   "wordpress-masterstudy-theme/CVE-2025-64209.yaml": "92431fff9fa5cce29136fa5d7711742198356a7cc03301998bb74896603e3524",
   "wordpress-masterstudy-lms-pro/CVE-2025-64214.yaml": "e870b26b27fde9f0553836114bba2d6e4b7c81b81a4a5ad435059c3244787dd6",
   "wordpress-woocommerce-recover-abandoned-cart/CVE-2025-64222.yaml": "f39147de584e90b0eec5f1c4e2685862bee459b38d88c5a522407945184b51be",

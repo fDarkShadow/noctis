@@ -296,6 +296,7 @@ group "default" {
     "asp-inline-calendar-mock",
     "aspcms-commentlist-mock",
     "aspen-mock",
+    "aspera-httpgw-mock",
     "aspjar-guestbook-mock",
     "aspnet-trace-axd-mock",
     "aspupload-mock",
@@ -8923,6 +8924,15 @@ target "aspen-mock" {
   context    = "../docker/aspen-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/aspen-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "aspera-httpgw-mock" {
+  name       = "aspera-httpgw-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/aspera-httpgw-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/aspera-httpgw-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
