@@ -432,6 +432,7 @@ group "default" {
     "beward-ip-camera-default-credentials-mock",
     "beward-ip-camera-detect-mock",
     "beward-mock",
+    "beyondcart-mock",
     "beyondtrust-2026-mock",
     "beyondtrust-mock",
     "bgp-service-mock",
@@ -1964,6 +1965,7 @@ group "default" {
     "ifm-filemanager-mock",
     "ifm-o3d-mock",
     "igallery-xss-mock",
+    "igel-os-mock",
     "ignition-comment-blog-lfi-mock",
     "ignition-mock",
     "ignition-page-mock",
@@ -2375,6 +2377,7 @@ group "default" {
     "kilerrat-mock",
     "kiloview-encoder-mock",
     "kimai-mock",
+    "king-addons-mock",
     "kirki-mock",
     "kivicare-mock",
     "kiwi-syslog-mock",
@@ -3685,6 +3688,7 @@ group "default" {
     "phpshop-mock",
     "phpshop-page-query-xss-mock",
     "phpsound-8954-mock",
+    "phpstudy-mock",
     "phpsurveyor-2398-mock",
     "phpsurveyor-mock",
     "phptax-mock",
@@ -4087,6 +4091,7 @@ group "default" {
     "samsung-srn-mock",
     "samsung-syncthru-detect-mock",
     "samsung-syncthru-mock",
+    "samsung-wea453e-mock",
     "sandbox-admin-lfi-mock",
     "sangfor-edr-mock",
     "sangoma-nsc-mock",
@@ -4141,6 +4146,7 @@ group "default" {
     "seeyon-a6-mock",
     "seeyon-oa-wpsassist-mock",
     "segue-cms-mock",
+    "selea-targa-mock",
     "selena-sol-guestbook-mock",
     "semantic-mediawiki-1212-mock",
     "semantic-mediawiki-smwtask-mock",
@@ -4528,6 +4534,7 @@ group "default" {
     "synology-srm-http-detect-mock",
     "syntax-desktop-mock",
     "synway-downphp-mock",
+    "sysaid-lshw-mock",
     "sysaid-mock",
     "syspass-mock",
     "ta-cms-lang-lfi-mock",
@@ -9757,6 +9764,15 @@ target "beward-mock" {
   context    = "../docker/beward-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/beward-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "beyondcart-mock" {
+  name       = "beyondcart-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/beyondcart-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/beyondcart-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -23467,6 +23483,15 @@ target "igallery-xss-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "igel-os-mock" {
+  name       = "igel-os-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/igel-os-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/igel-os-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "ignition-comment-blog-lfi-mock" {
   name       = "ignition-comment-blog-lfi-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -27134,6 +27159,15 @@ target "kimai-mock" {
   context    = "../docker/kimai-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/kimai-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "king-addons-mock" {
+  name       = "king-addons-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/king-addons-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/king-addons-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -38853,6 +38887,15 @@ target "phpsound-8954-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "phpstudy-mock" {
+  name       = "phpstudy-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpstudy-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpstudy-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "phpsurveyor-2398-mock" {
   name       = "phpsurveyor-2398-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -42428,6 +42471,15 @@ target "samsung-syncthru-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "samsung-wea453e-mock" {
+  name       = "samsung-wea453e-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/samsung-wea453e-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/samsung-wea453e-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "sandbox-admin-lfi-mock" {
   name       = "sandbox-admin-lfi-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -42904,6 +42956,15 @@ target "segue-cms-mock" {
   context    = "../docker/segue-cms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/segue-cms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "selea-targa-mock" {
+  name       = "selea-targa-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/selea-targa-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/selea-targa-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -46360,6 +46421,15 @@ target "synway-downphp-mock" {
   context    = "../docker/synway-downphp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/synway-downphp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sysaid-lshw-mock" {
+  name       = "sysaid-lshw-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sysaid-lshw-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sysaid-lshw-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
