@@ -33,7 +33,7 @@ class Handler(BaseHTTPRequestHandler):
         if "src" not in query:
             return self._send(404, "<p>Phast was not able to determine the request parameters.</p>")
         src = urlsplit(query["src"][0])
-        if query.get("service") != ["scripts"] or src.netloc != self.headers.get("Host"):
+        if query.get("service") != ["scripts"] or src.netloc != self.headers.get("Host") or src.port is not None:
             return self._send(403, "Unauthorized")
         if MODE == "catchall":
             return self._send(200, VERSION_PHP, "application/javascript")
