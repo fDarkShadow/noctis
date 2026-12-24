@@ -58,6 +58,13 @@ class Handler(BaseHTTPRequestHandler):
             if params.get("cargo") != "1":
                 return self._send(400, '{"erro":"O id de um cargo deve ser um inteiro positivo maior ou igual a 1."}')
             return self._send(200, "[1,2,3,4,5,6,9,11,12]")
+        if path == "/html/socio/sistema/get_relatorios_socios.php":
+            if not VULN:  # 3.5.0: no session, no report
+                return self._send(400, '{"erro":"O id da pessoa informado n\\u00e3o \\u00e9 v\\u00e1lido."}',
+                                  "application/json; charset=utf-8")
+            if params.get("status") == "-1":
+                return self._send(200, "null")  # no member matches status -1
+            return self._send(500)
         if path == "/html/configuracao/debug_info.php":
             if VULN:
                 branch = params.get("branch", "")

@@ -18612,6 +18612,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## paypal-merchant-sdk-6099-mock
 - paypal-merchant-sdk/CVE-2017-6099
 
+## paytef-mock
+- paytef/CVE-2025-61234
+
 ## pbboard-admin-lfi-mock
 - pbboard/pbboard-admin-page-lfi
 
@@ -22796,6 +22799,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## uhttp-traversal-mock
 - uhttp/uhttp-directory-traversal
 
+## uicore-elements-mock
+- uicore-elements/CVE-2025-6253
+
 ## ultimate-member-93428-mock
 - wordpress-ultimate-member/CVE-2026-93428
 
@@ -23739,6 +23745,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wegia/CVE-2025-53091
 - wegia/CVE-2025-53529
 - wegia/CVE-2025-53938
+- wegia/CVE-2025-61665
 
 ## weidmueller-ie-sw-mock
 - weidmueller-ie-sw/CVE-2025-41651
