@@ -2540,6 +2540,7 @@ group "default" {
     "litellm-mock",
     "literadius-mock",
     "litespeed-2333-mock",
+    "litmus-mcp-mock",
     "littlephpgallery-mock",
     "live555-http-detect-mock",
     "livebos-mock",
@@ -3141,6 +3142,7 @@ group "default" {
     "nextgen-gallery-filetree-mock",
     "nextgen-smooth-gallery-xss-mock",
     "nextjs-mock",
+    "nextjs-version-mock",
     "nexxt-router-mock",
     "nforum-mock",
     "nfs-mock",
@@ -28667,6 +28669,15 @@ target "litespeed-2333-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "litmus-mcp-mock" {
+  name       = "litmus-mcp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/litmus-mcp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/litmus-mcp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "littlephpgallery-mock" {
   name       = "littlephpgallery-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -34033,6 +34044,15 @@ target "nextjs-mock" {
   context    = "../docker/nextjs-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/nextjs-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "nextjs-version-mock" {
+  name       = "nextjs-version-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/nextjs-version-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/nextjs-version-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
