@@ -3,8 +3,6 @@
 requests), nononce (vulnerable, front page without the plugin token), catchall (every download returns a GIF), other.
 FA_DIR: WordPress directory. No file of the container is read."""
 import os
-import re
-import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlsplit
 

@@ -2,8 +2,6 @@
 """LuxCal dloader.php mock (CVE-2025-25224). LUX_MODE: vuln (5.3.2: serves files without login), patched (5.3.3),
 catchall (every dloader.php request returns a PNG attachment), other. LUX_DIR: install directory."""
 import os
-import re
-import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlsplit
 
