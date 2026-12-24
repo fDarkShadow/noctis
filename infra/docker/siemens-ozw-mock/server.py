@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Siemens OZW672 Web API version mock (CVE-2025-26390).
+"""Siemens OZW672 Web API version mock (CVE-2025-26389, CVE-2025-26390).
 
 SIEMENS_OZW_MODE:
   vuln     Siemens web server header, /api/version.json reports interface 1.2.0 (firmware before V6.0)
