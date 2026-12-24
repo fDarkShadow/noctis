@@ -3895,6 +3895,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dahua-mock
 - dahua/CVE-2021-33044
 
+## dahua-smart-park-mock
+- dahua-smart-park/CVE-2023-7309
+
 ## dahua-web-service-detect-mock
 - dahua/dahua-web-service-detect
 
@@ -6827,6 +6830,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## hive-saml-mock
 - apache-hive/CVE-2026-53561
+
+## hms-jquery-upload-mock
+- hospital-management-system/CVE-2023-43958
 
 ## hnap-detect-mock
 - hnap/hnap-detect
@@ -14637,6 +14643,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## kaseya-vsa-2863-mock
 - kaseya-vsa/CVE-2015-2863
 
+## kashipara-billing-mock
+- kashipara-billing-software/CVE-2023-49641
+
 ## katelyn-riode-minimog-anchor-mock
 - wordpress-anchor-smooth-scroll/CVE-2025-60072
 - wordpress-giardino-theme/CVE-2025-60067
@@ -19305,6 +19314,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## opmanager-mock
 - manageengine/CVE-2015-7765
 
+## opsview-agent-mock
+- opsview-agent/CVE-2023-28354
+
 ## option-cloudgate-detect-mock
 - option-cloudgate/option-cloudgate-detect
 
@@ -23706,6 +23718,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## tinybb-mock
 - tinybb/CVE-2011-0443
+
+## tinycontrol-lk3-mock
+- tinycontrol-lk3/CVE-2023-53739
 
 ## tinyice-mock
 - tinyice/CVE-2026-45327

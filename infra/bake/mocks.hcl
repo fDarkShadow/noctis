@@ -1039,6 +1039,7 @@ group "default" {
     "dahua-default-creds-mock",
     "dahua-eims-mock",
     "dahua-mock",
+    "dahua-smart-park-mock",
     "dahua-web-service-detect-mock",
     "daikin-sgw-mock",
     "dalfox-45088-mock",
@@ -1926,6 +1927,7 @@ group "default" {
     "hisilicon-telnet-mock",
     "history-log-by-click5-mock",
     "hive-saml-mock",
+    "hms-jquery-upload-mock",
     "hnap-detect-mock",
     "home-assistant-backup-mock",
     "home-assistant-detect-mock",
@@ -2510,6 +2512,7 @@ group "default" {
     "karmada-dashboard-mock",
     "kaseya-install-page-mock",
     "kaseya-vsa-2863-mock",
+    "kashipara-billing-mock",
     "katelyn-riode-minimog-anchor-mock",
     "kavita-mock",
     "kayako-mock",
@@ -3576,6 +3579,7 @@ group "default" {
     "opmanager-7864-mock",
     "opmanager-7868-mock",
     "opmanager-mock",
+    "opsview-agent-mock",
     "option-cloudgate-detect-mock",
     "option-cloudgate-mock",
     "oracle-9ias-0562-mock",
@@ -4939,6 +4943,7 @@ group "default" {
     "tiny-bootstrap-elements-mock",
     "tiny-http-server-mock",
     "tinybb-mock",
+    "tinycontrol-lk3-mock",
     "tinyice-mock",
     "tinyproxy-mock",
     "tinyweb-mock",
@@ -15687,6 +15692,15 @@ target "dahua-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "dahua-smart-park-mock" {
+  name       = "dahua-smart-park-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dahua-smart-park-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dahua-smart-park-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "dahua-web-service-detect-mock" {
   name       = "dahua-web-service-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -23622,6 +23636,15 @@ target "hive-saml-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "hms-jquery-upload-mock" {
+  name       = "hms-jquery-upload-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hms-jquery-upload-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hms-jquery-upload-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "hnap-detect-mock" {
   name       = "hnap-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -28840,6 +28863,15 @@ target "kaseya-vsa-2863-mock" {
   context    = "../docker/kaseya-vsa-2863-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/kaseya-vsa-2863-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "kashipara-billing-mock" {
+  name       = "kashipara-billing-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/kashipara-billing-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/kashipara-billing-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -38367,6 +38399,15 @@ target "opmanager-mock" {
   context    = "../docker/opmanager-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/opmanager-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "opsview-agent-mock" {
+  name       = "opsview-agent-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/opsview-agent-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/opsview-agent-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -50539,6 +50580,15 @@ target "tinybb-mock" {
   context    = "../docker/tinybb-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/tinybb-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "tinycontrol-lk3-mock" {
+  name       = "tinycontrol-lk3-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tinycontrol-lk3-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tinycontrol-lk3-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
