@@ -5929,6 +5929,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## geo-mashup-4060-mock
 - wordpress-geo-mashup/CVE-2026-4060
 
+## geo-mashup-48293-mock
+- wordpress-geo-mashup/CVE-2025-48293
+
 ## geo-my-wp-52715-mock
 - wordpress-geo-my-wp/CVE-2026-52715
 
@@ -25405,6 +25408,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-buzzstone-theme/CVE-2026-81797
 - wordpress-photolia-theme/CVE-2026-78535
 - wordpress-qwery-theme/CVE-2026-78533
+
+## wordpress-themes-2214-mock
+- wordpress-course-builder-theme/CVE-2025-48336
+- wordpress-kidsplanet-theme/CVE-2025-48289
+- wordpress-mr-murphy-theme/CVE-2025-49072
+- wordpress-sweet-dessert-theme/CVE-2025-49073
 
 ## wordpress-themes-lfi-198-mock
 - wordpress-armania-theme/CVE-2026-62092

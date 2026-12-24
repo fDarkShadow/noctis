@@ -1678,6 +1678,7 @@ group "default" {
     "genixcms-xss-mock",
     "geo-mashup-2416-mock",
     "geo-mashup-4060-mock",
+    "geo-mashup-48293-mock",
     "geo-my-wp-52715-mock",
     "geo-my-wp-85200-mock",
     "geoclassifieds-49475-mock",
@@ -5567,6 +5568,7 @@ group "default" {
     "wordpress-tagninja-mock",
     "wordpress-theme-my-login-mock",
     "wordpress-themerex-505-mock",
+    "wordpress-themes-2214-mock",
     "wordpress-themes-lfi-198-mock",
     "wordpress-themes-lfi-2026-mock",
     "wordpress-themes-poi-2026-mock",
@@ -21080,6 +21082,15 @@ target "geo-mashup-4060-mock" {
   context    = "../docker/geo-mashup-4060-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/geo-mashup-4060-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "geo-mashup-48293-mock" {
+  name       = "geo-mashup-48293-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/geo-mashup-48293-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/geo-mashup-48293-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -55863,6 +55874,15 @@ target "wordpress-themerex-505-mock" {
   context    = "../docker/wordpress-themerex-505-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-themerex-505-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-themes-2214-mock" {
+  name       = "wordpress-themes-2214-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-themes-2214-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-themes-2214-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
