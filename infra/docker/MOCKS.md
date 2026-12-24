@@ -2036,6 +2036,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## botsharp-mock
 - botsharp/CVE-2026-108860
 
+## bps-crp-tabby-uvp-mock
+- wordpress-allmart-core/CVE-2025-49418
+- wordpress-bulletproof-security/CVE-2025-67931
+- wordpress-custom-related-posts/CVE-2025-68033
+- wordpress-fwduvp/CVE-2025-49430
+- wordpress-tabby-checkout/CVE-2025-68035
+
 ## brainkeeper-corp-search-xss-mock
 - brainkeeper/brainkeeper-corp-search-xss
 

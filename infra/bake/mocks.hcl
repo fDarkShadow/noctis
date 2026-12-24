@@ -520,6 +520,7 @@ group "default" {
     "bookreview-mock",
     "boonex-dolphin-detect-mock",
     "botsharp-mock",
+    "bps-crp-tabby-uvp-mock",
     "brainkeeper-corp-search-xss-mock",
     "breach-3587-mock",
     "breakcalendar-version-mock",
@@ -10950,6 +10951,15 @@ target "botsharp-mock" {
   context    = "../docker/botsharp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/botsharp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "bps-crp-tabby-uvp-mock" {
+  name       = "bps-crp-tabby-uvp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/bps-crp-tabby-uvp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/bps-crp-tabby-uvp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
