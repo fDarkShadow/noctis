@@ -729,6 +729,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - apache-httpd/CVE-2004-0700
 - apache-httpd/CVE-2004-0940
 
+## apache-pinot-mock
+- apache-pinot/CVE-2024-56325
+
 ## apache-roller-mock
 - apache-roller/CVE-2026-82384
 
@@ -3347,6 +3350,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-triple-seven-theme/CVE-2025-58708
 - wordpress-ziston-theme/CVE-2025-58215
 
+## crater-mock
+- crater/CVE-2024-55556
+
 ## crawl4ai-mock
 - crawl4ai/CVE-2026-26216
 - crawl4ai/CVE-2026-26217
@@ -4871,6 +4877,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## easysiteedit-lfi-mock
 - easysiteedit/sublink-lfi
+
+## easyvirt-dcscope-mock
+- easyvirt-dcscope/CVE-2024-57587
 
 ## eaton-nsm-54161-mock
 - eaton-network-shutdown-module/eaton-nsm-view-list-code-execution
@@ -24433,6 +24442,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wago/wago-webserv-default-credentials
 
 ## wallos-mock
+- wallos/CVE-2024-55372
 - wallos/CVE-2026-156015
 - wallos/CVE-2026-54600
 
