@@ -2025,6 +2025,7 @@
   "CVE-2025-24383": {"primary":[],"secondary":[9.1]},
   "CVE-2014-6446": {"primary":[],"secondary":[]},
   "CVE-2014-7235": {"primary":[],"secondary":[]},
+  "CVE-2025-3623": {"primary":[],"secondary":[9.1]},
   "CVE-2025-4104": {"primary":[],"secondary":[9.8]},
   "CVE-2014-7864": {"primary":[],"secondary":[]},
   "CVE-2014-7868": {"primary":[],"secondary":[]},
