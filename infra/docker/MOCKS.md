@@ -7940,6 +7940,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-gf-freshdesk/CVE-2025-60089
 - wordpress-gf-infusionsoft/CVE-2025-58636
 - wordpress-gf-insightly/CVE-2025-60090
+- wordpress-gf-multi-uploader/CVE-2025-23921
 - wordpress-gf-zoho/CVE-2025-60091
 - wordpress-global-dns/CVE-2025-53577
 - wordpress-goldenblatt-theme/CVE-2025-60214
@@ -7951,6 +7952,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-in5-embed/CVE-2025-47642
 - wordpress-ingenioso-theme/CVE-2025-69117
 - wordpress-jet-search/CVE-2025-49931
+- wordpress-jp-students-result-premium/CVE-2025-31916
 - wordpress-jquery-archive-list-widget/CVE-2025-54726
 - wordpress-kapee-theme/CVE-2026-39446
 - wordpress-kelly-young-theme/CVE-2025-69141
@@ -7958,6 +7960,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-line-agency-theme/CVE-2025-69175
 - wordpress-loginpress-pro/CVE-2025-7444
 - wordpress-marcell/CVE-2026-62001
+- wordpress-massive-dynamic-theme/CVE-2025-26916
 - wordpress-masteriyo/CVE-2025-53209
 - wordpress-mdtf/CVE-2025-54707
 - wordpress-medcity-theme/CVE-2025-58963
@@ -7970,6 +7973,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-mission-theme/CVE-2025-69143
 - wordpress-mission-theme/CVE-2026-62003
 - wordpress-motorix-theme/CVE-2026-62004
+- wordpress-motors-events/CVE-2025-47586
 - wordpress-motors-theme/CVE-2025-4322
 - wordpress-muzicon-theme/CVE-2026-62005
 - wordpress-nest-addons/CVE-2025-54720
@@ -8025,6 +8029,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-tmm-content-composer/CVE-2025-53299
 - wordpress-tourfic-pro/CVE-2026-39774
 - wordpress-traveler-theme/CVE-2025-1771
+- wordpress-traveler-theme/CVE-2025-26873
 - wordpress-traveler-theme/CVE-2025-26898
 - wordpress-traveler-theme/CVE-2025-52714
 - wordpress-ultimate-addons-contact-form-7/CVE-2026-100386
