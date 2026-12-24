@@ -5737,6 +5737,8 @@
   "microfocus-filr/microfocus-filr-detect.yaml": "2e12c42c855c69415533e7c35dc0ecabc43e3ecb2e9664d5176296d9ae6312ef",
   "microfocus-obr/CVE-2021-22502.yaml": "9ffd6446e190894b1165a797e7a2f6049eefcf9f0842a9fb702bab87bd315e99",
   "microfocus-smg/microfocus-smg-detect.yaml": "d03b48a7d937780d172e147459cd3730e5bdfc7c4845162e1f8f03b60da32757",
+  "microsens-nmp/CVE-2025-49151.yaml": "ee0c877889e5e7382e367d0d6c350014ca8878dbaf15304c73860674da64037f",
+  "microsens-nmp/CVE-2025-49153.yaml": "2fb9eed1f84876c3dbee78675200618657bcb039ebf7dea69c6c091e31e62220",
   "microsoft-httpsys/CVE-2015-1635.yaml": "2f5c24144fa16de328ddc4d71a6c6cfa51cf1d07045254939490d7a0a40516f0",
   "microsoft-iis/CVE-1999-0736.yaml": "2de6a07fb075f20b11a056faf8054a49566558f98da843a929339fe4a9cb78e6",
   "microsoft-iis/CVE-1999-0739.yaml": "8ac4b526956665e2985fe2d76824c6e794f3abd8e4cb4186248deb2f2e22b929",
