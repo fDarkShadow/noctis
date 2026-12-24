@@ -5514,6 +5514,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## fabrik-folders-mock
 - joomla-fabrik/CVE-2026-145519
 
+## facesentry-ssh-mock
+- facesentry/CVE-2019-25241
+
 ## facilcms-albums-mock
 - facilcms/facilcms-modules-albums-id-sqli
 
@@ -13785,6 +13788,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## iscripts-reservelogic-mock
 - iscripts-reservelogic/CVE-2019-25481
+
+## iseeq-rifatron-vsol-mock
+- iseeq-dvr/CVE-2019-25236
+- rifatron-dvr/CVE-2019-25240
+- v-sol-olt/CVE-2019-25239
 
 ## ispcp-net2ftp-mock
 - ispcp/ispcp-net2ftp-skinsdir-lfi
