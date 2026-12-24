@@ -21,7 +21,7 @@ README = "=== File Manager for Google Drive - Integrate Google Drive with WordPr
 
 def settings(preview=False):
     base = '"isAdmin":"","pluginUrl":"http:\\/\\/site\\/wp-content\\/plugins\\/integrate-google-drive","nonce":"0a1b2c3d4e"'
-    if MODE.startswith("vuln"):
+    if MODE.startswith("vuln") and MODE != "vuln_preview":
         accounts = "W10=" if MODE == "vuln_empty" else "eyIxIjp7ImlkIjoiMSIsImVtYWlsIjoibGFiQGV4YW1wbGUuY29tIn19"
         base += ',"accounts":"%s","activeAccount":"W10="' % accounts
     if preview and MODE == "vuln_preview":

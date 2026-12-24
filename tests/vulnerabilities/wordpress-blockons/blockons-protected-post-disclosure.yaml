@@ -3,7 +3,7 @@
 # The route exists since 1.1.04.
 uid: 92bf9149-cb52-4cc2-a770-b0dc6aec0d57
 name: "Blockons plugin password-protected post disclosure"
-description: "The Blockons WordPress plugin, releases 1.1.04 to 1.2.20, has a REST route that returns the content of any post that is neither private nor a draft to visitors who are not logged in, password-protected posts included. The test finds a protected post or page in the public WordPress REST API and asks the plugin route for it; content coming back confirms the disclosure, and the content is not stored in the finding. When the site has no protected entry, the test reports an affected release read from the plugin readme.txt. Only read requests are sent."
+description: "The Blockons WordPress plugin, releases 1.1.04 to 1.2.20, has a REST route that returns the content of any post that is neither private nor a draft to visitors who are not logged in, password-protected posts included. The test finds a protected post or page in the public WordPress REST API and asks the plugin route for it; content coming back confirms the disclosure, and the content is not stored in the finding. When no protected entry can be checked, the test reports an affected release read from the plugin readme.txt, unless the route refused the request. Only read requests are sent."
 category: exposure
 cves: []
 severity: medium
@@ -128,6 +128,12 @@ steps:
       let b = if type_of(post.body) == "string" { post.body } else { "" };
       target != "" && post.status == 200 && ereg("\\{\"id\":" + target + ",\"title\":\"[^\\n]*?\",\"content\":\"[^\"]", b)
 
+  - id: judge-refused
+    action: script
+    store_as: refused
+    code: |
+      target != "" && (post.status == 401 || post.status == 403 || post.status == 404)
+
   - id: report-content
     action: match
     source: leaked
@@ -147,7 +153,7 @@ steps:
     action: match
     source: info.affected
     pattern: "^true$"
-    condition: "info.affected"
+    condition: "info.affected && !refused"
     on_match:
       stop: true
       finding:
