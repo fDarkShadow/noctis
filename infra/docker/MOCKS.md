@@ -3044,6 +3044,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - general/consul-no-acl
 
 ## contact-form-entries-9843-mock
+- wordpress-contact-form-entries/CVE-2025-7384
 - wordpress-contact-form-entries/CVE-2026-115867
 - wordpress-contact-form-entries/CVE-2026-9843
 
@@ -5929,6 +5930,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## gpt-sovits-mock
 - gpt-sovits/CVE-2026-140281
+
+## gpt-sovits-uvr-mock
+- gpt-sovits/CVE-2025-71429
 
 ## gpt4free-mcp-mock
 - gpt4free/CVE-2026-156570
@@ -18242,6 +18246,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## pacsgear-mock
 - pacsgear-mediawriter/CVE-2026-58127
 - pacsgear-pacs-scan/CVE-2026-58126
+
+## pad-cms-photo-mock
+- pad-cms/CVE-2025-7065
+- pad-cms/CVE-2025-8120
 
 ## page-layout-builder-1000141-mock
 - wordpress/CVE-2016-1000141

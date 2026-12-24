@@ -1686,6 +1686,7 @@ group "default" {
     "gpt-crawler-mock",
     "gpt-researcher-mock",
     "gpt-sovits-mock",
+    "gpt-sovits-uvr-mock",
     "gpt4free-mcp-mock",
     "gpustack-102895-mock",
     "gpustack-mock",
@@ -3429,6 +3430,7 @@ group "default" {
     "packeteer-packetshaper-detect-mock",
     "packeteer-version-mock",
     "pacsgear-mock",
+    "pad-cms-photo-mock",
     "page-layout-builder-1000141-mock",
     "pagekit-8069-mock",
     "pagekit-mock",
@@ -20920,6 +20922,15 @@ target "gpt-sovits-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "gpt-sovits-uvr-mock" {
+  name       = "gpt-sovits-uvr-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/gpt-sovits-uvr-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/gpt-sovits-uvr-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "gpt4free-mcp-mock" {
   name       = "gpt4free-mcp-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -36496,6 +36507,15 @@ target "pacsgear-mock" {
   context    = "../docker/pacsgear-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/pacsgear-mock:${variant}"]
+}
+
+target "pad-cms-photo-mock" {
+  name       = "pad-cms-photo-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pad-cms-photo-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pad-cms-photo-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "page-layout-builder-1000141-mock" {
