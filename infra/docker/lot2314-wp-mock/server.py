@@ -66,7 +66,7 @@ class Handler(BaseHTTPRequestHandler):
         if PRODUCT == "easycontact" and path == "/wp-admin/admin-ajax.php":
             if MODE == "errors":  # every AJAX call of this site fails
                 return self._send(500, CRASH)
-            if MODE in ("vuln", "patched") and query.get("action") == ["emd_get_widg_pagenum"]:
+            if MODE in ("vuln", "patched", "backport") and query.get("action") == ["emd_get_widg_pagenum"]:
                 parts = query.get("div_id", [""])[0].split("-")
                 if MODE == "vuln" and len(parts) > 1:
                     return self._send(500, CRASH)
