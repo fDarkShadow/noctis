@@ -2512,6 +2512,7 @@ group "default" {
     "lot131-2026-mock",
     "lot170-2026-mock",
     "lot2020-mock",
+    "lot2060-2025-mock",
     "lot234-2026-mock",
     "lot244-2026-mock",
     "lot258-2026-mock",
@@ -3694,6 +3695,8 @@ group "default" {
     "plain-http-on-tls-mock",
     "plane-30244-mock",
     "planet-ip-camera-mock",
+    "planet-uni-nms-mock",
+    "planet-wgs-switch-mock",
     "planex-csw50hd-detect-mock",
     "planex-mock",
     "plano-mock",
@@ -3783,8 +3786,10 @@ group "default" {
     "production-ssm-mock",
     "profilegrid-mock",
     "profilepress-66047-mock",
+    "profitori-mock",
     "proftpd-backdoor-mock",
     "proftpd-mock",
+    "progauge-maglink-mock",
     "progea-movicon-mock",
     "projectbutler-mock",
     "projectsend-4854-mock",
@@ -4073,6 +4078,7 @@ group "default" {
     "search-network-query-xss-mock",
     "searchblox-3597-mock",
     "seaweedfs-mock",
+    "securden-pam-mock",
     "security-txt-mock",
     "securitydbdata-xml-disclosure-mock",
     "seeyon-a6-mock",
@@ -4763,6 +4769,11 @@ group "default" {
     "vanna-mock",
     "vanus-111999-mock",
     "vasion-print-34205-mock",
+    "vasion-print-34218-mock",
+    "vasion-print-34221-mock",
+    "vasion-print-34222-mock",
+    "vasion-print-34223-mock",
+    "vasion-print-34224-mock",
     "vasion-print-mock",
     "vbexperience-sortorder-xss-mock",
     "vbseo-mock",
@@ -5176,6 +5187,7 @@ group "default" {
     "wordpress-cpi-upload-mock",
     "wordpress-crawlrate-yolink-mock",
     "wordpress-cron-22622-mock",
+    "wordpress-custom-api-generator-mock",
     "wordpress-custom-css-js-php-mock",
     "wordpress-debugger-troubleshooter-mock",
     "wordpress-designfolio-plus-mock",
@@ -5281,6 +5293,7 @@ group "default" {
     "wordpress-printcart-9725-mock",
     "wordpress-product-catalog-8-mock",
     "wordpress-product-designer-mock",
+    "wordpress-project-notebooks-mock",
     "wordpress-qode-themes-poi-mock",
     "wordpress-qrcdr-mock",
     "wordpress-radius-booking-mock",
@@ -28244,6 +28257,15 @@ target "lot2020-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "lot2060-2025-mock" {
+  name       = "lot2060-2025-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lot2060-2025-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lot2060-2025-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "lot234-2026-mock" {
   name       = "lot234-2026-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -38824,6 +38846,24 @@ target "planet-ip-camera-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "planet-uni-nms-mock" {
+  name       = "planet-uni-nms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/planet-uni-nms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/planet-uni-nms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "planet-wgs-switch-mock" {
+  name       = "planet-wgs-switch-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/planet-wgs-switch-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/planet-wgs-switch-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "planex-csw50hd-detect-mock" {
   name       = "planex-csw50hd-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -39610,6 +39650,15 @@ target "profilepress-66047-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "profitori-mock" {
+  name       = "profitori-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/profitori-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/profitori-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "proftpd-backdoor-mock" {
   name       = "proftpd-backdoor-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -39624,6 +39673,15 @@ target "proftpd-mock" {
   context    = "../docker/proftpd-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/proftpd-mock:${variant}"]
+}
+
+target "progauge-maglink-mock" {
+  name       = "progauge-maglink-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/progauge-maglink-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/progauge-maglink-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "progea-movicon-mock" {
@@ -42184,6 +42242,15 @@ target "seaweedfs-mock" {
   context    = "../docker/seaweedfs-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/seaweedfs-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "securden-pam-mock" {
+  name       = "securden-pam-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/securden-pam-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/securden-pam-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -48360,6 +48427,51 @@ target "vasion-print-34205-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "vasion-print-34218-mock" {
+  name       = "vasion-print-34218-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vasion-print-34218-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vasion-print-34218-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "vasion-print-34221-mock" {
+  name       = "vasion-print-34221-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vasion-print-34221-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vasion-print-34221-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "vasion-print-34222-mock" {
+  name       = "vasion-print-34222-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vasion-print-34222-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vasion-print-34222-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "vasion-print-34223-mock" {
+  name       = "vasion-print-34223-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vasion-print-34223-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vasion-print-34223-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "vasion-print-34224-mock" {
+  name       = "vasion-print-34224-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vasion-print-34224-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vasion-print-34224-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "vasion-print-mock" {
   name       = "vasion-print-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -52064,6 +52176,15 @@ target "wordpress-cron-22622-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-custom-api-generator-mock" {
+  name       = "wordpress-custom-api-generator-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-custom-api-generator-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-custom-api-generator-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-custom-css-js-php-mock" {
   name       = "wordpress-custom-css-js-php-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -53006,6 +53127,15 @@ target "wordpress-product-designer-mock" {
   context    = "../docker/wordpress-product-designer-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-product-designer-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-project-notebooks-mock" {
+  name       = "wordpress-project-notebooks-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-project-notebooks-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-project-notebooks-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
