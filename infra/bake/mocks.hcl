@@ -4939,6 +4939,7 @@ group "default" {
     "trendnet-tv-ip-ptcmd-mock",
     "tribiq-2727-mock",
     "tribisur-mock",
+    "tribulant-themebyname-mock",
     "tridium-niagara-detect-mock",
     "trihedral-vtscada-detect-mock",
     "trilium-68621-mock",
@@ -50452,6 +50453,15 @@ target "tribisur-mock" {
   context    = "../docker/tribisur-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/tribisur-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "tribulant-themebyname-mock" {
+  name       = "tribulant-themebyname-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tribulant-themebyname-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tribulant-themebyname-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

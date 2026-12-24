@@ -8135,6 +8135,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-capie-theme/CVE-2025-31060
 - wordpress-case-theme-user/CVE-2025-5804
 - wordpress-ced-good-market-integration/CVE-2025-68877
+- wordpress-cf7-styler/CVE-2025-54028
 - wordpress-cf7-zoho/CVE-2025-49330
 - wordpress-childhope-theme/CVE-2025-53434
 - wordpress-clanora-theme/CVE-2025-48106
@@ -8273,6 +8274,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-one-login/CVE-2025-23974
 - wordpress-orpheus-theme/CVE-2026-62008
 - wordpress-paid-member-subscriptions/CVE-2025-49870
+- wordpress-paid-member-subscriptions/CVE-2025-54017
 - wordpress-pdf-for-woocommerce/CVE-2026-109220
 - wordpress-pennews/CVE-2025-64223
 - wordpress-piotnet-addons-for-elementor-pro/CVE-2026-28192
@@ -8315,9 +8317,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-selling-commander/CVE-2025-60243
 - wordpress-shiftcv-theme/CVE-2026-66564
 - wordpress-sign-up-sheets/CVE-2025-49393
+- wordpress-simple-file-list/CVE-2025-54021
 - wordpress-simple-form/CVE-2026-118235
 - wordpress-simple-user-registration/CVE-2025-4334
 - wordpress-smartseo-theme/CVE-2025-49401
+- wordpress-social-polls-by-opinionstage/CVE-2025-53328
 - wordpress-sofass/CVE-2025-24760
 - wordpress-spice-blocks/CVE-2025-48130
 - wordpress-spice-blocks/CVE-2025-48130-file-read
@@ -23606,6 +23610,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## tribisur-mock
 - tribisur/CVE-2010-0958
+
+## tribulant-themebyname-mock
+- wordpress-newsletters-lite/CVE-2025-54034
 
 ## tridium-niagara-detect-mock
 - tridium-niagara/tridium-niagara-detect
