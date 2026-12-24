@@ -17,6 +17,8 @@ OTHER = os.environ.get("OTHER") == "1"
 NOFORM = os.environ.get("NOFORM") == "1"      # JS Job Manager: no page carries a shortcode
 NOPHP = os.environ.get("NOPHP") == "1"        # JS Job Manager: the upload directory serves PHP as text
 LIBSONLY = os.environ.get("LIBSONLY") == "1"  # home page loads only libraries of the plugin
+SUBDIR = os.environ.get("SUBDIR", "")          # JS Job Manager: WordPress lives under this path
+CDN = os.environ.get("CDN") == "1"           # JS Job Manager: assets come from a CDN path prefix
 NONCE = "1a2b3c4d5e"
 UPLOADS = {}
 
@@ -63,6 +65,17 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         url = urlsplit(self.path)
+        if SUBDIR:
+            if url.path == "/":
+                return self._send(200, f'<link href="{SUBDIR}/wp-content/plugins/js-jobs/includes/css/style.css">')
+            if not url.path.startswith(SUBDIR + "/"):
+                return self._send(404, "nf")
+            url = url._replace(path=url.path[len(SUBDIR):])
+        if CDN:
+            if url.path == "/" and not url.query:
+                return self._send(200, '<link href="https://cdn.example/site42/wp-content/plugins/js-jobs/a.css">')
+            if url.path.startswith("/site42/"):
+                return self._send(404, "nf")
         if OTHER:
             return self._send(200, "<html><body>Another site</body></html>") if url.path == "/" else self._send(404, "nf")
         text = readme(url.path)
@@ -91,6 +104,8 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         body = self.rfile.read(int(self.headers.get("Content-Length", 0)))
+        if SUBDIR and self.path != SUBDIR + "/":
+            return self._send(404, "nf")
         if PRODUCT != "jsjobs" or OTHER or not VULN:
             return self._send(200, home())
         fields = dict(re.findall(rb'name="([^"]+)"(?:; filename="[^"]*")?\r\n(?:Content-Type: [^\r\n]+\r\n)?\r\n(.*?)\r\n--noctisboundary',
