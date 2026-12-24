@@ -21867,6 +21867,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## tbea-tlogger-mock
 - tbea-tlogger/CVE-2025-13294
+- tbea-tlogger/CVE-2025-15681
 
 ## tbea-tlogger-ssh-mock
 - tbea-tlogger/CVE-2025-13293
@@ -22163,6 +22164,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## tiger-dms-mock
 - tiger-dms/CVE-2009-1503
+
+## tigo-cca-mock
+- tigo-cca/CVE-2025-7768
 
 ## tiki-type-xss-mock
 - tikiwiki/tiki-edit-wiki-section-type-xss

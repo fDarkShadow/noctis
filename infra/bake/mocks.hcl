@@ -4638,6 +4638,7 @@ group "default" {
     "tickets-cad-guest-tables-mock",
     "tickets-cad-sqli-mock",
     "tiger-dms-mock",
+    "tigo-cca-mock",
     "tiki-type-xss-mock",
     "tikiwiki-0911-mock",
     "tikiwiki-1204-mock",
@@ -47342,6 +47343,15 @@ target "tiger-dms-mock" {
   context    = "../docker/tiger-dms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/tiger-dms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "tigo-cca-mock" {
+  name       = "tigo-cca-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tigo-cca-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tigo-cca-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
