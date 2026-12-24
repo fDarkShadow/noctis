@@ -6853,6 +6853,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## hotgo-mock
 - hotgo/CVE-2026-120447
 
+## hoverfly-mock
+- hoverfly/CVE-2025-54376
+
 ## hp-data-protector-mock
 - hp-data-protector/CVE-2016-2004
 - hp-data-protector/hp-data-protector-exec-bar-rce
@@ -7169,6 +7172,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - confluence/CVE-2024-21677
 - confluence/CVE-2026-21577
 - confluence/CVE-2026-21579
+- controlid-idsecure/CVE-2025-49852
 - cups/CVE-2008-5183
 - cups/CVE-2008-5184
 - cups/CVE-2009-0163
@@ -7343,6 +7347,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - drupal/drupal-7-39-multiple
 - drupal/drupal-7-39-sqli-xss
 - ekuiper/CVE-2025-54379
+- elca-star-transmitter/CVE-2025-63209
 - esri-portal-arcgis/CVE-2025-4967
 - flowise/CVE-2025-71324
 - flowise/CVE-2025-71327
@@ -8102,6 +8107,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - smf/smf-1-1-7-multiple
 - smf/smf-2-0-3-file-disclosure
 - snipe-it/CVE-2026-156125
+- sourcecodester-online-book-store/CVE-2025-63891
 - spip/CVE-2016-7980
 - spip/CVE-2016-7981
 - spip/CVE-2016-7982
@@ -8444,6 +8450,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-yith-woocommerce-subscription/CVE-2026-132205
 - wso2/CVE-2025-10611
 - yeswiki/CVE-2026-104445
+- yoshop/CVE-2025-56161
 - zitadel/CVE-2025-64717
 - zitadel/CVE-2026-105211
 - zitadel/CVE-2026-119128

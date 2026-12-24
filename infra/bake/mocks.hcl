@@ -1938,6 +1938,7 @@ group "default" {
     "hotellisting-69185-mock",
     "hotex-billing-manager-mock",
     "hotgo-mock",
+    "hoverfly-mock",
     "hp-data-protector-mock",
     "hp-deskjet-13753-mock",
     "hp-ggw-detect-mock",
@@ -23667,6 +23668,15 @@ target "hotgo-mock" {
   context    = "../docker/hotgo-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/hotgo-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "hoverfly-mock" {
+  name       = "hoverfly-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hoverfly-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hoverfly-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
