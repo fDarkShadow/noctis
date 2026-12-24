@@ -22486,6 +22486,21 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - vasion-print/CVE-2025-34215
 - vasion-print/CVE-2025-34216
 
+## vasion-print-34218-mock
+- vasion-print/CVE-2025-34218
+
+## vasion-print-34221-mock
+- vasion-print/CVE-2025-34221
+
+## vasion-print-34222-mock
+- vasion-print/CVE-2025-34222
+
+## vasion-print-34223-mock
+- vasion-print/CVE-2025-34223
+
+## vasion-print-34224-mock
+- vasion-print/CVE-2025-34224
+
 ## vbexperience-sortorder-xss-mock
 - vbulletin/vbexperience-sortorder-xss
 
