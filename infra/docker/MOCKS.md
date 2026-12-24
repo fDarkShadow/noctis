@@ -23390,6 +23390,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## una-cms-mock
 - una-cms/CVE-2025-66571
 
+## unfoldwp-loadposts-mock
+- wordpress-blogprise-theme/CVE-2025-49277
+- wordpress-blogty-theme/CVE-2025-49278
+- wordpress-blogvy-theme/CVE-2025-49279
+- wordpress-magty-theme/CVE-2025-49280
+- wordpress-magways-theme/CVE-2025-49281
+
 ## unform-docflow-mock
 - unform-server/CVE-2025-34350
 
@@ -25930,6 +25937,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-rentic-theme/CVE-2025-53442
 - wordpress-smash-theme/CVE-2025-53443
 
+## wordpress-themes-2318-mock
+- wordpress-algenix-theme/CVE-2025-58803
+- wordpress-alright-theme/CVE-2025-58893
+- wordpress-good-mood-theme/CVE-2025-58894
+- wordpress-legacy-theme/CVE-2025-58709
+- wordpress-towny-theme/CVE-2025-58889
+
 ## wordpress-themes-lfi-198-mock
 - wordpress-armania-theme/CVE-2026-62092
 - wordpress-backhoe-theme/CVE-2026-62075
@@ -26723,6 +26737,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-essential-real-estate/CVE-2025-48126
 - wordpress-miniorange-discord-integration/CVE-2025-47672
 - wordpress-wp-event-manager/CVE-2025-48125
+
+## wp-lot2298-mock
+- wordpress-grandprix-theme/CVE-2025-49296
+- wordpress-grillandchow-theme/CVE-2025-49297
+- wordpress-magze-theme/CVE-2025-49282
+- wordpress-mediclinic-theme/CVE-2025-49295
+- wordpress-shieldgroup-theme/CVE-2025-49359
 
 ## wp-lot239-2026-mock
 - wordpress-advance-guest-post/CVE-2026-118063
