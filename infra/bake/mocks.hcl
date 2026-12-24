@@ -1432,6 +1432,7 @@ group "default" {
     "engenius-enshare-mock",
     "enigma2-mock",
     "enip-detect-mock",
+    "eniture-carrier-editions-mock",
     "eniture-carrier-quotes-mock",
     "enquiry-59512-mock",
     "enrollment-system-mock",
@@ -19202,6 +19203,15 @@ target "enip-detect-mock" {
   context    = "../docker/enip-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/enip-detect-mock:${variant}"]
+}
+
+target "eniture-carrier-editions-mock" {
+  name       = "eniture-carrier-editions-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/eniture-carrier-editions-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/eniture-carrier-editions-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "eniture-carrier-quotes-mock" {
