@@ -1,4 +1,8 @@
 {
+  "wordpress-mailhawk/CVE-2025-31015.yaml": "c256da35dfbd3661fac9b0c8472d6f0a29c52292085323f68dc8c0856a21c1e4",
+  "wordpress-lingotek-translation/CVE-2025-31030.yaml": "f69e235f706106bf2459822f2fd050f223e8ad276ceea5cdbc634a106e028928",
+  "wordpress-anytrack-affiliate-link-manager/CVE-2025-31041.yaml": "4b702ab1d4752f751cc3bdb1c210ac5c35ac64d5112fdc16d2bf829a39b8c0f9",
+  "wordpress-elfsight-contact-form/CVE-2025-31045.yaml": "f3dd1cdd88a728289eb02be7d9b86b2a56a8f82cb9d56944fb3bfedcbbe8aa0d",
   "adforest/CVE-2025-67946.yaml": "8ccee6a1e4d0d22a61eb13f0d912ae03d46e966247fca31e0c999fd4f84f4fc6",
   "wordpress-besa-theme/CVE-2025-67981.yaml": "da2a59cdb9ca78464b1930ba89e77306bb5a624955806ec15141df6cc1074aa3",
   "wordpress-booking-activities/CVE-2025-67953.yaml": "8390ed9e3897cf91e4f1554fc359f75c78080d5732d4788ee58667d63ac7d37b",
@@ -11900,7 +11904,7 @@
   "wordpress-aperitif/CVE-2026-39549.yaml": "463a0df7216bc726ff15b40b32d003ef7bd067ec01cccfd1c0016d9f4fad4b9e",
   "wordpress-appointment-booking-calendar/CVE-2016-20084.yaml": "e05d77089520e2401aa25d551c1a193781a7382bdfcc2703034da542d652a4a8",
   "wordpress-apppresser/CVE-2026-121852.yaml": "4d500caf98e5fecee0a27ffedfe8adec78eb82ebaf6172bb5f2ac22ecdb4a8e7",
-  "wordpress-apptha-slider-gallery/CVE-2017-20248.yaml": "0f37a8a3b4e781010b4e27fd85d64ee552af6ea3c1e90f00b903e8d308b0650a",
+  "wordpress-apptha-slider-gallery/CVE-2017-20248.yaml": "4252d4e74320b063a37b9c3160257033cc1e25a175ddded498d568d708d160ad",
   "wordpress-apptha-slider-gallery/CVE-2017-20249.yaml": "f374ed7d98c17f5e73feecdf36212608e8e6f2dad8fe54dd9751c6a5bca00b92",
   "wordpress-appy-pie-connect/CVE-2025-9286.yaml": "3bcbbd14fa9e9297a6c728bcd3ec418993d0017c68dc9e61a8022e4cc8ba950b",
   "wordpress-ar-for-woocommerce/CVE-2026-14352-file-read.yaml": "f14c5b8428bc87e1e21ee03d3ef0738ca0fcfd73dce83302dd818c01c47f558d",
