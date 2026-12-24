@@ -1108,6 +1108,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## avtech-machine-cgi-mock
 - avtech/avtech-machine-cgi-exposure
 
+## avtech-search-cgi-mock
+- avtech/CVE-2025-34054
+
 ## avtech-verifycode-mock
 - avtech/ip-camera-default-credentials
 
@@ -19749,6 +19752,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sandbox-admin-lfi-mock
 - sandbox/sandbox-admin-lfi
 
+## sangfor-edr-mock
+- sangfor-edr/CVE-2025-34041
+
 ## sangoma-nsc-mock
 - sangoma-nsc/CVE-2017-17430
 
@@ -19891,6 +19897,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## securitydbdata-xml-disclosure-mock
 - general/securitydbdata-xml-disclosure
+
+## seeyon-oa-wpsassist-mock
+- seeyon-oa/CVE-2025-34040
 
 ## segue-cms-mock
 - segue-cms/CVE-2006-5497
@@ -22517,6 +22526,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## weaver-eoffice-mock
 - weaver-eoffice/CVE-2022-50993
+
+## weaver-eoffice-uploadfile-mock
+- weaver-eoffice/CVE-2025-34046
 
 ## weaver-exportimport-mock
 - weaver-ecology/CVE-2021-48023
@@ -25226,6 +25238,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## yonyou-ksoa-mock
 - yonyou-ksoa/CVE-2022-50973
+
+## yonyou-nc-mock
+- yonyou-nc/CVE-2025-34039
 
 ## yonyou-u8-crm-emaildata-mock
 - yonyou-u8-crm/CVE-2023-54403
