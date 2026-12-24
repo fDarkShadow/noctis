@@ -332,6 +332,7 @@ group "default" {
     "atlassian-crowd-2926-mock",
     "atlassian-crowd-3925-mock",
     "atmail-dbconfig-mock",
+    "atomcms-53975-mock",
     "atomcms-mock",
     "atutor-2649-mock",
     "atutor-6528-mock",
@@ -4448,6 +4449,7 @@ group "default" {
     "setseed-mock",
     "seur-nasa-hotel-booking-wp-mock",
     "sfs-ez-hotscripts-mock",
+    "sftdab-usermanager-pswd-mock",
     "sgallery-mock",
     "sgdynamo-htname-mock",
     "sgdynamo-mock",
@@ -5387,6 +5389,7 @@ group "default" {
     "webstack-theme-mock",
     "websvn-1236-mock",
     "websvn-5221-mock",
+    "webtareas-mock",
     "webtester-phpinfo-mock",
     "webtitan-mock",
     "webtrees-100006-mock",
@@ -5975,6 +5978,7 @@ group "default" {
     "wp-forum-server-1047-mock",
     "wp-frontend-dashboard-4104-mock",
     "wp-frontend-dashboard-mock",
+    "wp-frontend-file-delete-mock",
     "wp-fsml-lfi-mock",
     "wp-gametabs-4531-mock",
     "wp-gde-mock",
@@ -5994,6 +5998,7 @@ group "default" {
     "wp-ip-logger-mock",
     "wp-is-human-mock",
     "wp-job-listings-mock",
+    "wp-jobboard-36525-mock",
     "wp-jobsearch-54186-mock",
     "wp-joomla-lot276-mock",
     "wp-joomsport-7721-mock",
@@ -9359,6 +9364,15 @@ target "atmail-dbconfig-mock" {
   context    = "../docker/atmail-dbconfig-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/atmail-dbconfig-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "atomcms-53975-mock" {
+  name       = "atomcms-53975-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/atomcms-53975-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/atomcms-53975-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -46163,6 +46177,15 @@ target "sfs-ez-hotscripts-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "sftdab-usermanager-pswd-mock" {
+  name       = "sftdab-usermanager-pswd-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sftdab-usermanager-pswd-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sftdab-usermanager-pswd-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "sgallery-mock" {
   name       = "sgallery-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -54569,6 +54592,15 @@ target "websvn-5221-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "webtareas-mock" {
+  name       = "webtareas-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/webtareas-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/webtareas-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "webtester-phpinfo-mock" {
   name       = "webtester-phpinfo-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -59858,6 +59890,15 @@ target "wp-frontend-dashboard-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wp-frontend-file-delete-mock" {
+  name       = "wp-frontend-file-delete-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-frontend-file-delete-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-frontend-file-delete-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wp-fsml-lfi-mock" {
   name       = "wp-fsml-lfi-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -60026,6 +60067,15 @@ target "wp-job-listings-mock" {
   context    = "../docker/wp-job-listings-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-job-listings-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-jobboard-36525-mock" {
+  name       = "wp-jobboard-36525-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-jobboard-36525-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-jobboard-36525-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
