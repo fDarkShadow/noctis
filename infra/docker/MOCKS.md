@@ -418,6 +418,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## aj-report-mock
 - aj-report/CVE-2026-120209
 
+## aj-report-tokenfilter-mock
+- aj-report/CVE-2024-52786
+
 ## ajax-load-more-mock
 - wordpress-ajax-load-more/CVE-2026-15360
 
@@ -524,6 +527,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## allsky-mock
 - allsky/CVE-2025-63414
+
+## allsky-savefile-mock
+- allsky/CVE-2024-44373
 
 ## allwebmenus-mock
 - wordpress/CVE-2011-3981
@@ -15760,6 +15766,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## mako-server-examples-mock
 - mako-server/mako-examples-save-lsp-rce
+
+## mall-authfilter-mock
+- mall/CVE-2024-53496
 
 ## mall4j-mock
 - mall4j/CVE-2026-102361
