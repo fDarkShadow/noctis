@@ -48,7 +48,7 @@ class Handler(BaseHTTPRequestHandler):
                 return self._send(200, "=== %s ===\nStable tag: %s\n" % (name, version), "text/plain")
             if path == "/" and MODE in ("assets", "assets-patched", "libs"):
                 version = new if MODE == "assets-patched" else old
-                asset = "js/vendor/select2.min.js" if MODE == "libs" else "public/js/workreap_core.js"
+                asset = "libs/slider/workreap.min.js" if MODE == "libs" else "public/js/workreap_core.js"
                 return self._send(200, '<html><head><script src="/wp-includes/js/jquery.js?ver=6.8"></script>'
                                   '<script src="/wp-content/plugins/%s/%s?ver=%s"></script></head></html>' % (slug, asset, version))
         self._send(404, "Not found")
