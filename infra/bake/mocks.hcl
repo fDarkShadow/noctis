@@ -3046,6 +3046,7 @@ group "default" {
     "mssql-browser-udp-detect-mock",
     "mssql-mock",
     "mssql-tcp-detect-mock",
+    "muji-tornados-prider-theme-mock",
     "multi-store-locator-26974-mock",
     "multicms-lng-lfi-mock",
     "multilingual-ecommerce-lfi-mock",
@@ -33482,6 +33483,15 @@ target "mssql-tcp-detect-mock" {
   context    = "../docker/mssql-tcp-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mssql-tcp-detect-mock:${variant}"]
+}
+
+target "muji-tornados-prider-theme-mock" {
+  name       = "muji-tornados-prider-theme-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/muji-tornados-prider-theme-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/muji-tornados-prider-theme-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "multi-store-locator-26974-mock" {

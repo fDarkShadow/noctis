@@ -16284,6 +16284,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mssql-tcp-detect-mock
 - mssql/mssql-tcp-listener-detect
 
+## muji-tornados-prider-theme-mock
+- wordpress-muji-theme/CVE-2025-69068
+- wordpress-piqes-theme/CVE-2025-69073
+- wordpress-prider-theme/CVE-2025-69072
+- wordpress-tantum-theme/CVE-2025-69071
+- wordpress-tornados-theme/CVE-2025-69070
+
 ## multi-store-locator-26974-mock
 - wordpress-multi-store-locator/CVE-2025-26974
 
