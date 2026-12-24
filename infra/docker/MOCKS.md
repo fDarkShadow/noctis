@@ -3440,12 +3440,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-sapa-theme/CVE-2025-49256
 - wordpress-zota-theme/CVE-2025-49257
 
-## cve-2025-lot2311-mock
-- wordpress-confidant-theme/CVE-2025-53440
-- wordpress-fitline-theme/CVE-2025-53438
-- wordpress-greenorganic-theme/CVE-2025-53437
-- wordpress-greeny-theme/CVE-2025-53441
-- wordpress-harper-theme/CVE-2025-53439
+## cve-2025-lot2296-mock
+- wordpress-aora-theme/CVE-2025-49260
+- wordpress-blogbyte-theme/CVE-2025-49275
+- wordpress-blogmine-theme/CVE-2025-49276
+- wordpress-diza-theme/CVE-2025-49261
+- wordpress-hara-theme/CVE-2025-49259
 
 ## cve-2025-lot606-mock
 - dokans/CVE-2025-70841
@@ -6335,6 +6335,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## greenstone-users-gdb-mock
 - greenstone/greenstone-users-gdb-disclosure
+
+## greeny-fitline-harper-theme-mock
+- wordpress-confidant-theme/CVE-2025-53440
+- wordpress-fitline-theme/CVE-2025-53438
+- wordpress-greenorganic-theme/CVE-2025-53437
+- wordpress-greeny-theme/CVE-2025-53441
+- wordpress-harper-theme/CVE-2025-53439
 
 ## greymatter-2816-mock
 - greymatter/CVE-2005-2816
@@ -11033,6 +11040,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-all-in-one-wp-migration/CVE-2026-19949
 - wordpress-ambient-theme/CVE-2026-66566
 - wordpress-anarkali/CVE-2025-47474
+- wordpress-anotte-theme/CVE-2025-49436
 - wordpress-anual-archive/CVE-2023-0178
 - wordpress-apppresser/CVE-2026-121852
 - wordpress-ar-for-woocommerce/CVE-2026-14352
@@ -11150,6 +11158,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-court-reservation/CVE-2026-1250
 - wordpress-court-reservation/CVE-2026-127001
 - wordpress-cozystay-theme/CVE-2025-49507
+- wordpress-cozystay-theme/CVE-2025-49508
 - wordpress-creatify-theme/CVE-2025-60236
 - wordpress-creative-mail-by-constant-contact/CVE-2022-44740
 - wordpress-creative-mail-by-constant-contact/CVE-2026-3430
@@ -11361,6 +11370,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-gravityforms/CVE-2026-118130
 - wordpress-gravityforms/CVE-2026-12997
 - wordpress-gravityforms/CVE-2026-19513
+- wordpress-greenmart-theme/CVE-2025-49883
 - wordpress-groundhogg/CVE-2026-104385
 - wordpress-gunslinger-theme/CVE-2026-62018
 - wordpress-haaken/CVE-2026-104747
@@ -11783,6 +11793,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-simple-301-redirects/CVE-2021-24356
 - wordpress-simple-business-directory-pro/CVE-2025-31918
 - wordpress-simple-fields/CVE-2013-7476
+- wordpress-simple-login-log/CVE-2025-49438
 - wordpress-simple-membership/CVE-2016-10884
 - wordpress-simple-membership/CVE-2019-14328
 - wordpress-simply-schedule-appointments/CVE-2026-92245
@@ -11869,6 +11880,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-throws-spam-away/CVE-2026-81763
 - wordpress-ti-woocommerce-wishlist/CVE-2022-0412
 - wordpress-ti-woocommerce-wishlist/CVE-2026-124647
+- wordpress-tinysalt-theme/CVE-2025-49454
 - wordpress-tipsy-theme/CVE-2025-69173
 - wordpress-translatepress-multilingual/CVE-2021-24610
 - wordpress-translatepress-multilingual/CVE-2022-3141
@@ -21297,6 +21309,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## setseed-mock
 - setseed/CVE-2011-5116
 
+## seur-nasa-hotel-booking-wp-mock
+- wordpress-ads-pro/CVE-2025-46444
+- wordpress-cmsmasters-content-composer/CVE-2025-4414
+- wordpress-nasa-core/CVE-2025-39506
+- wordpress-nd-booking/CVE-2025-39526
+- wordpress-seur/CVE-2025-46474
+
 ## sfs-ez-hotscripts-mock
 - sfs-ez-hotscripts/CVE-2008-6237
 
@@ -23377,6 +23396,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## una-cms-mock
 - una-cms/CVE-2025-66571
+
+## unfoldwp-loadposts-mock
+- wordpress-blogprise-theme/CVE-2025-49277
+- wordpress-blogty-theme/CVE-2025-49278
+- wordpress-blogvy-theme/CVE-2025-49279
+- wordpress-magty-theme/CVE-2025-49280
+- wordpress-magways-theme/CVE-2025-49281
 
 ## unform-docflow-mock
 - unform-server/CVE-2025-34350

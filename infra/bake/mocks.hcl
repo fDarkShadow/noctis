@@ -944,7 +944,7 @@ group "default" {
     "cve-2025-lot2265-mock",
     "cve-2025-lot2285-mock",
     "cve-2025-lot2295-mock",
-    "cve-2025-lot2311-mock",
+    "cve-2025-lot2296-mock",
     "cve-2025-lot606-mock",
     "cve-2025-lot610-mock",
     "cve-2025-lot618-mock",
@@ -1800,6 +1800,7 @@ group "default" {
     "greenbone-gvm-creds-mock",
     "greenbone-omp-mock",
     "greenstone-users-gdb-mock",
+    "greeny-fitline-harper-theme-mock",
     "greymatter-2816-mock",
     "groupoffice-mock",
     "groupwise-admin-console-detect-mock",
@@ -4303,6 +4304,7 @@ group "default" {
     "servu-4800-mock",
     "servu-mock",
     "setseed-mock",
+    "seur-nasa-hotel-booking-wp-mock",
     "sfs-ez-hotscripts-mock",
     "sgallery-mock",
     "sgdynamo-htname-mock",
@@ -4937,6 +4939,7 @@ group "default" {
     "ultravnc-repeater-mock",
     "umbraco-mock",
     "una-cms-mock",
+    "unfoldwp-loadposts-mock",
     "unform-docflow-mock",
     "unform-mock",
     "ungallery-source-pic-lfi-mock",
@@ -14637,12 +14640,12 @@ target "cve-2025-lot2295-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
-target "cve-2025-lot2311-mock" {
-  name       = "cve-2025-lot2311-mock-${variant}"
+target "cve-2025-lot2296-mock" {
+  name       = "cve-2025-lot2296-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
-  context    = "../docker/cve-2025-lot2311-mock"
+  context    = "../docker/cve-2025-lot2296-mock"
   dockerfile = "Dockerfile.${variant}"
-  tags       = ["noctis/cve-2025-lot2311-mock:${variant}"]
+  tags       = ["noctis/cve-2025-lot2296-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -22290,6 +22293,15 @@ target "greenstone-users-gdb-mock" {
   context    = "../docker/greenstone-users-gdb-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/greenstone-users-gdb-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "greeny-fitline-harper-theme-mock" {
+  name       = "greeny-fitline-harper-theme-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/greeny-fitline-harper-theme-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/greeny-fitline-harper-theme-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -44653,6 +44665,15 @@ target "setseed-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "seur-nasa-hotel-booking-wp-mock" {
+  name       = "seur-nasa-hotel-booking-wp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/seur-nasa-hotel-booking-wp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/seur-nasa-hotel-booking-wp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "sfs-ez-hotscripts-mock" {
   name       = "sfs-ez-hotscripts-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -50322,6 +50343,15 @@ target "una-cms-mock" {
   context    = "../docker/una-cms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/una-cms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "unfoldwp-loadposts-mock" {
+  name       = "unfoldwp-loadposts-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/unfoldwp-loadposts-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/unfoldwp-loadposts-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
