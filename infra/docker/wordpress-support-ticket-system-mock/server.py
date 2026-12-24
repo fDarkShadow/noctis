@@ -4,7 +4,6 @@ STSW_MODE: vuln (2.0.7) | patched (2.0.8). STSW_VARIANT: free (the WPFactory plu
 other (another product under the same path)."""
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
-from urllib.parse import parse_qs, urlsplit
 
 from mocklib import serve
 
@@ -32,7 +31,7 @@ class Handler(BaseHTTPRequestHandler):
             elif VARIANT == "other":
                 title, who = "Another Plugin", "someone"
             ver = "2.0.7" if MODE == "vuln" else "2.0.8"
-            body = "=== %s ===\nContributors: %s\nStable tag: %s\n" % (title, who, ver)
+            body = "=== %s ===\nContributors: %s\nStable tag: %s\n\nA helpdesk for your shop.\n" % (title, who, ver)
             return self._send(200, body, "text/plain")
         self._send(404, "Not found")
 

@@ -2,7 +2,7 @@
 """PHP/MySQL CPU performance statistics (CVE-2025-22526).
 PERF_MODE: vuln (PHP 7: showgraphpie.php unserializes) | patched (the script rejects serialized objects).
 PERF_VARIANT: php8 (the graph script fails on every request; only the readme remains), errors (every
-object answers 500), images (every request draws a chart), other (another product)."""
+object answers 500), display (the failure is an empty 200 page), other (another product)."""
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from urllib.parse import parse_qs, urlsplit
@@ -39,8 +39,9 @@ class Handler(BaseHTTPRequestHandler):
                 return self._send(500, "")
             if VARIANT == "errors" and header.startswith("O:"):
                 return self._send(500, "")
-            if MODE == "vuln" and VARIANT == "" and header.startswith('O:8:"DateTime":'):
-                return self._send(500, "")
+            if MODE == "vuln" and VARIANT in ("", "display") and header.startswith('O:8:"DateTime":'):
+                # with display_errors on, the hidden fatal error leaves an empty 200 page
+                return self._send(200 if VARIANT == "display" else 500, "")
             return self._send(200, "PNG", "image/png")
         self._send(404, "Not found")
 

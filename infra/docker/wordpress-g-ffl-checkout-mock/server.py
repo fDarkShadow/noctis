@@ -3,7 +3,6 @@
 GFFL_VARIANT: assets (readme blocked, version on the home page stylesheet), other (another product)."""
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
-from urllib.parse import parse_qs, urlsplit
 
 from mocklib import serve
 
