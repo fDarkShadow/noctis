@@ -4807,6 +4807,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## extropia-webstore-mock
 - extropia-webstore/CVE-2000-1005
 
+## eyelock-nano-nxt-mock
+- eyelock-nano-nxt/CVE-2016-20104
+
 ## eyeos-3737-mock
 - eyeos/CVE-2011-3737
 
@@ -17036,7 +17039,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - nuuo/CVE-2016-5674
 
 ## nuuo-nvrmini2-css-parser-mock
-- nuuo/nvrmini2-css-parser-lfi
+- nuuo/CVE-2016-20106
 
 ## nuuo-nvrmini2-mock
 - nuuo/CVE-2011-5325
@@ -23444,6 +23447,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-charitable-73994-mock
 - wordpress-charitable/CVE-2026-73994
 
+## wordpress-cherry-plugin-mock
+- wordpress-cherry-plugin/CVE-2016-20103
+
 ## wordpress-clasifico-listing-mock
 - wordpress-clasifico-listing/CVE-2025-12882
 
@@ -23587,6 +23593,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-ipaymu-mock
 - wordpress-ipaymu-for-woocommerce/CVE-2026-0656
+
+## wordpress-issuu-panel-mock
+- wordpress-issuu-panel/CVE-2016-20101
 
 ## wordpress-iwantonebutton-xss-mock
 - wordpress-iwantonebutton/wordpress-iwantonebutton-post-id-xss
