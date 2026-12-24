@@ -2,7 +2,7 @@
 """Age Gate (CVE-2025-2505), File Away (CVE-2025-2512), MiniDVBLinux (CVE-2025-25038) and FortiSIEM phMonitor
 (CVE-2025-25256) mock. MOCK_MODE: vuln, patched, other (unrelated site), endpoint-off (vulnerable Age Gate whose
 REST route is closed), echo (MiniDVBLinux page that only reflects the request), drop (phMonitor that never answers a
-pause command). Nothing is executed: the shell behaviour is simulated."""
+pause command), stall (phMonitor that runs nothing but is 9 s late on a pause command). Nothing is executed: the shell behaviour is simulated."""
 import json
 import os
 import re
@@ -101,12 +101,14 @@ def phmonitor(conn):
                 if MODE == "drop" and int(pause.group(1)) > 0:
                     time.sleep(30)
                     return
-                time.sleep(min(int(pause.group(1)), 15))
+                time.sleep(min(int(pause.group(1)), 30))
             elif command.startswith("curl http://"):
                 try:
                     urllib.request.urlopen(command[5:], timeout=5).read()
                 except OSError:
                     pass
+        if MODE == "stall" and command != "sleep 0":
+            time.sleep(9)
         conn.sendall(struct.pack("<IIII", 1, 0, 0, 0))
 
 
