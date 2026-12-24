@@ -29,7 +29,7 @@ class Handler(BaseHTTPRequestHandler):
             if MODE == "other":
                 self._send(404, "Not found")
                 return
-            version = "1.8.6" if MODE == "patched" else "1.7.27"
+            version = os.environ.get("WPCOM_VERSION") or ("1.8.6" if MODE == "patched" else "1.7.27")
             self._send(200, "=== WPCOM Member ===\nContributors: whyun\nStable tag: %s\n" % version)
             return
         github = q.get("type") == ["github"]
