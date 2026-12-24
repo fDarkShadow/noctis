@@ -5408,6 +5408,7 @@ group "default" {
     "wordpress-cloudsafe365-mock",
     "wordpress-community-events-12646-mock",
     "wordpress-contact-form-by-supsystic-mock",
+    "wordpress-content-no-cache-mock",
     "wordpress-copypress-rest-api-mock",
     "wordpress-coschool-mock",
     "wordpress-cpi-upload-mock",
@@ -54472,6 +54473,15 @@ target "wordpress-contact-form-by-supsystic-mock" {
   context    = "../docker/wordpress-contact-form-by-supsystic-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-contact-form-by-supsystic-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-content-no-cache-mock" {
+  name       = "wordpress-content-no-cache-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-content-no-cache-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-content-no-cache-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
