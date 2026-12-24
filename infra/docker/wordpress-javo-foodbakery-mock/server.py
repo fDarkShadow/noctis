@@ -3,6 +3,7 @@
 
 WPL2012_PRODUCT: javo | foodbakery   WPL2012_VERSION: announced version
 WPL2012_VARIANT: "" | assets (no readme) | static (no readme, placeholder ?ver=1.0.0 only) | other (another plugin) | core (only the WordPress version on the asset)
+| library (no readme, only a bundled library with its own four-part version)
 """
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -24,10 +25,12 @@ PAGE = ('<html><meta name="generator" content="WordPress %s" />'
         '<link rel="stylesheet" href="%s%s?ver=%s" />'
         '<script src="%sassets/swiper/swiper.min.js?ver=2.0.0"></script>'
         '<script src="%sassets/js/helper.js?ver=1.0.0"></script></html>') % (CORE, CORE, BASE, ASSET, VERSION, BASE, BASE)
+if VARIANT == "library":
+    PAGE = '<html><script src="%sassets/js/sticky-kit.min.js?ver=1.1.3.0"></script></html>' % BASE
 if VARIANT == "static":
     PAGE = '<html><script src="%sassets/js/foodbakery-functions.js?ver=1.0.0"></script></html>' % BASE
 FILES = {"/": PAGE}
-if VARIANT not in ("assets", "core", "static"):
+if VARIANT not in ("assets", "core", "static", "library"):
     FILES[BASE + "readme.txt"] = "=== %s ===\nStable tag: %s\n" % (NAME, VERSION)
 
 
