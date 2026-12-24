@@ -3426,6 +3426,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-winnex-theme/CVE-2025-32302
 - wordpress-yozi-theme/CVE-2025-32289
 
+## cve-2025-lot2295-mock
+- wordpress-maia-theme/CVE-2025-49258
+- wordpress-nika-theme/CVE-2025-49254
+- wordpress-ruza-theme/CVE-2025-49255
+- wordpress-sapa-theme/CVE-2025-49256
+- wordpress-zota-theme/CVE-2025-49257
+
 ## cve-2025-lot606-mock
 - dokans/CVE-2025-70841
 - newgen-omnidocs/CVE-2025-69907
@@ -5576,6 +5583,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## fork-cms-1207-mock
 - fork-cms/CVE-2012-1207
+
+## formality-morkva-mock
+- wordpress-formality/CVE-2025-24690
+- wordpress-morkva-ua-shipping/CVE-2025-24685
 
 ## formie-mock
 - formie/CVE-2026-52889
@@ -7942,6 +7953,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-drag-and-drop-elementor/CVE-2026-124218
 - wordpress-drone-media-theme/CVE-2026-66482
 - wordpress-drop-uploader-cf7/CVE-2025-53283
+- wordpress-dsk/CVE-2025-24761
 - wordpress-dzs-videogallery/CVE-2025-47552
 - wordpress-easyeat-theme/CVE-2025-53433
 - wordpress-ebook-store/CVE-2025-7437
@@ -7951,6 +7963,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-elementra-theme/CVE-2026-39529
 - wordpress-emallshop-theme/CVE-2026-39443
 - wordpress-energia-theme/CVE-2025-50002
+- wordpress-enzio-theme/CVE-2025-31912
 - wordpress-especio-theme/CVE-2025-69124
 - wordpress-essential-widgets/CVE-2026-142685
 - wordpress-eventon/CVE-2025-32614
@@ -7986,12 +7999,15 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-jquery-archive-list-widget/CVE-2025-54726
 - wordpress-kapee-theme/CVE-2026-39446
 - wordpress-kelly-young-theme/CVE-2025-69141
+- wordpress-kiamo-theme/CVE-2025-31633
+- wordpress-laboom-theme/CVE-2025-31632
 - wordpress-lighthouse-theme/CVE-2025-58902
 - wordpress-line-agency-theme/CVE-2025-69175
 - wordpress-loginpress-pro/CVE-2025-7444
 - wordpress-marcell/CVE-2026-62001
 - wordpress-massive-dynamic-theme/CVE-2025-26916
 - wordpress-masteriyo/CVE-2025-53209
+- wordpress-material-dashboard/CVE-2025-31097
 - wordpress-mdtf/CVE-2025-54707
 - wordpress-medcity-theme/CVE-2025-58963
 - wordpress-medinik-core/CVE-2025-69307
@@ -8017,6 +8033,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-noo-jobmonster-theme/CVE-2025-5397
 - wordpress-noo-jobmonster-theme/CVE-2025-54738
 - wordpress-nuts-theme/CVE-2026-62006
+- wordpress-one-login/CVE-2025-23974
 - wordpress-orpheus-theme/CVE-2026-62008
 - wordpress-pdf-for-woocommerce/CVE-2026-109220
 - wordpress-piotnet-addons-for-elementor-pro/CVE-2026-28192
@@ -8050,6 +8067,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-simple-form/CVE-2026-118235
 - wordpress-simple-user-registration/CVE-2025-4334
 - wordpress-smartseo-theme/CVE-2025-49401
+- wordpress-sofass/CVE-2025-24760
 - wordpress-spreadsheet-price-changer/CVE-2025-10656
 - wordpress-spreadsheet-price-changer/CVE-2025-48123
 - wordpress-stifli-backup-tools/CVE-2026-97240
@@ -11000,6 +11018,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-all-in-one-wp-migration/CVE-2021-24216
 - wordpress-all-in-one-wp-migration/CVE-2026-19949
 - wordpress-ambient-theme/CVE-2026-66566
+- wordpress-anarkali/CVE-2025-47474
 - wordpress-anual-archive/CVE-2023-0178
 - wordpress-apppresser/CVE-2026-121852
 - wordpress-ar-for-woocommerce/CVE-2026-14352
@@ -12050,6 +12069,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-google-places-review-slider/CVE-2019-25745
 - wordpress-wp-inject/CVE-2018-5284
 - wordpress-wp-inject/CVE-2018-5285
+- wordpress-wp-job-portal/CVE-2025-47438
+- wordpress-wp-job-portal/CVE-2025-48273
 - wordpress-wp-maintenance-mode/CVE-2018-20154
 - wordpress-wp-maintenance-mode/CVE-2018-20155
 - wordpress-wp-maintenance-mode/CVE-2018-20156
@@ -12080,6 +12101,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-slimstat/CVE-2023-4597
 - wordpress-wp-slimstat/CVE-2023-4598
 - wordpress-wp-smart-import/CVE-2022-40209
+- wordpress-wp-smart-import/CVE-2025-47453
 - wordpress-wp-smushit/CVE-2017-15079
 - wordpress-wp-smushit/CVE-2022-1009
 - wordpress-wp-statistics/CVE-2017-10991
@@ -14792,6 +14814,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-realty-workstation/CVE-2025-23477
 - wordpress-traveler-theme/CVE-2025-26733
 
+## lot2274-wp-mock
+- wordpress-atlas-theme/CVE-2025-22509
+- wordpress-cookie-monster/CVE-2025-22656
+- wordpress-fat-event-lite/CVE-2025-22508
+- wordpress-moody-theme/CVE-2025-22707
+- wordpress-navian-theme/CVE-2025-14431
+
 ## lot234-2026-mock
 - bird-lg-go/CVE-2026-63644
 - craftcms/CVE-2026-115934
@@ -15744,6 +15773,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## minio-mock
 - minio/CVE-2023-28432
+
+## miniorange-47670-mock
+- wordpress-miniorange-social-login/CVE-2025-47670
 
 ## miniorange-78074-mock
 - joomla-miniorange/CVE-2026-78074
@@ -25437,6 +25469,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-surecart/CVE-2026-120574
 - wordpress-ultimate-addons-contact-form-7/CVE-2026-102435
 
+## wordpress-lot2300-theme-mock
+- wordpress-hanani-theme/CVE-2025-49366
+- wordpress-jack-well-theme/CVE-2025-49365
+- wordpress-lettuce-theme/CVE-2025-49369
+- wordpress-monyxi-theme/CVE-2025-49367
+- wordpress-palladio-theme/CVE-2025-49368
+
 ## wordpress-lot342-2026-mock
 - wordpress-backup-backup/CVE-2026-39480
 - wordpress-broadcast-live-video/CVE-2026-27053
@@ -26151,6 +26190,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-bib2html-3870-mock
 - wordpress/CVE-2014-3870
+
+## wp-blog-designer-pack-31082-mock
+- wordpress-blog-designer-pack/CVE-2025-31082
 
 ## wp-bradesco-5916-mock
 - wordpress/CVE-2013-5916
