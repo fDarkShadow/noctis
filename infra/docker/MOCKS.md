@@ -14451,6 +14451,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - greaterwms/CVE-2025-26201
 - jmbroadcast-jmb0150/CVE-2025-28232
 
+## lot2146-wp-sqli-mock
+- ppom/CVE-2025-11691
+- wordpress-asgaros-forum/CVE-2025-11452
+- wordpress-dynamically-display-posts/CVE-2025-11501
+- wordpress-woocommerce-products-filter/CVE-2025-11735
+
 ## lot234-2026-mock
 - bird-lg-go/CVE-2026-63644
 - craftcms/CVE-2026-115934
@@ -20310,6 +20316,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - risesoft-digital-infrastructure/CVE-2026-110115
 - risesoft-digital-infrastructure/CVE-2026-110116
 
+## risk-value-mock
+- risk-value/CVE-2025-26137
+
 ## ritsblog-login-sqli-mock
 - ritsblog/ritsblog-login-sqli
 
@@ -24702,6 +24711,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-simpler-checkout/CVE-2025-7642
 - wordpress-wp-travel-engine/CVE-2025-7526
 - wordpress-wp-travel-engine/CVE-2025-7634
+
+## wordpress-lot2149-mock
+- wordpress-live-sales-notification/CVE-2025-12955
+- wordpress-payamito-sms/CVE-2025-13077
+- wordpress-postx/CVE-2025-12980
+- wordpress-wp-directory-kit/CVE-2025-13089
+- wordpress-wpforo/CVE-2025-13126
 
 ## wordpress-lot229-2026-mock
 - wordpress-buddypress-xprofile-image-field/CVE-2026-120518
