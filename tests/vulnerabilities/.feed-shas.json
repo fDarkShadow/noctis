@@ -1,4 +1,9 @@
 {
+  "wordpress-eximious-magazine-theme/CVE-2025-53248.yaml": "e2c8e6a249e0b6d3bed8ed89548c141963937847d3fb26fe529281cdbd17bcaf",
+  "wordpress-jannah-theme/CVE-2025-53334.yaml": "bacbd9814642b101e080d3a2395be254df32d3813824cde4c07a6a5897c6dbb8",
+  "wordpress-berger-theme/CVE-2025-53335.yaml": "afc4fed2260abadf3200b03758f5e7a0b41f717d136853cc9b3bfb9b649ad0de",
+  "wordpress-exit-game-theme/CVE-2025-53429.yaml": "0502ec437dfd8a6dbfd6f6c1822353bb6cb5f181ea2876cd6385b80686008ff7",
+  "wordpress-etta-theme/CVE-2025-53430.yaml": "29fde7b6a5e69d43e48bea13c7baa0d2492a957382f0aac4ccbe5df1e1472cde",
   "support-board/CVE-2025-54031.yaml": "04908c186a7395e3b6b5e4bfe76ac188b97479202f74adc75c2a563b965a1903",
   "wordpress-billey-theme/CVE-2025-59558.yaml": "1f4e0d976e9e01fdba63d131bba80d7533ea6fc7973692987e38a4b58884f665",
   "wordpress-chinchilla-theme/CVE-2025-60042.yaml": "64decb0fec87fd82e41941611cc2c019859988ee6f40b9f655bd0ad192a4b826",
