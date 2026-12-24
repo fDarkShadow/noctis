@@ -1,5 +1,9 @@
 {
+  "adforest/CVE-2025-67946.yaml": "cdd57c50ea6a78b1d639b83d9d3d925168fa34a6ea27d237508420b0927f32cc",
+  "wordpress-besa-theme/CVE-2025-67981.yaml": "555f82b87bfbcf7b8bab774c9204d13ddb4759439b531cbeb1adff0c79508216",
+  "wordpress-booking-activities/CVE-2025-67953.yaml": "611ea07c15b4bc0d2353baad6d2bfa98f2837295868c407ad9cab6ada1b735fa",
   "wordpress-eximious-magazine-theme/CVE-2025-53248.yaml": "e2c8e6a249e0b6d3bed8ed89548c141963937847d3fb26fe529281cdbd17bcaf",
+  "wordpress-hara-theme/CVE-2025-67980.yaml": "dd18a1fdb62b5878d2dcf61f68757405bf4bc1f8fee77d43881099e79e996633",
   "wordpress-jannah-theme/CVE-2025-53334.yaml": "bacbd9814642b101e080d3a2395be254df32d3813824cde4c07a6a5897c6dbb8",
   "wordpress-berger-theme/CVE-2025-53335.yaml": "afc4fed2260abadf3200b03758f5e7a0b41f717d136853cc9b3bfb9b649ad0de",
   "wordpress-exit-game-theme/CVE-2025-53429.yaml": "0502ec437dfd8a6dbfd6f6c1822353bb6cb5f181ea2876cd6385b80686008ff7",
@@ -10,6 +14,7 @@
   "wordpress-depot-theme/CVE-2025-54003.yaml": "561ed12d1369af58b04fcca26e161f18fbb06099720280b1dc6bbe053576400d",
   "wordpress-edumall-theme/CVE-2025-59564.yaml": "6bfda946151ca4de54b1a5a4f82e842acd0723813ccbecdaa2fe641e2c3fb7b2",
   "wordpress-employee-spotlight/CVE-2025-53583.yaml": "7c1bb70939eec869467b374ad3934d0f7cba9b43074cfbc36ae664a2ba3e3d12",
+  "wordpress-listivo-core/CVE-2025-67957.yaml": "4ca21da7fceee66de3f0483cf15281bd3938f255c275dbfd5b915dc9cfc30a7b",
   "wordpress-medizin-theme/CVE-2025-59555.yaml": "7a29dce88e7d40412edd28a36de7d4da0c2f15a42f637a9f0e0a5a17e6ca2d7b",
   "wordpress-sanger-theme/CVE-2025-58891.yaml": "a7dea08f1a40b0781bf4b62f1493503a81c8f917978f074ae53cf47c71b45a8c",
   "wordpress-playful-theme/CVE-2025-58890.yaml": "082d2db6e2cb1cbf372269d967efa98f397708bf1c3e5e147e66389e08a90ebc",
