@@ -32,11 +32,12 @@ class Handler(BaseHTTPRequestHandler):
             if MODE == "vuln" and forged:
                 self._send(200, "<title>::: COMMAX :::</title><a href='backup/commax_20210801.sql'>commax_20210801.sql</a>")
             elif MODE == "other":
-                self._send(200, "<title>::: COMMAX :::</title><form action='login.php'></form>")
+                # the same page for everyone: nothing shows that the cookie matters
+                self._send(200, "<title>::: COMMAX :::</title><script src='/js/db.sql.js'></script><a href='backup_20210801.sql'>x</a>")
             else:
                 self._send(200, "<title>::: COMMAX :::</title><script>location.href='index.php'</script>")
         elif path == "/overview.asp":
-            url = "rtsp://admin:s3cr3t@10.0.0.17:554/Streaming/Channels/2" if MODE == "vuln" else "rtsp://10.0.0.17:554/Streaming/Channels/2"
+            url = "rtsp://admin:s3cr3t@10.0.0.17:554/Streaming/Channels/2" if MODE == "vuln" else "rtsp://10.0.0.17:554/Streaming/ch@2 rtsp://admin:****@10.0.0.18/1"
             if MODE == "patched":
                 self._send(302, "")
             else:
