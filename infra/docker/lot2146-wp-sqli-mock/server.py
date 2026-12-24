@@ -3,8 +3,8 @@
 
 LOT2146_PRODUCT: asgaros, ddp, ppom or husky. LOT2146_MODE: vuln or patched.
 LOT2146_VARIANT: empty, "noproof" (the injectable feature is not reachable, only the
-readme), "other" (another site that echoes unrelated pages) or "deep" (husky: the
-query needs two closing parentheses).
+readme), "other" (another site that echoes unrelated pages) "deep" (husky: the
+query needs three closing parentheses) or "paid" (husky: paid edition numbering).
 """
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -48,7 +48,8 @@ class Handler(BaseHTTPRequestHandler):
             self._send(200, page('<div id="af-wrapper"><div class="forum-status unread"></div></div>Welcome'))
             return
         if url.path == "/wp-content/plugins/%s/readme.txt" % slug:
-            self._send(200, "=== %s ===\nStable tag: %s\n" % (title, vuln if VULN else fixed), "text/plain")
+            version = "3.3.7" if VARIANT == "paid" else vuln if VULN else fixed
+            self._send(200, "=== %s ===\nStable tag: %s\n" % (title, version), "text/plain")
             return
         live = VARIANT != "noproof"
         if PRODUCT == "asgaros" and url.path == "/forum/" and live:
@@ -93,7 +94,7 @@ class Handler(BaseHTTPRequestHandler):
             if VARIANT == "noproof" or get("woof_text_search_nonce") != NONCE:
                 self._send(200, "0")
                 return
-            tail = "))#" if VARIANT == "deep" else ")#"
+            tail = ")))#" if VARIANT == "deep" else ")#"
             hit = VULN and get("phrase") == "noctisnomatch&#039;/**/OR/**/7331=7331" + tail
             self._send(200, '[{"name":"Widget","type":"product"}]' if hit
                        else '[{"name":"Products not found!","type":"","link":"#"}]')
