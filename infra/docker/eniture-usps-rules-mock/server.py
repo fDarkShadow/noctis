@@ -26,13 +26,14 @@ class Handler(BaseHTTPRequestHandler):
 
     def _route(self, form):
         url = urlsplit(self.path)
+        prefix = os.environ.get("USPS_PREFIX", "")
         if MODE == "echo":
             return self._send(200, "%s %s" % (self.path, form))
         if MODE == "other":
             return self._send(404, "Not found")
-        if url.path == "/wp-content/plugins/small-package-quotes-usps-edition/readme.txt":
+        if url.path == prefix + "/wp-content/plugins/small-package-quotes-usps-edition/readme.txt" and not os.environ.get("USPS_NO_README"):
             return self._send(200, README % VERSION, "text/plain")
-        if url.path == "/wp-admin/admin-ajax.php" and form.get("action") == ["en_usps_edit_shipping_rule"]:
+        if url.path == prefix + "/wp-admin/admin-ajax.php" and form.get("action") == ["en_usps_edit_shipping_rule"]:
             if MODE == "patched":
                 return self._send(200, '{"error":true,"message":"Unauthorized Access"}')
             m = UNION.match(form.get("edit_id", [""])[0])
