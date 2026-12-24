@@ -1497,6 +1497,7 @@ group "default" {
     "file-read-honeypot-mock",
     "file-replication-pro-detect-mock",
     "file-replication-pro-lfi-mock",
+    "fileaway-read-mock",
     "filebrowser-mock",
     "filecodebox-mock",
     "filecopa-ftp-mock",
@@ -1701,6 +1702,7 @@ group "default" {
     "glpi-139990-mock",
     "glpi-26263-mock",
     "glpi-66417-mock",
+    "glpi-inventory-mock",
     "glpi-lfi-mock",
     "gmfeed-mock",
     "gnat-tgp-mock",
@@ -2590,6 +2592,7 @@ group "default" {
     "lot2060-2025-mock",
     "lot2104-2025-mock",
     "lot2114-2025-mock",
+    "lot2146-wp-sqli-mock",
     "lot234-2026-mock",
     "lot244-2026-mock",
     "lot258-2026-mock",
@@ -2647,6 +2650,7 @@ group "default" {
     "lutron-detect-mock",
     "lutron-quantum-7276-mock",
     "lutron-telnet-mock",
+    "luxcal-dloader-mock",
     "luxcal-sqli-mock",
     "lyrion-mock",
     "lyris-5188-mock",
@@ -4063,6 +4067,7 @@ group "default" {
     "rips-scanner-mock",
     "risearch-mock",
     "risesoft-filemanager-mock",
+    "risk-value-mock",
     "ritsblog-login-sqli-mock",
     "riverbed-steelcentral-mock",
     "rlogin-detect-mock",
@@ -5392,6 +5397,7 @@ group "default" {
     "wordpress-lot186-2026-mock",
     "wordpress-lot207-mock",
     "wordpress-lot2089-mock",
+    "wordpress-lot2149-mock",
     "wordpress-lot229-2026-mock",
     "wordpress-lot342-2026-mock",
     "wordpress-lot368-mock",
@@ -19370,6 +19376,15 @@ target "file-replication-pro-lfi-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "fileaway-read-mock" {
+  name       = "fileaway-read-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/fileaway-read-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/fileaway-read-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "filebrowser-mock" {
   name       = "filebrowser-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -21189,6 +21204,15 @@ target "glpi-66417-mock" {
   context    = "../docker/glpi-66417-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/glpi-66417-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "glpi-inventory-mock" {
+  name       = "glpi-inventory-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/glpi-inventory-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/glpi-inventory-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -29132,6 +29156,15 @@ target "lot2114-2025-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "lot2146-wp-sqli-mock" {
+  name       = "lot2146-wp-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lot2146-wp-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lot2146-wp-sqli-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "lot234-2026-mock" {
   name       = "lot234-2026-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -29642,6 +29675,15 @@ target "lutron-telnet-mock" {
   context    = "../docker/lutron-telnet-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/lutron-telnet-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "luxcal-dloader-mock" {
+  name       = "luxcal-dloader-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/luxcal-dloader-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/luxcal-dloader-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -42297,6 +42339,15 @@ target "risesoft-filemanager-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "risk-value-mock" {
+  name       = "risk-value-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/risk-value-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/risk-value-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "ritsblog-login-sqli-mock" {
   name       = "ritsblog-login-sqli-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -54191,6 +54242,15 @@ target "wordpress-lot2089-mock" {
   context    = "../docker/wordpress-lot2089-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-lot2089-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-lot2149-mock" {
+  name       = "wordpress-lot2149-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-lot2149-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-lot2149-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

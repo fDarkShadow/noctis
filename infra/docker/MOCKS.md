@@ -5303,6 +5303,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## file-replication-pro-lfi-mock
 - file-replication-pro/file-replication-pro-logreader-traversal
 
+## fileaway-read-mock
+- wordpress-file-away/CVE-2025-2539
+
 ## filebrowser-mock
 - filebrowser/CVE-2026-54088
 - filebrowser/CVE-2026-54091
@@ -5987,6 +5990,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## glpi-66417-mock
 - glpi/CVE-2025-66417
+
+## glpi-inventory-mock
+- glpi/CVE-2025-24799
+- glpi/CVE-2025-64516
 
 ## glpi-lfi-mock
 - glpi/glpi-0837-ajax-lfi
@@ -14447,6 +14454,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - greaterwms/CVE-2025-26201
 - jmbroadcast-jmb0150/CVE-2025-28232
 
+## lot2146-wp-sqli-mock
+- ppom/CVE-2025-11691
+- wordpress-asgaros-forum/CVE-2025-11452
+- wordpress-dynamically-display-posts/CVE-2025-11501
+- wordpress-woocommerce-products-filter/CVE-2025-11735
+
 ## lot234-2026-mock
 - bird-lg-go/CVE-2026-63644
 - craftcms/CVE-2026-115934
@@ -14721,6 +14734,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## lutron-telnet-mock
 - lutron/lutron-telnet-default-credentials
+
+## luxcal-dloader-mock
+- luxcal/CVE-2025-25224
 
 ## luxcal-sqli-mock
 - luxcal/index-id-sqli
@@ -20306,6 +20322,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - risesoft-digital-infrastructure/CVE-2026-110115
 - risesoft-digital-infrastructure/CVE-2026-110116
 
+## risk-value-mock
+- risk-value/CVE-2025-26137
+
 ## ritsblog-login-sqli-mock
 - ritsblog/ritsblog-login-sqli
 
@@ -24692,6 +24711,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-simpler-checkout/CVE-2025-7642
 - wordpress-wp-travel-engine/CVE-2025-7526
 - wordpress-wp-travel-engine/CVE-2025-7634
+
+## wordpress-lot2149-mock
+- wordpress-live-sales-notification/CVE-2025-12955
+- wordpress-payamito-sms/CVE-2025-13077
+- wordpress-postx/CVE-2025-12980
+- wordpress-wp-directory-kit/CVE-2025-13089
+- wordpress-wpforo/CVE-2025-13126
 
 ## wordpress-lot229-2026-mock
 - wordpress-buddypress-xprofile-image-field/CVE-2026-120518
