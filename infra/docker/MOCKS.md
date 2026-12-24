@@ -6783,6 +6783,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## hotel-portal-xss-mock
 - hotel-portal/city-xss
 
+## hotellisting-69185-mock
+- wordpress-hotel-listing/CVE-2025-69185
+
 ## hotex-billing-manager-mock
 - hotex-billing-manager/CVE-2015-2781
 
@@ -12918,6 +12921,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## hybris-mock
 - hybris/CVE-2014-8871
 
+## hydrabooking-68027-mock
+- wordpress-hydra-booking/CVE-2025-68027
+
 ## hyperip-detect-mock
 - netex-hyperip/hyperip-detect
 
@@ -13293,6 +13299,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## instantforum-9468-mock
 - instantforum/CVE-2014-9468
+
+## institutionsdirectory-69184-mock
+- wordpress-institutions-directory/CVE-2025-69184
 
 ## integra32-mock
 - integra32/CVE-2026-63079
@@ -14703,6 +14712,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## laundry-system-mock
 - laundry-system/CVE-2025-5906
 
+## lawyerdirectory-69181-mock
+- wordpress-lawyer-directory/CVE-2025-69181
+
 ## lazyown-mock
 - lazyown/CVE-2026-68502
 
@@ -15342,6 +15354,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - paroiciel/CVE-2018-25428
 - wordpress-wp-autosuggest/CVE-2018-25434
 - yot-cms/CVE-2018-25425
+
+## lottiefiles-68043-mock
+- wordpress-lottiefiles/CVE-2025-68043
 
 ## lotus-domino-0009-mock
 - lotus-domino/CVE-2001-0009
