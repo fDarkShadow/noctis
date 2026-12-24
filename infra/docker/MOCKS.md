@@ -5175,6 +5175,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - shipengine-shipping-quotes/CVE-2024-13531
 - small-package-quotes-fedex/CVE-2024-13491
 
+## eniture-usps-rules-mock
+- wordpress-small-package-quotes-usps/CVE-2024-13533
+
 ## enquiry-59512-mock
 - wordpress-product-enquiry-for-woocommerce/CVE-2026-59512
 
@@ -5908,6 +5911,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - fortimanager/CVE-2026-149136
 - fortimanager/CVE-2026-149137
 - fortios/CVE-2024-26009
+- fortios/CVE-2024-46668
 - rockwell-stratix/CVE-2025-7350
 
 ## fortios-13379-mock
@@ -24193,6 +24197,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## una-cms-mock
 - una-cms/CVE-2025-66571
+
+## uncode-theme-mock
+- wordpress-uncode-theme/CVE-2024-13681
 
 ## unfoldwp-loadposts-mock
 - wordpress-blogprise-theme/CVE-2025-49277
