@@ -16503,6 +16503,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## moosocial-tags-view-xss-mock
 - moosocial/moosocial-tags-view-xss
 
+## moowoodle-hivesupport-mailmint-mock
+- gtm-kit/CVE-2025-31001
+- hive-support/CVE-2025-32635
+- moowoodle/CVE-2025-24556
+- simple-wp-events/CVE-2025-32594
+- wordpress-mail-mint/CVE-2025-47541
+
 ## motion-webcontrol-xss-mock
 - motion/motion-webcontrol-config-set-xss
 
