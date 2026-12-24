@@ -2,8 +2,8 @@
 """Mock for the avideo, greaterwms, jmb0150 and database-toolset feeds (LOT2114_APP).
 
 Modes (LOT2114_MODE): vuln, patched, catchall. database-toolset also has
-"nodir" (affected version, no backup directory); jmb0150 also has "login"
-(/HOME.php shows a login form).
+"nodir" (affected version, no backup directory); jmb0150 also has "login" and "redirect"
+(/HOME.php shows a login form or bounces to it).
 """
 import json
 import os
@@ -72,7 +72,9 @@ class Handler(BaseHTTPRequestHandler):
                                     "guest_user_id": "mockguest", "guest_user_pw": "mockguest"})
         if path == "/HOME.php":
             if MODE == "vuln":
-                return self._send(200, "<html><body><h1>Device administration</h1></body></html>")
+                return self._send(200, '<html><body><h1>Device administration</h1><form><input name="frequency"></form></body></html>')
+            if MODE == "redirect":
+                return self._send(200, "<html><script>window.location.href='index.php';</script></html>")
             return self._send(200, login)
         self._send(404, "Not found")
 
