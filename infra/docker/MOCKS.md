@@ -301,6 +301,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## afs-callback-mock
 - afs/afs-client-version
 
+## agegate-fileaway-mld-phmon-mock
+- fortisiem/CVE-2025-25256
+- minidvblinux/CVE-2025-25038
+- wordpress-age-gate/CVE-2025-2505
+- wordpress-file-away/CVE-2025-2512
+
 ## agenta-mock
 - agenta/CVE-2026-155908
 
