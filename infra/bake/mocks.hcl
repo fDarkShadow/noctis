@@ -1304,6 +1304,7 @@ group "default" {
     "endonesia-mod-mock",
     "energine-mock",
     "enet-smart-home-mock",
+    "engenius-enshare-mock",
     "enigma2-mock",
     "enip-detect-mock",
     "enquiry-59512-mock",
@@ -2298,6 +2299,7 @@ group "default" {
     "kerberos-tcp-detect-mock",
     "kerio-control-detect-mock",
     "kerio-control-dologin-xss-mock",
+    "kerio-control-gfiagent-mock",
     "kerio-winroute-mock",
     "kestra-73246-mock",
     "kestra-mock",
@@ -17387,6 +17389,15 @@ target "enet-smart-home-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "engenius-enshare-mock" {
+  name       = "engenius-enshare-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/engenius-enshare-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/engenius-enshare-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "enigma2-mock" {
   name       = "enigma2-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -26267,6 +26278,15 @@ target "kerio-control-dologin-xss-mock" {
   context    = "../docker/kerio-control-dologin-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/kerio-control-dologin-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "kerio-control-gfiagent-mock" {
+  name       = "kerio-control-gfiagent-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/kerio-control-gfiagent-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/kerio-control-gfiagent-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
