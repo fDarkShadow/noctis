@@ -1947,6 +1947,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-salon-booking/CVE-2026-42666
 - wordpress-simply-schedule-appointments/CVE-2026-42384
 
+## booking-calendar-and-notification-mock
+- wordpress-booking-calendar-and-notification/CVE-2025-31403
+
 ## booking-calendar-dates-sqli-mock
 - wordpress-wp-booking-calendar/CVE-2025-14383
 
@@ -6002,6 +6005,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## getsimple-user-xml-mock
 - getsimple/getsimple-user-xml-disclosure
 
+## gf-salesmate-add-on-mock
+- wordpress-gf-salesmate-add-on/CVE-2025-31551
+
 ## gfi-archiver-mock
 - gfi-archiver/CVE-2025-35940
 
@@ -6461,6 +6467,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## hisilicon-telnet-mock
 - hisilicon-encoder/CVE-2020-24218
+
+## history-log-by-click5-mock
+- wordpress-history-log-by-click5/CVE-2025-31531
 
 ## hive-saml-mock
 - apache-hive/CVE-2026-53561
@@ -7879,6 +7888,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-bricksforge/CVE-2026-85097
 - wordpress-bsecure/CVE-2025-6187
 - wordpress-buddyboss-platform-pro/CVE-2025-1909
+- wordpress-bulk-product-sync/CVE-2025-31599
 - wordpress-capella-theme/CVE-2025-15689
 - wordpress-cf7-zoho/CVE-2025-49330
 - wordpress-clanora-theme/CVE-2025-48106
@@ -7975,6 +7985,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-reformer-elementor/CVE-2025-49444
 - wordpress-rehub/CVE-2025-7366
 - wordpress-rexcoin-theme/CVE-2026-54856
+- wordpress-rsvpmaker/CVE-2025-31552
 - wordpress-s2member/CVE-2025-58998
 - wordpress-scape-theme/CVE-2025-60213
 - wordpress-seafood-company-theme/CVE-2025-69122
@@ -8025,6 +8036,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-optimize-by-xtraffic/CVE-2025-28970
 - wordpress-wp-scraper-extendons/CVE-2025-69129
 - wordpress-wp-scraper-extendons/CVE-2025-69131
+- wordpress-wp-smart-contracts/CVE-2025-31565
 - wordpress-wp-stats-manager/CVE-2026-96267
 - wordpress-wp-user-manager/CVE-2025-60245
 - wordpress-wpbot-pro/CVE-2025-47582
@@ -21205,6 +21217,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## shinobi-82448-mock
 - shinobi/CVE-2026-82448
 
+## shopper-mock
+- wordpress-shopper/CVE-2025-31534
+
 ## shopplus-mock
 - shopplus/CVE-2001-0992
 
@@ -21959,6 +21974,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## sqlchat-mock
 - sqlchat/CVE-2026-86123
+
+## sqli-lot2249-wp-mock
+- wordpress-easy-guide/CVE-2025-46460
+- wordpress-fable-extra/CVE-2025-46539
+- wordpress-facturante/CVE-2025-47599
+- wordpress-school-management/CVE-2025-47573
+- wordpress-ultimate-gift-card/CVE-2025-47569
 
 ## sqli-probe-2019-mock
 - bootstrapy/CVE-2019-25642
@@ -24760,6 +24782,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-amelia-12482-mock
 - wordpress-amelia/CVE-2025-12482
 
+## wordpress-amely-modal-survey-mock
+- wordpress-amely-theme/CVE-2025-39474
+- wordpress-modal-survey/CVE-2025-39471
+- wordpress-smart-notification/CVE-2025-39479
+- wordpress-super-store-finder/CVE-2025-39445
+- wordpress-wpams/CVE-2025-39395
+
 ## wordpress-amq-20073-mock
 - wordpress-answer-my-question/CVE-2016-20073
 
@@ -25483,6 +25512,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-product-designer-mock
 - wordpress-product-designer-app/CVE-2026-75098
 
+## wordpress-product-sales-reporting-mock
+- wordpress-woocommerce-product-sales-reporting/CVE-2025-31553
+
 ## wordpress-project-notebooks-mock
 - wordpress-project-notebooks/CVE-2025-5304
 
@@ -25776,6 +25808,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-work-the-flow-mock
 - wordpress/work-the-flow-file-upload-version
+
+## wordpress-wp-autokeyword-mock
+- wordpress-wp-autokeyword/CVE-2025-31579
 
 ## wordpress-wp-job-portal-mock
 - wordpress-wp-job-portal/CVE-2026-4306
