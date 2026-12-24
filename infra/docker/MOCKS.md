@@ -11704,6 +11704,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-mappress-google-maps-for-wordpress/CVE-2020-12077
 - wordpress-mappress-google-maps-for-wordpress/CVE-2020-12675
 - wordpress-maps-marker-pro/CVE-2026-73183
+- wordpress-mapsvg/CVE-2025-47558
 - wordpress-mapsvg/CVE-2025-54669
 - wordpress-masterstudy-lms-pro/CVE-2025-64214
 - wordpress-masterstudy-theme/CVE-2025-64209
@@ -11721,6 +11722,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-mentoring/CVE-2025-13618
 - wordpress-meta-box/CVE-2019-14793
 - wordpress-meta-box/CVE-2019-14794
+- wordpress-meta-keywords-description/CVE-2025-46454
 - wordpress-metform/CVE-2022-1442
 - wordpress-metform/CVE-2023-0084
 - wordpress-metform/CVE-2023-0688
@@ -11855,6 +11857,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-passwordfree/CVE-2026-86704
 - wordpress-personalize-woocommerce-cart-page/CVE-2019-5979
 - wordpress-peters-login-redirect/CVE-2021-24939
+- wordpress-peters-login-redirect/CVE-2025-46255
 - wordpress-photo-gallery/CVE-2015-2324
 - wordpress-photo-gallery/CVE-2017-12977
 - wordpress-photo-gallery/CVE-2019-14313
@@ -12077,6 +12080,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-sucuri-scanner/CVE-2022-29489
 - wordpress-super-forms/CVE-2026-15989
 - wordpress-super-socializer/CVE-2026-65542
+- wordpress-super-store-finder/CVE-2025-47571
 - wordpress-support-ticket/CVE-2025-49422
 - wordpress-supportcandy/CVE-2019-11223
 - wordpress-suremail/CVE-2025-13516
