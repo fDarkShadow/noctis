@@ -43,7 +43,7 @@ class Handler(BaseHTTPRequestHandler):
         else:
             ids = form.get("ids[]", [""])[0]
             legacy = os.environ.get("PSR_STORAGE") == "legacy"
-            columns = r"0 product,0 variation,(\d+)\*(\d+) total," + ("0 tax," if legacy else "") + "1 num_products#"
+            columns = r"0 product,0 variation,(\d+)\*(\d+) total," + ("0 tax," if legacy else "") + "1 num_products FROM DUAL#"
             m = re.fullmatch(r"'\) UNION SELECT " + columns, ids)
             if form.get("action") != ["get_products"]:
                 self._send(400, "0")
