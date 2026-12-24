@@ -756,6 +756,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## appweb-ejs-xss-mock
 - mbedthis-appweb/appweb-ejs-path-xss
 
+## appy-pie-wp-mock
+- wordpress-appy-pie-connect/CVE-2025-9286
+
 ## aproxengine-include-mock
 - aproxengine/aproxengine-v6-vulnerable-release
 
@@ -20006,6 +20009,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## restrict-content-mock
 - wordpress-restrict-content/CVE-2026-1321
 
+## restropress-wp-mock
+- wordpress-restropress/CVE-2025-9209
+
 ## reviewpost-mock
 - reviewpost/CVE-2004-2175
 
@@ -25668,6 +25674,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wpadverts-11801-mock
 - wpadverts/CVE-2026-11801
+
+## wpcasa-wp-mock
+- wordpress-wpcasa/CVE-2025-9321
 
 ## wpcom-member-mock
 - wpcom-member/CVE-2025-1475
