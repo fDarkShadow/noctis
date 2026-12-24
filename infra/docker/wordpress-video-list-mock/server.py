@@ -44,7 +44,7 @@ class Handler(BaseHTTPRequestHandler):
             return
         form = parse_qs(body)
         if "tntDelVideoType_Yes" in form:
-            found = re.fullmatch(r"0 AND 1=0 UNION SELECT SLEEP\((\d)\),2,3,4,5,6,7,8,9,10,11,12", form.get("typeID", [""])[0])
+            found = re.fullmatch(r"-1 AND 1=0 UNION SELECT SLEEP\((\d)\),2,3,4,5,6,7,8,9,10,11,12", form.get("typeID", [""])[0])
             if MODE == "patched":
                 self._send(200, "<html><body>Home</body></html>")
                 return

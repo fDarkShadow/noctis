@@ -45,7 +45,7 @@ class Handler(BaseHTTPRequestHandler):
         form = parse_qs(body)
         if path == "/wp-admin/admin-ajax.php" and form.get("action") == ["diq_multiple_short_code_remove"]:
             value = form.get("rec_checked_id[]", [""])[0]
-            found = re.fullmatch(r"0\) OR \(SELECT s FROM \(SELECT SLEEP\((\d)\) AS s\) x\)=99-- -", value)
+            found = re.fullmatch(r"NULL\) OR \(SELECT s FROM \(SELECT SLEEP\((\d)\) AS s\) x\)=99-- -", value)
             if found and MODE == "vuln":
                 time.sleep(int(found.group(1)))
             self._send(200, '{"status":1}', "application/json")

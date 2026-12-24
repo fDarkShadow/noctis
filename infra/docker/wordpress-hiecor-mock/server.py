@@ -47,7 +47,7 @@ class Handler(BaseHTTPRequestHandler):
             self._send(200, '{"success":true}', "application/json")
             return
         if route.startswith("/hiecor/v2/attributeMappings/"):
-            found = re.search(r'"hiecor_prod_id":"-1 UNION SELECT 999999999\+SLEEP\((\d)\)"', body)
+            found = re.search(r'"hiecor_prod_id":"-1 AND 1=0 UNION SELECT 999999999\+SLEEP\((\d)\)"', body)
             if found and MODE == "vuln":
                 time.sleep(int(found.group(1)))
             self._send(200, '{"success":true,"message":""}', "application/json")
