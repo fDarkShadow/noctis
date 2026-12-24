@@ -2478,6 +2478,7 @@ group "default" {
     "lot683-2026-mock",
     "lot690-mock",
     "lot698-mock",
+    "lot702-sqli-mock",
     "lot704-sqli-mock",
     "lot707-mock",
     "lotus-domino-0009-mock",
@@ -5470,6 +5471,7 @@ group "default" {
     "xampp-phonebook-mock",
     "xampp-webdav-mock",
     "xaraya-detect-mock",
+    "xataboost-nordex-cubi-mock",
     "xataface-48552-mock",
     "xataface-dataface-lfi-mock",
     "xboard-view-post-lfi-mock",
@@ -27782,6 +27784,15 @@ target "lot698-mock" {
   context    = "../docker/lot698-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/lot698-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "lot702-sqli-mock" {
+  name       = "lot702-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lot702-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lot702-sqli-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -54556,6 +54567,15 @@ target "xaraya-detect-mock" {
   context    = "../docker/xaraya-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/xaraya-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "xataboost-nordex-cubi-mock" {
+  name       = "xataboost-nordex-cubi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/xataboost-nordex-cubi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/xataboost-nordex-cubi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

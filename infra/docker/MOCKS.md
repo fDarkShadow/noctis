@@ -14026,6 +14026,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - zechat/CVE-2018-25338
 - zechat/CVE-2018-25339
 
+## lot702-sqli-mock
+- eregistrasi-pencak-silat/CVE-2018-25385
+- hape-pkh/CVE-2018-25389
+- kados/CVE-2018-25394
+- zechat/CVE-2018-25382
+
 ## lot704-sqli-mock
 - aiopmsd/CVE-2018-25420
 - tickets-cad/CVE-2018-25398
@@ -24928,6 +24934,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## xaraya-detect-mock
 - xaraya/xaraya-detect
+
+## xataboost-nordex-cubi-mock
+- nordex-n149/CVE-2018-25333
+- openbiz-cubi/CVE-2018-25209
+- wordpress-wp-google-drive/CVE-2018-25326
+- xataboost-cms/CVE-2018-25300
 
 ## xataface-48552-mock
 - xataface/xataface-webauction-librariandb
