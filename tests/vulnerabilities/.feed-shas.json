@@ -1,6 +1,11 @@
 {
+  "wordpress-charity-is-hope-theme/CVE-2025-69081.yaml": "708ee1c7d751954ef0d3c93b1e7f53691c62f68796b74082d9763438b0827882",
   "wordpress-ele-blog/CVE-2025-69374.yaml": "b2188bfa1c2cce62b941c526ae3318e2b6d31199b24f0fcad65e2c2b37e5d014",
+  "wordpress-frappe-theme/CVE-2025-69083.yaml": "bbbad9236946d022ac1b5dd2244da346ca96e59dfd3d50ed23bc84d02b072f88",
+  "wordpress-freeagent-theme/CVE-2025-69087.yaml": "afd177bf16495fb59bb28cb7b02940009e3253b62c4d0a90c8193c8a71d6608d",
   "wordpress-gable-theme/CVE-2025-69395.yaml": "81c2ef45ccee95d155b38b32000814082187c0e9a2d5404bf23c5ad0b709d864",
+  "wordpress-gecko-theme/CVE-2025-69080.yaml": "bd16bc63038bdaa3b838554aee09c0b3f7cf7736f992acdaae043125e1f7c3b8",
+  "wordpress-issabella-theme/CVE-2025-69086.yaml": "0f08dcf60f5e76f86dfa98056948e537487b92d12e1cf4b46a0ae527bb0ec188",
   "wordpress-racquet-theme/CVE-2025-69369.yaml": "474b83231d8148d8c1c4254704d7da29620b1078a4cc77700bb3683594a3d375",
   "wordpress-splendour-theme/CVE-2025-69396.yaml": "5028a3bac3cef45c21dec5b935018a457eb0a201d763cfd969c98c3c730abdbe",
   "wordpress-swp-portfolio/CVE-2025-69375.yaml": "f98c2c892342ef5075fbbe3d8fb1a46573e19b59fe9fdd7b82e6eeecfe77d0df",
