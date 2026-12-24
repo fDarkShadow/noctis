@@ -46,13 +46,24 @@ class Handler(BaseHTTPRequestHandler):
         self._send(200, stylesheet(name, author, new if MODE == "patched" else old), "text/css")
 
     def iwjob(self, path):
-        # vuln/patched: the plugin serves its readme. proxy: InJob theme only. noplugin: InJob without iwjob.
+        # vuln/patched: the plugin serves its readme. proxy: InJob theme only. noplugin: InJob without iwjob. subdir: vuln under /blog.
         version = "3.5.9" if MODE == "patched" else "3.5.8"
-        if path == "/wp-content/plugins/iwjob/readme.txt" and MODE in ("vuln", "patched"):
+        prefix = ""
+        if MODE == "subdir":
+            # WordPress under /blog, "/" redirecting there.
+            if path == "/":
+                self.send_response(302)
+                self.send_header("Location", "/blog/")
+                self.send_header("Content-Length", "0")
+                return self.end_headers()
+            if not path.startswith("/blog/"):
+                return self._send(404, "Not found")
+            path, prefix = path[5:], "/blog"
+        if path == "/wp-content/plugins/iwjob/readme.txt" and MODE in ("vuln", "patched", "subdir"):
             return self._send(200, "=== InWave Jobs ===\nStable tag: %s\n" % version, "text/plain")
         if path == "/":
             plugin = "" if MODE in ("noplugin", "other") else \
-                '<link rel="stylesheet" href="/wp-content/plugins/iwjob/assets/css/style.css">'
+                '<link rel="stylesheet" href="%s/wp-content/plugins/iwjob/assets/css/style.css">' % prefix
             return self._send(200, "<html><head>%s</head><body>Jobs</body></html>" % plugin)
         if path == "/wp-content/themes/injob/style.css" and MODE != "other":
             return self._send(200, stylesheet("InJob", "InwaveThemes", version), "text/css")
