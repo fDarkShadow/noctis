@@ -8114,6 +8114,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-capella-theme/CVE-2025-15689
 - wordpress-capie-theme/CVE-2025-31060
 - wordpress-case-theme-user/CVE-2025-5804
+- wordpress-ced-good-market-integration/CVE-2025-68877
 - wordpress-cf7-zoho/CVE-2025-49330
 - wordpress-childhope-theme/CVE-2025-53434
 - wordpress-clanora-theme/CVE-2025-48106
@@ -8121,6 +8122,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-clearblue-ovulation-calculator/CVE-2025-60196
 - wordpress-click-pledge-connect/CVE-2025-28983
 - wordpress-cm-download-manager/CVE-2025-30910
+- wordpress-cookiehint-wp/CVE-2025-68870
 - wordpress-copypress-theme/CVE-2025-69118
 - wordpress-corbesier-theme/CVE-2025-69119
 - wordpress-couponxxl-theme/CVE-2025-60220
@@ -8277,10 +8279,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-s2member/CVE-2025-58998
 - wordpress-s2member/CVE-2025-62023
 - wordpress-saasplate-core/CVE-2025-69309
+- wordpress-scalenut/CVE-2025-68882
 - wordpress-scape-theme/CVE-2025-60213
 - wordpress-scw-seat-reservation/CVE-2025-58951
 - wordpress-seafood-company-theme/CVE-2025-69122
 - wordpress-seil-theme/CVE-2025-53242
+- wordpress-sell-downloads/CVE-2025-68850
 - wordpress-selling-commander/CVE-2025-60243
 - wordpress-shiftcv-theme/CVE-2026-66564
 - wordpress-sign-up-sheets/CVE-2025-49393
@@ -8307,6 +8311,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-the-wound/CVE-2025-2558
 - wordpress-tiger-theme/CVE-2025-13675
 - wordpress-tmm-content-composer/CVE-2025-53299
+- wordpress-topper-pack/CVE-2025-68841
 - wordpress-tourfic-pro/CVE-2026-39774
 - wordpress-traveler-theme/CVE-2025-1771
 - wordpress-traveler-theme/CVE-2025-26873
