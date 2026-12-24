@@ -2198,6 +2198,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## capella-mock
 - capella/CVE-2025-15688
+- wordpress-capella-theme/CVE-2025-69370
 
 ## capgo-mock
 - capgo/CVE-2026-56214
@@ -25039,6 +25040,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-pressgrid-theme/CVE-2025-31429
 - wordpress-the-business-theme/CVE-2025-31430
 - wordpress-umberto-theme/CVE-2025-31423
+
+## wordpress-lot2231-mock
+- wordpress-extremestore-theme/CVE-2025-69404
+- wordpress-kindlycare-theme/CVE-2025-69371
+- wordpress-sevenhills-theme/CVE-2025-69372
+- wordpress-themesflat-elementor/CVE-2025-69382
 
 ## wordpress-lot229-2026-mock
 - wordpress-buddypress-xprofile-image-field/CVE-2026-120518
