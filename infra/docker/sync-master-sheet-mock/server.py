@@ -4,7 +4,8 @@
 SMS_MODE: vuln (1.1.3) | patched (1.1.4) | noapi (1.1.3 readme only, API off)
           | catchall (readme 1.1.3, every POST accepted on every route) | other
           | plain (vuln on a site without pretty permalinks: only ?rest_route= answers)
-          | old (1.0.8: an empty POST would publish a product, the feed must not send it)
+          | old (1.0.8: an empty POST would publish a product, the feed must not send it; a POST
+          answers 401 here, which drops the version finding and fails the test)
 """
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -45,9 +46,9 @@ class Handler(BaseHTTPRequestHandler):
             if MODE == "plain":
                 return self._send(404, "Not found", "text/html")
             route = url.path[len("/wp-json"):]
-        if route == "/pssg_gsheet_sync/v1/product" and MODE in ("vuln", "plain", "old"):
+        if route == "/pssg_gsheet_sync/v1/product" and MODE in ("vuln", "plain"):
             return self._send(200, ACCEPTED)
-        if route == "/pssg_gsheet_sync/v1/product" and MODE == "patched":
+        if route == "/pssg_gsheet_sync/v1/product" and MODE in ("patched", "old"):
             return self._send(401, '{"code":"rest_forbidden","message":"Invalid or missing access key.","data":{"status":401}}')
         self._send(404, '{"code":"rest_no_route","message":"No route was found matching the URL and request method.","data":{"status":404}}')
 

@@ -7708,7 +7708,7 @@
   "wordpress-follow-my-blog-post/CVE-2025-68547.yaml": "39bc2c6e75b1bc24a9a8adce31d0f7d7dbee170a028dd8284cb98dde416b98f1",
   "wordpress-nextmove-lite/CVE-2025-68048.yaml": "cf0caaaacced61490e2284d4ebfd6bc7c28e51e240098b8489347cce1f7b76d2",
   "wordpress-shiprocket/CVE-2025-68051.yaml": "71bb43a8abc91ba54cb012566027ac4ee1765c3dd5b60979a1922580e71d067b",
-  "wordpress-sync-master-sheet/CVE-2025-68834.yaml": "59d66ef6a781f59d298c2c462d8ee7ff46a051a11a9708503e675a12062001d2",
+  "wordpress-sync-master-sheet/CVE-2025-68834.yaml": "fb6f727439ff21b805a61bd56285ac37fc57a1fac776c1e30a4b36e9e555fbba",
   "nginx-ui/CVE-2026-107805.yaml": "6c4b5d1d25d74a9ab51afe4259b0394a88793977a4296f7356e868b5bd37c29b",
   "nginx-ui/CVE-2026-27944.yaml": "ebed9e904b60cffcc016abeacb9ee0f7e9a4bc22272fea0307d6c71b4bd0c814",
   "nginx-ui/CVE-2026-42221.yaml": "6115d01c0711b9198aeb64377dc9733b4bfdce95c01424217aa588c48ad7b640",
