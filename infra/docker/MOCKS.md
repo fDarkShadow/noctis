@@ -1212,6 +1212,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## axigen-webadmin-mock
 - axigen/CVE-2026-157299
 
+## axiomthemes-lot2323-mock
+- wordpress-anubis-theme/CVE-2025-58933
+- wordpress-fitflex-theme/CVE-2025-58930
+- wordpress-palatio-theme/CVE-2025-58931
+- wordpress-prisma-theme/CVE-2025-58932
+- wordpress-thegig-theme/CVE-2025-58934
+
 ## axis-camera-8256-mock
 - axis-camera/CVE-2015-8256
 
@@ -26037,6 +26044,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-playful-theme/CVE-2025-58890
 - wordpress-sanger-theme/CVE-2025-58891
 - wordpress-theflash-theme/CVE-2025-58888
+
+## wordpress-themes-2325-mock
+- wordpress-agricola-theme/CVE-2025-58943
+- wordpress-dwell-theme/CVE-2025-58942
+- wordpress-ecogrow-theme/CVE-2025-58945
+- wordpress-manufactory-theme/CVE-2025-58944
+- wordpress-vocal-theme/CVE-2025-58946
 
 ## wordpress-themes-2330-mock
 - wordpress-kicker-theme/CVE-2025-60061
