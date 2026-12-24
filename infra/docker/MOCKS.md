@@ -9740,6 +9740,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - piwigo/CVE-2026-27834
 - piwigo/CVE-2026-27885
 - piwigo/CVE-2026-44642
+- planet-icg/CVE-2025-9971
 - prestashop/CVE-2018-19126
 - prestashop/CVE-2018-20717
 - prestashop/CVE-2020-11074
@@ -25104,6 +25105,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-injob/CVE-2025-1315
 - wordpress-kiotvietsync/CVE-2025-12674
 - wordpress-lazytasks/CVE-2025-12963
+
+## wp-lot2097-mock
+- wordpress-ajax-woosearch/CVE-2025-9697
+- wordpress-miniorange-oauth-client/CVE-2025-9485
+- wordpress-orion-sms-otp-verification/CVE-2025-9967
+- wordpress-post-by-email/CVE-2025-9762
 
 ## wp-lot226-mock
 - wordpress-acf-extended/CVE-2026-110305
