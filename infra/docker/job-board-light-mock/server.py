@@ -7,6 +7,7 @@ JBL_MODE:
   fixed_old_readme  1.2.7 code behind a 1.2.6 readme (nothing stored)
   no_exec   1.2.6, the stored file is returned as text
   no_picture  1.2.6, the registration form has no picture field (option off)
+  slow_mail   vuln, but the registration reply comes after the client gave up (hanging SMTP)
 """
 import os
 import re
@@ -72,8 +73,10 @@ class Handler(BaseHTTPRequestHandler):
         if fields.get("_wpnonce") != NONCE:
             return self._send(403, "Are you cheating:wpnonce1?")
         complete = all(fields.get(k) for k in ("iv_member_user_name", "iv_member_email", "iv_member_password"))
-        if complete and upload and MODE in ("vuln", "no_exec") and upload[1].startswith("GIF89a"):
+        if complete and upload and MODE in ("vuln", "no_exec", "slow_mail") and upload[1].startswith("GIF89a"):
             FILES[time.strftime("%Y%m%d%H%M%S", time.gmtime()) + upload[0]] = upload[1]
+        if MODE == "slow_mail":
+            time.sleep(32)
         self.send_response(302)
         self.send_header("Location", "/my-account/")
         self.send_header("Content-Length", "0")
