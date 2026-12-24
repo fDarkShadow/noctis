@@ -2330,6 +2330,7 @@ group "default" {
     "jimureport-mock",
     "jira-8442-mock",
     "jira-mock",
+    "job-board-light-mock",
     "jobhut-mock",
     "jobscheduler-mock",
     "jobwp-2010-mock",
@@ -27243,6 +27244,15 @@ target "jira-mock" {
   context    = "../docker/jira-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/jira-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "job-board-light-mock" {
+  name       = "job-board-light-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/job-board-light-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/job-board-light-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
