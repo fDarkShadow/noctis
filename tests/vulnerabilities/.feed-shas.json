@@ -12406,7 +12406,7 @@
   "wordpress-fw-food-menu/CVE-2025-49448.yaml": "257cbea1c547a6e3d58720d258fb5eacad84ff282b1a31ee8bd375c19a52b76c",
   "wordpress-fw-gallery/CVE-2025-49414.yaml": "a8d55655ce0598d8687b392d56f050700d07d44a9d6383fb7e68df6acc3f141b",
   "wordpress-fw-gallery/CVE-2025-49415.yaml": "97a25c095a2e6bc966975c96e87786b162526b0e76ae7f9303c7d692abb16875",
-  "wordpress-fw-gallery/CVE-2025-49416.yaml": "c19f090a32add0a30800be8c85f72f816d71bf70304a4febe32429f2c5d63c8c",
+  "wordpress-fw-gallery/CVE-2025-49416.yaml": "9c46d0377ddb25f228abaa6e104b64e85545305eae0b85c8cad6d6c89f3ef390",
   "wordpress-g-ffl-checkout/CVE-2025-68001.yaml": "c87491212019ba5cc758587e0a785915fcee281db476520774cafc61ee9cf251",
   "wordpress-gamezone-theme/CVE-2026-62015.yaml": "1f20f3e1facf56460832db5e981e0c614b9de1de1cbf0f7889307ef9d51b2b61",
   "wordpress-gamic-theme/CVE-2025-69157.yaml": "1d45100d11ecd2d54a48a7da0c7349b938cdb887e7463071367301ae8a8f8891",

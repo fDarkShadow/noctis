@@ -32,7 +32,7 @@ OPML = """<?xml version="1.0"?>
 <opml version="1.0">
 \t<head>
 \t\t<title>Links for lab</title>
-\t\t<!-- generator="WordPress/6.8" -->
+\t\t<dateCreated>Thu, 24 Dec 2026 15:00:00 GMT</dateCreated>
 \t</head>
 \t<body>
 </body>
