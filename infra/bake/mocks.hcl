@@ -97,6 +97,7 @@ group "default" {
     "aflog-mock",
     "afp-dsi-mock",
     "afs-callback-mock",
+    "agegate-fileaway-mld-phmon-mock",
     "agenta-mock",
     "agentchat-36719-mock",
     "agentflow-mock",
@@ -6578,6 +6579,15 @@ target "afs-callback-mock" {
   context    = "../docker/afs-callback-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/afs-callback-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "agegate-fileaway-mld-phmon-mock" {
+  name       = "agegate-fileaway-mld-phmon-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/agegate-fileaway-mld-phmon-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/agegate-fileaway-mld-phmon-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
