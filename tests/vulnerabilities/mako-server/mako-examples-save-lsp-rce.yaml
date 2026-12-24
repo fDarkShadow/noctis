@@ -1,6 +1,6 @@
 # Mako Server 2.5 — unauthenticated Lua code upload and execution through the examples application (CVE-2025-34095)
 #
-# The "examples" application of Mako Server 2.5 (and possibly other versions) lets anyone save a Lua file with
+# The "examples" application of Mako Server 2.5 and 2.6 lets anyone save a Lua file with
 # PUT /examples/save.lsp?ex=<name> and run it with GET /examples/manage.lsp?execute=true&ex=<name>&type=lua. Lua's
 # os.execute then runs a shell command.
 #

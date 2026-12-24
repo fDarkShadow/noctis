@@ -5,7 +5,8 @@ SERVIIO_MODE
   vuln     1.8 on Windows.
   patched  1.9 on Windows.
   linux    1.8 on Linux: the flaw is in the Windows release only.
-  other    an application document that is not Serviio's (no edition).
+  freebsd  1.8 on FreeBSD: not Windows either.
+  other    an application document from another product (its own Server header).
 """
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -20,8 +21,10 @@ class Handler(BaseHTTPRequestHandler):
         pass
 
     def version_string(self):
-        os_name = "Linux" if MODE == "linux" else "Windows 7"
-        return os_name + " UPnP/1.0 DLNADOC/1.50 Serviio/" + ("1.9" if MODE == "patched" else "1.8")
+        if MODE == "other":
+            return "nginx"
+        os_name = {"linux": "Linux", "freebsd": "FreeBSD"}.get(MODE, "Windows 7")
+        return os_name + ", UPnP/1.0 DLNADOC/1.50, Serviio/" + ("1.9" if MODE == "patched" else "1.8")
 
     def _send(self, code, body, ct):
         body = body.encode()
@@ -36,7 +39,7 @@ class Handler(BaseHTTPRequestHandler):
             self._send(404, "Not found", "text/plain")
             return
         version = "1.9" if MODE == "patched" else "1.8"
-        edition = "" if MODE == "other" else "<edition>PRO</edition>"
+        edition = "<edition>PRO</edition>"
         self._send(200, '<?xml version="1.0" encoding="UTF-8" ?>\n<application><version>' + version + "</version>"
                    + edition + "</application>", "application/xml")
 
