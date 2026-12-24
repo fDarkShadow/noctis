@@ -27,7 +27,7 @@ class Handler(BaseHTTPRequestHandler):
         if self.path == README and VARIANT != "other":
             # stale_readme: vulnerable code behind a readme that claims a fixed release
             version = "6.0.7.1" if VULN and VARIANT != "stale_readme" else "6.0.7.2"
-            if VARIANT == "blocked":
+            if VARIANT in ("blocked", "inactive"):
                 version = "6.0.7.1"
             return self._send(200, f"=== RegistrationMagic - Custom Registration Forms ===\n\nStable tag: {version}\n", "text/plain")
         self._send(404, "Not found")
@@ -41,7 +41,7 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(404, "Not found")
         action = form.get("action", [""])[0]
         slug = form.get("rm_slug", [""])[0]
-        if VARIANT == "other" or action != "rm_user_exists":
+        if VARIANT in ("other", "inactive") or action != "rm_user_exists":
             return self._send(400, "0")
         if slug == "rm_user_additional_details":
             if VARIANT == "blocked":
