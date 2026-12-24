@@ -8242,6 +8242,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-ann-theme/CVE-2026-65581
 - wordpress-anona-theme/CVE-2025-68901
 - wordpress-anona-theme/CVE-2025-68902
+- wordpress-arprice/CVE-2024-49688
 - wordpress-authorizer/CVE-2026-103752
 - wordpress-automation-web-platform/CVE-2026-14281
 - wordpress-automation-web-platform/CVE-2026-77264
@@ -8348,6 +8349,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-hdforms/CVE-2025-68912
 - wordpress-hockeydata-los/CVE-2025-26889
 - wordpress-homey-login-register/CVE-2024-11951
+- wordpress-homey-theme/CVE-2024-51800
 - wordpress-hostmev2-theme/CVE-2025-68907
 - wordpress-hot-coffee-theme/CVE-2025-69108
 - wordpress-images-optimizer/CVE-2025-25163
@@ -8368,6 +8370,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-line-agency-theme/CVE-2025-69175
 - wordpress-listinghub/CVE-2025-69191
 - wordpress-listingpro/CVE-2025-64377
+- wordpress-login-with-phone-number/CVE-2024-32832
 - wordpress-loginpress-pro/CVE-2025-7444
 - wordpress-macro-admin-email-data-optin-calculator/CVE-2025-26730
 - wordpress-marcell/CVE-2026-62001
@@ -8527,6 +8530,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wpbot-pro/CVE-2024-13091
 - wordpress-wpbot-pro/CVE-2025-47582
 - wordpress-wpeventplus/CVE-2025-47581
+- wordpress-wpguppy/CVE-2024-49222
 - wordpress-wplms/CVE-2025-49925
 - wordpress-wplms/CVE-2025-69097
 - wordpress-wpml/CVE-2026-76877
