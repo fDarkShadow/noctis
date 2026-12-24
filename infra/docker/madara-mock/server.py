@@ -2,6 +2,7 @@
 """Madara WordPress theme mock (CVE-2025-4524, madara_load_more template include).
 
 MADARA_MODE  vuln      2.2.2: the template parameter is included
+             blog      2.2.2 on a site without manga: only the "post" query returns a post
              patched   2.2.2.1: the template parameter is ignored
              hidden    2.2.2 behind a filter that blocks the request (version only)
              other     another theme whose admin-ajax.php includes anything
@@ -48,7 +49,8 @@ class Handler(BaseHTTPRequestHandler):
         if MODE == "hidden":
             return self._send(403, "Forbidden")
         template = form.get("template", [""])[0]
-        if MODE in ("vuln", "other") and "plugins" in template and template.endswith("/etc/passwd"):
+        found = form.get("vars[post_type]", [""])[0] in (("post",) if MODE == "blog" else ("wp-manga", "post"))
+        if MODE in ("vuln", "blog", "other") and found and "plugins" in template and template.endswith("/etc/passwd"):
             return self._send(200, PASSWD)
         self._send(200, "<div class=\"page-listing-item\"></div>")
 
