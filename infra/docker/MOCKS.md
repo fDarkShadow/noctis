@@ -24646,6 +24646,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-cherry-plugin-mock
 - wordpress-cherry-plugin/CVE-2016-20103
 
+## wordpress-ciyashop-wpams-mock
+- wordpress-apartment-management/CVE-2025-39406
+- wordpress-ciyashop-theme/CVE-2024-13824
+- wordpress-ciyashop-theme/CVE-2025-39349
+- wordpress-foodbakery-sticky-cart/CVE-2025-39356
+- wordpress-visucom-smart-sections/CVE-2025-39410
+
 ## wordpress-clasifico-listing-mock
 - wordpress-clasifico-listing/CVE-2025-12882
 

@@ -5373,6 +5373,7 @@ group "default" {
     "wordpress-charitable-73994-mock",
     "wordpress-chaty-medrx-mock",
     "wordpress-cherry-plugin-mock",
+    "wordpress-ciyashop-wpams-mock",
     "wordpress-clasifico-listing-mock",
     "wordpress-click-n-chat-mock",
     "wordpress-clockstone-upload-mock",
@@ -54088,6 +54089,15 @@ target "wordpress-cherry-plugin-mock" {
   context    = "../docker/wordpress-cherry-plugin-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-cherry-plugin-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-ciyashop-wpams-mock" {
+  name       = "wordpress-ciyashop-wpams-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-ciyashop-wpams-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-ciyashop-wpams-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
