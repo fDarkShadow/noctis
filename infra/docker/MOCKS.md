@@ -3803,6 +3803,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## digitalisierungsbox-detect-mock
 - digitalisierungsbox/digitalisierungsbox-detect
 
+## dir868l-hnap-mock
+- dlink-dir/CVE-2025-55583
+
 ## direct-connect-hub-mock
 - general/direct-connect-hub
 
@@ -4079,6 +4082,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## dnd-elementor-18351-mock
 - wordpress-drag-and-drop-elementor/CVE-2026-18351
+
+## dnd-wc-pro-mock
+- wordpress-drag-and-drop-multiple-file-upload-woocommerce/CVE-2025-5746
 
 ## dnd-wc-upload-mock
 - wordpress-drag-and-drop-multiple-file-upload-woocommerce/CVE-2025-2941
@@ -5474,6 +5480,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ftp-client-config-files-exposed-mock
 - general/ftp-client-config-files-exposed
+
+## ftp-flask-python-mock
+- ftp-flask-python/CVE-2025-57633
 
 ## ftp-mock
 - general/CVE-1999-0527
@@ -20453,6 +20462,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sigmaforms-52705-mock
 - wordpress-sigmaforms-pro/CVE-2026-52705
 - wordpress-sigmaforms-pro/CVE-2026-78657
+
+## siklu-etherhaul-mock
+- siklu-etherhaul/CVE-2025-57174
 
 ## silex-sitemap-xss-mock
 - silex/silex-sitemap-id-site-xss

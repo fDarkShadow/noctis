@@ -1044,6 +1044,7 @@ group "default" {
     "digital-scribe-sqli-mock",
     "digital-watchdog-spectrum-mock",
     "digitalisierungsbox-detect-mock",
+    "dir868l-hnap-mock",
     "direct-connect-hub-mock",
     "direct-news-mock",
     "directory-listing-mock",
@@ -1134,6 +1135,7 @@ group "default" {
     "dnalims-detect-mock",
     "dnalims-mock",
     "dnd-elementor-18351-mock",
+    "dnd-wc-pro-mock",
     "dnd-wc-upload-mock",
     "dnet-live-stats-mock",
     "dnp3-detect-mock",
@@ -1548,6 +1550,7 @@ group "default" {
     "ftp-auth-tls-detect-mock",
     "ftp-cleartext-login-mock",
     "ftp-client-config-files-exposed-mock",
+    "ftp-flask-python-mock",
     "ftp-mock",
     "ftp-sanity-mock",
     "ftpd-glob-mock",
@@ -4142,6 +4145,7 @@ group "default" {
     "siestta-1711-mock",
     "siestta-mock",
     "sigmaforms-52705-mock",
+    "siklu-etherhaul-mock",
     "silex-sitemap-xss-mock",
     "silex-usb-telnet-mock",
     "silex-usb-web-mock",
@@ -15106,6 +15110,15 @@ target "digitalisierungsbox-detect-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "dir868l-hnap-mock" {
+  name       = "dir868l-hnap-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dir868l-hnap-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dir868l-hnap-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "direct-connect-hub-mock" {
   name       = "direct-connect-hub-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -15911,6 +15924,15 @@ target "dnd-elementor-18351-mock" {
   context    = "../docker/dnd-elementor-18351-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dnd-elementor-18351-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dnd-wc-pro-mock" {
+  name       = "dnd-wc-pro-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dnd-wc-pro-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dnd-wc-pro-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -19603,6 +19625,15 @@ target "ftp-client-config-files-exposed-mock" {
   context    = "../docker/ftp-client-config-files-exposed-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ftp-client-config-files-exposed-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ftp-flask-python-mock" {
+  name       = "ftp-flask-python-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ftp-flask-python-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ftp-flask-python-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -42777,6 +42808,15 @@ target "sigmaforms-52705-mock" {
   context    = "../docker/sigmaforms-52705-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sigmaforms-52705-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "siklu-etherhaul-mock" {
+  name       = "siklu-etherhaul-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/siklu-etherhaul-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/siklu-etherhaul-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
