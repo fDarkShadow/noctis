@@ -597,6 +597,7 @@ group "default" {
     "capella-mock",
     "capgo-mock",
     "capgo-rescind-mock",
+    "capturly-gracemag-mock",
     "care-everywhere-gateway-mock",
     "career-section-6271-mock",
     "carel-pcoweb-http-user-mock",
@@ -2206,6 +2207,7 @@ group "default" {
     "java-jmx-mock",
     "java-rmi-detect-mock",
     "java-rmi-mock",
+    "javo-idonate-rsidebar-traveler-mock",
     "javo-spot-mock",
     "jaws-1800-mock",
     "jaws-2179-mock",
@@ -4823,6 +4825,7 @@ group "default" {
     "tikiwiki-4602-mock",
     "tikiwiki-flv-stream-mock",
     "timelive-filedownload-mock",
+    "timetics-wp-mock",
     "timthumb-mock",
     "tinacms-mock",
     "tine-jama-xss-mock",
@@ -5013,6 +5016,7 @@ group "default" {
     "user-registration-67956-mock",
     "userpro-mock",
     "usvn-4719-mock",
+    "uxper-leyka-maya-youtube-mock",
     "uz801-mock",
     "v-webmail-mock",
     "vacron-mock",
@@ -6054,6 +6058,7 @@ group "default" {
     "wpdirectorykit-idfield-mock",
     "wpdm-61948-mock",
     "wpforo-49767-mock",
+    "wpl-yaycurrency-cubewp-mock",
     "wpma-coupons-mock",
     "wpn-xm-xss-mock",
     "wppa-6379-mock",
@@ -6167,6 +6172,7 @@ group "default" {
     "yawcam-mock",
     "yaws-4181-mock",
     "yaws-4495-mock",
+    "yaypricing-wpvc-polopag-mock",
     "yealink-ip-phone-detect-mock",
     "yealink-mock",
     "yealink-servlet-login-mock",
@@ -11610,6 +11616,15 @@ target "capgo-rescind-mock" {
   context    = "../docker/capgo-rescind-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/capgo-rescind-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "capturly-gracemag-mock" {
+  name       = "capturly-gracemag-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/capturly-gracemag-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/capturly-gracemag-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -25997,6 +26012,15 @@ target "java-rmi-mock" {
   context    = "../docker/java-rmi-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/java-rmi-mock:${variant}"]
+}
+
+target "javo-idonate-rsidebar-traveler-mock" {
+  name       = "javo-idonate-rsidebar-traveler-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/javo-idonate-rsidebar-traveler-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/javo-idonate-rsidebar-traveler-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "javo-spot-mock" {
@@ -49382,6 +49406,15 @@ target "timelive-filedownload-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "timetics-wp-mock" {
+  name       = "timetics-wp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/timetics-wp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/timetics-wp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "timthumb-mock" {
   name       = "timthumb-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -51086,6 +51119,15 @@ target "usvn-4719-mock" {
   context    = "../docker/usvn-4719-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/usvn-4719-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "uxper-leyka-maya-youtube-mock" {
+  name       = "uxper-leyka-maya-youtube-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/uxper-leyka-maya-youtube-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/uxper-leyka-maya-youtube-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -60445,6 +60487,15 @@ target "wpforo-49767-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wpl-yaycurrency-cubewp-mock" {
+  name       = "wpl-yaycurrency-cubewp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wpl-yaycurrency-cubewp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wpl-yaycurrency-cubewp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wpma-coupons-mock" {
   name       = "wpma-coupons-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -61453,6 +61504,15 @@ target "yaws-4495-mock" {
   context    = "../docker/yaws-4495-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/yaws-4495-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "yaypricing-wpvc-polopag-mock" {
+  name       = "yaypricing-wpvc-polopag-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/yaypricing-wpvc-polopag-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/yaypricing-wpvc-polopag-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
