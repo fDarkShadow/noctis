@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""TCMAN GIM user-management page methods mock. GIM_MODE: vuln | bound | patched | other | catchall."""
+"""TCMAN GIM user-management page methods mock. GIM_MODE: vuln | bound | refusal | patched | other | catchall."""
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
@@ -37,6 +37,8 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(200, '{"d":[{"User":"admin"}]}')
         if MODE == "bound":
             return self._send(500, '{"Message":"Invalid web service call, missing value for parameter: \\u0027id\\u0027."}')
+        if MODE == "refusal":
+            return self._send(200, '{"d":"Session expired"}')
         self._send(401, '{"Message":"Authentication failed."}')
 
 
