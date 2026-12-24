@@ -340,6 +340,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## aiocp-mock
 - aiocp/CVE-2009-4747
 
+## aiopmsd-mock
+- aiopmsd/CVE-2018-25413
+- aiopmsd/CVE-2018-25414
+
 ## aircontrol-mock
 - ubiquiti-aircontrol/CVE-2020-37052
 
@@ -722,6 +726,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## appserv-appservlang-mock
 - appserv/appserv-appservlang-xss
+
+## apptha-mac-gallery-mock
+- wordpress-apptha-slider-gallery/CVE-2017-20249
+- wordpress-mac-photo-gallery/CVE-2017-20250
 
 ## appweb-3008-mock
 - mbedthis-appweb/CVE-2007-3008
@@ -1767,6 +1775,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## blindblog-mock
 - blindblog/blindblog-comment-id-sqli
+
+## blis-care2x-seeyon-mock
+- all-in-one-video-downloader/CVE-2019-25726
+- c4g-blis/CVE-2019-25678
+- care2x/CVE-2019-25728
+- kados/CVE-2019-25694
+- seeyon-oa/CVE-2019-25714
 
 ## blob-blog-mock
 - blob-blog/CVE-2009-3594
@@ -3482,6 +3497,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dashboard-builder-14615-mock
 - wordpress-dashboard-builder/CVE-2025-14615
 
+## data-center-audit-mock
+- data-center-audit/CVE-2018-25189
+
 ## databasus-mock
 - databasus/CVE-2026-110770
 
@@ -4563,6 +4581,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## emule-mock
 - emule/CVE-2004-1892
 
+## endonesia-mod-mock
+- endonesia-portal/CVE-2018-25405
+
 ## energine-mock
 - energine/CVE-2010-4185
 
@@ -5482,6 +5503,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## geekybot-mock
 - wordpress-geeky-bot/CVE-2026-40772
 
+## gegabyte-nge-joomla-mock
+- joomla-myprojects/CVE-2017-20253
+- joomla-nextgen-editor/CVE-2017-20252
+- joomla-userbench/CVE-2017-20254
+
 ## gemitel-mock
 - gemitel/CVE-2004-1934
 
@@ -5875,6 +5901,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ham3d-4302-mock
 - ham3d-shop-engine/CVE-2014-4302
+
+## hape-pkh-mock
+- hape-pkh/CVE-2018-25390
 
 ## haproxy-dpapi-mock
 - haproxy-dataplaneapi/CVE-2026-109575
@@ -8456,6 +8485,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - logmytrip/CVE-2026-16572
 - mailoptin/CVE-2026-109515
 - maxkb/CVE-2026-44847
+- meddream-pacs/CVE-2018-25372
 - mediawiki/CVE-2012-4377
 - mediawiki/CVE-2012-4378
 - mediawiki/CVE-2012-4379
@@ -12896,6 +12926,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## joomla-kp-mock
 - joomla/CVE-2011-4804
 
+## joomla-lot713-mock
+- joomla-jb-visa/CVE-2017-20255
+- joomla-osdownloads/CVE-2017-20259
+- joomla-quiz-deluxe/CVE-2017-20257
+- joomla-responsive-portfolio/CVE-2017-20258
+- joomla-survey-force/CVE-2017-20256
+
 ## joomla-lqm-mock
 - joomla/joomla-lqm-itemid-sqli
 
@@ -13990,17 +14027,35 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - news-website-script/CVE-2019-25668
 - resourcespace/CVE-2019-25662
 
+## lot690-mock
+- pegasus-cms/CVE-2019-25687
+- sapido-rb1732/CVE-2019-25487
+- wordpress-hybrid-composer/CVE-2019-25738
+
 ## lot698-mock
 - wordpress-peugeot-music/CVE-2018-25335
 - wordpress-wp-with-spritz/CVE-2018-25329
 - zechat/CVE-2018-25338
 - zechat/CVE-2018-25339
 
+## lot702-sqli-mock
+- eregistrasi-pencak-silat/CVE-2018-25385
+- hape-pkh/CVE-2018-25389
+- kados/CVE-2018-25394
+- zechat/CVE-2018-25382
+
 ## lot704-sqli-mock
 - aiopmsd/CVE-2018-25420
 - tickets-cad/CVE-2018-25398
 - tickets-cad/CVE-2018-25402
 - tickets-cad/CVE-2018-25404
+
+## lot707-mock
+- joomla/CVE-2018-25433
+- mogg/CVE-2018-25422
+- paroiciel/CVE-2018-25428
+- wordpress-wp-autosuggest/CVE-2018-25434
+- yot-cms/CVE-2018-25425
 
 ## lotus-domino-0009-mock
 - lotus-domino/CVE-2001-0009
@@ -14556,6 +14611,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## metz-ewio2-mock
 - metz-ewio2/CVE-2026-113473
 
+## mgb-guestbook-mock
+- mgb-guestbook/CVE-2018-25411
+
 ## micollab-mock
 - micollab/CVE-2024-41713
 
@@ -14886,6 +14944,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## moos-mock
 - moos/CVE-2026-85427
 - moos/CVE-2026-85428
+
+## moosocial-store-mock
+- moosocial/CVE-2018-25371
 
 ## moosocial-tags-view-xss-mock
 - moosocial/moosocial-tags-view-xss
@@ -16374,6 +16435,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## nessusd-detect-mock
 - nessus/nessusd-detect
 
+## net-billetterie-mock
+- net-billetterie/CVE-2018-25167
+
 ## net2ftp-errormessage-xss-mock
 - net2ftp/login-small-errormessage-xss
 
@@ -17116,6 +17180,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## open-ftpd-mock
 - open-ftpd/CVE-2010-2620
 - open-ftpd/open-ftpd-retr-traversal
+
+## open-ises-mock
+- open-ises/CVE-2018-25408
 
 ## open-realty-mock
 - open-realty/open-realty-select-users-template-lfi
@@ -19904,6 +19971,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## serva32-traversal-mock
 - serva32/serva32-backslash-traversal
 
+## servedir-mock
+- servedir/CVE-2018-25446
+
 ## serverzilla-mock
 - serverzilla/CVE-2018-25196
 
@@ -19928,6 +19998,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## servicenow-ssti-mock
 - servicenow/CVE-2024-4879
+
+## serviio-mock
+- serviio/CVE-2017-20220
 
 ## servision-mock
 - servision/CVE-2015-0930
@@ -21424,6 +21497,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## tickets-cad-guest-tables-mock
 - tickets-cad/tickets-cad-guest-tables-disclosure
+
+## tickets-cad-sqli-mock
+- tickets-cad/CVE-2018-25399
+- tickets-cad/CVE-2018-25403
 
 ## tiger-dms-mock
 - tiger-dms/CVE-2009-1503
@@ -24881,6 +24958,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## xaraya-detect-mock
 - xaraya/xaraya-detect
+
+## xataboost-nordex-cubi-mock
+- nordex-n149/CVE-2018-25333
+- openbiz-cubi/CVE-2018-25209
+- wordpress-wp-google-drive/CVE-2018-25326
+- xataboost-cms/CVE-2018-25300
 
 ## xataface-48552-mock
 - xataface/xataface-webauction-librariandb
