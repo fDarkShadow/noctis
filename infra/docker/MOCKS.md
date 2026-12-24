@@ -2931,6 +2931,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cloudpaste-mock
 - cloudpaste/CVE-2026-129494
 
+## cloudsaml-49264-mock
+- wordpress-cloud-saml-sso/CVE-2025-49264
+
 ## cms-faethon-mock
 - cms-faethon/CVE-2009-5094
 
@@ -6470,6 +6473,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## gw-security-camera-default-mock
 - gw-security/gw-security-camera-default-credentials
+
+## gwpmergetags-49271-mock
+- wordpress-gravitywp-merge-tags/CVE-2025-49271
 
 ## gym-management-mock
 - gym-management-system/CVE-2025-67146
@@ -20199,6 +20205,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## powerup-html-mock
 - powerup-html/CVE-2001-1138
 
+## ppblocks-48332-mock
+- wordpress-publishpress-blocks/CVE-2025-48332
+
 ## ppim-mock
 - ppim/CVE-2008-4425
 
@@ -27520,6 +27529,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-zingiri-initinc-mock
 - wordpress-zingiri-web-shop/wordpress-zingiri-web-shop-init-inc-file-read
 
+## wpabstracts-48338-mock
+- wordpress-wp-abstracts/CVE-2025-48338
+
 ## wpad-mock
 - wpad/wpad-dat-exposed
 
@@ -27571,6 +27583,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wpstorecart-84099-mock
 - wordpress-wpstorecart/CVE-2026-84099
+
+## wpswings-49265-mock
+- wordpress-membership-for-woocommerce/CVE-2025-49265
 
 ## wpticket-15011-mock
 - wordpress-wp-ticket/CVE-2026-15011
