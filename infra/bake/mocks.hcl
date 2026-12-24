@@ -2348,6 +2348,7 @@ group "default" {
     "kubeflow-pipelines-mock",
     "kubernetes-mock",
     "kusabax-animation-id-xss-mock",
+    "kuwfi-gc111-mock",
     "kyocera-1026-mock",
     "kyocera-50932-mock",
     "kyocera-printer-http-detect-mock",
@@ -2554,6 +2555,7 @@ group "default" {
     "machform-mock",
     "macos-ds-store-mock",
     "macosx-finder-mock",
+    "madara-mock",
     "madong-mock",
     "magento-2461-mock",
     "magento-ext-2026-mock",
@@ -26737,6 +26739,15 @@ target "kusabax-animation-id-xss-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "kuwfi-gc111-mock" {
+  name       = "kuwfi-gc111-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/kuwfi-gc111-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/kuwfi-gc111-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "kyocera-1026-mock" {
   name       = "kyocera-1026-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -28572,6 +28583,15 @@ target "macosx-finder-mock" {
   context    = "../docker/macosx-finder-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/macosx-finder-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "madara-mock" {
+  name       = "madara-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/madara-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/madara-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

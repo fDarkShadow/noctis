@@ -4063,6 +4063,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-drag-and-drop-elementor/CVE-2026-18351
 
 ## dnd-wc-upload-mock
+- wordpress-drag-and-drop-multiple-file-upload-woocommerce/CVE-2025-4403
 - wordpress-drag-and-drop-multiple-file-upload-woocommerce/CVE-2026-16054
 
 ## dnet-live-stats-mock
@@ -13561,6 +13562,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## kusabax-animation-id-xss-mock
 - kusabax/kusabax-animation-id-xss
 
+## kuwfi-gc111-mock
+- kuwfi/CVE-2025-43984
+- kuwfi/CVE-2025-43986
+
 ## kyocera-1026-mock
 - kyocera/CVE-2022-1026
 
@@ -14323,6 +14328,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## macosx-finder-mock
 - macos-x/CVE-2001-1446
+
+## madara-mock
+- wordpress-theme-madara/CVE-2025-4524
 
 ## madong-mock
 - madong/CVE-2026-120446
