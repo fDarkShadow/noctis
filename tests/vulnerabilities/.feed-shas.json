@@ -3,7 +3,7 @@
   "11in1/CVE-2012-0996.yaml": "9b968f770d7df1cf162d10eb5ebb91cb6a155987175d614041461b7ea86f77c9",
   "12planet-chat/CVE-2004-0678.yaml": "4f62f6f94804f47f0c27e6ca986aa8ee8c8e493bbc45a075601590d85e54fe86",
   "202cms/202cms-login-sqli.yaml": "459830b8049ffded8b501f6c7195ba02ce5340de166153934241b90d54bd7aaa",
-  "2clickportal/CVE-2025-4568.yaml": "ccfbd8b1eb38b22fd660408a125a28099f7de25628ef352f19fd2a9ebfa684f7",
+  "2clickportal/CVE-2025-4568.yaml": "745d7f4300a4230cb17c3bad6d770c86cf0bc3cc0ad01230e434ca2558295a78",
   "3com-nbx/CVE-2002-2300.yaml": "aba01fa1a3cddbc013b47f545f7440a6a86295a08fa81e3e73e59cf5a4375e03",
   "3com-nbx/CVE-2004-1977.yaml": "2f16be91a67dafb4e514becf4f5aac1453cd0d6fd5ef0529b50c1330acf234c3",
   "3com-officeconnect/3com-officeconnect-vpn-firewall-detect.yaml": "321ff91ab2f4c4107ff8ac1f401af97834a0d0cd4bae25988e90b85ced94a705",
