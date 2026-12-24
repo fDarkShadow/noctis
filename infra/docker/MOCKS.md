@@ -14327,6 +14327,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## litespeed-2333-mock
 - litespeed/CVE-2010-2333
 
+## litmus-mcp-mock
+- litmus-mcp-server/CVE-2025-56405
+
 ## littlephpgallery-mock
 - littlephpgallery/CVE-2010-4406
 
@@ -17439,6 +17442,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## nextjs-mock
 - nextjs/CVE-2025-29927
+
+## nextjs-version-mock
+- nextjs/CVE-2025-55184
 
 ## nexxt-router-mock
 - nexxt/CVE-2025-52376
@@ -20734,6 +20740,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## securden-pam-mock
 - securden-unified-pam/CVE-2025-53118
+- securden-unified-pam/CVE-2025-53119
 - securden-unified-pam/CVE-2025-53120
 
 ## security-txt-mock
