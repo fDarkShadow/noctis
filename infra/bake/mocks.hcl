@@ -4303,6 +4303,7 @@ group "default" {
     "servu-4800-mock",
     "servu-mock",
     "setseed-mock",
+    "seur-nasa-hotel-booking-wp-mock",
     "sfs-ez-hotscripts-mock",
     "sgallery-mock",
     "sgdynamo-htname-mock",
@@ -44650,6 +44651,15 @@ target "setseed-mock" {
   context    = "../docker/setseed-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/setseed-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "seur-nasa-hotel-booking-wp-mock" {
+  name       = "seur-nasa-hotel-booking-wp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/seur-nasa-hotel-booking-wp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/seur-nasa-hotel-booking-wp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
