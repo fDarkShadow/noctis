@@ -2,7 +2,8 @@
 """Bootstrap Ultimate theme mock (CVE-2024-13545).
 
 BU_MODE: vuln (1.4.9, docs page includes the file), subdir (same under /blog), nodocs (1.4.9, docs
-directory removed: version only), patched (1.5.0, no inclusion), other (another theme), catchall
+directory removed: version only), echo (docs page prints OPML for any file name, so the control
+must refuse the proof), patched (a later release, no inclusion), other (another theme), catchall
 (answers every path with an OPML document).
 """
 import os
@@ -40,7 +41,7 @@ class Handler(BaseHTTPRequestHandler):
         if url.path == THEME + "/docs/index.php" and MODE not in ("nodocs", "other"):
             page = parse_qs(url.query).get("page", [""])[0]
             body = "<html><head><title>Docs</title></head><body>"
-            if MODE != "patched" and page == "../../../../wp-links-opml":
+            if MODE == "echo" or (MODE != "patched" and page == "../../../../wp-links-opml"):
                 body += OPML
             elif MODE != "patched" and page:
                 body += "<b>Warning</b>: include_once(): Failed opening '%s.php' for inclusion" % "page"

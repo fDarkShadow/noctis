@@ -6247,7 +6247,7 @@
   "microsoft-omi/CVE-2021-38647.yaml": "5cbf9902d2edff38381d11a87ed8fef1c38cf09ff4e59f4df8b131bb327e8a5b",
   "microsoft-ssrs/CVE-2020-0618.yaml": "188e2d74c3ca7df6f7eab030784569d0fee58065955b71b7d2ea73c84186aad5",
   "microsoft-wsus/wsus-admin-console-detect.yaml": "2a19d9f17e1745eafd8b3e39bbadc6e50fb69425724e6d861a25a2327842e174",
-  "wordpress-bootstrap-ultimate-theme/CVE-2024-13545.yaml": "6b367a581b5586fe68769def6fb10929ca7ac7cb98a1fe64c7926ba1f7af60a0",
+  "wordpress-bootstrap-ultimate-theme/CVE-2024-13545.yaml": "c110ba479f2be5bd08d8be1032d2e2481c3bfc26b5949253361ce6a2bb135f05",
   "wordpress-sms-alert/CVE-2024-13553.yaml": "085d8e96ba365521f4dd91fbbe282adf0461da7568d0f131006d6595ee9bf8fa",
   "wordpress-workreap-theme/CVE-2024-13446.yaml": "30b296a9bfeb5216fbf179aaad85e9d826dd1f91171c2a9bc1b60f5a0064ad3b",
   "microweber/CVE-2026-65694.yaml": "21b9d2d7511dbbab70224dbbaf5ffce3d3ee0ae50bdea2dac87d61342b40a839",
