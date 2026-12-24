@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
 """Mock for CVE-2025-52802/52803/52804/52805/53208. MOCK_MODE = <vuln|patched|other|...>-<product>."""
-import json
 import os
 import re
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -16,7 +15,7 @@ THEMES = {
     "nuss": {"vuln": "1.3.7.1", "patched": "1.3.8"},
 }
 READMES = {
-    "leyka": ("leyka", "Leyka", {"vuln": "3.32.1", "patched": "3.32.2", "other": "3.32.1"}),
+    "leyka": ("leyka", "Leyka", {"vuln": "3.32.1", "upper": "3.32", "patched": "3.32.2", "other": "3.32.1"}),
     "maya": ("paymaya-checkout-for-woocommerce", "Maya Business Plugin",
              {"vuln": "1.2.0", "proxied": "1.2.0", "open": "1.1.5", "patched": "1.3.0", "other": "1.2.0",
               "rejects": "1.3.1"}),
@@ -44,20 +43,23 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(200, STYLE.format(name, "Uxper", THEMES[PRODUCT][MODE], PRODUCT), "text/css")
         if PRODUCT in READMES:
             slug, name, versions = READMES[PRODUCT]
-            if self.path == f"/wp-content/plugins/{slug}/readme.txt":
+            readme = "README.txt" if MODE == "upper" else "readme.txt"
+            if self.path == f"/wp-content/plugins/{slug}/{readme}":
                 title = "Other Donations" if MODE == "other" else name
                 return self._send(200, f"=== {title} ===\nStable tag: {versions[MODE]}\n")
         self._send(404, "Not found")
 
     def do_POST(self):
         body = self.rfile.read(int(self.headers.get("Content-Length") or 0)).decode("utf-8", "replace")
-        if PRODUCT == "youtube" and self.path == "/wp-admin/admin-ajax.php":
+        # "subdir": the web root answers every POST with a list, WordPress lives in /blog.
+        if PRODUCT == "youtube" and MODE == "subdir" and self.path == "/wp-admin/admin-ajax.php":
+            return self._send(200, "[]", "application/json")
+        root = "/blog" if MODE == "subdir" else ""
+        if PRODUCT == "youtube" and self.path == root + "/wp-admin/admin-ajax.php":
             action = parse_qs(body).get("action", [""])[0]
             if MODE == "catchall":
                 return self._send(200, "[]", "application/json")
-            if MODE == "vuln" and action == "yt_to_posts_getAllPostSlug":
-                return self._send(200, json.dumps(["dQw4w9WgXcQ"]), "text/html")
-            if MODE == "vuln" and action == "yt_to_posts_getPostTypeCats":
+            if MODE in ("vuln", "subdir") and action == "yt_to_posts_getPostTypeCats":
                 return self._send(200, '[{"id":1,"name":"Uncategorized"}]', "text/html")
             return self._send(400, "0")
         if PRODUCT == "maya" and re.match(r"^/\?wc-api=cynder_paymaya_payment$", self.path):
