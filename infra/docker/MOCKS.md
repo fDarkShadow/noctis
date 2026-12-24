@@ -1015,6 +1015,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## audemat-fmb80-telnet-mock
 - audemat/fmb80-telnet-default-credentials
 
+## audiobookshelf-mock
+- audiobookshelf/CVE-2025-25205
+
 ## audiocodes-fax-mock
 - audiocodes-fax/CVE-2025-34329
 
