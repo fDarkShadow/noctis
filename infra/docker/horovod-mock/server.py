@@ -40,6 +40,9 @@ class Handler(BaseHTTPRequestHandler):
         key = self._key()
         if key is None:
             return self._status(400)
+        if MODE == "vuln" and key[0] == "rank_and_size" and ":" not in key[1]:
+            self.close_connection = True
+            return None
         value = CACHE.get(key)
         return self._status(404) if value is None else self._status(200, value)
 

@@ -10,7 +10,9 @@ VERSION = {"vuln": "5.41.2", "patched": "5.44.0"}.get(MODE, "5.41.2")
 TITLE = "WebClock®.NET" if MODE != "other" else "Attendance portal"
 
 PAGE = f"""<!DOCTYPE html>
-<html><head><title>{TITLE}</title>
+<html><head><title>
+	{TITLE}
+</title>
 <script src="/Scripts/jquery-3.4.1.min.js"></script></head>
 <body><form method="post" action="./Default.aspx">
 <input name="user" type="text"><input name="pass" type="password">
