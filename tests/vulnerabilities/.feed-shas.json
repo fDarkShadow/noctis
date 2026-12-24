@@ -3608,7 +3608,7 @@
   "horde/horde-source-package-backdoor.yaml": "4a06378b45df97556f51f82ab93ec1cdc611a78c9a157d539f0ebb5aa457cb0d",
   "horde/horde-webmail-go-open-redirect.yaml": "207955fb9690af677bcc78c22868cf1cbfaa2bd32c75994f78fd840a1c9a3635",
   "horde/test-php-disclosure.yaml": "765fc01ded06a09e6bca8d8cd108de6c21784a6ce333cc24d686e1b5190680b0",
-  "horilla/CVE-2025-48869.yaml": "c8e6e397deb01493671b26c30997eeecb8eba16cb5eb7d8617d447dc9a444ed6",
+  "horilla/CVE-2025-48869.yaml": "a019f8225a65b7b84f83e5df9794342c9a45cc64a76f71a6dc97a926715553e1",
   "horizon-qcms/CVE-2013-7138.yaml": "110c56e53dd939a75eaeb85c7ddab7c4ed1b6325916056e81a8203a0e6f46e37",
   "horizon-qcms/CVE-2013-7139.yaml": "3ed3faebde301ecea7e763789f538ec350169d996c0eab36aea20c13310f69e7",
   "horos/horos-web-portal-directory-traversal.yaml": "0f8d2f06942bfc6fe8c2e0cb6c06a28659f5b75afb654a5db2e59bd360845db5",
