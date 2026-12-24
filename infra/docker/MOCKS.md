@@ -14947,6 +14947,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - craftcms/CVE-2026-115934
 - kubero/CVE-2026-125370
 
+## lot2363-wp-mock
+- wordpress-accounting-for-woocommerce/CVE-2025-30835
+- wordpress-js-support-ticket/CVE-2025-30880
+- wordpress-js-support-ticket/CVE-2025-30882
+- wordpress-quick-adsense-reloaded/CVE-2025-30855
+- wordpress-tablesome/CVE-2025-30944
+
 ## lot244-2026-mock
 - flagr/CVE-2026-130860
 - greaterwms/CVE-2026-130867
