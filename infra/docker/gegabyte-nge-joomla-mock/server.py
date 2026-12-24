@@ -20,7 +20,7 @@ MANIFESTS = {
 XPATH = r"EXTRACTVALUE\(1,CONCAT\(0x7e,0x([0-9a-f]+),(\d+)\*(\d+)\)\)"
 CONTEXTS = {
     "com_nge": rf'" (?:AND {XPATH}|PROCEDURE ANALYSE\({XPATH},0\))-- -',
-    "com_myproject": rf"' AND {XPATH} AND ''='",
+    "com_myproject": rf"(?:VerAyari)?' AND {XPATH} AND ''='",
     "com_userbench": rf"1 AND {XPATH}",
 }
 
