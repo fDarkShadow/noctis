@@ -5387,6 +5387,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - flynax-bridge/CVE-2025-4179
 - frontend-login-registration-blocks/CVE-2025-3605
 
+## fog-getfiles-mock
+- fog-server/CVE-2025-58443
+
 ## fog-server-sqli-mock
 - fog-server/fog-server-updates-sqli
 
@@ -5737,6 +5740,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - gate-pass-management/CVE-2018-25424
 
 ## gbforms-alone-bears-mock
+- wordpress-alone-theme/CVE-2025-5393
 - wordpress-alone-theme/CVE-2025-5394
 - wordpress-bears-backup/CVE-2025-5396
 - wordpress-gb-forms-db/CVE-2025-5392
@@ -19280,6 +19284,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - planet-uni-nms/CVE-2025-46274
 
 ## planet-wgs-switch-mock
+- planet-wgs-switch/CVE-2025-46272
 - planet-wgs-switch/CVE-2025-46275
 
 ## planex-csw50hd-detect-mock
