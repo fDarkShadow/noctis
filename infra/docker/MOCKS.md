@@ -2268,6 +2268,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - centreon/CVE-2015-1560
 
 ## centrestack-mock
+- centrestack/CVE-2025-11371
 - centrestack/CVE-2025-14611
 - centrestack/CVE-2025-30406
 - centrestack/CVE-2026-54363
@@ -25509,6 +25510,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-miniorange-oauth-client/CVE-2025-9485
 - wordpress-orion-sms-otp-verification/CVE-2025-9967
 - wordpress-post-by-email/CVE-2025-9762
+
+## wp-lot2145-mock
+- popup-builder-block/CVE-2025-10862
+- wordpress-external-login/CVE-2025-11177
+- wordpress-outdoor/CVE-2025-10743
+- wordpress-pgs-core/CVE-2025-0853
 
 ## wp-lot226-mock
 - wordpress-acf-extended/CVE-2026-110305
