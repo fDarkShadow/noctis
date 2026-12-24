@@ -456,6 +456,7 @@ group "default" {
     "bisheng-mock",
     "bisonftp-mock",
     "bitdefender-mock",
+    "bitnami-pgpool-mock",
     "bitnami-secrets-mock",
     "bitweaver-5086-mock",
     "bitweaver-5192-mock",
@@ -2589,6 +2590,7 @@ group "default" {
     "lot2060-2025-mock",
     "lot2104-2025-mock",
     "lot2114-2025-mock",
+    "lot2146-wp-sqli-mock",
     "lot2162-likes-scriptcase-wivia-mock",
     "lot234-2026-mock",
     "lot244-2026-mock",
@@ -4063,6 +4065,7 @@ group "default" {
     "rips-scanner-mock",
     "risearch-mock",
     "risesoft-filemanager-mock",
+    "risk-value-mock",
     "ritsblog-login-sqli-mock",
     "riverbed-steelcentral-mock",
     "rlogin-detect-mock",
@@ -4943,6 +4946,7 @@ group "default" {
     "vigorconnect-mock",
     "vikappointments-guest-mock",
     "vikunja-mock",
+    "viralad-mock",
     "viralator-mock",
     "virtualizor-mock",
     "visa-acceptance-mock",
@@ -5391,6 +5395,7 @@ group "default" {
     "wordpress-lot186-2026-mock",
     "wordpress-lot207-mock",
     "wordpress-lot2089-mock",
+    "wordpress-lot2149-mock",
     "wordpress-lot229-2026-mock",
     "wordpress-lot342-2026-mock",
     "wordpress-lot368-mock",
@@ -5766,6 +5771,7 @@ group "default" {
     "wpdirectorykit-idfield-mock",
     "wpdm-61948-mock",
     "wpforo-49767-mock",
+    "wpma-coupons-mock",
     "wpn-xm-xss-mock",
     "wppa-6379-mock",
     "wpquiz-mock",
@@ -10047,6 +10053,15 @@ target "bitdefender-mock" {
   context    = "../docker/bitdefender-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/bitdefender-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "bitnami-pgpool-mock" {
+  name       = "bitnami-pgpool-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/bitnami-pgpool-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/bitnami-pgpool-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -29120,6 +29135,15 @@ target "lot2114-2025-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "lot2146-wp-sqli-mock" {
+  name       = "lot2146-wp-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lot2146-wp-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lot2146-wp-sqli-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "lot2162-likes-scriptcase-wivia-mock" {
   name       = "lot2162-likes-scriptcase-wivia-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -42294,6 +42318,15 @@ target "risesoft-filemanager-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "risk-value-mock" {
+  name       = "risk-value-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/risk-value-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/risk-value-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "ritsblog-login-sqli-mock" {
   name       = "ritsblog-login-sqli-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -50160,6 +50193,15 @@ target "vikunja-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "viralad-mock" {
+  name       = "viralad-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/viralad-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/viralad-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "viralator-mock" {
   name       = "viralator-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -54182,6 +54224,15 @@ target "wordpress-lot2089-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-lot2149-mock" {
+  name       = "wordpress-lot2149-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-lot2149-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-lot2149-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-lot229-2026-mock" {
   name       = "wordpress-lot229-2026-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -57554,6 +57605,15 @@ target "wpforo-49767-mock" {
   context    = "../docker/wpforo-49767-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wpforo-49767-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wpma-coupons-mock" {
+  name       = "wpma-coupons-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wpma-coupons-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wpma-coupons-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
