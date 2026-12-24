@@ -20349,6 +20349,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## siemens-ip-camera-mock
 - siemens-ip-camera/CVE-2016-9155
 
+## siemens-ozw-mock
+- siemens-ozw/CVE-2025-26390
+
 ## siemens-s7-cotp-detect-mock
 - siemens-simatic/siemens-simatic-s7-cotp-detect
 
