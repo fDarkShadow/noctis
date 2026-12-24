@@ -19096,6 +19096,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## panasonic-camera-mock
 - panasonic-ip-camera/panasonic-ip-camera-default-credentials
 
+## panda-rosalinda-themes-mock
+- wordpress-kicker-theme/CVE-2025-60061
+- wordpress-panda-theme/CVE-2025-60050
+- wordpress-pubzinne-theme/CVE-2025-60060
+- wordpress-rosalinda-theme/CVE-2025-60063
+- wordpress-smartseo-theme/CVE-2025-60059
+
 ## pandora-fms-mock
 - pandora-fms/CVE-2010-4278
 

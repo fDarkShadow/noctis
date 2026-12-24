@@ -3587,6 +3587,7 @@ group "default" {
     "palmr-mock",
     "paltalk-admin-bot-mock",
     "panasonic-camera-mock",
+    "panda-rosalinda-themes-mock",
     "pandora-fms-mock",
     "pandora-fms-search-xss-mock",
     "pandora-itsm-mock",
@@ -38299,6 +38300,15 @@ target "panasonic-camera-mock" {
   context    = "../docker/panasonic-camera-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/panasonic-camera-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "panda-rosalinda-themes-mock" {
+  name       = "panda-rosalinda-themes-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/panda-rosalinda-themes-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/panda-rosalinda-themes-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
