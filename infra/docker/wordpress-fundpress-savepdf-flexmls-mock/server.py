@@ -24,6 +24,8 @@ README, TITLE, OLD, NEW = PRODUCTS[PRODUCT]
 def readme():
     version = OLD if VULN else NEW
     title = "Another Plugin" if VARIANT == "other" else TITLE
+    if VARIANT == "entity":
+        title = "FlexMLS&reg; IDX Plugin"
     # Save as PDF of that period ships "Stable tag: trunk", so only the changelog gives its version.
     tag = "trunk" if PRODUCT == "savepdf" else version
     return f"=== {title} ===\nStable tag: {tag}\n\n== Changelog ==\n\n= {version} =\n* Release.\n"
@@ -60,6 +62,8 @@ class Handler(BaseHTTPRequestHandler):
         if path == "/wp-content/plugins/" + README:
             return self._send(200, readme(), "text/plain")
         if path == "/":
+            if VARIANT == "redirect" and not self.headers.get("Cookie", "").startswith("thimpress_donate_cart=O%3A8%3A"):
+                return self._send(301, "")
             cookie = self.headers.get("Cookie", "")
             if PRODUCT == "fundpress" and cookie.startswith("thimpress_donate_cart="):
                 return self._value(unquote(cookie.split("=", 1)[1]), "<html>home</html>")
