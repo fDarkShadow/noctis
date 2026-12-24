@@ -1,9 +1,9 @@
 {
-  "wordpress-edge-cpt/CVE-2025-49889.yaml": "3dba3a11d8bec5a77187ed0576c69146bfd41987cd024a1240c6a17077d29952",
+  "wordpress-edge-cpt/CVE-2025-49889.yaml": "8e49bf7529ffe78b82bde337f372f665123e2d920425d43f8f3f170763b5daae",
   "wordpress-glamchic-theme/CVE-2025-49941.yaml": "99f6259659cc79622b4bc4935bf80a030225db88255e9a467239b226fc50bd41",
   "wordpress-nuss-theme/CVE-2025-49894.yaml": "b45d3872a629f591d0b5e21a229e744ff6b3c259b3d0cc6028237efd1bc87e5e",
-  "wordpress-uxper-booking/CVE-2025-49892.yaml": "9dea16738d72a6a7badc08ad0e5ce97431bfa5daebfbdc354ced7396dc020ccb",
-  "wordpress-zikzag-core/CVE-2025-49886.yaml": "da642858d959b2a30d1ea2afe60b2532e3b901e22510f0139ba4c298ef7b1a8a",
+  "wordpress-uxper-booking/CVE-2025-49892.yaml": "b3dc2e3da9b9392597a92056b0d9e385bab2922751cd66e97d40a525b13f3068",
+  "wordpress-zikzag-core/CVE-2025-49886.yaml": "b0ecced1454de26e4f7bd0532f3ab2333db1a254590100410b799a84fef0ecec",
   "1024cms/1024cms-force-download-lfi.yaml": "4065529c6dce8cac77817c8bd8bade1f0fa792d3f9b0d4a2e245b6da1640b707",
   "11in1/CVE-2012-0996.yaml": "9b968f770d7df1cf162d10eb5ebb91cb6a155987175d614041461b7ea86f77c9",
   "12planet-chat/CVE-2004-0678.yaml": "4f62f6f94804f47f0c27e6ca986aa8ee8c8e493bbc45a075601590d85e54fe86",

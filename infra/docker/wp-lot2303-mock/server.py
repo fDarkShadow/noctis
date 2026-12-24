@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""WordPress LFI version tests, lot 2303. MOCK_MODE: <vuln|patched|other|assets|libs>-<slug>"""
+"""WordPress LFI version tests, lot 2303. MOCK_MODE: <vuln|patched|other|assets|assetsfixed|libs|stale>-<slug>"""
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from mocklib import serve
@@ -43,12 +43,13 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(200, "/*\nTheme Name: %s\nAuthor: %s\nVersion: %s\n*/\n" % (name, author, version), "text/css")
 
         name, old, new = PLUGINS[SLUG]
-        version = new if MODE == "patched" else old
+        version = new if MODE in ("patched", "assetsfixed", "stale") else old
         base = "/wp-content/plugins/%s/" % SLUG
-        if path == base + "readme.txt" and MODE not in ("assets", "libs"):
+        if path == base + "readme.txt" and MODE not in ("assets", "assetsfixed", "libs"):
             if MODE == "other":  # same directory, another product
                 return self._send(200, "=== Other Gallery ===\nStable tag: 1.0\n")
-            return self._send(200, "=== %s ===\nStable tag: %s\n" % (name, version))
+            # "stale": the release updated its assets but not the readme tag.
+            return self._send(200, "=== %s ===\nStable tag: %s\n" % (name, "1.0.1" if MODE == "stale" else version))
         if path == "/":
             html = '<meta name="generator" content="WordPress 6.8.2" />\n'
             html += '<script src="/wp-includes/js/jquery/jquery.min.js?ver=3.7.1"></script>\n'
