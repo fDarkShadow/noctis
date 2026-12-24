@@ -5200,6 +5200,7 @@ group "default" {
     "wordpress-asset-manager-52326-mock",
     "wordpress-author-enum-mock",
     "wordpress-avada-2340-mock",
+    "wordpress-b-blocks-8059-mock",
     "wordpress-bbs-20072-mock",
     "wordpress-bccf-20068-mock",
     "wordpress-bit-form-mock",
@@ -52337,6 +52338,15 @@ target "wordpress-avada-2340-mock" {
   context    = "../docker/wordpress-avada-2340-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-avada-2340-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-b-blocks-8059-mock" {
+  name       = "wordpress-b-blocks-8059-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-b-blocks-8059-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-b-blocks-8059-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
