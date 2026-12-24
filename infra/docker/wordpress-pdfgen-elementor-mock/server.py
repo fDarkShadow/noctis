@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """WordPress with PDF Generator Addon for Elementor (CVE-2025-24569).
 
-PDFGEN_MODE: vuln (1.7.5, reads rtw_pdf_file as sent), patched (2.0.1, file name flattened),
-catchall (returns a passwd file to every request, readme of a fixed release)."""
+PDFGEN_MODE: vuln (1.7.5, reads rtw_pdf_file as sent), patched (2.0.1, serves no outside file),
+readme (1.7.5 announced, no file comes back), catchall (returns a passwd file to every request, readme of a fixed release)."""
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from urllib.parse import parse_qs, urlsplit
@@ -31,7 +31,7 @@ class Handler(BaseHTTPRequestHandler):
         query = parse_qs(url.query)
         name = query.get("rtw_pdf_file", [""])[0]
         if url.path == "/wp-content/plugins/pdf-generator-addon-for-elementor-page-builder/README.txt":
-            self._send(200, README % ("1.7.5" if MODE == "vuln" else "2.0.1"))
+            self._send(200, README % ("1.7.5" if MODE in ("vuln", "readme") else "2.0.1"))
         elif MODE == "catchall":
             self._send(200, PASSWD)
         elif MODE == "vuln" and "rtw_generate_pdf" in query and name.startswith("../") and name.endswith("/etc/passwd"):
