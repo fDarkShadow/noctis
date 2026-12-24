@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""WordPress with Case Theme User. CTU_MODE: vuln (1.0.3) | asset (version on assets only) | noversion | mixed (1.0.4 with a 1.0.0 library) | patched (1.0.4) | other"""
+"""WordPress with Case Theme User. CTU_MODE: vuln (1.0.3) | asset (version on assets only) | noversion | mixed (1.0.4 with a 1.0.0 library) | libs (only bundled libraries) | patched (1.0.4) | other"""
 import json
 import os
 import re
@@ -40,6 +40,8 @@ class Handler(BaseHTTPRequestHandler):
             asset = "" if MODE == "other" else '<script src="/wp-content/plugins/case-theme-user/assets/js/main.js?ver=%s"></script>' % ver
             if MODE == "mixed":
                 asset = '<script src="/wp-content/plugins/case-theme-user/assets/libs/popup.min.js?ver=1.0.0"></script>' + asset.replace("ver=1.0.3", "ver=1.0.4")
+            if MODE == "libs":
+                asset = '<script src="/wp-content/plugins/case-theme-user/assets/libs/popup.min.js?ver=1.0.0"></script><script src="/wp-content/plugins/case-theme-user/assets/js/swiper.min.js?ver=1.0.1"></script>'
             return self._send(200, "<html><head><title>Shop</title>%s</head></html>" % asset)
         self._send(404, "Not found")
 
