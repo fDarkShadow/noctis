@@ -15144,6 +15144,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## lucent-vitalsuite-mock
 - lucent-vitalsuite/CVE-2002-0236
 
+## lunna-catamaran-theme-mock
+- wordpress-basil-theme/CVE-2025-58940
+- wordpress-catamaran-theme/CVE-2025-58936
+- wordpress-fabric-theme/CVE-2025-58941
+- wordpress-lunna-theme/CVE-2025-58935
+- wordpress-tacticool-theme/CVE-2025-58937
+
 ## lupsonline-link-netwerk-15285-mock
 - wordpress-lupsonline-link-netwerk/CVE-2025-15285
 
@@ -25581,13 +25588,6 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-katerio-theme/CVE-2025-52810
 - wordpress-national-weather-service-alerts/CVE-2025-52809
 - wordpress-ova-brw/CVE-2025-52814
-
-## wordpress-lot2324-theme-mock
-- wordpress-basil-theme/CVE-2025-58940
-- wordpress-catamaran-theme/CVE-2025-58936
-- wordpress-fabric-theme/CVE-2025-58941
-- wordpress-lunna-theme/CVE-2025-58935
-- wordpress-tacticool-theme/CVE-2025-58937
 
 ## wordpress-lot342-2026-mock
 - wordpress-backup-backup/CVE-2026-39480

@@ -2700,6 +2700,7 @@ group "default" {
     "lucee-http-detect-mock",
     "lucee-mock",
     "lucent-vitalsuite-mock",
+    "lunna-catamaran-theme-mock",
     "lupsonline-link-netwerk-15285-mock",
     "lutron-detect-mock",
     "lutron-quantum-7276-mock",
@@ -5551,7 +5552,6 @@ group "default" {
     "wordpress-lot229-2026-mock",
     "wordpress-lot2300-theme-mock",
     "wordpress-lot2306-mock",
-    "wordpress-lot2324-theme-mock",
     "wordpress-lot342-2026-mock",
     "wordpress-lot368-mock",
     "wordpress-lot393-mock",
@@ -30347,6 +30347,15 @@ target "lucent-vitalsuite-mock" {
   context    = "../docker/lucent-vitalsuite-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/lucent-vitalsuite-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "lunna-catamaran-theme-mock" {
+  name       = "lunna-catamaran-theme-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lunna-catamaran-theme-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lunna-catamaran-theme-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -55850,15 +55859,6 @@ target "wordpress-lot2306-mock" {
   context    = "../docker/wordpress-lot2306-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-lot2306-mock:${variant}"]
-  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
-}
-
-target "wordpress-lot2324-theme-mock" {
-  name       = "wordpress-lot2324-theme-mock-${variant}"
-  matrix     = { variant = ["vuln", "patched"] }
-  context    = "../docker/wordpress-lot2324-theme-mock"
-  dockerfile = "Dockerfile.${variant}"
-  tags       = ["noctis/wordpress-lot2324-theme-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
