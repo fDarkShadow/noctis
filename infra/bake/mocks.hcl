@@ -1007,6 +1007,7 @@ group "default" {
     "dell-omnm-detection-mock",
     "dell-omsa-6272-mock",
     "dell-powerprotect-detect-mock",
+    "dell-unity-mock",
     "delta-dvp12se-mock",
     "delta-ups-daemon-exposed-mock",
     "deluxebb-mock",
@@ -2021,6 +2022,7 @@ group "default" {
     "iq-invision-oidtable-mock",
     "irc-server-detect-mock",
     "irc-starttls-detect-mock",
+    "iroad-dashcam-mock",
     "irokez-cms-mock",
     "isc-bind-3143-mock",
     "iscripts-autohoster-mock",
@@ -4117,6 +4119,7 @@ group "default" {
     "siemens-gigaset-sx762-detect-mock",
     "siemens-gigaset-sx762-mock",
     "siemens-ip-camera-mock",
+    "siemens-ozw-mock",
     "siemens-s7-cotp-detect-mock",
     "siemens-scalance-login-mock",
     "siemens-scalance-mock",
@@ -4962,6 +4965,7 @@ group "default" {
     "weddingshare-mock",
     "wedgeos-management-console-detect-mock",
     "wedgeos-ssgimages-mock",
+    "wegia-control-mock",
     "wegia-login-mock",
     "weidmueller-router-mock",
     "wekan-mock",
@@ -5172,6 +5176,7 @@ group "default" {
     "wordpress-hippoo-mock",
     "wordpress-iframe-admin-pages-mock",
     "wordpress-image-export-download-traversal-mock",
+    "wordpress-imithemes-listing-mock",
     "wordpress-inline-gallery-browser-do-xss-mock",
     "wordpress-insert-php-mock",
     "wordpress-ipaymu-mock",
@@ -5244,6 +5249,7 @@ group "default" {
     "wordpress-rapisafe-recaptcha-mock",
     "wordpress-rb-agency-mock",
     "wordpress-readabler-dinatur-mock",
+    "wordpress-realteo-mock",
     "wordpress-register-plus-4402-mock",
     "wordpress-register-plus-redux-path-disclosure-mock",
     "wordpress-registrationmagic-mock",
@@ -5295,6 +5301,7 @@ group "default" {
     "wordpress-wp-job-portal-mock",
     "wordpress-wp-js-external-link-info-mock",
     "wordpress-wp-members-mock",
+    "wordpress-wp-realestate-mock",
     "wordpress-wp-rest-cache-mock",
     "wordpress-wpc-product-options-mock",
     "wordpress-wpformify-mock",
@@ -14749,6 +14756,15 @@ target "dell-powerprotect-detect-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "dell-unity-mock" {
+  name       = "dell-unity-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dell-unity-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dell-unity-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "delta-dvp12se-mock" {
   name       = "delta-dvp12se-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -23808,6 +23824,15 @@ target "irc-starttls-detect-mock" {
   context    = "../docker/irc-starttls-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/irc-starttls-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "iroad-dashcam-mock" {
+  name       = "iroad-dashcam-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/iroad-dashcam-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/iroad-dashcam-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -42531,6 +42556,15 @@ target "siemens-ip-camera-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "siemens-ozw-mock" {
+  name       = "siemens-ozw-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/siemens-ozw-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/siemens-ozw-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "siemens-s7-cotp-detect-mock" {
   name       = "siemens-s7-cotp-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -50092,6 +50126,15 @@ target "wedgeos-ssgimages-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wegia-control-mock" {
+  name       = "wegia-control-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wegia-control-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wegia-control-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wegia-login-mock" {
   name       = "wegia-login-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -51980,6 +52023,15 @@ target "wordpress-image-export-download-traversal-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-imithemes-listing-mock" {
+  name       = "wordpress-imithemes-listing-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-imithemes-listing-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-imithemes-listing-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-inline-gallery-browser-do-xss-mock" {
   name       = "wordpress-inline-gallery-browser-do-xss-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -52628,6 +52680,15 @@ target "wordpress-readabler-dinatur-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-realteo-mock" {
+  name       = "wordpress-realteo-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-realteo-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-realteo-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-register-plus-4402-mock" {
   name       = "wordpress-register-plus-4402-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -53084,6 +53145,15 @@ target "wordpress-wp-members-mock" {
   context    = "../docker/wordpress-wp-members-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-wp-members-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-wp-realestate-mock" {
+  name       = "wordpress-wp-realestate-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-wp-realestate-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-wp-realestate-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
