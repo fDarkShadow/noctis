@@ -997,6 +997,7 @@ group "default" {
     "db-gpt-73034-mock",
     "db-mozart-files-mock",
     "db-mozart-mock",
+    "db-mozart-tdf-mock",
     "db2-monitoring-console-mock",
     "db4web-mock",
     "db4web-relay-mock",
@@ -2881,6 +2882,7 @@ group "default" {
     "moosocial-store-mock",
     "moosocial-tags-view-xss-mock",
     "motion-webcontrol-xss-mock",
+    "movabletype-login-mock",
     "movabletype-mock",
     "movabletype-wizard-mock",
     "moveit-mock",
@@ -4153,6 +4155,7 @@ group "default" {
     "servicenow-ssti-mock",
     "serviio-config-api-mock",
     "serviio-mock",
+    "serviio-stream-mock",
     "servision-mock",
     "servletexec-mock",
     "servor-mock",
@@ -4264,6 +4267,7 @@ group "default" {
     "slp-udp-detect-mock",
     "smallftpd-mock",
     "smanga-mock",
+    "smart-gateways-meter-mock",
     "smart-php-poll-auth-bypass-mock",
     "smartermail-24423-mock",
     "smartermail-52691-mock",
@@ -14777,6 +14781,15 @@ target "db-mozart-mock" {
   context    = "../docker/db-mozart-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/db-mozart-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "db-mozart-tdf-mock" {
+  name       = "db-mozart-tdf-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/db-mozart-tdf-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/db-mozart-tdf-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -31622,6 +31635,15 @@ target "motion-webcontrol-xss-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "movabletype-login-mock" {
+  name       = "movabletype-login-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/movabletype-login-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/movabletype-login-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "movabletype-mock" {
   name       = "movabletype-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -42976,6 +42998,15 @@ target "serviio-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "serviio-stream-mock" {
+  name       = "serviio-stream-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/serviio-stream-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/serviio-stream-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "servision-mock" {
   name       = "servision-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -43963,6 +43994,15 @@ target "smanga-mock" {
   context    = "../docker/smanga-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/smanga-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "smart-gateways-meter-mock" {
+  name       = "smart-gateways-meter-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/smart-gateways-meter-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/smart-gateways-meter-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

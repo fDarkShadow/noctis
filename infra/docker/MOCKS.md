@@ -3667,6 +3667,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## db-mozart-mock
 - mozart-dds-next/CVE-2025-63228
 
+## db-mozart-tdf-mock
+- mozart-dds-next/CVE-2025-66250
+- mozart-dds-next/CVE-2025-66253
+- mozart-dds-next/CVE-2025-66255
+- mozart-dds-next/CVE-2025-66256
+- mozart-dds-next/CVE-2025-66261
+
 ## db2-monitoring-console-mock
 - db2-monitoring-console/CVE-2008-7130
 
@@ -15388,6 +15395,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## motion-webcontrol-xss-mock
 - motion/motion-webcontrol-config-set-xss
 
+## movabletype-login-mock
+- movabletype/CVE-2026-139968
+- movabletype/CVE-2026-154040
+
 ## movabletype-mock
 - movabletype/CVE-2013-0209
 - movabletype/CVE-2021-20837
@@ -20539,6 +20550,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## serviio-mock
 - serviio/CVE-2017-20220
 
+## serviio-stream-mock
+- serviio/CVE-2025-34101
+
 ## servision-mock
 - servision/CVE-2015-0930
 
@@ -20962,6 +20976,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## smanga-mock
 - smanga/CVE-2025-70831
 - smanga/CVE-2025-70833
+
+## smart-gateways-meter-mock
+- smart-gateways-meter/CVE-2026-158779
 
 ## smart-php-poll-auth-bypass-mock
 - smart-php-poll/smart-php-poll-auth-bypass
