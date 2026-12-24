@@ -25332,6 +25332,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-printxtore-theme/CVE-2025-28946
 - wordpress-valen-theme/CVE-2025-28945
 
+## wordpress-lot2289-mock
+- wordpress-arlo-theme/CVE-2025-39475
+- wordpress-ivy-school-theme/CVE-2025-39470
+- wordpress-modal-survey/CVE-2025-39468
+- wordpress-seofy-core/CVE-2025-39473
+- wordpress-whmpress/CVE-2025-39491
+
 ## wordpress-lot229-2026-mock
 - wordpress-buddypress-xprofile-image-field/CVE-2026-120518
 - wordpress-easy-digital-downloads/CVE-2026-120538
