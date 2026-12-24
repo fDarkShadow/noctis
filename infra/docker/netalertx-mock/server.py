@@ -4,7 +4,7 @@
 NAX_MODE:
   vuln     /index.php runs cleanLog without a session
   patched  /index.php only shows the login page
-  open     password protection disabled: util.php answers directly (nothing to bypass)
+  open     password protection disabled: /index.php redirects to devices.php (nothing to bypass)
   echo     the login page only echoes the posted body (not a finding)
 """
 import os
@@ -42,13 +42,11 @@ class Handler(BaseHTTPRequestHandler):
         msg = ""
         if form.get("function", [""])[0] == "cleanLog":
             msg = "File <code>%s</code> is not allowed to be purged." % name
-        if path == "/php/server/util.php":
-            if MODE == "open":
-                return self._send(200, msg)
-            return self._send(302, "", headers={"Location": "/index.php"})
         if path != "/index.php":
             return self._send(404, "Not Found")
-        if MODE in ("vuln", "open"):
+        if MODE == "open":
+            return self._send(302, msg + self.PAGE, headers={"Location": "devices.php"})
+        if MODE == "vuln":
             return self._send(200, msg + self.PAGE)
         if MODE == "echo":
             return self._send(200, self.PAGE + raw)
