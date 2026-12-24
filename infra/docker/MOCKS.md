@@ -10904,6 +10904,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-forminator/CVE-2024-1794
 - wordpress-forminator/CVE-2024-29777
 - wordpress-forminator/CVE-2024-3053
+- wordpress-forminator/CVE-2025-6463
 - wordpress-forminator/CVE-2025-6464
 - wordpress-forminator/CVE-2026-15748
 - wordpress-forminator/CVE-2026-5192

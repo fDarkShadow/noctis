@@ -1213,6 +1213,7 @@ group "default" {
     "dongsheng-logistics-mock",
     "dorg-detect-mock",
     "dorg-results-mock",
+    "dormakaba-access-manager-mock",
     "dotclear-3781-mock",
     "dotclear-mock",
     "dotcms-3484-mock",
@@ -2318,6 +2319,7 @@ group "default" {
     "jrun-mock",
     "js-support-ticket-sqli-mock",
     "jserv-jsp-xss-mock",
+    "jsherp-authbypass-mock",
     "jshop-2084-mock",
     "jtl-shop-mock",
     "juggle-mock",
@@ -5870,6 +5872,7 @@ group "default" {
     "zimbra-9670-mock",
     "zimbra-admin-console-detect-mock",
     "zimbra-mock",
+    "zimbra-restfilter-mock",
     "zipcode-protect-mock",
     "ziproxy-2350-mock",
     "ziproxy-mock",
@@ -16749,6 +16752,15 @@ target "dorg-results-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "dormakaba-access-manager-mock" {
+  name       = "dormakaba-access-manager-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dormakaba-access-manager-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dormakaba-access-manager-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "dotclear-3781-mock" {
   name       = "dotclear-3781-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -26625,6 +26637,15 @@ target "jserv-jsp-xss-mock" {
   context    = "../docker/jserv-jsp-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/jserv-jsp-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "jsherp-authbypass-mock" {
+  name       = "jsherp-authbypass-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/jsherp-authbypass-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/jsherp-authbypass-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -58406,6 +58427,15 @@ target "zimbra-mock" {
   context    = "../docker/zimbra-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/zimbra-mock:${variant}"]
+}
+
+target "zimbra-restfilter-mock" {
+  name       = "zimbra-restfilter-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/zimbra-restfilter-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/zimbra-restfilter-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "zipcode-protect-mock" {
