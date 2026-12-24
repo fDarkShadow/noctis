@@ -10,7 +10,7 @@ from urllib.parse import parse_qs, urlsplit
 
 from mocklib import serve
 
-# vuln: 2.1.0, default signing key. keyed: the site has its own key. ignore: 1.4.x, the token is not read.
+# vuln: 2.1.0, default signing key. keyed: the site has its own key. ignore: 1.4.2 to 1.4.4, the token is not read.
 # patched: 3.0.2. other: another plugin that answers success to any token.
 MODE = os.environ.get("BEYONDCART_MODE", "patched")
 VERSIONS = {"vuln": "2.1.0", "keyed": "2.1.0", "ignore": "1.4.2", "patched": "3.0.2", "other": "2.1.0"}
@@ -41,7 +41,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         url = urlsplit(self.path)
         base = os.environ.get("BEYONDCART_BASE", "")
-        if url.path == base + "/wp-content/plugins/beyondcart/readme.txt":
+        if url.path == base + "/wp-content/plugins/beyondcart/readme.txt" and not os.environ.get("BEYONDCART_NOREADME"):
             name = "Some Other Plugin" if MODE == "other" else "BeyondCart Connector"
             ver = os.environ.get("BEYONDCART_VERSION") or VERSIONS.get(MODE, "3.0.2")
             return self._send(200, "=== %s ===\nContributors: beyondcart\nStable tag: %s\n" % (name, ver))
