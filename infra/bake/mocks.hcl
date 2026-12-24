@@ -738,6 +738,7 @@ group "default" {
     "clipshare-ugroup-sqli-mock",
     "cloakbrowser-mock",
     "clockify-lite-mock",
+    "cloudclassroom-cve-2025-26198-mock",
     "cloudcmd-mock",
     "cloudera-manager-config-mock",
     "cloudflare-trace-mock",
@@ -12365,6 +12366,15 @@ target "clockify-lite-mock" {
   context    = "../docker/clockify-lite-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/clockify-lite-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cloudclassroom-cve-2025-26198-mock" {
+  name       = "cloudclassroom-cve-2025-26198-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cloudclassroom-cve-2025-26198-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cloudclassroom-cve-2025-26198-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

@@ -6267,6 +6267,8 @@
   "CVE-2025-24865": {"primary":[9.8],"secondary":[10.0]},
   "CVE-2025-24893": {"primary":[9.8],"secondary":[9.8]},
   "CVE-2025-24963": {"primary":[7.5],"secondary":[5.9]},
+  "CVE-2025-25270": {"primary":[],"secondary":[9.8]},
+  "CVE-2025-26198": {"primary":[],"secondary":[9.8]},
   "CVE-2025-25257": {"primary":[9.8],"secondary":[9.8]},
   "CVE-2025-26167": {"primary":[],"secondary":[7.5]},
   "CVE-2025-26399": {"primary":[9.8],"secondary":[9.8]},
