@@ -349,6 +349,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - agora-project/CVE-2026-63146
 - agora-project/CVE-2026-63163
 
+## ai-engine-mcp-mock
+- wordpress-ai-engine/CVE-2025-11749
+
 ## ai-goofish-monitor-mock
 - ai-goofish-monitor/CVE-2026-10044
 
@@ -3453,6 +3456,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cups-mock
 - cups/cups-webui-xss
 
+## current-students-mock
+- current-students/CVE-2025-50870
+
 ## customer-support-system-mock
 - sourcecodester-customer-support-system/CVE-2025-70141
 
@@ -5274,6 +5280,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## exponent-cms-9284-mock
 - exponent-cms/CVE-2016-9284
 
+## export-wp-cookie-mock
+- export-wp-page-to-static-html/CVE-2025-11693
+
 ## exposed-paths-mock
 - general/exposed-paths
 
@@ -6776,6 +6785,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## horos-web-portal-traversal-mock
 - horos/horos-web-portal-directory-traversal
+
+## hospital-finaluser-jobbank-mock
+- wordpress-final-user/CVE-2025-69187
+- wordpress-fitness-trainer/CVE-2025-69188
+- wordpress-hospital-doctor-directory/CVE-2025-69186
+- wordpress-jobbank/CVE-2025-69189
+- wordpress-listihub-theme/CVE-2025-69190
 
 ## hosting-controller-mock
 - hosting-controller/CVE-2002-0466
@@ -13339,6 +13355,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## intelbras-rf301k-mock
 - intelbras/CVE-2020-36963
+
+## intelbras-rx-mock
+- intelbras-rx/CVE-2025-26062
 
 ## intelbras-wrn-detect-mock
 - intelbras/intelbras-wrn-detect
