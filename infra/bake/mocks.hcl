@@ -4064,6 +4064,7 @@ group "default" {
     "rips-scanner-mock",
     "risearch-mock",
     "risesoft-filemanager-mock",
+    "risk-value-mock",
     "ritsblog-login-sqli-mock",
     "riverbed-steelcentral-mock",
     "rlogin-detect-mock",
@@ -42304,6 +42305,15 @@ target "risesoft-filemanager-mock" {
   context    = "../docker/risesoft-filemanager-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/risesoft-filemanager-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "risk-value-mock" {
+  name       = "risk-value-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/risk-value-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/risk-value-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

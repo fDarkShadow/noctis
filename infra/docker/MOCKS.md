@@ -20312,6 +20312,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - risesoft-digital-infrastructure/CVE-2026-110115
 - risesoft-digital-infrastructure/CVE-2026-110116
 
+## risk-value-mock
+- risk-value/CVE-2025-26137
+
 ## ritsblog-login-sqli-mock
 - ritsblog/ritsblog-login-sqli
 
