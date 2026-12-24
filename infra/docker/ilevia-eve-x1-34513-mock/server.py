@@ -23,14 +23,6 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
-    def do_GET(self):
-        if self.path == "/login/login.php" and MODE != "other":
-            self._send(200, "<html><head><title>EVE Manager</title></head><body>Ilevia</body></html>")
-        elif MODE == "other":
-            self._send(200, "<html><body>Welcome</body></html>")
-        else:
-            self._send(404, "Not found")
-
     def do_POST(self):
         body = self.rfile.read(int(self.headers.get("Content-Length") or 0)).decode("latin-1")
         if self.path != "/ajax/php/mbus_build_from_csv.php":
@@ -41,7 +33,7 @@ class Handler(BaseHTTPRequestHandler):
             time.sleep(9)
         elif MODE in ("vuln", "other") and found:
             time.sleep(min(int(found.group(1)), 10))
-        self._send(200, '{"err":0,"msg":""}', "application/json")
+        self._send(200, "<html>Welcome</html>" if MODE == "other" else '{"err":0,"msg":""}', "application/json")
 
 
 if __name__ == "__main__":
