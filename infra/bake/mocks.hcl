@@ -947,6 +947,7 @@ group "default" {
     "dasan-gpon-ont-detect-mock",
     "dasblog-mock",
     "dashboard-builder-14615-mock",
+    "data-center-audit-mock",
     "databasus-mock",
     "databuff-mock",
     "datacycle-32820-mock",
@@ -2890,6 +2891,7 @@ group "default" {
     "neobill-install-lfi-mock",
     "nessus-mock",
     "nessusd-detect-mock",
+    "net-billetterie-mock",
     "net2ftp-errormessage-xss-mock",
     "net2ftp-mock",
     "netapp-ontap-detect-mock",
@@ -4005,12 +4007,14 @@ group "default" {
     "serimux-console-switch-mock",
     "serimux-syslog-xss-mock",
     "serva32-traversal-mock",
+    "servedir-mock",
     "serverzilla-mock",
     "servicenow-0542-mock",
     "servicenow-13016-mock",
     "servicenow-fileread-mock",
     "servicenow-kb3152242-mock",
     "servicenow-ssti-mock",
+    "serviio-mock",
     "servision-mock",
     "servletexec-mock",
     "servor-mock",
@@ -14104,6 +14108,15 @@ target "dashboard-builder-14615-mock" {
   context    = "../docker/dashboard-builder-14615-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dashboard-builder-14615-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "data-center-audit-mock" {
+  name       = "data-center-audit-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/data-center-audit-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/data-center-audit-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -31469,6 +31482,15 @@ target "nessusd-detect-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "net-billetterie-mock" {
+  name       = "net-billetterie-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/net-billetterie-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/net-billetterie-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "net2ftp-errormessage-xss-mock" {
   name       = "net2ftp-errormessage-xss-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -41424,6 +41446,15 @@ target "serva32-traversal-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "servedir-mock" {
+  name       = "servedir-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/servedir-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/servedir-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "serverzilla-mock" {
   name       = "serverzilla-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -41475,6 +41506,15 @@ target "servicenow-ssti-mock" {
   context    = "../docker/servicenow-ssti-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/servicenow-ssti-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "serviio-mock" {
+  name       = "serviio-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/serviio-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/serviio-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
