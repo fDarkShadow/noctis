@@ -14313,6 +14313,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - sysaid/CVE-2025-2775
 - sysaid/CVE-2025-2776
 
+## lot2114-2025-mock
+- avideo/CVE-2025-34434
+- database-toolset/CVE-2025-3065
+- greaterwms/CVE-2025-26201
+- jmbroadcast-jmb0150/CVE-2025-28232
+
 ## lot234-2026-mock
 - bird-lg-go/CVE-2026-63644
 - craftcms/CVE-2026-115934
