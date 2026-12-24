@@ -5,6 +5,7 @@ LOT_PRODUCT: bps | crp | tabby | allmart | uvp
 LOT_MODE:    vuln | patched | version (affected release, flaw not reachable) | other (no such plugin)
              | asset (version only in a home page asset) | stale (old readme, fixed assets)
              | catchall (tabby: every wc-ajax action is rejected)
+             | wpver (no readme, the plugin asset carries the WordPress version, no generator)
 """
 import io
 import os
@@ -54,7 +55,7 @@ def home():
         return '<html><script src="/wp-content/plugins/other/a.js?ver=1.0"></script></html>'
     tags = ""
     if PRODUCT in ASSETS:
-        ver = NEW if MODE == "stale" else VERSION
+        ver = NEW if MODE == "stale" else "6.9.1" if MODE == "wpver" else VERSION
         tags = '<script src="%s%s?ver=%s"></script>' % (BASE, ASSETS[PRODUCT], ver)
         tags += '<script src="%slib/swiper.min.js?ver=0.1"></script>' % BASE
     return "<html><head>%s</head><body>mock</body></html>" % tags
@@ -111,7 +112,7 @@ class Handler(BaseHTTPRequestHandler):
         if MODE == "other" or not url.path.startswith(BASE):
             return self._send(404, "Not found")
         name = url.path[len(BASE):]
-        if name == "readme.txt" and MODE != "asset":
+        if name == "readme.txt" and MODE not in ("asset", "wpver"):
             return self._send(200, "=== %s ===\r\nStable tag: %s\r\n" % (TITLE, VERSION), "text/plain")
         if PRODUCT == "bps" and MODE == "vuln" and name in ZIPS:
             return self._send(200, make_zip(ZIPS[name]), "application/zip")
