@@ -1959,6 +1959,7 @@ group "default" {
     "hp-smh-mock",
     "hp-van-sdn-controller-detect-mock",
     "hp-web-jetadmin-1857-mock",
+    "hpe-insight-cmu-mock",
     "hpe-moonshot-provision-manager-detect-mock",
     "hpkp-detect-mock",
     "hpkp-hsts-on-http-mock",
@@ -3156,6 +3157,7 @@ group "default" {
     "nagios-xi-login-xss-mock",
     "nagios-xi-mock",
     "nagios-xi-nagiosim-mock",
+    "nagios-xi-version-mock",
     "nakid-cms-mock",
     "nakid-kcfinder-xss-mock",
     "nakivo-mock",
@@ -4633,6 +4635,7 @@ group "default" {
     "squirrelmail-3090-mock",
     "ssh-mock",
     "ssh-terrapin-mock",
+    "st-joe-erp-mock",
     "star57-cgi-mock",
     "statd-mock",
     "status2k-mock",
@@ -23845,6 +23848,15 @@ target "hp-web-jetadmin-1857-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "hpe-insight-cmu-mock" {
+  name       = "hpe-insight-cmu-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hpe-insight-cmu-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hpe-insight-cmu-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "hpe-moonshot-provision-manager-detect-mock" {
   name       = "hpe-moonshot-provision-manager-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -34542,6 +34554,15 @@ target "nagios-xi-nagiosim-mock" {
   context    = "../docker/nagios-xi-nagiosim-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/nagios-xi-nagiosim-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "nagios-xi-version-mock" {
+  name       = "nagios-xi-version-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/nagios-xi-version-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/nagios-xi-version-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -47734,6 +47755,15 @@ target "ssh-terrapin-mock" {
   context    = "../docker/ssh-terrapin-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ssh-terrapin-mock:${variant}"]
+}
+
+target "st-joe-erp-mock" {
+  name       = "st-joe-erp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/st-joe-erp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/st-joe-erp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "star57-cgi-mock" {

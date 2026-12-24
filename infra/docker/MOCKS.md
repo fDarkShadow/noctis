@@ -6910,6 +6910,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## hp-web-jetadmin-1857-mock
 - hp-web-jetadmin/CVE-2004-1857
 
+## hpe-insight-cmu-mock
+- hpe-insight-cmu/CVE-2024-13804
+
 ## hpe-moonshot-provision-manager-detect-mock
 - hpe-moonshot/hpe-moonshot-provision-manager-detect
 
@@ -14458,6 +14461,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-anchor-smooth-scroll/CVE-2025-60072
 - wordpress-giardino-theme/CVE-2025-60067
 - wordpress-katelyn-theme/CVE-2025-60066
+- wordpress-minimog-theme/CVE-2024-13790
 - wordpress-minimog-theme/CVE-2025-60069
 - wordpress-riode-theme/CVE-2025-60071
 
@@ -15802,6 +15806,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - marmite/CVE-2026-102810
 
 ## masa-cms-mock
+- masa-cms/CVE-2024-32641
 - masa-cms/CVE-2026-40329
 - masa-cms/CVE-2026-40330
 - masa-cms/CVE-2026-40331
@@ -17860,6 +17865,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## nagios-xi-nagiosim-mock
 - nagios-xi/nagios-xi-nagiosim-service-sqli
+
+## nagios-xi-version-mock
+- nagios-xi/CVE-2024-13994
 
 ## nakid-cms-mock
 - nakid-cms/CVE-2010-2358
@@ -22654,6 +22662,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ssh-terrapin-mock
 - ssh-terrapin/CVE-2023-48795
+
+## st-joe-erp-mock
+- st-joe-erp/CVE-2024-13979
 
 ## star57-cgi-mock
 - star57/star57-cgi-command-execution

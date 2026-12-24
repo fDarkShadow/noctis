@@ -3,6 +3,7 @@
 readme.txt (CVE-2025-60072).
 
 THEME: theme slug, or anchor for the plugin. MODE: vuln (last affected version), patched (first version outside the CVE range).
+VERSION_OVERRIDE: theme version to publish instead of the table one (CVE-2024-13790).
 PREFIX: subdirectory WordPress is installed in. OTHER: another product under the same path.
 """
 import os
@@ -32,9 +33,10 @@ else:
     PATH = f"{PREFIX}/wp-content/themes/{THEME}/style.css"
     NAME, AUTHOR, AFFECTED, FIXED = THEMES[THEME]
     DOMAIN = THEME
+    VERSION = os.environ.get("VERSION_OVERRIDE") or (AFFECTED if VULN else FIXED)
     if OTHER:
         NAME, AUTHOR, DOMAIN = "Bookstore", "Someone", "bookstore"
-    BODY = f"/*\nTheme Name: {NAME}\nAuthor: {AUTHOR}\nVersion: {AFFECTED if VULN else FIXED}\nText Domain: {DOMAIN}\n*/\n"
+    BODY = f"/*\nTheme Name: {NAME}\nAuthor: {AUTHOR}\nVersion: {VERSION}\nText Domain: {DOMAIN}\n*/\n"
     CTYPE = "text/css"
 
 
