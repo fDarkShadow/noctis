@@ -3,7 +3,8 @@
 
 LOT2143_MODE: vuln, patched (fixed releases and fixed handlers), other (a site without these plugins),
 readme (vulnerable releases, nothing to probe: no login settings, no form, include errors hidden),
-echo (a catch-all that reflects the request)."""
+echo (a catch-all that reflects the request),
+oldbuilder (the emarket-design release before the "lite" form builder, translated login messages)."""
 import hashlib
 import os
 import re
@@ -13,7 +14,8 @@ from urllib.parse import parse_qs, urlsplit
 from mocklib import serve
 
 MODE = os.environ.get("LOT2143_MODE", "patched")
-VULN = MODE in ("vuln", "readme")
+VULN = MODE in ("vuln", "readme", "oldbuilder")
+PAGENUM = "emd_form_builder_pagenum" if MODE == "oldbuilder" else "emd_form_builder_lite_pagenum"
 LOGIN_NONCE = "1a2b3c4d5e"
 FORM_NONCE = "5e4d3c2b1a"
 
@@ -30,7 +32,7 @@ READMES = {
     "login-with-phone-number/readme.txt": readme(
         "WooCommerce OTP Login With Phone Number, OTP Verification", "1.8.47" if VULN else "1.8.48", "glboy"),
     "request-a-quote/readme.txt": readme(
-        "Request a Quote", "2.5.2" if VULN else "2.5.3", "emarket-design,safiye"),
+        "Request a Quote", "2.1.0" if MODE == "oldbuilder" else "2.5.2" if VULN else "2.5.3", "emarket-design,safiye"),
     "wp-helpdesk-integration/README.txt": (
         "# WordPress Helpdesk Integration\nContributors: smackcoders, smacksupport\nStable tag: 1.4\n" if VULN else None),
 }
@@ -54,7 +56,7 @@ class Handler(BaseHTTPRequestHandler):
     def _home(self):
         page = '<html><head><link rel="stylesheet" href="/wp-content/themes/x/style.css"></head><body>'
         page += '<a href="/get-a-quote/">Get a quote</a>'
-        if MODE in ("vuln", "patched"):
+        if MODE in ("vuln", "patched", "oldbuilder"):
             page += ('<script>var olwsLoginData = {"ajaxUrl":"/wp-admin/admin-ajax.php","ajaxNonce":"%s",'
                      '"pluginSettings":{"countryCode":"91"}};</script>' % LOGIN_NONCE)
         return page + "</body></html>"
@@ -76,16 +78,16 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(200, self._home())
         if url.path == "/get-a-quote/":
             form = ""
-            if MODE in ("vuln", "patched"):
+            if MODE in ("vuln", "patched", "oldbuilder"):
                 form = ('<script>var emd_form_vars = {"ajax_url":"/wp-admin/admin-ajax.php","file":{"nonce":"0000000000",'
                         '"maxSize":2000},"nonce":"%s"};\n</script>' % FORM_NONCE)
             return self._send(200, "<html><body>%s</body></html>" % form)
-        if url.path == "/wp-admin/admin-ajax.php" and query.get("action") == ["emd_form_builder_lite_pagenum"]:
+        if url.path == "/wp-admin/admin-ajax.php" and query.get("action") == [PAGENUM]:
             if MODE == "other":
                 return self._send(400, "0")
             if query.get("nonce") != [FORM_NONCE]:
                 return self._send(403, "-1")
-            if MODE != "vuln":
+            if MODE not in ("vuln", "oldbuilder"):
                 return self._send(200, "")
             if query.get("app", [""])[0].lower() == "phpinfo":
                 return self._send(500, PHPINFO)
@@ -103,8 +105,10 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(400, "0")
         phone, otp, ref = form.get("phone", ""), form.get("otp", ""), form.get("resParam[ref_id]", "")
         local = re.sub("^91", "", phone)
-        ok = MODE == "vuln" and ref == hashlib.md5(("91" + local + otp).encode()).hexdigest()
+        ok = MODE in ("vuln", "oldbuilder") and ref == hashlib.md5(("91" + local + otp).encode()).hexdigest()
         message = "User not found" if ok else "Verification code is invalid"
+        if MODE == "oldbuilder":
+            message = "Utilisateur introuvable" if ok else "Code de verification invalide"
         return self._send(200, '{"success":true,"data":{"verified":%s,"loginStatus":false,"errorMessage":"%s"}}'
                           % ("true" if ok else "false", message), "application/json")
 
