@@ -2797,6 +2797,7 @@ group "default" {
     "moxa-eds-detect-mock",
     "moxa-iologik-detect-mock",
     "moxa-mgate-detect-mock",
+    "moxa-mxros-snmp-mock",
     "moxa-mxview-detect-mock",
     "moxa-mxview-mock",
     "moxa-nport-mock",
@@ -5110,6 +5111,7 @@ group "default" {
     "wordpress-ipaymu-mock",
     "wordpress-issuu-panel-mock",
     "wordpress-iwantonebutton-xss-mock",
+    "wordpress-javo-foodbakery-mock",
     "wordpress-jsmultihotel-mock",
     "wordpress-kali-forms-mock",
     "wordpress-kuantokusta-mock",
@@ -30666,6 +30668,14 @@ target "moxa-mgate-detect-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "moxa-mxros-snmp-mock" {
+  name       = "moxa-mxros-snmp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/moxa-mxros-snmp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/moxa-mxros-snmp-mock:${variant}"]
+}
+
 target "moxa-mxview-detect-mock" {
   name       = "moxa-mxview-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -51340,6 +51350,15 @@ target "wordpress-iwantonebutton-xss-mock" {
   context    = "../docker/wordpress-iwantonebutton-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-iwantonebutton-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-javo-foodbakery-mock" {
+  name       = "wordpress-javo-foodbakery-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-javo-foodbakery-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-javo-foodbakery-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
