@@ -3940,6 +3940,7 @@ group "default" {
     "python-http-detect-mock",
     "qa-heatmap-analytics-27544-mock",
     "qcadoo-mes-mock",
+    "qconvergeconsole-driverfiles-mock",
     "qconvergeconsole-mock",
     "qconvergeconsole-traversal-mock",
     "qexo-mock",
@@ -5333,6 +5334,7 @@ group "default" {
     "wordpress-bonuspressx-xss-mock",
     "wordpress-booking-calendar-contact-form-mock",
     "wordpress-booking-system-eventslist-xss-mock",
+    "wordpress-booking-x-mock",
     "wordpress-bookit-12633-mock",
     "wordpress-bookly-96348-mock",
     "wordpress-bookly-mock",
@@ -41240,6 +41242,15 @@ target "qcadoo-mes-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "qconvergeconsole-driverfiles-mock" {
+  name       = "qconvergeconsole-driverfiles-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/qconvergeconsole-driverfiles-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/qconvergeconsole-driverfiles-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "qconvergeconsole-mock" {
   name       = "qconvergeconsole-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -53695,6 +53706,15 @@ target "wordpress-booking-system-eventslist-xss-mock" {
   context    = "../docker/wordpress-booking-system-eventslist-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-booking-system-eventslist-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-booking-x-mock" {
+  name       = "wordpress-booking-x-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-booking-x-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-booking-x-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

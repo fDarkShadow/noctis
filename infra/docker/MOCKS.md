@@ -19896,6 +19896,15 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## qcadoo-mes-mock
 - qcadoo-mes/CVE-2026-148632
 
+## qconvergeconsole-driverfiles-mock
+- qconvergeconsole/CVE-2025-6803
+- qconvergeconsole/CVE-2025-6803-zip
+- qconvergeconsole/CVE-2025-6804
+- qconvergeconsole/CVE-2025-6804-zip
+- qconvergeconsole/CVE-2025-6806
+- qconvergeconsole/CVE-2025-6806-write
+- qconvergeconsole/CVE-2025-6807
+
 ## qconvergeconsole-mock
 - qconvergeconsole/CVE-2025-6794
 - qconvergeconsole/CVE-2025-6794-write
@@ -24496,6 +24505,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-booking-system-eventslist-xss-mock
 - wordpress/wordpress-booking-system-eventslist-xss
+
+## wordpress-booking-x-mock
+- wordpress-booking-x/CVE-2025-6814
 
 ## wordpress-bookit-12633-mock
 - wordpress-bookit/CVE-2025-12633
