@@ -2,7 +2,8 @@
 """Mock for CVE-2025-7897, -8105, -62713 and -13030.
 
 LOT2186_APP: moneyprinter | soledad | kottster | mdeditor
-LOT2186_MODE: vuln | patched | catchall (200 + HTML everywhere), and for Kottster
+LOT2186_MODE: vuln | patched | catchall (200 + HTML everywhere); old (MoneyPrinterTurbo 1.2.2, no
+              task list); for Kottster
               fresh (not initialized), production and legacy (3.1 API: no getApp)
 """
 import json
@@ -17,6 +18,16 @@ MODE = os.environ.get("LOT2186_MODE", "patched")
 VULN = MODE == "vuln"
 NO_FILE = "\u672a\u83b7\u53d6\u5230\u8981\u4e0a\u4f20\u7684\u56fe\u7247"
 CONVERT = "Cannot convert object to primitive value"
+
+
+def unconvertible(body):
+    """True when neither credential can be turned into text by the JavaScript server."""
+    try:
+        data = json.loads(body)
+        return all(isinstance(data[k], dict) and "toString" in data[k] and "valueOf" in data[k]
+                   for k in ("rootUsername", "rootPassword"))
+    except (ValueError, KeyError, TypeError):
+        return False
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -34,7 +45,7 @@ class Handler(BaseHTTPRequestHandler):
     def _json(self, code, obj, compact=True):
         self._send(code, json.dumps(obj, separators=(",", ":") if compact else None))
 
-    def _kottster(self, path, query):
+    def _kottster(self, path, query, body):
         if path != "/internal-api":
             return self._send(404, "Not found", "text/plain")
         action = parse_qs(query).get("action", [""])[0]
@@ -49,18 +60,27 @@ class Handler(BaseHTTPRequestHandler):
                 error = "This action can only be executed in development stage."
             elif MODE == "patched":
                 error = "The app has already been initialized."
-            else:
+            elif unconvertible(body):
                 error = CONVERT
+            else:
+                # A real 3.2-3.3.1 server would now rewrite the root account.
+                return self._json(200, {"status": "success", "result": {"rootUserJwtToken": "x"}})
             return self._json(200, {"status": "error", "error": error})
         self._json(401, {"status": "error"})
 
-    def _handle(self, method):
+    def _handle(self, method, body=b""):
         url = urlsplit(self.path)
         path = url.path
         if MODE == "catchall":
             return self._send(200, "<html><title>MoneyPrinterTurbo</title>Cannot convert object to primitive value</html>", "text/html")
         if APP == "kottster" and method == "POST":
-            return self._kottster(path, url.query)
+            return self._kottster(path, url.query, body)
+        if APP == "moneyprinter" and method == "GET" and MODE == "old":
+            if path == "/openapi.json":
+                return self._json(200, {"openapi": "3.1.0", "info": {"title": "MoneyPrinterTurbo", "version": "1.2.2"}, "paths": {}})
+            if path == "/api/v1/musics":
+                return self._json(200, {"status": 200, "message": "success", "data": {"files": []}})
+            return self._send(404, "Not found", "text/plain")
         if APP == "moneyprinter" and method == "GET":
             if path == "/openapi.json":
                 version = "1.2.6" if MODE in ("vuln", "protected") else "1.3.13"
@@ -80,8 +100,7 @@ class Handler(BaseHTTPRequestHandler):
         self._handle("GET")
 
     def do_POST(self):
-        self.rfile.read(int(self.headers.get("Content-Length") or 0))
-        self._handle("POST")
+        self._handle("POST", self.rfile.read(int(self.headers.get("Content-Length") or 0)))
 
 
 if __name__ == "__main__":
