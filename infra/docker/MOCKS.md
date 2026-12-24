@@ -27939,6 +27939,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## yaws-4495-mock
 - yaws/CVE-2009-4495
 
+## yaypricing-wpvc-polopag-mock
+- wordpress-lazy-load-optimizer/CVE-2025-60074
+- wordpress-lingotek-translation/CVE-2025-60076
+- wordpress-wc-polo-payments/CVE-2025-60189
+- wordpress-wp-voting-contest/CVE-2025-60086
+- wordpress-yaypricing/CVE-2025-60077
+
 ## yealink-ip-phone-detect-mock
 - yealink/yealink-ip-phone-detect
 
