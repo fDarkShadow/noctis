@@ -14094,6 +14094,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - zechat/CVE-2018-25338
 - zechat/CVE-2018-25339
 
+## lot699-2018-mock
+- collectric-cmu/CVE-2018-25379
+- joomla-ek-rishta/CVE-2018-25348
+- pcviewer/CVE-2018-25365
+- smartshop/CVE-2018-25340
+- smartshop/CVE-2018-25342
+
 ## lot702-sqli-mock
 - eregistrasi-pencak-silat/CVE-2018-25385
 - hape-pkh/CVE-2018-25389
