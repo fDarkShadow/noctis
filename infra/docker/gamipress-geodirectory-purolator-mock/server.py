@@ -44,6 +44,8 @@ class Handler(BaseHTTPRequestHandler):
         if m and MODE != "other" and m.group(1) in VERSIONS:
             name, old, new = VERSIONS[m.group(1)]
             v = new if MODE == "patched" else old
+            if m.group(1) == "gamipress":
+                v = os.environ.get("LOT2450_GAMIPRESS_VERSION", v)
             # The patched mode announces releases past every fix (GamiPress 7.2.2 and 7.3.2).
             return self._send(200, f"\ufeff=== {name} ===\nStable tag: {v}\n\n== Changelog ==\n\n= {v} =\n", "text/plain")
         if url.path == "/":
