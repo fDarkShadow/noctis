@@ -100,6 +100,7 @@ group "default" {
     "aerospike-info-mock",
     "aerospike-xdr-mock",
     "afian-document-manager-mock",
+    "aflinks-booster-puzzles-mock",
     "aflog-mock",
     "afp-dsi-mock",
     "afs-callback-mock",
@@ -867,6 +868,7 @@ group "default" {
     "compactcms-afdrukken-xss-mock",
     "compaq-wbem-mock",
     "compaq-web-mgmt-mock",
+    "compare-booster-mock",
     "comparison-engine-power-mock",
     "composer-files-mock",
     "conceptronic-nas-mock",
@@ -3216,6 +3218,7 @@ group "default" {
     "net2ftp-errormessage-xss-mock",
     "net2ftp-mock",
     "netalertx-46506-mock",
+    "netalertx-48766-mock",
     "netalertx-mock",
     "netapp-ontap-detect-mock",
     "netart-car-portal-login-mock",
@@ -3450,6 +3453,7 @@ group "default" {
     "opac-kpwinsql-detect-mock",
     "opac-kpwinsql-zaznam-mock",
     "opcua-detect-mock",
+    "opcua-netstandard-mock",
     "open-audit-list-xss-mock",
     "open-event-server-mock",
     "open-ftpd-mock",
@@ -7250,6 +7254,15 @@ target "afian-document-manager-mock" {
   context    = "../docker/afian-document-manager-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/afian-document-manager-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "aflinks-booster-puzzles-mock" {
+  name       = "aflinks-booster-puzzles-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/aflinks-booster-puzzles-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/aflinks-booster-puzzles-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -14113,6 +14126,15 @@ target "compaq-web-mgmt-mock" {
   context    = "../docker/compaq-web-mgmt-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/compaq-web-mgmt-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "compare-booster-mock" {
+  name       = "compare-booster-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/compare-booster-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/compare-booster-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -35123,6 +35145,15 @@ target "netalertx-46506-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "netalertx-48766-mock" {
+  name       = "netalertx-48766-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/netalertx-48766-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/netalertx-48766-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "netalertx-mock" {
   name       = "netalertx-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -37209,6 +37240,14 @@ target "opcua-detect-mock" {
   context    = "../docker/opcua-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/opcua-detect-mock:${variant}"]
+}
+
+target "opcua-netstandard-mock" {
+  name       = "opcua-netstandard-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/opcua-netstandard-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/opcua-netstandard-mock:${variant}"]
 }
 
 target "open-audit-list-xss-mock" {
