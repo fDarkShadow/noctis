@@ -2,7 +2,7 @@
 # Mock of four WordPress plugins (SQL injection tests).
 # LOT_PRODUCT: localseo | ggbt | novaposhta | ltl.
 # LOT_MODE: vuln (old readme and injectable), version (old readme, injection not answered),
-# patched (release above the range), stale (fixed release whose readme lags, LTL only), other (another product under the same paths).
+# patched (release above the range), stale (fixed release whose readme lags, LTL only), oldtitle (older readme title), other (another product under the same paths).
 import json
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -46,6 +46,8 @@ class Handler(BaseHTTPRequestHandler):
         if PRODUCT in PLUGINS:
             slug, readme, title, old, new = PLUGINS[PRODUCT]
             if url.path == "/wp-content/plugins/%s/%s" % (slug, readme):
+                if MODE == "oldtitle":
+                    title = {"localseo": "WP Local SEO", "novaposhta": "Nova Poshta TTN"}[PRODUCT]
                 if MODE == "other":
                     title = "Another Plugin"
                 # the fixed LTL package still announces the previous release
