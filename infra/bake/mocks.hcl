@@ -1422,6 +1422,7 @@ group "default" {
     "engenius-enshare-mock",
     "enigma2-mock",
     "enip-detect-mock",
+    "eniture-usps-rules-mock",
     "enquiry-59512-mock",
     "enswitch-mock",
     "entrust-ifi-mock",
@@ -5054,6 +5055,7 @@ group "default" {
     "ultravnc-repeater-mock",
     "umbraco-mock",
     "una-cms-mock",
+    "uncode-theme-mock",
     "unfoldwp-loadposts-mock",
     "unform-docflow-mock",
     "unform-mock",
@@ -19073,6 +19075,15 @@ target "enip-detect-mock" {
   context    = "../docker/enip-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/enip-detect-mock:${variant}"]
+}
+
+target "eniture-usps-rules-mock" {
+  name       = "eniture-usps-rules-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/eniture-usps-rules-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/eniture-usps-rules-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "enquiry-59512-mock" {
@@ -51537,6 +51548,15 @@ target "una-cms-mock" {
   context    = "../docker/una-cms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/una-cms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "uncode-theme-mock" {
+  name       = "uncode-theme-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/uncode-theme-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/uncode-theme-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
