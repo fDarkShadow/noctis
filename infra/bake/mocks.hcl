@@ -596,6 +596,7 @@ group "default" {
     "carello-mock",
     "cart-engine-mock",
     "cart32-mock",
+    "cartheme-lot2287-mock",
     "cartweaver-adminhelp-lfi-mock",
     "case-theme-user-mock",
     "cassandra-mock",
@@ -2709,6 +2710,7 @@ group "default" {
     "macosx-finder-mock",
     "madara-mock",
     "madong-mock",
+    "magazine-glamer-employee-mock",
     "magento-2461-mock",
     "magento-ext-2026-mock",
     "magento-local-xml-mock",
@@ -5644,6 +5646,7 @@ group "default" {
     "wordpress-thememove-lfi-mock",
     "wordpress-themerex-505-mock",
     "wordpress-themes-2214-mock",
+    "wordpress-themes-2312-mock",
     "wordpress-themes-lfi-198-mock",
     "wordpress-themes-lfi-2026-mock",
     "wordpress-themes-lfi-2273-mock",
@@ -5719,6 +5722,7 @@ group "default" {
     "wp-baiduseo-mock",
     "wp-banners-lite-cid-xss-mock",
     "wp-bib2html-3870-mock",
+    "wp-blog-designer-pack-31082-mock",
     "wp-bradesco-5916-mock",
     "wp-bravepopup-pro-mock",
     "wp-browser-rejector-lfi-mock",
@@ -11515,6 +11519,15 @@ target "cart32-mock" {
   context    = "../docker/cart32-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cart32-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cartheme-lot2287-mock" {
+  name       = "cartheme-lot2287-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cartheme-lot2287-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cartheme-lot2287-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -30407,6 +30420,15 @@ target "madong-mock" {
   context    = "../docker/madong-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/madong-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "magazine-glamer-employee-mock" {
+  name       = "magazine-glamer-employee-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/magazine-glamer-employee-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/magazine-glamer-employee-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -56669,6 +56691,15 @@ target "wordpress-themes-2214-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-themes-2312-mock" {
+  name       = "wordpress-themes-2312-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-themes-2312-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-themes-2312-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-themes-lfi-198-mock" {
   name       = "wordpress-themes-lfi-198-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -57341,6 +57372,15 @@ target "wp-bib2html-3870-mock" {
   context    = "../docker/wp-bib2html-3870-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-bib2html-3870-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-blog-designer-pack-31082-mock" {
+  name       = "wp-blog-designer-pack-31082-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-blog-designer-pack-31082-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-blog-designer-pack-31082-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
