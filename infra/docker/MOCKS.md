@@ -797,6 +797,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-apptha-slider-gallery/CVE-2017-20249
 - wordpress-mac-photo-gallery/CVE-2017-20250
 
+## apptivo-business-site-mock
+- wordpress-apptivo-business-site/CVE-2025-31909
+
 ## appweb-3008-mock
 - mbedthis-appweb/CVE-2007-3008
 
@@ -11239,6 +11242,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-cibeles-ai/CVE-2025-13595
 - wordpress-classter-theme/CVE-2025-54001
 - wordpress-clever-radio-player/CVE-2025-3103
+- wordpress-clever-radio-player/CVE-2025-31635
 - wordpress-click-to-chat-for-whatsapp/CVE-2022-4480
 - wordpress-clink-gateway/CVE-2026-66431
 - wordpress-clockinator-lite/CVE-2026-124815
@@ -11679,6 +11683,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-nextgen-gallery/CVE-2023-3279
 - wordpress-nextgen-gallery/CVE-2023-48328
 - wordpress-ngg-smart-image-search/CVE-2026-73185
+- wordpress-ni-woocommerce-product-enquiry/CVE-2025-31580
 - wordpress-ninja-forms/CVE-2018-19287
 - wordpress-ninja-forms/CVE-2018-19796
 - wordpress-ninja-forms/CVE-2018-7280
@@ -11875,6 +11880,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-royal-elementor-addons/CVE-2022-4711
 - wordpress-royal-elementor-addons/CVE-2022-47175
 - wordpress-royal-elementor-addons/CVE-2023-3709
+- wordpress-rt18-extensions/CVE-2025-32288
 - wordpress-s2member/CVE-2026-1994
 - wordpress-safe-svg/CVE-2019-18854
 - wordpress-safe-svg/CVE-2019-18855
