@@ -1937,6 +1937,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-salon-booking/CVE-2026-42666
 - wordpress-simply-schedule-appointments/CVE-2026-42384
 
+## booking-calendar-dates-sqli-mock
+- wordpress-wp-booking-calendar/CVE-2025-14383
+
 ## booklore-media-mock
 - booklore/CVE-2025-62614
 
@@ -5718,6 +5721,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## funnel-builder-checkout-mock
 - wordpress-funnel-builder/CVE-2026-47100
+
+## funnelkit-opid-sqli-mock
+- wordpress-funnel-builder/CVE-2025-14169
 
 ## fusetalk-1594-mock
 - fusetalk/CVE-2004-1594
@@ -15018,6 +15024,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## maygion-mock
 - maygion/CVE-2013-1604
+
+## mayosis-core-mock
+- wordpress-mayosis-core/CVE-2025-1565
 
 ## mb-gateway-mock
 - automationdirect-mb-gateway/CVE-2025-36535
