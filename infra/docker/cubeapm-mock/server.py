@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""CubeAPM: public UI configuration on 80/443, log ingestion on 3130. CUBE_NOINGEST=1 leaves 3130 closed."""
+"""CubeAPM: public UI configuration on 80/443, log ingestion on 3130. The ingestion port is closed with CUBE_NOINGEST=1 and in patched mode."""
 import os
 import threading
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -33,11 +33,11 @@ class Ingest(Handler):
         if self.path != "/api/logs/insert/elasticsearch/_bulk":
             return self._send(404, "Not found", "text/plain")
         # the test must never send a document
-        if not VULN or data:
+        if data:
             return self._send(401, '{"status":"error"}')
         self._send(200, '{"took":0,"errors":false,"items":[]}')
 
 if __name__ == "__main__":
-    if os.environ.get("CUBE_NOINGEST", "") != "1":
+    if VULN and os.environ.get("CUBE_NOINGEST", "") != "1":
         threading.Thread(target=HTTPServer(("0.0.0.0", 3130), Ingest).serve_forever, daemon=True).start()
     serve(Ui, HTTPServer)
