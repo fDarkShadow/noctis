@@ -5393,6 +5393,7 @@ group "default" {
     "wordpress-bccf-20068-mock",
     "wordpress-beeteam368-extensions-mock",
     "wordpress-bit-form-mock",
+    "wordpress-blog-designer-pack-31082-mock",
     "wordpress-blog-floating-button-mock",
     "wordpress-bonuspressx-xss-mock",
     "wordpress-booking-calendar-contact-form-mock",
@@ -54366,6 +54367,15 @@ target "wordpress-bit-form-mock" {
   context    = "../docker/wordpress-bit-form-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-bit-form-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-blog-designer-pack-31082-mock" {
+  name       = "wordpress-blog-designer-pack-31082-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-blog-designer-pack-31082-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-blog-designer-pack-31082-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
