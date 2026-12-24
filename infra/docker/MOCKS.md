@@ -19575,6 +19575,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## projectsend-mock
 - projectsend/CVE-2024-11680
 
+## projectworlds-timetable-mock
+- projectworlds-timetable/CVE-2025-70146
+
 ## prolink-prn2001-default-mock
 - prolink/prolink-prn2001-default-credentials
 
@@ -20264,6 +20267,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## runtipi-mock
 - runtipi/CVE-2026-25116
 - runtipi/CVE-2026-31881
+
+## ruoyi-login-mock
+- ruoyi/CVE-2025-70985
 
 ## rusersd-mock
 - nfs-utils/CVE-1999-0626
@@ -25195,6 +25201,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-fgallery-plus-album-xss-mock
 - wordpress-fgallery-plus/fgallery-plus-fim-rss-album-xss
+
+## wp-file-delete-actions-mock
+- wordpress-attachment-manager/CVE-2025-7643
+- wordpress-image-resizer-on-the-fly/CVE-2025-6065
 
 ## wp-file-manager-25213-mock
 - wordpress/CVE-2020-25213
