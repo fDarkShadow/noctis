@@ -552,6 +552,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## amasty-orderattr-mock
 - amasty-order-attributes/CVE-2026-53787
 
+## amazon2wc-5817-mock
+- wordpress-import-products-to-wc/CVE-2025-5817
+
 ## amcrest-12984-mock
 - amcrest/CVE-2024-12984
 
@@ -4059,6 +4062,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - dell-storage-manager/CVE-2025-43995
 
 ## dell-unity-mock
+- dell-unity/CVE-2024-49601
 - dell-unity/CVE-2025-22398
 - dell-unity/CVE-2025-24381
 - dell-unity/CVE-2025-24382
@@ -6517,6 +6521,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-greek-multi-tool/CVE-2025-30797
 - wordpress-wp01/CVE-2025-30567
 
+## grocerymart-mock
+- grocerymart/CVE-2025-65278
+
 ## groupoffice-mock
 - group-office/CVE-2018-25438
 
@@ -8662,6 +8669,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - armember/CVE-2026-7649
 - asustor/CVE-2026-105324
 - avada-builder/CVE-2026-4798
+- bender-charge-controller/CVE-2025-41708
 - cacti/CVE-2017-10970
 - cacti/CVE-2017-11163
 - cacti/CVE-2017-11691
@@ -15101,6 +15109,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - adiscon-loganalyzer/adiscon-loganalyzer-filter-xss
 
 ## logicaldoc-mock
+- logicaldoc/CVE-2025-45869
 - logicaldoc/CVE-2026-109205
 
 ## logitech-media-server-cli-detect-mock
@@ -15969,6 +15978,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## melsec-iqf-mock
 - mitsubishi-melsec-iqf/CVE-2025-7405
+- mitsubishi-melsec-iqf/CVE-2025-7731
 
 ## memberfindme-mock
 - wordpress-memberfindme/CVE-2026-112355
@@ -18602,6 +18612,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## octopi-detect-mock
 - octopi/octopi-detect
 
+## octosts-scart-popupkit-autoamazon-targa-mock
+- octo-sts/CVE-2025-52477
+- popup-builder-block/CVE-2025-10861
+- selea-targa/CVE-2025-34021
+- wordpress-auto-amazon-links/CVE-2025-11451
+- wordpress-simple-shopping-cart/CVE-2025-3529
+
 ## odbc-tools-mock
 - odbc-tools/odbc-tools-test-cgi-exposure
 
@@ -18664,6 +18681,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## omni-secure-browse-mock
 - omni-secure/omni-secure-browsefiles-file-disclosure
+
+## omniapp-mock
+- newgen-omniapp/CVE-2025-69908
 
 ## omnigen2-rl-mock
 - omnigen2-rl/CVE-2026-25873
@@ -22439,6 +22459,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## sonicwall-sma1000-mock
 - sonicwall-sma1000/CVE-2025-23006
+- sonicwall-sma1000/CVE-2025-40595
 - sonicwall-sma1000/CVE-2026-83548
 
 ## sonicwall-soho-1006-mock

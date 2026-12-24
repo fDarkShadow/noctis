@@ -175,6 +175,7 @@ group "default" {
     "amanda-udp-mock",
     "amansuryawanshi-gym-mock",
     "amasty-orderattr-mock",
+    "amazon2wc-5817-mock",
     "amcrest-12984-mock",
     "amcrest-3948-mock",
     "amcrest-detect-mock",
@@ -1836,6 +1837,7 @@ group "default" {
     "greeny-fitline-harper-theme-mock",
     "greymatter-2816-mock",
     "grmlt-wp01-mock",
+    "grocerymart-mock",
     "groupoffice-mock",
     "groupwise-admin-console-detect-mock",
     "gscripts-dns-tools-mock",
@@ -3281,6 +3283,7 @@ group "default" {
     "nextgen-smooth-gallery-xss-mock",
     "nextjs-mock",
     "nextjs-version-mock",
+    "nexus-repository-mock",
     "nexxt-router-mock",
     "nforum-mock",
     "nfs-mock",
@@ -3382,6 +3385,7 @@ group "default" {
     "octagon-thembay-lfi-mock",
     "octavocms-4331-mock",
     "octopi-detect-mock",
+    "octosts-scart-popupkit-autoamazon-targa-mock",
     "odbc-tools-mock",
     "ofbiz-0432-mock",
     "ofbiz-32113-mock",
@@ -3401,6 +3405,7 @@ group "default" {
     "ollama-mock",
     "ollance-member-login-mock",
     "omni-secure-browse-mock",
+    "omniapp-mock",
     "omnigen2-rl-mock",
     "omnipro-httpd-mock",
     "omnistar-dms-xss-mock",
@@ -7884,6 +7889,15 @@ target "amasty-orderattr-mock" {
   context    = "../docker/amasty-orderattr-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/amasty-orderattr-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "amazon2wc-5817-mock" {
+  name       = "amazon2wc-5817-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/amazon2wc-5817-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/amazon2wc-5817-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -22748,6 +22762,15 @@ target "grmlt-wp01-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "grocerymart-mock" {
+  name       = "grocerymart-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/grocerymart-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/grocerymart-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "groupoffice-mock" {
   name       = "groupoffice-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -35660,6 +35683,15 @@ target "nextjs-version-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "nexus-repository-mock" {
+  name       = "nexus-repository-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/nexus-repository-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/nexus-repository-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "nexxt-router-mock" {
   name       = "nexxt-router-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -36562,6 +36594,15 @@ target "octopi-detect-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "octosts-scart-popupkit-autoamazon-targa-mock" {
+  name       = "octosts-scart-popupkit-autoamazon-targa-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/octosts-scart-popupkit-autoamazon-targa-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/octosts-scart-popupkit-autoamazon-targa-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "odbc-tools-mock" {
   name       = "odbc-tools-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -36730,6 +36771,15 @@ target "omni-secure-browse-mock" {
   context    = "../docker/omni-secure-browse-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/omni-secure-browse-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "omniapp-mock" {
+  name       = "omniapp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/omniapp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/omniapp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
