@@ -12659,7 +12659,7 @@
   "wordpress-learnpress/CVE-2026-104736.yaml": "bdc8afabb891386c1619a2006196e801bd4692411b1ce1633a11dcbaa536504f",
   "wordpress-learnpress/CVE-2026-13765.yaml": "56088db742e41a2b283a07ade4c8e5d1603c85a503f7adb23ce6cf7d0e836736",
   "wordpress-learnpress/CVE-2026-4365.yaml": "6cb48ac33caedfec5ffa5688402d97c758e141a7cfd744ab1158cb3ea2e5bb47",
-  "wordpress-learts-addons/CVE-2025-59557.yaml": "f9df45dcd2ab7e34bfbdbcdf40595e62e928a8636cfbf6d4ec3c8eb7b1025c4b",
+  "wordpress-learts-addons/CVE-2025-59557.yaml": "4196600b12be474b369ba0177efe36b5b46edc50d3c24e8a85f0e1fc180d007f",
   "wordpress-legal-stone-theme/CVE-2026-61997.yaml": "347845dcb024072f57064f1ccf5fd1485e99c3f076e63bbee19d4a9034e52841",
   "wordpress-leonie-theme/CVE-2026-40758.yaml": "c309a2e02b44e9701593c795fea54fdbb14ec6c84ce617eaac697253d1da5f79",
   "wordpress-letruffe-theme/CVE-2026-61998.yaml": "733130d5ab0a68af6657778e3751cf42e4622c0718d03e69b759a81e1e2b2376",
