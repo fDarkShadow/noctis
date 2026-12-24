@@ -1167,6 +1167,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## axdcms-mock
 - axdcms/CVE-2011-0506
 
+## axel-gstfcgi-mock
+- axel-technology/axel-gstfcgi-missing-auth
+
 ## axigen-3459-mock
 - axigen/CVE-2010-3459
 
@@ -3652,6 +3655,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - mozart-dds-next/CVE-2025-66262
 - mozart-dds-next/CVE-2025-66263
 
+## db-mozart-mock
+- mozart-dds-next/CVE-2025-63228
+
 ## db2-monitoring-console-mock
 - db2-monitoring-console/CVE-2008-7130
 
@@ -4823,6 +4829,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## etouch-samepage-mock
 - etouch-samepage/CVE-2015-2070
+
+## eurolab-elts-mock
+- eurolab-elts100/CVE-2025-63225
 
 ## eusurvey-authz-mock
 - eusurvey/CVE-2026-101866
@@ -20126,6 +20135,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ruubikcms-image-mock
 - ruubikcms/ruubikcms-image-traversal
+
+## rvr-tex-mock
+- rvr-tex/CVE-2025-63207
 
 ## rvx-bulk-mock
 - wordpress-reviewx/CVE-2025-10679
