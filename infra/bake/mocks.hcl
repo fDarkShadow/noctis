@@ -5324,6 +5324,7 @@ group "default" {
     "wordpress-amq-20073-mock",
     "wordpress-annonces-mock",
     "wordpress-asset-manager-52326-mock",
+    "wordpress-assistant-nextgen-mock",
     "wordpress-author-enum-mock",
     "wordpress-avada-2340-mock",
     "wordpress-b-blocks-8059-mock",
@@ -5550,6 +5551,7 @@ group "default" {
     "wordpress-wpforo-4203-mock",
     "wordpress-wpforo-5097-mock",
     "wordpress-wpguppy-mock",
+    "wordpress-wpgym-mock",
     "wordpress-wpss-mock",
     "wordpress-wptouch-4779-mock",
     "wordpress-xili-language-lang-xss-mock",
@@ -53620,6 +53622,15 @@ target "wordpress-asset-manager-52326-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-assistant-nextgen-mock" {
+  name       = "wordpress-assistant-nextgen-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-assistant-nextgen-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-assistant-nextgen-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-author-enum-mock" {
   name       = "wordpress-author-enum-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -55651,6 +55662,15 @@ target "wordpress-wpguppy-mock" {
   context    = "../docker/wordpress-wpguppy-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-wpguppy-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-wpgym-mock" {
+  name       = "wordpress-wpgym-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-wpgym-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-wpgym-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
