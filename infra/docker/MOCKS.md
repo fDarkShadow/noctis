@@ -2991,6 +2991,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## comersus-0681-mock
 - comersus/CVE-2004-0681
 
+## comet-websensor-mock
+- comet-websensor/CVE-2025-6763
+
 ## cometchat-phpinfo-mock
 - cometchat/cometchat-phpinfo-exposure
 
@@ -4930,6 +4933,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## eventum-login-xss-mock
 - eventum/eventum-login-email-xss
 
+## everest-forms-pro-5927-mock
+- wordpress-everest-forms-pro/CVE-2025-5927
+
+## everest-frontend-listing-mock
+- wordpress-everest-forms-frontend-listing/CVE-2025-60210
+
 ## everfocus-lfi-mock
 - everfocus/directory-traversal
 
@@ -5178,6 +5187,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## feast-registry-mock
 - feast/CVE-2026-56121
+
+## fedify-mock
+- fedify/CVE-2025-54888
 
 ## feedbin-mock
 - feedbin/CVE-2026-65319
@@ -5877,6 +5889,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## getsimple-user-xml-mock
 - getsimple/getsimple-user-xml-disclosure
+
+## gfi-archiver-mock
+- gfi-archiver/CVE-2025-35940
 
 ## gforge-mock
 - gforge/CVE-2008-6189
@@ -8768,6 +8783,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - joomla/CVE-2026-73337
 - joomla/CVE-2026-73372
 - joomla/CVE-2026-73373
+- jsherp/CVE-2025-55368
 - kace/CVE-2025-32977
 - kibana/CVE-2018-17245
 - kibana/CVE-2018-17246
@@ -10842,6 +10858,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-download-monitor/CVE-2022-45354
 - wordpress-download-monitor/CVE-2023-34007
 - wordpress-drag-and-drop-multiple-file-upload-contact-form-7/CVE-2020-12800
+- wordpress-drag-and-drop-multiple-file-upload-contact-form-7/CVE-2025-2328
+- wordpress-drag-and-drop-multiple-file-upload-contact-form-7/CVE-2025-2485
+- wordpress-drag-and-drop-multiple-file-upload-contact-form-7/CVE-2025-3515
 - wordpress-drag-and-drop-multiple-file-upload-contact-form-7/CVE-2026-18781
 - wordpress-drag-and-drop-multiple-file-upload-contact-form-7/CVE-2026-3459
 - wordpress-drag-and-drop-multiple-file-upload-contact-form-7/CVE-2026-49055
@@ -11546,6 +11565,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-updraftplus/CVE-2022-0864
 - wordpress-updraftplus/CVE-2023-32960
 - wordpress-updraftplus/CVE-2023-5982
+- wordpress-usc-e-shop/CVE-2025-27130
 - wordpress-use-any-font/CVE-2021-24977
 - wordpress-user-forms/CVE-2026-115234
 - wordpress-user-registration-pro/CVE-2026-74001
@@ -17256,6 +17276,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## netstat-service-mock
 - general/netstat-service
 
+## netsupport-gateway-mock
+- netsupport-gateway/CVE-2025-34179
+
 ## netsweeper-mock
 - netsweeper/CVE-2014-9612
 
@@ -22761,6 +22784,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## una-cms-mock
 - una-cms/CVE-2025-66571
 
+## unform-docflow-mock
+- unform-server/CVE-2025-34350
+
 ## unform-mock
 - unform-server-manager/CVE-2025-34154
 
@@ -22849,6 +22875,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## user-registration-1779-mock
 - wordpress-user-registration/CVE-2026-1779
 - wordpress-user-registration/CVE-2026-25425
+
+## user-registration-2563-mock
+- wordpress-user-registration/CVE-2025-2563
 
 ## userpro-mock
 - userpro/CVE-2026-120523
@@ -24907,6 +24936,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-story-chief-mock
 - wordpress-story-chief/CVE-2025-7441
 
+## wordpress-sureforms-berqwp-cf7-mock
+- wordpress-extensions-for-cf7/CVE-2025-7645
+- wordpress-searchpro/CVE-2025-7443
+- wordpress-sureforms/CVE-2025-6691
+- wordpress-sureforms/CVE-2025-6742
+
 ## wordpress-tableon-mock
 - wordpress-tableon/CVE-2026-18881
 
@@ -26395,6 +26430,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## zabbix-tcp-detect-mock
 - zabbix/zabbix-tcp-detect
+
+## zagg-theme-mock
+- wordpress-zagg-theme/CVE-2025-4200
 
 ## zavio-ip-camera-mock
 - zavio/zavio-ip-camera-default-credentials
