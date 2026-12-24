@@ -525,6 +525,7 @@ group "default" {
     "bookreview-mock",
     "boonex-dolphin-detect-mock",
     "botsharp-mock",
+    "bps-crp-tabby-uvp-mock",
     "brainkeeper-corp-search-xss-mock",
     "breach-3587-mock",
     "breakcalendar-version-mock",
@@ -1024,6 +1025,7 @@ group "default" {
     "dahua-34059-mock",
     "dahua-9680-mock",
     "dahua-default-creds-mock",
+    "dahua-eims-mock",
     "dahua-mock",
     "dahua-web-service-detect-mock",
     "daikin-sgw-mock",
@@ -1666,6 +1668,7 @@ group "default" {
     "fritz-wlan-repeater-mock",
     "fritzbox-mock",
     "frontaccounting-mock",
+    "frontis-blocks-mock",
     "froxlor-147652-mock",
     "froxlor-mock",
     "fsp-service-mock",
@@ -1844,6 +1847,7 @@ group "default" {
     "guppy-2026-mock",
     "guppy-2853-mock",
     "guppy-3156-mock",
+    "gutenberg-data-lot2413-mock",
     "gw-security-camera-default-mock",
     "gwpmergetags-49271-mock",
     "gym-management-mock",
@@ -1934,6 +1938,7 @@ group "default" {
     "hotellisting-69185-mock",
     "hotex-billing-manager-mock",
     "hotgo-mock",
+    "hoverfly-mock",
     "hp-data-protector-mock",
     "hp-deskjet-13753-mock",
     "hp-ggw-detect-mock",
@@ -3188,6 +3193,7 @@ group "default" {
     "net-billetterie-mock",
     "net2ftp-errormessage-xss-mock",
     "net2ftp-mock",
+    "netalertx-46506-mock",
     "netalertx-mock",
     "netapp-ontap-detect-mock",
     "netart-car-portal-login-mock",
@@ -4856,6 +4862,7 @@ group "default" {
     "thttpd-mock",
     "ti-wishlist-sqli-mock",
     "tiandy-ipcam-mock",
+    "tianqing-mock",
     "tickets-cad-guest-tables-mock",
     "tickets-cad-sqli-mock",
     "tiger-dms-mock",
@@ -11021,6 +11028,15 @@ target "botsharp-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "bps-crp-tabby-uvp-mock" {
+  name       = "bps-crp-tabby-uvp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/bps-crp-tabby-uvp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/bps-crp-tabby-uvp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "brainkeeper-corp-search-xss-mock" {
   name       = "brainkeeper-corp-search-xss-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -15485,6 +15501,15 @@ target "dahua-default-creds-mock" {
   context    = "../docker/dahua-default-creds-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dahua-default-creds-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dahua-eims-mock" {
+  name       = "dahua-eims-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dahua-eims-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dahua-eims-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -21228,6 +21253,15 @@ target "frontaccounting-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "frontis-blocks-mock" {
+  name       = "frontis-blocks-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/frontis-blocks-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/frontis-blocks-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "froxlor-147652-mock" {
   name       = "froxlor-147652-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -22823,6 +22857,15 @@ target "guppy-3156-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "gutenberg-data-lot2413-mock" {
+  name       = "gutenberg-data-lot2413-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/gutenberg-data-lot2413-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/gutenberg-data-lot2413-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "gw-security-camera-default-mock" {
   name       = "gw-security-camera-default-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -23627,6 +23670,15 @@ target "hotgo-mock" {
   context    = "../docker/hotgo-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/hotgo-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "hoverfly-mock" {
+  name       = "hoverfly-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hoverfly-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hoverfly-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -34833,6 +34885,15 @@ target "net2ftp-mock" {
   context    = "../docker/net2ftp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/net2ftp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "netalertx-46506-mock" {
+  name       = "netalertx-46506-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/netalertx-46506-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/netalertx-46506-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -49730,6 +49791,15 @@ target "tiandy-ipcam-mock" {
   context    = "../docker/tiandy-ipcam-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/tiandy-ipcam-mock:${variant}"]
+}
+
+target "tianqing-mock" {
+  name       = "tianqing-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tianqing-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tianqing-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "tickets-cad-guest-tables-mock" {
