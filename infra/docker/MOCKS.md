@@ -590,6 +590,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## anyshare-mock
 - anyshare/CVE-2024-58403
 
+## aomei-cyber-backup-mock
+- aomei-cyber-backup/CVE-2025-8610
+- aomei-cyber-backup/CVE-2025-8611
+
 ## apache-answer-2026-mock
 - apache-answer/CVE-2026-24735
 
@@ -23936,11 +23940,17 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-clockstone-upload-mock
 - wordpress/wordpress-clockstone-upload
 
+## wordpress-cloudflare-image-resizing-mock
+- wordpress-cloudflare-image-resizing/CVE-2025-8723
+
 ## wordpress-cloudsafe365-mock
 - wordpress/wordpress-cloudsafe365-file-disclosure
 
 ## wordpress-contact-form-by-supsystic-mock
 - wordpress-contact-form-by-supsystic/CVE-2026-4257
+
+## wordpress-copypress-rest-api-mock
+- wordpress-copypress-rest-api/CVE-2025-8625
 
 ## wordpress-cpi-upload-mock
 - wordpress-cpi-wp-migration/CVE-2025-11170
