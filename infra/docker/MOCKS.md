@@ -4267,6 +4267,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## dnd-elementor-18351-mock
 - wordpress-drag-and-drop-elementor/CVE-2026-18351
+- wordpress-drag-and-drop-elementor/CVE-2026-18351-upload
 
 ## dnd-wc-pro-mock
 - wordpress-drag-and-drop-multiple-file-upload-woocommerce/CVE-2025-5746
@@ -24933,6 +24934,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-lot2193-mock
 - wordpress-drag-and-drop-elementor/CVE-2025-49387
+- wordpress-drag-and-drop-elementor/CVE-2025-49387-upload
 - wordpress-easy-stripe/CVE-2025-49302
 - wordpress-happy-helpdesk/CVE-2025-49372
 
