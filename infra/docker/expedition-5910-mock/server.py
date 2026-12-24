@@ -23,7 +23,7 @@ from urllib.parse import parse_qs, urlsplit
 from mocklib import serve
 
 VULN_MODE = os.environ.get("EXPEDITION_MODE", "patched") == "vuln"
-VERSION = "1.2.91" if VULN_MODE else "1.2.92"
+VERSION = os.environ.get("EXPEDITION_VERSION") or ("1.2.91" if VULN_MODE else "1.2.92")
 USER = os.environ.get("EXPEDITION_USER", "noctis")
 PASSWORD = os.environ.get("EXPEDITION_PASSWORD", "N0ctis&p+w=%x")
 
