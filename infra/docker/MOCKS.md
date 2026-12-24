@@ -2056,6 +2056,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## boonex-dolphin-detect-mock
 - boonex-dolphin/boonex-dolphin-detect
 
+## bootstrap-ultimate-lfi-mock
+- wordpress-bootstrap-ultimate-theme/CVE-2024-13545
+
 ## botsharp-mock
 - botsharp/CVE-2026-108860
 
@@ -12160,6 +12163,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-smart-slider-3/CVE-2022-45843
 - wordpress-smart-slider-3/CVE-2023-0660
 - wordpress-smart-slider-3/CVE-2024-3027
+- wordpress-sms-alert/CVE-2024-13553
 - wordpress-sms-alert/CVE-2025-47682
 - wordpress-sms-alert/CVE-2026-59540
 - wordpress-sms-alert/CVE-2026-66424
@@ -12375,6 +12379,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wordpress-seo/CVE-2023-40680
 - wordpress-wordpress-seo/CVE-2024-4041
 - wordpress-wordpress-seo/CVE-2024-4984
+- wordpress-workreap-theme/CVE-2024-13446
 - wordpress-wp-all-import/CVE-2018-20978
 - wordpress-wp-all-import/CVE-2022-2268
 - wordpress-wp-all-import/CVE-2022-2711
