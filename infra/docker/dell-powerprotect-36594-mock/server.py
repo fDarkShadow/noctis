@@ -9,7 +9,8 @@ from mocklib import serve
 
 MODE = os.environ.get("DDP_MODE", "patched")
 VERSIONS = {"vuln": "8.3.0.15-1100000", "patched": "8.3.1.0-1100000", "lts24_vuln": "7.13.1.25-1", "lts24_fixed": "7.13.1.30-1",
-            "lts23_vuln": "7.10.1.60-1", "lts23_fixed": "7.10.1.70-1", "old": "7.7.0.9-1", "echo": "8.0.0.0-1"}
+            "lts23_vuln": "7.10.1.60-1", "lts23_fixed": "7.10.1.70-1", "old": "7.7.0.9-1", "echo": "8.0.0.0-1",
+            "fr_vuln": "8.1.0.10-1", "fr_fixed": "8.3.0.10-1", "lts23_old": "7.10.1.50-1"}
 
 
 class Handler(BaseHTTPRequestHandler):
