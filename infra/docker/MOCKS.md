@@ -600,6 +600,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-partymaker-theme/CVE-2025-69058
 - wordpress-ureach-theme/CVE-2025-69060
 
+## ancora-rareradio-to-fabrica-lfi-mock
+- wordpress-fabrica-theme/CVE-2025-60055
+- wordpress-maxcube-theme/CVE-2025-60053
+- wordpress-onleash-theme/CVE-2025-60054
+- wordpress-rare-radio-theme/CVE-2025-60051
+- wordpress-wd-theme/CVE-2025-60052
+
 ## andromeda-xss-mock
 - andromeda-mp3-server/andromeda-mp3-server-xss
 
@@ -5857,6 +5864,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## freewebshop-xss-mock
 - freewebshop/freewebshop-searchfor-xss
+
+## freightco-belletrist-themes-mock
+- wordpress-belletrist-theme/CVE-2025-69410
+- wordpress-freightco-theme/CVE-2025-69406
+- wordpress-healthfirst-theme/CVE-2025-69408
+- wordpress-pj-theme/CVE-2025-69409
+- wordpress-struktur-theme/CVE-2025-69407
 
 ## fretsweb-lfi-mock
 - fretsweb/charts-lfi
@@ -27334,6 +27348,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-theme-tuner-mock
 - wordpress/CVE-2012-0934
+
+## wp-themes-lot2342-mock
+- wordpress-cookiteer-theme/CVE-2025-68886
+- wordpress-diza-theme/CVE-2025-68543
+- wordpress-fana-theme/CVE-2025-68539
+- wordpress-nika-theme/CVE-2025-68545
+- wordpress-zota-theme/CVE-2025-68536
 
 ## wp-time-capsule-mock
 - wordpress-wp-time-capsule/CVE-2020-37255

@@ -187,6 +187,7 @@ group "default" {
     "ancora-lfi-themes-mock",
     "ancora-lot2320-theme-mock",
     "ancora-lot2346-theme-mock",
+    "ancora-rareradio-to-fabrica-lfi-mock",
     "andromeda-xss-mock",
     "anima-gallery-mock",
     "annuaire-0899-mock",
@@ -1639,6 +1640,7 @@ group "default" {
     "freeway-3739-mock",
     "freewebshop-mock",
     "freewebshop-xss-mock",
+    "freightco-belletrist-themes-mock",
     "fretsweb-lfi-mock",
     "freznoshop-mock",
     "friendica-photos-mock",
@@ -5977,6 +5979,7 @@ group "default" {
     "wp-team-vcard-mock",
     "wp-theme-method-mock",
     "wp-theme-tuner-mock",
+    "wp-themes-lot2342-mock",
     "wp-time-capsule-mock",
     "wp-titan-6444-mock",
     "wp-tlp-team-mock",
@@ -7898,6 +7901,15 @@ target "ancora-lot2346-theme-mock" {
   context    = "../docker/ancora-lot2346-theme-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ancora-lot2346-theme-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ancora-rareradio-to-fabrica-lfi-mock" {
+  name       = "ancora-rareradio-to-fabrica-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ancora-rareradio-to-fabrica-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ancora-rareradio-to-fabrica-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -20887,6 +20899,15 @@ target "freewebshop-xss-mock" {
   context    = "../docker/freewebshop-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/freewebshop-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "freightco-belletrist-themes-mock" {
+  name       = "freightco-belletrist-themes-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/freightco-belletrist-themes-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/freightco-belletrist-themes-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -59707,6 +59728,15 @@ target "wp-theme-tuner-mock" {
   context    = "../docker/wp-theme-tuner-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-theme-tuner-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-themes-lot2342-mock" {
+  name       = "wp-themes-lot2342-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-themes-lot2342-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-themes-lot2342-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
