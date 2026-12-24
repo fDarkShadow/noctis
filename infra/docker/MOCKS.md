@@ -26590,6 +26590,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-tastyc-theme/CVE-2025-27010
 - wordpress-vidmov-theme/CVE-2025-25172
 
+## wp-lot2303-mock
+- wordpress-edge-cpt/CVE-2025-49889
+- wordpress-glamchic-theme/CVE-2025-49941
+- wordpress-nuss-theme/CVE-2025-49894
+- wordpress-uxper-booking/CVE-2025-49892
+- wordpress-zikzag-core/CVE-2025-49886
+
 ## wp-lot239-2026-mock
 - wordpress-advance-guest-post/CVE-2026-118063
 - wordpress-easy-file-uploader/CVE-2026-124822
