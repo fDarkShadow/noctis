@@ -27,7 +27,8 @@ class Handler(BaseHTTPRequestHandler):
         opml = '<?xml version="1.0"?>\n<opml version="1.0">\n<head><title>Links for Lab</title>\n<dateCreated>Thu, 24 Dec 2026 04:52:01 GMT</dateCreated></head><body></body></opml>'
         if u.path == "/wp-content/plugins/joomsport-sports-league-results-management/readme.txt":
             v = "5.7.2" if MODE in ("vuln", "vuln_linux") else "5.7.4"
-            return self._send(200, "=== JoomSport - for Sports ===\nStable tag: %s\n" % v, "text/plain")
+            tag = "" if MODE == "catchall" else "Stable tag: %s\n" % v
+            return self._send(200, "=== JoomSport - for Sports ===\n" + tag, "text/plain")
         q = parse_qs(u.query)
         if "wpjoomsport" in q:
             task = q.get("task", [""])[0]
