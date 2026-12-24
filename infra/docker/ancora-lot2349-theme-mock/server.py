@@ -33,8 +33,8 @@ class Handler(BaseHTTPRequestHandler):
         if self.path.split("?", 1)[0] != "/wp-content/themes/%s/style.css" % slug:
             return self._send(404, "Not found")
         if MODE == "other":
-            # Same directory, another theme.
-            name, vendor = name + "ia Shop", "Another Author"
+            # Same directory and vendor, another theme.
+            name = name + "ia Shop"
         version = new if MODE == "patched" else old
         self._send(200, "/*\nTheme Name: %s\nAuthor: %s\nVersion: %s\n*/\n" % (name, vendor, version), "text/css")
 
