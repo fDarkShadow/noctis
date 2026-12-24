@@ -11462,6 +11462,7 @@
   "wordpress-checkout-files-upload/CVE-2026-103688.yaml": "131347ce3f61bdff90b9ad274388cd307e8e5e1ec6b3820e9292003feb0fa38d",
   "wordpress-checkout-files-upload/CVE-2026-123122-file-upload.yaml": "f400b8c62c71167e2f08fa5261c456f075b1b7078c89ca82d31acfda86d43513",
   "wordpress-checkout-files-upload/CVE-2026-123122.yaml": "d482fe907c7ce0d5adedb681c87fc1b40c9307cd30c112f5445b27d7804e0641",
+  "wordpress-checkout-mestres-wp/CVE-2025-2266.yaml": "69872ca88a8af974bf59c3888074a7d278dbb955f2dab14c3263b37c42bee783",
   "wordpress-checkview/CVE-2026-54844.yaml": "a13e5e99ef7a300bb1ed072c1414f8e3c76878902ee88f82b82ba739d42a1e86",
   "wordpress-cherry-plugin/CVE-2016-20103.yaml": "e8ae6ebccac9bb352988938c5d8c08dd6b2d5e1a69928de3a27ee9b85cead0d9",
   "wordpress-choreo-theme/CVE-2025-69165.yaml": "177c716dba4bcbecf0bfaf7878b614378878319030495059031ca15316188ee9",
@@ -12028,6 +12029,7 @@
   "wordpress-knit-pay/CVE-2026-49070.yaml": "fe24061001dd86893e63e16ce927b1a9e858e784dcb19d592e028a0acca64e1e",
   "wordpress-koji-theme/CVE-2026-74020.yaml": "23b12dae0f17ae892d185d7308af15bb9d4ad26158298480a9311217f2a4ddb7",
   "wordpress-konsept-theme/CVE-2026-39556.yaml": "7f97f86fb44cfdda7c4d19deb2ad96302d0f1710a96fc1a6730a194edf087b3d",
+  "wordpress-kubio/CVE-2025-2294.yaml": "2541e75a1c80b3ab2e791fbfe616e4494dc6f9626e7431c254f3818d8f53342e",
   "wordpress-kute-boutique-theme/CVE-2026-62099.yaml": "a8f8cb8bb3b5c82655296b269c3d2b6788a622001ee45f58b5c24cf3d9a0b2b1",
   "wordpress-kuteshop-theme/CVE-2026-62115.yaml": "ce54edc3473835641daf4dcc63b8a252f6f2f7ea3c5922d61a40c6b43bb463cd",
   "wordpress-latepoint/CVE-2026-92966.yaml": "b0e427eaf4658088ae2aa845e74a2b141cc3dce2e0852a23dd9b8c6b9b47901a",
@@ -13296,6 +13298,7 @@
   "wordpress-wp-time-capsule/CVE-2020-37255.yaml": "1d6d6189fe9a66fdec19323e9ad6e2718feead111661a3cf4fb121471df9c2f4",
   "wordpress-wp-time-capsule/CVE-2026-107236.yaml": "0ffab5883621513b9d82b78836ba9553814f6d0f8ba6ca4ce1967d3845417fa8",
   "wordpress-wp-travel-engine/CVE-2026-49770.yaml": "043e1c14c9026e7eec7dacd43f0a1b54fd8d8be563aea3a2ac5332c5d75789f7",
+  "wordpress-wp-ultimate-exporter/CVE-2025-2332.yaml": "1347637fdd3c6fc4953a5085d557bbbaf43ed29201dd413b2ab121f917971e11",
   "wordpress-wp-ultimate-recipe/CVE-2019-15836.yaml": "b2eb408998f2621201d0d25daa84ab386db633101ce3d5047ae9c7bb2f881407",
   "wordpress-wp-user-avatar/CVE-2021-24450.yaml": "3bebdcf7a6a4213d8c98c99edb716f939365a7cb315774d60b3874587c08da13",
   "wordpress-wp-user-avatar/CVE-2021-24522.yaml": "50480f01fd6dc22e1be048c412297d5b213b2c524918b9bca236aae79a226fdc",
@@ -14273,5 +14276,6 @@
   "zyxel/zyxel-nbg6716-ozkerz-command-injection.yaml": "476b5f486cdfd1438f44b2eb0fc74e3123af2e37dec3f5c490f88c076ff0a86c",
   "zyxel/zyxel-nsa310-ftp-pass-injection.yaml": "e800317cd39c88e7c869e6a317b38fef99a0df2296a4d9850de1f2006654627a",
   "zyxel/zyxel-rompager-rpauth-xss.yaml": "70b02020c6f699f9695c1c4d9f1b920792503b13e16c706a392f549f3a021cb3",
-  "zyxel/zyxel-router-http-detect.yaml": "f418f7a97d1d6210e0fedf115b3d0fc53f529f7900c742a6d5e05021ea872143"
+  "zyxel/zyxel-router-http-detect.yaml": "f418f7a97d1d6210e0fedf115b3d0fc53f529f7900c742a6d5e05021ea872143",
+  "zzcms/CVE-2025-22957.yaml": "99973ff85511c52fe8834a9422199c100e2cdea5570cf7e623f546424bf467c9"
 }

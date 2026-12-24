@@ -14727,6 +14727,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mesop-mock
 - mesop/CVE-2026-33057
 
+## mestres-kubio-exporter-zzcms-2025-mock
+- wordpress-checkout-mestres-wp/CVE-2025-2266
+- wordpress-kubio/CVE-2025-2294
+- wordpress-wp-ultimate-exporter/CVE-2025-2332
+- zzcms/CVE-2025-22957
+
 ## meta-box-aio-mock
 - wordpress-meta-box-aio/CVE-2026-14488
 
