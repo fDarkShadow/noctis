@@ -2678,6 +2678,7 @@ group "default" {
     "metinfo-mock",
     "metinfo-thumb-mock",
     "metis-wic-mock",
+    "metro-mock",
     "metz-ewio2-mock",
     "mgb-guestbook-mock",
     "micollab-mock",
@@ -5425,6 +5426,7 @@ group "default" {
     "wp-simple-ads-manager-mock",
     "wp-simple-photo-gallery-mock",
     "wp-simple-popup-images-xss-mock",
+    "wp-simple-user-capabilities-mock",
     "wp-slider-revolution-mock",
     "wp-social-connect-4551-mock",
     "wp-social-invitations-4597-mock",
@@ -29619,6 +29621,15 @@ target "metis-wic-mock" {
   context    = "../docker/metis-wic-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/metis-wic-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "metro-mock" {
+  name       = "metro-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/metro-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/metro-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -54195,6 +54206,15 @@ target "wp-simple-popup-images-xss-mock" {
   context    = "../docker/wp-simple-popup-images-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-simple-popup-images-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-simple-user-capabilities-mock" {
+  name       = "wp-simple-user-capabilities-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-simple-user-capabilities-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-simple-user-capabilities-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
