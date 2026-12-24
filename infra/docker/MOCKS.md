@@ -7532,6 +7532,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - mediawiki/mediawiki-1-15-4-xss-csrf
 - mediawiki/mediawiki-1-19-10-multiple
 - mediawiki/mediawiki-1-23-11-multiple
+- microsens-nmp/CVE-2025-49151
+- microsens-nmp/CVE-2025-49153
 - moinmoin/CVE-2009-4762
 - moinmoin/CVE-2010-0667
 - moinmoin/CVE-2010-0668
