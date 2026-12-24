@@ -3286,6 +3286,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-tnc-toolbox/CVE-2025-12539
 - wordpress-wp-directory-kit/CVE-2025-13390
 
+## cve-2025-lot2066-mock
+- abantecart/CVE-2025-50972
+- dokuwiki/CVE-2025-51958
+- mjobtime/CVE-2025-51683
+- wordpress-store-manager-connector/CVE-2025-5058
+- wordpress-store-manager-connector/CVE-2025-5058-upload
+
 ## cve-2025-lot606-mock
 - dokans/CVE-2025-70841
 - newgen-omnidocs/CVE-2025-69907
