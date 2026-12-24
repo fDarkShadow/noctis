@@ -3214,6 +3214,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## comicshout-mock
 - comicshout/CVE-2008-6425
 
+## commax-mock
+- commax-biometric-access-control/CVE-2021-47706
+- commax-smart-home/CVE-2021-47710
+
 ## communigate-detect-mock
 - communigate-pro/communigate-pro-detect
 
@@ -15382,6 +15386,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## lollms-10595-mock
 - lollms/CVE-2026-10595
 
+## longjing-bems-mock
+- longjing-bems/CVE-2021-4463
+
 ## lot105-2026-mock
 - joomla-sp-page-builder/CVE-2026-65766
 - joomla-sp-page-builder/CVE-2026-65876
@@ -23620,6 +23627,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## tftgallery-mock
 - tftgallery/CVE-2009-3912
+
+## tg8-firewall-mock
+- tg8-firewall/CVE-2021-4470
+- tg8-firewall/CVE-2021-4471
 
 ## thanos-receive-mock
 - thanos/CVE-2026-144679

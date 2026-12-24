@@ -866,6 +866,7 @@ group "default" {
     "comfyui-manager-mock",
     "comfyui-mock",
     "comicshout-mock",
+    "commax-mock",
     "communigate-detect-mock",
     "community-cms-mock",
     "community-server-tagselector-mock",
@@ -2737,6 +2738,7 @@ group "default" {
     "logstash-detect-mock",
     "lokomedia-downlot-mock",
     "lollms-10595-mock",
+    "longjing-bems-mock",
     "lot105-2026-mock",
     "lot129-2026-mock",
     "lot131-2026-mock",
@@ -4905,6 +4907,7 @@ group "default" {
     "textpattern-q-xss-mock",
     "tftgallery-adminlangfile-lfi-mock",
     "tftgallery-mock",
+    "tg8-firewall-mock",
     "thanos-receive-mock",
     "thecartpress-mock",
     "thecartpress-postids-xss-mock",
@@ -14153,6 +14156,15 @@ target "comicshout-mock" {
   context    = "../docker/comicshout-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/comicshout-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "commax-mock" {
+  name       = "commax-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/commax-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/commax-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -30882,6 +30894,15 @@ target "lollms-10595-mock" {
   context    = "../docker/lollms-10595-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/lollms-10595-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "longjing-bems-mock" {
+  name       = "longjing-bems-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/longjing-bems-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/longjing-bems-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -50254,6 +50275,15 @@ target "tftgallery-mock" {
   context    = "../docker/tftgallery-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/tftgallery-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "tg8-firewall-mock" {
+  name       = "tg8-firewall-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tg8-firewall-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tg8-firewall-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
