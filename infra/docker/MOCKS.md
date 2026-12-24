@@ -18848,6 +18848,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## paid-memberships-pro-mock
 - wordpress-paid-memberships-pro/paid-memberships-pro-memberslist-csv-disclosure
 
+## paiddl-infility-teconce-mock
+- infility-global/CVE-2025-68865
+- wordpress-allmart-core/CVE-2025-69304
+- wordpress-coven-core/CVE-2025-69295
+- wordpress-crete-core/CVE-2025-69305
+- wordpress-paid-downloads/CVE-2025-68857
+
 ## paisa-mock
 - paisa/CVE-2026-116067
 
