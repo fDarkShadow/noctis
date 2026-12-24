@@ -32,6 +32,8 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(200, SETTINGS) if VULN else self._send(401, FORBIDDEN)
         if self.path == "/wp-content/plugins/ecab-taxi-booking-manager/readme.txt":
             title = "Some Other Plugin" if OTHER else "Taxi Booking Manager for Woocommerce | E-cab"
+            if API_OFF:  # title carried by the earlier 1.3.0 builds
+                title = "Taxi Booking Manager for WooCommerce - WordPress plugin | Ecab"
             version = "1.3.0" if VULN else "1.3.1"
             return self._send(200, f"=== {title} ===\nStable tag: trunk\n\n== Changelog ==\n"
                                    f"= {version} =\n1. changes\n= 1.2.9 =\n1. changes\n", "text/plain")
