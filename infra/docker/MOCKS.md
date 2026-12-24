@@ -219,6 +219,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - adcon-a840/adcon-a840-telnet-default-root
 
 ## adforest-mock
+- adforest/CVE-2024-11350
 - adforest/CVE-2025-8359
 - adforest/CVE-2026-1729
 
@@ -2249,6 +2250,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## campaign-enterprise-mock
 - campaign-enterprise/campaign-enterprise-user-edit
 
+## campress-mock
+- campress/CVE-2024-10763
+
 ## campsite-mock
 - campsite/CVE-2009-2181
 - campsite/CVE-2009-2182
@@ -3922,6 +3926,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## datum-psm-mock
 - datum-psm/datum-psm-default-credentials
+
+## db-gpt-10902-mock
+- db-gpt/CVE-2024-10902
 
 ## db-gpt-73034-mock
 - db-gpt/CVE-2026-73034
@@ -6549,6 +6556,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## gym-management-mock
 - gym-management-system/CVE-2025-67146
+
+## h2o-3-mock
+- h2o-3/CVE-2024-10553
 
 ## h2ogpt-mock
 - h2ogpt/CVE-2026-65700
@@ -13531,6 +13541,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ipp-detect-mock
 - ipp/ipp-detect
+
+## iptanus-11613-mock
+- wordpress-wp-file-upload/CVE-2024-11613
 
 ## iq-invision-oidtable-mock
 - iq-invision/oidtable-command-injection
