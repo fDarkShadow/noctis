@@ -68,6 +68,8 @@ class Handler(BaseHTTPRequestHandler):
         m = re.search(r'name="cover_image_img"; filename="([^"/]*)"\r\nContent-Type: [^\r]+\r\n\r\n(.*?)\r\n--', data, re.S)
         if not m:
             return self._send(200, "0")
+        if 'name="description[]"' not in data:
+            return self._send(500, "critical error")
         if tuple(int(x) for x in VERSION.split(".")) >= (1, 0, 5):
             return answer("File type is not allowed. Only image files are permitted.")
         if m.group(1) not in (".", ".."):
