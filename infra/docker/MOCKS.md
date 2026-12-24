@@ -8016,6 +8016,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-tmm-content-composer/CVE-2025-53299
 - wordpress-tourfic-pro/CVE-2026-39774
 - wordpress-traveler-theme/CVE-2025-1771
+- wordpress-traveler-theme/CVE-2025-26898
 - wordpress-traveler-theme/CVE-2025-52714
 - wordpress-ultimate-addons-contact-form-7/CVE-2026-100386
 - wordpress-ultimate-addons-contact-form-7/CVE-2026-82901
@@ -23199,6 +23200,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## uicore-elements-mock
 - uicore-elements/CVE-2025-6253
+
+## ulisting-church-sqli-mock
+- wordpress-altcoin-payment-gateway/CVE-2025-26535
+- wordpress-church-admin/CVE-2025-26941
+- wordpress-multiple-shipping-billing-address/CVE-2025-26875
+- wordpress-ulisting/CVE-2025-25150
 
 ## ultimate-member-1702-mock
 - wordpress-ultimate-member/CVE-2025-1702
