@@ -4,6 +4,7 @@
 EMD_SLUG picks the plugin readme served. EMD_MODE:
   vuln         the class named in div_id is instantiated (unknown class -> fatal error)
   vuln_noajax  affected readme, admin-ajax closed (version finding only)
+  vuln_fixed_action  affected readme, action served by a fixed plugin (stray newline in its empty reply)
   patched      fixed readme, only known widgets are instantiated
   other        not this plugin
   catchall     every path answers the same error page
@@ -52,7 +53,8 @@ class Handler(BaseHTTPRequestHandler):
             if MODE == "vuln" and len(parts) > 1:
                 self._send(500, FATAL)
             else:
-                self._send(200, "")
+                # stray output from another plugin must not hide the empty reply
+                self._send(200, "\n")
         else:
             self._send(400, "0")
 
