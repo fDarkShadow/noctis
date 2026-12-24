@@ -5,6 +5,7 @@ PGPOOL_MODE
   vuln      repmgr is trusted: a session opens, SHOW pool_version answers.
   patched   AuthenticationSASL: a password is required (fixed image).
   postgres  A plain PostgreSQL trusting repmgr: SHOW pool_version is an unknown parameter.
+  trust_all Pgpool letting every user in without a password (not this flaw).
   echo      Accepts the session, then sends the query back.
   other     Not PostgreSQL: closes the connection silently.
 """
@@ -37,7 +38,7 @@ def handle(conn):
         if not 8 <= length <= 4096 or MODE == "other":
             return
         startup = read(conn, length - 4)
-        if MODE == "patched" or b"user\x00repmgr\x00" not in startup:
+        if MODE == "patched" or (MODE != "trust_all" and b"user\x00repmgr\x00" not in startup):
             conn.sendall(msg(b"R", struct.pack(">I", 10) + b"SCRAM-SHA-256\x00\x00"))
             return
         conn.sendall(msg(b"R", struct.pack(">I", 0)) + msg(b"S", b"server_version\x0016.6\x00") + msg(b"Z", b"I"))
@@ -45,7 +46,7 @@ def handle(conn):
         query = read(conn, struct.unpack(">I", read(conn, 4))[0] - 4)
         if MODE == "echo":
             conn.sendall(kind + struct.pack(">I", len(query) + 4) + query)
-        elif MODE == "vuln" and query == b"SHOW pool_version\x00":
+        elif MODE in ("vuln", "trust_all") and query == b"SHOW pool_version\x00":
             column = b"pool_version\x00" + struct.pack(">IHIhih", 0, 0, 25, -1, 0, 0)
             value = b"4.5.5 (hotooriboshi)"
             conn.sendall(msg(b"T", struct.pack(">H", 1) + column)
