@@ -20609,6 +20609,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## poptop-pptpd-mock
 - poptop/CVE-2003-0213
 
+## popularposts-avalanche-mock
+- avada-builder/CVE-2024-13345
+- ivanti-avalanche/CVE-2024-13179
+- ivanti-avalanche/CVE-2024-13181
+- wordpress-quiz-maker-pro/CVE-2024-10633
+- wordpress-wordpress-popular-posts/CVE-2024-11733
+
 ## portabase-mock
 - portabase/CVE-2026-67449
 
