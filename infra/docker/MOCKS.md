@@ -6343,6 +6343,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## greenstone-users-gdb-mock
 - greenstone/greenstone-users-gdb-disclosure
 
+## greeny-fitline-harper-theme-mock
+- wordpress-confidant-theme/CVE-2025-53440
+- wordpress-fitline-theme/CVE-2025-53438
+- wordpress-greenorganic-theme/CVE-2025-53437
+- wordpress-greeny-theme/CVE-2025-53441
+- wordpress-harper-theme/CVE-2025-53439
+
 ## greymatter-2816-mock
 - greymatter/CVE-2005-2816
 
@@ -25547,6 +25554,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-monyxi-theme/CVE-2025-49367
 - wordpress-palladio-theme/CVE-2025-49368
 
+## wordpress-lot2306-mock
+- wordpress-davenport-theme/CVE-2025-52811
+- wordpress-domnoo-theme/CVE-2025-52812
+- wordpress-katerio-theme/CVE-2025-52810
+- wordpress-national-weather-service-alerts/CVE-2025-52809
+- wordpress-ova-brw/CVE-2025-52814
+
 ## wordpress-lot342-2026-mock
 - wordpress-backup-backup/CVE-2026-39480
 - wordpress-broadcast-live-video/CVE-2026-27053
@@ -25974,6 +25988,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-good-mood-theme/CVE-2025-58894
 - wordpress-legacy-theme/CVE-2025-58709
 - wordpress-towny-theme/CVE-2025-58889
+
+## wordpress-themes-2319-mock
+- wordpress-festy-theme/CVE-2025-58879
+- wordpress-pathfinder-theme/CVE-2025-58885
+- wordpress-playful-theme/CVE-2025-58890
+- wordpress-sanger-theme/CVE-2025-58891
+- wordpress-theflash-theme/CVE-2025-58888
 
 ## wordpress-themes-lfi-198-mock
 - wordpress-armania-theme/CVE-2026-62092
