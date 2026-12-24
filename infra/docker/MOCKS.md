@@ -6902,6 +6902,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - hp-smh/hp-smh-6-2-multiple
 - hpe-edgeconnect-orchestrator/CVE-2026-63455
 - hpe-edgeconnect-orchestrator/CVE-2026-63456
+- infoblox-netmri/CVE-2025-32814
 - interchange/response-splitting-version
 - jenkins/CVE-2012-0785
 - jenkins/CVE-2012-4438
@@ -7441,6 +7442,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - tomee/CVE-2026-111244
 - tomee/CVE-2026-111256
 - tomee/CVE-2026-111264
+- urbango-membership/CVE-2025-3278
 - wordpress-abelle-theme/CVE-2025-69142
 - wordpress-advanced-posts-listing/CVE-2026-39796
 - wordpress-agora-theme/CVE-2026-65578
@@ -12253,6 +12255,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## infility-global-mock
 - infility-global/CVE-2025-15268
+
+## infoblox-netmri-32814-mock
+- infoblox-netmri/CVE-2025-32814
 
 ## infoblox-netmri-detect-mock
 - infoblox-netmri/infoblox-netmri-detect
@@ -20495,6 +20500,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - asterisk/CVE-2022-26498
 - asterisk/CVE-2022-26499
 - asterisk/CVE-2022-26651
+- audiocodes/CVE-2025-32106
 
 ## sit-2235-mock
 - support-incident-tracker/CVE-2012-2235
