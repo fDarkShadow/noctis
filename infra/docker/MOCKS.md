@@ -1501,6 +1501,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - icewarp/CVE-2020-27982
 - icewarp/CVE-2023-39699
 - icewarp/CVE-2023-39700
+- icewarp/CVE-2025-14500
 - icewarp/CVE-2025-40630
 - icewarp/CVE-2025-40631
 - icewarp/CVE-2025-40632
@@ -2198,6 +2199,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## celerbb-mock
 - celerbb/CVE-2009-0711
 
+## centreon-awie-15026-mock
+- centreon/CVE-2025-15026
+
 ## centreon-awie-15029-mock
 - centreon/CVE-2025-15029
 
@@ -2212,6 +2216,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - centreon/CVE-2015-1560
 
 ## centrestack-mock
+- centrestack/CVE-2025-14611
 - centrestack/CVE-2025-30406
 - centrestack/CVE-2026-54363
 - centrestack/CVE-2026-54365
@@ -14733,6 +14738,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mesop-mock
 - mesop/CVE-2026-33057
 
+## mestres-kubio-exporter-zzcms-2025-mock
+- wordpress-checkout-mestres-wp/CVE-2025-2266
+- wordpress-kubio/CVE-2025-2294
+- wordpress-wp-ultimate-exporter/CVE-2025-2332
+- zzcms/CVE-2025-22957
+
 ## meta-box-aio-mock
 - wordpress-meta-box-aio/CVE-2026-14488
 
@@ -25148,6 +25159,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wpadverts/CVE-2026-11801
 
 ## wpcom-member-mock
+- wpcom-member/CVE-2025-1475
 - wpcom-member/CVE-2026-104803
 
 ## wpdatatables-49080-mock

@@ -581,6 +581,7 @@ group "default" {
     "cctiddly-mock",
     "cdp-storage-lot573-mock",
     "celerbb-mock",
+    "centreon-awie-15026-mock",
     "centreon-awie-15029-mock",
     "centreon-awie-mock",
     "centreon-login-injection-mock",
@@ -2692,6 +2693,7 @@ group "default" {
     "mereo-traversal-mock",
     "meshery-mock",
     "mesop-mock",
+    "mestres-kubio-exporter-zzcms-2025-mock",
     "meta-box-aio-mock",
     "metabase-mock",
     "metacart-mock",
@@ -10925,6 +10927,15 @@ target "celerbb-mock" {
   context    = "../docker/celerbb-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/celerbb-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "centreon-awie-15026-mock" {
+  name       = "centreon-awie-15026-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/centreon-awie-15026-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/centreon-awie-15026-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -29797,6 +29808,15 @@ target "mesop-mock" {
   context    = "../docker/mesop-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mesop-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mestres-kubio-exporter-zzcms-2025-mock" {
+  name       = "mestres-kubio-exporter-zzcms-2025-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mestres-kubio-exporter-zzcms-2025-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mestres-kubio-exporter-zzcms-2025-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
