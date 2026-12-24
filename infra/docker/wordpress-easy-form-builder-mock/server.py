@@ -5,9 +5,15 @@ vuln    : 4.0.11 readme, short recovery token looked up (200 success:false)
 patched : 4.0.12 readme, short token rejected with 400
 norest  : 4.0.11 readme, REST API closed (version-only finding)
 other   : WordPress without the plugin, every unknown path answers the home page
+CVE-2025-54678 (tracking page + confirmation code route):
+sqli       : 3.8.15 readme, UNION row echoed
+sqlifixed  : 3.8.16 readme, confirmation code bound (not found)
+sqlinopage : 3.8.15 readme, no tracking page (version-only finding)
+sqliecho   : 3.8.16 readme, the route echoes the request body back
 """
 import json
 import os
+import re
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from urllib.parse import unquote
 
@@ -15,6 +21,9 @@ from mocklib import serve
 
 MODE = os.environ.get("EFB_MODE", "patched")
 VERSION = "4.0.12" if MODE == "patched" else "4.0.11"
+VERSION = {"sqli": "3.8.15", "sqlifixed": "3.8.16", "sqlinopage": "3.8.15", "sqliecho": "3.8.16"}.get(MODE, VERSION)
+SQLI_PAGE = MODE in ("sqli", "sqlifixed", "sqliecho")
+SID = "261224120000abcdef012"
 README = (f"=== Easy Form Builder by WhiteStudio — Drag & Drop Form Builder ===\n"
           f"Stable tag: {VERSION}\n")
 
@@ -39,17 +48,36 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(200, "<html><title>Just another WordPress site</title></html>", "text/html")
         if path == "/wp-content/plugins/easy-form-builder/readme.txt":
             return self._send(200, README, "text/plain")
+        if SQLI_PAGE and path.startswith("/?rest_route=/wp/v2/pages&search=confirmation_code_finder"):
+            return self._send(200, [{"id": 7}])
+        if SQLI_PAGE and path == "/?page_id=7":
+            return self._send(200, f'<script>var ajax_object_efm = {{"ajax_url":"x","sid":"{SID}"}};</script>', "text/html")
         if path == "/?rest_route=/Emsfb/v1/nonce/refresh" and MODE != "norest":
             return self._send(200, {"nonce": "0123456789"})
         self._send(404, "Not found", "text/plain")
 
     def do_POST(self):
-        self.rfile.read(int(self.headers.get("Content-Length") or 0))
+        body = self.rfile.read(int(self.headers.get("Content-Length") or 0)).decode("utf-8", "replace")
         path = unquote(self.path)
+        if SQLI_PAGE and path == "/?rest_route=/Emsfb/v1/forms/response/get":
+            return self._track(body)
         if path == "/?rest_route=/Emsfb/v1/forms/recovery/efb_set_password" and MODE in ("vuln", "patched"):
             refused = {"success": False, "data": "Error! Please try again later."}
             return self._send(200 if MODE == "vuln" else 400, refused)
         self._send(404, "Not found", "text/plain")
+
+    def _track(self, body):
+        if MODE == "sqliecho":
+            return self._send(200, body)
+        try:
+            data = json.loads(body)
+        except ValueError:
+            return self._send(400, {"code": "rest_invalid_json"})
+        hit = re.search(r"' UNION SELECT 0x5b5d,0,(\d+)\*(\d+),1#$", data.get("value", ""))
+        if MODE == "sqli" and data.get("sid") == SID and hit:
+            row = {"content": "[]", "msg_id": "0", "track": str(int(hit[1]) * int(hit[2])), "date": "1"}
+            return self._send(200, {"success": True, "data": {"success": True, "value": row, "content": []}})
+        self._send(200, {"success": True, "data": {"success": False, "m": "Confirmation code not found"}})
 
 
 if __name__ == "__main__":
