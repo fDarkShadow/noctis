@@ -5389,12 +5389,14 @@ group "default" {
     "wordpress-community-events-12646-mock",
     "wordpress-contact-form-by-supsystic-mock",
     "wordpress-copypress-rest-api-mock",
+    "wordpress-coschool-mock",
     "wordpress-cpi-upload-mock",
     "wordpress-cptda-mock",
     "wordpress-crawlrate-yolink-mock",
     "wordpress-cron-22622-mock",
     "wordpress-custom-api-generator-mock",
     "wordpress-custom-css-js-php-mock",
+    "wordpress-dash-mock",
     "wordpress-debugger-troubleshooter-mock",
     "wordpress-designfolio-plus-mock",
     "wordpress-dirtrav-mock",
@@ -5428,6 +5430,7 @@ group "default" {
     "wordpress-gdpr-cookie-consent-api-mock",
     "wordpress-gf-multi-uploader-5581-mock",
     "wordpress-ghost-mock",
+    "wordpress-gnucommerce-mock",
     "wordpress-gravity-smtp-mock",
     "wordpress-gravityexport-lite-mock",
     "wordpress-hb-audio-gallery-mock",
@@ -5489,12 +5492,14 @@ group "default" {
     "wordpress-nmedia-uploader-53132-mock",
     "wordpress-nospampti-mock",
     "wordpress-notification-master-mock",
+    "wordpress-nrgfashion-mock",
     "wordpress-object-sync-mock",
     "wordpress-online-contact-widget-mock",
     "wordpress-opal-estate-pro-mock",
     "wordpress-orderconvo-mock",
     "wordpress-paymob-sqli-mock",
     "wordpress-payplug-mock",
+    "wordpress-payu-india-2025-mock",
     "wordpress-personal-qr-message-mock",
     "wordpress-phastpress-mock",
     "wordpress-photocrati-100016-mock",
@@ -54251,6 +54256,15 @@ target "wordpress-copypress-rest-api-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-coschool-mock" {
+  name       = "wordpress-coschool-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-coschool-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-coschool-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-cpi-upload-mock" {
   name       = "wordpress-cpi-upload-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -54302,6 +54316,15 @@ target "wordpress-custom-css-js-php-mock" {
   context    = "../docker/wordpress-custom-css-js-php-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-custom-css-js-php-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-dash-mock" {
+  name       = "wordpress-dash-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-dash-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-dash-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -54599,6 +54622,15 @@ target "wordpress-ghost-mock" {
   context    = "../docker/wordpress-ghost-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-ghost-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-gnucommerce-mock" {
+  name       = "wordpress-gnucommerce-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-gnucommerce-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-gnucommerce-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -55151,6 +55183,15 @@ target "wordpress-notification-master-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-nrgfashion-mock" {
+  name       = "wordpress-nrgfashion-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-nrgfashion-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-nrgfashion-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-object-sync-mock" {
   name       = "wordpress-object-sync-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -55202,6 +55243,15 @@ target "wordpress-payplug-mock" {
   context    = "../docker/wordpress-payplug-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-payplug-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-payu-india-2025-mock" {
+  name       = "wordpress-payu-india-2025-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-payu-india-2025-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-payu-india-2025-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
