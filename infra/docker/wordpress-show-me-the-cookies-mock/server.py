@@ -5,7 +5,7 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from urllib.parse import parse_qs, unquote, urlsplit
 from mocklib import serve
 
-# vuln: release 1.0 (cookie values go through do_shortcode); patched: 1.1 (values escaped, no shortcodes).
+# vuln: release 1.0 (cookie values go through do_shortcode); patched: 1.1 (no do_shortcode).
 VULN = os.environ.get("SMTC_MODE", "patched") == "vuln"
 NOPAGE = os.environ.get("SMTC_NOPAGE") == "1"  # plugin active, no page carries the shortcode
 OTHER = os.environ.get("SMTC_OTHER") == "1"
