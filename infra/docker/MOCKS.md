@@ -2993,6 +2993,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## convertforms-65758-mock
 - joomla-convert-forms/CVE-2026-65758
 
+## convoy-52562-mock
+- convoy/CVE-2025-52562
+
 ## copilot-mock
 - copilot/CVE-2026-42869
 
@@ -12349,6 +12352,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## inverseflow-mock
 - inverseflow/xss-ticketview
+
+## invision-community-47916-mock
+- invision-power-board/CVE-2025-47916
 
 ## invision-power-board-1785-mock
 - invision-power-board/CVE-2004-1785
@@ -25294,6 +25300,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## yeswiki-116207-mock
 - yeswiki/CVE-2026-116207
+
+## yeswiki-46348-mock
+- yeswiki/CVE-2025-46348
 
 ## yeswiki-52770-mock
 - yeswiki/CVE-2026-52770
