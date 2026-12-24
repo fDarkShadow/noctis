@@ -24,9 +24,9 @@ class Handler(BaseHTTPRequestHandler):
         if self.path == BASE + "readme.txt" and SOURCE == "readme":
             return self._send(200, "=== WP Directorybox Manager ===\nStable tag: %s\n" % version, "text/plain")
         if self.path == "/" and SOURCE in ("assets", "libs"):
-            tags = '<script src="%sassets/js/swiper.min.js?ver=1.2.0"></script>' % BASE
+            tags = '<script src="%sassets/js/markerclusterer.js?ver=2.1.0"></script>' % BASE
             if SOURCE == "assets":
-                tags += '<link href="%sassets/css/frontend.css?ver=%s">' % (BASE, version)
+                tags += '<link href="%sassets/css/wp-directorybox-frontend.css?ver=%s">' % (BASE, version)
             return self._send(200, '<html><meta name="generator" content="WordPress 6.7"><script src="/wp-includes/js/a.js?ver=6.7"></script>%s</html>' % tags)
         self._send(404, "Not found")
 

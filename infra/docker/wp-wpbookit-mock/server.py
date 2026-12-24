@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""WPBookit: README.txt and the edit_profile_data AJAX route. WPB_PREFIX installs WordPress in a folder; WPB_NOEXEC serves uploads as text."""
+"""WPBookit: README.txt and the edit_profile_data AJAX route. WPB_PREFIX installs WordPress in a folder; WPB_NOEXEC serves uploads as text, WPB_FORBID forbids them."""
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from mocklib import serve
@@ -9,6 +9,7 @@ import re
 import time
 PREFIX = os.environ.get("WPB_PREFIX", "")
 NOEXEC = os.environ.get("WPB_NOEXEC", "") == "1"
+FORBID = os.environ.get("WPB_FORBID", "") == "1"
 UPLOADS = {}
 
 class Handler(BaseHTTPRequestHandler):
@@ -27,6 +28,8 @@ class Handler(BaseHTTPRequestHandler):
         if path == "/wp-content/plugins/wpbookit/README.txt":
             v = "1.0.0" if VULN else "1.0.3"
             return self._send(200, "=== WPBookit ===\nStable tag: %s\n" % v, "text/plain")
+        if FORBID and path.startswith("/wp-content/uploads/"):
+            return self._send(403, "Forbidden")
         if path in UPLOADS:
             src = UPLOADS[path]
             if NOEXEC:
