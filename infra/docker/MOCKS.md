@@ -12449,6 +12449,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - ibm-tivoli-endpoint-manager/CVE-2014-6113
 
 ## ibm-verify-access-mock
+- ibm-verify-access/CVE-2025-36354
 - ibm-verify-access/ibm-verify-access-deserialization-rce
 
 ## ibm-wcm-0714-mock
@@ -25290,6 +25291,16 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wowza-streaming-engine-detect-mock
 - wowza-streaming-engine/wowza-streaming-engine-detect
+
+## wp-2025-lot2182-mock
+- wordpress-azurecurve-shortcodes-in-comments/CVE-2025-2809
+- wordpress-azurecurve-shortcodes-in-comments/CVE-2025-2809-comment
+- wordpress-layoutboxx/CVE-2025-2802
+- wordpress-layoutboxx/CVE-2025-2802-comment
+- wordpress-order-post/CVE-2025-2805
+- wordpress-order-post/CVE-2025-2805-comment
+- wordpress-so-called-air-quotes/CVE-2025-2803
+- wordpress-so-called-air-quotes/CVE-2025-2803-comment
 
 ## wp-2026-lot300-mock
 - wordpress-my-sticky-bar/CVE-2026-3657
