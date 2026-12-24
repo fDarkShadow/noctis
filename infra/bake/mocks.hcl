@@ -1835,6 +1835,7 @@ group "default" {
     "greeny-fitline-harper-theme-mock",
     "greymatter-2816-mock",
     "grmlt-wp01-mock",
+    "grocerymart-mock",
     "groupoffice-mock",
     "groupwise-admin-console-detect-mock",
     "gscripts-dns-tools-mock",
@@ -3400,6 +3401,7 @@ group "default" {
     "ollama-mock",
     "ollance-member-login-mock",
     "omni-secure-browse-mock",
+    "omniapp-mock",
     "omnigen2-rl-mock",
     "omnipro-httpd-mock",
     "omnistar-dms-xss-mock",
@@ -22738,6 +22740,15 @@ target "grmlt-wp01-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "grocerymart-mock" {
+  name       = "grocerymart-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/grocerymart-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/grocerymart-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "groupoffice-mock" {
   name       = "groupoffice-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -36720,6 +36731,15 @@ target "omni-secure-browse-mock" {
   context    = "../docker/omni-secure-browse-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/omni-secure-browse-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "omniapp-mock" {
+  name       = "omniapp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/omniapp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/omniapp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

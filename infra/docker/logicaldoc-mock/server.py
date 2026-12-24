@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
+from urllib.parse import parse_qs, urlsplit
 from mocklib import serve
 
 VULN = os.environ.get("LOGICALDOC_MODE", "patched") == "vuln"
@@ -23,8 +24,26 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(data)
 
+    def sharefile(self):
+        mode = os.environ.get("MOCK_SHAREFILE", "")
+        query = parse_qs(urlsplit(self.path).query)
+        host = "%s.%s" % (query.get("subdomain", [""])[0], query.get("apicp", [""])[0])
+        if mode == "vuln":
+            err = "%s: Name or service not known" % host
+        elif mode == "patched":
+            err = "Invalid session"
+        elif mode == "unlicensed":
+            return self._send(500, "com.logicaldoc.gui.common.client.ServerException: Feature not enabled")
+        elif mode == "reflect":
+            return self._send(200, "<html><body>%s</body></html>" % self.path)
+        else:
+            return self._send(404, "Not found")
+        self._send(200, "Sorry, got this error: %s\n\nPlease look at the logs for more details.\n" % err, "text/plain")
+
     def route(self):
         prefix = "/logicaldoc" if VARIANT == "context" else ""
+        if urlsplit(self.path).path == prefix + "/sharefile-callback":
+            return self.sharefile()
         if self.path != prefix + "/androidstatus.jsp":
             return self._send(404, "Not found")
         self._send(200, '\n\n{"installed":true,"maintenance":false,"version":"%s","versionstring":"%s","productname":"%s","product":"%s"}\n'
