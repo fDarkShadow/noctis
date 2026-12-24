@@ -6,7 +6,7 @@ JAVO_MODE
   confonly  only wp-config.php is readable (open_basedir)
   version   the action answers nothing; style.css announces 2.0.0 (version branch)
   patched   the action answers nothing; style.css announces 3.0.0
-  catchall  every address returns a passwd line (not wrapped in the callback; control must suppress)
+  catchall  every address returns a passwd line, not wrapped in the callback (rejected by the wrapper check)
   echoall   every admin-ajax call returns callback(passwd) whatever fn is (the control must suppress)
   other     another theme: 404
 """

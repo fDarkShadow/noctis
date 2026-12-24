@@ -7,6 +7,7 @@ JSQL_MODE
   patched   the parameter is cast/escaped (normal page); the manifests announce later releases
   version   no error is shown but the manifests announce the affected releases (version branch)
   reflect   every page echoes the decoded query string (must stay clean)
+  xpath     a fixed, unrelated XPATH error that echoes the request; later releases (must stay clean)
   other     not Joomla: 404 everywhere
 """
 import os
@@ -44,11 +45,13 @@ class Handler(BaseHTTPRequestHandler):
         path = parts.path
         if MODE == "other":
             return self._send(404, "Not found")
+        if MODE == "xpath" and path == "/index.php":
+            return self._send(500, "XPATH syntax error: '~1~' " + unquote(parts.query))
         if MODE == "reflect":
             return self._send(200, "<html>" + unquote(parts.query) + "</html>")
         for com, (xml, name, bad, good) in MANIFESTS.items():
             if path == f"/administrator/components/{com}/{xml}.xml":
-                ver = good if MODE == "patched" else bad
+                ver = good if MODE in ("patched", "xpath") else bad
                 return self._send(200, f'<?xml version="1.0"?><extension type="component" version="3.0"><name>{name}</name><version>{ver}</version></extension>', "text/xml")
         if path == "/index.php":
             opt = q.get("option", [""])[0]
