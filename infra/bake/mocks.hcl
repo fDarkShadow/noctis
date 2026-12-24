@@ -5443,6 +5443,7 @@ group "default" {
     "wordpress-directiq-mock",
     "wordpress-dirtrav-mock",
     "wordpress-document-embedder-mock",
+    "wordpress-don-teconce-shinetheme-core-mock",
     "wordpress-duoshuo-mock",
     "wordpress-duplicator-installer-mock",
     "wordpress-dzs-videogallery-source-xss-mock",
@@ -5624,6 +5625,7 @@ group "default" {
     "wordpress-tableon-mock",
     "wordpress-tagninja-mock",
     "wordpress-theme-my-login-mock",
+    "wordpress-thememove-lfi-mock",
     "wordpress-themerex-505-mock",
     "wordpress-themes-2214-mock",
     "wordpress-themes-lfi-198-mock",
@@ -54828,6 +54830,15 @@ target "wordpress-document-embedder-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-don-teconce-shinetheme-core-mock" {
+  name       = "wordpress-don-teconce-shinetheme-core-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-don-teconce-shinetheme-core-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-don-teconce-shinetheme-core-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-duoshuo-mock" {
   name       = "wordpress-duoshuo-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -56454,6 +56465,15 @@ target "wordpress-theme-my-login-mock" {
   context    = "../docker/wordpress-theme-my-login-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-theme-my-login-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-thememove-lfi-mock" {
+  name       = "wordpress-thememove-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-thememove-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-thememove-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
