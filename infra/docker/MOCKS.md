@@ -3568,6 +3568,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dahua-33045-mock
 - dahua/CVE-2021-33045
 
+## dahua-34059-mock
+- dahua/CVE-2025-34059
+
 ## dahua-9680-mock
 - dahua/CVE-2019-9680
 
@@ -10227,6 +10230,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - serendipity/CVE-2017-5609
 - serendipity/CVE-2019-11870
 - shiny/CVE-2026-123729
+- sitecore/CVE-2025-34139
 - siyuan/CVE-2026-134245
 - siyuan/CVE-2026-134247
 - siyuan/CVE-2026-134249
@@ -14047,6 +14051,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## limbo-cms-mock
 - limbo-cms/CVE-2005-4317
+
+## limesurvey-34120-mock
+- limesurvey/CVE-2025-34120
 
 ## limesurvey-detect-mock
 - limesurvey/limesurvey-detect
