@@ -4912,6 +4912,7 @@ group "default" {
     "ueditor-mock",
     "uhttp-traversal-mock",
     "uicore-elements-mock",
+    "ulisting-church-sqli-mock",
     "ultimate-member-1702-mock",
     "ultimate-member-93428-mock",
     "ultimate-store-kit-mock",
@@ -50041,6 +50042,15 @@ target "uicore-elements-mock" {
   context    = "../docker/uicore-elements-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/uicore-elements-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ulisting-church-sqli-mock" {
+  name       = "ulisting-church-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ulisting-church-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ulisting-church-sqli-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
