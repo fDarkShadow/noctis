@@ -2146,6 +2146,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## canon-printer-http-detect-mock
 - canon/canon-printer-http-detect
 
+## cap-collectif-mock
+- cap-collectif/CVE-2025-47292
+
 ## capella-mock
 - capella/CVE-2025-15688
 
@@ -3595,6 +3598,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## data-center-audit-mock
 - data-center-audit/CVE-2018-25189
+
+## data-center-expert-mock
+- ecostruxure-data-center-expert/CVE-2025-50121
 
 ## databasus-mock
 - databasus/CVE-2026-110770
@@ -14777,6 +14783,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## mcp-gitlab-mock
 - mcp-gitlab/CVE-2026-61560
+
+## mcp-inspector-mock
+- mcp-inspector/CVE-2025-49596
 
 ## mcp-memory-service-mock
 - mcp-memory-service/CVE-2026-157277
