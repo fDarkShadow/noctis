@@ -24464,7 +24464,6 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-click-pledge-wpjobboard/CVE-2025-49455
 - wordpress-postapanduri/CVE-2025-49452
 - wordpress-sms-alert/CVE-2025-49915
-- wordpress-wp-lead-capture/CVE-2025-49055
 
 ## wordpress-2026-lot112-mock
 - bit-integrations/CVE-2026-15006
