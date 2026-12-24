@@ -2955,6 +2955,7 @@ group "default" {
     "muucmf-mock",
     "mvnforum-1183-mock",
     "mwdb-core-mock",
+    "my-auctions-allegro-mock",
     "my-dealer-cms-mock",
     "my-little-forum-email-xss-mock",
     "myauth3-gateway-mock",
@@ -32336,6 +32337,15 @@ target "mwdb-core-mock" {
   context    = "../docker/mwdb-core-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mwdb-core-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "my-auctions-allegro-mock" {
+  name       = "my-auctions-allegro-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/my-auctions-allegro-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/my-auctions-allegro-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
