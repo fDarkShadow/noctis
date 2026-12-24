@@ -1693,6 +1693,7 @@ group "default" {
     "gitlab-detect-mock",
     "gitlab-mock",
     "gitlab-password-reset-mock",
+    "gitlab-saml-2256-mock",
     "gitlab-swagger-sandbox-mock",
     "gitlab-uninitialized-admin-mock",
     "gitlist-mock",
@@ -4148,6 +4149,7 @@ group "default" {
     "sangoma-nsc-mock",
     "sangoma-sbc-detect-mock",
     "santafox-mock",
+    "sante-pacs-2264-mock",
     "sanyo-camera-mock",
     "sap-commerce-datahub-mock",
     "sap-configservlet-mock",
@@ -5213,6 +5215,7 @@ group "default" {
     "wondercms-page-lfi-mock",
     "wonderdesk-1788-mock",
     "woo-jtl-connector-mock",
+    "woo-product-filter-2317-mock",
     "woo-product-filter-mock",
     "woocommerce-blocks-mock",
     "woolentor-lfi-mock",
@@ -21132,6 +21135,15 @@ target "gitlab-password-reset-mock" {
   context    = "../docker/gitlab-password-reset-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/gitlab-password-reset-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "gitlab-saml-2256-mock" {
+  name       = "gitlab-saml-2256-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/gitlab-saml-2256-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/gitlab-saml-2256-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -43069,6 +43081,15 @@ target "santafox-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "sante-pacs-2264-mock" {
+  name       = "sante-pacs-2264-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sante-pacs-2264-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sante-pacs-2264-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "sanyo-camera-mock" {
   name       = "sanyo-camera-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -52594,6 +52615,15 @@ target "woo-jtl-connector-mock" {
   context    = "../docker/woo-jtl-connector-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/woo-jtl-connector-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "woo-product-filter-2317-mock" {
+  name       = "woo-product-filter-2317-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/woo-product-filter-2317-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/woo-product-filter-2317-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
