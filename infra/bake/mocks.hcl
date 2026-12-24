@@ -131,6 +131,7 @@ group "default" {
     "aitemi-m300-mock",
     "aiwu-mock",
     "aj-report-mock",
+    "aj-report-tokenfilter-mock",
     "ajax-load-more-mock",
     "ajax-store-locator-download-lfi-mock",
     "ajaxplorer-10013-mock",
@@ -166,6 +167,7 @@ group "default" {
     "allegro-rompager-mock",
     "allocpsa-sessid-xss-mock",
     "allsky-mock",
+    "allsky-savefile-mock",
     "allwebmenus-mock",
     "alpha-asl26555-mock",
     "alstrasoft-askme-mock",
@@ -226,6 +228,7 @@ group "default" {
     "apache-mod-perl-status-exposed-mock",
     "apache-mod-proxy-mock",
     "apache-modssl-mock",
+    "apache-pinot-mock",
     "apache-roller-mock",
     "apache-server-info-mock",
     "apache-solr-8796-mock",
@@ -916,6 +919,7 @@ group "default" {
     "craftcms-graphql-mock",
     "craftcms-mock",
     "crafti-spin-ziston-mock",
+    "crater-mock",
     "crawl4ai-mock",
     "crawlab-mock",
     "crawltrack-mock",
@@ -1348,6 +1352,7 @@ group "default" {
     "easyio-signin-mock",
     "easyphp-phpinfo-exposure-mock",
     "easysiteedit-lfi-mock",
+    "easyvirt-dcscope-mock",
     "eaton-nsm-54161-mock",
     "ecava-integraxor-mock",
     "eccube-154041-mock",
@@ -1616,6 +1621,7 @@ group "default" {
     "formie-mock",
     "formio-path-case-mock",
     "formmail-mock",
+    "formupload-2024-wp-mock",
     "formychat-mock",
     "forticlientems-21643-mock",
     "forticlientems-35616-mock",
@@ -1638,6 +1644,7 @@ group "default" {
     "foscam-default-credentials-mock",
     "foscam-mock",
     "fotoweb-login-xss-mock",
+    "four-faith-mock",
     "foxel-mock",
     "foxweb-mock",
     "fprime-gds-mock",
@@ -2815,6 +2822,7 @@ group "default" {
     "majordomo2-mock",
     "mako-detect-mock",
     "mako-server-examples-mock",
+    "mall-authfilter-mock",
     "mall4j-mock",
     "maltrail-mock",
     "mambo-1203-mock",
@@ -4160,6 +4168,7 @@ group "default" {
     "raritan-poweriq-detect-mock",
     "raritan-poweriq-mock",
     "raritan-poweriq-secret-token-mock",
+    "rasa-mock",
     "raytha-mock",
     "rcblog-mock",
     "rclone-mock",
@@ -7526,6 +7535,15 @@ target "aj-report-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "aj-report-tokenfilter-mock" {
+  name       = "aj-report-tokenfilter-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/aj-report-tokenfilter-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/aj-report-tokenfilter-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "ajax-load-more-mock" {
   name       = "ajax-load-more-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -7837,6 +7855,15 @@ target "allsky-mock" {
   context    = "../docker/allsky-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/allsky-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "allsky-savefile-mock" {
+  name       = "allsky-savefile-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/allsky-savefile-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/allsky-savefile-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -8373,6 +8400,15 @@ target "apache-modssl-mock" {
   context    = "../docker/apache-modssl-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/apache-modssl-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "apache-pinot-mock" {
+  name       = "apache-pinot-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/apache-pinot-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/apache-pinot-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -14549,6 +14585,15 @@ target "crafti-spin-ziston-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "crater-mock" {
+  name       = "crater-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/crater-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/crater-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "crawl4ai-mock" {
   name       = "crawl4ai-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -18416,6 +18461,15 @@ target "easysiteedit-lfi-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "easyvirt-dcscope-mock" {
+  name       = "easyvirt-dcscope-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/easyvirt-dcscope-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/easyvirt-dcscope-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "eaton-nsm-54161-mock" {
   name       = "eaton-nsm-54161-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -20813,6 +20867,15 @@ target "formmail-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "formupload-2024-wp-mock" {
+  name       = "formupload-2024-wp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/formupload-2024-wp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/formupload-2024-wp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "formychat-mock" {
   name       = "formychat-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -21004,6 +21067,15 @@ target "fotoweb-login-xss-mock" {
   context    = "../docker/fotoweb-login-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/fotoweb-login-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "four-faith-mock" {
+  name       = "four-faith-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/four-faith-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/four-faith-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -31530,6 +31602,15 @@ target "mako-server-examples-mock" {
   context    = "../docker/mako-server-examples-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mako-server-examples-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mall-authfilter-mock" {
+  name       = "mall-authfilter-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mall-authfilter-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mall-authfilter-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -43550,6 +43631,15 @@ target "raritan-poweriq-secret-token-mock" {
   context    = "../docker/raritan-poweriq-secret-token-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/raritan-poweriq-secret-token-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "rasa-mock" {
+  name       = "rasa-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/rasa-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/rasa-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
