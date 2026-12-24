@@ -2,7 +2,7 @@
 """Fireshare (CVE-2025-67728): interface script bundle and public upload.
 
 MODE: vuln (1.2.30, file name reaches a shell) | patched (1.3.0, name sanitised). PUBLIC=off disables public uploads.
-PRODUCT=other serves an unrelated site. Nothing is executed: the two commands the test sends are recognised.
+PRODUCT=other serves an unrelated site. VERSION overrides the release. Nothing is executed: the two commands the test sends are recognised.
 """
 import os
 import re
@@ -13,7 +13,7 @@ from mocklib import serve
 VULN = os.environ.get("MODE", "patched") == "vuln"
 PUBLIC = os.environ.get("PUBLIC", "on") == "on"
 OTHER = os.environ.get("PRODUCT") == "other"
-VERSION = "1.2.30" if VULN else "1.3.0"
+VERSION = os.environ.get("VERSION") or ("1.2.30" if VULN else "1.3.0")
 BUNDLE = "/static/js/main.5c204178.js"
 PUBLISHED = {}
 
