@@ -21431,6 +21431,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## rezervi-mock
 - rezervi/CVE-2010-0983
 
+## rezgo-pluginpass-smsa-mock
+- wordpress-fancy-product-designer/CVE-2024-51919
+- wordpress-multiple-shipping-billing-address/CVE-2024-56290
+- wordpress-pluginpass/CVE-2024-54291
+- wordpress-rezgo/CVE-2024-53800
+- wordpress-smsa-shipping/CVE-2024-49249
+
 ## rhinos-mock
 - rhinos/rhinos-gradient-tam-traversal
 

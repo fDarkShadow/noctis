@@ -4245,6 +4245,7 @@ group "default" {
     "revsense-mock",
     "rexec-service-detect-mock",
     "rezervi-mock",
+    "rezgo-pluginpass-smsa-mock",
     "rhinos-mock",
     "riak-http-mock",
     "riak-pb-detect-mock",
@@ -44333,6 +44334,15 @@ target "rezervi-mock" {
   context    = "../docker/rezervi-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/rezervi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "rezgo-pluginpass-smsa-mock" {
+  name       = "rezgo-pluginpass-smsa-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/rezgo-pluginpass-smsa-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/rezgo-pluginpass-smsa-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
