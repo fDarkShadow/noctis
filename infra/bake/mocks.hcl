@@ -4794,6 +4794,7 @@ group "default" {
     "ultravnc-repeater-mock",
     "umbraco-mock",
     "una-cms-mock",
+    "unform-mock",
     "ungallery-source-pic-lfi-mock",
     "ungallery-source-zip-lfi-mock",
     "unifi-mock",
@@ -48743,6 +48744,15 @@ target "una-cms-mock" {
   context    = "../docker/una-cms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/una-cms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "unform-mock" {
+  name       = "unform-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/unform-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/unform-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
