@@ -25235,6 +25235,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-thumbpress-mock
 - wordpress-thumbpress/CVE-2026-32549
 
+## wordpress-ti-staggs-printcart-upload-mock
+- wordpress-hospital-management/CVE-2025-39380
+- wordpress-printcart/CVE-2025-47641
+- wordpress-staggs/CVE-2025-47637
+- wordpress-ti-woocommerce-wishlist/CVE-2025-47577
+- wordpress-wpams/CVE-2025-39401
+
 ## wordpress-tillkit-mock
 - wordpress-tillkit/CVE-2026-91078
 
