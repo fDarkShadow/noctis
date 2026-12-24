@@ -4232,6 +4232,7 @@ group "default" {
     "sharp-mx-m850-mock",
     "sharp-printer-http-detect-mock",
     "shellshock-mock",
+    "shibboleth-sp-mock",
     "shinobi-82448-mock",
     "shopplus-mock",
     "shopzilla-search-xss-mock",
@@ -43770,6 +43771,15 @@ target "shellshock-mock" {
   context    = "../docker/shellshock-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/shellshock-mock:${variant}"]
+}
+
+target "shibboleth-sp-mock" {
+  name       = "shibboleth-sp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/shibboleth-sp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/shibboleth-sp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "shinobi-82448-mock" {
