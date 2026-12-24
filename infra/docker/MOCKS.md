@@ -25596,13 +25596,6 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-national-weather-service-alerts/CVE-2025-52809
 - wordpress-ova-brw/CVE-2025-52814
 
-## wordpress-lot2316-mock
-- wordpress-indutri-theme/CVE-2025-58214
-- wordpress-ireca-theme/CVE-2025-54716
-- wordpress-sala-theme/CVE-2025-54709
-- wordpress-xinterio-theme/CVE-2025-54690
-- wordpress-youtube-showcase/CVE-2025-54731
-
 ## wordpress-lot2328-theme-mock
 - wordpress-billey-theme/CVE-2025-59558
 - wordpress-chinchilla-theme/CVE-2025-60042
@@ -27523,6 +27516,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## xinference-mock
 - xinference/CVE-2026-85668
+
+## xinterio-youtube-showcase-mock
+- wordpress-indutri-theme/CVE-2025-58214
+- wordpress-ireca-theme/CVE-2025-54716
+- wordpress-sala-theme/CVE-2025-54709
+- wordpress-xinterio-theme/CVE-2025-54690
+- wordpress-youtube-showcase/CVE-2025-54731
 
 ## xiongmai-dvr-mock
 - xiongmai-dvr/CVE-2016-1000245
