@@ -5587,6 +5587,7 @@ group "default" {
     "wowstore-mock",
     "wowza-engine-manager-web-detect-mock",
     "wowza-streaming-engine-detect-mock",
+    "wp-2025-lot2182-mock",
     "wp-2026-lot300-mock",
     "wp-2026-lot381-mock",
     "wp-2026-lot466-mock",
@@ -56010,6 +56011,15 @@ target "wowza-streaming-engine-detect-mock" {
   context    = "../docker/wowza-streaming-engine-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wowza-streaming-engine-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-2025-lot2182-mock" {
+  name       = "wp-2025-lot2182-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-2025-lot2182-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-2025-lot2182-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
