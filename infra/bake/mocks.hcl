@@ -2032,6 +2032,7 @@ group "default" {
     "icecms-111673-mock",
     "icecms-111686-mock",
     "icecms-mock",
+    "icecms-square-mock",
     "icecoder-mock",
     "icehrm-login-key-xss-mock",
     "icewarp-55507-mock",
@@ -24459,6 +24460,15 @@ target "icecms-mock" {
   context    = "../docker/icecms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/icecms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "icecms-square-mock" {
+  name       = "icecms-square-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/icecms-square-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/icecms-square-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
