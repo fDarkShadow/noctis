@@ -1039,6 +1039,7 @@ group "default" {
     "dell-omsa-6272-mock",
     "dell-powerprotect-36594-mock",
     "dell-powerprotect-detect-mock",
+    "dell-sonic-snmp-mock",
     "dell-storage-manager-mock",
     "dell-unity-mock",
     "delta-dvp12se-mock",
@@ -15210,6 +15211,14 @@ target "dell-powerprotect-detect-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dell-powerprotect-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dell-sonic-snmp-mock" {
+  name       = "dell-sonic-snmp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dell-sonic-snmp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dell-sonic-snmp-mock:${variant}"]
 }
 
 target "dell-storage-manager-mock" {
