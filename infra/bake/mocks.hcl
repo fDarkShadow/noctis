@@ -1505,6 +1505,7 @@ group "default" {
     "flowise-lot638-mock",
     "flussonic-traversal-lfi-mock",
     "flynax-flr-mock",
+    "fog-getfiles-mock",
     "fog-server-sqli-mock",
     "fonality-trixbox-mock",
     "foosun-dotnetcms-mock",
@@ -19319,6 +19320,15 @@ target "flynax-flr-mock" {
   context    = "../docker/flynax-flr-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/flynax-flr-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "fog-getfiles-mock" {
+  name       = "fog-getfiles-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/fog-getfiles-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/fog-getfiles-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
