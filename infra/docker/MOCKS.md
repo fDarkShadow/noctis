@@ -3476,6 +3476,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dashboard-builder-14615-mock
 - wordpress-dashboard-builder/CVE-2025-14615
 
+## data-center-audit-mock
+- data-center-audit/CVE-2018-25189
+
 ## databasus-mock
 - databasus/CVE-2026-110770
 
@@ -16362,6 +16365,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## nessusd-detect-mock
 - nessus/nessusd-detect
 
+## net-billetterie-mock
+- net-billetterie/CVE-2018-25167
+
 ## net2ftp-errormessage-xss-mock
 - net2ftp/login-small-errormessage-xss
 
@@ -19889,6 +19895,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## serva32-traversal-mock
 - serva32/serva32-backslash-traversal
 
+## servedir-mock
+- servedir/CVE-2018-25446
+
 ## serverzilla-mock
 - serverzilla/CVE-2018-25196
 
@@ -19913,6 +19922,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## servicenow-ssti-mock
 - servicenow/CVE-2024-4879
+
+## serviio-mock
+- serviio/CVE-2017-20220
 
 ## servision-mock
 - servision/CVE-2015-0930
