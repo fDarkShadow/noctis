@@ -974,6 +974,7 @@ group "default" {
     "dahua-13130-mock",
     "dahua-2017-mock",
     "dahua-33045-mock",
+    "dahua-34059-mock",
     "dahua-9680-mock",
     "dahua-default-creds-mock",
     "dahua-mock",
@@ -2508,6 +2509,7 @@ group "default" {
     "lighttpd-mock",
     "lil-http-server-mock",
     "limbo-cms-mock",
+    "limesurvey-34120-mock",
     "limesurvey-detect-mock",
     "limewire-mock",
     "limny-5343-mock",
@@ -14664,6 +14666,15 @@ target "dahua-33045-mock" {
   context    = "../docker/dahua-33045-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dahua-33045-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dahua-34059-mock" {
+  name       = "dahua-34059-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dahua-34059-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dahua-34059-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -28373,6 +28384,15 @@ target "limbo-cms-mock" {
   context    = "../docker/limbo-cms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/limbo-cms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "limesurvey-34120-mock" {
+  name       = "limesurvey-34120-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/limesurvey-34120-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/limesurvey-34120-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
