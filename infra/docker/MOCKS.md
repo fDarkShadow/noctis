@@ -1112,6 +1112,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## avtech-machine-cgi-mock
 - avtech/avtech-machine-cgi-exposure
 
+## avtech-search-cgi-mock
+- avtech/CVE-2025-34054
+
 ## avtech-verifycode-mock
 - avtech/ip-camera-default-credentials
 
@@ -2433,6 +2436,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## cisco-ios-ftp-mock
 - cisco-ios/CVE-2007-2586
+
+## cisco-ios-xe-wlc-mock
+- cisco-ios-xe/CVE-2025-20188
 
 ## cisco-ip-phone-detection-mock
 - cisco-ip-phone/cisco-ip-phone-detection
@@ -4771,6 +4777,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## expedition-5910-mock
 - expedition/CVE-2024-5910
+- expedition/CVE-2025-0107
 
 ## expedition-mock
 - expedition/CVE-2024-9463
@@ -12751,6 +12758,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## joomla-1453-mock
 - joomla/CVE-2013-1453
 
+## joomla-2017-sqli-mock
+- joomla-joomrecipe/CVE-2017-20278
+- joomla-myportfolio/CVE-2017-20280
+- joomla-payage/CVE-2017-20279
+- joomla-simgenealogy/CVE-2017-20276
+
 ## joomla-2710-mock
 - joomla/CVE-2011-2710
 
@@ -12988,6 +13001,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - joomla-responsive-portfolio/CVE-2017-20258
 - joomla-survey-force/CVE-2017-20256
 
+## joomla-lot716-mock
+- joomla-lmsking/CVE-2017-20274
+- joomla-registrationpro/CVE-2017-20273
+- joomla-streetguess/CVE-2017-20271
+- joomla-twitchtv/CVE-2017-20270
+- joomla-upl/CVE-2017-20272
+
 ## joomla-lqm-mock
 - joomla/joomla-lqm-itemid-sqli
 
@@ -13108,6 +13128,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## joomla-spidercalendar-mock
 - joomla/spidercalendar-calendar-id-sqli
+
+## joomla-sqli-2017-lot715-mock
+- joomla-calendar-planner/CVE-2017-20267
+- joomla-flip-wall/CVE-2017-20265
+- joomla-kissgallery/CVE-2017-20269
+- joomla-sp-movie-database/CVE-2017-20266
+- joomla-zap-calendar/CVE-2017-20268
 
 ## joomla-sqli-may17-mock
 - joomla/CVE-2017-8917
@@ -15068,6 +15095,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## moxa-mgate-detect-mock
 - moxa-mgate/moxa-mgate-detect
+
+## moxa-mxros-snmp-mock
+- moxa-edr/CVE-2025-6950
 
 ## moxa-mxview-detect-mock
 - moxa-mxview/moxa-mxview-detect
@@ -19830,6 +19860,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sandbox-admin-lfi-mock
 - sandbox/sandbox-admin-lfi
 
+## sangfor-edr-mock
+- sangfor-edr/CVE-2025-34041
+
 ## sangoma-nsc-mock
 - sangoma-nsc/CVE-2017-17430
 
@@ -19975,6 +20008,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## seeyon-a6-mock
 - seeyon-oa/CVE-2015-20122
+
+## seeyon-oa-wpsassist-mock
+- seeyon-oa/CVE-2025-34040
 
 ## segue-cms-mock
 - segue-cms/CVE-2006-5497
@@ -22614,6 +22650,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## weaver-eoffice-mock
 - weaver-eoffice/CVE-2022-50993
 
+## weaver-eoffice-uploadfile-mock
+- weaver-eoffice/CVE-2025-34046
+
 ## weaver-exportimport-mock
 - weaver-ecology/CVE-2021-48023
 
@@ -23672,6 +23711,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-iwantonebutton-xss-mock
 - wordpress-iwantonebutton/wordpress-iwantonebutton-post-id-xss
+
+## wordpress-javo-foodbakery-mock
+- wordpress-foodbakery/CVE-2025-0180
+- wordpress-foodbakery/CVE-2025-0181
+- wordpress-javo-core/CVE-2025-0177
 
 ## wordpress-jsmultihotel-mock
 - wordpress/js-multihotel-delete-img-xss
@@ -25382,6 +25426,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## yonyou-ksoa-mock
 - yonyou-ksoa/CVE-2022-50973
+
+## yonyou-nc-mock
+- yonyou-nc/CVE-2025-34039
 
 ## yonyou-u8-crm-emaildata-mock
 - yonyou-u8-crm/CVE-2023-54403
