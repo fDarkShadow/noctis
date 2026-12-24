@@ -3828,6 +3828,7 @@ group "default" {
     "projectsend-4854-mock",
     "projectsend-detect-mock",
     "projectsend-mock",
+    "projectworlds-timetable-mock",
     "prolink-prn2001-default-mock",
     "prometheus-mock",
     "promotic-mock",
@@ -4034,6 +4035,7 @@ group "default" {
     "ruckus-unleashed-mock",
     "ruflo-mcp-bridge-mock",
     "runtipi-mock",
+    "ruoyi-login-mock",
     "rusersd-mock",
     "ruubikcms-image-mock",
     "rvr-tex-mock",
@@ -5487,6 +5489,7 @@ group "default" {
     "wp-feed-news-dt-mock",
     "wp-feedlist-4637-mock",
     "wp-fgallery-plus-album-xss-mock",
+    "wp-file-delete-actions-mock",
     "wp-file-manager-25213-mock",
     "wp-filemanager-mock",
     "wp-flagem-cid-xss-mock",
@@ -40083,6 +40086,15 @@ target "projectsend-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "projectworlds-timetable-mock" {
+  name       = "projectworlds-timetable-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/projectworlds-timetable-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/projectworlds-timetable-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "prolink-prn2001-default-mock" {
   name       = "prolink-prn2001-default-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -41911,6 +41923,15 @@ target "runtipi-mock" {
   context    = "../docker/runtipi-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/runtipi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ruoyi-login-mock" {
+  name       = "ruoyi-login-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ruoyi-login-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ruoyi-login-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -54930,6 +54951,15 @@ target "wp-fgallery-plus-album-xss-mock" {
   context    = "../docker/wp-fgallery-plus-album-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-fgallery-plus-album-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-file-delete-actions-mock" {
+  name       = "wp-file-delete-actions-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-file-delete-actions-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-file-delete-actions-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
