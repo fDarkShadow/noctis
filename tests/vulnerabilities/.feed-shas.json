@@ -11799,7 +11799,7 @@
   "wordpress-count-per-day/count-per-day-notes-stored-xss.yaml": "c04772450da6de7b935db0deb012a4141667d6e83e3825d6f5751505d33e4025",
   "wordpress-court-reservation/CVE-2026-1250.yaml": "5aa9b43a614bc7205b60d112df3f22bfdb8c1254bb7dc68366fae810910591e8",
   "wordpress-court-reservation/CVE-2026-127001.yaml": "0db3c9ad5c6bea3d8c60addb177d99888746650444f45acd03147d073196807f",
-  "wordpress-cp-contact-form-with-paypal/CVE-2025-13384.yaml": "d9c22e325a970dd55f7e81046973c0089ac57729db094990447f4cfd0af0c169",
+  "wordpress-cp-contact-form-with-paypal/CVE-2025-13384.yaml": "44ffeb89b75cf29cfaa480f87369dd02f1009d94ae30fddc035d7ef982ab18e7",
   "wordpress-cpi-wp-migration/CVE-2025-11170.yaml": "8b3948780a3a588e00f6132754a7a617cafc9cd463d654cde3bbdc256c2c7cb1",
   "wordpress-crawlomatic/CVE-2025-4389.yaml": "2a9b726876f3a8d16da845e0b0e8694cc6b7c344585a93aa4becf5963baf4c1b",
   "wordpress-creative-mail-by-constant-contact/CVE-2022-44740.yaml": "9eeb08206f0199ba2e6f54a521763144a73b324c2b379093558fc1b7621434e5",
