@@ -13,7 +13,7 @@ MODE = os.environ.get("TG_MODE", "patched")
 FORM = ('<title>%s | Login</title><form action="change_s_pwd.php" method="POST">'
         '<input name="login_id"><input type="text" name="login_key"></form>')
 DONE = "<html><head><script>alert('Change Unsuccessful');</script></head></html>"
-SLEEP = re.compile(r"^x' OR \(SELECT SLEEP\((\d)\)\)='9$")
+SLEEP = re.compile(r"^x' OR \(SELECT 1 FROM \(SELECT SLEEP\((\d)\)\)t\)='9$")
 
 
 class Handler(BaseHTTPRequestHandler):

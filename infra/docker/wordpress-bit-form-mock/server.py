@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Bit Form readme mock for CVE-2025-6679. BF_MODE: vuln (2.20.4), patched (2.20.5), other (another plugin)."""
+"""Bit Form readme mock for CVE-2025-6679. BF_MODE: vuln (2.20.3), patched (2.20.4), other (another plugin)."""
 import os
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
@@ -23,7 +23,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if self.path == "/wp-content/plugins/bit-form/readme.txt":
             name = "Contact Form builder by Other Forms" if MODE == "other" else "Contact Form builder by Bit Form: Multi Step Form"
-            version = "2.20.5" if MODE == "patched" else "2.20.4"
+            version = "2.20.4" if MODE == "patched" else "2.20.3"
             return self._send(200, "=== %s ===\nContributors: bitpressadmin\nStable tag: %s\n" % (name, version))
         self._send(404, "Not found")
 
