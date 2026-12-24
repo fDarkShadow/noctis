@@ -6343,6 +6343,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## greenstone-users-gdb-mock
 - greenstone/greenstone-users-gdb-disclosure
 
+## greeny-fitline-harper-theme-mock
+- wordpress-confidant-theme/CVE-2025-53440
+- wordpress-fitline-theme/CVE-2025-53438
+- wordpress-greenorganic-theme/CVE-2025-53437
+- wordpress-greeny-theme/CVE-2025-53441
+- wordpress-harper-theme/CVE-2025-53439
+
 ## greymatter-2816-mock
 - greymatter/CVE-2005-2816
 

@@ -1801,6 +1801,7 @@ group "default" {
     "greenbone-gvm-creds-mock",
     "greenbone-omp-mock",
     "greenstone-users-gdb-mock",
+    "greeny-fitline-harper-theme-mock",
     "greymatter-2816-mock",
     "groupoffice-mock",
     "groupwise-admin-console-detect-mock",
@@ -22307,6 +22308,15 @@ target "greenstone-users-gdb-mock" {
   context    = "../docker/greenstone-users-gdb-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/greenstone-users-gdb-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "greeny-fitline-harper-theme-mock" {
+  name       = "greeny-fitline-harper-theme-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/greeny-fitline-harper-theme-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/greeny-fitline-harper-theme-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
