@@ -4,7 +4,7 @@
 
 LOT2239_PRODUCT picks the plugin (catalog|postmash|woozone|nextcart|quads), LOT2239_MODE vuln|patched.
 LOT2239_VARIANT: other (another plugin's readme, no plugin behaviour), inactive (vulnerable readme,
-no injectable code), slow (every plugin reply is late), hiccup (one isolated late reply), noreadme.
+no injectable code), trunk (readme without a version), slow (every plugin reply is late), hiccup (one isolated late reply), noreadme.
 """
 import os
 import re
@@ -57,10 +57,12 @@ class Handler(BaseHTTPRequestHandler):
         url = urlsplit(self.path)
         slug, head, old, new = READMES[PRODUCT]
         version = old if VULN else new
-        if url.path == "/wp-content/plugins/%s/readme.txt" % slug and VARIANT != "noreadme":
+        if url.path == "/wp-content/plugins/%s/%s" % (slug, "README.txt" if PRODUCT == "postmash" else "readme.txt") and VARIANT != "noreadme":
             if VARIANT == "other":
                 head = "=== Another Plugin ===\nContributors: someone\n"
-            if PRODUCT == "nextcart":
+            if VARIANT == "trunk":
+                body = head + "Stable tag: trunk\n"
+            elif PRODUCT == "nextcart":
                 body = head + "Stable tag: trunk\n\n== Changelog ==\n\n= 1.0.0 =\n* First\n\n= %s =\n* Fixes\n" % version
             else:
                 body = head + "Stable tag: %s\n" % version
