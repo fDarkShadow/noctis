@@ -444,6 +444,7 @@ group "default" {
     "blackstratus-logstorm-detect-mock",
     "blackstratus-logstorm-mock",
     "blindblog-mock",
+    "blis-care2x-seeyon-mock",
     "blob-blog-mock",
     "blogcms-mock",
     "blogengine-mock",
@@ -901,7 +902,6 @@ group "default" {
     "cve-2026-lot572-mock",
     "cve-2026-lot576-mock",
     "cve-2026-lot680-mock",
-    "cve-2026-lot685-mock",
     "cve2026-lot468-mock",
     "cvs-pserver-mock",
     "cvsweb-detect-mock",
@@ -9582,6 +9582,15 @@ target "blindblog-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "blis-care2x-seeyon-mock" {
+  name       = "blis-care2x-seeyon-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/blis-care2x-seeyon-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/blis-care2x-seeyon-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "blob-blog-mock" {
   name       = "blob-blog-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -13672,15 +13681,6 @@ target "cve-2026-lot680-mock" {
   context    = "../docker/cve-2026-lot680-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cve-2026-lot680-mock:${variant}"]
-  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
-}
-
-target "cve-2026-lot685-mock" {
-  name       = "cve-2026-lot685-mock-${variant}"
-  matrix     = { variant = ["vuln", "patched"] }
-  context    = "../docker/cve-2026-lot685-mock"
-  dockerfile = "Dockerfile.${variant}"
-  tags       = ["noctis/cve-2026-lot685-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
