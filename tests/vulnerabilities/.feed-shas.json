@@ -4568,7 +4568,7 @@
   "wordpress-javo-core/CVE-2025-58877.yaml": "01da30a9274dad8af58808f2b7915742ac0fbd27cd725752dcf8a49a3ca4dbd9",
   "wordpress-responsive-sidebar/CVE-2025-60073.yaml": "81993b4f5eaee5abb9cda1c6611ed256877f26d838f782d65c98d62cd4c8e850",
   "wordpress-traveler-theme/CVE-2025-59011.yaml": "23fad92197c47b08aff5f2539ec377261fec7bcd4f53a8e2cc213a33d0aabbab",
-  "huijietong/CVE-2024-13991.yaml": "b707761b7247624cba858104d1169741be25d21fd381ac46476cb6b8d2d0068d",
+  "huijietong/CVE-2024-13991.yaml": "2c7bb363d7ac98f6ec1986f1d5dc0c4e8b698cf452723436391e87480e704c83",
   "logicaldoc/CVE-2024-12245.yaml": "ccd3c5693bd0524f9203582f3a5e2d4bcbb933b59cf31b9ad5a3a9fd9056d2c6",
   "logicaldoc/CVE-2024-54445.yaml": "bde7eda1882e928a7e1211cf2ccf4545215bc7d398a8fba0812d0ec90513c9d1",
   "spon-broadcast/CVE-2024-13982.yaml": "47acb997fe4b020b7d5c3b57439204580c81eb0028bb8c9874a5e244518d4128",
