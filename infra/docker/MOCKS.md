@@ -11600,6 +11600,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-duplicate-wp-page-post/CVE-2022-2152
 - wordpress-easy-appointments/CVE-2026-2262
 - wordpress-easy-fancybox/CVE-2019-16524
+- wordpress-easy-real-estate/CVE-2024-32555
 - wordpress-easy-wp-smtp/CVE-2020-35234
 - wordpress-easy-wp-smtp/CVE-2022-3334
 - wordpress-easy-wp-smtp/CVE-2022-42699
@@ -11821,6 +11822,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-jet-booking/CVE-2026-54820
 - wordpress-jet-engine/CVE-2026-12360
 - wordpress-jet-engine/CVE-2026-66613
+- wordpress-job-board-light/CVE-2024-43243
 - wordpress-js-support-ticket/CVE-2026-2511
 - wordpress-js-support-ticket/CVE-2026-48886
 - wordpress-kadence-starter-templates/CVE-2022-3679
@@ -12117,6 +12119,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-premmerce-wishlist/CVE-2026-54849
 - wordpress-premmerce-wishlist/CVE-2026-97268
 - wordpress-premmerce-wishlist/CVE-2026-97273
+- wordpress-pressmart-theme/CVE-2024-13797
 - wordpress-pricing-table-by-supsystic/CVE-2020-37243
 - wordpress-pricing-table-by-supsystic/CVE-2020-9392
 - wordpress-pricing-table-by-supsystic/CVE-2020-9393
@@ -12138,6 +12141,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-quiz-master-next/CVE-2020-35951
 - wordpress-real-time-find-and-replace/CVE-2020-13641
 - wordpress-real-time-validation-for-gravity-forms/CVE-2025-48330
+- wordpress-realhomes-theme/CVE-2024-32444
 - wordpress-realhomes-theme/CVE-2025-49867
 - wordpress-recover-exit/CVE-2026-9662
 - wordpress-recover-wc-abandoned-cart/CVE-2025-47608
@@ -12404,6 +12408,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-widget-logic/CVE-2019-12826
 - wordpress-wise-chat/CVE-2019-6780
 - wordpress-wishlist-member/CVE-2026-12949
+- wordpress-wolmart-theme/CVE-2024-13793
 - wordpress-wonderm00ns-simple-facebook-open-graph-tags/CVE-2018-0579
 - wordpress-woo-bulk-price-update/CVE-2023-28665
 - wordpress-woo-checkout-field-editor-pro/CVE-2022-3490
@@ -13991,6 +13996,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## jira-mock
 - jira/CVE-2021-26086
+
+## job-board-light-mock
+- wordpress-job-board-light/CVE-2024-43243-upload
 
 ## jobhut-mock
 - jobhut/CVE-2009-4797
