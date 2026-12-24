@@ -7165,8 +7165,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - hp-smh/hp-smh-6-2-multiple
 - hpe-edgeconnect-orchestrator/CVE-2026-63455
 - hpe-edgeconnect-orchestrator/CVE-2026-63456
+- hpe-edgeconnect-sdwan/CVE-2025-37124
 - infoblox-netmri/CVE-2025-32814
 - interchange/response-splitting-version
+- itranswarp/CVE-2025-28041
 - jenkins/CVE-2012-0785
 - jenkins/CVE-2012-4438
 - jenkins/CVE-2012-4439
@@ -7805,6 +7807,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-stifli-backup-tools/CVE-2026-97240
 - wordpress-story-chief/CVE-2025-7441
 - wordpress-taskbot/CVE-2026-39753
+- wordpress-the-wound/CVE-2025-2558
 - wordpress-tiger-theme/CVE-2025-13675
 - wordpress-tourfic-pro/CVE-2026-39774
 - wordpress-traveler-theme/CVE-2025-1771
