@@ -5762,7 +5762,9 @@ group "default" {
     "wp-lot2150-mock",
     "wp-lot2179-mock",
     "wp-lot2199-mock",
+    "wp-lot2229-mock",
     "wp-lot2231-mock",
+    "wp-lot2234-mock",
     "wp-lot226-mock",
     "wp-lot239-2026-mock",
     "wp-lot248-mock",
@@ -6090,6 +6092,7 @@ group "default" {
     "zoneminder-5367-mock",
     "zoneminder-mock",
     "zoo-donations-2026-mock",
+    "zoo-project-mock",
     "zookeeper-mock",
     "zoom-telephonics-toolbox-mock",
     "zoomsounds-wp-mock",
@@ -57650,12 +57653,30 @@ target "wp-lot2199-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wp-lot2229-mock" {
+  name       = "wp-lot2229-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-lot2229-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-lot2229-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wp-lot2231-mock" {
   name       = "wp-lot2231-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
   context    = "../docker/wp-lot2231-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-lot2231-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-lot2234-mock" {
+  name       = "wp-lot2234-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-lot2234-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-lot2234-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -60591,6 +60612,15 @@ target "zoo-donations-2026-mock" {
   context    = "../docker/zoo-donations-2026-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/zoo-donations-2026-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "zoo-project-mock" {
+  name       = "zoo-project-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/zoo-project-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/zoo-project-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
