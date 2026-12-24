@@ -5289,6 +5289,7 @@ group "default" {
     "windows-ce-telnet-mock",
     "wing-ftp-mock",
     "wing-ftp-web-detect-mock",
+    "winger-detailx-renewal-themes-mock",
     "winmail-server-mock",
     "winsatan-ftp-mock",
     "winstone-mock",
@@ -53485,6 +53486,15 @@ target "wing-ftp-web-detect-mock" {
   context    = "../docker/wing-ftp-web-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wing-ftp-web-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "winger-detailx-renewal-themes-mock" {
+  name       = "winger-detailx-renewal-themes-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/winger-detailx-renewal-themes-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/winger-detailx-renewal-themes-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
