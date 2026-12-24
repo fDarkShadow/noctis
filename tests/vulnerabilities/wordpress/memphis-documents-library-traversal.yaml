@@ -1,4 +1,4 @@
-# Memphis Documents Library (WordPress plugin) — directory traversal through mdocs-img-preview
+# Memphis Documents Library (WordPress plugin) — directory traversal through mdocs-img-preview (CVE-2016-20100)
 #
 # The mdocs-img-preview parameter of the /mdocs-posts/ page of the Memphis Documents Library plugin is used as a file
 # path without being confined to the upload directory, so ../ sequences read any file the web server can read (the
@@ -22,8 +22,9 @@ description: |
   to a file that does not exist as a control, then with a ../ path to wp-config.php. The finding is reported when only
   the second reply carries the DB_NAME, DB_USER and DB_PASSWORD constant names, showing that a file outside the
   plugin directory was read. The test only reads files and records none of the configuration values.
-cves: []
-severity: medium
+cves: [CVE-2016-20100]
+cvss: 7.5
+severity: high
 category: file-read
 confidence_base: 0.30
 tags: [wordpress, memphis-documents-library, directory-traversal]
@@ -31,6 +32,7 @@ services: [http, https]
 author: noctis
 version: "1.0.0"
 references:
+  - "https://nvd.nist.gov/vuln/detail/CVE-2016-20100"
   - "OpenVAS/Greenbone NASL 2016/gb_wordpress_memphis_document_library_dir_trav_vuln.nasl (GPL-2.0-only)"
 
 steps:

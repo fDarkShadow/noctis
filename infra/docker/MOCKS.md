@@ -12985,6 +12985,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - joomla-responsive-portfolio/CVE-2017-20258
 - joomla-survey-force/CVE-2017-20256
 
+## joomla-lot716-mock
+- joomla-lmsking/CVE-2017-20274
+- joomla-registrationpro/CVE-2017-20273
+- joomla-streetguess/CVE-2017-20271
+- joomla-twitchtv/CVE-2017-20270
+- joomla-upl/CVE-2017-20272
+
 ## joomla-lqm-mock
 - joomla/joomla-lqm-itemid-sqli
 
@@ -14096,6 +14103,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-with-spritz/CVE-2018-25329
 - zechat/CVE-2018-25338
 - zechat/CVE-2018-25339
+
+## lot699-2018-mock
+- collectric-cmu/CVE-2018-25379
+- joomla-ek-rishta/CVE-2018-25348
+- pcviewer/CVE-2018-25365
+- smartshop/CVE-2018-25340
+- smartshop/CVE-2018-25342
 
 ## lot702-sqli-mock
 - eregistrasi-pencak-silat/CVE-2018-25385
@@ -17250,7 +17264,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - open-ftpd/open-ftpd-retr-traversal
 
 ## open-ises-mock
-- open-ises/CVE-2018-25408
+- tickets-cad/CVE-2018-25408
 
 ## open-realty-mock
 - open-realty/open-realty-select-users-template-lfi
@@ -22601,6 +22615,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - weaver-ecology/CVE-2021-48013
 - weaver-ecology/CVE-2026-22679
 
+## weaver-ecology-signature-mock
+- weaver-ecology/CVE-2016-20097
+
 ## weaver-ecology-xmlrpc-mock
 - weaver-ecology/CVE-2022-50992
 
@@ -23989,6 +24006,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-silverorchid-xss-mock
 - wordpress-silverorchid/wordpress-silverorchid-search-xss
+
+## wordpress-simple-backup-mock
+- wordpress-simple-backup/CVE-2016-20076
 
 ## wordpress-simple-membership-97337-mock
 - wordpress-simple-membership/CVE-2026-97337
