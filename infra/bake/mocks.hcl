@@ -2350,6 +2350,7 @@ group "default" {
     "lamp-cloud-mock",
     "lancom-detect-mock",
     "land-down-under-mock",
+    "landchat-mock",
     "landesk-management-agent-detect-mock",
     "landray-oa-mock",
     "landray-oa-treexml-mock",
@@ -26731,6 +26732,15 @@ target "land-down-under-mock" {
   context    = "../docker/land-down-under-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/land-down-under-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "landchat-mock" {
+  name       = "landchat-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/landchat-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/landchat-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

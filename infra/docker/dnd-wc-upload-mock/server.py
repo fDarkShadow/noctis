@@ -5,6 +5,7 @@ DND_MODE    "vuln" answers like 1.1.7, "patched" like 1.1.8
 DND_DIR     directory WordPress lives under (default "")
 DND_OTHER   "1": another plugin owns the nonce action and there is no plugin readme
 DND_OLD     "1": a release without the nonce action (readme only, 1.0.5)
+DND_VERSION version announced by the readme instead of the one implied above
 """
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -34,7 +35,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         if self.path == README and not OTHER:
-            version = "1.0.5" if OLD else "1.1.7" if VULN else "1.1.8"
+            version = os.environ.get("DND_VERSION") or ("1.0.5" if OLD else "1.1.7" if VULN else "1.1.8")
             self._send(200, "=== Drag and Drop Multiple File Upload for WooCommerce ===\nStable tag: %s\n" % version,
                        "text/plain")
         else:
