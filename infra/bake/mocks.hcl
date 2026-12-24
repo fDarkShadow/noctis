@@ -100,6 +100,7 @@ group "default" {
     "aerospike-info-mock",
     "aerospike-xdr-mock",
     "afian-document-manager-mock",
+    "aflinks-booster-puzzles-mock",
     "aflog-mock",
     "afp-dsi-mock",
     "afs-callback-mock",
@@ -867,6 +868,7 @@ group "default" {
     "compactcms-afdrukken-xss-mock",
     "compaq-wbem-mock",
     "compaq-web-mgmt-mock",
+    "compare-booster-mock",
     "comparison-engine-power-mock",
     "composer-files-mock",
     "conceptronic-nas-mock",
@@ -4165,6 +4167,7 @@ group "default" {
     "raritan-poweriq-detect-mock",
     "raritan-poweriq-mock",
     "raritan-poweriq-secret-token-mock",
+    "rasa-mock",
     "raytha-mock",
     "rcblog-mock",
     "rclone-mock",
@@ -7248,6 +7251,15 @@ target "afian-document-manager-mock" {
   context    = "../docker/afian-document-manager-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/afian-document-manager-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "aflinks-booster-puzzles-mock" {
+  name       = "aflinks-booster-puzzles-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/aflinks-booster-puzzles-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/aflinks-booster-puzzles-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -14111,6 +14123,15 @@ target "compaq-web-mgmt-mock" {
   context    = "../docker/compaq-web-mgmt-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/compaq-web-mgmt-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "compare-booster-mock" {
+  name       = "compare-booster-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/compare-booster-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/compare-booster-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -43598,6 +43619,15 @@ target "raritan-poweriq-secret-token-mock" {
   context    = "../docker/raritan-poweriq-secret-token-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/raritan-poweriq-secret-token-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "rasa-mock" {
+  name       = "rasa-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/rasa-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/rasa-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
