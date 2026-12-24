@@ -2364,6 +2364,7 @@ group "default" {
     "kubeflow-pipelines-mock",
     "kubernetes-mock",
     "kusabax-animation-id-xss-mock",
+    "kuwfi-gc111-mock",
     "kyocera-1026-mock",
     "kyocera-50932-mock",
     "kyocera-printer-http-detect-mock",
@@ -2571,6 +2572,7 @@ group "default" {
     "machform-mock",
     "macos-ds-store-mock",
     "macosx-finder-mock",
+    "madara-mock",
     "madong-mock",
     "magento-2461-mock",
     "magento-ext-2026-mock",
@@ -4042,6 +4044,7 @@ group "default" {
     "sato-printer-http-detect-mock",
     "sato-printers-default-credentials-mock",
     "saurus-cms-1562-mock",
+    "sauter-modulo-mock",
     "savant-mock",
     "sawmill-users-cfg-mock",
     "scadabr-mock",
@@ -4992,9 +4995,11 @@ group "default" {
     "wedgeos-ssgimages-mock",
     "wegia-control-mock",
     "wegia-login-mock",
+    "weidmueller-ie-sw-mock",
     "weidmueller-router-mock",
     "wekan-mock",
     "weknora-mock",
+    "welotec-egos-mock",
     "wepresent-wipg-detect-mock",
     "wepresent-wipg-mock",
     "werss-mock",
@@ -26915,6 +26920,15 @@ target "kusabax-animation-id-xss-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "kuwfi-gc111-mock" {
+  name       = "kuwfi-gc111-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/kuwfi-gc111-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/kuwfi-gc111-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "kyocera-1026-mock" {
   name       = "kyocera-1026-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -28759,6 +28773,15 @@ target "macosx-finder-mock" {
   context    = "../docker/macosx-finder-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/macosx-finder-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "madara-mock" {
+  name       = "madara-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/madara-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/madara-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -41897,6 +41920,14 @@ target "saurus-cms-1562-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "sauter-modulo-mock" {
+  name       = "sauter-modulo-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sauter-modulo-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sauter-modulo-mock:${variant}"]
+}
+
 target "savant-mock" {
   name       = "savant-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -50399,6 +50430,14 @@ target "wegia-login-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "weidmueller-ie-sw-mock" {
+  name       = "weidmueller-ie-sw-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/weidmueller-ie-sw-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/weidmueller-ie-sw-mock:${variant}"]
+}
+
 target "weidmueller-router-mock" {
   name       = "weidmueller-router-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -50423,6 +50462,15 @@ target "weknora-mock" {
   context    = "../docker/weknora-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/weknora-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "welotec-egos-mock" {
+  name       = "welotec-egos-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/welotec-egos-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/welotec-egos-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

@@ -4089,6 +4089,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## dnd-wc-upload-mock
 - wordpress-drag-and-drop-multiple-file-upload-woocommerce/CVE-2025-2941
+- wordpress-drag-and-drop-multiple-file-upload-woocommerce/CVE-2025-4403
 - wordpress-drag-and-drop-multiple-file-upload-woocommerce/CVE-2026-16054
 
 ## dnet-live-stats-mock
@@ -13630,6 +13631,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## kusabax-animation-id-xss-mock
 - kusabax/kusabax-animation-id-xss
 
+## kuwfi-gc111-mock
+- kuwfi/CVE-2025-43984
+- kuwfi/CVE-2025-43986
+
 ## kyocera-1026-mock
 - kyocera/CVE-2022-1026
 
@@ -14395,6 +14400,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## macosx-finder-mock
 - macos-x/CVE-2001-1446
+
+## madara-mock
+- wordpress-theme-madara/CVE-2025-4524
 
 ## madong-mock
 - madong/CVE-2026-120446
@@ -20130,6 +20138,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## saurus-cms-1562-mock
 - saurus-cms/CVE-2015-1562
 
+## sauter-modulo-mock
+- sauter-modulo/CVE-2025-41723
+
 ## savant-mock
 - savant/CVE-2000-0521
 
@@ -23199,6 +23210,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wegia-login-mock
 - wegia/CVE-2026-28411
 
+## weidmueller-ie-sw-mock
+- weidmueller-ie-sw/CVE-2025-41651
+- weidmueller-ie-sw/CVE-2025-41652
+
 ## weidmueller-router-mock
 - weidmueller-ie-sr-2tx/CVE-2026-63586
 
@@ -23209,6 +23224,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## weknora-mock
 - weknora/CVE-2026-30860
 - weknora/CVE-2026-30861
+
+## welotec-egos-mock
+- welotec-egos/CVE-2025-41702
 
 ## wepresent-wipg-detect-mock
 - wepresent-wipg/wepresent-wipg-detect
