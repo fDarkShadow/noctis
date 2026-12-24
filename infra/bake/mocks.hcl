@@ -3561,6 +3561,7 @@ group "default" {
     "payload-105844-mock",
     "payload-25544-mock",
     "paypal-merchant-sdk-6099-mock",
+    "paytef-mock",
     "pbboard-admin-lfi-mock",
     "pbboard-mock",
     "pcanywhere-data-tcp-mock",
@@ -4869,6 +4870,7 @@ group "default" {
     "uebimiau-session-listing-mock",
     "ueditor-mock",
     "uhttp-traversal-mock",
+    "uicore-elements-mock",
     "ultimate-member-1702-mock",
     "ultimate-member-93428-mock",
     "ultra-protect-mock",
@@ -37868,6 +37870,15 @@ target "paypal-merchant-sdk-6099-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "paytef-mock" {
+  name       = "paytef-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/paytef-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/paytef-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "pbboard-admin-lfi-mock" {
   name       = "pbboard-admin-lfi-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -49547,6 +49558,15 @@ target "uhttp-traversal-mock" {
   context    = "../docker/uhttp-traversal-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/uhttp-traversal-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "uicore-elements-mock" {
+  name       = "uicore-elements-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/uicore-elements-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/uicore-elements-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
