@@ -7899,6 +7899,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-energia-theme/CVE-2025-50002
 - wordpress-especio-theme/CVE-2025-69124
 - wordpress-essential-widgets/CVE-2026-142685
+- wordpress-eventon/CVE-2025-32614
 - wordpress-eventon/CVE-2026-9711
 - wordpress-events-made-easy/CVE-2026-152858
 - wordpress-exact-links/CVE-2025-28961
@@ -7906,6 +7907,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-finag-theme/CVE-2025-60237
 - wordpress-flex-store-users/CVE-2025-13619
 - wordpress-food-drop-theme/CVE-2025-69125
+- wordpress-form-block/CVE-2025-54693
 - wordpress-front-end-only-users/CVE-2025-2005
 - wordpress-gat-theme/CVE-2025-69145
 - wordpress-geodirectory/CVE-2026-84813
@@ -7966,6 +7968,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-rehub/CVE-2025-7366
 - wordpress-rexcoin-theme/CVE-2026-54856
 - wordpress-s2member/CVE-2025-58998
+- wordpress-s2member/CVE-2025-62023
 - wordpress-scape-theme/CVE-2025-60213
 - wordpress-seafood-company-theme/CVE-2025-69122
 - wordpress-seil-theme/CVE-2025-53242
@@ -8017,6 +8020,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-scraper-extendons/CVE-2025-69131
 - wordpress-wp-stats-manager/CVE-2026-96267
 - wordpress-wp-user-manager/CVE-2025-60245
+- wordpress-wp-webhooks/CVE-2025-66074
 - wordpress-wpbot-pro/CVE-2025-47582
 - wordpress-wpeventplus/CVE-2025-47581
 - wordpress-wpml/CVE-2026-76877
@@ -24927,6 +24931,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-ecab-taxi-mock
 - wordpress-ecab-taxi-booking-manager/CVE-2025-8898
+
+## wordpress-event-ticket-scanner-mock
+- wordpress-event-tickets-with-ticket-scanner/CVE-2025-68015
 
 ## wordpress-event-tickets-2026-mock
 - wordpress-event-tickets/CVE-2026-3174
