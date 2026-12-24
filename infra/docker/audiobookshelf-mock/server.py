@@ -2,7 +2,8 @@
 """Audiobookshelf mock (CVE-2025-25205).
 
 AUDIOBOOKSHELF_MODE: vuln (cover pattern matched against the whole URL), patched (matched against the
-path only), catchall (every API request answers like a bypass), other (another product).
+path only), subfolder (vulnerable, reachable under /audiobookshelf/ only), catchall (every API
+request answers like a bypass), other (another product).
 """
 import json
 import os
@@ -13,7 +14,7 @@ from urllib.parse import parse_qs, urlsplit
 from mocklib import serve
 
 MODE = os.environ.get("AUDIOBOOKSHELF_MODE", "patched")
-VERSION = "2.19.0" if MODE == "vuln" else "2.19.1"
+VERSION = "2.19.0" if MODE in ("vuln", "subfolder") else "2.19.1"
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -31,13 +32,13 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         url = urlsplit(self.path)
         path = url.path.removeprefix("/audiobookshelf")
-        if MODE == "other":
+        if MODE == "other" or (MODE == "subfolder" and not url.path.startswith("/audiobookshelf/")):
             self._send(404, "Not found", "text/plain")
         elif path == "/status":
             self._send(200, json.dumps({"app": "audiobookshelf", "serverVersion": VERSION, "isInit": True},
                                        separators=(",", ":")))
         elif path == "/api/search/chapters":
-            target = self.path if MODE == "vuln" else path
+            target = self.path if MODE in ("vuln", "subfolder") else path
             anonymous = MODE == "catchall" or re.search(r"/api/items/[^/]+/cover", target)
             if anonymous and "asin" in parse_qs(url.query):
                 self._send(200, '{"error":"Invalid ASIN"}')
