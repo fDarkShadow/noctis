@@ -23567,6 +23567,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## tribisur-mock
 - tribisur/CVE-2010-0958
 
+## tribulant-themebyname-mock
+- wordpress-newsletters-lite/CVE-2025-54034
+
 ## tridium-niagara-detect-mock
 - tridium-niagara/tridium-niagara-detect
 
@@ -26125,9 +26128,6 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-newsletters-consent-mock
 - wordpress-newsletters-lite/CVE-2025-67911
-
-## wordpress-newsletters-themebyname-mock
-- wordpress-newsletters-lite/CVE-2025-54034
 
 ## wordpress-ngg-52832-mock
 - wordpress-ngg-smart-image-search/CVE-2025-52832
