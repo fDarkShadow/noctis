@@ -3805,6 +3805,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cyclades-detect-mock
 - cyclades/cyclades-detect
 
+## cyclonedds-mock
+- cyclonedds/CVE-2024-10838
+
 ## cyclope-help-lfi-mock
 - cyclope/cyclope-help-lfi
 
@@ -6205,6 +6208,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## geonetwork-mock
 - geonetwork/CVE-2026-55864
 - geonetwork/CVE-2026-63219
+
+## geoserver-entity-mock
+- geoserver/CVE-2024-34711
 
 ## geoserver-mock
 - geoserver/CVE-2024-36401
@@ -13501,6 +13507,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## invoiceplane-23491-mock
 - invoiceplane/CVE-2026-23491
 
+## invokeai-delete-mock
+- invokeai/CVE-2024-11042
+
 ## ion-p-mock
 - ion-p/CVE-2002-1559
 
@@ -13595,6 +13604,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## issabel-mock
 - issabel/CVE-2026-89026
+
+## istrobe-help-mock
+- compuware-istrobe/CVE-2024-58298
 
 ## itop-exec-mock
 - itop/CVE-2026-34741

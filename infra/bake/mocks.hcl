@@ -1012,6 +1012,7 @@ group "default" {
     "cyberpanel-mock",
     "cyberstrong-eshop-mock",
     "cyclades-detect-mock",
+    "cyclonedds-mock",
     "cyclope-help-lfi-mock",
     "cyclope-mock",
     "cyrus-imsp-abook-overflow-mock",
@@ -1735,6 +1736,7 @@ group "default" {
     "geo-my-wp-85200-mock",
     "geoclassifieds-49475-mock",
     "geonetwork-mock",
+    "geoserver-entity-mock",
     "geoserver-mock",
     "geoserver-xxe-mock",
     "geovision-geohttpserver-mock",
@@ -2173,6 +2175,7 @@ group "default" {
     "invohost-mock",
     "invoice-creator-mock",
     "invoiceplane-23491-mock",
+    "invokeai-delete-mock",
     "ion-p-mock",
     "ioncube-wizard-mock",
     "ioserver-4680-mock",
@@ -2203,6 +2206,7 @@ group "default" {
     "ispworker-mock",
     "ispy-detect-mock",
     "issabel-mock",
+    "istrobe-help-mock",
     "itop-exec-mock",
     "ivanti-csa-44529-mock",
     "ivanti-csa-mock",
@@ -15386,6 +15390,15 @@ target "cyclades-detect-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "cyclonedds-mock" {
+  name       = "cyclonedds-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cyclonedds-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cyclonedds-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "cyclope-help-lfi-mock" {
   name       = "cyclope-help-lfi-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -21849,6 +21862,15 @@ target "geonetwork-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "geoserver-entity-mock" {
+  name       = "geoserver-entity-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/geoserver-entity-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/geoserver-entity-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "geoserver-mock" {
   name       = "geoserver-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -25768,6 +25790,15 @@ target "invoiceplane-23491-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "invokeai-delete-mock" {
+  name       = "invokeai-delete-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/invokeai-delete-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/invokeai-delete-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "ion-p-mock" {
   name       = "ion-p-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -26032,6 +26063,15 @@ target "issabel-mock" {
   context    = "../docker/issabel-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/issabel-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "istrobe-help-mock" {
+  name       = "istrobe-help-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/istrobe-help-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/istrobe-help-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
