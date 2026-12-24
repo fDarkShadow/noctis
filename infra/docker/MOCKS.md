@@ -5271,6 +5271,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - bifrost/CVE-2026-156788
 - fireshare/CVE-2026-155389
 
+## fireshare-upload-mock
+- fireshare/CVE-2025-67728
+- fireshare/CVE-2025-67728-upload
+
 ## firestats-xss-mock
 - firestats/window-add-excluded-ip-edit-xss
 
@@ -19587,6 +19591,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## qcadoo-mes-mock
 - qcadoo-mes/CVE-2026-148632
 
+## qconvergeconsole-mock
+- qconvergeconsole/CVE-2025-6794
+- qconvergeconsole/CVE-2025-6794-write
+- qconvergeconsole/CVE-2025-6802
+- qconvergeconsole/CVE-2025-6802-fetch
+
 ## qconvergeconsole-traversal-mock
 - qconvergeconsole/CVE-2025-6793
 - qconvergeconsole/CVE-2025-6793-delete
@@ -19778,6 +19788,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## radmin-detect-mock
 - radmin/radmin-detect
+
+## ragflow-mock
+- ragflow/CVE-2025-69286
 
 ## raidenftpd-get-traversal-mock
 - raidenftpd/raidenftpd-get-traversal
@@ -25401,6 +25414,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-medialib-categories-mock
 - wordpress/media-library-categories-termid-sqli
+
+## wp-melapress-login-mock
+- wordpress-melapress-login-security/CVE-2025-6895
 
 ## wp-mobile-detector-mock
 - wordpress-wp-mobile-detector/wp-mobile-detector-resize-file-write

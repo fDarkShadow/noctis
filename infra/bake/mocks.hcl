@@ -1485,6 +1485,7 @@ group "default" {
     "firefighter-mock",
     "firemon-immediate-insight-detect-mock",
     "fireshare-bifrost-2026-mock",
+    "fireshare-upload-mock",
     "firestats-xss-mock",
     "firstclass-http-detect-mock",
     "fishcart-mock",
@@ -3859,6 +3860,7 @@ group "default" {
     "python-http-detect-mock",
     "qa-heatmap-analytics-27544-mock",
     "qcadoo-mes-mock",
+    "qconvergeconsole-mock",
     "qconvergeconsole-traversal-mock",
     "qexo-mock",
     "qianbo-search-mock",
@@ -3913,6 +3915,7 @@ group "default" {
     "radar-terminal-mock",
     "radius-detect-mock",
     "radmin-detect-mock",
+    "ragflow-mock",
     "raidenftpd-get-traversal-mock",
     "raidenftpd-mock",
     "raidenhttpd-mock",
@@ -5566,6 +5569,7 @@ group "default" {
     "wp-mailz-mock",
     "wp-media-folder-addon-11974-mock",
     "wp-medialib-categories-mock",
+    "wp-melapress-login-mock",
     "wp-mobile-detector-mock",
     "wp-mobile-pack-5337-mock",
     "wp-moxa-lot560-mock",
@@ -19146,6 +19150,15 @@ target "fireshare-bifrost-2026-mock" {
   context    = "../docker/fireshare-bifrost-2026-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/fireshare-bifrost-2026-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "fireshare-upload-mock" {
+  name       = "fireshare-upload-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/fireshare-upload-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/fireshare-upload-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -40367,6 +40380,15 @@ target "qcadoo-mes-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "qconvergeconsole-mock" {
+  name       = "qconvergeconsole-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/qconvergeconsole-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/qconvergeconsole-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "qconvergeconsole-traversal-mock" {
   name       = "qconvergeconsole-traversal-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -40845,6 +40867,15 @@ target "radmin-detect-mock" {
   context    = "../docker/radmin-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/radmin-detect-mock:${variant}"]
+}
+
+target "ragflow-mock" {
+  name       = "ragflow-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ragflow-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ragflow-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "raidenftpd-get-traversal-mock" {
@@ -55648,6 +55679,15 @@ target "wp-medialib-categories-mock" {
   context    = "../docker/wp-medialib-categories-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-medialib-categories-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-melapress-login-mock" {
+  name       = "wp-melapress-login-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-melapress-login-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-melapress-login-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
