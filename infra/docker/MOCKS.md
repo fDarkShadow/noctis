@@ -3567,6 +3567,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dd-wrt-mock
 - dd-wrt/CVE-2009-2765
 
+## dedecms-carbuyaction-mock
+- dedecms/CVE-2010-20125
+
 ## dedecms-referer-mock
 - dedecms/CVE-2021-48016
 
@@ -21459,6 +21462,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## thinglinks-mock
 - thinglinks/CVE-2026-62849
 
+## thinkphp-20007-mock
+- thinkphp/CVE-2012-20007
+
 ## thinkphp-20062-mock
 - thinkphp/CVE-2018-20062
 
@@ -22026,6 +22032,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## updraftplus-10795-mock
 - wordpress-updraftplus/CVE-2026-10795
+
+## uploadify-cve-2011-10041-mock
+- uploadify/CVE-2011-10041
 
 ## upnp-ssdp-detect-mock
 - upnp/upnp-ssdp-udp-detect

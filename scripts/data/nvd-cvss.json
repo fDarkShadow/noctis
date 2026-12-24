@@ -7442,5 +7442,9 @@
   "CVE-2018-25425": {"primary":[],"secondary":[8.2]},
   "CVE-2018-25428": {"primary":[],"secondary":[8.2]},
   "CVE-2018-25433": {"primary":[],"secondary":[8.2]},
-  "CVE-2018-25434": {"primary":[],"secondary":[8.2]}
+  "CVE-2018-25434": {"primary":[],"secondary":[8.2]},
+  "CVE-2010-20125": {"primary":[],"secondary":[]},
+  "CVE-2011-10041": {"primary":[],"secondary":[]},
+  "CVE-2012-10064": {"primary":[],"secondary":[]},
+  "CVE-2012-20007": {"primary":[],"secondary":[]}
 }
