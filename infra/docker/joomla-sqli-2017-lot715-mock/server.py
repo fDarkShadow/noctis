@@ -45,6 +45,8 @@ class Handler(BaseHTTPRequestHandler):
             return unquote(m.group(1)) if m else None
         q = {k: v[0] for k, v in parse_qs(url.query, keep_blank_values=True).items()}
         key = os.environ.get("LOT715_PRODUCT", "flipwall")
+        if url.path not in ["/" + p.split("?")[0] for p in P["paths"]]:
+            return None
         if any(q.get(k) != v for k, v in ROUTES[key].items()):
             return None
         return q.get(P["param"])
