@@ -45,7 +45,9 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(401, '{"code":"rest_forbidden"}', "application/json")
         target = query.get("url", [""])[0]
         if not target.startswith("http"):
-            return self._send(500, "<p>There has been a critical error on this website.</p>")
+            if "application/json" in self.headers.get("Accept", ""):
+                return self._send(500, '{"code":"internal_server_error"}', "application/json")
+            return self._send(500, "<p>Erreur critique.</p>")
         try:
             return self._send(200, self._fetch(target))
         except OSError:
