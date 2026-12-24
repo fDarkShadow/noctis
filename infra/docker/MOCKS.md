@@ -20540,6 +20540,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## serviio-mock
 - serviio/CVE-2017-20220
 
+## serviio-stream-mock
+- serviio/CVE-2025-34101
+
 ## servision-mock
 - servision/CVE-2015-0930
 
