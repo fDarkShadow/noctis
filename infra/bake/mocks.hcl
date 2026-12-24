@@ -1072,6 +1072,7 @@ group "default" {
     "datalore-mock",
     "datatrack-mock",
     "datum-psm-mock",
+    "dawa-pharma-mock",
     "db-gpt-10902-mock",
     "db-gpt-73034-mock",
     "db-mozart-files-mock",
@@ -4351,6 +4352,7 @@ group "default" {
     "samsung-syncthru-mock",
     "samsung-wea453e-mock",
     "sandbox-admin-lfi-mock",
+    "sangfor-bm-mock",
     "sangfor-edr-mock",
     "sangoma-nsc-mock",
     "sangoma-sbc-detect-mock",
@@ -4401,6 +4403,7 @@ group "default" {
     "search-network-query-xss-mock",
     "searchblox-3597-mock",
     "seaweedfs-mock",
+    "secgate3600-mock",
     "securden-pam-mock",
     "security-txt-mock",
     "securitydbdata-xml-disclosure-mock",
@@ -5580,6 +5583,7 @@ group "default" {
     "wordpress-bbs-20072-mock",
     "wordpress-bccf-20068-mock",
     "wordpress-beeteam368-extensions-mock",
+    "wordpress-betterlinks-mock",
     "wordpress-bit-form-mock",
     "wordpress-blog-floating-button-mock",
     "wordpress-bonuspressx-xss-mock",
@@ -5858,6 +5862,7 @@ group "default" {
     "wordpress-tinyhttp-lot588-2026-mock",
     "wordpress-toolspack-53366-mock",
     "wordpress-twitter-feed-4825-mock",
+    "wordpress-uacf7-export-mock",
     "wordpress-udraw-mock",
     "wordpress-ultimate-auction-pro-mock",
     "wordpress-urna-cozystay-patiotime-photography-docket-mock",
@@ -15993,6 +15998,15 @@ target "datum-psm-mock" {
   context    = "../docker/datum-psm-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/datum-psm-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dawa-pharma-mock" {
+  name       = "dawa-pharma-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dawa-pharma-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dawa-pharma-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -45304,6 +45318,15 @@ target "sandbox-admin-lfi-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "sangfor-bm-mock" {
+  name       = "sangfor-bm-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sangfor-bm-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sangfor-bm-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "sangfor-edr-mock" {
   name       = "sangfor-edr-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -45744,6 +45767,15 @@ target "seaweedfs-mock" {
   context    = "../docker/seaweedfs-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/seaweedfs-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "secgate3600-mock" {
+  name       = "secgate3600-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/secgate3600-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/secgate3600-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -56308,6 +56340,15 @@ target "wordpress-beeteam368-extensions-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-betterlinks-mock" {
+  name       = "wordpress-betterlinks-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-betterlinks-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-betterlinks-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-bit-form-mock" {
   name       = "wordpress-bit-form-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -58807,6 +58848,15 @@ target "wordpress-twitter-feed-4825-mock" {
   context    = "../docker/wordpress-twitter-feed-4825-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-twitter-feed-4825-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-uacf7-export-mock" {
+  name       = "wordpress-uacf7-export-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-uacf7-export-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-uacf7-export-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
