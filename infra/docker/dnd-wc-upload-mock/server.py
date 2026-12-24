@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Mock of Drag and Drop Multiple File Upload for WooCommerce (CVE-2026-16054).
+"""Mock of Drag and Drop Multiple File Upload for WooCommerce (CVE-2026-16054, CVE-2025-2941).
 
 DND_MODE    "vuln" answers like 1.1.7, "patched" like 1.1.8
 DND_DIR     directory WordPress lives under (default "")
