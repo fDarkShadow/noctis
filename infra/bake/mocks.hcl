@@ -1578,6 +1578,7 @@ group "default" {
     "flowise-lot638-mock",
     "flussonic-traversal-lfi-mock",
     "flynax-flr-mock",
+    "fnwc-saferpay-mock",
     "fog-getfiles-mock",
     "fog-server-sqli-mock",
     "fonality-trixbox-mock",
@@ -20359,6 +20360,15 @@ target "flynax-flr-mock" {
   context    = "../docker/flynax-flr-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/flynax-flr-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "fnwc-saferpay-mock" {
+  name       = "fnwc-saferpay-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/fnwc-saferpay-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/fnwc-saferpay-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
