@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """WordPress mock for the five SQL injection tests of CVE lot 2257.
 WP2257_PRODUCT: cleverreach | mailerlite | tplayer | automotive | learts
-WP2257_MODE: vuln | patched | other | noisy (delays every ml_checkout request) | echo (reflects the search form)
+WP2257_MODE: vuln | patched | other | noisy | noisy-fixed (delays every ml_checkout request) | echo (reflects the search form)
              | assets (no readme, plugin asset on the home page) | libs (no readme, only library assets)"""
 import os
 import re
@@ -14,7 +14,7 @@ from mocklib import serve
 
 PRODUCT = os.environ.get("WP2257_PRODUCT", "cleverreach")
 MODE = os.environ.get("WP2257_MODE", "patched")
-FIXED = MODE == "patched"
+FIXED = MODE in ("patched", "noisy-fixed")
 # slug, readme title, vulnerable version, fixed version
 PRODUCTS = {
     "cleverreach": ("cleverreach-wp", "CleverReach\u00ae WP", "1.5.21", "1.5.22"),
@@ -48,6 +48,8 @@ class Handler(BaseHTTPRequestHandler):
             tags.append(f'<script src="{base}assets/vendor/slick.js?ver=1.6.0"></script>')
             tags.append(f'<script src="{base}js/swiper.min.js?ver=11.0.5"></script>')
             tags.append(f'<link href="{base}css/style.css?ver=6.8">')
+            tags.append(f'<script src="{base}js/intlTelInput.min.js?ver=17.0.8"></script>')
+            tags.append(f'<script src="{base}assets/js/learts-admin.js?ver=1.0.0"></script>')
             if MODE == "assets":
                 tags.append(f'<script src="{base}{OWN_ASSET[PRODUCT]}?ver={VERSION}"></script>')
         return "<html><head>" + "".join(tags) + "</head><body>Shop</body></html>"
@@ -62,7 +64,7 @@ class Handler(BaseHTTPRequestHandler):
             if PRODUCT == "mailerlite" and url.query.startswith("ml_checkout="):
                 m = re.search(r"' OR \(SELECT COUNT\(\*\) FROM \(SELECT SLEEP\((\d+)\)\)x\)=0",
                               unquote_plus(url.query))
-                if MODE == "noisy":
+                if MODE.startswith("noisy"):
                     time.sleep(4)
                 elif MODE == "vuln" and m:
                     time.sleep(int(m.group(1)))
