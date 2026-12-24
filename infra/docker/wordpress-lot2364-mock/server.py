@@ -2,7 +2,8 @@
 # WordPress sites for CVE-2025-31015 (mailhawk), 31030 (lingotek), 31041 (anytrack) and 31045 (elfsight).
 # MOCK_PRODUCT selects the plugin. MOCK_MODE: vuln or patched.
 # MOCK_VARIANT: other (another plugin's readme), assets (elfsight without readme), libs (only a bundled library),
-#               catchall (anytrack: every request redirects to the plugin's list). MOCK_PREFIX: sub-directory install.
+#               catchall (anytrack: every request redirects to the plugin's list),
+#               trunk (mailhawk readme with "Stable tag: trunk", dated by its changelog). MOCK_PREFIX: sub-directory install.
 import os
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlsplit
@@ -23,6 +24,8 @@ VERSION = GOOD if MODE == "patched" else BAD
 if VARIANT == "other":
     TITLE = "Some Other Plugin"
 README = f"=== {TITLE} ===\nContributors: elfsight\nStable tag: {VERSION}\n"
+if VARIANT == "trunk":
+    README = f"=== MailHawk ===\nStable tag: trunk\n\n== Changelog ==\n\n= {VERSION if MODE == 'vuln' else '1.3.2'} (2020-05-27) =\n* Fix.\n"
 LIST = "/wp-admin/edit.php?post_type=custom_redirect"
 
 
