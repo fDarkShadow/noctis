@@ -3290,6 +3290,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cups-mock
 - cups/cups-webui-xss
 
+## customer-support-system-mock
+- sourcecodester-customer-support-system/CVE-2025-70141
+
 ## cutenews-1659-mock
 - cutenews/CVE-2004-1659
 
@@ -4266,6 +4269,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## docmost-mock
 - docmost/CVE-2025-57231
 
+## docsgpt-eval-mock
+- docsgpt/CVE-2025-0868
+- docsgpt/docsgpt-remote-eval-rce
+
 ## docsgpt-mock
 - docsgpt/CVE-2026-31020
 - docsgpt/docsgpt-prompt-template-rce
@@ -4287,6 +4294,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## dokploy-mock
 - dokploy/CVE-2026-45631
+
+## dokploy-preview-mock
+- dokploy/CVE-2025-53825
 
 ## dokuwiki-18123-mock
 - dokuwiki/CVE-2017-18123
@@ -5298,6 +5308,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## fiyo-cms-4032-mock
 - fiyo-cms/CVE-2014-4032
+
+## flagforge-mock
+- flagforge/CVE-2025-61777
 
 ## flashcard-mock
 - flashcard/CVE-2010-1872
@@ -13603,6 +13616,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## kayako-mock
 - kayako/CVE-2004-1412
 
+## kaysus-ks-wr3600-mock
+- kaysus-ks-wr3600/CVE-2025-68717
+
 ## kazaa-morpheus-detect-mock
 - kazaa/kazaa-morpheus-detect
 
@@ -18317,6 +18333,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - pacsgear-pacs-scan/CVE-2026-58126
 
 ## pad-cms-photo-mock
+- pad-cms/CVE-2025-7063
 - pad-cms/CVE-2025-7065
 - pad-cms/CVE-2025-8120
 
@@ -19565,6 +19582,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ptzoptics-mock
 - ptzoptics/CVE-2024-8956
 
+## pubnet-mock
+- pubnet/CVE-2025-65112
+
 ## pulsar-manager-mock
 - pulsar-manager/CVE-2026-105944
 
@@ -20462,6 +20482,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## securden-pam-mock
 - securden-unified-pam/CVE-2025-53118
+- securden-unified-pam/CVE-2025-53120
 
 ## security-txt-mock
 - general/security-txt-detect
