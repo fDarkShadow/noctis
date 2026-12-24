@@ -7870,6 +7870,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-popup-by-supsystic/CVE-2026-18322
 - wordpress-preservation-theme/CVE-2026-54859
 - wordpress-printy-theme/CVE-2026-54858
+- wordpress-privatecontent/CVE-2025-26966
 - wordpress-putter-theme/CVE-2025-69147
 - wordpress-quirky-theme/CVE-2026-54857
 - wordpress-rccp-free/CVE-2025-7955
@@ -25829,6 +25830,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-directory-kit/CVE-2025-13138
 - wordpress-wp-recall/CVE-2025-1323
 - wpnakama/CVE-2025-14068
+
+## wp-lot2199-mock
+- wordpress-docpro/CVE-2025-28916
+- wordpress-residential-address-detection/CVE-2025-27270
+- wordpress-saoshyant-slider/CVE-2025-27286
+- wordpress-ssquiz/CVE-2025-27287
 
 ## wp-lot226-mock
 - wordpress-acf-extended/CVE-2026-110305
