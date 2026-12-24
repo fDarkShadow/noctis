@@ -2,7 +2,7 @@
 # Mock of WordPress version files for Spirit Framework and WooCommerce Designer Pro.
 # LOT_PRODUCT: spirit | wcdp; LOT_MODE: vuln | patched; LOT_VARIANT: assets (no readme, the version is only on the
 # home page), libs (home page carries bundled libraries only), other (another product under the same paths),
-# mixed (assets disagree on the version).
+# mixed (assets disagree on the version), single (one unlisted library is the only versioned asset).
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
@@ -22,15 +22,18 @@ def pages():
     slug, name, bad, good = PRODUCTS[PRODUCT]
     base = "/wp-content/plugins/%s/" % slug
     ver = bad if VULN else good
-    if VARIANT not in ("assets", "libs", "mixed"):
+    if VARIANT not in ("assets", "libs", "mixed", "single"):
         title = "Another Plugin" if VARIANT == "other" else name
         out[base + "readme.txt"] = "=== %s ===\nStable tag: %s\n" % (title, ver)
     libs = ('<script src="/wp-includes/js/jquery/jquery.min.js?ver=3.7.1"></script>\n'
             '<link href="%sassets/libs/select2/select2.min.css?ver=1.0.0">\n'
             '<script src="%sassets/js/fabric.min.js?ver=1.1.0"></script>\n') % (base, base)
     own = '<script src="%sassets/js/frontend.min.js?ver=%s"></script>\n' % (base, ver)
+    style = '<link href="%sassets/css/frontend.css?ver=%s">\n' % (base, ver)
     if VARIANT == "assets":
-        out["/"] = "<html>\n" + libs + own + "</html>\n"
+        out["/"] = "<html>\n" + libs + own + style + "</html>\n"
+    elif VARIANT == "single":
+        out["/"] = "<html>\n" + libs + '<script src="%sassets/js/widget-lib.js?ver=1.1.0"></script>\n</html>\n' % base
     elif VARIANT == "mixed":
         lib = '<script src="%sassets/js/unlisted-widget.js?ver=1.0.0"></script>\n' % base
         out["/"] = "<html>\n" + lib + own + "</html>\n"

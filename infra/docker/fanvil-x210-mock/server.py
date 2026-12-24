@@ -13,8 +13,8 @@ MODE = os.environ.get("FANVIL_MODE", "patched")
 
 
 def status(model, version):
-    return ("<html><table><tr><td>Model:</td><td>%s</td></tr><tr><td>Software Version:</td><td>%s</td></tr>"
-            "</table></html>" % (model, version))
+    return ("<html><table><tr><td>Model:</td><td>%s</td></tr><tr><td>Software Version:</td><td width='60%%'>%s</td></tr>"
+            "</table><input type='password' name='sip_pwd'></html>" % (model, version))
 
 
 class Handler(BaseHTTPRequestHandler):
