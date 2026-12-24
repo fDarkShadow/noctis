@@ -3343,6 +3343,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - abantecart/CVE-2025-50972
 - dokuwiki/CVE-2025-51958
 - mjobtime/CVE-2025-51683
+- wordpress-store-manager-connector/CVE-2025-4603
 - wordpress-store-manager-connector/CVE-2025-5058
 - wordpress-store-manager-connector/CVE-2025-5058-upload
 
@@ -13850,6 +13851,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## kusabax-animation-id-xss-mock
 - kusabax/kusabax-animation-id-xss
 
+## kuwfi-cpf908-mock
+- kuwfi/CVE-2025-43983
+
 ## kuwfi-gc111-mock
 - kuwfi/CVE-2025-43984
 - kuwfi/CVE-2025-43986
@@ -19292,6 +19296,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - planet/planet-ip-camera-default-credentials
 
 ## planet-uni-nms-mock
+- planet-uni-nms/CVE-2025-46271
 - planet-uni-nms/CVE-2025-46273
 - planet-uni-nms/CVE-2025-46274
 
