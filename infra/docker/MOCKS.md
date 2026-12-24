@@ -26050,6 +26050,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-aspose-importer-exporter/CVE-2015-20124
 - wordpress-aspose-pdf-exporter/CVE-2015-20125
 
+## wp-background-animation-blocks-lfi-mock
+- wordpress-background-animation-blocks/CVE-2025-23948
+
 ## wp-baiduseo-mock
 - wordpress-baiduseo/CVE-2025-3917
 
@@ -26136,6 +26139,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-cta-4661-mock
 - wordpress-wp-cta/CVE-2026-4661
+
+## wp-custom-field-list-widget-lfi-mock
+- wordpress-custom-field-list-widget/CVE-2025-23952
 
 ## wp-custom-pages-mock
 - wordpress/CVE-2011-1669
@@ -26296,6 +26302,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-import-csv-mock
 - wordpress-import-csv/wordpress-import-csv-fichier-traversal
 
+## wp-improved-sale-badges-lfi-mock
+- wordpress-improved-sale-badges/CVE-2025-23949
+
 ## wp-instant-appointment-mock
 - wordpress-instant-appointment/CVE-2026-15282-file-upload
 
@@ -26343,6 +26352,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-light-post-lfi-mock
 - wordpress/wp-light-post-abspath-local-file-inclusion
+
+## wp-linkedin-lite-lfi-mock
+- wordpress-linkedin-lite/CVE-2025-23937
 
 ## wp-loadmore-theme-mock
 - wordpress-chaplin-theme/CVE-2026-74021
@@ -26885,6 +26897,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-travel-engine-5282-mock
 - wordpress-wp-travel-engine/CVE-2025-5282
+
+## wp-typify-theme-lfi-mock
+- wordpress-typify-theme/CVE-2025-22712
 
 ## wp-uncanny-toolkit-mock
 - wordpress-uncanny-toolkit/CVE-2026-119096

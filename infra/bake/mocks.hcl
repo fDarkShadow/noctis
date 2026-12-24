@@ -5693,6 +5693,7 @@ group "default" {
     "wp-anyfont-4515-mock",
     "wp-aprils-100026-mock",
     "wp-aspose-mock",
+    "wp-background-animation-blocks-lfi-mock",
     "wp-baiduseo-mock",
     "wp-banners-lite-cid-xss-mock",
     "wp-bib2html-3870-mock",
@@ -5719,6 +5720,7 @@ group "default" {
     "wp-crmperks-2026-mock",
     "wp-css-compress-lfi-mock",
     "wp-cta-4661-mock",
+    "wp-custom-field-list-widget-lfi-mock",
     "wp-custom-pages-mock",
     "wp-db-backup-4029-mock",
     "wp-delete-handlers-2025-mock",
@@ -5768,6 +5770,7 @@ group "default" {
     "wp-icons-factory-mock",
     "wp-image-viewer-mock",
     "wp-import-csv-mock",
+    "wp-improved-sale-badges-lfi-mock",
     "wp-instant-appointment-mock",
     "wp-instasqueeze-9176-mock",
     "wp-ip-logger-mock",
@@ -5783,6 +5786,7 @@ group "default" {
     "wp-levelfourstorefront-mock",
     "wp-libre-form-mock",
     "wp-light-post-lfi-mock",
+    "wp-linkedin-lite-lfi-mock",
     "wp-loadmore-theme-mock",
     "wp-lot114-2026-mock",
     "wp-lot132-2026-mock",
@@ -5910,6 +5914,7 @@ group "default" {
     "wp-tlp-team-mock",
     "wp-tours-analyser-2026-mock",
     "wp-travel-engine-5282-mock",
+    "wp-typify-theme-lfi-mock",
     "wp-uncanny-toolkit-mock",
     "wp-universal-post-manager-mock",
     "wp-unlimited-elements-mock",
@@ -57079,6 +57084,15 @@ target "wp-aspose-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wp-background-animation-blocks-lfi-mock" {
+  name       = "wp-background-animation-blocks-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-background-animation-blocks-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-background-animation-blocks-lfi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wp-baiduseo-mock" {
   name       = "wp-baiduseo-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -57310,6 +57324,15 @@ target "wp-cta-4661-mock" {
   context    = "../docker/wp-cta-4661-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-cta-4661-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-custom-field-list-widget-lfi-mock" {
+  name       = "wp-custom-field-list-widget-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-custom-field-list-widget-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-custom-field-list-widget-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -57754,6 +57777,15 @@ target "wp-import-csv-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wp-improved-sale-badges-lfi-mock" {
+  name       = "wp-improved-sale-badges-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-improved-sale-badges-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-improved-sale-badges-lfi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wp-instant-appointment-mock" {
   name       = "wp-instant-appointment-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -57886,6 +57918,15 @@ target "wp-light-post-lfi-mock" {
   context    = "../docker/wp-light-post-lfi-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-light-post-lfi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-linkedin-lite-lfi-mock" {
+  name       = "wp-linkedin-lite-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-linkedin-lite-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-linkedin-lite-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -59029,6 +59070,15 @@ target "wp-travel-engine-5282-mock" {
   context    = "../docker/wp-travel-engine-5282-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-travel-engine-5282-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-typify-theme-lfi-mock" {
+  name       = "wp-typify-theme-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-typify-theme-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-typify-theme-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
