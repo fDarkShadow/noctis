@@ -2999,6 +2999,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## convertforms-65758-mock
 - joomla-convert-forms/CVE-2026-65758
 
+## convoy-52562-mock
+- convoy/CVE-2025-52562
+
 ## copilot-mock
 - copilot/CVE-2026-42869
 
@@ -5154,6 +5157,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## flir-camera-mock
 - flir-cameras/api-xml-file-read
 
+## flir-stream-mock
+- flir-cameras/CVE-2017-20213
+
 ## floci-mock
 - floci/CVE-2026-108598
 - floci/CVE-2026-108598-template-injection
@@ -5171,6 +5177,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## fonality-trixbox-mock
 - fonality-trixbox/CVE-2014-5110
 - fonality-trixbox/CVE-2014-5112
+
+## foosun-dotnetcms-mock
+- foosun-dotnetcms/CVE-2015-20128
 
 ## forgerock-openam-mock
 - forgerock-openam/CVE-2021-35464
@@ -12353,6 +12362,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## inverseflow-mock
 - inverseflow/xss-ticketview
 
+## invision-community-47916-mock
+- invision-power-board/CVE-2025-47916
+
 ## invision-power-board-1785-mock
 - invision-power-board/CVE-2004-1785
 
@@ -12558,6 +12570,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - java-rmi/CVE-2011-3556
 - java-rmi/rmi-registry-commons-collections-deserialization-rce
 
+## javo-spot-mock
+- wordpress-javo-spot/CVE-2017-20287
+
 ## jaws-1800-mock
 - jaws/CVE-2005-1800
 
@@ -12760,6 +12775,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## joomla-6939-mock
 - joomla/CVE-2015-6939
 
+## joomla-714-mock
+- joomla-ajax-quiz/CVE-2017-20262
+- joomla-bargain-product-vm3/CVE-2017-20261
+- joomla-focalpoint/CVE-2017-20263
+- joomla-price-alert/CVE-2017-20260
+- joomla-sponsor-wall/CVE-2017-20264
+
 ## joomla-aclassif-xss-mock
 - joomla-aclassif/joomla-aclassif-query-xss
 
@@ -12864,6 +12886,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## joomla-events-booking-pro-xss-mock
 - joomla-events-booking-pro/tooltip-info-xss
+
+## joomla-extrasearch-jcart-mock
+- joomla-extra-search/CVE-2017-20281
+- joomla-jcart/CVE-2017-20282
 
 ## joomla-filter-order-mock
 - joomla/joomla-filter-order-sqli
@@ -14073,6 +14099,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-with-spritz/CVE-2018-25329
 - zechat/CVE-2018-25338
 - zechat/CVE-2018-25339
+
+## lot699-2018-mock
+- collectric-cmu/CVE-2018-25379
+- joomla-ek-rishta/CVE-2018-25348
+- pcviewer/CVE-2018-25365
+- smartshop/CVE-2018-25340
+- smartshop/CVE-2018-25342
 
 ## lot702-sqli-mock
 - eregistrasi-pencak-silat/CVE-2018-25385
@@ -17224,7 +17257,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - open-ftpd/open-ftpd-retr-traversal
 
 ## open-ises-mock
-- open-ises/CVE-2018-25408
+- tickets-cad/CVE-2018-25408
 
 ## open-realty-mock
 - open-realty/open-realty-select-users-template-lfi
@@ -19518,6 +19551,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## resin-caucho-status-mock
 - resin/resin-caucho-status-exposed
 
+## resin-doc-inputfile-mock
+- resin/CVE-2017-20284
+
 ## resin-doc-viewfile-mock
 - resin/resin-doc-viewfile-source-disclosure
 
@@ -19936,6 +19972,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## securitydbdata-xml-disclosure-mock
 - general/securitydbdata-xml-disclosure
+
+## seeyon-a6-mock
+- seeyon-oa/CVE-2015-20122
 
 ## segue-cms-mock
 - segue-cms/CVE-2006-5497
@@ -23324,6 +23363,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-39519-mock
 - wordpress-geekybot/CVE-2026-39519
 
+## wordpress-404srm-20071-mock
+- wordpress-404-redirection-manager/CVE-2016-20071
+
 ## wordpress-40798-mock
 - wordpress-wpforo/CVE-2026-40798
 
@@ -23374,6 +23416,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-8801-mock
 - wordpress/CVE-2014-8801
 
+## wordpress-abc-20084-mock
+- wordpress-appointment-booking-calendar/CVE-2016-20084
+
 ## wordpress-abtest-mock
 - wordpress-abtest/wordpress-abtest-lfi
 
@@ -23408,6 +23453,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-amelia-116751-mock
 - wordpress-amelia/CVE-2026-116751
 
+## wordpress-amq-20073-mock
+- wordpress-answer-my-question/CVE-2016-20073
+
 ## wordpress-annonces-mock
 - wordpress-annonces/wordpress-annonces-uploadphoto-lfi
 
@@ -23419,6 +23467,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-avada-2340-mock
 - wordpress/CVE-2024-2340
+
+## wordpress-bbs-20072-mock
+- wordpress-bbs-e-franchise/CVE-2016-20072
+
+## wordpress-bccf-20068-mock
+- wordpress-booking-calendar-contact-form/CVE-2016-20068
 
 ## wordpress-blog-floating-button-mock
 - wordpress-blog-floating-button/CVE-2026-131841
@@ -24212,6 +24266,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-aprils-100026-mock
 - wordpress/CVE-2014-100026
 
+## wp-aspose-mock
+- wordpress-aspose-doc-exporter/CVE-2015-20123
+- wordpress-aspose-importer-exporter/CVE-2015-20124
+- wordpress-aspose-pdf-exporter/CVE-2015-20125
+
 ## wp-banners-lite-cid-xss-mock
 - wordpress-wp-banners-lite/wp-banners-lite-show-cid-xss
 
@@ -24297,6 +24356,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-dokan-mock
 - wordpress-dokan/CVE-2026-119220
+
+## wp-download-scripts-2014-mock
+- wordpress-churchope/CVE-2014-125134
+- wordpress-google-mp3-audio-player/CVE-2014-125130
+- wordpress-nativechurch/CVE-2014-125133
+- wordpress-tinymce-thumbnail-gallery/CVE-2012-20002
 
 ## wp-download-shortcode-mock
 - wordpress/CVE-2014-5465
@@ -25283,6 +25348,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## yeswiki-116207-mock
 - yeswiki/CVE-2026-116207
+
+## yeswiki-46348-mock
+- yeswiki/CVE-2025-46348
 
 ## yeswiki-52770-mock
 - yeswiki/CVE-2026-52770
