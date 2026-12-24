@@ -30,9 +30,10 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(200, "=== WP RealEstate ===\nStable tag: %s\n" % version)
         if path == "/":
             assets = {
-                "asset": [BASE + "assets/js/frontend.js?ver=1.6.20"],
-                "asset_patched": [BASE + "assets/js/select2.min.js?ver=1.0.0", BASE + "assets/js/frontend.js?ver=1.6.27"],
-                "libs": [BASE + "assets/js/swiper.min.js?ver=1.0.1", BASE + "assets/select2/select2.js?ver=1.0.0",
+                "asset": [BASE + "assets/js/realestate.js?ver=1.6.20"],
+                "asset_patched": [BASE + "assets/js/select2.min.js?ver=1.0.0", BASE + "assets/js/realestate.js?ver=1.6.27"],
+                "libs": [BASE + "assets/js/infobox.min.js?ver=1.1.13", BASE + "assets/js/mmenu.min.js?ver=1.0",
+                         BASE + "assets/js/swiper.min.js?ver=1.0.1", BASE + "assets/select2/select2.js?ver=1.0.0",
                          BASE + "assets/css/style.css?ver=6.8.1"],
                 "other": ["/wp-content/plugins/other-plugin/app.js?ver=1.6.20"],
             }.get(MODE, [])
