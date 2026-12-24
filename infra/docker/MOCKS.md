@@ -2991,6 +2991,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## comersus-0681-mock
 - comersus/CVE-2004-0681
 
+## comet-websensor-mock
+- comet-websensor/CVE-2025-6763
+
 ## cometchat-phpinfo-mock
 - cometchat/cometchat-phpinfo-exposure
 
@@ -24919,6 +24922,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-story-chief-mock
 - wordpress-story-chief/CVE-2025-7441
+
+## wordpress-sureforms-berqwp-cf7-mock
+- wordpress-extensions-for-cf7/CVE-2025-7645
+- wordpress-searchpro/CVE-2025-7443
+- wordpress-sureforms/CVE-2025-6691
+- wordpress-sureforms/CVE-2025-6742
 
 ## wordpress-tableon-mock
 - wordpress-tableon/CVE-2026-18881
