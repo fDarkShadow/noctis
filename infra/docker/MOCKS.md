@@ -11037,6 +11037,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - usermin/CVE-2023-41163
 - usermin/CVE-2024-36453
 - usermin/CVE-2024-44762
+- userpro/CVE-2025-68608
 - vbulletin/CVE-2018-15493
 - vbulletin/CVE-2019-17130
 - vbulletin/CVE-2019-17131
@@ -11433,6 +11434,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-fluent-community/CVE-2025-39550
 - wordpress-fluent-smtp/CVE-2021-24528
 - wordpress-fluent-smtp/CVE-2023-0219
+- wordpress-follow-my-blog-post/CVE-2025-68547
 - wordpress-foogallery/CVE-2023-29439
 - wordpress-foogallery/CVE-2023-44233
 - wordpress-foogallery/CVE-2023-44244
@@ -11711,6 +11713,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-nextgen-gallery/CVE-2023-3155
 - wordpress-nextgen-gallery/CVE-2023-3279
 - wordpress-nextgen-gallery/CVE-2023-48328
+- wordpress-nextmove-lite/CVE-2025-68048
 - wordpress-ngg-smart-image-search/CVE-2026-73185
 - wordpress-ninja-forms/CVE-2018-19287
 - wordpress-ninja-forms/CVE-2018-19796
@@ -11931,6 +11934,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-seo-by-rank-math/CVE-2024-9314
 - wordpress-sg-security/CVE-2023-0234
 - wordpress-shapepress-dsgvo/CVE-2019-15777
+- wordpress-shiprocket/CVE-2025-68051
 - wordpress-shortcodes-ultimate/CVE-2021-24525
 - wordpress-shortcodes-ultimate/CVE-2022-38086
 - wordpress-shortcodes-ultimate/CVE-2022-41136
@@ -22693,6 +22697,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## symphony-retrieve-password-mock
 - symphony/symphony-retrieve-password-email-xss
+
+## sync-master-sheet-mock
+- wordpress-sync-master-sheet/CVE-2025-68834
 
 ## synchrologic-email-accelerator-admin-exposed-mock
 - synchrologic/synchrologic-email-accelerator-admin-exposed

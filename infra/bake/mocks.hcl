@@ -4676,6 +4676,7 @@ group "default" {
     "symantec-web-security-mock",
     "symfony-detect-mock",
     "symphony-retrieve-password-mock",
+    "sync-master-sheet-mock",
     "synchrologic-email-accelerator-admin-exposed-mock",
     "syncrify-detect-mock",
     "syncrify-mock",
@@ -48054,6 +48055,15 @@ target "symphony-retrieve-password-mock" {
   context    = "../docker/symphony-retrieve-password-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/symphony-retrieve-password-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sync-master-sheet-mock" {
+  name       = "sync-master-sheet-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sync-master-sheet-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sync-master-sheet-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
