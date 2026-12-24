@@ -3,7 +3,7 @@
 
 LOT2136_PRODUCT: auxin | astra | academy. LOT2136_MODE: vuln | patched.
 LOT2136_VARIANT: other (no plugin), notoken (no page shows a portfolio grid), assets (Academy Pro without readme),
-libs (only bundled libraries carry an old ?ver=), installed (Astra firewall already set up),
+libs (only bundled libraries carry version numbers), installed (Astra firewall already set up),
 catchall (every path and action answers the same page).
 """
 import os
@@ -78,9 +78,9 @@ class Handler(BaseHTTPRequestHandler):
                 return self._send(200, "=== Academy LMS Pro ===\nStable tag: %s\n" % ver, "text/plain")
             if url.path == "/":
                 own = "" if VARIANT == "libs" else (
-                    '<script src="/wp-content/plugins/academy-pro/assets/build/frontend.js?ver=%s"></script>' % ver)
+                    '<script src="/wp-content/plugins/academy-pro/assets/build/frontendCommon.%s.js?ver=1700000000"></script>' % ver)
                 return self._send(200, '<html><head><link rel="stylesheet" href="/wp-content/plugins/academy-pro/'
-                                       'assets/lib/plyr.css?ver=3.0.1"><script src="/wp-includes/js/jquery.js?ver=6.8">'
+                                       'assets/lib/plyr.3.0.1.css?ver=3.0.1"><script src="/wp-includes/js/jquery.js?ver=6.8">'
                                        '</script>%s</head><body>Courses</body></html>' % own)
         return self._send(404, "Not found")
 
