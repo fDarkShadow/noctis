@@ -25025,6 +25025,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-document-embedder-mock
 - wordpress-document-embedder/CVE-2025-12384
 
+## wordpress-don-teconce-shinetheme-core-mock
+- wordpress-emerce-core/CVE-2025-69366
+- wordpress-riode-core/CVE-2025-69338
+- wordpress-traveler-code/CVE-2025-22699
+- wordpress-uroan-core/CVE-2025-69365
+- wordpress-wolmart-core/CVE-2025-69337
+
 ## wordpress-duoshuo-mock
 - wordpress-duoshuo/CVE-2026-14482
 
@@ -25331,6 +25338,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wbw-product-table-pro/CVE-2025-31059
 - wordpress-whatscart/CVE-2025-31056
 - wordpress-xv-random-quotes/CVE-2025-30971
+
+## wordpress-lot2280-theme-mock
+- wordpress-avaz-theme/CVE-2025-28944
+- wordpress-giftxtore-theme/CVE-2025-28888
+- wordpress-petito-theme/CVE-2025-27362
+- wordpress-printxtore-theme/CVE-2025-28946
+- wordpress-valen-theme/CVE-2025-28945
 
 ## wordpress-lot229-2026-mock
 - wordpress-buddypress-xprofile-image-field/CVE-2026-120518
@@ -25731,6 +25745,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-theme-my-login-mock
 - wordpress-theme-my-login/CVE-2026-89079
 
+## wordpress-thememove-lfi-mock
+- wordpress-healsoul-theme/CVE-2025-32309
+- wordpress-makeaholic-theme/CVE-2025-54700
+- wordpress-maxcoach-theme/CVE-2025-58206
+- wordpress-mitech-theme/CVE-2025-22708
+- wordpress-unicamp-theme/CVE-2025-54701
+
 ## wordpress-themerex-505-mock
 - wordpress-buzzstone-theme/CVE-2026-81797
 - wordpress-photolia-theme/CVE-2026-78535
@@ -25808,6 +25829,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-coinpress-theme/CVE-2026-62012
 - wordpress-edge-decor-theme/CVE-2026-62013
 - wordpress-filmax-theme/CVE-2026-62009
+
+## wordpress-themes-vehicle-wizshop-lfi-mock
+- wordpress-craftxtore-theme/CVE-2025-24770
+- wordpress-js-vehicle-manager/CVE-2025-25109
+- wordpress-nitan-theme/CVE-2025-24768
+- wordpress-wizshop/CVE-2025-25122
+- wordpress-zenny-theme/CVE-2025-24769
 
 ## wordpress-themes-xss-mock
 - wordpress/wp-themes-search-xss
