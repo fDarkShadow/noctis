@@ -183,6 +183,41 @@ fn aes128_cbc_encrypt_hex(key_hex: &str, iv_hex: &str, data_hex: &str) -> String
     run().map(|o| to_hex(&o)).unwrap_or_default()
 }
 
+/// `aes256_cbc_decrypt_hex(key_hex, iv_hex, data_hex)` — AES-256-CBC decryption
+/// over raw bytes with NO padding removed (the feed cuts to the length its
+/// protocol announces). For devices whose protocol uses a fixed, published key.
+/// A key that is not 32 bytes, an IV that is not 16, a data length that is not a
+/// non-empty multiple of 16 (or over 64 KiB) or malformed hex yields "".
+fn aes256_cbc_decrypt_hex(key_hex: &str, iv_hex: &str, data_hex: &str) -> String {
+    use openssl::symm::{Cipher, Crypter, Mode};
+    let (Some(key), Some(iv), Some(data)) = (
+        decode_hex_strict(key_hex),
+        decode_hex_strict(iv_hex),
+        decode_hex_strict(data_hex),
+    ) else {
+        return String::new();
+    };
+    if key.len() != 32
+        || iv.len() != 16
+        || data.is_empty()
+        || data.len() % 16 != 0
+        || data.len() > 65536
+    {
+        return String::new();
+    }
+    let run = || -> Result<Vec<u8>, openssl::error::ErrorStack> {
+        let cipher = Cipher::aes_256_cbc();
+        let mut c = Crypter::new(cipher, Mode::Decrypt, &key, Some(&iv))?;
+        c.pad(false);
+        let mut out = vec![0u8; data.len() + cipher.block_size()];
+        let mut n = c.update(&data, &mut out)?;
+        n += c.finalize(&mut out[n..])?;
+        out.truncate(n);
+        Ok(out)
+    };
+    run().map(|o| to_hex(&o)).unwrap_or_default()
+}
+
 /// `des_ecb_encrypt_hex(key_hex, data_hex)` — single DES, ECB, NO padding, over
 /// raw bytes given as hex; ciphertext as hex. The key is exactly 8 bytes and is
 /// used as given: the VNC "VNC Authentication" (RFB security type 2) challenge
@@ -329,6 +364,7 @@ pub fn register(engine: &mut Engine) {
     engine.register_fn("rc4_hex", rc4_hex);
     engine.register_fn("rsa_public_le_hex", rsa_public_le_hex);
     engine.register_fn("aes128_cbc_encrypt_hex", aes128_cbc_encrypt_hex);
+    engine.register_fn("aes256_cbc_decrypt_hex", aes256_cbc_decrypt_hex);
     engine.register_fn("des_ecb_encrypt_hex", des_ecb_encrypt_hex);
     engine.register_fn("rsa_pkcs1_encrypt_hex", rsa_pkcs1_encrypt_hex);
     engine.register_fn("tls12_prf_hex", tls12_prf_hex);
@@ -550,6 +586,26 @@ mod tests {
             eval_str(&format!(r#"aes128_cbc_encrypt_hex("{k}", "{iv}", "zz")"#)),
             ""
         );
+    }
+
+    #[test]
+    fn aes256_cbc_decrypt_known_vector_and_bounds() {
+        // NIST SP 800-38A F.2.6, first two blocks.
+        let k = "603deb1015ca71be2b73aef0857d77811f352c073b6108d72d9810a30914dff4";
+        let iv = "000102030405060708090a0b0c0d0e0f";
+        assert_eq!(
+            eval_str(&format!(
+                r#"aes256_cbc_decrypt_hex("{k}", "{iv}", "f58c4c04d6e5f1ba779eabfb5f7bfbd69cfc4e967edb808d679f777bc6702c7d")"#
+            )),
+            "6bc1bee22e409f96e93d7e117393172aae2d8a571e03ac9c9eb76fac45af8e51"
+        );
+        for bad in [
+            format!(r#"aes256_cbc_decrypt_hex("{k}", "{iv}", "6bc1")"#),
+            format!(r#"aes256_cbc_decrypt_hex("2b7e", "{iv}", "{iv}")"#),
+            format!(r#"aes256_cbc_decrypt_hex("{k}", "{iv}", "zz")"#),
+        ] {
+            assert_eq!(eval_str(&bad), "");
+        }
     }
 
     #[test]
