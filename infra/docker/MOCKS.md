@@ -7025,6 +7025,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## http-page-version-mock
 - 53aihub/CVE-2026-130856
+- adforest/CVE-2024-12857
 - aeromail/aeromail-2-80-xss-csrf-html-injection
 - allegra/CVE-2025-6216
 - atlassian-bamboo/CVE-2015-6576
@@ -7119,6 +7120,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - cacti/cacti-0-8-8d-multiple
 - cacti/cacti-0-8-8g-multiple
 - cacti/cacti-0-8-8h-sqli
+- carspot/CVE-2024-12860
 - chamilo/CVE-2020-23126
 - chamilo/CVE-2021-32925
 - chamilo/CVE-2021-34187
@@ -7375,6 +7377,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - drupal/drupal-6-5-multiple
 - drupal/drupal-7-39-multiple
 - drupal/drupal-7-39-sqli-xss
+- dwt-listing/CVE-2024-12827
 - ekuiper/CVE-2025-54379
 - elca-star-transmitter/CVE-2025-63209
 - esri-portal-arcgis/CVE-2025-4967
@@ -8173,6 +8176,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - tomee/CVE-2026-111256
 - tomee/CVE-2026-111264
 - urbango-membership/CVE-2025-3278
+- userpro/CVE-2024-12822
 - userpro/CVE-2025-22311
 - wordpress-aardvark-plugin/CVE-2025-69297
 - wordpress-abelle-theme/CVE-2025-69142
@@ -8350,6 +8354,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-nifty-theme/CVE-2026-27429
 - wordpress-ninja-forms-uploads/CVE-2026-81773
 - wordpress-noisa-theme/CVE-2025-60039
+- wordpress-nokri-theme/CVE-2024-12824
 - wordpress-noo-jobmonster-theme/CVE-2025-5397
 - wordpress-noo-jobmonster-theme/CVE-2025-54738
 - wordpress-nuts-theme/CVE-2026-62006
