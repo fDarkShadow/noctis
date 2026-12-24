@@ -17,7 +17,10 @@ OTHER = os.environ.get("PRODUCT") == "other"
 LOGIN = os.environ.get("LOGIN") == "on" or not VULN
 ROOT = "/QConvergeConsole/"
 MODULE = ROOT + "com.qlogic.qms.hba.gwt.Main/"
+# BASEDIR=absolute: Tomcat started outside its own directory, so the console uses an absolute web directory.
 WEBDIR = "webapps/QConvergeConsole"
+if os.environ.get("BASEDIR") == "absolute":
+    WEBDIR = "/opt/tomcat/" + WEBDIR
 FILES = {}
 PAGE = ("<html><head><meta name='gwt:module' content='com.qlogic.qms.hba.gwt.Main=com.qlogic.qms.hba.gwt.Main'>"
         "<title>QConvergeConsole</title></head><body></body></html>")
@@ -43,7 +46,8 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(200, PAGE)
         if url.path == MODULE + "QLogicDownloadServlet" and not LOGIN:
             query = dict(urllib.parse.parse_qsl(url.query))
-            data = FILES.pop(f"{query.get('folder')}/{query.get('file')}", None)
+            folder, name = query.get("folder"), query.get("file")
+            data = FILES.pop(f"{folder}/{name}" if folder else name, None)
             return self._send(200, data or b"", "text/plain")
         return self._send(404, "Not found")
 
