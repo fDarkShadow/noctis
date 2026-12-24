@@ -1,9 +1,9 @@
 {
-  "wordpress-bit-assist/CVE-2025-30834.yaml": "3328d3ca80938eccdec5c2894b464f4be87974a9c822b711e9dd72e3379768f3",
+  "wordpress-bit-assist/CVE-2025-30834.yaml": "adec6d977c723ae219be58cb237bb3d067233200ab2308ed7f755b5ab5f88df1",
   "wordpress-ele-blog/CVE-2025-69374.yaml": "b2188bfa1c2cce62b941c526ae3318e2b6d31199b24f0fcad65e2c2b37e5d014",
   "wordpress-gable-theme/CVE-2025-69395.yaml": "81c2ef45ccee95d155b38b32000814082187c0e9a2d5404bf23c5ad0b709d864",
-  "wordpress-greek-multi-tool/CVE-2025-30797.yaml": "1f48301726439705dc2f7848bb20b6fcf713719806dbde5cdc353a0ba7cf6df1",
-  "wordpress-houzez-property-feed/CVE-2025-30793.yaml": "be7287f9b1453555ae8de536aebea652d815e9334f5ad007ee62c9e90ff85071",
+  "wordpress-greek-multi-tool/CVE-2025-30797.yaml": "b44d0653f4057d2c4d754196abf5eb3ed33eccf416886c7af18de9382c90a39b",
+  "wordpress-houzez-property-feed/CVE-2025-30793.yaml": "c750e0fe086e80bc9630e17547eaa2ec9ea66ab9f1047713d26ac012ade3c71c",
   "wordpress-idonate-pro/CVE-2025-30639.yaml": "df2470b58ad688cca26c29e91378009b6c713b1eefab76c2c5ea98059b44a066",
   "wordpress-racquet-theme/CVE-2025-69369.yaml": "474b83231d8148d8c1c4254704d7da29620b1078a4cc77700bb3683594a3d375",
   "wordpress-splendour-theme/CVE-2025-69396.yaml": "5028a3bac3cef45c21dec5b935018a457eb0a201d763cfd969c98c3c730abdbe",
