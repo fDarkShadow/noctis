@@ -1001,7 +1001,7 @@
   "centreon/CVE-2026-111104.yaml": "dacd1657e06a38ece11fa8013a0618d01cd55f2ecbf4846b03685bb03e26db59",
   "centreon/CVE-2026-129145.yaml": "32f60a0157a3c7f5c10b9d8eec596f4b16851457294c22dcc01a4d1786167dd2",
   "centreon/centreon-login-useralias-command-injection.yaml": "b589fe02fcc56e7d86baa78d4b63d5f39045c50273f377b87e2e7f59b6295ead",
-  "centrestack/CVE-2025-14611.yaml": "408ad318eb66bec0f1e939b43cd0db8e3b3bd26b51fde9c796e8bc0d3db68329",
+  "centrestack/CVE-2025-14611.yaml": "7e5ba54575b471b27b2527ec3bb2dc6b4455043e23b9c493c7c41afeaad93d72",
   "centrestack/CVE-2025-30406.yaml": "bfbeb6f067451f42b318c2ae24ab92dd2a7a0a86272c6e35489726d954c1bfc6",
   "centrestack/CVE-2026-54363.yaml": "8bbb18037ba66d21654a41395dfc6fadc8df1867074563f2f9323e7886ee35ca",
   "centrestack/CVE-2026-54365.yaml": "f72296398bde7cd9b3387891a9f93a7466f1c004e6fbfc00b817e1ed5cb989ee",
