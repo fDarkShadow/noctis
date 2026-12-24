@@ -6419,6 +6419,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## horde-test-php-mock
 - horde/test-php-disclosure
 
+## horilla-mock
+- horilla/CVE-2025-48869
+
 ## horizon-qcms-mock
 - horizon-qcms/CVE-2013-7138
 - horizon-qcms/CVE-2013-7139
@@ -20402,6 +20405,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## safenet-sentinel-mock
 - safenet-sentinel/CVE-2007-6483
+
+## sage-dpw-mock
+- sage-dpw/CVE-2025-51532
 
 ## sahana-accesscontroller-approot-lfi-mock
 - sahana/sahana-accesscontroller-approot-lfi
