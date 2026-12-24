@@ -2,7 +2,8 @@
 """Milvus Proxy gRPC mock (CVE-2025-64513), cleartext HTTP/2 on 80 and TLS (ALPN h2) on 443.
 
 MILVUS_MODE: vuln (the sourceID header skips authentication) / patched (header ignored) / noauth (authorization
-disabled, every call answered) / other (another gRPC server that does not know the method)."""
+disabled, every call answered) / vuln_rc (vulnerable,
+10-character version, whose protobuf length byte is a newline) / other (another gRPC server that does not know the method)."""
 import base64
 import os
 import socketserver
@@ -19,6 +20,7 @@ MODE = os.environ.get("MILVUS_MODE", "patched")
 MEMBER = base64.b64encode(b"@@milvus-member@@").decode()
 # GetVersionResponse{status{}, version "2.5.20"} in one gRPC frame.
 REPLY = b"\x00\x00\x00\x00\x0a" + b"\x0a\x00\x12\x06" + b"2.5.20"
+REPLY_RC = b"\x00\x00\x00\x00\x0e" + b"\x0a\x00\x12\x0a" + b"2.5.20-rc1"
 
 
 class Handler(socketserver.BaseRequestHandler):
@@ -45,9 +47,9 @@ class Handler(socketserver.BaseRequestHandler):
         head = [(":status", "200"), ("content-type", "application/grpc")]
         if MODE == "other" or headers.get(":path") != "/milvus.proto.milvus.MilvusService/GetVersion":
             conn.send_headers(stream, head + [("grpc-status", "12")], end_stream=True)
-        elif MODE == "noauth" or (MODE == "vuln" and headers.get("sourceid") == MEMBER):
+        elif MODE == "noauth" or (MODE in ("vuln", "vuln_rc") and headers.get("sourceid") == MEMBER):
             conn.send_headers(stream, head)
-            conn.send_data(stream, REPLY)
+            conn.send_data(stream, REPLY_RC if MODE == "vuln_rc" else REPLY)
             conn.send_headers(stream, [("grpc-status", "0")], end_stream=True)
         else:
             conn.send_headers(stream, head + [("grpc-status", "16"), ("grpc-message", "missing authorization in header")], end_stream=True)
