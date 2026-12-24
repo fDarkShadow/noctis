@@ -11311,6 +11311,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-miniorange-otp-verification/CVE-2026-14245
 - wordpress-miniorange-saml/CVE-2026-15013
 - wordpress-miniorange-social-login/CVE-2026-12761
+- wordpress-ml-slider/CVE-2025-26763
 - wordpress-modern-events-calendar-lite/CVE-2020-9459
 - wordpress-modern-events-calendar-lite/CVE-2021-24716
 - wordpress-modern-events-calendar-lite/CVE-2021-24925
@@ -14588,6 +14589,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - scriptcase/CVE-2025-47227
 - wivia/CVE-2025-47697
 - wordpress-likes-and-dislikes/CVE-2025-4840
+
+## lot2181-wp-mock
+- wordpress-abcsubmit/CVE-2025-2801
+- wordpress-currency-switcher/CVE-2025-2169
+- wordpress-download-manager/CVE-2025-15364
+- wordpress-gs-logo-slider/CVE-2025-2262
 
 ## lot2186-mock
 - django-mdeditor/CVE-2025-13030
@@ -24872,6 +24879,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-fundengine-mock
 - wordpress-fundengine/CVE-2026-32470
 
+## wordpress-fundpress-savepdf-flexmls-mock
+- wordpress-flexmls-idx/CVE-2025-26900
+- wordpress-fundpress/CVE-2025-24601
+- wordpress-save-as-pdf-by-pdfcrowd/CVE-2025-24671
+
 ## wordpress-fw-upload-mock
 - wordpress-fw-food-menu/CVE-2025-49447
 - wordpress-fw-gallery/CVE-2025-49414
@@ -25044,6 +25056,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-pressgrid-theme/CVE-2025-31429
 - wordpress-the-business-theme/CVE-2025-31430
 - wordpress-umberto-theme/CVE-2025-31423
+
+## wordpress-lot2210-mock
+- wordpress-avantage-theme/CVE-2025-39495
+- wordpress-cardealer-theme/CVE-2025-39480
+- wordpress-couponxl-theme/CVE-2025-39489
+- wordpress-iwjob/CVE-2025-39477
+- wordpress-medicare-theme/CVE-2025-39499
 
 ## wordpress-lot229-2026-mock
 - wordpress-buddypress-xprofile-image-field/CVE-2026-120518
