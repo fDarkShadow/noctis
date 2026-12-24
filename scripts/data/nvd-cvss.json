@@ -8442,6 +8442,11 @@
   "CVE-2025-58944": {"primary":[],"secondary":[8.1]},
   "CVE-2025-58945": {"primary":[],"secondary":[8.1]},
   "CVE-2025-58946": {"primary":[],"secondary":[8.1]},
+  "CVE-2025-69039": {"primary":[],"secondary":[8.1]},
+  "CVE-2025-69040": {"primary":[],"secondary":[8.1]},
+  "CVE-2025-69041": {"primary":[],"secondary":[8.1]},
+  "CVE-2025-69042": {"primary":[],"secondary":[8.1]},
+  "CVE-2025-69043": {"primary":[],"secondary":[8.1]},
   "CVE-2025-58889": {"primary":[],"secondary":[8.1]},
   "CVE-2025-58893": {"primary":[],"secondary":[8.1]},
   "CVE-2025-58894": {"primary":[],"secondary":[8.1]}
