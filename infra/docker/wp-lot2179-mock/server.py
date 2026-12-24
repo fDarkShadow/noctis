@@ -7,7 +7,7 @@ from urllib.parse import parse_qs, urlsplit
 from mocklib import serve
 
 PRODUCT = os.environ.get("MOCK_PRODUCT", "advanced-ads")
-# vuln | patched | other (another site) | catchall (same page everywhere) | assets | libs | coregen | noposts
+# vuln | patched | other (another site) | catchall (same page everywhere) | assets | libs | coregen | noposts | legacy (1.x, fixed method list)
 MODE = os.environ.get("MOCK_MODE", "patched")
 PREFIX = os.environ.get("MOCK_PREFIX", "")
 
@@ -36,7 +36,9 @@ class Handler(BaseHTTPRequestHandler):
     def _ad_select(self, form):
         method = form.get("ad_method", [""])[0]
         ad_id = form.get("ad_id", [""])[0]
-        if MODE == "patched" and method not in ("ad", "group", "placement", "id"):
+        if MODE == "legacy":
+            reply = {"status": "error", "message": "No valid ID or METHOD found."}
+        elif MODE == "patched" and method not in ("ad", "group", "placement", "id"):
             reply = {"status": "error", "message": "The method is not allowed to render."}
         elif method == "title" and ad_id == "2" and MODE != "noposts":
             reply = {"status": "success", "item": "Sample \"Page\"", "id": ad_id, "method": method,
