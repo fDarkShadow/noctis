@@ -1212,6 +1212,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## axigen-webadmin-mock
 - axigen/CVE-2026-157299
 
+## axiom-lfi-themes-mock
+- wordpress-fribbo-theme/CVE-2025-60044
+- wordpress-ipharm-theme/CVE-2025-60047
+- wordpress-soleil-theme/CVE-2025-60049
+- wordpress-tripster-theme/CVE-2025-60048
+- wordpress-wanderic-theme/CVE-2025-60043
+
 ## axis-camera-8256-mock
 - axis-camera/CVE-2015-8256
 
