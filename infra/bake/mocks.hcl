@@ -2116,6 +2116,7 @@ group "default" {
     "izon-telnet-mock",
     "jaf-cms-forum-mock",
     "jag-mock",
+    "jalios-jplatform-mock",
     "jamon-6235-mock",
     "jamwiki-1983-mock",
     "jamwiki-5054-mock",
@@ -4929,6 +4930,7 @@ group "default" {
     "vmware-3733-mock",
     "vmware-5331-mock",
     "vmware-authd-detect-mock",
+    "vmware-avi-mock",
     "vmware-nsx-default-credentials-mock",
     "vmware-nsx-detect-mock",
     "vmware-vcenter-detect-mock",
@@ -5182,6 +5184,7 @@ group "default" {
     "wordpress-1409-mock",
     "wordpress-2025-lot2113-mock",
     "wordpress-2025-lot2136-mock",
+    "wordpress-2025-lot2138-mock",
     "wordpress-2026-lot112-mock",
     "wordpress-2026-lot128-mock",
     "wordpress-2026-lot139-mock",
@@ -5296,6 +5299,7 @@ group "default" {
     "wordpress-debugger-troubleshooter-mock",
     "wordpress-designfolio-plus-mock",
     "wordpress-dirtrav-mock",
+    "wordpress-document-embedder-mock",
     "wordpress-duoshuo-mock",
     "wordpress-duplicator-installer-mock",
     "wordpress-dzs-videogallery-source-xss-mock",
@@ -5384,6 +5388,7 @@ group "default" {
     "wordpress-object-sync-mock",
     "wordpress-online-contact-widget-mock",
     "wordpress-opal-estate-pro-mock",
+    "wordpress-orderconvo-mock",
     "wordpress-paymob-sqli-mock",
     "wordpress-payplug-mock",
     "wordpress-personal-qr-message-mock",
@@ -24848,6 +24853,15 @@ target "jag-mock" {
   context    = "../docker/jag-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/jag-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "jalios-jplatform-mock" {
+  name       = "jalios-jplatform-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/jalios-jplatform-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/jalios-jplatform-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -49988,6 +50002,15 @@ target "vmware-authd-detect-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "vmware-avi-mock" {
+  name       = "vmware-avi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vmware-avi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vmware-avi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "vmware-nsx-default-credentials-mock" {
   name       = "vmware-nsx-default-credentials-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -52256,6 +52279,15 @@ target "wordpress-2025-lot2136-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-2025-lot2138-mock" {
+  name       = "wordpress-2025-lot2138-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-2025-lot2138-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-2025-lot2138-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-2026-lot112-mock" {
   name       = "wordpress-2026-lot112-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -53282,6 +53314,15 @@ target "wordpress-dirtrav-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-document-embedder-mock" {
+  name       = "wordpress-document-embedder-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-document-embedder-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-document-embedder-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-duoshuo-mock" {
   name       = "wordpress-duoshuo-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -54071,6 +54112,15 @@ target "wordpress-opal-estate-pro-mock" {
   context    = "../docker/wordpress-opal-estate-pro-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-opal-estate-pro-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-orderconvo-mock" {
+  name       = "wordpress-orderconvo-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-orderconvo-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-orderconvo-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
