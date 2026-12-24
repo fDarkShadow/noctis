@@ -13999,6 +13999,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - tickets-cad/CVE-2018-25402
 - tickets-cad/CVE-2018-25404
 
+## lot707-mock
+- joomla/CVE-2018-25433
+- mogg/CVE-2018-25422
+- paroiciel/CVE-2018-25428
+- wordpress-wp-autosuggest/CVE-2018-25434
+- yot-cms/CVE-2018-25425
+
 ## lotus-domino-0009-mock
 - lotus-domino/CVE-2001-0009
 
