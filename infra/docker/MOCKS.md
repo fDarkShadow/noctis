@@ -5173,6 +5173,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## flex-io-0647-mock
 - rockwell-flex-io/CVE-2026-0647
 
+## flex-qr-update-mock
+- wordpress-flex-qr-code-generator/CVE-2025-12673
+
 ## flexnet-lmadmin-mock
 - flexnet-lmadmin/CVE-2026-19572
 
@@ -6292,6 +6295,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## hsts-detect-mock
 - general/hsts-detect
+
+## ht-contactform-mock
+- wordpress-ht-contactform/CVE-2025-7340
+- wordpress-ht-contactform/CVE-2025-7341
+- wordpress-ht-contactform/CVE-2025-7360
 
 ## htdig-2010-mock
 - htdig/CVE-2002-2010
@@ -23224,6 +23232,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## woocommerce-blocks-mock
 - wordpress/CVE-2021-32789
+
+## woolentor-lfi-mock
+- wordpress-woolentor-addons/CVE-2025-12493
 
 ## woosa-ai-14301-mock
 - wordpress-woosa-ai-for-woocommerce/CVE-2025-14301

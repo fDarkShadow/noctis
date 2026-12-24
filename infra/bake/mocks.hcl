@@ -1461,6 +1461,7 @@ group "default" {
     "flatchat-mock",
     "flatpress-xss-mock",
     "flex-io-0647-mock",
+    "flex-qr-update-mock",
     "flexnet-lmadmin-mock",
     "flexwatch-mock",
     "flir-brickstream-mock",
@@ -1809,6 +1810,7 @@ group "default" {
     "hpux-ftpd-mock",
     "hserver-mock",
     "hsts-detect-mock",
+    "ht-contactform-mock",
     "htdig-2010-mock",
     "htdig-mock",
     "html5-video-player-4534-mock",
@@ -5013,6 +5015,7 @@ group "default" {
     "woo-jtl-connector-mock",
     "woo-product-filter-mock",
     "woocommerce-blocks-mock",
+    "woolentor-lfi-mock",
     "woosa-ai-14301-mock",
     "wordpress-0235-mock",
     "wordpress-0740-mock",
@@ -18793,6 +18796,15 @@ target "flex-io-0647-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "flex-qr-update-mock" {
+  name       = "flex-qr-update-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/flex-qr-update-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/flex-qr-update-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "flexnet-lmadmin-mock" {
   name       = "flexnet-lmadmin-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -21903,6 +21915,15 @@ target "hsts-detect-mock" {
   context    = "../docker/hsts-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/hsts-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ht-contactform-mock" {
+  name       = "ht-contactform-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ht-contactform-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ht-contactform-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -50534,6 +50555,15 @@ target "woocommerce-blocks-mock" {
   context    = "../docker/woocommerce-blocks-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/woocommerce-blocks-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "woolentor-lfi-mock" {
+  name       = "woolentor-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/woolentor-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/woolentor-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
