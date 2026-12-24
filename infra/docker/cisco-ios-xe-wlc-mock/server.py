@@ -2,9 +2,9 @@
 """Cisco IOS XE WLC upload service mock — CVE-2025-20188.
 
 WLC_MODE:
-  vuln     the token is verified with "notfound"; a GET with a valid token answers
-           "Method Not Allowed" with status 200
-  vuln405  as vuln, status 405, and only the /ap_spec_rec/upload/ location exists
+  vuln     the token is verified with "notfound"; a GET with a valid token answers 405
+           "Method Not Allowed"
+  vuln405  as vuln, but only the /ap_spec_rec/upload/ location exists
   patched  the token is verified with a generated key (the default)
   open     every request answers "Method Not Allowed", whatever the token (FP guard)
 """
@@ -51,7 +51,7 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(404, "Not found")
         if not verified(parse_qs(url.query).get("jwt", [""])[0]):
             return self._send(401, "signature mismatch\n")
-        self._send(405 if MODE == "vuln405" else 200, "Method Not Allowed\n")
+        self._send(405, "Method Not Allowed\n")
 
 
 if __name__ == "__main__":
