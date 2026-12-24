@@ -13,7 +13,7 @@ from mocklib import serve
 MODE = os.environ.get("DEPICTER_MODE", "patched")
 SLUG = "depicter"
 VERSION = {"vuln": "3.6.1", "version": "3.6.1"}.get(MODE, "3.6.2")
-HEADER = "Some Other Plugin" if MODE == "other" else "Depicter"
+HEADER = "Some Other Plugin" if MODE == "other" else "Popup and Slider Builder by Depicter - Add Email collecting Popup"
 
 
 class Handler(BaseHTTPRequestHandler):

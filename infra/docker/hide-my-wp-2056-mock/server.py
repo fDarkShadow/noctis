@@ -11,7 +11,7 @@ from mocklib import serve
 
 MODE = os.environ.get("HMWP_MODE", "patched")
 SLUG = "hide-my-wp"
-VERSION = {"vuln": "5.4.01", "version": "5.4.01"}.get(MODE, "5.4.02")
+VERSION = {"vuln": "5.4.01", "version": "5.4.01", "nolicense": "5.4.01"}.get(MODE, "5.4.02")
 HEADER = "Some Other Plugin" if MODE == "other" else "WP Ghost (Hide My WP Ghost)"
 
 
@@ -42,7 +42,7 @@ class Handler(BaseHTTPRequestHandler):
             self._send(200, license_txt)
         elif self.path == f"/wp-content/plugins/{SLUG}/readme.txt":
             self._readme()
-        elif self.path == "/license.txt":
+        elif self.path == "/license.txt" and MODE != "nolicense":
             self._send(200, license_txt)
         elif self.path == "/":
             self._send(200, "<html></html>", "text/html", {"Link": f'<{home}/wp-json/>; rel="https://api.w.org/"'})
