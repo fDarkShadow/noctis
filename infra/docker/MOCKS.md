@@ -7902,7 +7902,6 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-propovoice/CVE-2025-8422
 - wordpress-putter-theme/CVE-2025-69147
 - wordpress-quirky-theme/CVE-2026-54857
-- wordpress-rapyd-payments/CVE-2025-30618
 - wordpress-rccp-free/CVE-2025-7955
 - wordpress-real-spaces-theme/CVE-2025-6758
 - wordpress-rexcoin-theme/CVE-2026-54856
@@ -25179,6 +25178,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-rapisafe-recaptcha-mock
 - wordpress-gdpr-compliant-recaptcha/CVE-2026-16145
 - wordpress-rapisafe-multi-file-cf7/CVE-2026-14484
+
+## wordpress-rapyd-payments-mock
+- wordpress-rapyd-payments/CVE-2025-30618
 
 ## wordpress-rb-agency-mock
 - wordpress/wp-rb-agency-forcedownload-file-read

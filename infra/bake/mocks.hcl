@@ -5510,6 +5510,7 @@ group "default" {
     "wordpress-qrcdr-mock",
     "wordpress-radius-booking-mock",
     "wordpress-rapisafe-recaptcha-mock",
+    "wordpress-rapyd-payments-mock",
     "wordpress-rb-agency-mock",
     "wordpress-readabler-dinatur-mock",
     "wordpress-realteo-mock",
@@ -55328,6 +55329,15 @@ target "wordpress-rapisafe-recaptcha-mock" {
   context    = "../docker/wordpress-rapisafe-recaptcha-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-rapisafe-recaptcha-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-rapyd-payments-mock" {
+  name       = "wordpress-rapyd-payments-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-rapyd-payments-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-rapyd-payments-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
