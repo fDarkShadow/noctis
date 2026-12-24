@@ -3726,6 +3726,7 @@
   "CVE-2021-27576": {"primary":[7.5],"secondary":[]},
   "CVE-2023-28326": {"primary":[9.8],"secondary":[9.8]},
   "CVE-2023-28936": {"primary":[5.3],"secondary":[5.3]},
+  "CVE-2025-55182": {"primary":[10.0],"secondary":[10.0]},
   "CVE-2026-108758": {"primary":[],"secondary":[8.2]},
   "CVE-2026-108739": {"primary":[],"secondary":[7.5]},
   "CVE-2026-81797": {"primary":[],"secondary":[9.8]},

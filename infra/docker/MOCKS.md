@@ -19365,6 +19365,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## rdp-starttls-detect-mock
 - general/rdp-starttls-detect
 
+## react2shell-mock
+- nextjs/CVE-2025-55182
+
 ## readyecommerce-mock
 - readyecommerce/CVE-2026-63106
 
