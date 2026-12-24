@@ -175,6 +175,7 @@ group "default" {
     "amanda-udp-mock",
     "amansuryawanshi-gym-mock",
     "amasty-orderattr-mock",
+    "amazon2wc-5817-mock",
     "amcrest-12984-mock",
     "amcrest-3948-mock",
     "amcrest-detect-mock",
@@ -7881,6 +7882,15 @@ target "amasty-orderattr-mock" {
   context    = "../docker/amasty-orderattr-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/amasty-orderattr-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "amazon2wc-5817-mock" {
+  name       = "amazon2wc-5817-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/amazon2wc-5817-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/amazon2wc-5817-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
