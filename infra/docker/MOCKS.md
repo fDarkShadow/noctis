@@ -15743,6 +15743,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## lucent-vitalsuite-mock
 - lucent-vitalsuite/CVE-2002-0236
 
+## luischen-my-site-mock
+- my-site/my-site-admin-auth-bypass
+
 ## lunna-catamaran-theme-mock
 - wordpress-basil-theme/CVE-2025-58940
 - wordpress-catamaran-theme/CVE-2025-58936
@@ -22231,6 +22234,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## siemens-simatic-s7-http-detect-mock
 - siemens-simatic/siemens-simatic-s7-http-detect
 
+## siemens-siprotec5-snmp-mock
+- siemens-siprotec5/CVE-2024-54015
+
 ## sierra-aleos-6479-mock
 - sierra-wireless-aleos/CVE-2015-6479
 
@@ -22931,6 +22937,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## springboot-sell-mock
 - springboot-sell/CVE-2026-79571
+
+## springbootblog-mock
+- springbootblog/CVE-2024-53494
 
 ## sprout-track-mock
 - sprout-track/CVE-2026-77338

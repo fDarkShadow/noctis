@@ -2806,6 +2806,7 @@ group "default" {
     "lucee-http-detect-mock",
     "lucee-mock",
     "lucent-vitalsuite-mock",
+    "luischen-my-site-mock",
     "lunna-catamaran-theme-mock",
     "lupsonline-link-netwerk-15285-mock",
     "lutron-detect-mock",
@@ -4491,6 +4492,7 @@ group "default" {
     "siemens-simatic-cp-detect-mock",
     "siemens-simatic-hmi-detect-mock",
     "siemens-simatic-s7-http-detect-mock",
+    "siemens-siprotec5-snmp-mock",
     "sierra-aleos-6479-mock",
     "siestta-1711-mock",
     "siestta-mock",
@@ -4691,6 +4693,7 @@ group "default" {
     "spring-data-1273-mock",
     "spring4shell-mock",
     "springboot-sell-mock",
+    "springbootblog-mock",
     "sprout-track-mock",
     "spybot-identd-mock",
     "sql-ledger-mock",
@@ -31500,6 +31503,15 @@ target "lucent-vitalsuite-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "luischen-my-site-mock" {
+  name       = "luischen-my-site-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/luischen-my-site-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/luischen-my-site-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "lunna-catamaran-theme-mock" {
   name       = "lunna-catamaran-theme-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -46554,6 +46566,14 @@ target "siemens-simatic-s7-http-detect-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "siemens-siprotec5-snmp-mock" {
+  name       = "siemens-siprotec5-snmp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/siemens-siprotec5-snmp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/siemens-siprotec5-snmp-mock:${variant}"]
+}
+
 target "sierra-aleos-6479-mock" {
   name       = "sierra-aleos-6479-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -48340,6 +48360,15 @@ target "springboot-sell-mock" {
   context    = "../docker/springboot-sell-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/springboot-sell-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "springbootblog-mock" {
+  name       = "springbootblog-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/springbootblog-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/springbootblog-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
