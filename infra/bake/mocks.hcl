@@ -424,6 +424,7 @@ group "default" {
     "berta-cms-mock",
     "bestshoppro-nowosci-str-xss-mock",
     "betsy-ress-page-lfi-mock",
+    "better-auth-61928-mock",
     "better-auth-mock",
     "beward-cgi-view-image-unauthenticated-mock",
     "beward-fileread-mock",
@@ -2811,6 +2812,7 @@ group "default" {
     "milesight-mock",
     "millensys-vision-tools-mock",
     "milvus-158813-mock",
+    "milvus-64513-mock",
     "milvus-mock",
     "milw0rm-clone-mock",
     "minalic-encoded-traversal-mock",
@@ -4786,6 +4788,7 @@ group "default" {
     "ultravnc-dsm-mock",
     "ultravnc-repeater-mock",
     "umbraco-mock",
+    "una-cms-mock",
     "ungallery-source-pic-lfi-mock",
     "ungallery-source-zip-lfi-mock",
     "unifi-mock",
@@ -9671,6 +9674,15 @@ target "betsy-ress-page-lfi-mock" {
   context    = "../docker/betsy-ress-page-lfi-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/betsy-ress-page-lfi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "better-auth-61928-mock" {
+  name       = "better-auth-61928-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/better-auth-61928-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/better-auth-61928-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -31022,6 +31034,15 @@ target "milvus-158813-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "milvus-64513-mock" {
+  name       = "milvus-64513-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/milvus-64513-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/milvus-64513-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "milvus-mock" {
   name       = "milvus-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -48659,6 +48680,15 @@ target "umbraco-mock" {
   context    = "../docker/umbraco-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/umbraco-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "una-cms-mock" {
+  name       = "una-cms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/una-cms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/una-cms-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
