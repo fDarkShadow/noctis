@@ -23838,6 +23838,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - simple-wp-events/CVE-2025-2004
 - wprecovery/CVE-2025-10726
 
+## wordpress-2025-lot2138-mock
+- wordpress-extensive-vc-addon/CVE-2025-14475
+- wordpress-login-me-now/CVE-2025-1717
+- wordpress-visitor-logic-lite/CVE-2025-14044
+- wordpress-wpcf7-redirect/CVE-2025-14800
+
 ## wordpress-2026-lot112-mock
 - bit-integrations/CVE-2026-15006
 - formgent/CVE-2026-3141
