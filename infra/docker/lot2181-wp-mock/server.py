@@ -2,7 +2,8 @@
 """WordPress mock for the Download Manager, WPCS, Logo Slider and AbcSubmit feeds (MOCK_PRODUCT).
 
 MOCK_MODE: vuln | patched | other (WordPress without the plugin) | catchall (echoes every request)
-           | blocked (dynamic requests refused, readme only) | backport (fixed code, old readme).
+           | blocked (dynamic requests refused, readme only) | backport (fixed code, old readme)
+           | legacy (older affected release) | inactive (files present, plugin disabled).
 MOCK_PREFIX mounts WordPress under a sub-directory.
 """
 import html
@@ -23,7 +24,10 @@ PRODUCTS = {
     "logo-slider": ("gs-logo-slider", "Logo Slider - Logo Showcase, Logo Carousel", "3.7.3", "3.7.4"),
     "abcsubmit": ("abcsubmit", "Create custom forms for WordPress with a smart form plugin", "1.2.4", "1.2.5"),
 }
-CAPTION = re.compile(r"\]\[+caption width=\d+ caption=(\w+)\]")
+# WPCS 1.2.0.4 renders the escaped [[tag]] form, older releases the plain one
+ESCAPED = re.compile(r"\[\[caption width=\d+ caption=(\w+)\]")
+LEGACY = {"wpcs": ("1.2.0.3", PRODUCTS["wpcs"][1]), "abcsubmit": ("1.2.1", "Forms by AbcSubmit")}
+CAPTION = re.compile(r"\](?:\[caption width=\d+ caption=(\w+)\])")
 
 
 def figure(text):
@@ -55,11 +59,13 @@ class Handler(BaseHTTPRequestHandler):
                 return self._send(404, "Not found")
             path = path[len(PREFIX):]
         slug, title, old, new = PRODUCTS[PRODUCT]
-        installed = MODE != "other"
+        installed = MODE not in ("other", "inactive")
         vulnerable = MODE == "vuln"
 
-        if path == f"/wp-content/plugins/{slug}/readme.txt" and installed:
+        if path == f"/wp-content/plugins/{slug}/readme.txt" and MODE != "other":
             version = new if MODE == "patched" else old
+            if MODE == "legacy":
+                version, title = LEGACY.get(PRODUCT, (version, title))
             return self._send(200, f"=== {title} ===\nStable tag: {version}\n", "text/plain")
 
         if path == "/wp-admin/admin-ajax.php" and self.command == "POST":
@@ -73,8 +79,9 @@ class Handler(BaseHTTPRequestHandler):
                 return self._send(200, '{"success":false,"message":"Password cannot be empty."}', "application/json")
             if installed and PRODUCT == "wpcs" and action == "wpcs_rates_current_currency":
                 body = '<div class="wpcs_rates_shortcode"></div>'
-                m = CAPTION.search(form.get("exclude", [""])[0])
-                if vulnerable and m:
+                pattern = CAPTION if MODE == "legacy" else ESCAPED
+                m = pattern.search(form.get("exclude", [""])[0])
+                if MODE in ("vuln", "legacy") and m:
                     body += figure(m.group(1)) + '" precision="2" current_currency="USD"]'
                 return self._send(200, body)
             return self._send(400, "0")
