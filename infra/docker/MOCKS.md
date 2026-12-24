@@ -24824,7 +24824,14 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-javo-foodbakery-mock
 - wordpress-foodbakery/CVE-2025-0180
 - wordpress-foodbakery/CVE-2025-0181
+- wordpress-foodbakery/CVE-2025-32927
 - wordpress-javo-core/CVE-2025-0177
+
+## wordpress-jobhunt-mock
+- wordpress-jobhunt/CVE-2024-11283
+- wordpress-jobhunt/CVE-2024-11284
+- wordpress-jobhunt/CVE-2024-11285
+- wordpress-jobhunt/CVE-2024-11286
 
 ## wordpress-jsmultihotel-mock
 - wordpress/js-multihotel-delete-img-xss
