@@ -27,7 +27,7 @@ class Handler(BaseHTTPRequestHandler):
         if self.path != base + "/wp-content/themes/adforest/style.css":
             return self._send(404, "Not found")
         name = "Twenty Ten" if MODE == "other" else "AdForest"
-        ver = "6.0.13" if MODE == "patched" else "6.0.12"
+        ver = os.environ.get("ADFOREST_VERSION") or ("6.0.13" if MODE == "patched" else "6.0.12")
         self._send(200, "/*\nTheme Name: %s\nAuthor: ScriptsBundle\nVersion: %s\n*/\n" % (name, ver), "text/css")
 
 
