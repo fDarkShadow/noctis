@@ -24379,6 +24379,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-48836-mock
 - wordpress-easy-invoice/CVE-2026-48836
 
+## wordpress-4ecps-webforms-mock
+- wordpress-4ecps-webforms/CVE-2025-22504
+- wordpress-4ecps-webforms/CVE-2025-22504-upload
+
 ## wordpress-5151-mock
 - wordpress/CVE-2015-5151
 
@@ -24478,6 +24482,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-bccf-20068-mock
 - wordpress-booking-calendar-contact-form/CVE-2016-20068
+
+## wordpress-beeteam368-extensions-mock
+- wordpress-beeteam368-extensions/CVE-2025-25174
 
 ## wordpress-bit-form-mock
 - wordpress-bit-form/CVE-2025-6679
@@ -25104,6 +25111,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-simple-payment/CVE-2025-6688
 - wordpress-simple-payment/CVE-2026-81767
 
+## wordpress-simplified-mock
+- wordpress-simplified/CVE-2025-22654
+- wordpress-simplified/CVE-2025-22654-upload
+
 ## wordpress-simply-poll-mock
 - wordpress-simply-poll/CVE-2016-20062
 
@@ -25254,6 +25265,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-ultimate-auction-pro-mock
 - wordpress-ultimate-auction-pro/CVE-2025-4204
+
+## wordpress-user-files-mock
+- wordpress-user-files/CVE-2025-23953
+- wordpress-user-files/CVE-2025-23953-upload
 
 ## wordpress-videowall-xss-mock
 - wordpress-videowall/wordpress-videowall-page-id-xss
