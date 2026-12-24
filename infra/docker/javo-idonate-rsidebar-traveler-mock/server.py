@@ -47,6 +47,9 @@ class Handler(BaseHTTPRequestHandler):
                 html += f'<script src="/wp-content/plugins/{slug}/{asset}?ver={VERSION}"></script>'
             if VARIANT == "libs":
                 html += f'<script src="/wp-content/plugins/{slug}/assets/vendor/swiper/swiper.min.js?ver=1.0.0.1"></script>'
+                html += f'<script src="/wp-content/plugins/{slug}/dist/raphael.min.js?ver=1.0.0.0"></script>'
+                if PRODUCT == "idonate":
+                    html += f'<script src="/wp-content/plugins/{slug}/assets/js/idonate.js?ver=1.0.0"></script>'
             return self._send(200, f"<html><head>{html}</head></html>", "text/html")
         self._send(404, "Not found")
 
