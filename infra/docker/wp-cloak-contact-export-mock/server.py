@@ -4,7 +4,7 @@ Contact Form (CVE-2025-29000).
 
 MOCK_MODE: vuln / patched.
 CLOAK_VARIANT: subdir (site under /wordpress, token on the home page), no_token (no page prints a
-token), stale_js (patched PHP behind a cached old script), other (plugin absent).
+token), old_markup (1.6 underscore class), inactive (script served, action not registered), stale_js (patched PHP behind a cached old script), other (plugin absent).
 RCF_VARIANT: subdir, no_export (export script gone), forbidden (include/ denied), other (another plugin).
 Nothing is stored or removed: the removal action only answers.
 """
@@ -22,7 +22,8 @@ PREFIX = "/wordpress" if "subdir" in (CLOAK, RCF) else ""
 NONCE = "0a1b2c3d4e"
 CLOAK_DIR = PREFIX + "/wp-content/plugins/cloak-front-end-email"
 RCF_DIR = PREFIX + "/wp-content/plugins/responsive-contact-form"
-SHORTCODE = '<input type="hidden" name="secure-cloak" class="secure-cloak" value="%s">' % NONCE
+CSS = "secure_cloak" if CLOAK == "old_markup" else "secure-cloak"
+SHORTCODE = '<input type="hidden" name="%s" class="%s" value="%s">' % (CSS, CSS, NONCE)
 
 
 def script():
@@ -68,12 +69,16 @@ class Handler(BaseHTTPRequestHandler):
         path = urlsplit(self.path).path
         raw = self.rfile.read(int(self.headers.get("Content-Length", "0"))).decode("latin-1")
         form = {k: v[0] for k, v in parse_qs(raw).items()}
+        if CLOAK == "inactive" and path == PREFIX + "/wp-admin/admin-ajax.php":
+            return self._send(400, "0")
         if CLOAK != "other" and path == PREFIX + "/wp-admin/admin-ajax.php" and form.get("action") == "cfe_remove_email":
             if not VULN:
                 return self._send(200, "User Permission Denied")
             if form.get("nouce") != NONCE:
                 return self._send(200, "Permission Denied")
             return self._send(200, form.get("option_name", ""))
+        if CLOAK != "other" and path == PREFIX + "/wp-admin/admin-ajax.php" and form.get("action") == "cfe_get_all_emails":
+            return self._send(200, "Permission Denied")
         if path == RCF_DIR + "/include/userlist_export.php" and RCF != "other":
             if RCF == "forbidden":
                 return self._send(403, "Forbidden")
