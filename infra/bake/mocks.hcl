@@ -497,6 +497,7 @@ group "default" {
     "bonza-digital-cart-xss-mock",
     "booked-scheduler-from-xss-mock",
     "booking-2026-lot345-mock",
+    "booking-calendar-dates-sqli-mock",
     "bookreview-mock",
     "boonex-dolphin-detect-mock",
     "botsharp-mock",
@@ -1603,6 +1604,7 @@ group "default" {
     "fujitsu-kvm-default-credentials-mock",
     "fumasoft-fumeng-mock",
     "funnel-builder-checkout-mock",
+    "funnelkit-opid-sqli-mock",
     "fusetalk-1594-mock",
     "fusion-sbx-mock",
     "fuxa-42922-mock",
@@ -2718,6 +2720,7 @@ group "default" {
     "maxun-mock",
     "maygion-ipcamera-mock",
     "maygion-mock",
+    "mayosis-core-mock",
     "mb-gateway-mock",
     "mcafee-epo-console-mock",
     "mcafee-intrushield-console-mock",
@@ -10361,6 +10364,15 @@ target "booking-2026-lot345-mock" {
   context    = "../docker/booking-2026-lot345-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/booking-2026-lot345-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "booking-calendar-dates-sqli-mock" {
+  name       = "booking-calendar-dates-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/booking-calendar-dates-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/booking-calendar-dates-sqli-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -20250,6 +20262,15 @@ target "funnel-builder-checkout-mock" {
   context    = "../docker/funnel-builder-checkout-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/funnel-builder-checkout-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "funnelkit-opid-sqli-mock" {
+  name       = "funnelkit-opid-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/funnelkit-opid-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/funnelkit-opid-sqli-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -30222,6 +30243,15 @@ target "maygion-mock" {
   context    = "../docker/maygion-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/maygion-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mayosis-core-mock" {
+  name       = "mayosis-core-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mayosis-core-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mayosis-core-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
