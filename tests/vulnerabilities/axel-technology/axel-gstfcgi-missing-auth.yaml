@@ -1,0 +1,65 @@
+# CVE-2025-63218 (WOLF1MS/2MS) and CVE-2025-63223 (StreamerMAX MK II): one endpoint, one request and one reply shape in both
+# advisories, so one test. Firmware not distributed: proven on the mock only. Only {"LIST":"USERS"} is sent.
+uid: 73ebf0c5-b7aa-43cc-8b34-7baf2b2bdf7d
+name: "Axel Technology WOLF1MS / WOLF2MS / StreamerMAX MK II user list without login (CVE-2025-63218, CVE-2025-63223)"
+description: |
+  Axel Technology WOLF1MS, WOLF2MS and StreamerMAX MK II devices with firmware 0.8.5 to 1.0.3 accept commands on
+  /cgi-bin/gstFcgi.fcgi without authentication, including creating and deleting administrator accounts. The check
+  sends only the read command that lists user accounts and reports the device when the list is returned to an
+  anonymous request. Nothing is changed. Both product families answer the same way, so the finding carries both CVE
+  identifiers.
+category: auth-bypass
+cves: [CVE-2025-63218, CVE-2025-63223]
+cvss: 9.8
+severity: critical
+confidence_base: 0.30
+tags: [axel-technology, broadcast, auth-bypass]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://nvd.nist.gov/vuln/detail/CVE-2025-63218"
+  - "https://nvd.nist.gov/vuln/detail/CVE-2025-63223"
+  - "https://github.com/shiky8/my--cve-vulnerability-research/tree/main/CVE-2025-63218_Axel%20Technology%20WOLF1MS%20and%20WOLF2MS%20-%20Broken%20Access%20Control"
+  - "https://github.com/shiky8/my--cve-vulnerability-research/tree/main/CVE-2025-63223_Axel%20Technology%20StreamerMAX%20MK%20II%20-%20Broken%20Access%20Control"
+
+steps:
+  - id: init
+    action: set_var
+    var_name: users
+    var_value: {status: 0, body: ""}
+
+  - id: list-users
+    action: http_request
+    method: POST
+    path: "/cgi-bin/gstFcgi.fcgi"
+    port: "{{port}}"
+    tls_insecure: true
+    timeout_secs: 15
+    headers:
+      Content-Type: "application/json"
+    body: "{\"LIST\":\"USERS\"}"
+    store_as: users
+
+  - id: judge
+    action: script
+    store_as: hit
+    code: |
+      let b = if type_of(users.body) == "string" { users.body } else { "" };
+      if users.status == 200 && ereg("\"USERS\"\\s*:\\s*\\[", b) && ereg("\"USER\"\\s*:\\s*\"", b) && ereg("\"ADMIN\"\\s*:\\s*[01]", b) && ereg("\"SETUP\"\\s*:\\s*[01]", b) {
+        "anonymous POST /cgi-bin/gstFcgi.fcgi {\"LIST\":\"USERS\"} returned the user accounts and their rights"
+      } else { "" }
+
+  - id: listed
+    action: match
+    source: hit
+    pattern: '^anonymous POST'
+    on_match:
+      finding:
+        title: "Axel Technology device lists its user accounts to anonymous requests"
+        description: "The control interface answered an anonymous request with the user accounts and their rights. The same interface creates and deletes administrator accounts and changes settings without a login."
+        remediation: "Ask Axel Technology for a fixed firmware, and do not expose the web interface outside a trusted management network. Review the account list for unknown users."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "{{hit}}"
+      stop: true
