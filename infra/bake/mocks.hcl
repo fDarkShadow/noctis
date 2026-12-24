@@ -1016,6 +1016,7 @@ group "default" {
     "dahua-34059-mock",
     "dahua-9680-mock",
     "dahua-default-creds-mock",
+    "dahua-eims-mock",
     "dahua-mock",
     "dahua-web-service-detect-mock",
     "daikin-sgw-mock",
@@ -1657,6 +1658,7 @@ group "default" {
     "fritz-wlan-repeater-mock",
     "fritzbox-mock",
     "frontaccounting-mock",
+    "frontis-blocks-mock",
     "froxlor-147652-mock",
     "froxlor-mock",
     "fsp-service-mock",
@@ -4829,6 +4831,7 @@ group "default" {
     "thttpd-mock",
     "ti-wishlist-sqli-mock",
     "tiandy-ipcam-mock",
+    "tianqing-mock",
     "tickets-cad-guest-tables-mock",
     "tickets-cad-sqli-mock",
     "tiger-dms-mock",
@@ -15388,6 +15391,15 @@ target "dahua-default-creds-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "dahua-eims-mock" {
+  name       = "dahua-eims-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dahua-eims-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dahua-eims-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "dahua-mock" {
   name       = "dahua-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -21116,6 +21128,15 @@ target "frontaccounting-mock" {
   context    = "../docker/frontaccounting-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/frontaccounting-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "frontis-blocks-mock" {
+  name       = "frontis-blocks-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/frontis-blocks-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/frontis-blocks-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -49459,6 +49480,15 @@ target "tiandy-ipcam-mock" {
   context    = "../docker/tiandy-ipcam-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/tiandy-ipcam-mock:${variant}"]
+}
+
+target "tianqing-mock" {
+  name       = "tianqing-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tianqing-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tianqing-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "tickets-cad-guest-tables-mock" {

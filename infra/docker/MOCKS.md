@@ -3812,6 +3812,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - dahua/dahua-default-credentials
 - q-see/qsee-default-credentials
 
+## dahua-eims-mock
+- dahua-eims/CVE-2024-13985
+
 ## dahua-mock
 - dahua/CVE-2021-33044
 
@@ -5933,6 +5936,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## frontaccounting-mock
 - frontaccounting/frontaccounting-login-sqli
+
+## frontis-blocks-mock
+- wordpress-frontis-blocks/CVE-2025-68030
 
 ## froxlor-147652-mock
 - froxlor/CVE-2026-147652
@@ -14962,6 +14968,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## livebos-mock
 - livebos/CVE-2023-54420
+- livebos/CVE-2024-13981
 
 ## livelycart-mock
 - livelycart/CVE-2015-5148
@@ -23259,6 +23266,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## tiandy-ipcam-mock
 - tiandy-ipcam/CVE-2017-15236
+
+## tianqing-mock
+- qianxin-tianqing/CVE-2024-13984
 
 ## tickets-cad-guest-tables-mock
 - tickets-cad/tickets-cad-guest-tables-disclosure
