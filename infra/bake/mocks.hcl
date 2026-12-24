@@ -1913,6 +1913,7 @@ group "default" {
     "hosting-controller-mock",
     "hostinger-migrator-mock",
     "hotel-portal-xss-mock",
+    "hotellisting-69185-mock",
     "hotex-billing-manager-mock",
     "hotgo-mock",
     "hp-data-protector-mock",
@@ -1989,6 +1990,7 @@ group "default" {
     "humax-hg100r-mock",
     "husky-116401-mock",
     "hybris-mock",
+    "hydrabooking-68027-mock",
     "hyperip-detect-mock",
     "iax2-poke-detect-mock",
     "iball-baton-default-mock",
@@ -2111,6 +2113,7 @@ group "default" {
     "inserter-cgi-mock",
     "inspur-hcm-cloud-mock",
     "instantforum-9468-mock",
+    "institutionsdirectory-69184-mock",
     "integra32-mock",
     "intel-amt-5689-mock",
     "intel-me-detect-mock",
@@ -2551,6 +2554,7 @@ group "default" {
     "latepoint-sqli-mock",
     "latest-registered-users-mock",
     "laundry-system-mock",
+    "lawyerdirectory-69181-mock",
     "lazyown-mock",
     "lcdproc-detect-mock",
     "ldap-mock",
@@ -2706,6 +2710,7 @@ group "default" {
     "lot702-sqli-mock",
     "lot704-sqli-mock",
     "lot707-mock",
+    "lottiefiles-68043-mock",
     "lotus-domino-0009-mock",
     "lotus-domino-1567-mock",
     "lotus-domino-3015-mock",
@@ -23385,6 +23390,15 @@ target "hotel-portal-xss-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "hotellisting-69185-mock" {
+  name       = "hotellisting-69185-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hotellisting-69185-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hotellisting-69185-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "hotex-billing-manager-mock" {
   name       = "hotex-billing-manager-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -24061,6 +24075,15 @@ target "hybris-mock" {
   context    = "../docker/hybris-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/hybris-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "hydrabooking-68027-mock" {
+  name       = "hydrabooking-68027-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hydrabooking-68027-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hydrabooking-68027-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -25147,6 +25170,15 @@ target "instantforum-9468-mock" {
   context    = "../docker/instantforum-9468-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/instantforum-9468-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "institutionsdirectory-69184-mock" {
+  name       = "institutionsdirectory-69184-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/institutionsdirectory-69184-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/institutionsdirectory-69184-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -29084,6 +29116,15 @@ target "laundry-system-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "lawyerdirectory-69181-mock" {
+  name       = "lawyerdirectory-69181-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lawyerdirectory-69181-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lawyerdirectory-69181-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "lazyown-mock" {
   name       = "lazyown-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -30463,6 +30504,15 @@ target "lot707-mock" {
   context    = "../docker/lot707-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/lot707-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "lottiefiles-68043-mock" {
+  name       = "lottiefiles-68043-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lottiefiles-68043-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lottiefiles-68043-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
