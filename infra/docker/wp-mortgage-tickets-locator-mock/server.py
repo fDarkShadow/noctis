@@ -22,6 +22,7 @@ def home():
     head = '<meta name="generator" content="WordPress 6.7.1" />'
     head += '<link rel="stylesheet" href="' + ads + 'lib/bootstrap.min.css?ver=1.0.0" />'
     head += '<script src="' + ads + 'js/jquery.magnific-popup.min.js?ver=1.1.0"></script>'
+    head += '<script src="' + ads + 'js/waypoints.min.js?ver=1.1.0"></script>'
     if MODE != "libs":
         ver = "1.25" if VULN else "1.26"
         head += '<script src="' + ads + 'js/donations_frontend.min.js?ver=' + ver + '"></script>'
@@ -59,10 +60,13 @@ class Handler(BaseHTTPRequestHandler):
         if url.path == BASE + "atarim-visual-collaboration/readme.txt":
             return self._send(200, readme("Atarim - Visual Website Collaboration", "4.0.9" if VULN else "4.1.0"), "text/plain")
         if url.path == "/wp-admin/admin-post.php":
-            if q.get("page") == "mt-reports" and q.get("mt-event-report") == "tickets" and VULN:
+            if (VULN and q.get("page") == "mt-reports" and q.get("mt-event-report") == "tickets"
+                    and q.get("format") == "csv" and q.get("event_id") == "999999999"):
                 return self._send(200, '"Ticket ID","Sequential ID","Last Name"\n', "application/csv",
                                   [("Content-Disposition", "attachment; filename=tickets-2026-01-01.csv")])
-            if q.get("action") == "mortgage_application_export_applications" and VULN:
+            if (VULN and q.get("action") == "mortgage_application_export_applications"
+                    and "mortgage_application_export_nonce" in q and q.get("post") == "999999999"
+                    and "export_type" not in q):
                 where = "http://lab/wp-admin/edit.php?page=ma_export&post_type=mortgage_application&export-status=error"
                 return self._send(302, "", headers=[("Location", where)])
             return self._send(200, "")
