@@ -1,6 +1,11 @@
 {
+  "wordpress-aardvark-plugin/CVE-2025-69297.yaml": "87cce314cd86f7e12c207aaef788b34ab5b50e0cab8e4e0a866d3183b7f2f54a",
+  "wordpress-anona-theme/CVE-2025-68902.yaml": "8944d70186490aa91ddba276be7ced80e968fb87cd564c5714cd3c88c30033b5",
+  "wordpress-gauge-theme/CVE-2025-69298.yaml": "d9c1cd587aa7695eb19fbfaf115cd2613f2f22d01c951e960a29b7a41490007d",
+  "wordpress-hostmev2-theme/CVE-2025-68907.yaml": "4fbfddcb737c858b9c5a47e7aa99b6e71c95f3804572a7e5452de0d196923b17",
   "wordpress-masterstudy-theme/CVE-2025-64209.yaml": "92431fff9fa5cce29136fa5d7711742198356a7cc03301998bb74896603e3524",
   "wordpress-masterstudy-lms-pro/CVE-2025-64214.yaml": "e870b26b27fde9f0553836114bba2d6e4b7c81b81a4a5ad435059c3244787dd6",
+  "wordpress-modeltheme-framework/CVE-2025-69303.yaml": "75479a03087833ed30b17d8aae8791af334100c56f5122f009447f4fdf5a127a",
   "wordpress-woocommerce-recover-abandoned-cart/CVE-2025-64222.yaml": "f39147de584e90b0eec5f1c4e2685862bee459b38d88c5a522407945184b51be",
   "wordpress-follow-my-blog-post/CVE-2025-64258.yaml": "98801783e4f45f3966c3ff30bb2a325595d3b1a6db6bc106797ca00f1cb0ae5d",
   "wordpress-timetics/CVE-2025-64268.yaml": "23e683b0bea511bcbe025759ab8420b315caa77e795cabc4282de984726cf31b",
