@@ -1,4 +1,9 @@
 {
+  "wordpress-ele-blog/CVE-2025-69374.yaml": "b2188bfa1c2cce62b941c526ae3318e2b6d31199b24f0fcad65e2c2b37e5d014",
+  "wordpress-gable-theme/CVE-2025-69395.yaml": "81c2ef45ccee95d155b38b32000814082187c0e9a2d5404bf23c5ad0b709d864",
+  "wordpress-racquet-theme/CVE-2025-69369.yaml": "474b83231d8148d8c1c4254704d7da29620b1078a4cc77700bb3683594a3d375",
+  "wordpress-splendour-theme/CVE-2025-69396.yaml": "5028a3bac3cef45c21dec5b935018a457eb0a201d763cfd969c98c3c730abdbe",
+  "wordpress-swp-portfolio/CVE-2025-69375.yaml": "f98c2c892342ef5075fbbe3d8fb1a46573e19b59fe9fdd7b82e6eeecfe77d0df",
   "adforest/CVE-2025-67946.yaml": "8ccee6a1e4d0d22a61eb13f0d912ae03d46e966247fca31e0c999fd4f84f4fc6",
   "wordpress-besa-theme/CVE-2025-67981.yaml": "da2a59cdb9ca78464b1930ba89e77306bb5a624955806ec15141df6cc1074aa3",
   "wordpress-booking-activities/CVE-2025-67953.yaml": "8390ed9e3897cf91e4f1554fc359f75c78080d5732d4788ee58667d63ac7d37b",
