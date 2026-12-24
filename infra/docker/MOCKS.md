@@ -1742,6 +1742,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## bhabishya-ecommerce-mock
 - bhabishya-ecommerce/CVE-2025-61455
 
+## bianque-mock
+- bianque-feijiu/CVE-2025-34162
+
 ## bifrost-mock
 - bifrost/CVE-2026-86242
 
@@ -4102,6 +4105,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## dlink-dsl6850u-mock
 - dlink-dsl/dlink-dsl6850u-default-credentials
+
+## dlink-dsp-mock
+- dlink-dsp/CVE-2025-34125
 
 ## dlink-dsr-default-credentials-mock
 - dlink-dsr/dlink-dsr-default-credentials
@@ -22332,6 +22338,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## totaljs-mock
 - totaljs/CVE-2019-8903
 
+## totolink-n300rt-mock
+- totolink-n300rt/CVE-2025-34319
+
 ## totolink-shttpd-mock
 - totolink-a3300r/CVE-2025-52046
 - totolink-x6000r/CVE-2025-52053
@@ -22700,6 +22709,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## uptime-firsttime-mock
 - uptime/uptime-firsttimelogin-auth-bypass
+
+## uptime-post2file-mock
+- uptime/CVE-2025-34121
 
 ## uraf-mock
 - user-registration-advanced-fields/CVE-2026-4882
@@ -23558,6 +23570,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## welotec-egos-mock
 - welotec-egos/CVE-2025-41702
+
+## wepresent-rdfs-mock
+- wepresent-wipg/CVE-2025-34103
 
 ## wepresent-wipg-detect-mock
 - wepresent-wipg/wepresent-wipg-detect
