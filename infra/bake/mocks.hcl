@@ -2929,6 +2929,7 @@ group "default" {
     "minio-mock",
     "miniorange-47670-mock",
     "miniorange-78074-mock",
+    "miniorange-estate-blanka-mock",
     "minishare-mock",
     "miniweb-mock",
     "miniwebsvr-mock",
@@ -5474,6 +5475,7 @@ group "default" {
     "wordpress-ebook-download-mock",
     "wordpress-ebook-store-upload-mock",
     "wordpress-ecab-taxi-mock",
+    "wordpress-emd-widget-mock",
     "wordpress-essential-real-estate-mock",
     "wordpress-event-ticket-scanner-mock",
     "wordpress-event-tickets-2026-mock",
@@ -32402,6 +32404,15 @@ target "miniorange-78074-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "miniorange-estate-blanka-mock" {
+  name       = "miniorange-estate-blanka-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/miniorange-estate-blanka-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/miniorange-estate-blanka-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "minishare-mock" {
   name       = "minishare-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -55155,6 +55166,15 @@ target "wordpress-ecab-taxi-mock" {
   context    = "../docker/wordpress-ecab-taxi-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-ecab-taxi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-emd-widget-mock" {
+  name       = "wordpress-emd-widget-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-emd-widget-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-emd-widget-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
