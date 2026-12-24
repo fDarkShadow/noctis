@@ -5842,6 +5842,7 @@ group "default" {
     "wp-photo-album-plus-search-xss-mock",
     "wp-photo-gallery-mock",
     "wp-photoracer-mock",
+    "wp-pipes-28979-mock",
     "wp-pipes-28982-mock",
     "wp-platinum-seo-5918-mock",
     "wp-predictive-search-mock",
@@ -58405,6 +58406,15 @@ target "wp-photoracer-mock" {
   context    = "../docker/wp-photoracer-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-photoracer-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-pipes-28979-mock" {
+  name       = "wp-pipes-28979-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-pipes-28979-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-pipes-28979-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
