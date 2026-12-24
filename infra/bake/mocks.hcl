@@ -2706,6 +2706,7 @@ group "default" {
     "macosx-finder-mock",
     "madara-mock",
     "madong-mock",
+    "magazine-glamer-employee-mock",
     "magento-2461-mock",
     "magento-ext-2026-mock",
     "magento-local-xml-mock",
@@ -30369,6 +30370,15 @@ target "madong-mock" {
   context    = "../docker/madong-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/madong-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "magazine-glamer-employee-mock" {
+  name       = "magazine-glamer-employee-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/magazine-glamer-employee-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/magazine-glamer-employee-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
