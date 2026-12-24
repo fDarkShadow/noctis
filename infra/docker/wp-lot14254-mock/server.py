@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # Lot 14254 WordPress mock. LOT14254_APP = acfe | findall | tiare | dtlms.
 # vuln / patched via LOT14254_MODE. LOT14254_VARIANT: noform, otherplugin, nomember,
-# noreadme, libsonly, echo.
+# noreadme, libsonly, mixed, echo.
 import os
 import re
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -38,11 +38,12 @@ class Handler(BaseHTTPRequestHandler):
         path = self.path.split("?")[0]
         if VARIANT == "echo":
             self._send(200, "<html>" + self.path + "</html>")
-        elif APP == "acfe" and path == ACF + "readme.txt":
+        elif APP == "acfe" and path == ACF + "readme.txt" and VARIANT != "noreadme":
             name = "Advanced Custom Fields" if VARIANT == "otherplugin" else "Advanced Custom Fields: Extended"
             self._send(200, "=== %s ===\nStable tag: %s\n" % (name, "0.9.1.1" if VULN else "0.9.2"), "text/plain")
         elif APP == "acfe" and path == "/":
-            self._send(200, '<html><body><a href="/contact/">Contact</a></body></html>')
+            own = "" if VARIANT == "otherplugin" else '<link href="/wp-content/plugins/acf-extended/assets/a.css">'
+            self._send(200, '<html><body>%s<a href="/contact/">Contact</a></body></html>' % own)
         elif APP == "acfe" and path == "/contact/" and VARIANT != "noform":
             # The nonce sits past the 32 KiB the crawler keeps.
             self._send(200, "<html><head><style>%s</style></head><body><form class=\"acfe-form\"></form><script>"
@@ -56,12 +57,15 @@ class Handler(BaseHTTPRequestHandler):
         elif APP in ("findall", "tiare") and path == "/":
             names = [] if VARIANT == "nomember" else (["findall-listing", "findall-membership"] if APP == "findall" else ["tiare-membership"])
             self._send(200, "<html><head>%s</head></html>" % "".join(asset(n, "assets/css/a.min.css", "6.7") for n in names))
-        elif APP == "dtlms" and path == "/wp-content/plugins/designthemes-lms/readme.txt" and VARIANT not in ("noreadme", "libsonly"):
+        elif APP == "dtlms" and path == "/wp-content/plugins/designthemes-lms/readme.txt" and VARIANT not in ("noreadme", "libsonly", "mixed"):
             self._send(200, "=== DesignThemes LMS ===\nStable tag: %s\n" % ("1.0.4" if VULN else "1.0.5"), "text/plain")
         elif APP == "dtlms" and path == "/":
             head = asset("designthemes-lms", "assets/css/swiper.min.css", "1.0.0")
             if VARIANT != "libsonly":
                 head += asset("designthemes-lms", "assets/css/frontend.css", "1.0.4" if VULN else "1.0.5")
+                head += asset("designthemes-lms", "assets/css/common.css", "6.7")
+            if VARIANT == "mixed":
+                head = asset("designthemes-lms", "assets/css/frontend.css", "1.0.6") + asset("designthemes-lms", "assets/js/datetimepicker.js", "1.0.0")
             self._send(200, "<html><head>%s</head></html>" % head)
         else:
             self._send(404, "Not found")
