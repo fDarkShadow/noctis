@@ -2433,6 +2433,7 @@ group "default" {
     "karmada-dashboard-mock",
     "kaseya-install-page-mock",
     "kaseya-vsa-2863-mock",
+    "katelyn-riode-minimog-anchor-mock",
     "kavita-mock",
     "kayako-mock",
     "kaysus-ks-wr3600-mock",
@@ -5539,6 +5540,7 @@ group "default" {
     "wordpress-jobhunt-notifications-mock",
     "wordpress-jsmultihotel-mock",
     "wordpress-kali-forms-mock",
+    "wordpress-karzo-greenify-leblix-mock",
     "wordpress-kuantokusta-mock",
     "wordpress-leadsnap-mock",
     "wordpress-learnpress-mock",
@@ -5570,6 +5572,7 @@ group "default" {
     "wordpress-lot2306-mock",
     "wordpress-lot2328-theme-mock",
     "wordpress-lot2334-mock",
+    "wordpress-lot2339-theme-mock",
     "wordpress-lot342-2026-mock",
     "wordpress-lot368-mock",
     "wordpress-lot393-mock",
@@ -27991,6 +27994,15 @@ target "kaseya-vsa-2863-mock" {
   context    = "../docker/kaseya-vsa-2863-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/kaseya-vsa-2863-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "katelyn-riode-minimog-anchor-mock" {
+  name       = "katelyn-riode-minimog-anchor-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/katelyn-riode-minimog-anchor-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/katelyn-riode-minimog-anchor-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -55771,6 +55783,15 @@ target "wordpress-kali-forms-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-karzo-greenify-leblix-mock" {
+  name       = "wordpress-karzo-greenify-leblix-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-karzo-greenify-leblix-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-karzo-greenify-leblix-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-kuantokusta-mock" {
   name       = "wordpress-kuantokusta-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -56047,6 +56068,15 @@ target "wordpress-lot2334-mock" {
   context    = "../docker/wordpress-lot2334-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-lot2334-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-lot2339-theme-mock" {
+  name       = "wordpress-lot2339-theme-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-lot2339-theme-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-lot2339-theme-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
