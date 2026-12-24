@@ -3,6 +3,7 @@
 
 MELSEC_MODE: vuln = Modbus answers and the CPU is an FX5U; patched = the IP filter closes Modbus connections;
 other = same protocols on an iQ-R CPU (not affected).
+MELSEC_SLMP=off: the SLMP connection is closed without an answer.
 """
 import os
 import socketserver
@@ -29,7 +30,7 @@ class Slmp(socketserver.BaseRequestHandler):
     def handle(self):
         self.request.settimeout(10)
         data = self.request.recv(260)
-        if len(data) < 15 or data[11:15] != b"\x01\x01\x00\x00":
+        if os.environ.get("MELSEC_SLMP") == "off" or len(data) < 15 or data[11:15] != b"\x01\x01\x00\x00":
             return
         payload = b"\x00\x00" + MODEL.ljust(16).encode() + struct.pack("<H", 0x4A29)
         self.request.sendall(b"\xd0\x00\x00\xff\xff\x03\x00" + struct.pack("<H", len(payload)) + payload)
