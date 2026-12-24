@@ -5782,6 +5782,7 @@ group "default" {
     "wp-ccb-12529-mock",
     "wp-cforms-3977-mock",
     "wp-checkout-files-upload-mock",
+    "wp-cloak-contact-export-mock",
     "wp-cm-download-manager-mock",
     "wp-comment-rating-sqli-mock",
     "wp-comment-rating-xss-mock",
@@ -57967,6 +57968,15 @@ target "wp-checkout-files-upload-mock" {
   context    = "../docker/wp-checkout-files-upload-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-checkout-files-upload-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-cloak-contact-export-mock" {
+  name       = "wp-cloak-contact-export-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-cloak-contact-export-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-cloak-contact-export-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
