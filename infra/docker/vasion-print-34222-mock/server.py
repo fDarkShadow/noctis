@@ -37,7 +37,8 @@ class Handler(BaseHTTPRequestHandler):
             # the real page answers 500 and still carries the data
             self._send(500, ABOUT)
         elif self.path.startswith("/admin/certs/serviceclients/"):
-            if MODE == "vuln":
+            # still served by the fixed release here: the release must gate the finding
+            if MODE != "closed":
                 self._send(200, "Failed to find service client with id: " + self.path.rsplit("/", 1)[1])
             else:
                 self._send(302, "", location="/admin/index.php")
