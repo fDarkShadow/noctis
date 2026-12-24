@@ -1637,6 +1637,7 @@ group "default" {
     "freeway-3739-mock",
     "freewebshop-mock",
     "freewebshop-xss-mock",
+    "freightco-belletrist-themes-mock",
     "fretsweb-lfi-mock",
     "freznoshop-mock",
     "friendica-photos-mock",
@@ -20865,6 +20866,15 @@ target "freewebshop-xss-mock" {
   context    = "../docker/freewebshop-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/freewebshop-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "freightco-belletrist-themes-mock" {
+  name       = "freightco-belletrist-themes-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/freightco-belletrist-themes-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/freightco-belletrist-themes-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
