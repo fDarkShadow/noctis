@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Appy Pie Connect for WooCommerce mock for CVE-2025-9286.
 Modes (APPYPIE_MODE): vuln (1.1.2), plain (vuln without pretty permalinks), noapi (1.1.0, REST blocked),
+prefixed (tag written v1.1.1), untagged (1.0 readme without a Stable tag),
 patched (1.1.3, the route requires a login), other (another plugin's readme)."""
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -37,7 +38,8 @@ class Handler(BaseHTTPRequestHandler):
                 self._send(200, "=== Other Connector ===\nStable tag: 1.0.0\n", "text/plain")
                 return
             version = {"patched": "1.1.3", "noapi": "1.1.0"}.get(MODE, "1.1.2")
-            self._send(200, "=== Appy Pie Connect for WooCommerce ===\nStable tag: %s\n" % version, "text/plain")
+            tag = {"prefixed": "Stable tag: v1.1.1\n", "untagged": ""}.get(MODE, "Stable tag: %s\n" % version)
+            self._send(200, "=== Appy Pie Connect for WooCommerce ===\n" + tag, "text/plain")
         else:
             self._send(404, "Not found", "text/plain")
 
