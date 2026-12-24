@@ -7615,6 +7615,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-printy-theme/CVE-2026-54858
 - wordpress-putter-theme/CVE-2025-69147
 - wordpress-quirky-theme/CVE-2026-54857
+- wordpress-rccp-free/CVE-2025-7955
 - wordpress-rexcoin-theme/CVE-2026-54856
 - wordpress-seafood-company-theme/CVE-2025-69122
 - wordpress-shiftcv-theme/CVE-2026-66564
@@ -23868,6 +23869,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-avada-2340-mock
 - wordpress/CVE-2024-2340
+
+## wordpress-b-blocks-8059-mock
+- wordpress-b-blocks/CVE-2025-8059
 
 ## wordpress-bbs-20072-mock
 - wordpress-bbs-e-franchise/CVE-2016-20072
