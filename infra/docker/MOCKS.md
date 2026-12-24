@@ -17,6 +17,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## 12planet-chat-0678-mock
 - 12planet-chat/CVE-2004-0678
 
+## 1panel-mock
+- 1panel/CVE-2025-66507
+
 ## 2clickportal-mock
 - 2clickportal/CVE-2025-4568
 
@@ -6114,6 +6117,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## gotenberg-2026-mock
 - gotenberg/CVE-2026-42589
+
+## gozen-forms-mock
+- wordpress-gozen-forms/CVE-2025-6782
+- wordpress-gozen-forms/CVE-2025-6783
 
 ## gpac-mock
 - gpac/CVE-2026-138294
@@ -21558,6 +21565,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## sollae-mock
 - sollae/CVE-2018-12924
+
+## solstice-pod-mock
+- mersive-solstice/CVE-2025-66573
 
 ## sonarr-30976-mock
 - sonarr/CVE-2026-30976
