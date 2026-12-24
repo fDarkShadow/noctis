@@ -15479,6 +15479,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mailgust-mock
 - mailgust/CVE-2005-3063
 
+## mailhawk-anytrack-elfsight-wp-mock
+- wordpress-anytrack-affiliate-link-manager/CVE-2025-31041
+- wordpress-elfsight-contact-form/CVE-2025-31045
+- wordpress-lingotek-translation/CVE-2025-31030
+- wordpress-mailhawk/CVE-2025-31015
+
 ## mailreader-mock
 - mailreader/mailreader-configlanguage-traversal
 

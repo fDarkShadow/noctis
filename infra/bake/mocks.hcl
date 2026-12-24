@@ -2762,6 +2762,7 @@ group "default" {
     "mailenable-0389-mock",
     "mailenable-http-detect-mock",
     "mailgust-mock",
+    "mailhawk-anytrack-elfsight-wp-mock",
     "mailreader-mock",
     "mailspect-login-xss-mock",
     "mailu-dkim-mock",
@@ -30980,6 +30981,15 @@ target "mailgust-mock" {
   context    = "../docker/mailgust-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mailgust-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mailhawk-anytrack-elfsight-wp-mock" {
+  name       = "mailhawk-anytrack-elfsight-wp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mailhawk-anytrack-elfsight-wp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mailhawk-anytrack-elfsight-wp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
