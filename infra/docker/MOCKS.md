@@ -14207,6 +14207,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## kaseya-vsa-2863-mock
 - kaseya-vsa/CVE-2015-2863
 
+## katelyn-riode-minimog-anchor-mock
+- wordpress-anchor-smooth-scroll/CVE-2025-60072
+- wordpress-giardino-theme/CVE-2025-60067
+- wordpress-katelyn-theme/CVE-2025-60066
+- wordpress-minimog-theme/CVE-2025-60069
+- wordpress-riode-theme/CVE-2025-60071
+
 ## kavita-mock
 - kavita/CVE-2022-51024
 

@@ -2433,6 +2433,7 @@ group "default" {
     "karmada-dashboard-mock",
     "kaseya-install-page-mock",
     "kaseya-vsa-2863-mock",
+    "katelyn-riode-minimog-anchor-mock",
     "kavita-mock",
     "kayako-mock",
     "kaysus-ks-wr3600-mock",
@@ -27992,6 +27993,15 @@ target "kaseya-vsa-2863-mock" {
   context    = "../docker/kaseya-vsa-2863-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/kaseya-vsa-2863-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "katelyn-riode-minimog-anchor-mock" {
+  name       = "katelyn-riode-minimog-anchor-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/katelyn-riode-minimog-anchor-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/katelyn-riode-minimog-anchor-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
