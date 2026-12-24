@@ -18175,6 +18175,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ocs-inventory-mock
 - ocs-inventory/CVE-2009-2166
 
+## octagon-thembay-lfi-mock
+- wordpress-besa-theme/CVE-2025-49252
+- wordpress-fana-theme/CVE-2025-49251
+- wordpress-lasa-theme/CVE-2025-49253
+- wordpress-premium-addons-for-kingcomposer/CVE-2025-49036
+- wordpress-tourmaster/CVE-2025-48292
+
 ## octavocms-4331-mock
 - octavocms/CVE-2014-4331
 

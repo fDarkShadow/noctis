@@ -3313,6 +3313,7 @@ group "default" {
     "ocean12-membership-mock",
     "ocportal-mock",
     "ocs-inventory-mock",
+    "octagon-thembay-lfi-mock",
     "octavocms-4331-mock",
     "octopi-detect-mock",
     "odbc-tools-mock",
@@ -35815,6 +35816,15 @@ target "ocs-inventory-mock" {
   context    = "../docker/ocs-inventory-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ocs-inventory-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "octagon-thembay-lfi-mock" {
+  name       = "octagon-thembay-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/octagon-thembay-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/octagon-thembay-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
