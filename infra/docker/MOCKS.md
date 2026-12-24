@@ -14016,6 +14016,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - zechat/CVE-2018-25338
 - zechat/CVE-2018-25339
 
+## lot702-sqli-mock
+- eregistrasi-pencak-silat/CVE-2018-25385
+- hape-pkh/CVE-2018-25389
+- kados/CVE-2018-25394
+- zechat/CVE-2018-25382
+
 ## lot704-sqli-mock
 - aiopmsd/CVE-2018-25420
 - tickets-cad/CVE-2018-25398
