@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # vuln: the protocol field rewrites the download address (3.1.43)
 # patched: the field is ignored, the module downloads the site's own front page (3.1.44)
+# members: fixed release of a members-only site, whose front page is the login form
 # other: unrelated site that answers 200 everywhere
 import os
 import urllib.request
@@ -49,7 +50,7 @@ class Handler(BaseHTTPRequestHandler):
               and self.headers.get("Referer"))
         if not ok:
             return self._send(HOME)
-        body = HOME
+        body = LOGIN if MODE == "members" else HOME
         protocol = form.get("protocol", [""])[0]
         if MODE == "vuln" and protocol.startswith(("http://", "https://")):
             try:
