@@ -26257,6 +26257,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-ltl-freight-quotes-wwe/CVE-2025-24664
 - wordpress-nova-poshta/CVE-2025-24612
 
+## wp-lot2258-mock
+- infility-global/CVE-2025-68865
+- wordpress-allmart-core/CVE-2025-69304
+- wordpress-coven-core/CVE-2025-69295
+- wordpress-crete-core/CVE-2025-69305
+- wordpress-paid-downloads/CVE-2025-68857
+
 ## wp-lot226-mock
 - wordpress-acf-extended/CVE-2026-110305
 - wordpress-ecommerce-product-catalog/CVE-2026-116851
