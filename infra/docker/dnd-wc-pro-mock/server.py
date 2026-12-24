@@ -3,7 +3,7 @@
 
 DNDPRO_MODE  "vuln" readme 1.7.1, "patched" readme 1.7.2, "bundle" readme 5.0.5, "bundlefixed" readme 5.0.7,
              "assets" no readme but plugin assets at 5.0.3, "libs" no readme, only bundled libraries at old versions,
-             "other" no such plugin
+             "mixed" no readme and plugin assets that disagree (1.1.0 and 1.7.3), "other" no such plugin
 """
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -42,6 +42,8 @@ class Handler(BaseHTTPRequestHandler):
         page = "<html><head><meta name=\"generator\" content=\"WordPress 6.8.1\" />\n"
         if MODE == "assets":
             page += asset("assets/js/swiper.min.js", "1.4.0") + asset("assets/js/wc-drag-n-drop.js", "5.0.3")
+        elif MODE == "mixed":
+            page += asset("assets/js/uploader.min.js", "1.1.0") + asset("assets/js/wc-drag-n-drop.js", "1.7.3")
         elif MODE == "libs":
             page += asset("assets/js/swiper.min.js", "1.4.0") + asset("assets/vendor/select2.js", "1.0.3")
             page += asset("assets/js/frontend.js", "6.8.1")
