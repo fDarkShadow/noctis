@@ -523,6 +523,7 @@ group "default" {
     "booklore-media-mock",
     "bookreview-mock",
     "boonex-dolphin-detect-mock",
+    "bootstrap-ultimate-lfi-mock",
     "botsharp-mock",
     "brainkeeper-corp-search-xss-mock",
     "breach-3587-mock",
@@ -10989,6 +10990,15 @@ target "boonex-dolphin-detect-mock" {
   context    = "../docker/boonex-dolphin-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/boonex-dolphin-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "bootstrap-ultimate-lfi-mock" {
+  name       = "bootstrap-ultimate-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/bootstrap-ultimate-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/bootstrap-ultimate-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
