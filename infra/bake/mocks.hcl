@@ -3719,6 +3719,7 @@ group "default" {
     "participants-59525-mock",
     "particle-wiki-mock",
     "passwiki-mock",
+    "password-errorlog-wpext-qanything-avalanche-mock",
     "password-protect-mock",
     "path-disclosure-mock",
     "pay-uz-mock",
@@ -39648,6 +39649,15 @@ target "passwiki-mock" {
   context    = "../docker/passwiki-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/passwiki-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "password-errorlog-wpext-qanything-avalanche-mock" {
+  name       = "password-errorlog-wpext-qanything-avalanche-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/password-errorlog-wpext-qanything-avalanche-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/password-errorlog-wpext-qanything-avalanche-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

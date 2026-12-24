@@ -19748,6 +19748,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## passwiki-mock
 - passwiki/CVE-2008-6423
 
+## password-errorlog-wpext-qanything-avalanche-mock
+- error-log-viewer/CVE-2024-12849
+- ivanti-avalanche/CVE-2024-13180
+- passwords-manager/CVE-2024-12613
+- qanything/CVE-2024-12864
+- wp-extended/CVE-2024-13184
+
 ## password-protect-mock
 - password-protect/CVE-2004-1647
 
