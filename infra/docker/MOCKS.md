@@ -4063,6 +4063,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-drag-and-drop-elementor/CVE-2026-18351
 
 ## dnd-wc-upload-mock
+- wordpress-drag-and-drop-multiple-file-upload-woocommerce/CVE-2025-2941
 - wordpress-drag-and-drop-multiple-file-upload-woocommerce/CVE-2026-16054
 
 ## dnet-live-stats-mock
@@ -13599,6 +13600,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## land-down-under-mock
 - land-down-under/CVE-2005-2675
+
+## landchat-mock
+- landchat/CVE-2025-29662
 
 ## landesk-management-agent-detect-mock
 - landesk/landesk-management-agent-detect
