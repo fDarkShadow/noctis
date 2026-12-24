@@ -2614,6 +2614,7 @@ group "default" {
     "link-station-pro-login-mock",
     "linknat-vos-mock",
     "linknat-vos-sqli-mock",
+    "linknotifier-eventin-wpdbexport-mock",
     "linkpi-encoder-mock",
     "linkspheric-mock",
     "linksys-17411-mock",
@@ -29666,6 +29667,15 @@ target "linknat-vos-sqli-mock" {
   context    = "../docker/linknat-vos-sqli-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/linknat-vos-sqli-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "linknotifier-eventin-wpdbexport-mock" {
+  name       = "linknotifier-eventin-wpdbexport-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/linknotifier-eventin-wpdbexport-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/linknotifier-eventin-wpdbexport-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
