@@ -3849,6 +3849,7 @@ group "default" {
     "rconfig-sqli-mock",
     "rdp-detect-mock",
     "rdp-starttls-detect-mock",
+    "react2shell-mock",
     "readyecommerce-mock",
     "readymade-unilevel-mock",
     "realestate7-mock",
@@ -40117,6 +40118,15 @@ target "rdp-starttls-detect-mock" {
   context    = "../docker/rdp-starttls-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/rdp-starttls-detect-mock:${variant}"]
+}
+
+target "react2shell-mock" {
+  name       = "react2shell-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/react2shell-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/react2shell-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "readyecommerce-mock" {
