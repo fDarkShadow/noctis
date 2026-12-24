@@ -1948,6 +1948,7 @@ group "default" {
     "htdig-2010-mock",
     "htdig-mock",
     "html5-video-player-4534-mock",
+    "html5radio-debounce-instawp-fami-mock",
     "http-client-cert-required-mock",
     "http-cookie-httponly-attribute-mock",
     "http-cookie-secure-attribute-mock",
@@ -23674,6 +23675,15 @@ target "html5-video-player-4534-mock" {
   context    = "../docker/html5-video-player-4534-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/html5-video-player-4534-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "html5radio-debounce-instawp-fami-mock" {
+  name       = "html5radio-debounce-instawp-fami-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/html5radio-debounce-instawp-fami-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/html5radio-debounce-instawp-fami-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
