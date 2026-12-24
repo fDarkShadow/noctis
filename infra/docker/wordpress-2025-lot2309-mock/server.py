@@ -14,7 +14,7 @@ NONCE = "0123456789"
 THEMES = {
     "eximious-magazine": ("Eximious Magazine", "Unfoldwp", "1.2.2", "1.2.3"),
     "jannah": ("Jannah", "TieLabs", "7.5.0", "7.5.1"),
-    "berger": ("Berger", "ClaPat", "1.1.1", "1.1.2"),
+    "berger": ("Berger", "ThemeREX", "1.1.1", "1.1.2"),
     "exit-game": ("Exit Game", "AncoraThemes", "1.4.3", "1.4.4"),
     "etta": ("Etta", "AncoraThemes", "1.14.0", "1.14.1"),
 }
