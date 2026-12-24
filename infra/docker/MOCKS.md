@@ -8449,6 +8449,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - discourse/CVE-2024-39320
 - discourse/CVE-2025-24972
 - discourse/CVE-2025-32376
+- django-mdeditor/CVE-2025-13030
 - docker/CVE-2014-0047
 - docker/CVE-2014-5278
 - docker/CVE-2014-5282
@@ -8931,6 +8932,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - kibana/CVE-2023-31415
 - kibana/CVE-2023-31422
 - kibana/CVE-2023-46671
+- kottster/CVE-2025-62713
 - langflow/CVE-2026-13448
 - langflow/CVE-2026-48519
 - limesurvey/CVE-2017-18358
@@ -9047,6 +9049,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - mennekes-amtron/CVE-2026-8979
 - mistserver/CVE-2026-143980
 - modula/CVE-2026-107659
+- moneyprinterturbo/CVE-2025-7897
 - n-central/CVE-2026-129275
 - n-central/CVE-2026-86218
 - netartmedia-php-scripts/netartmedia-scripts-login-sqli
@@ -11588,6 +11591,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-social-rocket/CVE-2020-5611
 - wordpress-social-warfare/CVE-2019-9978
 - wordpress-softlab-core/CVE-2026-34895
+- wordpress-soledad-theme/CVE-2025-8105
 - wordpress-soledad-theme/CVE-2026-121684
 - wordpress-speedycache/CVE-2023-49746
 - wordpress-spike-theme/CVE-2025-69168
@@ -14555,6 +14559,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - scriptcase/CVE-2025-47227
 - wivia/CVE-2025-47697
 - wordpress-likes-and-dislikes/CVE-2025-4840
+
+## lot2186-mock
+- django-mdeditor/CVE-2025-13030
+- kottster/CVE-2025-62713
+- moneyprinterturbo/CVE-2025-7897
+- wordpress-soledad-theme/CVE-2025-8105
 
 ## lot234-2026-mock
 - bird-lg-go/CVE-2026-63644
