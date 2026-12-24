@@ -779,6 +779,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - archibus/CVE-2026-107187
 - archibus/CVE-2026-107188
 
+## arcserve-udp-34520-mock
+- arcserve-udp/CVE-2025-34520
+
 ## areca-raid-default-credentials-mock
 - areca-raid/default-credentials
 
@@ -12290,6 +12293,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ilevia-eve-x1-34513-mock
 - ilevia-eve-x1/CVE-2025-34513
 
+## ilevia-eve-x1-34516-34183-mock
+- ilevia-eve-x1/CVE-2025-34183
+- ilevia-eve-x1/CVE-2025-34516
+
 ## ileys-sqli-mock
 - ileys-web-control/view-id-sqli
 
@@ -16960,6 +16967,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## network-query-tool-1964-mock
 - network-query-tool/CVE-2004-1964
+
+## newforma-35050-mock
+- newforma-project-center/CVE-2025-35050
+
+## newforma-35051-mock
+- newforma-project-center/CVE-2025-35051
 
 ## newscoop-1935-mock
 - newscoop/CVE-2012-1935
