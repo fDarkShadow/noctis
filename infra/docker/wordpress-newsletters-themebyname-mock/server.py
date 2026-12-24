@@ -3,6 +3,7 @@
 
 NLT_MODE:    vuln (4.10) | patched (4.11)
 NLT_VARIANT: "" | off (method unreachable, readme only) | catchall (sample page for any name) |
+             oldtitle (method unreachable, readme of an old release) |
              other (readme of another plugin, method unknown)
 NLT_PREFIX:  WordPress sub-directory
 """
@@ -16,7 +17,7 @@ VULN = os.environ.get("NLT_MODE", "patched") == "vuln"
 VARIANT = os.environ.get("NLT_VARIANT", "")
 PREFIX = os.environ.get("NLT_PREFIX", "")
 VERSION = "4.10" if VULN else "4.11"
-NAME = "Other Plugin" if VARIANT == "other" else "Newsletters"
+NAME = {"other": "Other Plugin", "oldtitle": "Tribulant Newsletters"}.get(VARIANT, "Newsletters")
 SAMPLE = ('<title>CKEditor Sample</title>\n<nav class="navigation-a"><ul>'
           '<li><a href="https://ckeditor.com/ckeditor-4/">Project Homepage</a></li></ul></nav>\n')
 
@@ -41,7 +42,7 @@ class Handler(BaseHTTPRequestHandler):
         if url.path != PREFIX + "/":
             return self._send(404, "Not found", "text/plain")
         name = query.get("name", [""])[0]
-        if query.get("wpmlmethod") != ["themebyname"] or not name or VARIANT in ("off", "other"):
+        if query.get("wpmlmethod") != ["themebyname"] or not name or VARIANT in ("off", "other", "oldtitle"):
             return self._send(200, "<html><body>Home</body></html>")
         if VARIANT == "catchall":
             return self._send(200, SAMPLE)
