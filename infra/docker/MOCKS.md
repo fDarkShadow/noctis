@@ -11052,6 +11052,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-file-uploader-for-woocommerce/CVE-2025-13329
 - wordpress-fileorganizer/CVE-2023-3664
 - wordpress-flatastic-theme/CVE-2026-66672
+- wordpress-flozen-theme/CVE-2025-49071
 - wordpress-fluent-affiliate/CVE-2026-39789
 - wordpress-fluent-booking-pro/CVE-2026-105072
 - wordpress-fluent-smtp/CVE-2021-24528
@@ -11703,6 +11704,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-w3-total-cache/CVE-2024-12365
 - wordpress-w3-total-cache/CVE-2026-9282
 - wordpress-waiting/CVE-2023-28659
+- wordpress-wastia-theme/CVE-2025-49060
 - wordpress-wc-product-table-lite/CVE-2026-34902
 - wordpress-wc-product-table-lite/CVE-2026-96814
 - wordpress-wcfm-membership/CVE-2026-120526
@@ -24928,6 +24930,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-postx/CVE-2025-12980
 - wordpress-wp-directory-kit/CVE-2025-13089
 - wordpress-wpforo/CVE-2025-13126
+
+## wordpress-lot2193-mock
+- wordpress-drag-and-drop-elementor/CVE-2025-49387
+- wordpress-easy-stripe/CVE-2025-49302
+- wordpress-happy-helpdesk/CVE-2025-49372
 
 ## wordpress-lot229-2026-mock
 - wordpress-buddypress-xprofile-image-field/CVE-2026-120518
