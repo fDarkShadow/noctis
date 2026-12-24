@@ -3,7 +3,7 @@ import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from mocklib import serve
 
-# vuln | patched | inactive (readme only) | other (catch-all without the plugin)
+# vuln | patched | inactive (readme only) | blocked (admin-ajax filtered) | other (catch-all without the plugin)
 MODE = os.environ.get("SUC_MODE", "patched")
 
 EDITOR = ('<div class="container"><form method="post" id="submit_user_cap">'
@@ -34,6 +34,8 @@ class Handler(BaseHTTPRequestHandler):
         elif self.path == "/wp-admin/admin-ajax.php?action=user_capabilities&user_id=1":
             if MODE == "vuln":
                 self._send(200, EDITOR)
+            elif MODE == "blocked":
+                self._send(403, "Forbidden")
             else:
                 self._send(400, "0")
         else:

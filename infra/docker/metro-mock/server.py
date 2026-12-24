@@ -4,7 +4,7 @@ import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from mocklib import serve
 
-# vuln | patched | catchall (200 everywhere) | other (not a Metro server)
+# vuln | vuln_old (releases before 17) | patched | catchall (200 everywhere) | other (not a Metro server)
 MODE = os.environ.get("METRO_MODE", "patched")
 
 
@@ -36,7 +36,9 @@ class Handler(BaseHTTPRequestHandler):
         try:
             url = json.loads(raw).get("url")
         except (ValueError, AttributeError):
-            return self._send(400, "SyntaxError: Unexpected end of JSON input")
+            return self._send(500 if MODE == "vuln_old" else 400, "SyntaxError: Unexpected end of JSON input")
+        if MODE == "vuln_old":
+            return self._send(200, "OK")
         if MODE == "patched" and not str(url).startswith(("http://", "https://")):
             return self._send(400, "Invalid URL protocol")
         self._send(200)
