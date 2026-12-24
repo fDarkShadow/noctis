@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """AIT CSV Import / Export upload-handler.php (CVE-2020-36849), after the public Metasploit module.
 
-AIT_MODE: vuln (3.0.3) | patched (3.0.4) | fixed_old_changelog | no_exec
+AIT_MODE: vuln (3.0.3) | patched (3.0.4) | fixed_old_changelog | no_exec | forbidden (stored, then refused with 403)
 """
 import os
 import re
@@ -59,6 +59,8 @@ class Handler(Base):
             return self._send(200, top + "v3.0.3, 2019-05-02\n* fixes\n\nv2.9.0, 2018-01-10\n", "text/plain")
         name = path.rsplit("/", 1)[-1]
         if path.startswith("/wp-content/uploads/") and name in FILES:
+            if MODE == "forbidden":
+                return self._send(403, "Forbidden", "text/plain")
             if MODE == "no_exec":
                 return self._send(200, FILES[name], "text/plain")
             return self._send(200, run(FILES.pop(name)))
@@ -69,7 +71,7 @@ class Handler(Base):
         if self.path != "/wp-content/plugins/ait-csv-import-export/admin/upload-handler.php":
             return self._send(404, "Not found", "text/plain")
         _, upload = self._multipart(body)
-        if upload and MODE in ("vuln", "no_exec"):
+        if upload and MODE in ("vuln", "no_exec", "forbidden"):
             FILES[upload[0]] = upload[1]
         self._send(200, "Error: the file is not a valid CSV file")
 

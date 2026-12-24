@@ -6,8 +6,9 @@ SFL_MODE:
   patched           4.2.3 readme: nothing is offered to the test
   fixed_old_readme  4.2.3 code (no extension change) behind a 4.2.2 readme
   no_exec           4.2.2, the renamed file is returned as text
-  no_upload         4.2.2, the list page has no upload form
+  no_page           4.2.2, no page shows a file list (default folder)
 """
+import hashlib
 import os
 import re
 from email.parser import BytesParser
@@ -53,17 +54,15 @@ def run(src):
     return "NOCTIS%dEND" % (int(m[1]) * int(m[2])) if m else ""
 
 MODE = os.environ.get("SFL_MODE", "patched")
-UPLOAD, ACTION = "1111111111", "2222222222"
 FILES = {}
 FOLDER = "/wp-content/uploads/simple-file-list/"
 
 
 def page():
-    form = "" if MODE == "no_upload" else (
-        '<input type="hidden" name="ee-simple-file-list-upload-nonce" value="%s" />'
-        '<script>var eeSFL_ListID = 1; var eeSFL_FileUploadDir = "wp-content%%2Fuploads%%2Fsimple-file-list%%2F"; '
-        'var eeSFL_TimeStamp = "1700000000"; var eeSFL_TimeStampMD5 = "%s";</script>' % (UPLOAD, "a" * 32))
-    return form + '<span class="eeSFL_Hide" id="eeSFL_ActionNonce">%s</span>' % ACTION
+    if MODE == "no_page":
+        return "<html><body>Home</body></html>"
+    return ('<script>var eeSFL_ListID = 1; '
+            'var eeSFL_FileUploadDir = "wp-content%2Fuploads%2Fsimple-file-list%2F";</script>')
 
 
 class Handler(Base):
@@ -85,13 +84,12 @@ class Handler(Base):
         body = self._body()
         if self.path == "/wp-content/plugins/simple-file-list/ee-upload-engine.php":
             fields, upload = self._multipart(body)
-            if fields.get("ee-simple-file-list-upload-nonce") == UPLOAD and upload and upload[0].endswith(".png"):
+            token = hashlib.md5(b"unique_salt" + fields.get("eeSFL_Timestamp", "").encode()).hexdigest()
+            if fields.get("eeSFL_Token") == token and upload and upload[0].endswith(".png"):
                 FILES[upload[0]] = upload[1]
             return self._send(200, "SUCCESS")
         if self.path == "/wp-content/plugins/simple-file-list/ee-file-engine.php":
             f = {k: v[0] for k, v in parse_qs(body.decode()).items()}
-            if f.get("eeSecurity") != ACTION:
-                return self._send(200, "")
             action = f.get("eeFileAction", "")
             if action.startswith("Rename|"):
                 old, new = f.get("eeFileOld", ""), action.split("|", 1)[1]

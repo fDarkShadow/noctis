@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """OpenBMCS 2.4 /php/query.php SSRF (CVE-2021-47703) and folder listings (CVE-2021-47718).
 
-OPENBMCS_MODE: vuln | patched | catchall (every folder, existing or not, shows the same listing)
+OPENBMCS_MODE: vuln | patched | php_only (only /php/ is listed) | catchall (every folder, existing or not, shows the same listing)
 """
 import urllib.request
 import os
@@ -52,16 +52,23 @@ MODE = os.environ.get("OPENBMCS_MODE", "patched")
 NAMES = ["change_password_sqls/", "clear_all_watches.php", "jace_info.php", "obix_test.php", "rerunSQLUpdates.php"]
 
 
-def listing(folder):
+PHP_NAMES = ["audit/", "phpinfo.php", "temp/", "templates/", "test/", "weather/"]
+
+
+def listing(folder, names=NAMES):
     return "<html><head><title>Index of %s</title></head><body><ul>%s</ul></body></html>" % (
-        folder, "".join('<li><a href="%s">%s</a></li>' % (n, n) for n in NAMES))
+        folder, "".join('<li><a href="%s">%s</a></li>' % (n, n) for n in names))
 
 
 class Handler(Base):
     def do_GET(self):
         path = urlsplit(self.path).path
-        if MODE == "catchall" or (MODE == "vuln" and path in ("/debug/", "/php/")):
-            return self._send(200, listing(path.rstrip("/")))
+        if MODE == "php_only" and path == "/php/":
+            return self._send(200, listing("/php", PHP_NAMES))
+        if MODE == "catchall":
+            return self._send(200, listing(path.rstrip("/"), NAMES + PHP_NAMES))
+        if (MODE == "vuln" and path in ("/debug/", "/php/")):
+            return self._send(200, listing(path.rstrip("/"), PHP_NAMES if path == "/php/" else NAMES))
         self._send(404, "<title>404 Not Found</title>")
 
     def do_POST(self):
