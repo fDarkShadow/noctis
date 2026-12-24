@@ -947,6 +947,7 @@ group "default" {
     "dasan-gpon-ont-detect-mock",
     "dasblog-mock",
     "dashboard-builder-14615-mock",
+    "data-center-audit-mock",
     "databasus-mock",
     "databuff-mock",
     "datacycle-32820-mock",
@@ -2153,6 +2154,7 @@ group "default" {
     "joomla-jooproperty-mock",
     "joomla-jresearch-mock",
     "joomla-kp-mock",
+    "joomla-lot713-mock",
     "joomla-lqm-mock",
     "joomla-mac-gallery-mock",
     "joomla-machine-mock",
@@ -2475,6 +2477,7 @@ group "default" {
     "lot683-2026-mock",
     "lot690-mock",
     "lot698-mock",
+    "lot702-sqli-mock",
     "lot704-sqli-mock",
     "lot707-mock",
     "lotus-domino-0009-mock",
@@ -2888,6 +2891,7 @@ group "default" {
     "neobill-install-lfi-mock",
     "nessus-mock",
     "nessusd-detect-mock",
+    "net-billetterie-mock",
     "net2ftp-errormessage-xss-mock",
     "net2ftp-mock",
     "netapp-ontap-detect-mock",
@@ -4003,12 +4007,14 @@ group "default" {
     "serimux-console-switch-mock",
     "serimux-syslog-xss-mock",
     "serva32-traversal-mock",
+    "servedir-mock",
     "serverzilla-mock",
     "servicenow-0542-mock",
     "servicenow-13016-mock",
     "servicenow-fileread-mock",
     "servicenow-kb3152242-mock",
     "servicenow-ssti-mock",
+    "serviio-mock",
     "servision-mock",
     "servletexec-mock",
     "servor-mock",
@@ -5466,6 +5472,7 @@ group "default" {
     "xampp-phonebook-mock",
     "xampp-webdav-mock",
     "xaraya-detect-mock",
+    "xataboost-nordex-cubi-mock",
     "xataface-48552-mock",
     "xataface-dataface-lfi-mock",
     "xboard-view-post-lfi-mock",
@@ -14101,6 +14108,15 @@ target "dashboard-builder-14615-mock" {
   context    = "../docker/dashboard-builder-14615-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dashboard-builder-14615-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "data-center-audit-mock" {
+  name       = "data-center-audit-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/data-center-audit-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/data-center-audit-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -24880,6 +24896,15 @@ target "joomla-kp-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "joomla-lot713-mock" {
+  name       = "joomla-lot713-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-lot713-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-lot713-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "joomla-lqm-mock" {
   name       = "joomla-lqm-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -27751,6 +27776,15 @@ target "lot698-mock" {
   context    = "../docker/lot698-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/lot698-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "lot702-sqli-mock" {
+  name       = "lot702-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lot702-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lot702-sqli-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -31445,6 +31479,15 @@ target "nessusd-detect-mock" {
   context    = "../docker/nessusd-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/nessusd-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "net-billetterie-mock" {
+  name       = "net-billetterie-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/net-billetterie-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/net-billetterie-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -41403,6 +41446,15 @@ target "serva32-traversal-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "servedir-mock" {
+  name       = "servedir-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/servedir-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/servedir-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "serverzilla-mock" {
   name       = "serverzilla-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -41454,6 +41506,15 @@ target "servicenow-ssti-mock" {
   context    = "../docker/servicenow-ssti-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/servicenow-ssti-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "serviio-mock" {
+  name       = "serviio-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/serviio-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/serviio-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -54516,6 +54577,15 @@ target "xaraya-detect-mock" {
   context    = "../docker/xaraya-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/xaraya-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "xataboost-nordex-cubi-mock" {
+  name       = "xataboost-nordex-cubi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/xataboost-nordex-cubi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/xataboost-nordex-cubi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
