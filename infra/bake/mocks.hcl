@@ -2477,6 +2477,7 @@ group "default" {
     "lot678-sqli-mock",
     "lot682-sqli-mock",
     "lot683-2026-mock",
+    "lot688-sqli-mock",
     "lot690-mock",
     "lot698-mock",
     "lot699-2018-mock",
@@ -4017,6 +4018,7 @@ group "default" {
     "servicenow-fileread-mock",
     "servicenow-kb3152242-mock",
     "servicenow-ssti-mock",
+    "serviio-config-api-mock",
     "serviio-mock",
     "servision-mock",
     "servletexec-mock",
@@ -4418,6 +4420,7 @@ group "default" {
     "teles-voip-default-credentials-mock",
     "telesquare-sdt-cs3b1-detect-mock",
     "telesquare-sdt-cs3b1-systemutil-info-disclosure-mock",
+    "telesquare-sdt-cs3b1-webdav-mock",
     "telestar-airmusic-mock",
     "telestar-radio-mock",
     "telnet-ftp-server-6240-mock",
@@ -5044,6 +5047,7 @@ group "default" {
     "wordpress-bookly-mock",
     "wordpress-broken-link-checker-18937-mock",
     "wordpress-buddystream-sharebox-content-xss-mock",
+    "wordpress-car-park-booking-mock",
     "wordpress-cargo-events-2026-mock",
     "wordpress-cf7-salesforce-mock",
     "wordpress-cf7-upload-mock",
@@ -27782,6 +27786,15 @@ target "lot683-2026-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "lot688-sqli-mock" {
+  name       = "lot688-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lot688-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lot688-sqli-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "lot690-mock" {
   name       = "lot690-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -41539,6 +41552,15 @@ target "servicenow-ssti-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "serviio-config-api-mock" {
+  name       = "serviio-config-api-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/serviio-config-api-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/serviio-config-api-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "serviio-mock" {
   name       = "serviio-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -45114,6 +45136,15 @@ target "telesquare-sdt-cs3b1-systemutil-info-disclosure-mock" {
   context    = "../docker/telesquare-sdt-cs3b1-systemutil-info-disclosure-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/telesquare-sdt-cs3b1-systemutil-info-disclosure-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "telesquare-sdt-cs3b1-webdav-mock" {
+  name       = "telesquare-sdt-cs3b1-webdav-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/telesquare-sdt-cs3b1-webdav-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/telesquare-sdt-cs3b1-webdav-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -50730,6 +50761,15 @@ target "wordpress-buddystream-sharebox-content-xss-mock" {
   context    = "../docker/wordpress-buddystream-sharebox-content-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-buddystream-sharebox-content-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-car-park-booking-mock" {
+  name       = "wordpress-car-park-booking-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-car-park-booking-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-car-park-booking-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
