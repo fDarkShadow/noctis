@@ -1768,6 +1768,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## blindblog-mock
 - blindblog/blindblog-comment-id-sqli
 
+## blis-care2x-seeyon-mock
+- all-in-one-video-downloader/CVE-2019-25726
+- c4g-blis/CVE-2019-25678
+- care2x/CVE-2019-25728
+- kados/CVE-2019-25694
+- seeyon-oa/CVE-2019-25714
+
 ## blob-blog-mock
 - blob-blog/CVE-2009-3594
 

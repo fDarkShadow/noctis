@@ -446,6 +446,7 @@ group "default" {
     "blackstratus-logstorm-detect-mock",
     "blackstratus-logstorm-mock",
     "blindblog-mock",
+    "blis-care2x-seeyon-mock",
     "blob-blog-mock",
     "blogcms-mock",
     "blogengine-mock",
@@ -9608,6 +9609,15 @@ target "blindblog-mock" {
   context    = "../docker/blindblog-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/blindblog-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "blis-care2x-seeyon-mock" {
+  name       = "blis-care2x-seeyon-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/blis-care2x-seeyon-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/blis-care2x-seeyon-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
