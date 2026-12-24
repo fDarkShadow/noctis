@@ -3514,6 +3514,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cwp-detect-mock
 - cwp/cwp-detect
 
+## cyberaudit-web-mock
+- cyberaudit-web/CVE-2025-22375
+
 ## cyberpanel-mock
 - cyberpanel/CVE-2024-51567
 
@@ -10539,6 +10542,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - widzialnicms/CVE-2026-110468
 - widzialnicms/CVE-2026-110469
 - winstone/CVE-2026-56122
+- wirtualna-uczelnia/CVE-2025-12140
 - wirtualna-uczelnia/CVE-2026-34906
 - woocommerce-simple-auctions/CVE-2026-42635
 - wordpress-404-to-301/CVE-2021-24766
