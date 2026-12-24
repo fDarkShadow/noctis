@@ -75,6 +75,7 @@ group "default" {
     "admidio-htaccess-mock",
     "admidio-mock",
     "admin-news-tools-mock",
+    "adminer-43960-mock",
     "adminer-dsn-mock",
     "adminsystems-cms-mock",
     "adobe-aem-detect-mock",
@@ -1134,6 +1135,7 @@ group "default" {
     "dlink-dsl-password-cgi-auth-bypass-mock",
     "dlink-dsl320b-config-mock",
     "dlink-dsl6850u-mock",
+    "dlink-dsr-60344-mock",
     "dlink-dsr-default-credentials-mock",
     "dlink-dsr-http-detect-mock",
     "dlink-dsr-mock",
@@ -1497,6 +1499,7 @@ group "default" {
     "fishcart-mock",
     "fitnesse-mock",
     "fiyo-cms-4032-mock",
+    "flagforge-59932-mock",
     "flagforge-mock",
     "flashcard-mock",
     "flashchat-topcmm-mock",
@@ -3126,6 +3129,7 @@ group "default" {
     "nntp-server-detect-mock",
     "nntp-starttls-detect-mock",
     "noaa-las-mock",
+    "nodebb-50979-mock",
     "nodebb-9286-mock",
     "nodepress-mock",
     "nodesforum-mock",
@@ -6552,6 +6556,15 @@ target "admin-news-tools-mock" {
   context    = "../docker/admin-news-tools-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/admin-news-tools-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "adminer-43960-mock" {
+  name       = "adminer-43960-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/adminer-43960-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/adminer-43960-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -16033,6 +16046,15 @@ target "dlink-dsl6850u-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "dlink-dsr-60344-mock" {
+  name       = "dlink-dsr-60344-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dlink-dsr-60344-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dlink-dsr-60344-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "dlink-dsr-default-credentials-mock" {
   name       = "dlink-dsr-default-credentials-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -19270,6 +19292,15 @@ target "fiyo-cms-4032-mock" {
   context    = "../docker/fiyo-cms-4032-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/fiyo-cms-4032-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "flagforge-59932-mock" {
+  name       = "flagforge-59932-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/flagforge-59932-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/flagforge-59932-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -33825,6 +33856,15 @@ target "noaa-las-mock" {
   context    = "../docker/noaa-las-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/noaa-las-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "nodebb-50979-mock" {
+  name       = "nodebb-50979-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/nodebb-50979-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/nodebb-50979-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
