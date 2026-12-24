@@ -24932,6 +24932,14 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-directory-kit/CVE-2025-13089
 - wordpress-wpforo/CVE-2025-13126
 
+## wordpress-lot2190-mock
+- wordpress-digiwidgets-image-editor/CVE-2025-30580
+- wordpress-js-jobs/CVE-2025-32660
+- wordpress-js-jobs/CVE-2025-32660-upload
+- wordpress-logisticshub/CVE-2025-30933
+- wordpress-ovatheme-events-manager/CVE-2025-32510
+- wordpress-sumo-affiliates-pro/CVE-2025-32291
+
 ## wordpress-lot2193-mock
 - wordpress-drag-and-drop-elementor/CVE-2025-49387
 - wordpress-drag-and-drop-elementor/CVE-2025-49387-upload
