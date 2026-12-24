@@ -3426,6 +3426,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-winnex-theme/CVE-2025-32302
 - wordpress-yozi-theme/CVE-2025-32289
 
+## cve-2025-lot2295-mock
+- wordpress-maia-theme/CVE-2025-49258
+- wordpress-nika-theme/CVE-2025-49254
+- wordpress-ruza-theme/CVE-2025-49255
+- wordpress-sapa-theme/CVE-2025-49256
+- wordpress-zota-theme/CVE-2025-49257
+
 ## cve-2025-lot606-mock
 - dokans/CVE-2025-70841
 - newgen-omnidocs/CVE-2025-69907
@@ -5576,6 +5583,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## fork-cms-1207-mock
 - fork-cms/CVE-2012-1207
+
+## formality-morkva-mock
+- wordpress-formality/CVE-2025-24690
+- wordpress-morkva-ua-shipping/CVE-2025-24685
 
 ## formie-mock
 - formie/CVE-2026-52889
@@ -7942,6 +7953,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-drag-and-drop-elementor/CVE-2026-124218
 - wordpress-drone-media-theme/CVE-2026-66482
 - wordpress-drop-uploader-cf7/CVE-2025-53283
+- wordpress-dsk/CVE-2025-24761
 - wordpress-dzs-videogallery/CVE-2025-47552
 - wordpress-easyeat-theme/CVE-2025-53433
 - wordpress-ebook-store/CVE-2025-7437
@@ -8017,6 +8029,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-noo-jobmonster-theme/CVE-2025-5397
 - wordpress-noo-jobmonster-theme/CVE-2025-54738
 - wordpress-nuts-theme/CVE-2026-62006
+- wordpress-one-login/CVE-2025-23974
 - wordpress-orpheus-theme/CVE-2026-62008
 - wordpress-pdf-for-woocommerce/CVE-2026-109220
 - wordpress-piotnet-addons-for-elementor-pro/CVE-2026-28192
@@ -8050,6 +8063,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-simple-form/CVE-2026-118235
 - wordpress-simple-user-registration/CVE-2025-4334
 - wordpress-smartseo-theme/CVE-2025-49401
+- wordpress-sofass/CVE-2025-24760
 - wordpress-spreadsheet-price-changer/CVE-2025-10656
 - wordpress-spreadsheet-price-changer/CVE-2025-48123
 - wordpress-stifli-backup-tools/CVE-2026-97240
@@ -25455,6 +25469,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-easy-digital-downloads/CVE-2026-120538
 - wordpress-surecart/CVE-2026-120574
 - wordpress-ultimate-addons-contact-form-7/CVE-2026-102435
+
+## wordpress-lot2300-theme-mock
+- wordpress-hanani-theme/CVE-2025-49366
+- wordpress-jack-well-theme/CVE-2025-49365
+- wordpress-lettuce-theme/CVE-2025-49369
+- wordpress-monyxi-theme/CVE-2025-49367
+- wordpress-palladio-theme/CVE-2025-49368
 
 ## wordpress-lot342-2026-mock
 - wordpress-backup-backup/CVE-2026-39480
