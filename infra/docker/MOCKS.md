@@ -6926,6 +6926,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - grafana/CVE-2026-33382
 - grafana/CVE-2026-8595
 - grafana/CVE-2026-8609
+- hashtech/CVE-2025-65276
 - hestiacp/CVE-2026-43633
 - hestiacp/CVE-2026-43634
 - hp-smh/CVE-2006-1023
@@ -7624,6 +7625,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-yith-woocommerce-subscription/CVE-2026-132205
 - wso2/CVE-2025-10611
 - yeswiki/CVE-2026-104445
+- zitadel/CVE-2025-64717
 - zitadel/CVE-2026-105211
 - zitadel/CVE-2026-119128
 - zitadel/CVE-2026-44671
@@ -22864,6 +22866,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wazuh-authd-mock
 - wazuh/CVE-2026-74038
 
+## wcdp-upload-mock
+- wordpress-wc-designer-pro/CVE-2025-6440
+
 ## wd-mybooklive-mock
 - wd-mybooklive/CVE-2018-18472
 
@@ -23101,6 +23106,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## webid-mock
 - webid/CVE-2014-5101
+
+## webinarignition-mock
+- wordpress-webinar-ignition/CVE-2025-6441
 
 ## webjump-mock
 - webjump/CVE-2009-4892
