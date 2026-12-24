@@ -27159,7 +27159,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-majestic-support/CVE-2025-48283
 - wordpress-multi-crypto-currency-payment/CVE-2025-48141
 - wordpress-mystyle-custom-product-designer/CVE-2025-48281
+- wordpress-spreadsheet-price-changer/CVE-2025-10656
+- wordpress-spreadsheet-price-changer/CVE-2025-39378
 - wordpress-spreadsheet-price-changer/CVE-2025-48122
+- wordpress-spreadsheet-price-changer/CVE-2025-48123
+- wordpress-spreadsheet-price-changer/CVE-2025-48124
 - wordpress-wp-job-portal/CVE-2025-48274
 
 ## wp-lot2257-mock

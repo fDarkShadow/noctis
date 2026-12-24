@@ -2,6 +2,7 @@
 # WordPress sites carrying one of the plugins of CVE-2025-48122/48141/48274/48281/48283.
 # MOCK_PRODUCT selects the plugin. MOCK_MODE: vuln, patched (fixed release), guarded (vulnerable
 # version number but the request is not reachable) or other (readme of a different plugin).
+# Spreadsheet only: former (release under the former plugin name) and renamed (5.9.3 under the new name).
 import os
 import re
 import time
@@ -27,6 +28,10 @@ if MODE == "other":
 
 
 def readme():
+    if PRODUCT == "spreadsheet" and MODE in ("former", "renamed"):
+        title = "Excel-Like Price Changer for WooCommerce and WP E-commerce - Light" if MODE == "former" else TITLE.strip("= ")
+        version = "4.9.8" if MODE == "former" else "5.9.3"
+        return f"=== {title} ===\nContributors: x\nStable tag: {version}\n\n== Changelog ==\n"
     stable = "" if PRODUCT == "multicrypto" else f"Stable tag: {VERSION}\n"
     head = f"= Version {VERSION} | 11/09/2025 =" if PRODUCT == "multicrypto" else f"= {VERSION} ="
     return f"{TITLE}\nContributors: x\n{stable}\n== Changelog ==\n\n{head}\n* Update.\n"
