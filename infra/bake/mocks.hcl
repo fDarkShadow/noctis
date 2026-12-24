@@ -2121,7 +2121,6 @@ group "default" {
     "imap-starttls-detect-mock",
     "impresspages-mock",
     "improveseo-mock",
-    "inaba-ac-wps-mock",
     "includer-mock",
     "indusoft-web-studio-detect-mock",
     "infility-global-mock",
@@ -25314,15 +25313,6 @@ target "improveseo-mock" {
   context    = "../docker/improveseo-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/improveseo-mock:${variant}"]
-  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
-}
-
-target "inaba-ac-wps-mock" {
-  name       = "inaba-ac-wps-mock-${variant}"
-  matrix     = { variant = ["vuln", "patched"] }
-  context    = "../docker/inaba-ac-wps-mock"
-  dockerfile = "Dockerfile.${variant}"
-  tags       = ["noctis/inaba-ac-wps-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

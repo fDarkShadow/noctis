@@ -13353,10 +13353,6 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## improveseo-mock
 - wordpress-improveseo/CVE-2026-16618
 
-## inaba-ac-wps-mock
-- inaba-ac-wps/CVE-2025-27934
-- inaba-ac-wps/CVE-2025-29870
-
 ## includer-mock
 - includer/CVE-2005-0689
 
