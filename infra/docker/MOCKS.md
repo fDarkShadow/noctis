@@ -8066,9 +8066,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-bricksforge/CVE-2026-34888
 - wordpress-bricksforge/CVE-2026-85097
 - wordpress-broadcast-live-video/CVE-2025-26752
+- wordpress-broadcast-live-video/CVE-2025-26753
 - wordpress-bsecure/CVE-2025-6187
 - wordpress-buddyboss-platform-pro/CVE-2025-1909
 - wordpress-bulk-product-sync/CVE-2025-31599
+- wordpress-calculator-builder/CVE-2025-26760
 - wordpress-capella-theme/CVE-2025-15689
 - wordpress-capie-theme/CVE-2025-31060
 - wordpress-cf7-zoho/CVE-2025-49330
@@ -8123,6 +8125,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-food-drop-theme/CVE-2025-69125
 - wordpress-form-block/CVE-2025-54693
 - wordpress-front-end-only-users/CVE-2025-2005
+- wordpress-full-customer/CVE-2025-26757
 - wordpress-gable-theme/CVE-2025-69395
 - wordpress-gat-theme/CVE-2025-69145
 - wordpress-geodirectory/CVE-2026-84813
@@ -8137,7 +8140,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-goza-theme/CVE-2025-10134
 - wordpress-goza-theme/CVE-2025-10690
 - wordpress-gravity-forms-google-sheets/CVE-2025-60209
+- wordpress-grip-theme/CVE-2025-26735
 - wordpress-hdforms/CVE-2025-68912
+- wordpress-hockeydata-los/CVE-2025-26889
 - wordpress-hot-coffee-theme/CVE-2025-69108
 - wordpress-in5-embed/CVE-2025-47642
 - wordpress-ingenioso-theme/CVE-2025-69117
