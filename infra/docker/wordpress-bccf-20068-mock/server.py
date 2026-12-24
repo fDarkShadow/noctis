@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Booking Calendar Contact Form calendar action (CVE-2016-20068). Modes: vuln (1.0.23, the sleep is obeyed),
+noreadme (injectable, readme blocked),
 patched (1.0.24), current (1.2.74), blocked (1.0.23 announced, not injectable), other (another plugin)."""
 import os
 import re
@@ -10,7 +11,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from mocklib import serve
 
 MODE = os.environ.get("BCCF20068_MODE", "patched")
-SLEEP = re.compile(r"^0 AND \(SELECT 1 FROM \(SELECT SLEEP\((\d)\)\)a\d+\)$")
+SLEEP = re.compile(r"^1 AND \(SELECT 1 FROM \(SELECT SLEEP\((\d)\)\)a\d+\)$")
 
 
 def readme():
@@ -37,12 +38,14 @@ class Handler(BaseHTTPRequestHandler):
         if MODE == "other":
             return self._send(404, "Not found")
         if url.path == "/wp-content/plugins/booking-calendar-contact-form/README.txt":
+            if MODE == "noreadme":
+                return self._send(403, "Forbidden")
             return self._send(200, readme())
         query = parse_qs(url.query)
         if url.path != "/wp-admin/admin-ajax.php" or query.get("action") != ["dex_bccf_calendar_ajaxevent"]:
             return self._send(400, "0")
         match = SLEEP.search(query.get("id", [""])[0])
-        if MODE == "vuln" and match:
+        if MODE in ("vuln", "noreadme") and match:
             time.sleep(int(match.group(1)))
         self._send(200, '{"events":[],"isSuccess":true,"msg":""}', "application/json")
 
