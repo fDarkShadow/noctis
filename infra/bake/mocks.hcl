@@ -2616,6 +2616,7 @@ group "default" {
     "lot2146-wp-sqli-mock",
     "lot2162-likes-scriptcase-wivia-mock",
     "lot2181-wp-mock",
+    "lot2186-mock",
     "lot234-2026-mock",
     "lot244-2026-mock",
     "lot258-2026-mock",
@@ -2813,6 +2814,7 @@ group "default" {
     "megafilemanager-cimages-traversal-mock",
     "megaparse-mock",
     "megapolis-8381-mock",
+    "melsec-iqf-mock",
     "memberfindme-mock",
     "memcached-mock",
     "memcached-tcp-mock",
@@ -4116,6 +4118,7 @@ group "default" {
     "roundcube-48842-mock",
     "roundcube-http-detect-mock",
     "roundcube-mock",
+    "rowboat-mock",
     "roxen-counter-mock",
     "roxy-wi-mock",
     "rpcbind-dump-detect-mock",
@@ -4320,6 +4323,7 @@ group "default" {
     "silverstripe-5062-mock",
     "silverstripe-dev-build-mock",
     "sim-mongodb-mock",
+    "sim-upload-mock",
     "simatic-scalance-http-detect-mock",
     "simple-admin-mock",
     "simple-ads-manager-mock",
@@ -5563,6 +5567,7 @@ group "default" {
     "wordpress-themes-poi-531-mock",
     "wordpress-themes-xss-mock",
     "wordpress-thumbpress-mock",
+    "wordpress-ti-staggs-printcart-upload-mock",
     "wordpress-tillkit-mock",
     "wordpress-tinyhttp-lot588-2026-mock",
     "wordpress-toolspack-53366-mock",
@@ -29446,6 +29451,15 @@ target "lot2181-wp-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "lot2186-mock" {
+  name       = "lot2186-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lot2186-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lot2186-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "lot234-2026-mock" {
   name       = "lot234-2026-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -31214,6 +31228,15 @@ target "megapolis-8381-mock" {
   context    = "../docker/megapolis-8381-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/megapolis-8381-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "melsec-iqf-mock" {
+  name       = "melsec-iqf-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/melsec-iqf-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/melsec-iqf-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -42853,6 +42876,15 @@ target "roundcube-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "rowboat-mock" {
+  name       = "rowboat-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/rowboat-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/rowboat-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "roxen-counter-mock" {
   name       = "roxen-counter-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -44668,6 +44700,15 @@ target "sim-mongodb-mock" {
   context    = "../docker/sim-mongodb-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sim-mongodb-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sim-upload-mock" {
+  name       = "sim-upload-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sim-upload-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sim-upload-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -55810,6 +55851,15 @@ target "wordpress-thumbpress-mock" {
   context    = "../docker/wordpress-thumbpress-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-thumbpress-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-ti-staggs-printcart-upload-mock" {
+  name       = "wordpress-ti-staggs-printcart-upload-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-ti-staggs-printcart-upload-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-ti-staggs-printcart-upload-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
