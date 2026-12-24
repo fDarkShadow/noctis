@@ -11434,6 +11434,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-maxbuttons/CVE-2022-38703
 - wordpress-maxbuttons/CVE-2023-36503
 - wordpress-maxinet-theme/CVE-2025-69114
+- wordpress-mbstore-theme/CVE-2025-28947
 - wordpress-mdtf/CVE-2026-54843
 - wordpress-mdtf/CVE-2026-54845
 - wordpress-media-from-ftp/CVE-2018-5310
@@ -11763,6 +11764,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-sms-alert/CVE-2026-59540
 - wordpress-sms-alert/CVE-2026-66424
 - wordpress-snow-monkey-forms/CVE-2026-1056
+- wordpress-snsanton-theme/CVE-2025-28992
+- wordpress-snsevon-theme/CVE-2025-28991
+- wordpress-snsvicky-theme/CVE-2025-28990
 - wordpress-so-widgets-bundle/CVE-2023-6295
 - wordpress-so-widgets-bundle/CVE-2024-0961
 - wordpress-social-networks-auto-poster-facebook-twitter-g/CVE-2019-9911
@@ -26772,6 +26776,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-photoracer-mock
 - wordpress/CVE-2009-2122
+
+## wp-pipes-28979-mock
+- wordpress-wp-pipes/CVE-2025-28979
 
 ## wp-pipes-28982-mock
 - wordpress-wp-pipes/CVE-2025-28982
