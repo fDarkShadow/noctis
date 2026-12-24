@@ -1,0 +1,3 @@
+FROM noctis/py-mock-base:latest
+COPY server.py /app/server.py
+ENV METINFO_THUMB_MODE=patched
