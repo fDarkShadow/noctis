@@ -73,6 +73,9 @@ class Handler(BaseHTTPRequestHandler):
             m = re.search(r"<IdComprobante>NULL UNION SELECT CONCAT\(0x6e637473,(\d+)\*(\d+)\)</IdComprobante>", body)
             if VULN and m:
                 return self._send(200, f"Se actualizo el estado de la orden ncts{int(m[1]) * int(m[2])}")
+            c = re.search(r"<IdComprobante>NULL UNION SELECT 1 FROM DUAL WHERE (\d+)=(\d+)</IdComprobante></a>", body)
+            if VULN and c and c[1] == c[2]:
+                return self._send(500, "<p>There has been a critical error on this website.</p>")
             return self._send(200, "Error al tratar de encontrar la orden")
         if PRODUCT == "fable" and url.path == "/wp-admin/admin-ajax.php" and form.get("action") == ["fable_extra_search_product"]:
             item = "<li><div class=\"fable_extra_result_link\"><span class=\"product-title\">Blue mug</span></div></li>"
