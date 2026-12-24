@@ -14217,6 +14217,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## lighttpd-mock
 - lighttpd/lighttpd-host-header-docroot-traversal
 
+## likes-dislikes-5287-mock
+- wordpress-inprosysmedia-likes-dislikes-post/CVE-2025-5287
+
 ## lil-http-server-mock
 - lil-http-server/CVE-2002-1009
 
@@ -26071,6 +26074,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-spider-analyser/CVE-2026-65553
 - wordpress-typehub/CVE-2026-66665
 - wordpress-wp-file-upload/CVE-2026-66447
+
+## wp-travel-engine-5282-mock
+- wordpress-wp-travel-engine/CVE-2025-5282
 
 ## wp-uncanny-toolkit-mock
 - wordpress-uncanny-toolkit/CVE-2026-119096

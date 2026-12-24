@@ -2523,6 +2523,7 @@ group "default" {
     "lightopencms-mock",
     "lightrag-mock",
     "lighttpd-mock",
+    "likes-dislikes-5287-mock",
     "lil-http-server-mock",
     "limbo-cms-mock",
     "limesurvey-34120-mock",
@@ -5755,6 +5756,7 @@ group "default" {
     "wp-titan-6444-mock",
     "wp-tlp-team-mock",
     "wp-tours-analyser-2026-mock",
+    "wp-travel-engine-5282-mock",
     "wp-uncanny-toolkit-mock",
     "wp-universal-post-manager-mock",
     "wp-unlimited-elements-mock",
@@ -28550,6 +28552,15 @@ target "lighttpd-mock" {
   context    = "../docker/lighttpd-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/lighttpd-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "likes-dislikes-5287-mock" {
+  name       = "likes-dislikes-5287-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/likes-dislikes-5287-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/likes-dislikes-5287-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -57475,6 +57486,15 @@ target "wp-tours-analyser-2026-mock" {
   context    = "../docker/wp-tours-analyser-2026-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-tours-analyser-2026-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-travel-engine-5282-mock" {
+  name       = "wp-travel-engine-5282-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-travel-engine-5282-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-travel-engine-5282-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
