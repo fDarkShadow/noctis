@@ -3905,6 +3905,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## datacycle-32820-mock
 - datacycle/CVE-2026-32820
 
+## dataease-mock
+- dataease/CVE-2024-56511
+
 ## datagear-mock
 - datagear/CVE-2026-92566
 
@@ -20387,6 +20390,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## pmwiki-mock
 - pmwiki/CVE-2011-4453
 
+## pnfpb-wp-mock
+- wordpress-push-notification-for-post-and-buddypress/CVE-2024-6159
+
 ## pocketvj-mock
 - pocketvj/CVE-2025-63334
 
@@ -20862,6 +20868,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## quest-kace-4046-mock
 - kace/CVE-2011-4046
+
+## quick-cms-mock
+- quick-cms/CVE-2024-58308
 
 ## quick-playground-mock
 - wordpress-quick-playground/CVE-2026-1830
@@ -22001,6 +22010,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - simple-job-script/CVE-2019-25498
 - simple-job-script/CVE-2019-25499
 - simple-job-script/CVE-2019-25500
+
+## simple-media-directory-wp-mock
+- wordpress-simple-video-directory/CVE-2024-6809
 
 ## simple-payment-lfi-mock
 - wordpress-simple-payment/CVE-2025-62075
@@ -28090,6 +28102,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## xboard-view-post-lfi-mock
 - xboard/xboard-view-post-lfi
+
+## xbtitfm-mock
+- xbtitfm/CVE-2024-58309
 
 ## xcart-5455-mock
 - x-cart/CVE-2015-5455
