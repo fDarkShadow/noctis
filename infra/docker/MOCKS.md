@@ -868,6 +868,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## arcane-mock
 - arcane/CVE-2026-40242
 
+## arcgis-server-mock
+- arcgis-server/CVE-2024-51961
+
 ## archibus-mock
 - archibus/CVE-2026-107187
 - archibus/CVE-2026-107188
@@ -1114,6 +1117,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## audiocodes-fax-mock
 - audiocodes-fax/CVE-2025-34329
 - audiocodes-fax/CVE-2025-34331
+
+## audiocodes-ovoc-mock
+- audiocodes-ovoc/CVE-2024-52883
 
 ## audistat-mock
 - audistat/CVE-2010-1050
@@ -3846,6 +3852,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cyclades-detect-mock
 - cyclades/cyclades-detect
 
+## cyclonedds-mock
+- cyclonedds/CVE-2024-10838
+
 ## cyclope-help-lfi-mock
 - cyclope/cyclope-help-lfi
 
@@ -5862,6 +5871,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - fortimail/CVE-2014-8617
 
 ## fortimail-snmp-mock
+- fortimail/CVE-2023-47539
 - fortimail/CVE-2026-104286
 - fortimail/CVE-2026-126147
 - fortimail/CVE-2026-126148
@@ -5887,6 +5897,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - fortiauthenticator/CVE-2026-126257
 - fortiauthenticator/CVE-2026-149138
 - fortimanager/CVE-2024-35277
+- fortimanager/CVE-2024-48884
 - fortimanager/CVE-2026-126170
 - fortimanager/CVE-2026-149136
 - fortimanager/CVE-2026-149137
@@ -6283,6 +6294,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## geonetwork-mock
 - geonetwork/CVE-2026-55864
 - geonetwork/CVE-2026-63219
+
+## geoserver-entity-mock
+- geoserver/CVE-2024-34711
 
 ## geoserver-mock
 - geoserver/CVE-2024-36401
@@ -13637,6 +13651,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## invoiceplane-23491-mock
 - invoiceplane/CVE-2026-23491
 
+## invokeai-delete-mock
+- invokeai/CVE-2024-11042
+
 ## ion-p-mock
 - ion-p/CVE-2002-1559
 
@@ -13736,6 +13753,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## issabel-mock
 - issabel/CVE-2026-89026
+
+## istrobe-help-mock
+- compuware-istrobe/CVE-2024-58298
 
 ## itop-exec-mock
 - itop/CVE-2026-34741
@@ -19737,6 +19757,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## passwiki-mock
 - passwiki/CVE-2008-6423
 
+## password-errorlog-wpext-qanything-avalanche-mock
+- error-log-viewer/CVE-2024-12849
+- ivanti-avalanche/CVE-2024-13180
+- passwords-manager/CVE-2024-12613
+- qanything/CVE-2024-12864
+- wp-extended/CVE-2024-13184
+
 ## password-protect-mock
 - password-protect/CVE-2004-1647
 
@@ -24225,6 +24252,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - upb/CVE-2005-2004
 - upb/upb-users-dat-disclosure
 - upb/upb-viewforum-xss-path-disclosure
+
+## upc-woomotiv-cfil-safeai-mock
+- wordpress-internal-link-shortcode/CVE-2024-12404
+- wordpress-safe-ai-malware-protection/CVE-2024-12269
+- wordpress-school-management/CVE-2024-12612
+- wordpress-ultimate-popup-creator/CVE-2024-12157
+- wordpress-woomotiv/CVE-2024-12416
 
 ## updraftplus-10795-mock
 - wordpress-updraftplus/CVE-2026-10795
