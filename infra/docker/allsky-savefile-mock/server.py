@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Allsky WebUI includes/save_file.php (CVE-2024-44373). Nothing is ever written.
 
-ALLSKY_SAVE_MODE: vuln (login disabled) / patched (login required) / other (a page that reflects the request).
+ALLSKY_SAVE_MODE: vuln (login disabled) / old (first releases, shorter error message) / patched (login required) / other (a page that reflects the request).
 """
 import os
 from urllib.parse import parse_qs
@@ -35,6 +35,8 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(404, "Not found")
         if MODE == "patched":
             return self._send(401, "Not authorized", headers=[("WWW-Authenticate", 'Basic realm="Allsky Camera"')])
+        if MODE == "old":
+            return self._send(200, "E\tFile to save '%s' does not exist!" % path)
         file = path.replace("config/", "/home/pi/allsky/config/") if path.startswith("config") else path
         self._send(200, "E\tFile to save '%s' does not exist (path=%s)!" % (file, path))
 
