@@ -2,7 +2,7 @@
 # WordPress sites carrying one of the plugins of CVE-2025-32654/32656/32663/32668/32672.
 # MOCK_PRODUCT selects the plugin. MOCK_MODE: vuln or patched (first version outside the range).
 # MOCK_VARIANT: other (another plugin under the same path), blocked (vulnerable release, request filtered),
-# assets (no readme, version on the home page assets), libs (home page lists bundled libraries only),
+# upper (README.txt only), paged (pagination markup), assets (no readme, version on the home page assets), libs (home page lists bundled libraries only),
 # catchall (every request answers with the OPML document). MOCK_PREFIX: sub-directory install.
 import json
 import os
@@ -62,7 +62,8 @@ class Handler(BaseHTTPRequestHandler):
         if not url.path.startswith(PREFIX):
             return self._send(404, "Not found")
         path = url.path[len(PREFIX):]
-        if path == f"/wp-content/plugins/{SLUG}/readme.txt" and VARIANT not in ("assets", "libs"):
+        readme = "README.txt" if VARIANT == "upper" else "readme.txt"
+        if path == f"/wp-content/plugins/{SLUG}/{readme}" and VARIANT not in ("assets", "libs"):
             return self._send(200, f"=== {TITLE} ===\nContributors: x\nStable tag: {VERSION}\n", "text/plain")
         if q.get("rest_route") == ["/wp/v2/pages"]:
             if PRODUCT == "fat":
@@ -78,8 +79,11 @@ class Handler(BaseHTTPRequestHandler):
                 return self._send(200, soon(""))
             return self._send(200, soon(None))
         if PRODUCT == "ube" and path == "/news-list/":
+            attrs = [f'data-nonce="{NONCE}"', 'data-widget="a3"']
+            if VARIANT == "paged":  # pagination, next/previous and category filter markup
+                attrs.reverse()
             return self._send(200, '<html><body><div class="ube-post-grid"><button class="btn" data-page="1"\n'
-                                   f'            data-nonce="{NONCE}" data-widget="a3">Load</button></div></body></html>')
+                                   f'            {attrs[0]}\n            {attrs[1]}>Load</button></div></body></html>')
         if path == "/":
             if PRODUCT == "motors":
                 return self._send(200, '<html><script>var mew_nonces = {"motors_grid_tabs":"1111111111",'
