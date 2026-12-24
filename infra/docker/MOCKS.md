@@ -10787,6 +10787,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-contact-form-cfdb7/CVE-2025-4665
 - wordpress-contact-form-extender-for-divi-builder/CVE-2026-40769
 - wordpress-contact-form-maker/CVE-2019-11591
+- wordpress-contact-manager/CVE-2025-1028
 - wordpress-contest-gallery/CVE-2026-3180
 - wordpress-contest-gallery/CVE-2026-40771
 - wordpress-contest-gallery/CVE-2026-8912
@@ -11002,6 +11003,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-header-footer-code-manager/CVE-2022-0710
 - wordpress-header-footer-code-manager/CVE-2022-0899
 - wordpress-header-footer-code-manager/CVE-2023-39989
+- wordpress-homey-theme/CVE-2025-0749
 - wordpress-hrm/CVE-2019-9574
 - wordpress-html5-maps/CVE-2019-5983
 - wordpress-hydra-booking/CVE-2026-28188
@@ -11037,6 +11039,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-kadence-woocommerce-email-designer/CVE-2026-28005
 - wordpress-kute-boutique-theme/CVE-2026-62099
 - wordpress-kuteshop-theme/CVE-2026-62115
+- wordpress-latepoint/CVE-2025-7038
 - wordpress-latepoint/CVE-2026-92966
 - wordpress-leadin/CVE-2022-1239
 - wordpress-learnpress/CVE-2018-16173
@@ -11588,6 +11591,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-woocommerce-products-filter/CVE-2021-25085
 - wordpress-woocommerce-products-filter/CVE-2022-4489
 - wordpress-woocommerce-products-filter/CVE-2023-40010
+- wordpress-woocommerce-recover-abandoned-cart/CVE-2025-0956
 - wordpress-woocommerce/CVE-2015-2329
 - wordpress-woocommerce/CVE-2017-18356
 - wordpress-woocommerce/CVE-2018-20714
