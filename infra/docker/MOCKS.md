@@ -27680,6 +27680,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-cozystay-theme/CVE-2024-13410
 - wordpress-realestate-7/CVE-2024-13421
 
+## wp-lot2446-mock
+- wordpress-cozystay-theme/CVE-2024-13412
+- wordpress-designthemes-core-features/CVE-2024-13471
+- wordpress-ebook-downloader/CVE-2024-13435
+- wordpress-ltl-freight-quotes-wwe/CVE-2024-13473
+- wordpress-trash-duplicate-and-301-redirect/CVE-2024-13468
+
 ## wp-lot248-mock
 - wordpress-give/CVE-2026-82675
 - wordpress-mangboard/CVE-2026-125059
