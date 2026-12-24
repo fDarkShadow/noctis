@@ -3960,7 +3960,7 @@
   "whodb/CVE-2025-24786.yaml": "eb0f51347c1ea384ae81e8799d07930f1d818cf746ac728224eae0dd6a8dbf89",
   "wordpress-car-zone/CVE-2025-69139.yaml": "8667b872e8914b7c40fc2ba0e6118f0df4718d7db7c4a742b6ae9bf250a1f253",
   "wordpress-checkout-mestres-wp/CVE-2025-2266.yaml": "69872ca88a8af974bf59c3888074a7d278dbb955f2dab14c3263b37c42bee783",
-  "wordpress-kubio/CVE-2025-2294.yaml": "a6243cd8f80652f830e6b2e7d509b990a87e9e31d332a2fe873031637818898b",
+  "wordpress-kubio/CVE-2025-2294.yaml": "2541e75a1c80b3ab2e791fbfe616e4494dc6f9626e7431c254f3818d8f53342e",
   "wordpress-simple-backup/CVE-2016-20076.yaml": "33f6dfd46a532646995acabd685f48c73fe7722a6f43cb323ceb3d0620f3f50b",
   "wordpress-tnc-toolbox/CVE-2025-12539.yaml": "72d10e6cb7efd9eabea9cebb602ea3c8722a5d6cb0d19f3b3fedc2b90f696b16",
   "wordpress-wp-directory-kit/CVE-2025-13390.yaml": "bb963056605709578faa7de01222d50833946fe77b1e770cf21b79df849480bd",
@@ -13255,7 +13255,7 @@
   "wordpress-wp-time-capsule/CVE-2020-37255.yaml": "1d6d6189fe9a66fdec19323e9ad6e2718feead111661a3cf4fb121471df9c2f4",
   "wordpress-wp-time-capsule/CVE-2026-107236.yaml": "0ffab5883621513b9d82b78836ba9553814f6d0f8ba6ca4ce1967d3845417fa8",
   "wordpress-wp-travel-engine/CVE-2026-49770.yaml": "043e1c14c9026e7eec7dacd43f0a1b54fd8d8be563aea3a2ac5332c5d75789f7",
-  "wordpress-wp-ultimate-exporter/CVE-2025-2332.yaml": "3b1804834aaf4d55e847232a1ac5e03506644ceeca0dbdba227bff73c8fed559",
+  "wordpress-wp-ultimate-exporter/CVE-2025-2332.yaml": "1347637fdd3c6fc4953a5085d557bbbaf43ed29201dd413b2ab121f917971e11",
   "wordpress-wp-ultimate-recipe/CVE-2019-15836.yaml": "b2eb408998f2621201d0d25daa84ab386db633101ce3d5047ae9c7bb2f881407",
   "wordpress-wp-user-avatar/CVE-2021-24450.yaml": "3bebdcf7a6a4213d8c98c99edb716f939365a7cb315774d60b3874587c08da13",
   "wordpress-wp-user-avatar/CVE-2021-24522.yaml": "50480f01fd6dc22e1be048c412297d5b213b2c524918b9bca236aae79a226fdc",
@@ -14231,5 +14231,5 @@
   "zyxel/zyxel-nsa310-ftp-pass-injection.yaml": "e800317cd39c88e7c869e6a317b38fef99a0df2296a4d9850de1f2006654627a",
   "zyxel/zyxel-rompager-rpauth-xss.yaml": "70b02020c6f699f9695c1c4d9f1b920792503b13e16c706a392f549f3a021cb3",
   "zyxel/zyxel-router-http-detect.yaml": "f418f7a97d1d6210e0fedf115b3d0fc53f529f7900c742a6d5e05021ea872143",
-  "zzcms/CVE-2025-22957.yaml": "f82727cd9b56975f02333fde40e2873a848a414bc9225b01c64ab9aa4c445264"
+  "zzcms/CVE-2025-22957.yaml": "99973ff85511c52fe8834a9422199c100e2cdea5570cf7e623f546424bf467c9"
 }

@@ -48,7 +48,7 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(200, HOME)
         if url.path == "/zhanting/index.php":
             sql = query.get("id", [""])[0]
-            if VULN and sql.startswith("-1' UNION ALL SELECT ") and sql.count("7919*6007") == 36:
+            if VULN and sql.startswith("-1' UNION ALL SELECT ") and sql.count("7919*6007") == 37:
                 return self._send(200, "<html><title>noctis47569433</title></html>")
             return self._send(200, HOME)
         self._send(404, "Not found")
