@@ -5524,6 +5524,7 @@ group "default" {
     "wordpress-leadsnap-mock",
     "wordpress-learnpress-mock",
     "wordpress-levelfour-storefront-mock",
+    "wordpress-lfi-2335-mock",
     "wordpress-library-management-system-mock",
     "wordpress-local-sync-mock",
     "wordpress-lot113-mock",
@@ -55602,6 +55603,15 @@ target "wordpress-levelfour-storefront-mock" {
   context    = "../docker/wordpress-levelfour-storefront-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-levelfour-storefront-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-lfi-2335-mock" {
+  name       = "wordpress-lfi-2335-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-lfi-2335-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-lfi-2335-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

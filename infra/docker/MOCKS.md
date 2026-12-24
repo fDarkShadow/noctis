@@ -25410,6 +25410,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-levelfour-storefront-mock
 - wordpress/wordpress-levelfour-storefront-backup-sqli
 
+## wordpress-lfi-2335-mock
+- wordpress-famita-theme/CVE-2025-62010
+- wordpress-grevo-theme/CVE-2025-62029
+- wordpress-houzez-theme/CVE-2025-62053
+- wordpress-itok-theme/CVE-2025-62014
+- wordpress-thegem-elements/CVE-2025-62045
+
 ## wordpress-library-management-system-mock
 - wordpress-library-management-system/CVE-2025-12707
 - wordpress-library-management-system/CVE-2026-12582
