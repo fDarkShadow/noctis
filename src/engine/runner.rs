@@ -327,6 +327,40 @@ mod tests {
         }
     }
 
+    /// CVE-2025-31022 (#17081): PayU India 3.8.3 and earlier issues a real token on a
+    /// POST to the token route, so the feed must not send one there. Inventory lower
+    /// bounds can't see a request, hence this test.
+    #[tokio::test]
+    async fn payu_token_route_is_not_posted_on_383_and_earlier() {
+        use axum::{http::Method, Router};
+        use std::sync::atomic::{AtomicUsize, Ordering};
+        use std::sync::Arc;
+
+        const FEED: &str =
+            include_str!("../../tests/vulnerabilities/wordpress-payu-india/CVE-2025-31022.yaml");
+        let def: TestDef = serde_saphyr::from_str(FEED).unwrap();
+        for (version, posts) in [("3.8.1", 0), ("3.8.3", 0), ("3.8.5", 1)] {
+            let seen = Arc::new(AtomicUsize::new(0));
+            let counter = seen.clone();
+            let readme = format!("=== PayU CommercePro Plugin ===\nStable tag: {version}\n");
+            let app = Router::new().fallback(move |method: Method| async move {
+                if method == Method::POST {
+                    counter.fetch_add(1, Ordering::SeqCst);
+                    return String::new();
+                }
+                readme
+            });
+            let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+            let port = listener.local_addr().unwrap().port();
+            tokio::spawn(async move { axum::serve(listener, app).await });
+            Runner::new(None)
+                .run(&def, "127.0.0.1", Some(port), "http")
+                .await
+                .unwrap();
+            assert_eq!(seen.load(Ordering::SeqCst), posts, "version {version}");
+        }
+    }
+
     #[tokio::test]
     async fn requires_credentials_without_creds_is_skipped() {
         let f = Runner::new(None)
