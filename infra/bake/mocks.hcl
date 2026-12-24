@@ -1920,6 +1920,7 @@ group "default" {
     "horilla-mock",
     "horizon-qcms-mock",
     "horos-web-portal-traversal-mock",
+    "hospital-finaluser-jobbank-mock",
     "hosting-controller-mock",
     "hostinger-migrator-mock",
     "hotel-portal-xss-mock",
@@ -23477,6 +23478,15 @@ target "horos-web-portal-traversal-mock" {
   context    = "../docker/horos-web-portal-traversal-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/horos-web-portal-traversal-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "hospital-finaluser-jobbank-mock" {
+  name       = "hospital-finaluser-jobbank-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hospital-finaluser-jobbank-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hospital-finaluser-jobbank-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
