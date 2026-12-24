@@ -54,6 +54,8 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(404, "Not found")
         if path == f"/wp-content/plugins/{SLUG}/readme.txt" and VARIANT not in ("assets", "libs"):
             return self._send(200, f"=== {TITLE} ===\nStable tag: {VERSION}\n\n== Description ==\n", "text/plain")
+        if PRODUCT == "fable" and urllib.parse.parse_qs(urllib.parse.urlsplit(self.path).query).get("rest_route") == ["/wc/store/v1/products"]:
+            return self._send(200, '[{"id":15,"name":"Blue mug"}]', "application/json")
         if path == "/":
             return self._home()
         return self._send(404, "Not found")
@@ -78,7 +80,7 @@ class Handler(BaseHTTPRequestHandler):
                 return self._send(200, item)
             if not VULN:
                 return self._send(403, "-1")
-            m = re.fullmatch(r"-1 OR (\d+)=(\d+)", form.get("category", [""])[0])
+            m = re.fullmatch(r"-1 OR \((\d+)=(\d+) AND p\.ID=15\)", form.get("category", [""])[0])
             return self._send(200, item if m and m[1] == m[2] else "")
         if PRODUCT == "easyguide" and query.get("rest_route") == ["/wpeg/v1/reorder_step"]:
             m = re.search(r"SLEEP\((\d+)\)", form.get("to_id", [""])[0])
