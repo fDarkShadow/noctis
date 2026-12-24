@@ -100,6 +100,7 @@ group "default" {
     "aerospike-info-mock",
     "aerospike-xdr-mock",
     "afian-document-manager-mock",
+    "aflinks-booster-puzzles-mock",
     "aflog-mock",
     "afp-dsi-mock",
     "afs-callback-mock",
@@ -7250,6 +7251,15 @@ target "afian-document-manager-mock" {
   context    = "../docker/afian-document-manager-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/afian-document-manager-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "aflinks-booster-puzzles-mock" {
+  name       = "aflinks-booster-puzzles-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/aflinks-booster-puzzles-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/aflinks-booster-puzzles-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

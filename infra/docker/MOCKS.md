@@ -312,6 +312,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## afian-document-manager-mock
 - afian-document-manager/afian-includer-file-disclosure
 
+## aflinks-booster-puzzles-mock
+- wordpress-affiliate-links/CVE-2024-13556
+- wordpress-booster/CVE-2024-13744
+- wordpress-puzzles-theme/CVE-2024-13770
+
 ## aflog-mock
 - aflog/CVE-2008-4784
 
@@ -5862,6 +5867,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - fortimanager/CVE-2026-126170
 - fortimanager/CVE-2026-149136
 - fortimanager/CVE-2026-149137
+- fortios/CVE-2024-26009
 - rockwell-stratix/CVE-2025-7350
 
 ## fortios-13379-mock
