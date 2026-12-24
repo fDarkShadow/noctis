@@ -6769,6 +6769,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - drupal/drupal-6-5-multiple
 - drupal/drupal-7-39-multiple
 - drupal/drupal-7-39-sqli-xss
+- ekuiper/CVE-2025-54379
 - flowise/CVE-2025-71324
 - flowise/CVE-2025-71327
 - flowise/CVE-2025-71333
@@ -7497,6 +7498,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - moodle/CVE-2009-1171
 - moodle/moodle-1-9-8-multiple
 - nerves-hub/CVE-2026-119446
+- ofbiz/CVE-2025-54466
 - opencti/CVE-2020-37041
 - openfire/openfire-3-10-2-multiple
 - openfire/openfire-3-6-0a-multiple
@@ -7621,6 +7623,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-nextend-social-login-pro/CVE-2025-1061
 - wordpress-nifty-theme/CVE-2026-27429
 - wordpress-ninja-forms-uploads/CVE-2026-81773
+- wordpress-noo-jobmonster-theme/CVE-2025-5397
 - wordpress-nuts-theme/CVE-2026-62006
 - wordpress-orpheus-theme/CVE-2026-62008
 - wordpress-pdf-for-woocommerce/CVE-2026-109220
@@ -7657,6 +7660,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-woocommerce-refund-and-exchange/CVE-2025-6222
 - wordpress-workreap-theme/CVE-2025-4973
 - wordpress-wp-cardealer/CVE-2025-13764
+- wordpress-wp-email-debug/CVE-2025-5486
 - wordpress-wp-full-stripe-free/CVE-2026-62073
 - wordpress-wp-marketing-automations/CVE-2026-119163
 - wordpress-wp-migration-duplicator/CVE-2026-97197
