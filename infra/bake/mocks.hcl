@@ -2803,6 +2803,7 @@ group "default" {
     "megafilemanager-cimages-traversal-mock",
     "megaparse-mock",
     "megapolis-8381-mock",
+    "melsec-iqf-mock",
     "memberfindme-mock",
     "memcached-mock",
     "memcached-tcp-mock",
@@ -4102,6 +4103,7 @@ group "default" {
     "roundcube-48842-mock",
     "roundcube-http-detect-mock",
     "roundcube-mock",
+    "rowboat-mock",
     "roxen-counter-mock",
     "roxy-wi-mock",
     "rpcbind-dump-detect-mock",
@@ -4305,6 +4307,7 @@ group "default" {
     "silverstripe-5062-mock",
     "silverstripe-dev-build-mock",
     "sim-mongodb-mock",
+    "sim-upload-mock",
     "simatic-scalance-http-detect-mock",
     "simple-admin-mock",
     "simple-ads-manager-mock",
@@ -31087,6 +31090,15 @@ target "megapolis-8381-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "melsec-iqf-mock" {
+  name       = "melsec-iqf-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/melsec-iqf-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/melsec-iqf-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "memberfindme-mock" {
   name       = "memberfindme-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -42687,6 +42699,15 @@ target "roundcube-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "rowboat-mock" {
+  name       = "rowboat-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/rowboat-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/rowboat-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "roxen-counter-mock" {
   name       = "roxen-counter-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -44493,6 +44514,15 @@ target "sim-mongodb-mock" {
   context    = "../docker/sim-mongodb-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sim-mongodb-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sim-upload-mock" {
+  name       = "sim-upload-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sim-upload-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sim-upload-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

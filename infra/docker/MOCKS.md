@@ -7868,6 +7868,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-quirky-theme/CVE-2026-54857
 - wordpress-rccp-free/CVE-2025-7955
 - wordpress-real-spaces-theme/CVE-2025-6758
+- wordpress-rehub/CVE-2025-7366
 - wordpress-rexcoin-theme/CVE-2026-54856
 - wordpress-seafood-company-theme/CVE-2025-69122
 - wordpress-shiftcv-theme/CVE-2026-66564
@@ -7893,6 +7894,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-woocommerce-delivery-notes/CVE-2025-13773
 - wordpress-woocommerce-live-preview/CVE-2026-87751
 - wordpress-woocommerce-refund-and-exchange/CVE-2025-6222
+- wordpress-woodmart/CVE-2025-6744
 - wordpress-workreap-theme/CVE-2025-4973
 - wordpress-wp-cardealer/CVE-2025-13764
 - wordpress-wp-email-debug/CVE-2025-5486
@@ -15209,6 +15211,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## megapolis-8381-mock
 - megapolis-portal/CVE-2014-8381
 
+## melsec-iqf-mock
+- mitsubishi-melsec-iqf/CVE-2025-7405
+
 ## memberfindme-mock
 - wordpress-memberfindme/CVE-2026-112355
 
@@ -20443,6 +20448,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - roundcube/CVE-2023-43770
 - roundcube/CVE-2025-49113
 
+## rowboat-mock
+- rowboat/CVE-2025-7115
+
 ## roxen-counter-mock
 - roxen/roxen-counter-module-enabled
 
@@ -21088,6 +21096,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## sim-mongodb-mock
 - sim/CVE-2026-3431
+
+## sim-upload-mock
+- sim/CVE-2025-7114
 
 ## simatic-scalance-http-detect-mock
 - siemens-scalance/simatic-scalance-http-detect
