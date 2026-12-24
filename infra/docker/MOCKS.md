@@ -5547,6 +5547,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## fitnesse-mock
 - fitnesse/CVE-2014-1216
 
+## five-lfi-themes-2025-mock
+- wordpress-molla-theme/CVE-2025-69339
+- wordpress-north-theme/CVE-2025-69100
+- wordpress-peakshops-theme/CVE-2025-69322
+- wordpress-remons-theme/CVE-2025-69090
+- wordpress-werkstatt-theme/CVE-2025-69314
+
 ## fiyo-cms-4032-mock
 - fiyo-cms/CVE-2014-4032
 
