@@ -5824,6 +5824,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - fortimail/CVE-2026-126164
 
 ## fortimanager-mock
+- fortimanager/CVE-2024-35277
 - fortimanager/CVE-2024-47575
 
 ## fortinet-snmp-mock
@@ -23154,6 +23155,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## tbk-dvr-mock
 - tbk-dvr/CVE-2018-9995
 - tbk-dvr/CVE-2024-3721
+
+## tc-ecommerce-mock
+- wordpress-tc-ecommerce/CVE-2024-13726
 
 ## tcexam-mock
 - tcexam/CVE-2010-2153
