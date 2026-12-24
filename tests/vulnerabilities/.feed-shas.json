@@ -11771,6 +11771,7 @@
   "wordpress-divi-form-builder/CVE-2026-5524.yaml": "e9161dfab154adaf68740150991ee3924b3fcd456c054d7d5ef591055e64abc0",
   "wordpress-divi-membership/CVE-2026-19660.yaml": "b21d1b155f0676a352fe42cea75b6f4e4880679d259551fccd96dd7b39b584dd",
   "wordpress-dk/CVE-2026-42706.yaml": "a6479545c0acb15539d73189fe1bf223b81d613395b2b8f41f1e1b1fe5980ed1",
+  "wordpress-doccure-core/CVE-2025-8900.yaml": "6c84b5765a408b700cbeab7419787f752ebbaf2af1ec6b5fd33da9335f1cfcac",
   "wordpress-doccure-core/CVE-2025-9113.yaml": "a43c392bfd6e85cb821ad9f295b5ddc01e974b5350e127b53e4ec0d9d5beeaec",
   "wordpress-doctreat-core/CVE-2025-6254.yaml": "ad95cc0f62dea749522c71889f0d94dec74ea58cba4c106361677cf28636a71a",
   "wordpress-doctreat-core/CVE-2026-39773.yaml": "f7623dbbeb576ef4b3f79dbbf23a088efc23b44eb0c7da9040d643f992b30959",
