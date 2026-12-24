@@ -28,14 +28,18 @@ class Handler(BaseHTTPRequestHandler):
                 self._send(403, "Forbidden")
                 return
             content_length = int(self.headers.get("Content-Length", 0))
-            body = self.rfile.read(content_length).decode("utf-8", errors="replace")
-            m = re.search(r"curl\s+(https?://\S+)", body)
-            if m:
-                url = m.group(1).rstrip("\r\n -")
-                try:
-                    urllib.request.urlopen(url, timeout=5)
-                except Exception:
-                    pass
+            body = self.rfile.read(content_length)
+            # Serialized String[]: the first element is the injected command.
+            head = bytes.fromhex("aced0005757200135b4c6a6176612e6c616e672e537472696e673badd256e7e91d7b4702000078700000000274")
+            if body.startswith(head):
+                n = int.from_bytes(body[len(head):len(head) + 2], "big")
+                cmd = body[len(head) + 2:len(head) + 2 + n].decode("utf-8", errors="replace")
+                m = re.fullmatch(r"x;curl\$\{IFS\}(https?://\S+)", cmd)
+                if m:
+                    try:
+                        urllib.request.urlopen(m.group(1), timeout=5)
+                    except Exception:
+                        pass
             self._send(200, "{}", "application/json")
         else:
             self._send(404, "Not found")
