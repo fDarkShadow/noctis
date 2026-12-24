@@ -48,7 +48,7 @@ class Handler(BaseHTTPRequestHandler):
                     return self._send(400, "0")
                 if VARIANT == "echo":
                     name = file_id
-                elif VULN and file_id == "0 UNION SELECT CONCAT(0x6e6f63746973,1337*3)":
+                elif VULN and file_id == "0 UNION SELECT CONCAT(0x302d2d202f6e6f63746973,1337*3)":
                     name = "noctis4011"
                 else:
                     name = ""
@@ -66,7 +66,7 @@ class Handler(BaseHTTPRequestHandler):
                 return self._send(200, "<html>system_users;" + body + ":end;</html>")
             if body == "form_state=1&form_name=system_users" and VARIANT != "loggedout":
                 if VULN:
-                    return self._send(200, "system_users;admin;1:end;", "text/plain")
+                    return self._send(200, "system_users;admin;1;\n:end;", "text/plain")
                 return self._send(401, "session required", "text/plain")
             return self._send(200, "nologin", "text/plain")
         self._send(404, "Not found")
