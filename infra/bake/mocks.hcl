@@ -98,6 +98,7 @@ group "default" {
     "aflog-mock",
     "afp-dsi-mock",
     "afs-callback-mock",
+    "agegate-fileaway-mld-phmon-mock",
     "agenta-mock",
     "agentchat-36719-mock",
     "agentflow-mock",
@@ -924,6 +925,7 @@ group "default" {
     "cve-2026-lot576-mock",
     "cve-2026-lot680-mock",
     "cve-2026-lot703-mock",
+    "cve2025-lot2033-mock",
     "cve2026-lot468-mock",
     "cvs-pserver-mock",
     "cvsweb-detect-mock",
@@ -1953,6 +1955,7 @@ group "default" {
     "includer-mock",
     "indusoft-web-studio-detect-mock",
     "infility-global-mock",
+    "infoblox-netmri-32814-mock",
     "infoblox-netmri-detect-mock",
     "infoblox-netmri-mock",
     "informix-detect-mock",
@@ -6623,6 +6626,15 @@ target "afs-callback-mock" {
   context    = "../docker/afs-callback-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/afs-callback-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "agegate-fileaway-mld-phmon-mock" {
+  name       = "agegate-fileaway-mld-phmon-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/agegate-fileaway-mld-phmon-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/agegate-fileaway-mld-phmon-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -14016,6 +14028,15 @@ target "cve-2026-lot703-mock" {
   context    = "../docker/cve-2026-lot703-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cve-2026-lot703-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cve2025-lot2033-mock" {
+  name       = "cve2025-lot2033-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cve2025-lot2033-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cve2025-lot2033-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -23215,6 +23236,15 @@ target "infility-global-mock" {
   context    = "../docker/infility-global-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/infility-global-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "infoblox-netmri-32814-mock" {
+  name       = "infoblox-netmri-32814-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/infoblox-netmri-32814-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/infoblox-netmri-32814-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
