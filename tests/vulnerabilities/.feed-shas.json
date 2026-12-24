@@ -11362,7 +11362,7 @@
   "wordpress-checkout-files-upload/CVE-2026-123122-file-upload.yaml": "f400b8c62c71167e2f08fa5261c456f075b1b7078c89ca82d31acfda86d43513",
   "wordpress-checkout-files-upload/CVE-2026-123122.yaml": "d482fe907c7ce0d5adedb681c87fc1b40c9307cd30c112f5445b27d7804e0641",
   "wordpress-checkview/CVE-2026-54844.yaml": "a13e5e99ef7a300bb1ed072c1414f8e3c76878902ee88f82b82ba739d42a1e86",
-  "wordpress-cherry-plugin/CVE-2016-20103.yaml": "accb7f39c6d6658a8f0882cef97583e5fd86713f0a40ff8fc0e654f23ae89435",
+  "wordpress-cherry-plugin/CVE-2016-20103.yaml": "e8ae6ebccac9bb352988938c5d8c08dd6b2d5e1a69928de3a27ee9b85cead0d9",
   "wordpress-choreo-theme/CVE-2025-69165.yaml": "177c716dba4bcbecf0bfaf7878b614378878319030495059031ca15316188ee9",
   "wordpress-church-admin/CVE-2026-66478.yaml": "308faba514127ef4d8ec27d0767aea2cc0cc55d8e5ba31a9ab04a553c4e2e1b9",
   "wordpress-clasifico-listing/CVE-2025-12882.yaml": "4a3897925452db73787e9b070046408a1a1ea2674cd3568a07ef2d802af9088f",
