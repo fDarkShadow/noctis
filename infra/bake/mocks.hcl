@@ -6,6 +6,7 @@ group "default" {
     "1024cms-mock",
     "11in1-mock",
     "12planet-chat-0678-mock",
+    "1panel-mock",
     "2clickportal-mock",
     "3com-nbx-1977-mock",
     "3com-officeconnect-mock",
@@ -1730,6 +1731,7 @@ group "default" {
     "goshs-mock",
     "gosmart-mock",
     "gotenberg-2026-mock",
+    "gozen-forms-mock",
     "gpac-mock",
     "gpt-crawler-mock",
     "gpt-researcher-mock",
@@ -4398,6 +4400,7 @@ group "default" {
     "solarwinds-virtualization-manager-detect-mock",
     "solgens-ecommerce-mock",
     "sollae-mock",
+    "solstice-pod-mock",
     "sonarr-30976-mock",
     "sonexis-backup-mock",
     "sonicwall-aventail-mock",
@@ -6036,6 +6039,15 @@ target "12planet-chat-0678-mock" {
   context    = "../docker/12planet-chat-0678-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/12planet-chat-0678-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "1panel-mock" {
+  name       = "1panel-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/1panel-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/1panel-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -21458,6 +21470,15 @@ target "gotenberg-2026-mock" {
   context    = "../docker/gotenberg-2026-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/gotenberg-2026-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "gozen-forms-mock" {
+  name       = "gozen-forms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/gozen-forms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/gozen-forms-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -45290,6 +45311,15 @@ target "sollae-mock" {
   context    = "../docker/sollae-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sollae-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "solstice-pod-mock" {
+  name       = "solstice-pod-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/solstice-pod-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/solstice-pod-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
