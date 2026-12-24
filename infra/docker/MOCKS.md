@@ -7932,6 +7932,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - spip/CVE-2024-23659
 - support-board/CVE-2025-4828
 - support-board/CVE-2025-4855
+- support-board/CVE-2025-54031
 - tbed/CVE-2026-145831
 - tinywebgallery/tinywebgallery-1-8-2-xss
 - tomee/CVE-2026-111244
@@ -7981,6 +7982,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-creative-mail/CVE-2026-3985
 - wordpress-deliciosa-theme/CVE-2025-69121
 - wordpress-denticare-theme/CVE-2025-54723
+- wordpress-depot-theme/CVE-2025-54003
 - wordpress-divi-ajax-filter/CVE-2026-11613
 - wordpress-divi-membership/CVE-2026-19660
 - wordpress-diza-theme/CVE-2025-52729
@@ -8137,6 +8139,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-ultimate-addons-contact-form-7/CVE-2026-82901
 - wordpress-uni-cpo/CVE-2025-10412
 - wordpress-universam/CVE-2025-60238
+- wordpress-urna-theme/CVE-2025-54689
 - wordpress-vavo-core/CVE-2026-28570
 - wordpress-vikappointments/CVE-2026-15918
 - wordpress-vikappointments/CVE-2026-87115
@@ -15848,6 +15851,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## miniorange-78074-mock
 - joomla-miniorange/CVE-2026-78074
+
+## miniorange-estate-blanka-mock
+- wordpress-blanka-theme/CVE-2025-48090
+- wordpress-blog-designer-pro/CVE-2025-47696
+- wordpress-essential-real-estate/CVE-2025-48126
+- wordpress-miniorange-discord-integration/CVE-2025-47672
+- wordpress-wp-event-manager/CVE-2025-48125
 
 ## minishare-mock
 - minishare/CVE-2004-2271
@@ -25256,6 +25266,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-ecab-taxi-mock
 - wordpress-ecab-taxi-booking-manager/CVE-2025-8898
 
+## wordpress-emd-widget-mock
+- wordpress-employee-spotlight/CVE-2025-53583
+- wordpress-wp-ticket/CVE-2025-53584
+
 ## wordpress-essential-real-estate-mock
 - wordpress-essential-real-estate/CVE-2025-30849
 
@@ -26801,6 +26815,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-magze-theme/CVE-2025-49282
 - wordpress-mediclinic-theme/CVE-2025-49295
 - wordpress-shieldgroup-theme/CVE-2025-49359
+
+## wp-lot2313-mock
+- wordpress-convex-theme/CVE-2025-53449
+- wordpress-hygia-theme/CVE-2025-53453
+- wordpress-paragon-theme/CVE-2025-58225
+- wordpress-rally-theme/CVE-2025-53448
+- wordpress-woohoo-theme/CVE-2025-58706
 
 ## wp-lot239-2026-mock
 - wordpress-advance-guest-post/CVE-2026-118063
