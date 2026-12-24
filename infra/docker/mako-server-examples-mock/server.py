@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Mako Server examples application mock (no CVE).
+"""Mako Server examples application mock (CVE-2025-34095).
 
 MAKO_MODE:
   vuln     PUT /examples/save.lsp?ex=<n> stores the body (204, Server: MakoServer.net); GET
