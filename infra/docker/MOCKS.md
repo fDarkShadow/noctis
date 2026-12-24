@@ -2285,6 +2285,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## chanjet-crm-mock
 - chanjet-crm/CVE-2021-48008
 
+## chaos-mesh-59360-mock
+- chaos-mesh/CVE-2025-59360
+- chaos-mesh/CVE-2025-59361
+
 ## chapterone-40731-mock
 - wordpress-chapterone/CVE-2026-40731
 
@@ -24440,6 +24444,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-setup-config-mock
 - wordpress/wordpress-setup-config-xss
+
+## wordpress-sf-booking-mock
+- wordpress-sf-booking/CVE-2025-5947
 
 ## wordpress-shared-files-mock
 - wordpress-shared-files/CVE-2026-49112
