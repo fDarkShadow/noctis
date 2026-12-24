@@ -31,7 +31,7 @@ class Handler(BaseHTTPRequestHandler):
         n = int(self.headers.get("Content-Length") or 0)
         return {k: v[0] for k, v in parse_qs(self.rfile.read(n).decode(), keep_blank_values=True).items()}
 
-    # MODE: vuln | patched (input checked) | slow (every answer is slow, no injection) | other
+    # MODE: vuln | nowget (runs commands, no callback) | patched (input checked) | slow (every answer is slow, no injection) | other
     FORM = "<html><form>Follow administrator instructions to enter the complete path<input name=Client></form></html>"
 
     def do_GET(self):
@@ -48,12 +48,12 @@ class Handler(BaseHTTPRequestHandler):
         client = form.get("Client", "")
         if MODE == "slow":
             time.sleep(5)
-        if MODE == "vuln":
+        if MODE in ("vuln", "nowget"):
             m = re.fullmatch(r";sleep (\d+);", client)
             if m:
                 time.sleep(min(int(m.group(1)), 10))
             m = re.fullmatch(r";wget -qO /dev/null (http://\S+);", client)
-            if m:
+            if m and MODE == "vuln":
                 try:
                     urllib.request.urlopen(m.group(1), timeout=5).read()
                 except OSError:
