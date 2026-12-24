@@ -5515,6 +5515,7 @@ group "default" {
     "wordpress-lot2222-mock",
     "wordpress-lot2230-mock",
     "wordpress-lot2241-mock",
+    "wordpress-lot2280-theme-mock",
     "wordpress-lot2283-mock",
     "wordpress-lot229-2026-mock",
     "wordpress-lot342-2026-mock",
@@ -5619,6 +5620,7 @@ group "default" {
     "wordpress-tableon-mock",
     "wordpress-tagninja-mock",
     "wordpress-theme-my-login-mock",
+    "wordpress-thememove-lfi-mock",
     "wordpress-themerex-505-mock",
     "wordpress-themes-2214-mock",
     "wordpress-themes-lfi-198-mock",
@@ -5630,6 +5632,7 @@ group "default" {
     "wordpress-themes-poi-500-mock",
     "wordpress-themes-poi-504-mock",
     "wordpress-themes-poi-531-mock",
+    "wordpress-themes-vehicle-wizshop-lfi-mock",
     "wordpress-themes-xss-mock",
     "wordpress-thumbpress-mock",
     "wordpress-ti-staggs-printcart-upload-mock",
@@ -55470,6 +55473,15 @@ target "wordpress-lot2241-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-lot2280-theme-mock" {
+  name       = "wordpress-lot2280-theme-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-lot2280-theme-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-lot2280-theme-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-lot2283-mock" {
   name       = "wordpress-lot2283-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -56406,6 +56418,15 @@ target "wordpress-theme-my-login-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-thememove-lfi-mock" {
+  name       = "wordpress-thememove-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-thememove-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-thememove-lfi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-themerex-505-mock" {
   name       = "wordpress-themerex-505-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -56502,6 +56523,15 @@ target "wordpress-themes-poi-531-mock" {
   context    = "../docker/wordpress-themes-poi-531-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-themes-poi-531-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-themes-vehicle-wizshop-lfi-mock" {
+  name       = "wordpress-themes-vehicle-wizshop-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-themes-vehicle-wizshop-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-themes-vehicle-wizshop-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
