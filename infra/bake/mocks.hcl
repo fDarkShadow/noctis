@@ -5446,6 +5446,7 @@ group "default" {
     "wordpress-ebook-download-mock",
     "wordpress-ebook-store-upload-mock",
     "wordpress-ecab-taxi-mock",
+    "wordpress-event-ticket-scanner-mock",
     "wordpress-event-tickets-2026-mock",
     "wordpress-eventin-3419-mock",
     "wordpress-events-manager-12987-mock",
@@ -54842,6 +54843,15 @@ target "wordpress-ecab-taxi-mock" {
   context    = "../docker/wordpress-ecab-taxi-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-ecab-taxi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-event-ticket-scanner-mock" {
+  name       = "wordpress-event-ticket-scanner-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-event-ticket-scanner-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-event-ticket-scanner-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
