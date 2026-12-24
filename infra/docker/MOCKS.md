@@ -1026,6 +1026,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## audiocodes-fax-mock
 - audiocodes-fax/CVE-2025-34329
+- audiocodes-fax/CVE-2025-34331
 
 ## audistat-mock
 - audistat/CVE-2010-1050
@@ -26886,6 +26887,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## zoom-telephonics-toolbox-mock
 - zoom-telephonics/zoom-telephonics-toolbox-auth-bypass
+
+## zoomsounds-wp-mock
+- wordpress-zoomsounds/CVE-2024-13777
+- wordpress-zoomsounds/CVE-2025-3431
+- wordpress-zoomsounds/CVE-2025-47568
 
 ## zope-error-page-path-disclosure-mock
 - zope/zope-error-page-path-disclosure

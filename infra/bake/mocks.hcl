@@ -6008,6 +6008,7 @@ group "default" {
     "zoo-donations-2026-mock",
     "zookeeper-mock",
     "zoom-telephonics-toolbox-mock",
+    "zoomsounds-wp-mock",
     "zope-error-page-path-disclosure-mock",
     "zpanel-detect-mock",
     "zpanel-mock",
@@ -59767,6 +59768,15 @@ target "zoom-telephonics-toolbox-mock" {
   context    = "../docker/zoom-telephonics-toolbox-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/zoom-telephonics-toolbox-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "zoomsounds-wp-mock" {
+  name       = "zoomsounds-wp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/zoomsounds-wp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/zoomsounds-wp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
