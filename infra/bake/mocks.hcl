@@ -4117,6 +4117,7 @@ group "default" {
     "punbb-install-xss-mock",
     "puppet-enterprise-detect-mock",
     "puppet-server-mock",
+    "purolator-tforce-freight-mock",
     "pvr-media-reviews-mock",
     "pwsphp-mock",
     "pydantic-deep-mock",
@@ -43221,6 +43222,15 @@ target "puppet-server-mock" {
   context    = "../docker/puppet-server-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/puppet-server-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "purolator-tforce-freight-mock" {
+  name       = "purolator-tforce-freight-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/purolator-tforce-freight-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/purolator-tforce-freight-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

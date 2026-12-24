@@ -20999,6 +20999,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## puppet-server-mock
 - puppet-server/CVE-2026-115731
 
+## purolator-tforce-freight-mock
+- ltl-freight-quotes-globaltranz/CVE-2024-13476
+- ltl-freight-quotes-purolator/CVE-2024-13474
+- ltl-freight-quotes-tforce/CVE-2024-13478
+- ltl-freight-quotes-unishippers/CVE-2024-13477
+- small-package-quotes-ups/CVE-2024-13475
+
 ## pvr-media-reviews-mock
 - wordpress-pvr-media-reviews/CVE-2026-128900
 
