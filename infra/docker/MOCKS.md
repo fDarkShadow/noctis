@@ -638,6 +638,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## anti-web-mock
 - anti-web/antiweb-write-cgi-file-read
 
+## anycomment-lfi-mock
+- wordpress-anycomment/CVE-2025-60240
+
 ## anyquery-mock
 - anyquery/CVE-2026-54629
 
@@ -2095,6 +2098,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## bscw-mock
 - bscw/CVE-2014-2301
+
+## buddypress-signup-mock
+- wordpress-buddypress/CVE-2025-62022
 
 ## budibase-mock
 - budibase/CVE-2026-137493
@@ -4667,6 +4673,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## douran-portal-mock
 - douran-portal/CVE-2011-1569
+
+## download-counter-mock
+- wordpress-download-counter/CVE-2025-60242
 
 ## dragonfly-mock
 - dragonfly/CVE-2021-33564
@@ -20302,6 +20311,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## prefect-mock
 - prefect/CVE-2026-3514
 
+## premmerce-core-lfi-mock
+- wordpress-premmerce/CVE-2025-60241
+
 ## premmerce-wishlist-mock
 - wordpress-premmerce-wishlist/CVE-2026-54849
 - wordpress-premmerce-wishlist/CVE-2026-97268
@@ -21739,6 +21751,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - simple-job-script/CVE-2019-25498
 - simple-job-script/CVE-2019-25499
 - simple-job-script/CVE-2019-25500
+
+## simple-payment-lfi-mock
+- wordpress-simple-payment/CVE-2025-62075
 
 ## simple-search-mock
 - simple-search/CVE-2009-4866

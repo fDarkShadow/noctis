@@ -197,6 +197,7 @@ group "default" {
     "answerbook2-0548-mock",
     "answerbook2-mock",
     "anti-web-mock",
+    "anycomment-lfi-mock",
     "anyquery-mock",
     "anyshare-mock",
     "aomei-cyber-backup-mock",
@@ -542,6 +543,7 @@ group "default" {
     "bscw-mock",
     "btcpay-mock",
     "buddypress-shortcode-mock",
+    "buddypress-signup-mock",
     "budibase-mock",
     "buffalo-20090-mock",
     "buffalo-linkstation-mock",
@@ -1277,6 +1279,7 @@ group "default" {
     "dotproject-3886-mock",
     "dotproject-gantt-lfi-mock",
     "douran-portal-mock",
+    "download-counter-mock",
     "dragonfly-mock",
     "draytek-50994-mock",
     "draytek-8515-mock",
@@ -3955,6 +3958,7 @@ group "default" {
     "praisonai-recipe-mock",
     "praisonai-ts-mcp-mock",
     "prefect-mock",
+    "premmerce-core-lfi-mock",
     "premmerce-wishlist-mock",
     "preprojects-sqli-mock",
     "prestashop-1175-mock",
@@ -4396,6 +4400,7 @@ group "default" {
     "simple-form-mock",
     "simple-invoices-4932-mock",
     "simple-job-script-mock",
+    "simple-payment-lfi-mock",
     "simple-search-mock",
     "simple-webserver-mock",
     "simplechat-mock",
@@ -8016,6 +8021,15 @@ target "anti-web-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "anycomment-lfi-mock" {
+  name       = "anycomment-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/anycomment-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/anycomment-lfi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "anyquery-mock" {
   name       = "anyquery-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -11100,6 +11114,15 @@ target "buddypress-shortcode-mock" {
   context    = "../docker/buddypress-shortcode-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/buddypress-shortcode-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "buddypress-signup-mock" {
+  name       = "buddypress-signup-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/buddypress-signup-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/buddypress-signup-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -17678,6 +17701,15 @@ target "douran-portal-mock" {
   context    = "../docker/douran-portal-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/douran-portal-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "download-counter-mock" {
+  name       = "download-counter-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/download-counter-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/download-counter-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -41623,6 +41655,15 @@ target "prefect-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "premmerce-core-lfi-mock" {
+  name       = "premmerce-core-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/premmerce-core-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/premmerce-core-lfi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "premmerce-wishlist-mock" {
   name       = "premmerce-wishlist-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -45547,6 +45588,15 @@ target "simple-job-script-mock" {
   context    = "../docker/simple-job-script-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/simple-job-script-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "simple-payment-lfi-mock" {
+  name       = "simple-payment-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/simple-payment-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/simple-payment-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
