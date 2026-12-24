@@ -3472,6 +3472,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dahua-web-service-detect-mock
 - dahua/dahua-web-service-detect
 
+## daikin-sgw-mock
+- daikin-security-gateway/CVE-2025-10127
+
 ## dalfox-45088-mock
 - dalfox/CVE-2026-45088
 
@@ -18830,6 +18833,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - podcast-generator/podcast-generator-themes-xss
 
 ## podlove-13001-mock
+- podlove-publisher/CVE-2025-10147
 - podlove-publisher/CVE-2026-13001
 
 ## policyd-weight-detect-mock
@@ -24372,6 +24376,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-flash-album-gallery-mock
 - wordpress-flash-album-gallery/wordpress-flash-album-gallery-news-file-read
 
+## wp-flex-qr-mock
+- wordpress-flex-qr-code-generator/CVE-2025-10041
+
 ## wp-flexolio-thumb-xss-mock
 - wordpress/wp-flexolio-thumb-xss
 
@@ -24693,6 +24700,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-optinfirex-mock
 - wordpress/wordpress-optinfirex-id-xss
+
+## wp-ownid-mock
+- wordpress-ownid-passwordless-login/CVE-2025-10294
 
 ## wp-paypal-converter-mock
 - wordpress/paypal-currency-converter-proxy-file-read
