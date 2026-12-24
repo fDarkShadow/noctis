@@ -1667,6 +1667,7 @@ group "default" {
     "gitlab-detect-mock",
     "gitlab-mock",
     "gitlab-password-reset-mock",
+    "gitlab-swagger-sandbox-mock",
     "gitlab-uninitialized-admin-mock",
     "gitlist-mock",
     "glances-mock",
@@ -4666,6 +4667,7 @@ group "default" {
     "tine-jama-xss-mock",
     "tinkerpop-134067-mock",
     "tinx-cms-mock",
+    "tiny-bootstrap-elements-mock",
     "tiny-http-server-mock",
     "tinybb-mock",
     "tinyice-mock",
@@ -5822,6 +5824,7 @@ group "default" {
     "yeswiki-104457-mock",
     "yeswiki-116207-mock",
     "yeswiki-46348-mock",
+    "yeswiki-46349-mock",
     "yeswiki-52770-mock",
     "yeswiki-mock",
     "yii2-grid-mock",
@@ -20821,6 +20824,15 @@ target "gitlab-password-reset-mock" {
   context    = "../docker/gitlab-password-reset-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/gitlab-password-reset-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "gitlab-swagger-sandbox-mock" {
+  name       = "gitlab-swagger-sandbox-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/gitlab-swagger-sandbox-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/gitlab-swagger-sandbox-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -47613,6 +47625,15 @@ target "tinx-cms-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "tiny-bootstrap-elements-mock" {
+  name       = "tiny-bootstrap-elements-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tiny-bootstrap-elements-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tiny-bootstrap-elements-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "tiny-http-server-mock" {
   name       = "tiny-http-server-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -57992,6 +58013,15 @@ target "yeswiki-46348-mock" {
   context    = "../docker/yeswiki-46348-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/yeswiki-46348-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "yeswiki-46349-mock" {
+  name       = "yeswiki-46349-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/yeswiki-46349-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/yeswiki-46349-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
