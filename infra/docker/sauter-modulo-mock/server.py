@@ -12,7 +12,7 @@ PROPS = {
     44: os.environ.get("BAC_FIRMWARE", "3.2.0"),
 }
 MODE = os.environ.get("BAC_MODE", "")
-PORT = int(os.environ.get("MODBUS_PORT", "47808"))
+PORT = int(os.environ.get("BAC_PORT", "47808"))
 
 
 def reply(req):
