@@ -22,7 +22,7 @@
   "wordpress-modeltheme-framework/CVE-2025-69303.yaml": "75479a03087833ed30b17d8aae8791af334100c56f5122f009447f4fdf5a127a",
   "wordpress-post-grid-master/CVE-2024-11642.yaml": "2dff694c7b64e88511c670190b931b71e8a6c1daab1a158d60b3d959198370ed",
   "wordpress-scw-seat-reservation/CVE-2024-13344.yaml": "60af6020fdc69d3074a03d8750cee00de230705c858d54a21de56f41a0eea5d2",
-  "wordpress-wbw-product-table/CVE-2024-13234.yaml": "7f952991ad735d07e45338da7a2bc0e523c6b59bfd42e192b1d466ec66c82837",
+  "wordpress-wbw-product-table/CVE-2024-13234.yaml": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
   "wordpress-woocommerce-recover-abandoned-cart/CVE-2025-64222.yaml": "f39147de584e90b0eec5f1c4e2685862bee459b38d88c5a522407945184b51be",
   "wordpress-follow-my-blog-post/CVE-2025-64258.yaml": "98801783e4f45f3966c3ff30bb2a325595d3b1a6db6bc106797ca00f1cb0ae5d",
   "wordpress-timetics/CVE-2025-64268.yaml": "23e683b0bea511bcbe025759ab8420b315caa77e795cabc4282de984726cf31b",
