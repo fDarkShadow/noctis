@@ -26155,6 +26155,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-ultimate-auction-pro-mock
 - wordpress-ultimate-auction-pro/CVE-2025-4204
 
+## wordpress-urna-cozystay-patiotime-photography-docket-mock
+- wordpress-cozystay-theme/CVE-2025-67988
+- wordpress-docket-cache/CVE-2025-68506
+- wordpress-patiotime/CVE-2025-67992
+- wordpress-photography-theme/CVE-2025-68510
+- wordpress-urna-theme/CVE-2025-67982
+
 ## wordpress-user-files-mock
 - wordpress-user-files/CVE-2025-23953
 - wordpress-user-files/CVE-2025-23953-upload
