@@ -11592,6 +11592,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-templately/CVE-2023-5454
 - wordpress-the-events-calendar/CVE-2019-15109
 - wordpress-the-events-calendar/CVE-2023-6203
+- wordpress-the-events-calendar/CVE-2025-9807
 - wordpress-thegov-core/CVE-2026-34893
 - wordpress-throws-spam-away/CVE-2026-81763
 - wordpress-ti-woocommerce-wishlist/CVE-2022-0412
@@ -23132,6 +23133,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## vatilon-ipcam-mock
 - vatilon-ip-camera/CVE-2025-63667
+
+## vault-ldap-nullbind-mock
+- vault/CVE-2025-13357
 
 ## vbexperience-sortorder-xss-mock
 - vbulletin/vbexperience-sortorder-xss
