@@ -3430,6 +3430,7 @@ group "default" {
     "orbit-mcp-mock",
     "orbit-voice-mock",
     "ordasoft-cck-upload-mock",
+    "order-tip-woo-mock",
     "order-up-mock",
     "orientdb-default-creds-mock",
     "orion-4493-mock",
@@ -36622,6 +36623,15 @@ target "ordasoft-cck-upload-mock" {
   context    = "../docker/ordasoft-cck-upload-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ordasoft-cck-upload-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "order-tip-woo-mock" {
+  name       = "order-tip-woo-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/order-tip-woo-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/order-tip-woo-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
