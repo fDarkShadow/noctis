@@ -145,6 +145,7 @@ group "default" {
     "alerta-mock",
     "alfresco-transform-mock",
     "alienform-mock",
+    "alienor-mock",
     "alienvault-ossim-5967-mock",
     "alienvault-ossim-7955-mock",
     "alienvault-ossim-fqdn-mock",
@@ -273,6 +274,7 @@ group "default" {
     "asp-cms-mdb-mock",
     "asp-dev-xm-forum-1008-mock",
     "asp-inline-calendar-mock",
+    "aspcms-commentlist-mock",
     "aspen-mock",
     "aspjar-guestbook-mock",
     "aspnet-trace-axd-mock",
@@ -1117,6 +1119,7 @@ group "default" {
     "dns-server-detect-mock",
     "dns-version-bind-mock",
     "doc-browsable-mock",
+    "docebo-lesson-mock",
     "docebo-mock",
     "docker-api-mock",
     "dockwatch-mock",
@@ -3823,6 +3826,7 @@ group "default" {
     "reportico-52608-mock",
     "request-a-quote-14249-mock",
     "request-tracker-mock",
+    "require-node-mock",
     "reservo-5705-mock",
     "reservo-detect-mock",
     "resin-0281-mock",
@@ -4439,6 +4443,7 @@ group "default" {
     "thingino-mock",
     "thinglinks-mock",
     "thinkphp-20062-mock",
+    "thinkphp-25782-mock",
     "thirtybees-mock",
     "thomson-cablehome-snmp-mock",
     "thomson-twg-mock",
@@ -6915,6 +6920,15 @@ target "alienform-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "alienor-mock" {
+  name       = "alienor-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/alienor-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/alienor-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "alienvault-ossim-5967-mock" {
   name       = "alienvault-ossim-5967-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -8053,6 +8067,15 @@ target "asp-inline-calendar-mock" {
   context    = "../docker/asp-inline-calendar-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/asp-inline-calendar-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "aspcms-commentlist-mock" {
+  name       = "aspcms-commentlist-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/aspcms-commentlist-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/aspcms-commentlist-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -15605,6 +15628,15 @@ target "doc-browsable-mock" {
   context    = "../docker/doc-browsable-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/doc-browsable-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "docebo-lesson-mock" {
+  name       = "docebo-lesson-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/docebo-lesson-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/docebo-lesson-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -39784,6 +39816,15 @@ target "request-tracker-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "require-node-mock" {
+  name       = "require-node-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/require-node-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/require-node-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "reservo-5705-mock" {
   name       = "reservo-5705-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -45277,6 +45318,15 @@ target "thinkphp-20062-mock" {
   context    = "../docker/thinkphp-20062-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/thinkphp-20062-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "thinkphp-25782-mock" {
+  name       = "thinkphp-25782-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/thinkphp-25782-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/thinkphp-25782-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

@@ -452,6 +452,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## alienform-mock
 - alienform/CVE-2002-0934
 
+## alienor-mock
+- alienor-web-libre/CVE-2018-25175
+
 ## alienvault-ossim-5967-mock
 - alienvault-ossim/CVE-2013-5967
 
@@ -864,6 +867,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## asp-inline-calendar-mock
 - asp-inline-calendar/CVE-2005-1481
+
+## aspcms-commentlist-mock
+- aspcms/CVE-2019-25765
 
 ## aspen-mock
 - aspen/CVE-2013-2619
@@ -4056,6 +4062,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## doc-browsable-mock
 - general/CVE-1999-0678
+
+## docebo-lesson-mock
+- docebo/CVE-2018-25170
 
 ## docebo-mock
 - docebo/CVE-2006-2576
@@ -19370,6 +19379,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - request-tracker/CVE-2011-1690
 - request-tracker/rt-pre-3-8-9
 
+## require-node-mock
+- require-node/CVE-2019-25787
+
 ## reservo-5705-mock
 - reservo/CVE-2018-5705
 
@@ -21376,6 +21388,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## thinkphp-20062-mock
 - thinkphp/CVE-2018-20062
+
+## thinkphp-25782-mock
+- thinkphp/CVE-2019-25782
 
 ## thirtybees-mock
 - thirtybees/CVE-2026-109394
