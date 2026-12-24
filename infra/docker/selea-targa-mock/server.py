@@ -4,7 +4,7 @@
 vuln       get_file.php archives any file named in files_list.
 patched    get_file.php requires a login (403).
 catchall   every request gets a passwd-looking body (honeypot: must stay clean).
-filevector only GET /common/get_file.php?file= reads files.
+filevector only /common/get_file.php?file= reads files.
 otherpath  same flaw shape on a non-Selea server (must stay clean).
 """
 import os
@@ -43,11 +43,6 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if MODE == "catchall":
             return self._send(200, self.PASSWD, "application/octet-stream")
-        url = urlsplit(self.path)
-        if MODE in ("filevector", "vuln") and url.path == "/common/get_file.php":
-            if parse_qs(url.query).get("file", [""])[0].endswith("/etc/passwd"):
-                return self._send(200, self.PASSWD, "application/octet-stream")
-            return self._send(404, "Not found")
         title = "Login" if MODE == "otherpath" else "Selea Targa"
         self._send(200, "<html><head><title>%s</title></head></html>" % title)
 
@@ -55,6 +50,11 @@ class Handler(BaseHTTPRequestHandler):
         form = parse_qs(self._body())
         if MODE == "catchall":
             return self._send(200, self.PASSWD, "application/octet-stream")
+        url = urlsplit(self.path)
+        if MODE in ("filevector", "vuln") and url.path == "/common/get_file.php" and url.query:
+            if parse_qs(url.query).get("file", [""])[0].endswith("/etc/passwd"):
+                return self._send(200, self.PASSWD, "application/octet-stream")
+            return self._send(404, "Not found")
         if self.path not in ("/cgi-bin/get_file.php", "/common/get_file.php"):
             return self._send(404, "Not found")
         if MODE == "filevector":
