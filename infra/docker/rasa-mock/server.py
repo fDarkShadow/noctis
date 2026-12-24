@@ -2,6 +2,7 @@
 """Rasa HTTP API mock: replies copied from a real rasa/rasa:3.6.20 started with --enable-api.
 
 RASA_MODE    vuln (3.6.20) or patched (3.6.21)
+RASA_VERSION overrides the announced version (Rasa Pro numbering)
 RASA_STATUS  open (no model loaded, 409), loaded (200), auth (401)
 RASA_OTHER   "1": another product with a /version route and no Rasa field
 """
@@ -11,7 +12,7 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 
 from mocklib import serve
 
-VERSION = "3.6.20" if os.environ.get("RASA_MODE", "patched") == "vuln" else "3.6.21"
+VERSION = os.environ.get("RASA_VERSION") or ("3.6.20" if os.environ.get("RASA_MODE", "patched") == "vuln" else "3.6.21")
 STATUS = os.environ.get("RASA_STATUS", "open")
 OTHER = os.environ.get("RASA_OTHER", "") == "1"
 
