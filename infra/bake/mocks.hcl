@@ -5605,6 +5605,7 @@ group "default" {
     "wordpress-my-auctions-12850-mock",
     "wordpress-newsletter-subscription-xss-mock",
     "wordpress-newsletters-consent-mock",
+    "wordpress-newsletters-themebyname-mock",
     "wordpress-ngg-52832-mock",
     "wordpress-nmedia-uploader-53132-mock",
     "wordpress-nospampti-mock",
@@ -56376,6 +56377,15 @@ target "wordpress-newsletters-consent-mock" {
   context    = "../docker/wordpress-newsletters-consent-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-newsletters-consent-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-newsletters-themebyname-mock" {
+  name       = "wordpress-newsletters-themebyname-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-newsletters-themebyname-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-newsletters-themebyname-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
