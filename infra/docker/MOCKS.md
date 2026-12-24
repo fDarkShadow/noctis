@@ -7921,6 +7921,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-ebook-store/CVE-2025-7437
 - wordpress-echo-rss/CVE-2025-4391
 - wordpress-education-theme/CVE-2026-66483
+- wordpress-electio-core/CVE-2025-69306
 - wordpress-elementra-theme/CVE-2026-39529
 - wordpress-emallshop-theme/CVE-2026-39443
 - wordpress-energia-theme/CVE-2025-50002
@@ -7960,6 +7961,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-marcell/CVE-2026-62001
 - wordpress-masteriyo/CVE-2025-53209
 - wordpress-medcity-theme/CVE-2025-58963
+- wordpress-medinik-core/CVE-2025-69307
 - wordpress-meta-box-aio/CVE-2026-39761
 - wordpress-miniorange-otp-verification/CVE-2026-85984
 - wordpress-miraculouscore/CVE-2025-49388
@@ -7969,6 +7971,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-motorix-theme/CVE-2026-62004
 - wordpress-motors-theme/CVE-2025-4322
 - wordpress-muzicon-theme/CVE-2026-62005
+- wordpress-nestbyte-core/CVE-2025-69308
 - wordpress-newsmatic-theme/CVE-2026-110184
 - wordpress-nextend-social-login-pro/CVE-2025-1061
 - wordpress-nifty-theme/CVE-2026-27429
@@ -7997,6 +8000,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-rsvpmaker/CVE-2025-31552
 - wordpress-s2member/CVE-2025-58998
 - wordpress-s2member/CVE-2025-62023
+- wordpress-saasplate-core/CVE-2025-69309
 - wordpress-scape-theme/CVE-2025-60213
 - wordpress-seafood-company-theme/CVE-2025-69122
 - wordpress-seil-theme/CVE-2025-53242
@@ -8036,6 +8040,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-woocommerce-delivery-notes/CVE-2025-13773
 - wordpress-woocommerce-live-preview/CVE-2026-87751
 - wordpress-woocommerce-refund-and-exchange/CVE-2025-6222
+- wordpress-woodly-core/CVE-2025-69310
 - wordpress-woodmart/CVE-2025-6744
 - wordpress-workreap-theme/CVE-2025-4973
 - wordpress-wp-cardealer/CVE-2025-13764
@@ -26417,6 +26422,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-mystyle-custom-product-designer/CVE-2025-48281
 - wordpress-spreadsheet-price-changer/CVE-2025-48122
 - wordpress-wp-job-portal/CVE-2025-48274
+
+## wp-lot2257-mock
+- wordpress-automotive-listings/CVE-2025-67928
+- wordpress-cleverreach-wp/CVE-2025-68034
+- wordpress-learts-addons/CVE-2025-59557
+- wordpress-tplayer/CVE-2025-60062
+- wordpress-woo-mailerlite/CVE-2025-67945
 
 ## wp-lot226-mock
 - wordpress-acf-extended/CVE-2026-110305
