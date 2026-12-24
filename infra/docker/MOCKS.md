@@ -13855,6 +13855,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## joomla-zimbcomment-mock
 - joomla/CVE-2010-1602
 
+## joomsky-wp-mock
+- wordpress-js-jobs/CVE-2025-32626
+- wordpress-js-jobs/CVE-2025-32627
+- wordpress-js-support-ticket/CVE-2025-30878
+- wordpress-js-support-ticket/CVE-2025-30886
+- wordpress-js-support-ticket/CVE-2025-30901
+
 ## joomsport-6929-mock
 - joomsport/CVE-2026-6929
 

@@ -2368,6 +2368,7 @@ group "default" {
     "joomla-youtube-gallery-search-mock",
     "joomla-yvhotels-sqli-mock",
     "joomla-zimbcomment-mock",
+    "joomsky-wp-mock",
     "joomsport-6929-mock",
     "joostina-search-xss-mock",
     "jotty-mock",
@@ -27311,6 +27312,15 @@ target "joomla-zimbcomment-mock" {
   context    = "../docker/joomla-zimbcomment-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/joomla-zimbcomment-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "joomsky-wp-mock" {
+  name       = "joomsky-wp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomsky-wp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomsky-wp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
