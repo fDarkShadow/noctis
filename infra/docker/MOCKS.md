@@ -7536,6 +7536,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-capella-theme/CVE-2025-15689
 - wordpress-copypress-theme/CVE-2025-69118
 - wordpress-corbesier-theme/CVE-2025-69119
+- wordpress-crawlomatic/CVE-2025-4389
 - wordpress-creative-mail/CVE-2026-3985
 - wordpress-deliciosa-theme/CVE-2025-69121
 - wordpress-divi-ajax-filter/CVE-2026-11613
@@ -7544,6 +7545,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-dom-theme/CVE-2025-69146
 - wordpress-drag-and-drop-elementor/CVE-2026-124218
 - wordpress-drone-media-theme/CVE-2026-66482
+- wordpress-echo-rss/CVE-2025-4391
 - wordpress-education-theme/CVE-2026-66483
 - wordpress-elementra-theme/CVE-2026-39529
 - wordpress-emallshop-theme/CVE-2026-39443
@@ -7570,6 +7572,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-mission-theme/CVE-2025-69143
 - wordpress-mission-theme/CVE-2026-62003
 - wordpress-motorix-theme/CVE-2026-62004
+- wordpress-motors-theme/CVE-2025-4322
 - wordpress-muzicon-theme/CVE-2026-62005
 - wordpress-newsmatic-theme/CVE-2026-110184
 - wordpress-nextend-social-login-pro/CVE-2025-1061
@@ -7590,6 +7593,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-seafood-company-theme/CVE-2025-69122
 - wordpress-shiftcv-theme/CVE-2026-66564
 - wordpress-simple-form/CVE-2026-118235
+- wordpress-simple-user-registration/CVE-2025-4334
 - wordpress-spreadsheet-price-changer/CVE-2025-10656
 - wordpress-stifli-backup-tools/CVE-2026-97240
 - wordpress-taskbot/CVE-2026-39753
