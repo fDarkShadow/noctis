@@ -3555,6 +3555,7 @@ group "default" {
     "pagespeed-admin-mock",
     "paicoding-mock",
     "paid-memberships-pro-mock",
+    "paiddl-infility-teconce-mock",
     "paisa-mock",
     "palmr-mock",
     "paltalk-admin-bot-mock",
@@ -5446,6 +5447,7 @@ group "default" {
     "wordpress-ebook-download-mock",
     "wordpress-ebook-store-upload-mock",
     "wordpress-ecab-taxi-mock",
+    "wordpress-event-ticket-scanner-mock",
     "wordpress-event-tickets-2026-mock",
     "wordpress-eventin-3419-mock",
     "wordpress-events-manager-12987-mock",
@@ -5513,6 +5515,7 @@ group "default" {
     "wordpress-lot2222-mock",
     "wordpress-lot2230-mock",
     "wordpress-lot2241-mock",
+    "wordpress-lot2280-theme-mock",
     "wordpress-lot229-2026-mock",
     "wordpress-lot342-2026-mock",
     "wordpress-lot368-mock",
@@ -5627,6 +5630,7 @@ group "default" {
     "wordpress-themes-poi-500-mock",
     "wordpress-themes-poi-504-mock",
     "wordpress-themes-poi-531-mock",
+    "wordpress-themes-vehicle-wizshop-lfi-mock",
     "wordpress-themes-xss-mock",
     "wordpress-thumbpress-mock",
     "wordpress-ti-staggs-printcart-upload-mock",
@@ -5804,6 +5808,7 @@ group "default" {
     "wp-lot2251-mock",
     "wp-lot2257-mock",
     "wp-lot226-mock",
+    "wp-lot2279-mock",
     "wp-lot239-2026-mock",
     "wp-lot248-mock",
     "wp-lot250-mock",
@@ -37938,6 +37943,15 @@ target "paid-memberships-pro-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "paiddl-infility-teconce-mock" {
+  name       = "paiddl-infility-teconce-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/paiddl-infility-teconce-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/paiddl-infility-teconce-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "paisa-mock" {
   name       = "paisa-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -54850,6 +54864,15 @@ target "wordpress-ecab-taxi-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-event-ticket-scanner-mock" {
+  name       = "wordpress-event-ticket-scanner-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-event-ticket-scanner-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-event-ticket-scanner-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-event-tickets-2026-mock" {
   name       = "wordpress-event-tickets-2026-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -55450,6 +55473,15 @@ target "wordpress-lot2241-mock" {
   context    = "../docker/wordpress-lot2241-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-lot2241-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-lot2280-theme-mock" {
+  name       = "wordpress-lot2280-theme-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-lot2280-theme-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-lot2280-theme-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -56476,6 +56508,15 @@ target "wordpress-themes-poi-531-mock" {
   context    = "../docker/wordpress-themes-poi-531-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-themes-poi-531-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-themes-vehicle-wizshop-lfi-mock" {
+  name       = "wordpress-themes-vehicle-wizshop-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-themes-vehicle-wizshop-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-themes-vehicle-wizshop-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -58069,6 +58110,15 @@ target "wp-lot226-mock" {
   context    = "../docker/wp-lot226-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-lot226-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-lot2279-mock" {
+  name       = "wp-lot2279-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-lot2279-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-lot2279-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
