@@ -6,7 +6,8 @@ WALLOS_MODE: vuln (db/wallos.db is served), patched (db/ is forbidden), catchall
 For CVE-2026-54600 (import.php on a fresh install): vuln answers "Invalid request method", patched "Invalid setup token",
 configured "Denied", catchall_import gives the vulnerable answer on any endpoints/db/*.php.
 For CVE-2024-55372 (ZIP upload to import.php): vuln extracts it to .tmp/restore/ and runs the uploaded page,
-cleanup (2.39.0) deletes the extracted files, leftover already has .tmp/restore/wallos.db.
+cleanup (2.39.0, named on the page) deletes the extracted files,
+cleanup_nover does the same without naming a version, leftover already has .tmp/restore/wallos.db.
 WALLOS_DIR (default "") is the directory the application is served under.
 """
 import os
@@ -42,7 +43,8 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(200, "<html><head><title>%s</title></head><body></body></html>" % title)
         if u.path == DIR + "/registration.php":
             title = "Other" if MODE == "nobanner" else "Wallos - Subscription Tracker"
-            return self._send(200, "<html><head>\n    <title>%s</title></head><body></body></html>" % title)
+            return self._send(200, "<html><head>\n    <title>%s</title>%s</head><body></body></html>" % (
+                title, '<script src="scripts/registration.js?v2.39.0"></script>' if MODE == "cleanup" else ""))
         if u.path.startswith(DIR + "/.tmp/restore/"):
             name = u.path[len(DIR + "/.tmp/restore/"):]
             if MODE == "leftover" and name == "wallos.db":
@@ -53,7 +55,7 @@ class Handler(BaseHTTPRequestHandler):
         if u.path.startswith(DIR + "/endpoints/db/"):
             messages = {"vuln": "Invalid request method", "nobanner": "Invalid request method",
                         "patched": "Invalid setup token", "configured": "Denied", "catchall_import": "Invalid request method",
-                        "cleanup": "Invalid request method", "leftover": "Invalid request method"}
+                        "cleanup": "Invalid request method", "cleanup_nover": "Invalid request method", "leftover": "Invalid request method"}
             if MODE in messages and (u.path == DIR + "/endpoints/db/import.php" or MODE == "catchall_import"):
                 return self._send(200, '{"success":false,"message":"%s"}' % messages[MODE], "application/json")
         if u.path.startswith(DIR + "/db/") and u.path.endswith(".db"):
@@ -64,13 +66,13 @@ class Handler(BaseHTTPRequestHandler):
         self._send(404, "Not found")
 
     def do_POST(self):
-        if urlsplit(self.path).path != DIR + "/endpoints/db/import.php" or MODE not in ("vuln", "cleanup", "leftover"):
+        if urlsplit(self.path).path != DIR + "/endpoints/db/import.php" or MODE not in ("vuln", "cleanup", "cleanup_nover", "leftover"):
             return self.do_GET()
         data = self.rfile.read(int(self.headers.get("Content-Length") or 0))
         start, end = data.find(b"PK\x03\x04"), data.rfind(b"\r\n--")
         try:
             archive = zipfile.ZipFile(io.BytesIO(data[start:end]))
-            if MODE != "cleanup":
+            if not MODE.startswith("cleanup"):
                 for name in archive.namelist():
                     if b"1337*7331" in archive.read(name):
                         UPLOADED.add(name)
