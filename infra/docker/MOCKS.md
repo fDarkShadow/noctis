@@ -23236,6 +23236,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-39519-mock
 - wordpress-geekybot/CVE-2026-39519
 
+## wordpress-404srm-20071-mock
+- wordpress-404-redirection-manager/CVE-2016-20071
+
 ## wordpress-40798-mock
 - wordpress-wpforo/CVE-2026-40798
 
@@ -23286,6 +23289,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-8801-mock
 - wordpress/CVE-2014-8801
 
+## wordpress-abc-20084-mock
+- wordpress-appointment-booking-calendar/CVE-2016-20084
+
 ## wordpress-abtest-mock
 - wordpress-abtest/wordpress-abtest-lfi
 
@@ -23320,6 +23326,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-amelia-116751-mock
 - wordpress-amelia/CVE-2026-116751
 
+## wordpress-amq-20073-mock
+- wordpress-answer-my-question/CVE-2016-20073
+
 ## wordpress-annonces-mock
 - wordpress-annonces/wordpress-annonces-uploadphoto-lfi
 
@@ -23331,6 +23340,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-avada-2340-mock
 - wordpress/CVE-2024-2340
+
+## wordpress-bbs-20072-mock
+- wordpress-bbs-e-franchise/CVE-2016-20072
+
+## wordpress-bccf-20068-mock
+- wordpress-booking-calendar-contact-form/CVE-2016-20068
 
 ## wordpress-blog-floating-button-mock
 - wordpress-blog-floating-button/CVE-2026-131841
