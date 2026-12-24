@@ -14741,6 +14741,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## metis-wic-mock
 - metis-wic/CVE-2026-2250
 
+## metro-mock
+- react-native-metro/CVE-2025-11953
+
 ## metz-ewio2-mock
 - metz-ewio2/CVE-2026-113473
 
@@ -24942,6 +24945,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-simple-popup-images-xss-mock
 - wordpress-simple-popup-images/simple-popup-images-popup-xss
+
+## wp-simple-user-capabilities-mock
+- wordpress-simple-user-capabilities/CVE-2025-12158
 
 ## wp-slider-revolution-mock
 - wordpress/wp-slider-revolution-file-download
