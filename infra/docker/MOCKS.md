@@ -22630,6 +22630,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-altair-theme/CVE-2025-32928
 - wordpress-grandconference-theme/CVE-2025-39354
 - wordpress-grandrestaurant-theme/CVE-2025-39348
+- wordpress-grandrestaurant-theme/CVE-2025-39352
 - wordpress-grandtour-theme/CVE-2025-39485
 - wordpress-photography-theme/CVE-2025-47579
 
@@ -24748,6 +24749,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-ad-manager-wd-mock
 - wordpress-ad-manager-wd/CVE-2019-25727
 
+## wordpress-add-product-frontend-mock
+- wordpress-add-product-frontend/CVE-2025-32593
+
 ## wordpress-ads-pro-mock
 - wordpress-ads-pro/CVE-2025-4380
 - wordpress-ads-pro/CVE-2025-4381
@@ -25115,6 +25119,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-jobhunt/CVE-2024-11284
 - wordpress-jobhunt/CVE-2024-11285
 - wordpress-jobhunt/CVE-2024-11286
+
+## wordpress-jobhunt-notifications-mock
+- wordpress-jobhunt-notifications/CVE-2025-39536
 
 ## wordpress-jsmultihotel-mock
 - wordpress/js-multihotel-delete-img-xss
@@ -25823,8 +25830,14 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-wpguppy-mock
 - wordpress-wpguppy/CVE-2026-107654
 
+## wordpress-wpguppy-typing-mock
+- wordpress-wpguppy/CVE-2025-49910
+
 ## wordpress-wpgym-mock
 - wordpress-wpgym/CVE-2025-7442
+
+## wordpress-wproject-theme-mock
+- wordpress-wproject-theme/CVE-2025-39350
 
 ## wordpress-wpss-mock
 - wordpress/CVE-2014-8363
