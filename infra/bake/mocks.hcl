@@ -484,6 +484,7 @@ group "default" {
     "blackboard-newsboard-mock",
     "blackcat-cms-cattranslate-msg-xss-mock",
     "blackjumbodog-ftp-mock",
+    "blackmagic-web-presenter-mock",
     "blackstratus-logstorm-detect-mock",
     "blackstratus-logstorm-mock",
     "blindblog-mock",
@@ -4134,6 +4135,7 @@ group "default" {
     "readymade-unilevel-mock",
     "realestate7-mock",
     "realty-web-base-mock",
+    "rebuild-mock",
     "redatam-detect-mock",
     "redatam-rpwebutilities-traversal-mock",
     "redaxo-history-mock",
@@ -4291,6 +4293,7 @@ group "default" {
     "sap-solman-6207-mock",
     "sap-webgui-detect-mock",
     "sapid-get-tree-root-path-lfi-mock",
+    "sapido-config-mock",
     "saprouter-7093-mock",
     "sar2html-mock",
     "sato-printer-http-detect-mock",
@@ -4833,6 +4836,7 @@ group "default" {
     "thomson-cablehome-snmp-mock",
     "thomson-twg-mock",
     "threecx-phone-system-mock",
+    "thrivex-mock",
     "thttpd-2628-mock",
     "thttpd-4490-mock",
     "thttpd-mock",
@@ -10630,6 +10634,15 @@ target "blackjumbodog-ftp-mock" {
   context    = "../docker/blackjumbodog-ftp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/blackjumbodog-ftp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "blackmagic-web-presenter-mock" {
+  name       = "blackmagic-web-presenter-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/blackmagic-web-presenter-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/blackmagic-web-presenter-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -43270,6 +43283,15 @@ target "realty-web-base-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "rebuild-mock" {
+  name       = "rebuild-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/rebuild-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/rebuild-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "redatam-detect-mock" {
   name       = "redatam-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -44663,6 +44685,15 @@ target "sapid-get-tree-root-path-lfi-mock" {
   context    = "../docker/sapid-get-tree-root-path-lfi-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sapid-get-tree-root-path-lfi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sapido-config-mock" {
+  name       = "sapido-config-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sapido-config-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sapido-config-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -49505,6 +49536,15 @@ target "threecx-phone-system-mock" {
   context    = "../docker/threecx-phone-system-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/threecx-phone-system-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "thrivex-mock" {
+  name       = "thrivex-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/thrivex-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/thrivex-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
