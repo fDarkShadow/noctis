@@ -25166,6 +25166,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-gf-hubspot/CVE-2025-60178
 - wordpress-gf-salesforce-crmperks/CVE-2025-60180
 
+## wordpress-lot2230-mock
+- wordpress-mobile-phone-login/CVE-2025-69052
+- wordpress-musicplace-theme/CVE-2025-69079
+- wordpress-photome-theme/CVE-2025-69301
+- wordpress-prestige-theme/CVE-2025-69329
+- wordpress-workreap-theme/CVE-2025-69101
+
 ## wordpress-lot229-2026-mock
 - wordpress-buddypress-xprofile-image-field/CVE-2026-120518
 - wordpress-easy-digital-downloads/CVE-2026-120538
@@ -26205,11 +26212,24 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-saoshyant-slider/CVE-2025-27286
 - wordpress-ssquiz/CVE-2025-27287
 
+## wp-lot2229-mock
+- mobile-builder/CVE-2025-68860
+- wordpress-ippsum-theme/CVE-2025-68541
+- wordpress-lazytasks/CVE-2025-68869
+- wordpress-nestin-theme/CVE-2025-67996
+- wordpress-travelicious-theme/CVE-2025-67997
+
 ## wp-lot2231-mock
 - wordpress-extremestore-theme/CVE-2025-69404
 - wordpress-kindlycare-theme/CVE-2025-69371
 - wordpress-sevenhills-theme/CVE-2025-69372
 - wordpress-themesflat-elementor/CVE-2025-69382
+
+## wp-lot2234-mock
+- wordpress-gg-bought-together/CVE-2025-23967
+- wordpress-local-seo/CVE-2025-23931
+- wordpress-ltl-freight-quotes-wwe/CVE-2025-24664
+- wordpress-nova-poshta/CVE-2025-24612
 
 ## wp-lot2248-mock
 - quentn-wp/CVE-2025-39595
@@ -27311,6 +27331,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wp-nikstore-core/CVE-2026-73388
 - wp-total-donations/CVE-2026-73390
 - wp-total-donations/CVE-2026-73391
+
+## zoo-project-mock
+- zoo-project/CVE-2025-25284
 
 ## zookeeper-mock
 - general/zookeeper-4lw-exposed
