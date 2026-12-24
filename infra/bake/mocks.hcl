@@ -186,6 +186,7 @@ group "default" {
     "analogx-simpleserver-mock",
     "ancora-lfi-themes-mock",
     "ancora-lot2320-theme-mock",
+    "ancora-rareradio-to-fabrica-lfi-mock",
     "andromeda-xss-mock",
     "anima-gallery-mock",
     "annuaire-0899-mock",
@@ -7891,6 +7892,15 @@ target "ancora-lot2320-theme-mock" {
   context    = "../docker/ancora-lot2320-theme-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ancora-lot2320-theme-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ancora-rareradio-to-fabrica-lfi-mock" {
+  name       = "ancora-rareradio-to-fabrica-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ancora-rareradio-to-fabrica-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ancora-rareradio-to-fabrica-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
