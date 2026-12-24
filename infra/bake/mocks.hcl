@@ -1478,6 +1478,7 @@ group "default" {
     "floci-mock",
     "flowise-lot638-mock",
     "flussonic-traversal-lfi-mock",
+    "flynax-flr-mock",
     "fog-server-sqli-mock",
     "fonality-trixbox-mock",
     "foosun-dotnetcms-mock",
@@ -18976,6 +18977,15 @@ target "flussonic-traversal-lfi-mock" {
   context    = "../docker/flussonic-traversal-lfi-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/flussonic-traversal-lfi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "flynax-flr-mock" {
+  name       = "flynax-flr-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/flynax-flr-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/flynax-flr-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
