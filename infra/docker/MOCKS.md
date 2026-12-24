@@ -24940,9 +24940,6 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-bit-form-mock
 - wordpress-bit-form/CVE-2025-6679
 
-## wordpress-blog-designer-pack-31082-mock
-- wordpress-blog-designer-pack/CVE-2025-31082
-
 ## wordpress-blog-floating-button-mock
 - wordpress-blog-floating-button/CVE-2026-131841
 
@@ -26133,6 +26130,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-bib2html-3870-mock
 - wordpress/CVE-2014-3870
+
+## wp-blog-designer-pack-31082-mock
+- wordpress-blog-designer-pack/CVE-2025-31082
 
 ## wp-bradesco-5916-mock
 - wordpress/CVE-2013-5916
