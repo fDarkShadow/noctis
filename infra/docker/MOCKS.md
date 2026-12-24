@@ -1226,6 +1226,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - bacula-web/CVE-2014-8295
 - bacula-web/CVE-2017-15367
 
+## baggage-freight-mock
+- baggage-freight/CVE-2018-25436
+
 ## balero-cms-mock
 - balero-cms/balero-cms-admin-counter-cookie-xss
 
@@ -2313,6 +2316,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## cherokee-40831-mock
 - cherokee/cherokee-backslash-traversal
+
+## cherryframework-mock
+- cherry-framework/CVE-2018-25437
 
 ## chillycms-mock
 - chillycms/chillycms-media-upload
@@ -5837,6 +5843,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## greymatter-2816-mock
 - greymatter/CVE-2005-2816
+
+## groupoffice-mock
+- group-office/CVE-2018-25438
 
 ## groupwise-admin-console-detect-mock
 - novell-groupwise/groupwise-admin-console-detect
@@ -14609,6 +14618,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## metinfo-mock
 - metinfo/CVE-2026-29014
 
+## metinfo-thumb-mock
+- metinfo/CVE-2018-25439
+
 ## metis-wic-mock
 - metis-wic/CVE-2026-2250
 
@@ -21969,6 +21981,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## uebimiau-session-listing-mock
 - uebimiau/uebimiau-session-directory-listing
+
+## ueditor-mock
+- ueditor/CVE-2018-25443
 
 ## uhttp-traversal-mock
 - uhttp/uhttp-directory-traversal
