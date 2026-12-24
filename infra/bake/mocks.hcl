@@ -1761,6 +1761,7 @@ group "default" {
     "geovision-login-mock",
     "geovision-psia-4176-mock",
     "gestioip-mock",
+    "getshop-locatoraid-monetag-mock",
     "getsimple-53952-mock",
     "getsimple-6621-mock",
     "getsimple-user-xml-mock",
@@ -22135,6 +22136,15 @@ target "gestioip-mock" {
   context    = "../docker/gestioip-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/gestioip-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "getshop-locatoraid-monetag-mock" {
+  name       = "getshop-locatoraid-monetag-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/getshop-locatoraid-monetag-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/getshop-locatoraid-monetag-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
