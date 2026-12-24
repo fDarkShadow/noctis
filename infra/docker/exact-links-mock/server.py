@@ -2,7 +2,7 @@
 """Exact Links (URL Shortener Plugin For WordPress) analytics route mock.
 
 EXACT_LINKS_MODE: vuln (analytic_id reaches SQL: SLEEP(n) delays about 8*n s), patched (the value is cast to an integer,
-3.0.8 readme), restonly (vuln, /wp-json not rewritten: only ?rest_route= answers), blocked (vulnerable version but the
+3.0.8 readme, a hypothetical fixed version: none is published), restonly (vuln, /wp-json not rewritten: only ?rest_route= answers), blocked (vulnerable version but the
 REST route answers 403), slow (every analytics reply takes 6 s, patched), absent (plugin not installed).
 """
 import json

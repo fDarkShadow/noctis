@@ -16,7 +16,7 @@
 # control request, so a device that is merely slow is not reported, and the Linksys check is
 # done by the feed itself (HNAP description) instead of a knowledge base entry.
 uid: 3ce50362-fcc8-4f45-98ff-aac077986d97
-name: "Linksys tmUnblock.cgi ttcp_ip command injection"
+name: "Linksys tmUnblock.cgi ttcp_ip command injection (CVE-2025-34037)"
 description: |
   The diagnostics handler tmUnblock.cgi of several Linksys routers (E-series, WRT, WAG and
   WAP/WES/WET610N models) passes the ttcp_ip form field to a shell, which allows remote
@@ -25,7 +25,7 @@ description: |
   This check requires an HNAP description naming Linksys, then posts the form to /tmUnblock.cgi
   with a sleep command in the ttcp_ip field: a sleep of 0 seconds must answer quickly, sleeps of
   3 and 5 seconds must delay the reply accordingly. The injected command only sleeps.
-cves: []
+cves: [CVE-2025-34037]
 severity: critical
 category: rce
 confidence_base: 0.30
@@ -35,6 +35,7 @@ author: noctis
 version: "1.0.0"
 references:
   - "https://www.securityfocus.com/bid/65585"
+  - "https://nvd.nist.gov/vuln/detail/CVE-2025-34037"
   # OpenVAS/Greenbone NASL 2014/gb_linksys_65585.nasl (GPL-2.0-only)
 
 steps:
