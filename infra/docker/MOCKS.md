@@ -24234,6 +24234,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-printcart/CVE-2026-93388
 - wordpress-walletdoc/CVE-2026-103307
 
+## wordpress-lot2089-mock
+- wordpress-cf7-google-sheets/CVE-2025-7697
+- wordpress-cf7-pipedrive/CVE-2025-7696
+- wordpress-simpler-checkout/CVE-2025-7642
+- wordpress-wp-travel-engine/CVE-2025-7526
+- wordpress-wp-travel-engine/CVE-2025-7634
+
 ## wordpress-lot229-2026-mock
 - wordpress-buddypress-xprofile-image-field/CVE-2026-120518
 - wordpress-easy-digital-downloads/CVE-2026-120538
