@@ -28,7 +28,8 @@ class Handler(BaseHTTPRequestHandler):
                 self._send(200, "=== Another Plugin ===\nStable tag: 1.0.0\n")
                 return
             version = os.environ.get("PPOM_VERSION") or ("34.0.10" if MODE.startswith("vuln") else "34.0.11")
-            self._send(200, "=== PPOM - Product Addons & Custom Fields for WooCommerce ===\nContributors: themeisle\nTags: product addons, woocommerce product addons\n"
+            title = os.environ.get("PPOM_TITLE") or "PPOM - Product Addons & Custom Fields for WooCommerce"
+            self._send(200, "=== " + title + " ===\nContributors: themeisle\nTags: product addons, woocommerce product addons\n"
                        "Stable tag: %s\n" % version)
             return
         self._send(404, "Not found")
