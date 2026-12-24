@@ -1,4 +1,8 @@
 {
+  "CVE-2017-20276": {"primary":[],"secondary":[8.2]},
+  "CVE-2017-20278": {"primary":[],"secondary":[8.2]},
+  "CVE-2017-20279": {"primary":[],"secondary":[8.2]},
+  "CVE-2017-20280": {"primary":[],"secondary":[8.2]},
   "CVE-2019-25751": {"primary":[],"secondary":[8.2]},
   "CVE-2019-25752": {"primary":[],"secondary":[8.2]},
   "CVE-2019-25753": {"primary":[],"secondary":[8.2]},
