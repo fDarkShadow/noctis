@@ -8782,6 +8782,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - joomla/CVE-2026-73337
 - joomla/CVE-2026-73372
 - joomla/CVE-2026-73373
+- jsherp/CVE-2025-55368
 - kace/CVE-2025-32977
 - kibana/CVE-2018-17245
 - kibana/CVE-2018-17246
@@ -10856,6 +10857,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-download-monitor/CVE-2022-45354
 - wordpress-download-monitor/CVE-2023-34007
 - wordpress-drag-and-drop-multiple-file-upload-contact-form-7/CVE-2020-12800
+- wordpress-drag-and-drop-multiple-file-upload-contact-form-7/CVE-2025-2328
+- wordpress-drag-and-drop-multiple-file-upload-contact-form-7/CVE-2025-2485
+- wordpress-drag-and-drop-multiple-file-upload-contact-form-7/CVE-2025-3515
 - wordpress-drag-and-drop-multiple-file-upload-contact-form-7/CVE-2026-18781
 - wordpress-drag-and-drop-multiple-file-upload-contact-form-7/CVE-2026-3459
 - wordpress-drag-and-drop-multiple-file-upload-contact-form-7/CVE-2026-49055
@@ -11560,6 +11564,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-updraftplus/CVE-2022-0864
 - wordpress-updraftplus/CVE-2023-32960
 - wordpress-updraftplus/CVE-2023-5982
+- wordpress-usc-e-shop/CVE-2025-27130
 - wordpress-use-any-font/CVE-2021-24977
 - wordpress-user-forms/CVE-2026-115234
 - wordpress-user-registration-pro/CVE-2026-74001
