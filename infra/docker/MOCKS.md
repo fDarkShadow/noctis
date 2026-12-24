@@ -11906,6 +11906,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wpcf7-redirect/CVE-2022-0250
 - wordpress-wpcf7-redirect/CVE-2025-8141
 - wordpress-wpcf7-redirect/CVE-2025-8145
+- wordpress-wpcf7-redirect/CVE-2025-8289
 - wordpress-wpconnect/CVE-2026-135202
 - wordpress-wpdiscuz/CVE-2020-13640
 - wordpress-wpdiscuz/CVE-2020-24186
@@ -20418,6 +20419,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## robots-txt-mock
 - general/robots-txt-exposed
 
+## rocketchat-anonread-mock
+- rocket-chat/CVE-2025-7974
+
 ## rocketchat-loadhistory-mock
 - rocket-chat/CVE-2021-48022
 
@@ -24471,6 +24475,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-alipay-4514-mock
 - wordpress/CVE-2014-4514
+
+## wordpress-alpack-jalw-mock
+- wordpress-alpack/CVE-2025-7664
+- wordpress-jquery-archive-list-widget/CVE-2025-7670
 
 ## wordpress-amelia-116751-mock
 - wordpress-amelia/CVE-2026-116751
