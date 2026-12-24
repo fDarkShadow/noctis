@@ -12251,6 +12251,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ikiwiki-detect-mock
 - ikiwiki/ikiwiki-detect
 
+## ilevia-eve-34184-mock
+- ilevia-eve-x1/CVE-2025-34184
+
 ## ileys-sqli-mock
 - ileys-web-control/view-id-sqli
 
@@ -13428,6 +13431,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## kerberos-tcp-detect-mock
 - general/kerberos-kdc-detect-tcp
+
+## kerio-control-34070-mock
+- kerio-control/CVE-2025-34070
 
 ## kerio-control-detect-mock
 - kerio-control/kerio-control-detect
@@ -22347,6 +22353,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## vanus-111999-mock
 - vanus/CVE-2026-111999
+
+## vasion-print-34205-mock
+- vasion-print/CVE-2025-34205
+- vasion-print/CVE-2025-34215
+- vasion-print/CVE-2025-34216
 
 ## vbexperience-sortorder-xss-mock
 - vbulletin/vbexperience-sortorder-xss
