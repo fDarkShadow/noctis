@@ -1037,6 +1037,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## at-tftp-mock
 - at-tftp/at-tftp-dir-traversal
 
+## atarim-ays-passster-umw-mock
+- wordpress-atarim-visual-collaboration/CVE-2025-60188
+- wordpress-ays-chatgpt-assistant/CVE-2025-62039
+- wordpress-masterstudy-lms-pro/CVE-2025-64213
+- wordpress-passster/CVE-2025-64218
+- wordpress-ultimate-member-widgets-for-elementor/CVE-2025-66116
+
 ## atcom-pbx-auth-bypass-mock
 - atcom-pbx/atcom-pbx-auth-bypass
 

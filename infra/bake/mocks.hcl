@@ -319,6 +319,7 @@ group "default" {
     "asustor-adm-auth-bypass-mock",
     "asustor-mock",
     "at-tftp-mock",
+    "atarim-ays-passster-umw-mock",
     "atcom-pbx-auth-bypass-mock",
     "athena-web-registration-mock",
     "atlassian-crowd-11580-mock",
@@ -9177,6 +9178,15 @@ target "at-tftp-mock" {
   context    = "../docker/at-tftp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/at-tftp-mock:${variant}"]
+}
+
+target "atarim-ays-passster-umw-mock" {
+  name       = "atarim-ays-passster-umw-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/atarim-ays-passster-umw-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/atarim-ays-passster-umw-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "atcom-pbx-auth-bypass-mock" {
