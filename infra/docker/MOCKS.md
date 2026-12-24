@@ -6199,6 +6199,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-gamipress/CVE-2026-135624
 - wordpress-wp-user-avatar/CVE-2026-131840
 
+## gamipress-geodirectory-purolator-mock
+- wordpress-gamipress/CVE-2024-13495
+- wordpress-gamipress/CVE-2024-13496
+- wordpress-gamipress/CVE-2024-13499
+- wordpress-geodirectory/CVE-2024-13507
+- wordpress-small-package-quotes-purolator/CVE-2024-13532
+
 ## ganglia-0275-mock
 - ganglia/CVE-2013-0275
 

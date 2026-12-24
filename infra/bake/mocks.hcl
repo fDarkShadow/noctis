@@ -1727,6 +1727,7 @@ group "default" {
     "gallery-mock",
     "gallo-mock",
     "gamipress-chatery-papercut-2026-mock",
+    "gamipress-geodirectory-purolator-mock",
     "ganglia-0275-mock",
     "ganglia-3448-mock",
     "ganglia-6395-mock",
@@ -21847,6 +21848,15 @@ target "gamipress-chatery-papercut-2026-mock" {
   context    = "../docker/gamipress-chatery-papercut-2026-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/gamipress-chatery-papercut-2026-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "gamipress-geodirectory-purolator-mock" {
+  name       = "gamipress-geodirectory-purolator-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/gamipress-geodirectory-purolator-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/gamipress-geodirectory-purolator-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
