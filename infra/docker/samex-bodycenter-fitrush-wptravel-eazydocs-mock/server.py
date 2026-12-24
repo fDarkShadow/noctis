@@ -48,7 +48,7 @@ class Handler(BaseHTTPRequestHandler):
         if VARIANT == "other":
             return self._send(200, "<html><body>Welcome</body></html>")
         if PRODUCT == "wptravel":
-            if url.path == "/":
+            if url.path == "/" and VARIANT != "nowidget":
                 return self._send(200, '<html><link href="/wp-content/plugins/wp-travel/app/build/a.css">'
                                        f'<script>var _wp_travel = {{"_nonce":"{NONCE}","ajax_url":"x"}};</script></html>')
             if url.path == "/wp-content/plugins/wp-travel/readme.txt" and VARIANT != "noreadme":
@@ -64,7 +64,9 @@ class Handler(BaseHTTPRequestHandler):
                     body = '{"result":"Authentication error"}'
                 return self._send(200, body, "application/json")
         if PRODUCT == "eazydocs":
-            if url.path == "/wp-content/plugins/eazydocs/readme.txt":
+            if url.path == "/":
+                return self._send(200, '<html><link href="/wp-content/plugins/eazydocs/assets/css/frontend.css"></html>')
+            if url.path == "/wp-content/plugins/eazydocs/readme.txt" and VARIANT != "noreadme":
                 return self._send(200, "=== EazyDocs - Knowledge base ===\nStable tag: 2.3.x\n", "text/plain")
             if url.path == "/wp-admin/admin-post.php":
                 # only the single-post branch with a post number that cannot exist redirects
