@@ -545,6 +545,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## amasty-orderattr-mock
 - amasty-order-attributes/CVE-2026-53787
 
+## amazon2wc-5817-mock
+- wordpress-import-products-to-wc/CVE-2025-5817
+
 ## amcrest-12984-mock
 - amcrest/CVE-2024-12984
 
@@ -4029,6 +4032,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - dell-storage-manager/CVE-2025-43995
 
 ## dell-unity-mock
+- dell-unity/CVE-2024-49601
 - dell-unity/CVE-2025-22398
 - dell-unity/CVE-2025-24381
 - dell-unity/CVE-2025-24382
@@ -22330,6 +22334,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## sonicwall-sma1000-mock
 - sonicwall-sma1000/CVE-2025-23006
+- sonicwall-sma1000/CVE-2025-40595
 - sonicwall-sma1000/CVE-2026-83548
 
 ## sonicwall-soho-1006-mock
