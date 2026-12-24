@@ -1350,6 +1350,7 @@ group "default" {
     "extent-rbs-mock",
     "extplorer-login-mock",
     "extropia-webstore-mock",
+    "eyelock-nano-nxt-mock",
     "eyeos-3737-mock",
     "eyeos-mock",
     "eyesofnetwork-1000060-mock",
@@ -5030,6 +5031,7 @@ group "default" {
     "wordpress-cf7-upload-mock",
     "wordpress-cf7integrations-6445-mock",
     "wordpress-charitable-73994-mock",
+    "wordpress-cherry-plugin-mock",
     "wordpress-clasifico-listing-mock",
     "wordpress-click-n-chat-mock",
     "wordpress-clockstone-upload-mock",
@@ -5076,6 +5078,7 @@ group "default" {
     "wordpress-image-export-download-traversal-mock",
     "wordpress-inline-gallery-browser-do-xss-mock",
     "wordpress-ipaymu-mock",
+    "wordpress-issuu-panel-mock",
     "wordpress-iwantonebutton-xss-mock",
     "wordpress-jsmultihotel-mock",
     "wordpress-kali-forms-mock",
@@ -17693,6 +17696,15 @@ target "extropia-webstore-mock" {
   context    = "../docker/extropia-webstore-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/extropia-webstore-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "eyelock-nano-nxt-mock" {
+  name       = "eyelock-nano-nxt-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/eyelock-nano-nxt-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/eyelock-nano-nxt-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -50587,6 +50599,15 @@ target "wordpress-charitable-73994-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-cherry-plugin-mock" {
+  name       = "wordpress-cherry-plugin-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-cherry-plugin-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-cherry-plugin-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-clasifico-listing-mock" {
   name       = "wordpress-clasifico-listing-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -50998,6 +51019,15 @@ target "wordpress-ipaymu-mock" {
   context    = "../docker/wordpress-ipaymu-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-ipaymu-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-issuu-panel-mock" {
+  name       = "wordpress-issuu-panel-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-issuu-panel-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-issuu-panel-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
