@@ -5,7 +5,7 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 
 from mocklib import serve
 
-# vuln (handler error) | wsdl (metadata) | patched (rewrite rule blocks the endpoint) | other | catchall
+# vuln (handler error) | wsdl (metadata) | unpublished (*.rem handled, remote.rem not published) | patched (rewrite rule blocks the endpoint) | other | catchall
 MODE = os.environ.get("NIX_MODE", "patched")
 ERROR = "Server encountered an internal error. For more information, turn off customErrors in the server's .config file. "
 
@@ -29,12 +29,17 @@ class Handler(BaseHTTPRequestHandler):
         if path == "/UserWeb/Login/Login.aspx":
             title = "Project Portal" if MODE == "other" else "Newforma Info Exchange - Sign In"
             return self._send(200, "<html><head><title>%s</title></head><body></body></html>" % title)
+        unknown = "System.Runtime.Remoting.RemotingException: Requested Service not found"
+        if path == "/remoteweb/remote.rem" and MODE == "unpublished":
+            return self._send(500, unknown, "text/plain")
         if path == "/remoteweb/remote.rem":
             if MODE == "patched":
                 return self._send(403, "Forbidden")
             if MODE == "wsdl":
                 return self._send(200, '<definitions xmlns="http://schemas.xmlsoap.org/wsdl/"/>', "text/xml")
             return self._send(500, ERROR, "text/plain")
+        if path.endswith(".rem") and MODE != "patched":
+            return self._send(500, unknown, "text/plain")
         return self._send(404, "Not Found")
 
 

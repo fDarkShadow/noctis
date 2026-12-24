@@ -8,6 +8,7 @@ from urllib.parse import parse_qs
 from mocklib import serve
 
 # vuln | patched | other (not an EVE server) | catchall (every URL answers the same page)
+# | masked (log without any password)
 MODE = os.environ.get("EVE_MODE", "patched")
 SESSIONS = set()
 
@@ -46,6 +47,8 @@ class Handler(BaseHTTPRequestHandler):
             if any("PHPSESSID=" + sid in cookie for sid in SESSIONS):
                 return self._send(200, MAIN)
             return self._send(302, headers=[("Location", "../login/login.php")])
+        if path in ("/80-history/eve-server.log", "/80-history/eve.log") and MODE == "masked":
+            return self._send(200, "Authenticate R:1 admin [192.168.1.5]\nAuthenticate R:1 admin **** [10.0.0.2]\n", ct="text/plain")
         if path in ("/80-history/eve-server.log", "/80-history/eve.log") and MODE in ("vuln", "other"):
             return self._send(200, LOG, ct="text/plain")
         return self._send(404, "Not Found")
