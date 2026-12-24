@@ -47,6 +47,8 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(200, '{"success":false,"data":{"status":"Error","message":"You must be logged in to edit profile data."}}', "application/json")
         m = re.search(r'name="avatar"; filename="([^"/]+)"\r\nContent-Type: [^\r]+\r\n\r\n(.*?)\r\n--', data, re.S)
         if not m:
+            if "edit-profile-submit=999999999999&" in data:  # CVE-2025-3810: unknown user id reaches wp_update_user
+                return self._send(200, '{"success":false,"data":{"status":"Error","message":"Failed to update user."}}', "application/json")
             return self._send(200, "0")
         UPLOADS["/wp-content/uploads/%s/%s" % (time.strftime("%Y/%m", time.gmtime()), m.group(1))] = m.group(2)
         self._send(200, '{"success":false,"data":{"status":"Error","message":"Error sideloading image"}}', "application/json")
