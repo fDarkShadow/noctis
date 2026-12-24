@@ -11054,7 +11054,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-flatastic-theme/CVE-2026-66672
 - wordpress-flozen-theme/CVE-2025-49071
 - wordpress-fluent-affiliate/CVE-2026-39789
+- wordpress-fluent-boards/CVE-2025-39551
 - wordpress-fluent-booking-pro/CVE-2026-105072
+- wordpress-fluent-community/CVE-2025-39550
 - wordpress-fluent-smtp/CVE-2021-24528
 - wordpress-fluent-smtp/CVE-2023-0219
 - wordpress-foogallery/CVE-2023-29439
@@ -23003,6 +23005,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ultimate-member-93428-mock
 - wordpress-ultimate-member/CVE-2026-93428
+
+## ultimate-store-kit-mock
+- wordpress-ultimate-store-kit/CVE-2025-39588
 
 ## ultra-protect-mock
 - ultra-protect/ultra-protect-login-realm-traversal

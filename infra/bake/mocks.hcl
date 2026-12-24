@@ -4885,6 +4885,7 @@ group "default" {
     "uicore-elements-mock",
     "ultimate-member-1702-mock",
     "ultimate-member-93428-mock",
+    "ultimate-store-kit-mock",
     "ultra-protect-mock",
     "ultraseek-mock",
     "ultravnc-dsm-mock",
@@ -49717,6 +49718,15 @@ target "ultimate-member-93428-mock" {
   context    = "../docker/ultimate-member-93428-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ultimate-member-93428-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ultimate-store-kit-mock" {
+  name       = "ultimate-store-kit-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ultimate-store-kit-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ultimate-store-kit-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
