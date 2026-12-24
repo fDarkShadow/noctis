@@ -4915,6 +4915,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## eventlog-16900-mock
 - manageengine/CVE-2026-16900
 
+## events-calendar-sqli-mock
+- wordpress-the-events-calendar/CVE-2025-12197
+
 ## events-manager-118203-mock
 - wordpress-events-manager/CVE-2026-118203
 
@@ -11781,6 +11784,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-user-avatar/CVE-2024-3210
 - wordpress-wp-whatsapp-chat/CVE-2022-2361
 - wordpress-wpbruiser/CVE-2026-65556
+- wordpress-wpc-name-your-price/CVE-2025-12115
 - wordpress-wpcargo/CVE-2026-12713
 - wordpress-wpcf7-redirect/CVE-2021-24278
 - wordpress-wpcf7-redirect/CVE-2021-24279
@@ -15581,6 +15585,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## mpc-hc-webserver-mock
 - mpc-hc/mpc-hc-webserver-browser-path-xss
+
+## mpdv-hydra-mock
+- mpdv-hydra/CVE-2025-12055
 
 ## mqtt-detect-mock
 - general/mqtt-detect
@@ -22972,6 +22979,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## vertrigoserv-5102-mock
 - vertrigoserv/CVE-2012-5102
+
+## vertx-static-mock
+- vertx/CVE-2025-11965
 
 ## viart-cms-version-mock
 - viart-shop/viart-cms-3-6-admin-articles-xss

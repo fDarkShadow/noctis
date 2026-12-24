@@ -1383,6 +1383,7 @@ group "default" {
     "evaria-ecms-poll-config-traversal-mock",
     "event-horizon-mock",
     "eventlog-16900-mock",
+    "events-calendar-sqli-mock",
     "events-manager-118203-mock",
     "eventum-forgot-password-xss-mock",
     "eventum-login-xss-mock",
@@ -2932,6 +2933,7 @@ group "default" {
     "mozilla-nss-sslv2-mock",
     "mozilo-mock",
     "mpc-hc-webserver-mock",
+    "mpdv-hydra-mock",
     "mqtt-detect-mock",
     "mqtt-mock",
     "mrtg-mock",
@@ -4891,6 +4893,7 @@ group "default" {
     "verizon-fios-router-detect-mock",
     "versa-concerto-mock",
     "vertrigoserv-5102-mock",
+    "vertx-static-mock",
     "viart-cms-version-mock",
     "viart-shop-lfi-mock",
     "viart-shop-mock",
@@ -18291,6 +18294,15 @@ target "eventlog-16900-mock" {
   context    = "../docker/eventlog-16900-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/eventlog-16900-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "events-calendar-sqli-mock" {
+  name       = "events-calendar-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/events-calendar-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/events-calendar-sqli-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -32140,6 +32152,15 @@ target "mpc-hc-webserver-mock" {
   context    = "../docker/mpc-hc-webserver-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mpc-hc-webserver-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mpdv-hydra-mock" {
+  name       = "mpdv-hydra-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mpdv-hydra-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mpdv-hydra-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -49639,6 +49660,15 @@ target "vertrigoserv-5102-mock" {
   context    = "../docker/vertrigoserv-5102-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/vertrigoserv-5102-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "vertx-static-mock" {
+  name       = "vertx-static-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vertx-static-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vertx-static-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
