@@ -13927,7 +13927,7 @@
   "wordpress-thecartpress/CVE-2021-47932.yaml": "ae190e9a4c72e5967fe69fd427fc035e8ec400be5dc8ee28df5f3357171628ca",
   "wordpress-thecartpress/thecartpress-tcp-class-path-file-inclusion.yaml": "a85d6fdc23c16b1314bf9de94c7146d38b9bb843274aff14497ea64100791797",
   "wordpress-thecartpress/thecartpress-tcp-post-ids-xss.yaml": "674ebf558eb135dac8a9cb4fc61b001db7cb95743ab43c58ec77b651715aa077",
-  "wordpress-thegem-elements/CVE-2025-62045.yaml": "0f1197b937b1c4d7a96f4d9fa6e3eaa66ce9091eb00c4bda5a7775c811e2743f",
+  "wordpress-thegem-elements/CVE-2025-62045.yaml": "fedab8c0c23dcc54f4679d990f0eeb7318b7466f5842afb5fabd0571c2153e99",
   "wordpress-thegem/CVE-2026-66609.yaml": "377aa85630e1367ea329209b18aa57289cacd9fac55bb3ac42a9de247cae053b",
   "wordpress-thegov-core/CVE-2026-34893.yaml": "538924f0b260c4d52efcb72b6dc7b515be8cc2c6acf12611fbb08959b9bc2d37",
   "wordpress-theme-flap/CVE-2025-31396.yaml": "467bd68ce8eff4dd2de5425395661b047a73e7ba6590ababd73c369ab66d3195",

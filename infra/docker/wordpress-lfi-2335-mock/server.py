@@ -5,6 +5,8 @@ WPL_PRODUCT: famita | itok | grevo | houzez | thegem-elements
 WPL_MODE:    vuln (last affected version) | patched (first version above the affected range)
 WPL_VARIANT: "" | other (same path, another product) | assets (no readme, plugin asset on the home page)
              | libs (no readme, only bundled libraries on the home page)
+             | core (no readme, plugin asset carrying a WordPress version)
+             | mixed (no readme, an old and a fixed number on the plugin's assets)
 WPL_PREFIX:  WordPress sub-directory, e.g. /wordpress
 """
 import os
@@ -33,8 +35,13 @@ if SLUG == "thegem-elements":
     if VARIANT in ("", "other"):
         PAGES[base + "readme.txt"] = ("text/plain", "=== %s ===\nStable tag: %s\n" % (NAME, VERSION))
     else:
-        asset = "css/thegem-elements.css" if VARIANT == "assets" else "js/swiper/swiper.min.js"
-        home = '<html><link href="%s%s?ver=%s"></html>' % (base, asset, VERSION)
+        assets = {
+            "assets": [("css/thegem-elements.css", VERSION)],
+            "libs": [("js/swiper/swiper.min.js", VERSION)],
+            "core": [("css/thegem-portfolio.css", "5.9.3")],
+            "mixed": [("css/thegem-a.css", "5.10.0"), ("css/thegem-b.css", "5.11.0")],
+        }[VARIANT]
+        home = "<html>%s</html>" % "".join('<link href="%s%s?ver=%s">' % (base, a, v) for a, v in assets)
         PAGES[PREFIX + "/"] = ("text/html", home)
 else:
     css = "/*\n  Theme Name: %s\n  Author: Example\n  Version: %s\n*/\n" % (NAME, VERSION)
