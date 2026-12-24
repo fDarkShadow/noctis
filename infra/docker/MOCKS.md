@@ -23655,6 +23655,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-ad-manager-wd-mock
 - wordpress-ad-manager-wd/CVE-2019-25727
 
+## wordpress-ads-pro-mock
+- wordpress-ads-pro/CVE-2025-4380
+- wordpress-ads-pro/CVE-2025-4381
+- wordpress-ads-pro/CVE-2025-4689
+- wordpress-ads-pro/CVE-2025-5339
+- wordpress-ads-pro/CVE-2025-6437
+
 ## wordpress-adsense-49713-mock
 - wordpress/adsense-extreme-lang-lfi
 
