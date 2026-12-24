@@ -1662,6 +1662,7 @@ group "default" {
     "fuxa-67441-mock",
     "fuxa-mock",
     "fuzzylime-cms-mock",
+    "fw-gallery-themes-lfi-mock",
     "fxc-router-default-mock",
     "fxc-router-detect-mock",
     "galilery-index-d-traversal-mock",
@@ -5864,7 +5865,6 @@ group "default" {
     "wp-lot2286-mock",
     "wp-lot2288-theme-mock",
     "wp-lot2298-mock",
-    "wp-lot2301-mock",
     "wp-lot2313-mock",
     "wp-lot239-2026-mock",
     "wp-lot248-mock",
@@ -21073,6 +21073,15 @@ target "fuzzylime-cms-mock" {
   context    = "../docker/fuzzylime-cms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/fuzzylime-cms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "fw-gallery-themes-lfi-mock" {
+  name       = "fw-gallery-themes-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/fw-gallery-themes-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/fw-gallery-themes-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -58673,15 +58682,6 @@ target "wp-lot2298-mock" {
   context    = "../docker/wp-lot2298-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-lot2298-mock:${variant}"]
-  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
-}
-
-target "wp-lot2301-mock" {
-  name       = "wp-lot2301-mock-${variant}"
-  matrix     = { variant = ["vuln", "patched"] }
-  context    = "../docker/wp-lot2301-mock"
-  dockerfile = "Dockerfile.${variant}"
-  tags       = ["noctis/wp-lot2301-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

@@ -5921,6 +5921,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - fuzzylime-cms/CVE-2008-5291
 - fuzzylime-cms/CVE-2009-2176
 
+## fw-gallery-themes-lfi-mock
+- wordpress-fw-gallery/CVE-2025-49416
+- wordpress-kitring-theme/CVE-2025-49426
+- wordpress-lymcoin-theme/CVE-2025-49370
+- wordpress-neresa-theme/CVE-2025-49383
+- wordpress-strux-theme/CVE-2025-49371
+
 ## fxc-router-default-mock
 - fxc/fxc-router-default-credentials
 
@@ -26852,13 +26859,6 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-magze-theme/CVE-2025-49282
 - wordpress-mediclinic-theme/CVE-2025-49295
 - wordpress-shieldgroup-theme/CVE-2025-49359
-
-## wp-lot2301-mock
-- wordpress-fw-gallery/CVE-2025-49416
-- wordpress-kitring-theme/CVE-2025-49426
-- wordpress-lymcoin-theme/CVE-2025-49370
-- wordpress-neresa-theme/CVE-2025-49383
-- wordpress-strux-theme/CVE-2025-49371
 
 ## wp-lot2313-mock
 - wordpress-convex-theme/CVE-2025-53449
