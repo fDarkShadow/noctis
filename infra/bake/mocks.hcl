@@ -3086,6 +3086,7 @@ group "default" {
     "murrelektronik-impact67-mock",
     "musebot-mock",
     "music-daemon-mock",
+    "music-sheet-viewer-mock",
     "musicbox-xss-mock",
     "musicco-mock",
     "muster-mock",
@@ -4589,6 +4590,7 @@ group "default" {
     "splunk-8380-mock",
     "splunk-mock",
     "splunk-pg-mock",
+    "sports-rankings-lists-mock",
     "spring-boot-error-json-detect-mock",
     "spring-cloud-function-mock",
     "spring-cloud-gateway-actuator-detect-mock",
@@ -33892,6 +33894,15 @@ target "music-daemon-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "music-sheet-viewer-mock" {
+  name       = "music-sheet-viewer-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/music-sheet-viewer-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/music-sheet-viewer-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "musicbox-xss-mock" {
   name       = "musicbox-xss-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -47315,6 +47326,15 @@ target "splunk-pg-mock" {
   context    = "../docker/splunk-pg-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/splunk-pg-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sports-rankings-lists-mock" {
+  name       = "sports-rankings-lists-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sports-rankings-lists-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sports-rankings-lists-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

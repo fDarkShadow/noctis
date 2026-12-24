@@ -8168,6 +8168,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-exact-links/CVE-2025-28961
 - wordpress-exact-links/CVE-2025-28965
 - wordpress-faith-hope-theme/CVE-2025-52768
+- wordpress-fami-sales-popup/CVE-2025-25141
 - wordpress-farmagrico-theme/CVE-2025-52745
 - wordpress-favorites/CVE-2025-60202
 - wordpress-fcunited-theme/CVE-2026-66565
@@ -8198,6 +8199,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-hockeydata-los/CVE-2025-26889
 - wordpress-hostmev2-theme/CVE-2025-68907
 - wordpress-hot-coffee-theme/CVE-2025-69108
+- wordpress-images-optimizer/CVE-2025-25163
 - wordpress-in5-embed/CVE-2025-47642
 - wordpress-ingenioso-theme/CVE-2025-69117
 - wordpress-jet-search/CVE-2025-49931
@@ -8215,6 +8217,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-listinghub/CVE-2025-69191
 - wordpress-listingpro/CVE-2025-64377
 - wordpress-loginpress-pro/CVE-2025-7444
+- wordpress-macro-admin-email-data-optin-calculator/CVE-2025-26730
 - wordpress-marcell/CVE-2026-62001
 - wordpress-massive-dynamic-theme/CVE-2025-26916
 - wordpress-masteriyo/CVE-2025-53209
@@ -16502,6 +16505,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## music-daemon-mock
 - music-daemon/CVE-2004-1740
 
+## music-sheet-viewer-mock
+- wordpress-music-sheet-viewer/CVE-2025-25155
+
 ## musicbox-xss-mock
 - musicbox/musicbox-index-search-xss
 
@@ -22490,6 +22496,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## splunk-pg-mock
 - splunk/CVE-2026-20253
+
+## sports-rankings-lists-mock
+- wordpress-sports-rankings-lists/CVE-2025-25162
 
 ## spring-boot-error-json-detect-mock
 - spring-boot/spring-boot-error-json-detect
