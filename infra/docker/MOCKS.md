@@ -6343,6 +6343,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## greenstone-users-gdb-mock
 - greenstone/greenstone-users-gdb-disclosure
 
+## greeny-fitline-harper-theme-mock
+- wordpress-confidant-theme/CVE-2025-53440
+- wordpress-fitline-theme/CVE-2025-53438
+- wordpress-greenorganic-theme/CVE-2025-53437
+- wordpress-greeny-theme/CVE-2025-53441
+- wordpress-harper-theme/CVE-2025-53439
+
 ## greymatter-2816-mock
 - greymatter/CVE-2005-2816
 
@@ -14857,6 +14864,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-moody-theme/CVE-2025-22707
 - wordpress-navian-theme/CVE-2025-14431
 
+## lot2314-wp-mock
+- wordpress-business-reviews-wp/CVE-2025-53565
+- wordpress-ghostkit/CVE-2025-53567
+- wordpress-kipso/CVE-2025-53578
+- wordpress-ova-events/CVE-2025-53576
+- wordpress-wp-easy-contact/CVE-2025-53572
+
 ## lot234-2026-mock
 - bird-lg-go/CVE-2026-63644
 - craftcms/CVE-2026-115934
@@ -18167,6 +18181,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ocs-inventory-mock
 - ocs-inventory/CVE-2009-2166
+
+## octagon-thembay-lfi-mock
+- wordpress-besa-theme/CVE-2025-49252
+- wordpress-fana-theme/CVE-2025-49251
+- wordpress-lasa-theme/CVE-2025-49253
+- wordpress-premium-addons-for-kingcomposer/CVE-2025-49036
+- wordpress-tourmaster/CVE-2025-48292
 
 ## octavocms-4331-mock
 - octavocms/CVE-2014-4331
@@ -25533,6 +25554,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-monyxi-theme/CVE-2025-49367
 - wordpress-palladio-theme/CVE-2025-49368
 
+## wordpress-lot2306-mock
+- wordpress-davenport-theme/CVE-2025-52811
+- wordpress-domnoo-theme/CVE-2025-52812
+- wordpress-katerio-theme/CVE-2025-52810
+- wordpress-national-weather-service-alerts/CVE-2025-52809
+- wordpress-ova-brw/CVE-2025-52814
+
 ## wordpress-lot2316-mock
 - wordpress-indutri-theme/CVE-2025-58214
 - wordpress-ireca-theme/CVE-2025-54716
@@ -27795,6 +27823,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## zikula-mock
 - zikula/CVE-2016-9835
+
+## zikzag-uxper-lfi-mock
+- wordpress-edge-cpt/CVE-2025-49889
+- wordpress-glamchic-theme/CVE-2025-49941
+- wordpress-nuss-theme/CVE-2025-49894
+- wordpress-uxper-booking/CVE-2025-49892
+- wordpress-zikzag-core/CVE-2025-49886
 
 ## zimaos-mock
 - zimaos/CVE-2026-28798
