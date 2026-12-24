@@ -240,6 +240,7 @@ group "default" {
     "apptha-mac-gallery-mock",
     "appweb-3008-mock",
     "appweb-ejs-xss-mock",
+    "appy-pie-wp-mock",
     "aproxengine-include-mock",
     "aptabase-mock",
     "aptsys-gemscms-mock",
@@ -3959,6 +3960,7 @@ group "default" {
     "restaurant-ms-mock",
     "restaurant-seafile-2026-mock",
     "restrict-content-mock",
+    "restropress-wp-mock",
     "reviewpost-mock",
     "revpi-webstatus-41646-mock",
     "revsense-mock",
@@ -5613,6 +5615,7 @@ group "default" {
     "wp-zingiri-initinc-mock",
     "wpad-mock",
     "wpadverts-11801-mock",
+    "wpcasa-wp-mock",
     "wpcom-member-mock",
     "wpdatatables-49080-mock",
     "wpdirectorykit-2026-mock",
@@ -7966,6 +7969,15 @@ target "appweb-ejs-xss-mock" {
   context    = "../docker/appweb-ejs-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/appweb-ejs-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "appy-pie-wp-mock" {
+  name       = "appy-pie-wp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/appy-pie-wp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/appy-pie-wp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -41210,6 +41222,15 @@ target "restrict-content-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "restropress-wp-mock" {
+  name       = "restropress-wp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/restropress-wp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/restropress-wp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "reviewpost-mock" {
   name       = "reviewpost-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -56026,6 +56047,15 @@ target "wpadverts-11801-mock" {
   context    = "../docker/wpadverts-11801-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wpadverts-11801-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wpcasa-wp-mock" {
+  name       = "wpcasa-wp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wpcasa-wp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wpcasa-wp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
