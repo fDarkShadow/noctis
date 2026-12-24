@@ -4452,6 +4452,7 @@ group "default" {
     "tbea-tlogger-ssh-mock",
     "tbk-dvr-mock",
     "tcexam-mock",
+    "tcman-gim-mock",
     "tcpbx-detect-mock",
     "tcpbx-lang-mock",
     "tcpdb-mock",
@@ -45524,6 +45525,15 @@ target "tcexam-mock" {
   context    = "../docker/tcexam-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/tcexam-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "tcman-gim-mock" {
+  name       = "tcman-gim-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tcman-gim-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tcman-gim-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

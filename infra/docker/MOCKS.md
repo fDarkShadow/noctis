@@ -21485,6 +21485,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## tcexam-mock
 - tcexam/CVE-2010-2153
 
+## tcman-gim-mock
+- tcman-gim/CVE-2025-40620
+- tcman-gim/CVE-2025-40621
+- tcman-gim/CVE-2025-40622
+- tcman-gim/CVE-2025-40623
+- tcman-gim/CVE-2025-40624
+
 ## tcpbx-detect-mock
 - tcpbx/tcpbx-detect
 
