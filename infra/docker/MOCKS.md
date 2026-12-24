@@ -5148,6 +5148,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## flir-camera-mock
 - flir-cameras/api-xml-file-read
 
+## flir-stream-mock
+- flir-cameras/CVE-2017-20213
+
 ## floci-mock
 - floci/CVE-2026-108598
 - floci/CVE-2026-108598-template-injection
@@ -12552,6 +12555,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - java-rmi/CVE-2011-3556
 - java-rmi/rmi-registry-commons-collections-deserialization-rce
 
+## javo-spot-mock
+- wordpress-javo-spot/CVE-2017-20287
+
 ## jaws-1800-mock
 - jaws/CVE-2005-1800
 
@@ -12858,6 +12864,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## joomla-events-booking-pro-xss-mock
 - joomla-events-booking-pro/tooltip-info-xss
+
+## joomla-extrasearch-jcart-mock
+- joomla-extra-search/CVE-2017-20281
+- joomla-jcart/CVE-2017-20282
 
 ## joomla-filter-order-mock
 - joomla/joomla-filter-order-sqli
@@ -19508,6 +19518,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## resin-caucho-status-mock
 - resin/resin-caucho-status-exposed
+
+## resin-doc-inputfile-mock
+- resin/CVE-2017-20284
 
 ## resin-doc-viewfile-mock
 - resin/resin-doc-viewfile-source-disclosure
