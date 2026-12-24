@@ -186,7 +186,6 @@ group "default" {
     "analogx-simpleserver-mock",
     "ancora-lfi-themes-mock",
     "ancora-lot2320-theme-mock",
-    "ancora-lot2348-theme-mock",
     "ancora-rareradio-to-fabrica-lfi-mock",
     "andromeda-xss-mock",
     "anima-gallery-mock",
@@ -3042,6 +3041,7 @@ group "default" {
     "mssql-browser-udp-detect-mock",
     "mssql-mock",
     "mssql-tcp-detect-mock",
+    "muji-tornados-prider-theme-mock",
     "multi-store-locator-26974-mock",
     "multicms-lng-lfi-mock",
     "multilingual-ecommerce-lfi-mock",
@@ -7892,15 +7892,6 @@ target "ancora-lot2320-theme-mock" {
   context    = "../docker/ancora-lot2320-theme-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ancora-lot2320-theme-mock:${variant}"]
-  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
-}
-
-target "ancora-lot2348-theme-mock" {
-  name       = "ancora-lot2348-theme-mock-${variant}"
-  matrix     = { variant = ["vuln", "patched"] }
-  context    = "../docker/ancora-lot2348-theme-mock"
-  dockerfile = "Dockerfile.${variant}"
-  tags       = ["noctis/ancora-lot2348-theme-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -33432,6 +33423,15 @@ target "mssql-tcp-detect-mock" {
   context    = "../docker/mssql-tcp-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mssql-tcp-detect-mock:${variant}"]
+}
+
+target "muji-tornados-prider-theme-mock" {
+  name       = "muji-tornados-prider-theme-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/muji-tornados-prider-theme-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/muji-tornados-prider-theme-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "multi-store-locator-26974-mock" {
