@@ -2,7 +2,7 @@
 """Siemens OZW672 Web API version mock (CVE-2025-26390).
 
 SIEMENS_OZW_MODE:
-  vuln     Siemens web server header, /api/version.json reports interface 1.2.0 (firmware V5.x)
+  vuln     Siemens web server header, /api/version.json reports interface 1.2.0 (firmware before V6.0)
   patched  same, interface 1.3.0 (firmware V6.0)
   other    an unrelated server returning the same JSON with 1.2.0 and another Server header
   denied   Siemens header, the version call is refused (no session)
