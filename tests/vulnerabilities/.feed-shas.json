@@ -9698,6 +9698,7 @@
   "risearch/CVE-2004-2061.yaml": "c348fda5b397e2e3657d416d9a52b07b4bde5770828b163f300dd15c3bab37d2",
   "risesoft-digital-infrastructure/CVE-2026-110115.yaml": "170449f71ee4a26e21bf4f56912608c5e47cdcb17156e77e27c74bd054e33cb6",
   "risesoft-digital-infrastructure/CVE-2026-110116.yaml": "f3a294c84e4378ae69ba5aee768aa0ee732eac554502b456a9eea87685cbc730",
+  "risk-value/CVE-2025-26137.yaml": "f77384a197193e35fc8c1dc1b30f80ffc2588532eb2c6dd55ada7dc18c7b9a02",
   "ritsblog/ritsblog-login-sqli.yaml": "84b335538d424686d213c54475539211b277dca23e6dce94aeff4cc5c6c830c7",
   "riverbed-steelcentral/riverbed-steelcentral-detect.yaml": "a058b76a1028d0f2766f37f2b525d758c2109c86911a522c99296d6441ec46bc",
   "rlogin/rlogin-detect.yaml": "77d1a2c2ba799ec98df55c913e3c0d72c900fc6952ebd94644f54368be41951d",
