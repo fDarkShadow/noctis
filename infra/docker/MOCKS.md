@@ -593,6 +593,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-otaku-theme/CVE-2025-58896
 - wordpress-tourimo-theme/CVE-2025-58892
 
+## ancora-lot2346-theme-mock
+- wordpress-diveit-theme/CVE-2025-69059
+- wordpress-eldon-theme/CVE-2025-69057
+- wordpress-moveme-theme/CVE-2025-69061
+- wordpress-partymaker-theme/CVE-2025-69058
+- wordpress-ureach-theme/CVE-2025-69060
+
 ## ancora-rareradio-to-fabrica-lfi-mock
 - wordpress-fabrica-theme/CVE-2025-60055
 - wordpress-maxcube-theme/CVE-2025-60053
