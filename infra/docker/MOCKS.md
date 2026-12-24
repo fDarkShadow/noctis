@@ -2824,6 +2824,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cloudcmd-mock
 - cloud-commander/CVE-2026-130072
 
+## cloudera-hue-ace-mock
+- cloudera-hue/CVE-2025-3884
+
 ## cloudera-manager-config-mock
 - cloudera-manager/cloudera-manager-client-config-download
 
@@ -15681,6 +15684,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mundi-mail-mypid-injection-mock
 - mundi-mail/mundi-mail-status-mypid-command-injection
 
+## murrelektronik-impact67-mock
+- murrelektronik-impact67/CVE-2025-41718
+
 ## musebot-mock
 - musebot/CVE-2026-119660
 
@@ -21109,6 +21115,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## sitecore-mock
 - sitecore/CVE-2021-42237
+
+## sitecore-servicesapi-mock
+- sitecore/CVE-2025-34509
 
 ## siteengine-mock
 - siteengine/CVE-2010-4357
