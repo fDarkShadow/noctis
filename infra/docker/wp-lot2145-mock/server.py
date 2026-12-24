@@ -73,11 +73,6 @@ class Handler(BaseHTTPRequestHandler):
                 sleep_for(query.get("id", [""])[0], r"SLEEP\((\d+)\)")
             return self._send(200, json.dumps({"status": "error", "message": "Log not found"}), "application/json")
 
-        if PRODUCT == "outdoor" and self.command == "POST" and form.get("action_row") == ["edit"] and not FIXED:
-            if INJECTABLE:
-                sleep_for(form.get("id_row", [""])[0], r"SLEEP\((\d+)\)")
-            return self._send(302, "", headers={"Location": f"http://mock{PREFIX}/wp-admin/admin.php"})
-
         if PRODUCT == "external-login" and path == "/wp-login.php" and self.command == "POST":
             login = form.get("log", [""])[0]
             if MODE == "vuln":
