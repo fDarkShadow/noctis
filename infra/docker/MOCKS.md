@@ -2693,6 +2693,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## citrusdb-mock
 - citrusdb/CVE-2005-0229
 
+## citygov-zita-houzez-mock
+- wordpress-citygov/CVE-2025-52815
+- wordpress-eventlist/CVE-2025-53204
+- wordpress-houzez/CVE-2025-53198
+- wordpress-wp-travel-blocks/CVE-2025-53207
+- wordpress-zita/CVE-2025-52816
+
 ## civicrm-mock
 - civicrm/CVE-2013-5957
 
@@ -25996,6 +26003,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-legacy-theme/CVE-2025-58709
 - wordpress-towny-theme/CVE-2025-58889
 
+## wordpress-themes-2319-mock
+- wordpress-festy-theme/CVE-2025-58879
+- wordpress-pathfinder-theme/CVE-2025-58885
+- wordpress-playful-theme/CVE-2025-58890
+- wordpress-sanger-theme/CVE-2025-58891
+- wordpress-theflash-theme/CVE-2025-58888
+
 ## wordpress-themes-lfi-198-mock
 - wordpress-armania-theme/CVE-2026-62092
 - wordpress-backhoe-theme/CVE-2026-62075
@@ -26789,6 +26803,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-magze-theme/CVE-2025-49282
 - wordpress-mediclinic-theme/CVE-2025-49295
 - wordpress-shieldgroup-theme/CVE-2025-49359
+
+## wp-lot2313-mock
+- wordpress-convex-theme/CVE-2025-53449
+- wordpress-hygia-theme/CVE-2025-53453
+- wordpress-paragon-theme/CVE-2025-58225
+- wordpress-rally-theme/CVE-2025-53448
+- wordpress-woohoo-theme/CVE-2025-58706
 
 ## wp-lot239-2026-mock
 - wordpress-advance-guest-post/CVE-2026-118063
