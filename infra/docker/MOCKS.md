@@ -26225,6 +26225,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-sevenhills-theme/CVE-2025-69372
 - wordpress-themesflat-elementor/CVE-2025-69382
 
+## wp-lot2234-mock
+- wordpress-gg-bought-together/CVE-2025-23967
+- wordpress-local-seo/CVE-2025-23931
+- wordpress-ltl-freight-quotes-wwe/CVE-2025-24664
+- wordpress-nova-poshta/CVE-2025-24612
+
 ## wp-lot226-mock
 - wordpress-acf-extended/CVE-2026-110305
 - wordpress-ecommerce-product-catalog/CVE-2026-116851
@@ -27319,6 +27325,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wp-nikstore-core/CVE-2026-73388
 - wp-total-donations/CVE-2026-73390
 - wp-total-donations/CVE-2026-73391
+
+## zoo-project-mock
+- zoo-project/CVE-2025-25284
 
 ## zookeeper-mock
 - general/zookeeper-4lw-exposed
