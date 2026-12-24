@@ -2,6 +2,7 @@
 """WordPress mock for the Eniture freight plugins (CVE-2024-13474 to 13478).
 
 ENITURE_MODE: vuln | patched | noproof (affected versions, probes unanswered) | other (other plugins).
+ENITURE_SIBLING: set to widen the shared warehouse table, as an updated sibling plugin does.
 ENITURE_BASE: directory WordPress lives in ("" or "/wordpress"); nothing answers outside it.
 """
 import json
@@ -34,6 +35,9 @@ PUROLATOR_COLS = ("id city state zip country enable_store_pickup fee_local_deliv
 TABLE_COLS = ("id city state zip country location nickname enable_store_pickup miles_store_pickup match_postal_store_pickup "
               "checkout_desc_store_pickup enable_local_delivery miles_local_delivery match_postal_local_delivery "
               "checkout_desc_local_delivery fee_local_delivery suppress_local_delivery origin_markup address phone_instore").split()
+# A newer sibling Eniture plugin adds three columns to the shared warehouse table.
+if os.environ.get("ENITURE_SIBLING"):
+    TABLE_COLS += "enable_residential_pickup_parcel enable_residential_pickup enable_liftgate_pickup".split()
 RULE_COLS = "id name type settings is_active created_at updated_at".split()
 
 UNION = re.compile(r"^999999999 AND 1=0 UNION SELECT (.+)$")
