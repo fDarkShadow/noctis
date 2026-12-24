@@ -1558,6 +1558,7 @@ group "default" {
     "firstclass-http-detect-mock",
     "fishcart-mock",
     "fitnesse-mock",
+    "five-lfi-themes-2025-mock",
     "fiyo-cms-4032-mock",
     "flagforge-59932-mock",
     "flagforge-mock",
@@ -20182,6 +20183,15 @@ target "fitnesse-mock" {
   context    = "../docker/fitnesse-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/fitnesse-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "five-lfi-themes-2025-mock" {
+  name       = "five-lfi-themes-2025-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/five-lfi-themes-2025-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/five-lfi-themes-2025-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
