@@ -1665,6 +1665,7 @@ group "default" {
     "fuxa-67441-mock",
     "fuxa-mock",
     "fuzzylime-cms-mock",
+    "fw-gallery-themes-lfi-mock",
     "fxc-router-default-mock",
     "fxc-router-detect-mock",
     "galilery-index-d-traversal-mock",
@@ -21106,6 +21107,15 @@ target "fuzzylime-cms-mock" {
   context    = "../docker/fuzzylime-cms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/fuzzylime-cms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "fw-gallery-themes-lfi-mock" {
+  name       = "fw-gallery-themes-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/fw-gallery-themes-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/fw-gallery-themes-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

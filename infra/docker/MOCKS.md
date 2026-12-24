@@ -5942,6 +5942,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - fuzzylime-cms/CVE-2008-5291
 - fuzzylime-cms/CVE-2009-2176
 
+## fw-gallery-themes-lfi-mock
+- wordpress-fw-gallery/CVE-2025-49416
+- wordpress-kitring-theme/CVE-2025-49426
+- wordpress-lymcoin-theme/CVE-2025-49370
+- wordpress-neresa-theme/CVE-2025-49383
+- wordpress-strux-theme/CVE-2025-49371
+
 ## fxc-router-default-mock
 - fxc/fxc-router-default-credentials
 
