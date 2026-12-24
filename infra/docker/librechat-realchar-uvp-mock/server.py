@@ -3,12 +3,13 @@
 
 LOT_PRODUCT: realchar | quiz | uvp | aio | librechat
 LOT_MODE:    vuln | patched | other (no such product) | asset (version only in a home page asset)
-             | libs (only bundled libraries carry a version)
+             | libs (only bundled libraries carry a version) | hidden (quiz: flaw present, no version shown)
+             | stale (old readme, fixed assets) | wpver (the plugin asset carries the WordPress version)
 """
 import json
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
-from urllib.parse import urlsplit
+from urllib.parse import parse_qs, urlsplit
 
 from mocklib import serve
 
@@ -39,6 +40,22 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
+    def do_POST(self):
+        """Quiz Maker statistics export: the second-order flaw runs SELECT 1337*7331."""
+        length = int(self.headers.get("Content-Length") or 0)
+        form = parse_qs(self.rfile.read(length).decode())
+        if (PRODUCT != "quiz" or urlsplit(self.path).path != "/wp-admin/admin-ajax.php"
+                or form.get("action") != ["ays_questions_statistics_export"]):
+            return self._send(400, "0")
+        rows = [[{"text": "question"}]]
+        ident = form.get("id", [""])[0]
+        if MODE in ("vuln", "hidden") and ident.startswith("0 UNION SELECT 0x"):
+            inner = bytes.fromhex(ident.split("0x", 1)[1]).decode()
+            if inner == "0 UNION SELECT 1337*7331":
+                rows.append([{"text": str(1337 * 7331)}, {"text": "0%"}])
+        body = json.dumps({"status": True, "type": "xlsx", "data": rows}, separators=(",", ":"))
+        return self._send(200, body, "application/json")
+
     def do_GET(self):
         path = urlsplit(self.path).path
         if PRODUCT == "realchar":
@@ -58,15 +75,21 @@ class Handler(BaseHTTPRequestHandler):
                            ("Expires", "0"))
             return self._send(200, PAGE % ("Chat" if MODE == "other" else "LibreChat"), headers=headers)
         slug, title, old, new, asset = PLUGINS[PRODUCT]
-        version = new if MODE == "patched" else old
+        version = new if MODE == "patched" else "8.0.1" if MODE == "wpver" else old
         base = "/wp-content/plugins/%s/" % slug
         if path == "/":
             if MODE == "other":
                 return self._send(200, '<script src="/wp-content/plugins/other/a.js?ver=1.0"></script>')
             lib = '<script src="%slib/swiper.min.js?ver=8.4.5"></script>' % base
+            if MODE == "stale":
+                version = new
             own = "" if MODE == "libs" else '<script src="%s%s?ver=%s"></script>' % (base, asset, version)
+            if MODE == "hidden":
+                own = '<script src="%s%s"></script>' % (base, asset)
+            if MODE == "wpver":
+                lib += '<meta name="generator" content="WordPress 8.0.1">'
             return self._send(200, "<html><head>%s%s</head></html>" % (lib, own))
-        if path == base + "readme.txt" and MODE in ("vuln", "patched"):
+        if path == base + "readme.txt" and MODE in ("vuln", "patched", "stale"):
             return self._send(200, "=== %s ===\r\nStable tag: %s\r\n" % (title, version), "text/plain")
         return self._send(404, "Not found")
 
