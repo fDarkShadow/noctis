@@ -5630,6 +5630,7 @@ group "default" {
     "wordpress-themes-poi-500-mock",
     "wordpress-themes-poi-504-mock",
     "wordpress-themes-poi-531-mock",
+    "wordpress-themes-vehicle-wizshop-lfi-mock",
     "wordpress-themes-xss-mock",
     "wordpress-thumbpress-mock",
     "wordpress-ti-staggs-printcart-upload-mock",
@@ -56502,6 +56503,15 @@ target "wordpress-themes-poi-531-mock" {
   context    = "../docker/wordpress-themes-poi-531-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-themes-poi-531-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-themes-vehicle-wizshop-lfi-mock" {
+  name       = "wordpress-themes-vehicle-wizshop-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-themes-vehicle-wizshop-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-themes-vehicle-wizshop-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
