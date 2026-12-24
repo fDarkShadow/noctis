@@ -12,8 +12,8 @@ from mocklib import serve
 
 PLUGINS = {
     "cc": ("gf-constant-contact", "Gravity Forms Constant Contact", "1.1.2", "1.1.3"),
-    "hs": ("gf-hubspot", "Gravity Forms HubSpot", "1.2.6", "1.2.9"),
-    "sf": ("gf-salesforce-crmperks", "CRM Perks Integration for Gravity Forms and Salesforce", "1.5.1", "1.5.2"),
+    "hs": ("gf-hubspot", "Gravity Forms HubSpot", "1.2.6", "1.2.7"),
+    "sf": ("gf-salesforce-crmperks", "WP Gravity Forms Salesforce", "1.5.1", "1.5.2"),
     "at": ("atarim-visual-collaboration", "Visual Website Collaboration, Feedback & Project Management - Atarim", "4.2.1", "4.2.2"),
 }
 
