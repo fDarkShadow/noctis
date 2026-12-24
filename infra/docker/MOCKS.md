@@ -12319,6 +12319,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## igallery-xss-mock
 - i-gallery/igallery-d-parameter-xss
 
+## igel-os-mock
+- igel-os/CVE-2025-34082
+
 ## ignition-comment-blog-lfi-mock
 - ignition/ignition-comment-blog-lfi
 
@@ -18938,6 +18941,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## phpsound-8954-mock
 - phpsound/CVE-2014-8954
 
+## phpstudy-mock
+- phpstudy/CVE-2025-34061
+
 ## phpsurveyor-2398-mock
 - phpsurveyor/CVE-2005-2398
 
@@ -20189,6 +20195,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - samsung-syncthru/CVE-2018-14904
 - samsung-syncthru/CVE-2018-14908
 
+## samsung-wea453e-mock
+- samsung-wlan-ap/CVE-2025-34068
+
 ## sandbox-admin-lfi-mock
 - sandbox/sandbox-admin-lfi
 
@@ -20355,6 +20364,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## segue-cms-mock
 - segue-cms/CVE-2006-5497
+
+## selea-targa-mock
+- selea-targa/CVE-2025-34022
 
 ## selena-sol-guestbook-mock
 - selena-sol-guestbook/CVE-1999-0237
@@ -21641,6 +21653,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## synway-downphp-mock
 - synway-smg/CVE-2022-51029
+
+## sysaid-lshw-mock
+- sysaid/CVE-2025-2777
 
 ## sysaid-mock
 - sysaid/CVE-2014-9436
