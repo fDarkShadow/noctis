@@ -53,6 +53,8 @@ class Handler(BaseHTTPRequestHandler):
                 return self._send(200, '[{"0":"41897569","id_produto":"41897569","1":"2","codigo":"2"}]')
             return self._send(200, "" if not VULN else "[]")
         if path == "/dao/verificar_recursos_cargo.php" and VULN:
+            if os.environ.get("WEGIA_OLD") and params.get("cargo") != "1":
+                return self._send(200, "[]")  # releases without input validation
             if params.get("cargo") != "1":
                 return self._send(400, '{"erro":"O id de um cargo deve ser um inteiro positivo maior ou igual a 1."}')
             return self._send(200, "[1,2,3,4,5,6,9,11,12]")
