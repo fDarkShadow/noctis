@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""MobileCartly savepage.php (CVE-2012-10044). Modes: vuln, patched (login required), root (installed at /), catchall."""
+"""MobileCartly savepage.php (CVE-2012-10044). Modes: vuln, patched (login required), root (installed at /), catchall, source (short tags off: savepage.php served as source)."""
 import base64, os, re
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlsplit
@@ -12,7 +12,7 @@ HOME = "<html><head><title>MobileCartly | Mobile Shopping Cart for iOS</title></
 
 def php(data):
     """What the server prints for the self-deleting marker page, or None."""
-    m = re.search(r"'NOCTIS'\.\((\d+)\*(\d+)\)\.'END'", data)
+    m = re.search(r"chr\(83\)\.\((\d+)\*(\d+)\)\.chr\(69\)", data)
     return f"NOCTIS{int(m.group(1)) * int(m.group(2))}END" if m else None
 
 
@@ -54,6 +54,8 @@ class Handler(BaseHTTPRequestHandler):
         if u.path == BASE + "/index.php":
             return self._send(200, HOME)
         if u.path == BASE + "/includes/savepage.php":
+            if MODE == "source":
+                return self._send(200, '<?\nfile_put_contents("../pages/".$_REQUEST["savepage"], $_REQUEST["pagecontent"]);\n?>')
             if MODE == "patched":
                 return self._send(403, "Login required")
             q = parse_qs(u.query)
