@@ -4352,6 +4352,7 @@ group "default" {
     "sambar-search-xss-mock",
     "sambar-sysadmin-mock",
     "sametime-1038-mock",
+    "samex-bodycenter-fitrush-wptravel-eazydocs-mock",
     "sami-http-mock",
     "samsung-dvr-mock",
     "samsung-ipolis-default-credentials-mock",
@@ -45329,6 +45330,15 @@ target "sametime-1038-mock" {
   context    = "../docker/sametime-1038-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sametime-1038-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "samex-bodycenter-fitrush-wptravel-eazydocs-mock" {
+  name       = "samex-bodycenter-fitrush-wptravel-eazydocs-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/samex-bodycenter-fitrush-wptravel-eazydocs-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/samex-bodycenter-fitrush-wptravel-eazydocs-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

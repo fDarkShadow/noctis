@@ -21812,6 +21812,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sametime-1038-mock
 - ibm-lotus-sametime/CVE-2011-1038
 
+## samex-bodycenter-fitrush-wptravel-eazydocs-mock
+- wordpress-bodycenter-theme/CVE-2023-25999
+- wordpress-eazydocs/CVE-2023-47648
+- wordpress-fitrush-theme/CVE-2023-26005
+- wordpress-samex-theme/CVE-2023-25998
+- wordpress-wp-travel/CVE-2023-47224
+
 ## sami-http-mock
 - sami-http/CVE-2004-0292
 
