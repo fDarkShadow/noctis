@@ -911,6 +911,7 @@ group "default" {
     "core-php-admin-panel-70758-mock",
     "corehttp-mock",
     "coreshop-mock",
+    "cors-anywhere-mock",
     "cost-calculator-builder-pro-mock",
     "cost-calculator-pro-11939-mock",
     "cotonti-91939-mock",
@@ -1415,6 +1416,7 @@ group "default" {
     "egroupware-jscalendar-xss-mock",
     "egroupware-mock",
     "ehcp-applyforaccount-mock",
+    "eibiz-imedia-files-mock",
     "ejabberd-detect-mock",
     "ekrishta-25351-mock",
     "ektron-mock",
@@ -4280,6 +4282,7 @@ group "default" {
     "reportico-52608-mock",
     "request-a-quote-14249-mock",
     "request-f3-msglog-mock",
+    "request-serious-play-mock",
     "request-tracker-mock",
     "require-node-mock",
     "reservo-5705-mock",
@@ -6186,6 +6189,7 @@ group "default" {
     "wp-rss-feed-reader-0740-mock",
     "wp-safe-search-4518-mock",
     "wp-saveto-wishlist-mock",
+    "wp-sds-mock",
     "wp-sendpress-2026-mock",
     "wp-seotheme-mock",
     "wp-shop-styling-mock",
@@ -14633,6 +14637,15 @@ target "coreshop-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "cors-anywhere-mock" {
+  name       = "cors-anywhere-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cors-anywhere-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cors-anywhere-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "cost-calculator-builder-pro-mock" {
   name       = "cost-calculator-builder-pro-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -19140,6 +19153,15 @@ target "ehcp-applyforaccount-mock" {
   context    = "../docker/ehcp-applyforaccount-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ehcp-applyforaccount-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "eibiz-imedia-files-mock" {
+  name       = "eibiz-imedia-files-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/eibiz-imedia-files-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/eibiz-imedia-files-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -44754,6 +44776,15 @@ target "request-f3-msglog-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "request-serious-play-mock" {
+  name       = "request-serious-play-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/request-serious-play-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/request-serious-play-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "request-tracker-mock" {
   name       = "request-tracker-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -61837,6 +61868,15 @@ target "wp-saveto-wishlist-mock" {
   context    = "../docker/wp-saveto-wishlist-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-saveto-wishlist-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-sds-mock" {
+  name       = "wp-sds-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-sds-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-sds-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
