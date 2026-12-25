@@ -5,7 +5,8 @@ AFR_PRODUCT  appointments | flickr | regmagic
 AFR_MODE     vuln | patched
 AFR_VARIANT  "" | other (echoes the request, not WordPress) | norest (appointments: no REST API) |
              nobooking (appointments: no booking page) | nokey (flickr: no API key) |
-             blocked (regmagic: admin-ajax refused) | subdir (regmagic: WordPress under /blog)
+             blocked (regmagic: admin-ajax refused) | subdir (regmagic: WordPress under /blog) |
+             cols14 (regmagic: forms table with 14 columns)
 """
 import json
 import os
@@ -95,8 +96,8 @@ class Handler(BaseHTTPRequestHandler):
             name = "Sample Contact Form"
             if VULN and "UNION" in form_id:
                 m = re.match(r"-1 UNION SELECT 1,0x([0-9a-f]+)((?:,0)+)$", form_id)
-                # the forms table has 15 columns
-                if not m or len(m.group(2)) // 2 != 13:
+                columns = 14 if VARIANT == "cols14" else 15
+                if not m or len(m.group(2)) // 2 != columns - 2:
                     return self._send(200, '<div class="rmagic">You are not authorized to see this page.</div>0')
                 name = bytes.fromhex(m.group(1)).decode()
             return self._send(200, '<div class="rmagic">Form <b>%s</b></div>0' % name)

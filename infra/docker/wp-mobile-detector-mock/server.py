@@ -9,7 +9,7 @@ GET <dir>/wp-content/plugins/wp-mobile-detector/resize.php without src  -> the p
 
 WPMD_MODE
   vuln     the data:// URL is fetched and stored under the cache folder
-  patched  resize.php refuses non-http sources (403)
+  patched  resize.php answers its GIF but stores no non-image file (3.6 behaviour)
   nowrite  resize.php answers a GIF but stores nothing (FP guard)
   noresize readme announces 3.5 but resize.php is absent (FP guard)
 """
@@ -48,10 +48,10 @@ class Handler(BaseHTTPRequestHandler):
             version = "3.6" if MODE == "patched" else "3.5"
             return self._send(200, "=== WP Mobile Detector ===\nStable tag: %s\n" % version)
         if path == BASE + "resize.php" and MODE != "noresize":
-            if not u.query and MODE != "patched":
+            if not u.query:
                 return self._send(200, GIF, "image/gif")
             if MODE == "patched":
-                return self._send(403, "Forbidden")
+                return self._send(200, GIF, "image/gif")
             src = (parse_qs(u.query).get("src") or [""])[0]
             pre = "data://text/plain;base64,"
             if not src.startswith(pre):
