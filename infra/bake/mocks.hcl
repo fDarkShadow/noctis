@@ -2102,6 +2102,7 @@ group "default" {
     "iboutique-mock",
     "ibproarcade-mock",
     "ibsng-show-multistr-xss-mock",
+    "icagenda-autologin-mock",
     "icecms-111673-mock",
     "icecms-111686-mock",
     "icecms-mock",
@@ -25268,6 +25269,15 @@ target "ibsng-show-multistr-xss-mock" {
   context    = "../docker/ibsng-show-multistr-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ibsng-show-multistr-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "icagenda-autologin-mock" {
+  name       = "icagenda-autologin-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/icagenda-autologin-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/icagenda-autologin-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
