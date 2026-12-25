@@ -6059,6 +6059,7 @@ group "default" {
     "wp-geo-mashup-4062-mock",
     "wp-google-maps-10692-mock",
     "wp-hash-form-mock",
+    "wp-helpdesk-uploads-mock",
     "wp-hide-my-wp-lite-mock",
     "wp-hmwp-woc-ltl-schedule-mock",
     "wp-html5-mp3-9177-mock",
@@ -60693,6 +60694,15 @@ target "wp-hash-form-mock" {
   context    = "../docker/wp-hash-form-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-hash-form-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-helpdesk-uploads-mock" {
+  name       = "wp-helpdesk-uploads-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-helpdesk-uploads-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-helpdesk-uploads-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
