@@ -1,4 +1,9 @@
 {
+  "CVE-2020-36847": {"primary":[],"secondary":[9.8]},
+  "CVE-2020-36849": {"primary":[],"secondary":[9.8]},
+  "CVE-2020-36892": {"primary":[9.8],"secondary":[]},
+  "CVE-2021-47703": {"primary":[7.2],"secondary":[]},
+  "CVE-2021-47718": {"primary":[7.5],"secondary":[]},
   "CVE-2024-13234": {"primary":[],"secondary":[7.5]},
   "CVE-2024-13320": {"primary":[],"secondary":[7.5]},
   "CVE-2024-13321": {"primary":[],"secondary":[7.5]},
