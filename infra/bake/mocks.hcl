@@ -6463,6 +6463,7 @@ group "default" {
     "zml-cgi-mock",
     "znc-irc-detect-mock",
     "znc-web-detect-mock",
+    "zombify-thegrid-linkfactory-mock",
     "zoneminder-5367-mock",
     "zoneminder-mock",
     "zoo-donations-2026-mock",
@@ -64320,6 +64321,15 @@ target "znc-web-detect-mock" {
   context    = "../docker/znc-web-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/znc-web-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "zombify-thegrid-linkfactory-mock" {
+  name       = "zombify-thegrid-linkfactory-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/zombify-thegrid-linkfactory-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/zombify-thegrid-linkfactory-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
