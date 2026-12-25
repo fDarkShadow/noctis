@@ -2617,6 +2617,7 @@ group "default" {
     "landesk-management-agent-detect-mock",
     "landray-oa-mock",
     "landray-oa-treexml-mock",
+    "langflow-10134-mock",
     "langflow-10561-mock",
     "langflow-120068-mock",
     "langflow-12940-mock",
@@ -2859,6 +2860,7 @@ group "default" {
     "mailhawk-anytrack-elfsight-wp-mock",
     "mailreader-mock",
     "mailspect-login-xss-mock",
+    "mailster-giftpro-omgfpro-uacf7pro-mock",
     "mailu-dkim-mock",
     "mailu-token-api-mock",
     "majordomo-mock",
@@ -29867,6 +29869,15 @@ target "landray-oa-treexml-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "langflow-10134-mock" {
+  name       = "langflow-10134-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/langflow-10134-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/langflow-10134-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "langflow-10561-mock" {
   name       = "langflow-10561-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -32026,6 +32037,15 @@ target "mailspect-login-xss-mock" {
   context    = "../docker/mailspect-login-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mailspect-login-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mailster-giftpro-omgfpro-uacf7pro-mock" {
+  name       = "mailster-giftpro-omgfpro-uacf7pro-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mailster-giftpro-omgfpro-uacf7pro-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mailster-giftpro-omgfpro-uacf7pro-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

@@ -15009,6 +15009,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## landray-oa-treexml-mock
 - landray-oa/CVE-2022-51036
 
+## langflow-10134-mock
+- langflow/CVE-2026-10134
+
 ## langflow-10561-mock
 - langflow/CVE-2026-10561
 - langflow/CVE-2026-85025
@@ -15945,6 +15948,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## mailspect-login-xss-mock
 - mailspect/mailspect-login-cgi-xss
+
+## mailster-giftpro-omgfpro-uacf7pro-mock
+- wordpress-giftware/CVE-2026-45444
+- wordpress-omgf-pro/CVE-2026-57700
+- wordpress-ultimate-addons-contact-form-7/CVE-2026-152461
+- wordpress-wp-mailster/CVE-2026-111832
 
 ## mailu-dkim-mock
 - mailu/CVE-2026-149986
