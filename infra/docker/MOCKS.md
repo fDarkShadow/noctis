@@ -1772,6 +1772,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - windows-smtp/ms10-024-smtp-mx-parsing-and-reply-memory
 - xlight-ftp/CVE-2010-2695
 
+## barcodelite-oliver-awesome-mock
+- wordpress-awesome-support/CVE-2024-13567
+- wordpress-barcode-scanner/CVE-2024-32589
+- wordpress-oliver-pos/CVE-2024-13513
+- wordpress-wp-database-backup/CVE-2024-12330
+- wordpress-wp-ultimate-exporter/CVE-2024-12315
+
 ## barracuda-esg-116606-mock
 - barracuda-esg/CVE-2026-116606
 
@@ -2532,6 +2539,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## chatdev-mock
 - chatdev/CVE-2026-58166
+
+## chatfiles-seobackup-export-mock
+- wordpress-post-page-copying-tool/CVE-2024-56300
+- wordpress-wise-chat/CVE-2024-13613
+- wordpress-woo-addon-uploads/CVE-2024-13622
+- wordpress-xagio-seo/CVE-2024-13807
 
 ## chatlive-27302-mock
 - wordpress-chatlive/CVE-2025-27302
@@ -8328,6 +8341,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - urbango-membership/CVE-2025-3278
 - userpro/CVE-2024-12822
 - userpro/CVE-2025-22311
+- vodafone-h500s/CVE-2022-4985
 - wordpress-aardvark-plugin/CVE-2025-69297
 - wordpress-abelle-theme/CVE-2025-69142
 - wordpress-ach-invoice-app/CVE-2025-22364
@@ -24766,6 +24780,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## vnc-server-detect-mock
 - vnc/vnc-server-detect
 
+## vodafone-h500s-mock
+- vodafone-h500s/CVE-2022-4985
+
 ## voipnow-mock
 - voipnow/voipnow-help-screen-lfi
 
@@ -28965,6 +28982,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## zenphoto-mock
 - zenphoto/CVE-2012-0993
+
+## zentao-mock
+- zentao/CVE-2022-4984
 
 ## zenworks-mobile-1081-mock
 - novell-zenworks-mobile/CVE-2013-1081

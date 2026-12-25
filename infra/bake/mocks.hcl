@@ -431,6 +431,7 @@ group "default" {
     "bamboo-5229-mock",
     "banner-ftp-mock",
     "banner-mail-mock",
+    "barcodelite-oliver-awesome-mock",
     "barracuda-esg-116606-mock",
     "barracuda-esg-mock",
     "barracuda-mock",
@@ -672,6 +673,7 @@ group "default" {
     "charx-mqtt-mock",
     "chaskiq-mock",
     "chatdev-mock",
+    "chatfiles-seobackup-export-mock",
     "chatlive-27302-mock",
     "chatterbug-125055-mock",
     "chatwiki-mock",
@@ -5257,6 +5259,7 @@ group "default" {
     "vnc-mock",
     "vnc-security-types-mock",
     "vnc-server-detect-mock",
+    "vodafone-h500s-mock",
     "voipnow-mock",
     "voltronic-mock",
     "vordel-traversal-mock",
@@ -6379,6 +6382,7 @@ group "default" {
     "zend-application-ini-mock",
     "zenith-tracker-mock",
     "zenphoto-mock",
+    "zentao-mock",
     "zenworks-mobile-1081-mock",
     "zenworks-mobile-1082-mock",
     "zenworks-mobile-xss-mock",
@@ -10288,6 +10292,15 @@ target "banner-mail-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "barcodelite-oliver-awesome-mock" {
+  name       = "barcodelite-oliver-awesome-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/barcodelite-oliver-awesome-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/barcodelite-oliver-awesome-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "barracuda-esg-116606-mock" {
   name       = "barracuda-esg-116606-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -12443,6 +12456,15 @@ target "chatdev-mock" {
   context    = "../docker/chatdev-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/chatdev-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "chatfiles-seobackup-export-mock" {
+  name       = "chatfiles-seobackup-export-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/chatfiles-seobackup-export-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/chatfiles-seobackup-export-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -53440,6 +53462,15 @@ target "vnc-server-detect-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "vodafone-h500s-mock" {
+  name       = "vodafone-h500s-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vodafone-h500s-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vodafone-h500s-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "voipnow-mock" {
   name       = "voipnow-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -63520,6 +63551,15 @@ target "zenphoto-mock" {
   context    = "../docker/zenphoto-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/zenphoto-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "zentao-mock" {
+  name       = "zentao-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/zentao-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/zentao-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
