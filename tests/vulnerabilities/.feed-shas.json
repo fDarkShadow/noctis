@@ -5952,7 +5952,7 @@
   "wordpress-delete-comments-by-status/CVE-2025-25130.yaml": "dc21010b365ebce4b154a22f3811dcfc085026ab9e422163f081bb54d339520c",
   "wordpress-news-magazine-x-theme/CVE-2025-24766.yaml": "01d19d506a4105951ab3e04005cb54fefefb768ed856a296d08f07038ffd95ed",
   "wordpress-pdf-generator-elementor/CVE-2025-24569.yaml": "fbe43e95aafeec73dcf752e80940ee999798c01ac278a1cb8e0b75363eccb5e9",
-  "wordpress-team-118group-agent/CVE-2025-23512.yaml": "b30d74d2c8cba4ec473735c7de51ca90b5897c570ad8a981ac28eb5c216cdce3",
+  "wordpress-team-118group-agent/CVE-2025-23512.yaml": "7c10eb9f041a647c529710a653957d8dfb26ebcbd4e9cd7afc4c0f6c36298a15",
   "wordpress-wp-cloud/CVE-2025-23819.yaml": "0b9aca5bb18cfbec8a675691e267426f3b9307e117e96eca16332862eab870f2",
   "wordpress-jet-blocks/CVE-2025-39451.yaml": "e56e5bb617f9c1d314f1ad5c3f6313816ac814d1a7473c37feb5928ac885e1fe",
   "wordpress-jet-elements/CVE-2025-39447.yaml": "63edd5a4d19e0d685edac1396b120755e819a94b5de5ba6ad62820154589a59d",
