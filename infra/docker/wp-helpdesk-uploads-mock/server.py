@@ -7,7 +7,7 @@
 #   patched  fixed version, listing blocked the way the fixed release does it
 #   exposed  no readme, directory browsable
 # MOCK_VARIANT: other (another plugin under the same path, no directory), catchall (every path answers a
-# listing of the requested path), empty (listing with no entry), hotlink (every upload needs a Referer).
+# listing of the requested path), empty (listing with no entry), hotlink (every upload needs a Referer), norest (no REST index).
 # MOCK_PREFIX: sub-directory install.
 import os
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -59,7 +59,7 @@ class Handler(BaseHTTPRequestHandler):
         if VARIANT == "catchall":
             return self._listing(path, ["temp_files/", "ticket_1/", "PoRapnX/", "2026/", "a.pdf"])
         home = f"http://{self.headers.get('Host', 'localhost')}{PREFIX}"
-        if path == f"{PREFIX}/" and url.query == "rest_route=/":
+        if path == f"{PREFIX}/" and url.query == "rest_route=/" and VARIANT != "norest":
             return self._send(200, '{"name":"Lab","home":"%s"}' % home.replace("/", "\\/"), "application/json")
         if path == f"{PREFIX}/wp-content/plugins/{PRODUCT}/readme.txt":
             if MODE == "exposed":
