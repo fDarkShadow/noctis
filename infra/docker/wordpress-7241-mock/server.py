@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """WP Database Backup mock for CVE-2020-7241 (plugin readme.txt version).
 
-WPDB_MODE=vuln (5.5) | patched (5.6). Optional: WPDB_VERSION, WPDB_DIR (install dir, e.g. /blog),
+WPDB_MODE=vuln (5.5) | patched (5.6). Optional: WPDB_VERSION, WPDB_STABLE, WPDB_OLDEST_FIRST, WPDB_DIR (install dir, e.g. /blog),
 WPDB_TITLE (readme title line, default "WP Database Backup"; another value mimics a different plugin).
 """
 import os
@@ -12,6 +12,13 @@ MODE = os.environ.get("WPDB_MODE", "patched")
 VERSION = os.environ.get("WPDB_VERSION") or ("5.5" if MODE == "vuln" else "5.6")
 DIR = os.environ.get("WPDB_DIR", "").rstrip("/")
 TITLE = os.environ.get("WPDB_TITLE", "WP Database Backup")
+# WPDB_STABLE=trunk mimics the old readmes: no numeric tag, the version only in the changelog
+# (WPDB_OLDEST_FIRST=1 lists it oldest first, as the earliest releases did).
+STABLE = os.environ.get("WPDB_STABLE") or VERSION
+ENTRIES = ["= %s =\n* Maintenance release." % v for v in (VERSION, "1.0.0")]
+if os.environ.get("WPDB_OLDEST_FIRST"):
+    ENTRIES.reverse()
+CHANGELOG = "\n\n".join(ENTRIES)
 PLUGIN = DIR + "/wp-content/plugins/wp-database-backup/"
 
 README = """=== %s ===
@@ -25,8 +32,7 @@ Backup your WordPress database.
 
 == Changelog ==
 
-= %s =
-* Maintenance release.
+%s
 """
 
 
@@ -46,7 +52,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         path = self.path.split("?")[0]
         if path == PLUGIN + "readme.txt":
-            self._send(200, README % (TITLE, VERSION, VERSION))
+            self._send(200, README % (TITLE, STABLE, CHANGELOG))
         else:
             self._send(404, "Not found")
 

@@ -4,7 +4,7 @@
   gather_facts: false
   vars:
     cve_id: "asset-manager-upload-version"
-    expected_cves: []
+    expected_cves: ["CVE-2012-10026"]
     feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wordpress/asset-manager-upload-version.yaml"
   roles:
     - common_docker
