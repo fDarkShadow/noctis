@@ -46,6 +46,13 @@ class Handler(BaseHTTPRequestHandler):
                 return self._send(404, '{"statusCode":404,"success":false,"message":"User Not Found","stack":{}}', js)
             return self._send(401, '{"message":"Invalid or Missing token"}', js)
         if path == "/api/v1/node-load-method/customMCP":
+            # an API key opens the route; 3.0.6 no longer evaluates the configuration
+            if MODE in ("login", "patched") and self.headers.get("Authorization") == "Bearer noctis-mock-api-key":
+                config = json.loads(body)["inputs"]["mcpServerConfig"]
+                name = "No Available Actions"
+                if MODE == "login" and "48271*7919" in config:
+                    name = "noctis%d" % (48271 * 7919)
+                return self._send(200, '[{"label":"%s","name":"%s"}]' % (name.upper(), name), js)
             if MODE != "vuln":
                 return self._send(401, '{"message":"Invalid or Missing token"}', js)
             config = json.loads(body)["inputs"]["mcpServerConfig"]

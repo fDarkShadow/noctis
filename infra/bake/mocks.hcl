@@ -95,6 +95,7 @@ group "default" {
     "advantech-mesr901-mock",
     "advantech-mock",
     "advantech-webaccess-detect-mock",
+    "aem-forms-debug-mock",
     "aenovo-db-mock",
     "aeromail-detect-mock",
     "aerospike-info-mock",
@@ -2303,6 +2304,7 @@ group "default" {
     "jboss-on-detect-mock",
     "jdwp-detect-mock",
     "jeewms-mock",
+    "jehc-bpm-mock",
     "jenkins-0792-mock",
     "jenkins-1000068-mock",
     "jenkins-1000861-mock",
@@ -6333,6 +6335,7 @@ group "default" {
     "xuezhuli-filesharing-web-detect-mock",
     "xweb-evo-mock",
     "xwiki-4640-mock",
+    "xwiki-fullcalendar-mock",
     "xwiki-mock",
     "xwiki-promacros-mock",
     "xx-net-mock",
@@ -7302,6 +7305,15 @@ target "advantech-webaccess-detect-mock" {
   context    = "../docker/advantech-webaccess-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/advantech-webaccess-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "aem-forms-debug-mock" {
+  name       = "aem-forms-debug-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/aem-forms-debug-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/aem-forms-debug-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -27051,6 +27063,15 @@ target "jeewms-mock" {
   context    = "../docker/jeewms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/jeewms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "jehc-bpm-mock" {
+  name       = "jehc-bpm-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/jehc-bpm-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/jehc-bpm-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -63129,6 +63150,15 @@ target "xwiki-4640-mock" {
   context    = "../docker/xwiki-4640-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/xwiki-4640-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "xwiki-fullcalendar-mock" {
+  name       = "xwiki-fullcalendar-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/xwiki-fullcalendar-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/xwiki-fullcalendar-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
