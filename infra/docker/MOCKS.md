@@ -1167,6 +1167,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## autobangumi-mock
 - autobangumi/CVE-2026-58466
 
+## autogpt-mock
+- autogpt/CVE-2026-130169
+
 ## automad-mock
 - automad/CVE-2026-45332
 
@@ -22137,6 +22140,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## saurus-cms-1562-mock
 - saurus-cms/CVE-2015-1562
 
+## saurus-cms-50567-mock
+- saurus-cms/CVE-2025-50567
+
 ## sauter-modulo-mock
 - sauter-modulo/CVE-2025-41722
 - sauter-modulo/CVE-2025-41723
@@ -24490,6 +24496,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## typo3-scripts-download-mock
 - typo3/typo3-scripts-download-path-traversal
+
+## typo3-sr-feuser-register-mock
+- typo3-sr-feuser-register/CVE-2025-48200
 
 ## typo3-translations-mock
 - typo3/typo3-translations-php-file-disclosure
