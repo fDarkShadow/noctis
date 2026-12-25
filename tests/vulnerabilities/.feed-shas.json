@@ -5573,6 +5573,7 @@
   "tg8-firewall/CVE-2021-4470.yaml": "9fb9ce7900d84b8ba5114ce68f3eaeeff53a1d6915c23c7847b6065317c66eb5",
   "tg8-firewall/CVE-2021-4471.yaml": "de250182876dd471231c14565b65c8fefd950c6f3061458022cc707dced968c0",
   "wordpress-link-factory/CVE-2026-15413.yaml": "faf15f27cc35784c8c0743d68ddcc971451176a163fb828ce639400e0efad2c8",
+  "wordpress-modular-connector/CVE-2026-23550.yaml": "c6659ef39b70b10672d773feff60703bcec7df46a491886848924338d89c5ee5",
   "wordpress-modular-connector/CVE-2026-23800.yaml": "a143c8483663958cc157a17c2dc3dfca13f58743745b574ae624c360b97d2e11",
   "wordpress-the-grid/CVE-2026-94169.yaml": "8f666310cf3ae29aa039b7d146727b7a171aeb349d2d85cf4e8431e4e1265d33",
   "wordpress-zombify/CVE-2026-94503.yaml": "a88a243ddc0df25cef7acefc1401af95e04905209efdd9a62e9e472a69598c41",
