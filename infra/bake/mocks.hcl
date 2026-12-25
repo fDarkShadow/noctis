@@ -1435,6 +1435,7 @@ group "default" {
     "emc-mr-detect-mock",
     "emc-networker-detect-mock",
     "emo-realty-manager-mock",
+    "employee-records-mock",
     "emule-mock",
     "endonesia-mod-mock",
     "energine-mock",
@@ -4430,6 +4431,7 @@ group "default" {
     "seeyon-oa-wpsassist-mock",
     "segue-cms-mock",
     "selea-targa-mock",
+    "selea-targa-utils-mock",
     "selena-sol-guestbook-mock",
     "semantic-mediawiki-1212-mock",
     "semantic-mediawiki-smwtask-mock",
@@ -4589,6 +4591,7 @@ group "default" {
     "smanga-mock",
     "smart-gateways-meter-mock",
     "smart-php-poll-auth-bypass-mock",
+    "smart-product-review-mock",
     "smartermail-24423-mock",
     "smartermail-52691-mock",
     "smartermail-http-detect-mock",
@@ -4679,6 +4682,7 @@ group "default" {
     "sophos-xg-firewall-admin-detect-mock",
     "sophos-xg-firewall-user-detect-mock",
     "soplanning-mock",
+    "sound4-log-mock",
     "sound4-upgfile-mock",
     "sourcebans-xajax-mock",
     "sourcefire-report-cgi-lfi-mock",
@@ -6382,6 +6386,7 @@ group "default" {
     "zen-time-tracking-mock",
     "zencart-install-sql-mock",
     "zend-application-ini-mock",
+    "zendto-mock",
     "zenith-tracker-mock",
     "zenphoto-mock",
     "zentao-mock",
@@ -19277,6 +19282,15 @@ target "emo-realty-manager-mock" {
   context    = "../docker/emo-realty-manager-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/emo-realty-manager-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "employee-records-mock" {
+  name       = "employee-records-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/employee-records-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/employee-records-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -46046,6 +46060,15 @@ target "selea-targa-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "selea-targa-utils-mock" {
+  name       = "selea-targa-utils-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/selea-targa-utils-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/selea-targa-utils-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "selena-sol-guestbook-mock" {
   name       = "selena-sol-guestbook-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -47467,6 +47490,15 @@ target "smart-php-poll-auth-bypass-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "smart-product-review-mock" {
+  name       = "smart-product-review-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/smart-product-review-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/smart-product-review-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "smartermail-24423-mock" {
   name       = "smartermail-24423-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -48269,6 +48301,15 @@ target "soplanning-mock" {
   context    = "../docker/soplanning-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/soplanning-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sound4-log-mock" {
+  name       = "sound4-log-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sound4-log-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sound4-log-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -63553,6 +63594,15 @@ target "zend-application-ini-mock" {
   context    = "../docker/zend-application-ini-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/zend-application-ini-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "zendto-mock" {
+  name       = "zendto-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/zendto-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/zendto-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

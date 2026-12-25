@@ -5178,6 +5178,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## emo-realty-manager-mock
 - emo-realty-manager/CVE-2010-5006
 
+## employee-records-mock
+- employee-records-system/CVE-2021-4462
+
 ## emule-mock
 - emule/CVE-2004-1892
 
@@ -22071,6 +22074,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## selea-targa-mock
 - selea-targa/CVE-2025-34022
 
+## selea-targa-utils-mock
+- selea-targa/CVE-2021-47728
+
 ## selena-sol-guestbook-mock
 - selena-sol-guestbook/CVE-1999-0237
 
@@ -22652,6 +22658,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## smart-php-poll-auth-bypass-mock
 - smart-php-poll/smart-php-poll-auth-bypass
 
+## smart-product-review-mock
+- wordpress-smart-product-review/CVE-2021-4455
+
 ## smartermail-24423-mock
 - smartermail/CVE-2026-24423
 
@@ -22932,6 +22941,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## soplanning-mock
 - soplanning/CVE-2026-40543
+
+## sound4-log-mock
+- sound4/CVE-2022-50788
 
 ## sound4-upgfile-mock
 - sound4/CVE-2022-50796
@@ -28985,6 +28997,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## zend-application-ini-mock
 - zend-framework/zend-application-ini-disclosure
+
+## zendto-mock
+- zendto/CVE-2021-47667
 
 ## zenith-tracker-mock
 - zenith-satellite-tracker/CVE-2025-56563
