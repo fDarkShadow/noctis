@@ -6215,7 +6215,7 @@
   "esri-portal-arcgis/CVE-2025-4967.yaml": "eb8ce737439f8a5d5488bd2ab1a639c6606704fd357c2069a6f87dcb40acc6c1",
   "minova-tta/CVE-2025-7426.yaml": "02773ad70f04e3f88c1f28ba46e9da31d1ad08906a91630f9ef84ab944c91f1f",
   "phproxy/CVE-2025-52362.yaml": "5fe42f6aeb2432ed7168741795367500db6ef0619cdfc7bff2dc0307e21bfa5d",
-  "zentao/CVE-2022-4984.yaml": "7d366c65c75994ccc6e3c72f0567d8218ca6b0a54a68c45e1bbccbc02c6ea03f",
+  "zentao/CVE-2022-4984.yaml": "2d394d850d310fd6109ca301d2d5aee293bd449477fde413404010405c45d9f7",
   "zitadel/CVE-2025-67494.yaml": "b7a865f33225cf637579dbc4fec7d57f8ff7d6aa2fd6844ca2773598728fdf69",
   "mattermost/mattermost-detect.yaml": "dc886a1cdade96f37ba5d4c5f60842e50930ff27208d59bd9f8ba235c55b88f4",
   "maxkb/CVE-2026-44847.yaml": "db45efef22d01ef9003f539b127480be8cf9faefdbafcd28bed5527a4aeeb029",
