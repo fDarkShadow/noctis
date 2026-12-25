@@ -1186,10 +1186,12 @@ group "default" {
     "dlink-dcs-mock",
     "dlink-dir-alphanetworks-telnet-mock",
     "dlink-dir-detect-mock",
+    "dlink-dir-servicecgi-mock",
     "dlink-dir-session-cgi-mock",
     "dlink-dir100-7051-mock",
     "dlink-dir100-7055-mock",
     "dlink-dir100-mock",
+    "dlink-dir1260-hnap-mock",
     "dlink-dir3040-mock",
     "dlink-dir645-7389-mock",
     "dlink-dir645-getcfg-mock",
@@ -1210,6 +1212,7 @@ group "default" {
     "dlink-dns320-16057-mock",
     "dlink-dns320-25506-mock",
     "dlink-dns320-sms-test-mock",
+    "dlink-dns343-mailtest-mock",
     "dlink-dsl-15655-mock",
     "dlink-dsl-15656-mock",
     "dlink-dsl-detect-mock",
@@ -4668,6 +4671,7 @@ group "default" {
     "sophos-xg-firewall-admin-detect-mock",
     "sophos-xg-firewall-user-detect-mock",
     "soplanning-mock",
+    "sound4-upgfile-mock",
     "sourcebans-xajax-mock",
     "sourcefire-report-cgi-lfi-mock",
     "sp-client-document-manager-mock",
@@ -17040,6 +17044,15 @@ target "dlink-dir-detect-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "dlink-dir-servicecgi-mock" {
+  name       = "dlink-dir-servicecgi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dlink-dir-servicecgi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dlink-dir-servicecgi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "dlink-dir-session-cgi-mock" {
   name       = "dlink-dir-session-cgi-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -17073,6 +17086,15 @@ target "dlink-dir100-mock" {
   context    = "../docker/dlink-dir100-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dlink-dir100-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dlink-dir1260-hnap-mock" {
+  name       = "dlink-dir1260-hnap-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dlink-dir1260-hnap-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dlink-dir1260-hnap-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -17253,6 +17275,15 @@ target "dlink-dns320-sms-test-mock" {
   context    = "../docker/dlink-dns320-sms-test-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dlink-dns320-sms-test-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dlink-dns343-mailtest-mock" {
+  name       = "dlink-dns343-mailtest-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dlink-dns343-mailtest-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dlink-dns343-mailtest-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -48155,6 +48186,15 @@ target "soplanning-mock" {
   context    = "../docker/soplanning-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/soplanning-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sound4-upgfile-mock" {
+  name       = "sound4-upgfile-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sound4-upgfile-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sound4-upgfile-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
