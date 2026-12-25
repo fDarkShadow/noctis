@@ -5,13 +5,12 @@
   "eibiz-imedia/CVE-2020-36892.yaml": "513fca27e440dcc9581be6f7632cd210d543f449c60d422190f09a90ed39f4de",
   "flashchat/CVE-2013-10038.yaml": "fc76cdd4bbb4a640df58c455cefed12b433cafdb42f41d03202e6d08f071aeb0",
   "fortimanager/CVE-2024-35277.yaml": "89ca729b49f8b990672e40e655c24ac31f4817c6c74eb39e3ccda06712463dcb",
-<<<<<<< HEAD
-  "goanywhere/CVE-2025-10035.yaml": "6103c3cf10757b49473a294f815090d16b11b750dba6164bc2b619faaa079d77",
-  "koha/CVE-2025-22954.yaml": "8ab841bee1a3dabe94406f863ca97106db779df43d354290eefb6bfac99f896e",
-=======
   "havalite/CVE-2013-10055.yaml": "499ad76de3d3833cc6f4768394f76b13b5704c52a8523285de09d26b346dda93",
   "librettocms/CVE-2013-10054.yaml": "ad78bba033b660156bd94b987a9708da4d04a2a73e2f0b32c1591b0e75c1fe39",
->>>>>>> origin/main
+  "goanywhere/CVE-2025-10035.yaml": "6103c3cf10757b49473a294f815090d16b11b750dba6164bc2b619faaa079d77",
+  "koha/CVE-2025-22954.yaml": "8ab841bee1a3dabe94406f863ca97106db779df43d354290eefb6bfac99f896e",
+  "screen-sft-dab/CVE-2023-7328.yaml": "d56ae7ce4726d92bc4e638a89523ed67c5fb44eda856e99e8075e9a9a1f62868",
+  "wegia/CVE-2025-26615.yaml": "8f10e2ef13b32ed302be9395e54f0d7ef9ca5839e4fd99322156055bf2ec6f60",
   "openbmcs/CVE-2021-47703.yaml": "d8f8136820de41b3254a6ce0efba641cecf2d8ec9f5d717445342157bf169331",
   "openbmcs/CVE-2021-47718.yaml": "b307c914324ce6e21012264f50f3db15e23704fdaea3dd21a9f8f0be740d153a",
   "ozeki-sms-gateway/CVE-2023-7327.yaml": "4fd1fc98dd0fc5fd00c99251b6ba8a8cc69a4459b2099acb1710a2cb6f6049d7",
@@ -21,13 +20,6 @@
   "tinycontrol-lk3/CVE-2023-7329.yaml": "6295cdc5990bb16a964a7b55759d35707116dcc8d322bbba0e646f56ae8de001",
   "polyaxon/CVE-2024-9362.yaml": "53466c97b49075c03be56888bcec03a90b02eae3b461539c26b41598fd1f79f9",
   "request-serious-play/CVE-2020-36876.yaml": "4cbfe90a8ad63609fbd83dc3d7a9dbd49e33799ebf3aaf6dcb22b3abed5f0742",
-<<<<<<< HEAD
-  "screen-sft-dab/CVE-2023-7328.yaml": "d56ae7ce4726d92bc4e638a89523ed67c5fb44eda856e99e8075e9a9a1f62868",
-  "spinetix-fusion/CVE-2020-36887.yaml": "7d3334fb6f78f7216ef4f2b846ef905ec08a0565f64ee276e8b22ef5f11b6b3c",
-  "userpro/CVE-2024-12822.yaml": "ee7073c8fac5bc1eb7a6d7edb1d0761df916f6fbb7047b1f65a8c196cdaccf55",
-  "vodafone-h500s/CVE-2022-4985.yaml": "66d2de34cf32e348e1990d647aaf80d1a3429b3985bae4edcade66992be03083",
-  "wegia/CVE-2025-26615.yaml": "8f10e2ef13b32ed302be9395e54f0d7ef9ca5839e4fd99322156055bf2ec6f60",
-=======
   "langflow/CVE-2026-10134.yaml": "cc3df704cb0ada622a0db791ebe33f094448da700349ee219cf8e44560e413ef",
   "wordpress-giftware/CVE-2026-45444.yaml": "b8bb4071f3c1cc2e577ce2f2c4e1129bd1122391b932816629bd300e09b1f4d3",
   "wordpress-omgf-pro/CVE-2026-57700.yaml": "4ae1d8a693964371ce42033020a4f419443561941df4ec8c25a35699540d4705",
@@ -37,7 +29,6 @@
   "userpro/CVE-2024-12822.yaml": "ee7073c8fac5bc1eb7a6d7edb1d0761df916f6fbb7047b1f65a8c196cdaccf55",
   "vodafone-h500s/CVE-2022-4985.yaml": "66d2de34cf32e348e1990d647aaf80d1a3429b3985bae4edcade66992be03083",
   "webtester/CVE-2013-10037.yaml": "8c7e0afd1f79a7ec14da15ee2e403158693deacd8660e2dcabc9caad4604d436",
->>>>>>> origin/main
   "wordpress-ads-pro/CVE-2024-13322.yaml": "ec701072336d36488cf5a2a46aea5cdf19a91ccc65e7cbfa0e449985639270cf",
   "wordpress-ait-csv-import-export/CVE-2020-36849-upload.yaml": "f70e37688a2f3c38b493319b899020a95059052c394c37ae7e48d5942fd72438",
   "wordpress-ait-csv-import-export/CVE-2020-36849.yaml": "ee828c3624c0c8f44d1e9063aa0101ae36383680e6e68d1298c86370220fb991",
