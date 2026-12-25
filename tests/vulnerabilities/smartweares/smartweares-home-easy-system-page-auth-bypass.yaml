@@ -1,4 +1,4 @@
-# Smartweares HOME easy system page authentication bypass (no CVE)
+# Smartweares HOME easy system page authentication bypass (CVE-2019-25235, ZSL-2019-5540)
 #
 # The web interface of the Smartweares HOME easy gateway serves its system settings page /web-en/system.html without a login.
 #
@@ -14,18 +14,22 @@ uid: 78679fb1-8d3a-4d1b-a17e-d29714dc88f9
 name: "Smartweares HOME easy system page authentication bypass"
 description: |
   Tests the Smartweares HOME easy web interface for the missing authentication on its
-  system settings page. The feed requests /web-en/system.html and checks for a 200 reply
+  system settings page (CVE-2019-25235, HOME easy 1.0.9 and earlier). The feed requests /web-en/system.html and checks for a 200 reply
   holding the Network Settings and Change Password elements of that page. A control
   request for an absent file in the same folder must not return them, so a server that
   answers every path alike is not reported.
-cves: []
-severity: medium
+cves: [CVE-2019-25235]
+cvss: 9.8
+severity: critical
 category: auth-bypass
 confidence_base: 0.30
 tags: ["smartweares", "home-easy", "iot", "auth-bypass", "misconfig", "unauthenticated"]
 services: [http, https]
 author: noctis
-version: "1.0.0"
+version: "1.1.0"
+references:
+  - "https://nvd.nist.gov/vuln/detail/CVE-2019-25235"
+  - "https://www.exploit-db.com/exploits/47595"
 
 steps:
   - id: init-resp
@@ -105,7 +109,7 @@ steps:
     condition: "ctrl.status != 0 && ctrl_hit == false"
     on_match:
       finding:
-        title: "Smartweares HOME easy system page authentication bypass"
+        title: "Smartweares HOME easy system page authentication bypass (CVE-2019-25235)"
         description: "An unauthenticated request for /web-en/system.html returned the system settings page of the Smartweares HOME easy gateway (Network Settings and Change Password), while a request for an absent file next to it did not."
         remediation: "Install a firmware release that requires a login for every page of the web interface, change the administration password, and do not expose the gateway to untrusted networks."
         confidence_delta: 0.45
