@@ -3645,6 +3645,7 @@ group "default" {
     "orion-4493-mock",
     "oriondb-xss-mock",
     "ortro-mock",
+    "osc-tvt-pacsone-flir-mock",
     "osclass-52336-mock",
     "osclass-mock",
     "oscmax-mock",
@@ -39027,6 +39028,15 @@ target "ortro-mock" {
   context    = "../docker/ortro-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ortro-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "osc-tvt-pacsone-flir-mock" {
+  name       = "osc-tvt-pacsone-flir-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/osc-tvt-pacsone-flir-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/osc-tvt-pacsone-flir-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
