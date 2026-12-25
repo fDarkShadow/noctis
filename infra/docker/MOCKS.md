@@ -4021,6 +4021,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## datum-psm-mock
 - datum-psm/datum-psm-default-credentials
 
+## dawa-pharma-mock
+- dawa-pharma/CVE-2023-53734
+
 ## db-gpt-10902-mock
 - db-gpt/CVE-2024-10902
 
@@ -21907,6 +21910,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sandbox-admin-lfi-mock
 - sandbox/sandbox-admin-lfi
 
+## sangfor-bm-mock
+- sangfor-behavior-management/CVE-2023-7307
+
 ## sangfor-edr-mock
 - sangfor-edr/CVE-2025-34041
 
@@ -22062,6 +22068,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## seaweedfs-mock
 - seaweedfs/CVE-2026-73080
+
+## secgate3600-mock
+- secgate3600/CVE-2023-7308
 
 ## securden-pam-mock
 - securden-unified-pam/CVE-2025-53118
@@ -26072,6 +26081,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-beeteam368-extensions-mock
 - wordpress-beeteam368-extensions/CVE-2025-25174
 
+## wordpress-betterlinks-mock
+- wordpress-betterlinks/CVE-2023-45104
+
 ## wordpress-bit-form-mock
 - wordpress-bit-form/CVE-2025-6679
 
@@ -27246,6 +27258,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-twitter-feed-4825-mock
 - wordpress/CVE-2010-4825
+
+## wordpress-uacf7-export-mock
+- wordpress-ultimate-addons-contact-form-7/CVE-2023-47693
 
 ## wordpress-udraw-mock
 - wordpress-udraw/CVE-2026-128853
