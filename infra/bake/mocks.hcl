@@ -2331,6 +2331,7 @@ group "default" {
     "jdwp-detect-mock",
     "jeewms-mock",
     "jehc-bpm-mock",
+    "jena-fuseki-mock",
     "jenkins-0792-mock",
     "jenkins-1000068-mock",
     "jenkins-1000861-mock",
@@ -3095,6 +3096,7 @@ group "default" {
     "minidvblinux-webif-mock",
     "minio-mock",
     "miniorange-47670-mock",
+    "miniorange-77995-mock",
     "miniorange-78074-mock",
     "miniorange-estate-blanka-mock",
     "minishare-mock",
@@ -4637,6 +4639,7 @@ group "default" {
     "sitescope-admin-server-mock",
     "sitescope-mgmt-mock",
     "sitex-mock",
+    "siyuan-72811-mock",
     "siyuan-mock",
     "siyuan-publish-access-mock",
     "skadate-blogs-xss-mock",
@@ -27380,6 +27383,15 @@ target "jehc-bpm-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "jena-fuseki-mock" {
+  name       = "jena-fuseki-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/jena-fuseki-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/jena-fuseki-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "jenkins-0792-mock" {
   name       = "jenkins-0792-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -34217,6 +34229,15 @@ target "miniorange-47670-mock" {
   context    = "../docker/miniorange-47670-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/miniorange-47670-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "miniorange-77995-mock" {
+  name       = "miniorange-77995-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/miniorange-77995-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/miniorange-77995-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -47987,6 +48008,15 @@ target "sitex-mock" {
   context    = "../docker/sitex-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sitex-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "siyuan-72811-mock" {
+  name       = "siyuan-72811-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/siyuan-72811-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/siyuan-72811-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

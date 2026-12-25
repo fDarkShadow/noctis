@@ -5605,6 +5605,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - joomla-fabrik/CVE-2026-76597
 - joomla-fabrik/CVE-2026-76602
 - joomla-fabrik/CVE-2026-76604
+- joomla-fabrik/CVE-2026-76605
+- joomla-fabrik/CVE-2026-76606
 
 ## fabrik-folders-mock
 - joomla-fabrik/CVE-2026-145519
@@ -14099,6 +14101,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## jehc-bpm-mock
 - jehc-bpm/CVE-2025-45854
 
+## jena-fuseki-mock
+- apache-jena/CVE-2026-86155
+
 ## jenkins-0792-mock
 - jenkins/CVE-2016-0792
 
@@ -16677,6 +16682,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## miniorange-47670-mock
 - wordpress-miniorange-social-login/CVE-2025-47670
+
+## miniorange-77995-mock
+- joomla-miniorange/CVE-2026-77995
 
 ## miniorange-78074-mock
 - joomla-miniorange/CVE-2026-78074
@@ -22808,6 +22816,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## sitex-mock
 - sitex/CVE-2009-1846
+
+## siyuan-72811-mock
+- siyuan/CVE-2026-72811
 
 ## siyuan-mock
 - siyuan/CVE-2026-100644
