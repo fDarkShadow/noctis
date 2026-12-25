@@ -147,7 +147,8 @@ pub fn first_byte_wait(timeout_secs: u64) -> Duration {
 /// Read one reply: wait up to `first_wait` for the first byte, then read until
 /// no bytes arrive for `READ_IDLE_MS`, EOF, or the byte cap. With `framing`, the
 /// reply ends as soon as the announced frame is in, and a frame still short of
-/// its length may pause for up to `first_wait`.
+/// its length may pause, but the whole read is bounded by `first_wait` so a peer
+/// trickling bytes cannot hold the step.
 async fn read_reply<S: AsyncReadExt + Unpin>(
     stream: &mut S,
     first_wait: Duration,
@@ -155,8 +156,11 @@ async fn read_reply<S: AsyncReadExt + Unpin>(
 ) -> Vec<u8> {
     let mut acc = Vec::new();
     let mut chunk = [0u8; 4096];
+    let deadline = tokio::time::Instant::now() + first_wait;
     loop {
-        let wait = if acc.is_empty() || framing.is_some() {
+        let wait = if framing.is_some() {
+            deadline.saturating_duration_since(tokio::time::Instant::now())
+        } else if acc.is_empty() {
             first_wait
         } else {
             Duration::from_millis(READ_IDLE_MS)
@@ -583,6 +587,22 @@ mod tests {
             assert!(start.elapsed() < Duration::from_secs(5));
             writer.abort();
         }
+    }
+
+    /// A peer trickling an announced frame byte by byte cannot outlast `first_wait`.
+    #[tokio::test]
+    async fn framed_reply_has_an_overall_deadline() {
+        let (mut server, mut client) = tokio::io::duplex(64);
+        let writer = tokio::spawn(async move {
+            server.write_all(&[0, 0, 0xff, 0xff]).await.unwrap();
+            loop {
+                tokio::time::sleep(Duration::from_secs(1)).await;
+                server.write_all(&[1]).await.unwrap();
+            }
+        });
+        let got = read_reply(&mut client, first_byte_wait(3), Some(ReplyFraming::Nbss)).await;
+        assert!(got.len() < 12, "{}", got.len());
+        writer.abort();
     }
 
     #[tokio::test]
