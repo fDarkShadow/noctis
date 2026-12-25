@@ -1,0 +1,5 @@
+FROM noctis/py-mock-base:latest
+RUN openssl dhparam -dsaparam -out /app/dh.pem 2048
+COPY server.py /app/server.py
+ENV OPSVIEW_MODE=vuln
+EXPOSE 5666
