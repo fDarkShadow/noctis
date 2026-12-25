@@ -17,22 +17,27 @@
 # (GPL-2.0-only); same upload request, same stored-name parsing and download path. Deviation: the benign proof
 # is a computed marker instead of phpinfo() output.
 uid: 391df09d-1e0c-4c12-be12-7da38e3d6ad2
-name: "WordPress N-Media Website Contact Form unauthenticated upload and PHP code execution"
+name: "WordPress N-Media Website Contact Form unauthenticated upload and PHP code execution (CVE-2015-10137)"
 description: |
   The nm_webcontact_upload_file action of the WordPress N-Media Website Contact Form plugin accepts file
-  uploads without any login and stores them in a web-served directory, so an uploaded PHP file can be run.
+  uploads without any login and stores them in a web-served directory, so an uploaded PHP file can be run
+  (CVE-2015-10137, releases up to 1.3.4).
 
   This check uploads a small PHP file whose output is the product of two random numbers, requests the stored
   file from the contact_files directory, and reports the issue when the reply holds the product, which only
-  a server running the uploaded file can compute. The uploaded file removes itself when it runs.
-cves: []
+  a server running the uploaded file can compute. The uploaded file removes itself when it runs; because it
+  writes on the target, the test only runs when destructive tests are allowed.
+cves: [CVE-2015-10137]
+cvss: 9.8
 severity: critical
 category: rce
 confidence_base: 0.30
-tags: [wordpress, nmedia-website-contact-form, file-upload, rce, php, intrusive]
+tags: [wordpress, nmedia-website-contact-form, file-upload, rce, php, intrusive, destructive]
 services: [http, https]
 author: noctis
-version: "1.0.0"
+version: "1.1.0"
+references:
+  - "https://nvd.nist.gov/vuln/detail/CVE-2015-10137"
 # Source: OpenVAS/Greenbone NASL 2015/gb_wordpress_nmedia_website_contact_form_file_upload_vuln.nasl (GPL-2.0-only)
 
 steps:

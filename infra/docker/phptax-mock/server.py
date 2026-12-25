@@ -2,12 +2,13 @@
 # Mock for the PhpTax drawimage.php pfilez command injection.
 #
 # PTX_MODE
-#   vuln    : drawimage.php runs "echo X$((a*b)) > ./file" (and "rm ./file") found after a ";" in pfilez; files are served back.
+#   vuln    : drawimage.php runs "echo X$((a*b)) > ./file" (and "rm ./file", "sleep n") found after a ";" in pfilez; files are served back.
 #   patched : the index page exists but pfilez is not executed.
 #   echo    : every URL answers with the request line reflected (nothing is evaluated).
 # PTX_DIR : install folder, default "/phptax"; other folders answer 404.
 import os
 import re
+import time
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from urllib.parse import parse_qsl, unquote_plus, urlsplit
 
@@ -18,6 +19,7 @@ DIR = os.environ.get("PTX_DIR", "/phptax")
 FILES = {}
 ECHO = re.compile(r"echo (\S+?)\$\(\((\d+)\*(\d+)\)\) > \./([A-Za-z0-9._-]+)")
 RM = re.compile(r"rm \./([A-Za-z0-9._-]+)")
+SLEEP = re.compile(r"sleep (\d+)")
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -47,7 +49,10 @@ class Handler(BaseHTTPRequestHandler):
         elif name == "drawimage.php":
             pf = dict(parse_qsl(parts.query, keep_blank_values=True)).get("pfilez", "")
             if MODE == "vuln":
-                for cmd in pf.split(";"):
+                for cmd in pf.split("#")[0].split(";"):
+                    m = SLEEP.fullmatch(cmd.strip())
+                    if m:
+                        time.sleep(min(int(m.group(1)), 10))
                     m = ECHO.search(cmd)
                     if m:
                         FILES[m.group(4)] = m.group(1) + str(int(m.group(2)) * int(m.group(3))) + "\n"
