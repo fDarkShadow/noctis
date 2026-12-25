@@ -8,7 +8,8 @@ from mocklib import serve
 # vuln: a backup was generated and is left in the web root; patched: no such file; catchall: every URL answers a
 # gzip archive; html: every URL answers a login page; other: a gzip file of that name on a host without setup.cgi.
 MODE = os.environ.get("UBEE_MODE", "patched")
-ARCHIVE = b"\x1f\x8b\x08\x00\x00\x00\x00\x00\x00\x03" + b"\x00" * 20
+# 12-byte device header, then the gzip data (layout from the published proof of concept).
+ARCHIVE = b"\x00\x00\x32\x26\xff\xa4\x86\xbe\x00\x00\x01\x15" + b"\x1f\x8b\x08\x00\x00\x00\x00\x00\x00\x03" + b"\x00" * 20
 
 class Handler(BaseHTTPRequestHandler):
     def log_message(self, *args): pass
