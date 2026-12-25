@@ -13439,6 +13439,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ibsng-show-multistr-xss-mock
 - ibsng/ibsng-show-multistr-xss
 
+## icagenda-autologin-mock
+- joomla-icagenda/CVE-2026-154499
+
 ## icecms-111673-mock
 - icecms/CVE-2026-111673
 
