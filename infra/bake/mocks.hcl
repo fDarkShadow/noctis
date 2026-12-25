@@ -3685,6 +3685,7 @@ group "default" {
     "owncloud-5666-mock",
     "owncloud-datadir-mock",
     "owncloud-graphapi-mock",
+    "ozeki-sms-gateway-mock",
     "p1-wimax-modem-login-mock",
     "p4-search-jdwp-mock",
     "p4-search-mock",
@@ -4322,6 +4323,8 @@ group "default" {
     "ruckus-unleashed-mock",
     "ruflo-mcp-bridge-mock",
     "ruijie-nbr-mock",
+    "ruijie-nbr-upload-mock",
+    "ruijie-rg-uac-mock",
     "runtipi-mock",
     "ruoyi-login-mock",
     "rusersd-mock",
@@ -4959,6 +4962,7 @@ group "default" {
     "tiny-bootstrap-elements-mock",
     "tiny-http-server-mock",
     "tinybb-mock",
+    "tinycontrol-lk3-webui-mock",
     "tinyice-mock",
     "tinyproxy-mock",
     "tinyweb-mock",
@@ -39373,6 +39377,15 @@ target "owncloud-graphapi-mock" {
   tags       = ["noctis/owncloud-graphapi-mock:${variant}"]
 }
 
+target "ozeki-sms-gateway-mock" {
+  name       = "ozeki-sms-gateway-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ozeki-sms-gateway-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ozeki-sms-gateway-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "p1-wimax-modem-login-mock" {
   name       = "p1-wimax-modem-login-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -45053,6 +45066,24 @@ target "ruijie-nbr-mock" {
   context    = "../docker/ruijie-nbr-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ruijie-nbr-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ruijie-nbr-upload-mock" {
+  name       = "ruijie-nbr-upload-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ruijie-nbr-upload-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ruijie-nbr-upload-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ruijie-rg-uac-mock" {
+  name       = "ruijie-rg-uac-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ruijie-rg-uac-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ruijie-rg-uac-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -50743,6 +50774,15 @@ target "tinybb-mock" {
   context    = "../docker/tinybb-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/tinybb-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "tinycontrol-lk3-webui-mock" {
+  name       = "tinycontrol-lk3-webui-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tinycontrol-lk3-webui-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tinycontrol-lk3-webui-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
