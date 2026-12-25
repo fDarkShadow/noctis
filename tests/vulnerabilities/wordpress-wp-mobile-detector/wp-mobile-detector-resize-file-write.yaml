@@ -1,10 +1,10 @@
-# WordPress WP Mobile Detector <= 3.5 resize.php arbitrary file write (no CVE)
+# WordPress WP Mobile Detector <= 3.5 resize.php arbitrary file write (CVE-2016-15043)
 #
 # The resize.php script of the WP Mobile Detector plugin fetches the file named by its src parameter, accepts a data://
 # URL and stores the result under wp-content/plugins/wp-mobile-detector/cache/, so a visitor can write an arbitrary
 # file into the web tree (arbitrary file upload).
 #
-# Detection (QoD 75, intrusive: one small text file is written in the plugin cache): for each usual WordPress folder
+# Detection (QoD 75, destructive: one small text file is written in the plugin cache and left there): for each usual WordPress folder
 # (web root, /wordpress, /blog), GET .../wp-mobile-detector/resize.php?src=data://text/plain;base64,<random marker>
 # must answer HTTP 200 with a GIF body, and the stored file requested from the cache folder under the encoded name
 # must then return the random marker. The marker is a random lowercase text string, never executable content; the
@@ -13,7 +13,7 @@
 # Ported from OpenVAS/Greenbone NASL 2016/gb_wordpress_wp_mob_det_plug_vuln.nasl (GPL-2.0-only);
 # improvements: the web root, /wordpress and /blog are all probed and no earlier plugin detection is needed.
 uid: 70d82dd4-6dbc-4701-97e5-c1c0c6de143a
-name: "WordPress WP Mobile Detector resize.php arbitrary file write"
+name: "WordPress WP Mobile Detector resize.php arbitrary file write (CVE-2016-15043)"
 description: |
   The resize.php script of the WP Mobile Detector plugin (3.5 and earlier) fetches the URL named by its src parameter,
   including data:// URLs, and saves the content in the plugin cache folder, which lets a remote visitor write files
@@ -21,14 +21,15 @@ description: |
 
   This check requests resize.php under the web root, /wordpress and /blog with a data:// URL carrying a random text
   marker, then reads the stored file back from the cache folder. The finding is reported only when the marker comes
-  back, which proves the write. The file written is a small harmless text file. The check is intrusive because it
-  creates that file.
-cves: []
-severity: medium
-cvss: 4.6
+  back, which proves the write. The file written is a small harmless text file under a random name; no existing file
+  is overwritten. The test is destructive because that file stays on the target: it only runs when the scan allows
+  destructive tests.
+cves: [CVE-2016-15043]
+severity: critical
+cvss: 9.8
 category: rce
 confidence_base: 0.30
-tags: [wordpress, wp-mobile-detector, file-write, intrusive]
+tags: [wordpress, wp-mobile-detector, file-write, intrusive, destructive]
 services: [http, https]
 author: noctis
 version: "1.0.0"

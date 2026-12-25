@@ -829,6 +829,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## apple-tv-detect-mock
 - apple-tv/apple-tv-detect
 
+## appointments-flickr-regmagic-mock
+- wordpress-appointments/CVE-2017-20206
+- wordpress-flickr-gallery/CVE-2017-20207
+- wordpress-registrationmagic/CVE-2017-20208
+
 ## apprain-mock
 - apprain/CVE-2011-5228
 - apprain/CVE-2012-1153
@@ -4038,6 +4043,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## dcm4che-mock
 - dcm4che/CVE-2026-144471
+
+## dcos-marathon-mock
+- dcos/CVE-2017-20198
 
 ## dcp-portal-2511-mock
 - dcp-portal/CVE-2004-2511
@@ -28004,6 +28012,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-melapress-login-security/CVE-2025-6895
 
 ## wp-mobile-detector-mock
+- wordpress-wp-mobile-detector/CVE-2016-15043
 - wordpress-wp-mobile-detector/wp-mobile-detector-resize-file-write
 
 ## wp-mobile-pack-5337-mock

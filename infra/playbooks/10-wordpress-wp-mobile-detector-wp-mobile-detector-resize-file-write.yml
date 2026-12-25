@@ -4,7 +4,7 @@
   gather_facts: false
   vars:
     cve_id: "wp-mobile-detector-resize-file-write"
-    expected_cves: []
+    expected_cves: ["CVE-2016-15043"]
     feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wordpress-wp-mobile-detector/wp-mobile-detector-resize-file-write.yaml"
   roles:
     - common_docker
