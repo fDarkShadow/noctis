@@ -835,6 +835,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## apple-tv-detect-mock
 - apple-tv/apple-tv-detect
 
+## appointments-flickr-regmagic-mock
+- wordpress-appointments/CVE-2017-20206
+- wordpress-flickr-gallery/CVE-2017-20207
+- wordpress-registrationmagic/CVE-2017-20208
+
 ## apprain-mock
 - apprain/CVE-2011-5228
 - apprain/CVE-2012-1153
@@ -3331,6 +3336,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## contenido-9433-mock
 - contenido/CVE-2014-9433
 
+## contentkeeper-mock
+- contentkeeper/CVE-2009-20011
+
 ## context-forge-sandbox-mock
 - mcp-context-forge/CVE-2026-53710
 
@@ -4086,6 +4094,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dcm4che-mock
 - dcm4che/CVE-2026-144471
 
+## dcos-marathon-mock
+- dcos/CVE-2017-20198
+
 ## dcp-portal-2511-mock
 - dcp-portal/CVE-2004-2511
 
@@ -4702,6 +4713,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## docusafe-mock
 - docusafe/CVE-2010-4736
+
+## dogfood-crm-mock
+- dogfood-crm/CVE-2009-20010
 
 ## dokeos-3363-mock
 - dokeos/CVE-2008-3363
@@ -6070,6 +6084,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - freebsd/CVE-2011-4862
 
 ## freefloat-ftp-mock
+- freefloat-ftp/CVE-2012-10030
 - freefloat-ftp/freefloat-ftp-cwd-traversal
 
 ## freenac-mock
@@ -6906,6 +6921,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## hfs-session-61500-mock
 - hfs/CVE-2026-61500
+
+## hibos-server-ping-mock
+- amtt-hibos/CVE-2016-15048
 
 ## hidden-www-server-mock
 - general/hidden-www-server
@@ -13239,7 +13257,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - httpcombiner/httpcombiner-web-config-disclosure
 
 ## httpdasm-mock
-- httpdasm/httpdasm-traversal
+- httpdasm/CVE-2010-10012
 
 ## httpdx-35006-mock
 - httpdx/httpdx-ftp-multiple-buffer-overflow
@@ -14753,6 +14771,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## jvc-camera-mock
 - jvc/jvc-network-camera-default-credentials
 
+## jvc-checkcgi-mock
+- jvc/CVE-2016-15055
+
 ## jx-dating-lot350-mock
 - support-board/CVE-2026-27395
 - wordpress-cf7-active-campaign/CVE-2026-9691
@@ -15058,6 +15079,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## landray-oa-treexml-mock
 - landray-oa/CVE-2022-51036
 
+## langflow-10134-mock
+- langflow/CVE-2026-10134
+
 ## langflow-10561-mock
 - langflow/CVE-2026-10561
 - langflow/CVE-2026-85025
@@ -15174,6 +15198,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - gila-cms/CVE-2021-47900
 - mini-mouse/CVE-2021-47851
 - tianxin-behavior-management/CVE-2021-4473
+
+## legacy-upload-2012-mock
+- projectpier/CVE-2012-10036
+- projectpier/CVE-2012-10036-upload
+- umbraco/CVE-2012-10054
+- wordpress-wp-property/CVE-2012-10027
+- wordpress-wp-property/CVE-2012-10027-rce
 
 ## lerobot-mock
 - lerobot/CVE-2026-25874
@@ -15997,6 +16028,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## mailspect-login-xss-mock
 - mailspect/mailspect-login-cgi-xss
+
+## mailster-giftpro-omgfpro-uacf7pro-mock
+- wordpress-giftware/CVE-2026-45444
+- wordpress-omgf-pro/CVE-2026-57700
+- wordpress-ultimate-addons-contact-form-7/CVE-2026-152461
+- wordpress-wp-mailster/CVE-2026-111832
 
 ## mailu-dkim-mock
 - mailu/CVE-2026-149986
@@ -19794,6 +19831,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## owncloud-graphapi-mock
 - owncloud-graphapi/CVE-2023-49103
 
+## ozeki-sms-gateway-mock
+- ozeki-sms-gateway/CVE-2023-7327
+
 ## p1-wimax-modem-login-mock
 - p1-wimax/p1-wimax-modem-default-credentials
 
@@ -20579,7 +20619,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - phpsurveyor/CVE-2005-4586
 
 ## phptax-mock
-- phptax/phptax-drawimage-command-execution
+- phptax/CVE-2012-10037
+- phptax/CVE-2012-10037-exec
 
 ## phpthumb-mock
 - phpthumb/CVE-2010-1598
@@ -21864,6 +21905,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ruijie-nbr-mock
 - ruijie/CVE-2025-34057
+
+## ruijie-nbr-upload-mock
+- ruijie/CVE-2023-7330
+
+## ruijie-rg-uac-mock
+- ruijie/CVE-2023-7304
 
 ## runtipi-mock
 - runtipi/CVE-2026-25116
@@ -23160,6 +23207,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sports-rankings-lists-mock
 - wordpress-sports-rankings-lists/CVE-2025-25162
 
+## spree-mock
+- spree/CVE-2011-10019
+- spree/CVE-2011-10026
+
 ## spring-boot-error-json-detect-mock
 - spring-boot/spring-boot-error-json-detect
 
@@ -24015,6 +24066,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## tinycontrol-lk3-mock
 - tinycontrol-lk3/CVE-2023-53739
 
+## tinycontrol-lk3-webui-mock
+- tinycontrol-lk3/CVE-2023-54327
+- tinycontrol-lk3/CVE-2023-7329
+
 ## tinyice-mock
 - tinyice/CVE-2026-45327
 
@@ -24231,7 +24286,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-translatepress-multilingual/CVE-2026-19632
 
 ## traq-plugin-injection-mock
-- traq/traq-admincp-plugin-code-injection
+- traq/CVE-2011-10013
 
 ## trend-iwsva-detect-mock
 - trend-micro-iwsva/trend-micro-iwsva-detect
@@ -24432,6 +24487,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## uaepd-mock
 - uaepd-shopping-cart/CVE-2014-1618
+
+## ubee-backup-mock
+- ubee-evw3226/CVE-2016-15056
 
 ## ubiquiti-airos-mock
 - ubiquiti-airos/airos-admin-cgi-command-injection
@@ -27544,6 +27602,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-aimogen-pro-mock
 - wordpress-aimogen-pro/CVE-2026-15982
 
+## wp-aimogen-staggs-givewp-readme-mock
+- wordpress-aimogen-pro/CVE-2026-57719
+- wordpress-give/CVE-2026-82222
+- wordpress-realtyna-wpl/CVE-2026-57811
+- wordpress-staggs/CVE-2026-78287
+- wordpress-woo-pdf-invoice-builder/CVE-2026-52704
+
 ## wp-all-in-one-event-calendar-1835-mock
 - wordpress/CVE-2012-1835
 
@@ -28270,6 +28335,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-melapress-login-security/CVE-2025-6895
 
 ## wp-mobile-detector-mock
+- wordpress-wp-mobile-detector/CVE-2016-15043
 - wordpress-wp-mobile-detector/wp-mobile-detector-resize-file-write
 
 ## wp-mobile-pack-5337-mock
@@ -28651,6 +28717,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wpquiz-mock
 - wpquiz/CVE-2010-3608
+
+## wpshop-ajaxupload-mock
+- wordpress-wpshop/CVE-2015-10135
 
 ## wpstorecart-3576-mock
 - wordpress/CVE-2012-3576
@@ -29292,6 +29361,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## zombify-thegrid-linkfactory-mock
 - wordpress-link-factory/CVE-2026-15413
+- wordpress-modular-connector/CVE-2026-23550
 - wordpress-modular-connector/CVE-2026-23800
 - wordpress-the-grid/CVE-2026-94169
 - wordpress-zombify/CVE-2026-94503

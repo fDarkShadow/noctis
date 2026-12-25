@@ -1,14 +1,17 @@
 #!/usr/bin/env python3
-"""WordPress WP Mobile Detector resize.php mock (no CVE).
+"""WordPress WP Mobile Detector resize.php mock (CVE-2016-15043).
 
 GET <dir>/wp-content/plugins/wp-mobile-detector/resize.php?src=data://text/plain;base64,<b64>
     -> stores the decoded text in the cache folder and answers a GIF
 GET <dir>/wp-content/plugins/wp-mobile-detector/cache/plain;base64,<b64>  -> the stored text
+GET <dir>/wp-content/plugins/wp-mobile-detector/readme.txt  -> Stable tag 3.5 (3.6 when patched)
+GET <dir>/wp-content/plugins/wp-mobile-detector/resize.php without src  -> the placeholder GIF
 
 WPMD_MODE
   vuln     the data:// URL is fetched and stored under the cache folder
-  patched  resize.php refuses non-http sources (403)
+  patched  resize.php answers its GIF but stores no non-image file (3.6 behaviour)
   nowrite  resize.php answers a GIF but stores nothing (FP guard)
+  noresize readme announces 3.5 but resize.php is absent (FP guard)
 """
 import base64
 import os
@@ -41,9 +44,14 @@ class Handler(BaseHTTPRequestHandler):
         for b in ("/wordpress", "/blog"):
             if path.startswith(b + "/"):
                 path = path[len(b):]
-        if path == BASE + "resize.php":
+        if path == BASE + "readme.txt":
+            version = "3.6" if MODE == "patched" else "3.5"
+            return self._send(200, "=== WP Mobile Detector ===\nStable tag: %s\n" % version)
+        if path == BASE + "resize.php" and MODE != "noresize":
+            if not u.query:
+                return self._send(200, GIF, "image/gif")
             if MODE == "patched":
-                return self._send(403, "Forbidden")
+                return self._send(200, GIF, "image/gif")
             src = (parse_qs(u.query).get("src") or [""])[0]
             pre = "data://text/plain;base64,"
             if not src.startswith(pre):
