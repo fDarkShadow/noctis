@@ -5,7 +5,7 @@ LOT_PRODUCT: zombify | grid | modular | linkfactory
 LOT_MODE:    vuln | patched | older (release before the affected range) | other (no such plugin)
              | asset (version only in a home page asset) | libs (only bundled libraries carry a version)
              | plain (Link Factory on plain permalinks)
-             | catchall (same JSON document on every URL)
+             | catchall (same JSON document on every URL) | previous (Modular DS 2.5.1)
 """
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -51,6 +51,8 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(404, '{"code":"rest_no_route"}', "application/json")
         slug, title, old, new, asset = PLUGINS[PRODUCT]
         version = new if MODE == "patched" else "2.5.1" if MODE == "older" else old
+        if MODE == "previous":
+            version = "2.5.1"
         base = "/wp-content/plugins/%s/" % slug
         if url.path == "/":
             if MODE == "other":
@@ -60,7 +62,7 @@ class Handler(BaseHTTPRequestHandler):
             lib += '<script src="%sassets/js/sticky-sidebar.min.js?ver=1.7.1"></script>' % base
             own = "" if MODE == "libs" or not asset else '<script src="%s%s?ver=%s"></script>' % (base, asset, version)
             return self._send(200, "<html><head>%s%s</head></html>" % (lib, own))
-        if url.path == base + "readme.txt" and MODE in ("vuln", "patched", "older"):
+        if url.path == base + "readme.txt" and MODE in ("vuln", "patched", "older", "previous"):
             return self._send(200, "=== %s ===\r\nStable tag: %s\r\n" % (title, version), "text/plain")
         return self._send(404, "Not found")
 

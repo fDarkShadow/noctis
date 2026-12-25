@@ -15,7 +15,7 @@ from mocklib import serve
 MODE = os.environ.get("SIYUAN_MODE", "patched")
 VERSION = "3.7.2" if MODE == "vuln" else "3.8.0"
 NB = "20261225000000-noctisn"
-DOC = {"id": "20261225000001-noctisd", "path": "/20261225000001-noctisd.sy", "name": "alpha.sy"}
+DOC = {"id": "20261225000001-noctisd", "path": "/20261225000001-noctisd.sy", "name": "alpha"}
 INJECT = re.compile(r"^zz' AND 0 UNION SELECT .*CASE WHEN (\d+)\*(\d+)=(\d+) THEN '([^']*)' ELSE '' END.*'alpha','alpha','alpha',.* -- $")
 
 
