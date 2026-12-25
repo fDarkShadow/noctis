@@ -4079,6 +4079,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## db4web-relay-mock
 - db4web/db4web-tcp-relay-debug-page
 
+## dbgate-mock
+- dbgate/CVE-2026-47668
+
 ## dbman-mock
 - dbman/CVE-2000-0381
 
@@ -14753,6 +14756,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## junos-web-login-mock
 - juniper-junos/junos-web-login-xss
 
+## jupyter-eg-mock
+- jupyter/CVE-2026-44181
+
 ## jupyter-mock
 - general/jupyter-no-auth
 
@@ -16425,6 +16431,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## meshery-mock
 - meshery/CVE-2026-65919
+
+## mesop-33054-mock
+- mesop/CVE-2026-33054
 
 ## mesop-mock
 - mesop/CVE-2026-33057
@@ -19013,6 +19022,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## nvms9000-mock
 - tvt-dvr/CVE-2024-14007
+
+## oathkeeper-mock
+- oathkeeper/CVE-2026-33494
 
 ## oauth2-proxy-mock
 - oauth2-proxy/CVE-2026-34457
@@ -24572,6 +24584,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## unifi-mock
 - unifi/CVE-2026-34910
+
+## unifi-network-mock
+- unifi/CVE-2026-22557
 
 ## uniform-server-2113-mock
 - uniform-server/CVE-2010-2113
