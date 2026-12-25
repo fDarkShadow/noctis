@@ -4,7 +4,7 @@ use serde::{Deserialize, Serialize};
 use uuid::Uuid;
 use validator::{Validate, ValidationError};
 
-use crate::model::test_def::TestDef;
+use crate::model::test_def::Selectable;
 
 /// A single open port with its detected service name, as returned by nmap -sV or equivalent.
 #[derive(Debug, Clone, Deserialize, Serialize)]
@@ -204,8 +204,8 @@ impl fmt::Debug for Credentials {
 pub const DESTRUCTIVE_TAG: &str = "destructive";
 
 /// `true` when `def` is tagged `destructive` and the scan did not opt in.
-pub fn skip_destructive(def: &TestDef, allow_destructive: bool) -> bool {
-    !allow_destructive && def.tags.iter().any(|t| t == DESTRUCTIVE_TAG)
+pub fn skip_destructive(def: &impl Selectable, allow_destructive: bool) -> bool {
+    !allow_destructive && def.tags().iter().any(|t| t == DESTRUCTIVE_TAG)
 }
 
 // ── Exclusion filters ─────────────────────────────────────────────────────
@@ -232,19 +232,19 @@ pub struct ScanFilters {
 }
 
 impl ScanFilters {
-    pub fn is_excluded(&self, def: &TestDef) -> bool {
-        if self.exclude_uids.contains(&def.uid) {
+    pub fn is_excluded(&self, def: &impl Selectable) -> bool {
+        if self.exclude_uids.contains(&def.uid()) {
             return true;
         }
-        if self.exclude_cve.iter().any(|c| def.cves.contains(c)) {
+        if self.exclude_cve.iter().any(|c| def.cves().contains(c)) {
             return true;
         }
-        if let Some(cat) = &def.category {
-            if self.exclude_categories.contains(cat) {
+        if let Some(cat) = def.category() {
+            if self.exclude_categories.iter().any(|c| c == cat) {
                 return true;
             }
         }
-        self.exclude_tags.iter().any(|t| def.tags.contains(t))
+        self.exclude_tags.iter().any(|t| def.tags().contains(t))
     }
 }
 
