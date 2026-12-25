@@ -14836,7 +14836,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - kkfileview/CVE-2026-95140
 
 ## kloxo-mock
-- kloxo/CVE-2014-125124
+- kloxo/CVE-2014-125123
 
 ## knowledge-builder-mock
 - knowledge-builder/knowledge-builder-index-rfi
@@ -26281,6 +26281,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-ghost-mock
 - wordpress/CVE-2015-0235
 
+## wordpress-gi-media-mock
+- wordpress/CVE-2015-10136
+
 ## wordpress-gnucommerce-mock
 - wordpress-gnucommerce/CVE-2025-30985
 
@@ -26768,6 +26771,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-pix-mock
 - wordpress-payment-gateway-pix-for-woocommerce/CVE-2026-3891
 
+## wordpress-platform-theme-mock
+- wordpress/CVE-2015-10143
+
 ## wordpress-plugins-587-mock
 - wordpress-quiz-maker-pro/CVE-2026-16795
 - wordpress-support-genix/CVE-2026-136525
@@ -27219,7 +27225,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-woo-social-login/CVE-2026-8457
 
 ## wordpress-work-the-flow-mock
-- wordpress/work-the-flow-file-upload-version
+- wordpress/CVE-2015-10138
+- wordpress/CVE-2015-10138-rce
 
 ## wordpress-wp-autokeyword-mock
 - wordpress-wp-autokeyword/CVE-2025-31579
@@ -28573,6 +28580,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## xclassified-mock
 - xclassified/CVE-2014-4741
+
+## xdebug-mock
+- xdebug/CVE-2015-10141
 
 ## xdmcp-detect-mock
 - xdmcp/xdmcp-detect
