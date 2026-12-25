@@ -8328,6 +8328,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - urbango-membership/CVE-2025-3278
 - userpro/CVE-2024-12822
 - userpro/CVE-2025-22311
+- vodafone-h500s/CVE-2022-4985
 - wordpress-aardvark-plugin/CVE-2025-69297
 - wordpress-abelle-theme/CVE-2025-69142
 - wordpress-ach-invoice-app/CVE-2025-22364
@@ -24762,6 +24763,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## vnc-server-detect-mock
 - vnc/vnc-server-detect
 
+## vodafone-h500s-mock
+- vodafone-h500s/CVE-2022-4985
+
 ## voipnow-mock
 - voipnow/voipnow-help-screen-lfi
 
@@ -28961,6 +28965,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## zenphoto-mock
 - zenphoto/CVE-2012-0993
+
+## zentao-mock
+- zentao/CVE-2022-4984
 
 ## zenworks-mobile-1081-mock
 - novell-zenworks-mobile/CVE-2013-1081

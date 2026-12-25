@@ -5254,6 +5254,7 @@ group "default" {
     "vnc-mock",
     "vnc-security-types-mock",
     "vnc-server-detect-mock",
+    "vodafone-h500s-mock",
     "voipnow-mock",
     "voltronic-mock",
     "vordel-traversal-mock",
@@ -6376,6 +6377,7 @@ group "default" {
     "zend-application-ini-mock",
     "zenith-tracker-mock",
     "zenphoto-mock",
+    "zentao-mock",
     "zenworks-mobile-1081-mock",
     "zenworks-mobile-1082-mock",
     "zenworks-mobile-xss-mock",
@@ -53410,6 +53412,15 @@ target "vnc-server-detect-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "vodafone-h500s-mock" {
+  name       = "vodafone-h500s-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vodafone-h500s-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vodafone-h500s-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "voipnow-mock" {
   name       = "voipnow-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -63490,6 +63501,15 @@ target "zenphoto-mock" {
   context    = "../docker/zenphoto-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/zenphoto-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "zentao-mock" {
+  name       = "zentao-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/zentao-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/zentao-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
