@@ -1370,6 +1370,7 @@ group "default" {
     "easyio-bacnet-injection-mock",
     "easyio-signin-mock",
     "easyphp-phpinfo-exposure-mock",
+    "easyphp-webserver-mock",
     "easysiteedit-lfi-mock",
     "easyvirt-dcscope-mock",
     "eaton-nsm-54161-mock",
@@ -4420,6 +4421,7 @@ group "default" {
     "school-erp-mock",
     "school-management-system-mock",
     "scm-files-mock",
+    "screen-sft-dab-mock",
     "screenconnect-mock",
     "scripteen-image-hosting-mock",
     "scrutinizer-mock",
@@ -4695,6 +4697,7 @@ group "default" {
     "sophos-xg-firewall-user-detect-mock",
     "soplanning-mock",
     "sound4-log-mock",
+    "sound4-mock",
     "sound4-upgfile-mock",
     "sound4-username-mock",
     "sourcebans-xajax-mock",
@@ -18725,6 +18728,15 @@ target "easyphp-phpinfo-exposure-mock" {
   context    = "../docker/easyphp-phpinfo-exposure-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/easyphp-phpinfo-exposure-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "easyphp-webserver-mock" {
+  name       = "easyphp-webserver-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/easyphp-webserver-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/easyphp-webserver-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -45985,6 +45997,15 @@ target "scm-files-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "screen-sft-dab-mock" {
+  name       = "screen-sft-dab-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/screen-sft-dab-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/screen-sft-dab-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "screenconnect-mock" {
   name       = "screenconnect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -48441,6 +48462,15 @@ target "sound4-log-mock" {
   context    = "../docker/sound4-log-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sound4-log-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sound4-mock" {
+  name       = "sound4-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sound4-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sound4-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

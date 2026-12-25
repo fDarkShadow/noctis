@@ -4979,6 +4979,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## easyphp-phpinfo-exposure-mock
 - easyphp/easyphp-phpinfo-exposure
 
+## easyphp-webserver-mock
+- easyphp/CVE-2023-53941
+
 ## easysiteedit-lfi-mock
 - easysiteedit/sublink-lfi
 
@@ -22042,6 +22045,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## scm-files-mock
 - general/scm-files-accessible-http
 
+## screen-sft-dab-mock
+- screen-sft-dab/CVE-2023-53968
+
 ## screenconnect-mock
 - screenconnect/CVE-2024-1709
 
@@ -22987,6 +22993,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## sound4-log-mock
 - sound4/CVE-2022-50788
+
+## sound4-mock
+- sound4/CVE-2023-53963
+- sound4/CVE-2023-53964
 
 ## sound4-upgfile-mock
 - sound4/CVE-2022-50796
