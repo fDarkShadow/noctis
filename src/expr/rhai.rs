@@ -12,6 +12,7 @@ const MAX_OPERATIONS: u64 = 100_000;
 /// conditions and scripts do, so one is built per budget and shared by all scans.
 /// Evaluation takes `&Engine` and keeps variables in a per-call [`Scope`], so
 /// nothing a feed defines carries over to the next one.
+/// [`build_engine`] turns off the string interner for the same reason.
 static ENGINE: LazyLock<Engine> = LazyLock::new(|| build_engine(MAX_OPERATIONS));
 /// Engine of `loop: over_expr:` (see [`OVER_EXPR_MAX_OPERATIONS`]).
 static OVER_EXPR_ENGINE: LazyLock<Engine> =
@@ -97,6 +98,10 @@ pub fn eval_value(
 fn build_engine(max_operations: u64) -> Engine {
     let mut engine = Engine::new();
     engine.set_max_operations(max_operations);
+    // The string interner is the one cache an evaluation writes to. On a shared engine
+    // it would keep target strings across scans, and on contention Rhai puts the
+    // thread to sleep (10 ms a try), which here is a tokio worker.
+    engine.set_max_strings_interned(0);
     // Rhai sums every string of an array / map against this limit: a stored crawl result
     // with page bodies (`http_crawl` `bodies: true`, up to 2 MiB) must fit.
     engine.set_max_string_size(8 * 1024 * 1024);
