@@ -6904,6 +6904,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## hfs-session-61500-mock
 - hfs/CVE-2026-61500
 
+## hibos-server-ping-mock
+- amtt-hibos/CVE-2016-15048
+
 ## hidden-www-server-mock
 - general/hidden-www-server
 
@@ -14749,6 +14752,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## jvc-camera-mock
 - jvc/jvc-network-camera-default-credentials
+
+## jvc-checkcgi-mock
+- jvc/CVE-2016-15055
 
 ## jx-dating-lot350-mock
 - support-board/CVE-2026-27395
@@ -24446,6 +24452,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## uaepd-mock
 - uaepd-shopping-cart/CVE-2014-1618
 
+## ubee-backup-mock
+- ubee-evw3226/CVE-2016-15056
+
 ## ubiquiti-airos-mock
 - ubiquiti-airos/airos-admin-cgi-command-injection
 
@@ -28664,6 +28673,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wpquiz-mock
 - wpquiz/CVE-2010-3608
+
+## wpshop-ajaxupload-mock
+- wordpress-wpshop/CVE-2015-10135
 
 ## wpstorecart-3576-mock
 - wordpress/CVE-2012-3576
