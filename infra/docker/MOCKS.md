@@ -19542,6 +19542,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ortro-mock
 - ortro/CVE-2009-4519
 
+## osc-tvt-pacsone-flir-mock
+- flir-brickstream/CVE-2018-25137
+- flir-cameras/CVE-2018-25141
+- oscommerce/CVE-2018-25114
+- pacsone/CVE-2018-25124
+- tvt-dvr/CVE-2018-25126
+
 ## osclass-52336-mock
 - osclass/combine-traversal-config-disclosure
 

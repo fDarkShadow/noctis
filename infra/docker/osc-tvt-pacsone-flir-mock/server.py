@@ -2,7 +2,8 @@
 """osCommerce installer (CVE-2018-25114), TVT NVMS-9000 password (CVE-2018-25126), PacsOne nocache.php
 (CVE-2018-25124), FLIR Brickstream 3D+ export (CVE-2018-25137) and FLIR traffic camera video (CVE-2018-25141).
 LOT_MODE: vuln, patched, catchall (every address or password is answered like the vulnerable one), fields
-(Brickstream export with account fields), stream (camera with the video stream only) or echo."""
+(Brickstream export with account fields), cgifields
+(account fields on the .cgi address only, as a Brickstream 2300), stream (camera with the video stream only) or echo."""
 import base64
 import os
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -11,7 +12,7 @@ from urllib.parse import parse_qs, unquote, urlsplit
 from mocklib import serve
 
 MODE = os.environ.get("LOT_MODE", "patched")
-VULN = MODE in ("vuln", "catchall", "fields", "stream")
+VULN = MODE in ("vuln", "catchall", "fields", "stream", "cgifields")
 SECRET = "{12213BD1-69C7-4862-843D-260500D1DA40}"
 PASSWD = "root:x:0:0:root:/root:/bin/sh\n"
 INSTALLER = ('<html><head><title>osCommerce, Open Source E-Commerce Solutions</title></head><body>'
@@ -46,9 +47,9 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(200, INSTALLER)
         if path.startswith("/catalog/install/") and MODE == "catchall":
             return self._send(200, INSTALLER)
-        if path == "/pacsone/login.php":
-            return self._send(200, "<html><head><title>Login</title></head><body><img src=\"largeLogo.jpg\">"
-                              "<form method=POST action='authenticate.php'></form></body></html>")
+        if path == "/pacsone/logicalExpression.js":
+            return self._send(200, "// logicalExpression.js\n// CopyRight (c) 2003-2012 RainbowFish Software\n",
+                              "application/javascript")
         if path == "/pacsone/nocache.php":
             if not VULN:
                 return self._send(200, "Unauthorized session!")
@@ -56,6 +57,10 @@ class Handler(BaseHTTPRequestHandler):
             if MODE == "catchall" or wanted.endswith("etc/passwd"):
                 return self._send(200, PASSWD, "image/gif")
             return self._send(200, "", "image/gif")
+        if MODE == "cgifields":
+            if path == "/getConfigExportFile.cgi":
+                return self._send(200, "AVI_USER_ID=1\nAVI_USER_PASSWORD=mock\n", "text/plain")
+            return self._send(404, "Not found")
         export = path in ("/restapi/system/ExportConfig", "/getConfigExportFile.cgi")
         if export or (MODE == "catchall" and (path.startswith("/restapi/system/") or path.endswith(".cgi"))):
             if not VULN:
