@@ -1919,6 +1919,7 @@ group "default" {
     "hfs-97360-mock",
     "hfs-mock",
     "hfs-session-61500-mock",
+    "hibos-server-ping-mock",
     "hidden-www-server-mock",
     "hide-my-wp-2056-mock",
     "hikvision-36260-mock",
@@ -2506,6 +2507,7 @@ group "default" {
     "justvisual-mock",
     "jv2-folder-gallery-mock",
     "jvc-camera-mock",
+    "jvc-checkcgi-mock",
     "jx-dating-lot350-mock",
     "kace-mock",
     "kafbat-ui-mock",
@@ -5088,6 +5090,7 @@ group "default" {
     "tz-portfolio-mock",
     "u8c-h3c-augmented-mock",
     "uaepd-mock",
+    "ubee-backup-mock",
     "ubiquiti-airos-mock",
     "ubiquiti-unifi-video-default-mock",
     "ubnt-discovery-detect-mock",
@@ -6198,6 +6201,7 @@ group "default" {
     "wpn-xm-xss-mock",
     "wppa-6379-mock",
     "wpquiz-mock",
+    "wpshop-ajaxupload-mock",
     "wpstorecart-3576-mock",
     "wpstorecart-84099-mock",
     "wpswings-49265-mock",
@@ -23584,6 +23588,15 @@ target "hfs-session-61500-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "hibos-server-ping-mock" {
+  name       = "hibos-server-ping-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hibos-server-ping-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hibos-server-ping-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "hidden-www-server-mock" {
   name       = "hidden-www-server-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -28829,6 +28842,15 @@ target "jvc-camera-mock" {
   context    = "../docker/jvc-camera-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/jvc-camera-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "jvc-checkcgi-mock" {
+  name       = "jvc-checkcgi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/jvc-checkcgi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/jvc-checkcgi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -51906,6 +51928,15 @@ target "uaepd-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "ubee-backup-mock" {
+  name       = "ubee-backup-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ubee-backup-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ubee-backup-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "ubiquiti-airos-mock" {
   name       = "ubiquiti-airos-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -61878,6 +61909,15 @@ target "wpquiz-mock" {
   context    = "../docker/wpquiz-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wpquiz-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wpshop-ajaxupload-mock" {
+  name       = "wpshop-ajaxupload-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wpshop-ajaxupload-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wpshop-ajaxupload-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
