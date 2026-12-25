@@ -30,7 +30,9 @@ class Handler(BaseHTTPRequestHandler):
         elif url.path.startswith("/ddi/server/upload/") and url.path in self.files:
             src = self.files[url.path]
             m = re.search(r"\((\d+)\*(\d+)\)", src)
-            if MODE == "stored":
+            if MODE == "unread":
+                self._send(404, "Not found")
+            elif MODE == "stored":
                 self._send(200, src)
             elif m:
                 del self.files[url.path]
