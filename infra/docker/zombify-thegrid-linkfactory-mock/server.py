@@ -5,6 +5,7 @@ LOT_PRODUCT: zombify | grid | modular | linkfactory
 LOT_MODE:    vuln | patched | older (release before the affected range) | other (no such plugin)
              | asset (version only in a home page asset) | libs (only bundled libraries carry a version)
              | plain (Link Factory on plain permalinks)
+             | catchall (same JSON document on every URL)
 """
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -41,6 +42,8 @@ class Handler(BaseHTTPRequestHandler):
         if PRODUCT == "linkfactory":
             if MODE == "other":
                 return self._send(200, '{"status":"ok","version":"2.0"}', "application/json")
+            if MODE == "catchall":
+                return self._send(200, HEALTH, "application/json")
             route = parse_qs(url.query).get("rest_route", [""])[0] if MODE == "plain" else url.path
             prefix = "" if MODE == "plain" else "/wp-json"
             if MODE in ("vuln", "plain") and route == prefix + "/link-factory/v1/health":
@@ -52,7 +55,9 @@ class Handler(BaseHTTPRequestHandler):
         if url.path == "/":
             if MODE == "other":
                 return self._send(200, '<script src="/wp-content/plugins/other/a.js?ver=1.0"></script>')
+            # bundled libraries, listed before the plugin's own file
             lib = '<script src="%slib/swiper.min.js?ver=1.2.0"></script>' % base
+            lib += '<script src="%sassets/js/sticky-sidebar.min.js?ver=1.7.1"></script>' % base
             own = "" if MODE == "libs" or not asset else '<script src="%s%s?ver=%s"></script>' % (base, asset, version)
             return self._send(200, "<html><head>%s%s</head></html>" % (lib, own))
         if url.path == base + "readme.txt" and MODE in ("vuln", "patched", "older"):
