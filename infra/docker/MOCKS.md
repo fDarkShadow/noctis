@@ -3354,6 +3354,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - coreshop/CVE-2026-119655
 - coreshop/CVE-2026-119656
 
+## cors-anywhere-mock
+- cors-anywhere/CVE-2020-36851
+
 ## cost-calculator-builder-pro-mock
 - wordpress-cost-calculator-builder-pro/CVE-2026-14900
 
@@ -5099,6 +5102,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ehcp-applyforaccount-mock
 - ehcp/ehcp-applyforaccount-ftp-account-bypass
+
+## eibiz-imedia-files-mock
+- eibiz-imedia/CVE-2020-36893
+- eibiz-imedia/CVE-2020-36894
 
 ## ejabberd-detect-mock
 - ejabberd/ejabberd-http-detect
@@ -21552,6 +21559,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## request-f3-msglog-mock
 - request-serious-play/CVE-2020-36876
 
+## request-serious-play-mock
+- request-serious-play/CVE-2020-36877
+- request-serious-play/CVE-2020-36877-upload
+
 ## request-tracker-mock
 - request-tracker/CVE-2009-3585
 - request-tracker/CVE-2011-0009
@@ -28297,6 +28308,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-saveto-wishlist-mock
 - wordpress-saveto-wishlist-lite/CVE-2026-89236
+
+## wp-sds-mock
+- wordpress-custom-searchable-data-entry-system/CVE-2020-36852
 
 ## wp-sendpress-2026-mock
 - wordpress-sendpress/CVE-2026-92988
