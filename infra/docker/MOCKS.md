@@ -22969,6 +22969,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sound4-upgfile-mock
 - sound4/CVE-2022-50796
 
+## sound4-username-mock
+- sound4/CVE-2022-50794
+
 ## sourcebans-xajax-mock
 - sourcebans/xajax-refreshserver-sqli
 
@@ -23282,6 +23285,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## suggestarr-113703-mock
 - suggestarr/CVE-2026-113703
+
+## suitecrm-export-mock
+- suitecrm/CVE-2022-50589
 
 ## sun-cobalt-adaptive-firewall-exposed-mock
 - sun-cobalt/sun-cobalt-adaptive-firewall-exposed
@@ -24717,6 +24723,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## viewcvs-mock
 - viewcvs/CVE-2002-0771
+
+## viewpower-web-mock
+- viewpower/CVE-2022-31491
 
 ## viewvc-0736-mock
 - viewvc/CVE-2010-0736
@@ -28504,6 +28513,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wpforo-revision-read-mock
 - wordpress-wpforo/CVE-2025-66070
+
+## wpgateway-mock
+- wordpress-wpgateway/CVE-2022-3180
 
 ## wpl-yaycurrency-cubewp-mock
 - wordpress-antideo-email-validator/CVE-2025-68017
