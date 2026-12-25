@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Spree search code-execution mock (CVE-2011-10019 and CVE-2011-10026). No code is run: a `sleep(N)`
-argument is emulated by waiting N seconds (at most 6).
+argument is emulated by waiting N seconds (at most 11).
 
 SPREE_MODE:
   vuln     storefront search[send] and API search[instance_eval] both "run" the code
@@ -33,11 +33,11 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
     def _run(self, code):
-        m = re.match(r"^sleep\((\d+)\)", code)
+        m = re.match(r"^sleep\(([0-9.]+)\)", code)
         if MODE == "slow":
             time.sleep(5)
         elif MODE == "vuln" and m:
-            time.sleep(min(int(m.group(1)), 6))
+            time.sleep(min(float(m.group(1)), 11))
 
     def do_GET(self):
         url = urlsplit(self.path)
