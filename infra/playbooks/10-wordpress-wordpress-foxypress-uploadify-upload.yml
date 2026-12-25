@@ -4,7 +4,7 @@
   gather_facts: false
   vars:
     cve_id: "wordpress-foxypress-uploadify-upload"
-    expected_cves: []
+    expected_cves: ["CVE-2012-10020"]
     feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wordpress/wordpress-foxypress-uploadify-upload.yaml"
   roles:
     - common_docker
