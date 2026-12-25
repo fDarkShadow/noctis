@@ -1483,6 +1483,7 @@ group "default" {
     "erxes-insurance-mock",
     "escortservice-sqli-mock",
     "esesix-thintune-mock",
+    "esmira-mock",
     "espocrm-mock",
     "esva-mock",
     "etcd-mock",
@@ -19799,6 +19800,15 @@ target "esesix-thintune-mock" {
   context    = "../docker/esesix-thintune-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/esesix-thintune-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "esmira-mock" {
+  name       = "esmira-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/esmira-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/esmira-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

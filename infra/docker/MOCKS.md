@@ -5337,6 +5337,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## esesix-thintune-mock
 - esesix-thintune/CVE-2004-2048
 
+## esmira-mock
+- esmira/CVE-2026-159441
+
 ## espocrm-mock
 - espocrm/espocrm-installer-reinstall-xss
 
@@ -9402,6 +9405,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - ei-tube/CVE-2019-25732
 - erlang-inets/CVE-2026-28808
 - eusurvey/CVE-2026-101871
+- facilemanager/CVE-2026-159443
 - faction/CVE-2025-66022
 - fastgpt/CVE-2026-42302
 - flagr/CVE-2026-130860
@@ -9467,6 +9471,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - joomcck/CVE-2026-154683
 - joomcck/CVE-2026-154684
 - joomcck/CVE-2026-154685
+- joomcck/CVE-2026-155576
+- joomcck/CVE-2026-155579
 - joomcode-jctables/CVE-2026-76570
 - joomla-balbooa-forms/CVE-2026-102424
 - joomla-balbooa-forms/CVE-2026-102425
@@ -22752,6 +22758,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - asterisk/CVE-2022-26499
 - asterisk/CVE-2022-26651
 - audiocodes/CVE-2025-32106
+- kamailio/CVE-2026-159624
 - mitel-sip-phone/CVE-2025-47187
 
 ## sit-2235-mock
