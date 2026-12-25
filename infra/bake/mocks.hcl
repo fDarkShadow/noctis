@@ -3361,6 +3361,7 @@ group "default" {
     "netis-noauth-mock",
     "netjukebox-message-xss-mock",
     "netlinx-telnet-detect-mock",
+    "netlogon-mock",
     "netmaster-modem-snmp-mock",
     "netobserve-mock",
     "netoffice-dwins-mock",
@@ -4675,6 +4676,8 @@ group "default" {
     "smartweares-home-easy-data-dat-disclosure-mock",
     "smartweares-home-easy-system-page-auth-bypass-mock",
     "smb-mock",
+    "smb-ms08-067-mock",
+    "smb-ms17-010-mock",
     "smbghost-mock",
     "smbind-mock",
     "smc2804wbr-mock",
@@ -36602,6 +36605,14 @@ target "netlinx-telnet-detect-mock" {
   tags       = ["noctis/netlinx-telnet-detect-mock:${variant}"]
 }
 
+target "netlogon-mock" {
+  name       = "netlogon-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/netlogon-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/netlogon-mock:${variant}"]
+}
+
 target "netmaster-modem-snmp-mock" {
   name       = "netmaster-modem-snmp-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -48337,6 +48348,22 @@ target "smb-mock" {
   context    = "../docker/smb-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/smb-mock:${variant}"]
+}
+
+target "smb-ms08-067-mock" {
+  name       = "smb-ms08-067-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/smb-ms08-067-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/smb-ms08-067-mock:${variant}"]
+}
+
+target "smb-ms17-010-mock" {
+  name       = "smb-ms17-010-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/smb-ms17-010-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/smb-ms17-010-mock:${variant}"]
 }
 
 target "smbghost-mock" {

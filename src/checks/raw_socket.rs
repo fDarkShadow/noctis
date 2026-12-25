@@ -42,6 +42,35 @@ const RESERVED_PORT_RANGE: std::ops::RangeInclusive<u16> = 512..=1023;
 /// Bound on how many reserved ports are tried when the top ones are busy.
 const RESERVED_PORT_ATTEMPTS: usize = 64;
 
+/// Length-prefixed protocols whose reply is complete as soon as the announced
+/// number of bytes has arrived (`reply_framing:` on `tcp_send`), so a feed that
+/// exchanges many frames does not pay the idle gap on each of them.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "lowercase")]
+pub enum ReplyFraming {
+    /// NetBIOS session service / SMB over TCP: 1 type byte, 3 big-endian length bytes.
+    Nbss,
+    /// Connection-oriented DCE/RPC: `frag_length`, little-endian u16 at offset 8.
+    Dcerpc,
+}
+
+impl ReplyFraming {
+    /// `true` once `buf` holds the whole first frame it announces.
+    fn is_complete(self, buf: &[u8]) -> bool {
+        let total = match self {
+            ReplyFraming::Nbss => match buf {
+                [_, a, b, c, ..] => 4 + u32::from_be_bytes([0, *a, *b, *c]) as usize,
+                _ => return false,
+            },
+            ReplyFraming::Dcerpc => match buf.get(8..10) {
+                Some([lo, hi]) => u16::from_le_bytes([*lo, *hi]) as usize,
+                _ => return false,
+            },
+        };
+        buf.len() >= total
+    }
+}
+
 /// A live connection held in the execution context across steps.
 pub enum Conn {
     Plain(TcpStream),
@@ -116,12 +145,18 @@ pub fn first_byte_wait(timeout_secs: u64) -> Duration {
 }
 
 /// Read one reply: wait up to `first_wait` for the first byte, then read until
-/// no bytes arrive for `READ_IDLE_MS`, EOF, or the byte cap.
-async fn read_reply<S: AsyncReadExt + Unpin>(stream: &mut S, first_wait: Duration) -> Vec<u8> {
+/// no bytes arrive for `READ_IDLE_MS`, EOF, or the byte cap. With `framing`, the
+/// reply ends as soon as the announced frame is in, and a frame still short of
+/// its length may pause for up to `first_wait`.
+async fn read_reply<S: AsyncReadExt + Unpin>(
+    stream: &mut S,
+    first_wait: Duration,
+    framing: Option<ReplyFraming>,
+) -> Vec<u8> {
     let mut acc = Vec::new();
     let mut chunk = [0u8; 4096];
     loop {
-        let wait = if acc.is_empty() {
+        let wait = if acc.is_empty() || framing.is_some() {
             first_wait
         } else {
             Duration::from_millis(READ_IDLE_MS)
@@ -130,7 +165,7 @@ async fn read_reply<S: AsyncReadExt + Unpin>(stream: &mut S, first_wait: Duratio
             Ok(Ok(0)) => break, // EOF
             Ok(Ok(n)) => {
                 acc.extend_from_slice(&chunk[..n]);
-                if acc.len() >= MAX_REPLY_BYTES {
+                if acc.len() >= MAX_REPLY_BYTES || framing.is_some_and(|f| f.is_complete(&acc)) {
                     break;
                 }
             }
@@ -359,9 +394,18 @@ impl Conn {
     /// Read one reply: up to `first_wait` for the first byte (see
     /// [`first_byte_wait`]), then until the idle gap / EOF / byte cap.
     pub async fn read_reply(&mut self, first_wait: Duration) -> Vec<u8> {
+        self.read_framed_reply(first_wait, None).await
+    }
+
+    /// Same, ending early on a complete `framing` frame.
+    pub async fn read_framed_reply(
+        &mut self,
+        first_wait: Duration,
+        framing: Option<ReplyFraming>,
+    ) -> Vec<u8> {
         match self {
-            Conn::Plain(s) => read_reply(s, first_wait).await,
-            Conn::Tls(s) => read_reply(s, first_wait).await,
+            Conn::Plain(s) => read_reply(s, first_wait, framing).await,
+            Conn::Tls(s) => read_reply(s, first_wait, framing).await,
         }
     }
 }
@@ -511,6 +555,34 @@ mod tests {
         c.send(b"PING\n").await.unwrap();
         let reply = c.read_reply(first_byte_wait(5)).await;
         assert_eq!(to_text(&reply), "PONG-LEGACY");
+    }
+
+    /// A framed read returns as soon as the frame is in, even when it arrives in
+    /// two segments further apart than the idle gap.
+    #[tokio::test]
+    async fn framed_reply_waits_for_the_announced_length_only() {
+        // NBSS: 4 payload bytes. DCE/RPC: frag_length 12 at offset 8.
+        for (framing, frame) in [
+            (ReplyFraming::Nbss, vec![0, 0, 0, 4, 1, 2, 3, 4]),
+            (
+                ReplyFraming::Dcerpc,
+                vec![5, 0, 2, 3, 16, 0, 0, 0, 12, 0, 0, 0],
+            ),
+        ] {
+            let (mut server, mut client) = tokio::io::duplex(64);
+            let sent = frame.clone();
+            let writer = tokio::spawn(async move {
+                server.write_all(&sent[..6]).await.unwrap();
+                tokio::time::sleep(Duration::from_millis(READ_IDLE_MS + 200)).await;
+                server.write_all(&sent[6..]).await.unwrap();
+                tokio::time::sleep(Duration::from_secs(30)).await; // stays open
+            });
+            let start = std::time::Instant::now();
+            let got = read_reply(&mut client, first_byte_wait(5), Some(framing)).await;
+            assert_eq!(got, frame);
+            assert!(start.elapsed() < Duration::from_secs(5));
+            writer.abort();
+        }
     }
 
     #[tokio::test]
