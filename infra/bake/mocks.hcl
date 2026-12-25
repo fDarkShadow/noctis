@@ -1845,6 +1845,7 @@ group "default" {
     "goahead-9707-mock",
     "goahead-mock",
     "goanywhere-0669-mock",
+    "goanywhere-license-mock",
     "goanywhere-mock",
     "gofound-mock",
     "gogs-25242-mock",
@@ -2609,6 +2610,7 @@ group "default" {
     "kodi-mock",
     "koha-9446-mock",
     "koha-help-lfi-mock",
+    "koha-lateissues-mock",
     "koha-mock",
     "koha-opac-xss-mock",
     "kolibri-mock",
@@ -4461,6 +4463,7 @@ group "default" {
     "school-management-system-mock",
     "scm-files-mock",
     "screen-sft-dab-mock",
+    "screen-sftdab-userlist-mock",
     "screenconnect-mock",
     "scripteen-image-hosting-mock",
     "scrutinizer-mock",
@@ -23029,6 +23032,15 @@ target "goanywhere-0669-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "goanywhere-license-mock" {
+  name       = "goanywhere-license-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/goanywhere-license-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/goanywhere-license-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "goanywhere-mock" {
   name       = "goanywhere-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -29859,6 +29871,15 @@ target "koha-help-lfi-mock" {
   context    = "../docker/koha-help-lfi-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/koha-help-lfi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "koha-lateissues-mock" {
+  name       = "koha-lateissues-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/koha-lateissues-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/koha-lateissues-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -46404,6 +46425,15 @@ target "screen-sft-dab-mock" {
   context    = "../docker/screen-sft-dab-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/screen-sft-dab-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "screen-sftdab-userlist-mock" {
+  name       = "screen-sftdab-userlist-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/screen-sftdab-userlist-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/screen-sftdab-userlist-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
