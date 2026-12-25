@@ -1144,6 +1144,7 @@ group "default" {
     "devpi-web-mock",
     "dewes-mock",
     "dgraph-alpha-mock",
+    "dgraph-debugvars-mock",
     "dgraph-zero-mock",
     "dhcart-mock",
     "dhcp-detect-mock",
@@ -2963,6 +2964,7 @@ group "default" {
     "mcp-gitlab-mock",
     "mcp-inspector-mock",
     "mcp-memory-service-mock",
+    "mcp-memory-sse-mock",
     "mcp-python-interpreter-mock",
     "mcp-toolbox-115487-mock",
     "mcp-toolbox-93328-mock",
@@ -16734,6 +16736,15 @@ target "dgraph-alpha-mock" {
   context    = "../docker/dgraph-alpha-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dgraph-alpha-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dgraph-debugvars-mock" {
+  name       = "dgraph-debugvars-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dgraph-debugvars-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dgraph-debugvars-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -33002,6 +33013,15 @@ target "mcp-memory-service-mock" {
   context    = "../docker/mcp-memory-service-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mcp-memory-service-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mcp-memory-sse-mock" {
+  name       = "mcp-memory-sse-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mcp-memory-sse-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mcp-memory-sse-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

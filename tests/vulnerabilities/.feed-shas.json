@@ -6757,6 +6757,8 @@
   "wordpress-affiliate-links/CVE-2024-13556.yaml": "e9b9e3aa6a559b82383b1615a4446f6704cac4b6f1349ec0b393881ecc972a07",
   "wordpress-booster/CVE-2024-13744.yaml": "0af63d43d9e4dd03a0ee22d77655b250b63cacb6e388fa75903b5b466ac95fb1",
   "wordpress-puzzles-theme/CVE-2024-13770.yaml": "f3905d3a2748c89e68980b2f3177ddb28584d8b574d5831b3247e904cfdbfd8c",
+  "dgraph/CVE-2026-41492.yaml": "618a4bac8ef9b6afe705fe99aea81f5492afc285658ceb7ef67421b7acddebc6",
+  "mcp-memory-service/CVE-2026-157276.yaml": "dcd1b69155068dc0feafacc9c4f4749f9e28bdd489360c87900cc3e6663ffe79",
   "moodle/CVE-2004-1711.yaml": "2e402ebe795a5c855a3aeee04efdef056e9aed5b0b8730f7257149caecfe9689",
   "moodle/CVE-2004-1978.yaml": "3e02251ca8f6b3e9beb076deb521733287a5adc145e219d5a12e4dba1fab1952",
   "moodle/CVE-2009-1171.yaml": "35d625456fb63fe61932eb6023c9f72456e334a9170c55d8c4baba7768cb8950",
