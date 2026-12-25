@@ -4,7 +4,7 @@
   gather_facts: false
   vars:
     cve_id: "raidsonic-nas-timehandler-rce"
-    expected_cves: []
+    expected_cves: [CVE-2013-10049]
     feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/raidsonic-ib-nas/raidsonic-nas-timehandler-rce.yaml"
   roles:
     - common_docker

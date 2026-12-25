@@ -5808,6 +5808,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## flashchat-topcmm-mock
 - flash-chat/flash-chat-error-page-xss
 
+## flashchat-upload-mock
+- flashchat/CVE-2013-10038
+
 ## flashlight-mock
 - flashlight/CVE-2009-4204
 - flashlight/CVE-2009-4205
@@ -6807,6 +6810,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## hastymail-4542-mock
 - hastymail/CVE-2011-4542
+
+## havalite-upload-mock
+- havalite/CVE-2013-10055
 
 ## haxcms-mock
 - haxcms/CVE-2025-54137
@@ -15173,6 +15179,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## librenms-mock
 - librenms/CVE-2026-86426
+
+## librettocms-upload-mock
+- librettocms/CVE-2013-10054
 
 ## libupnp-detect-mock
 - libupnp/libupnp-detect
@@ -25372,6 +25381,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## webtareas-mock
 - webtareas/CVE-2023-53972
+
+## webtester-install-mock
+- webtester/CVE-2013-10037
 
 ## webtester-phpinfo-mock
 - webtester/webtester-phpinfo-exposure

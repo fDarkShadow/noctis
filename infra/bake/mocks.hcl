@@ -1619,6 +1619,7 @@ group "default" {
     "flagforge-mock",
     "flashcard-mock",
     "flashchat-topcmm-mock",
+    "flashchat-upload-mock",
     "flashlight-mock",
     "flatchat-mock",
     "flatpress-xss-mock",
@@ -1913,6 +1914,7 @@ group "default" {
     "hassan-shopping-cart-mock",
     "hastymail-4541-mock",
     "hastymail-4542-mock",
+    "havalite-upload-mock",
     "haxcms-mock",
     "hcl-domino-detect-mock",
     "headlessx-redis-mock",
@@ -2665,6 +2667,7 @@ group "default" {
     "librechat-realchar-uvp-mock",
     "librecrawl-mock",
     "librenms-mock",
+    "librettocms-upload-mock",
     "libupnp-detect-mock",
     "libupnp-mock",
     "liebert-intellislot-mock",
@@ -5443,6 +5446,7 @@ group "default" {
     "websvn-1236-mock",
     "websvn-5221-mock",
     "webtareas-mock",
+    "webtester-install-mock",
     "webtester-phpinfo-mock",
     "webtitan-mock",
     "webtrees-100006-mock",
@@ -20946,6 +20950,15 @@ target "flashchat-topcmm-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "flashchat-upload-mock" {
+  name       = "flashchat-upload-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/flashchat-upload-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/flashchat-upload-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "flashlight-mock" {
   name       = "flashlight-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -23575,6 +23588,15 @@ target "hastymail-4542-mock" {
   context    = "../docker/hastymail-4542-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/hastymail-4542-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "havalite-upload-mock" {
+  name       = "havalite-upload-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/havalite-upload-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/havalite-upload-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -30293,6 +30315,15 @@ target "librenms-mock" {
   context    = "../docker/librenms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/librenms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "librettocms-upload-mock" {
+  name       = "librettocms-upload-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/librettocms-upload-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/librettocms-upload-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -55133,6 +55164,15 @@ target "webtareas-mock" {
   context    = "../docker/webtareas-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/webtareas-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "webtester-install-mock" {
+  name       = "webtester-install-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/webtester-install-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/webtester-install-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
