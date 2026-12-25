@@ -4,6 +4,7 @@
 LOT_PRODUCT: iseeq | rifatron | vsol
 LOT_MODE:    vuln | patched | catchall (every path returns the same picture or configuration)
              | other (the path answers on a host that is not the product)
+             | device (V-SOL: the file is served under /device/ instead of /action/)
 """
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -21,6 +22,8 @@ PAGES = {
     "vsol": ("/", "/action/usrcfg.conf", "<title>OLT</title>"),
 }
 LOGIN, TARGET, PAGE = PAGES[PRODUCT]
+if MODE == "device":
+    TARGET, MODE = "/device/usrcfg.conf", "vuln"
 
 
 class Handler(BaseHTTPRequestHandler):
