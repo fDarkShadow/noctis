@@ -1770,6 +1770,7 @@ group "default" {
     "geovision-login-mock",
     "geovision-psia-4176-mock",
     "gestioip-mock",
+    "getshop-locatoraid-monetag-mock",
     "getsimple-53952-mock",
     "getsimple-6621-mock",
     "getsimple-user-xml-mock",
@@ -1933,6 +1934,7 @@ group "default" {
     "hisilicon-telnet-mock",
     "history-log-by-click5-mock",
     "hive-saml-mock",
+    "hlr-kel-arp-fpd-sslw-mock",
     "hnap-detect-mock",
     "home-assistant-backup-mock",
     "home-assistant-detect-mock",
@@ -4479,6 +4481,7 @@ group "default" {
     "shopper-mock",
     "shopplus-mock",
     "shopzilla-search-xss-mock",
+    "shortcode-anon-2457-mock",
     "shttp-detect-mock",
     "sick-lector-mock",
     "sicunet-lfi-mock",
@@ -4840,6 +4843,7 @@ group "default" {
     "tbea-tlogger-mock",
     "tbea-tlogger-ssh-mock",
     "tbk-dvr-mock",
+    "tc-ecommerce-mock",
     "tcexam-mock",
     "tcman-gim-40664-mock",
     "tcman-gim-mock",
@@ -22245,6 +22249,15 @@ target "gestioip-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "getshop-locatoraid-monetag-mock" {
+  name       = "getshop-locatoraid-monetag-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/getshop-locatoraid-monetag-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/getshop-locatoraid-monetag-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "getsimple-53952-mock" {
   name       = "getsimple-53952-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -23703,6 +23716,15 @@ target "hive-saml-mock" {
   context    = "../docker/hive-saml-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/hive-saml-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "hlr-kel-arp-fpd-sslw-mock" {
+  name       = "hlr-kel-arp-fpd-sslw-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hlr-kel-arp-fpd-sslw-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hlr-kel-arp-fpd-sslw-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -46454,6 +46476,15 @@ target "shopzilla-search-xss-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "shortcode-anon-2457-mock" {
+  name       = "shortcode-anon-2457-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/shortcode-anon-2457-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/shortcode-anon-2457-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "shttp-detect-mock" {
   name       = "shttp-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -49673,6 +49704,15 @@ target "tbk-dvr-mock" {
   context    = "../docker/tbk-dvr-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/tbk-dvr-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "tc-ecommerce-mock" {
+  name       = "tc-ecommerce-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tc-ecommerce-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tc-ecommerce-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
