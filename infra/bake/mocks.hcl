@@ -1550,6 +1550,7 @@ group "default" {
     "fabrik-37219-mock",
     "fabrik-472-mock",
     "fabrik-folders-mock",
+    "facesentry-ssh-mock",
     "facilcms-albums-mock",
     "fake-identd-mock",
     "falkordb-browser-mock",
@@ -2253,6 +2254,7 @@ group "default" {
     "isc-bind-3143-mock",
     "iscripts-autohoster-mock",
     "iscripts-reservelogic-mock",
+    "iseeq-rifatron-vsol-mock",
     "ispcp-net2ftp-mock",
     "ispworker-mock",
     "ispy-detect-mock",
@@ -20329,6 +20331,14 @@ target "fabrik-folders-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "facesentry-ssh-mock" {
+  name       = "facesentry-ssh-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/facesentry-ssh-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/facesentry-ssh-mock:${variant}"]
+}
+
 target "facilcms-albums-mock" {
   name       = "facilcms-albums-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -26612,6 +26622,15 @@ target "iscripts-reservelogic-mock" {
   context    = "../docker/iscripts-reservelogic-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/iscripts-reservelogic-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "iseeq-rifatron-vsol-mock" {
+  name       = "iseeq-rifatron-vsol-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/iseeq-rifatron-vsol-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/iseeq-rifatron-vsol-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
