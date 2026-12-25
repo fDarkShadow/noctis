@@ -158,12 +158,14 @@ impl ScanManager {
 
         // Expand each def to one task per matched (port, service_name).
         let defs_count = defs.len();
-        let tasks: Vec<(TestDef, u16, String)> = defs
+        // The tasks of one test share its definition instead of holding a copy each.
+        let tasks: Vec<(Arc<TestDef>, u16, String)> = defs
             .into_iter()
             .flat_map(|def| {
+                let def = Arc::new(def);
                 matched_services(&def, &request)
                     .into_iter()
-                    .map(move |(p, svc)| (def.clone(), p, svc))
+                    .map(move |(p, svc)| (Arc::clone(&def), p, svc))
             })
             .collect();
 
