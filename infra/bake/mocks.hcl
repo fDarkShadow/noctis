@@ -895,6 +895,7 @@ group "default" {
     "contao-4335-mock",
     "contec-smart-home-mock",
     "contenido-9433-mock",
+    "contentkeeper-mock",
     "context-forge-sandbox-mock",
     "convertforms-65758-mock",
     "convoy-52562-mock",
@@ -1269,6 +1270,7 @@ group "default" {
     "docsgpt-mock",
     "docuform-mercury-fstate-mock",
     "docusafe-mock",
+    "dogfood-crm-mock",
     "dokeos-3363-mock",
     "dokeos-latex-xss-mock",
     "dokeos-mock",
@@ -4705,6 +4707,7 @@ group "default" {
     "splunk-pg-mock",
     "spon-broadcast-mock",
     "sports-rankings-lists-mock",
+    "spree-mock",
     "spring-boot-error-json-detect-mock",
     "spring-cloud-function-mock",
     "spring-cloud-gateway-actuator-detect-mock",
@@ -14438,6 +14441,15 @@ target "contenido-9433-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "contentkeeper-mock" {
+  name       = "contentkeeper-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/contentkeeper-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/contentkeeper-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "context-forge-sandbox-mock" {
   name       = "context-forge-sandbox-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -17782,6 +17794,15 @@ target "docusafe-mock" {
   context    = "../docker/docusafe-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/docusafe-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dogfood-crm-mock" {
+  name       = "dogfood-crm-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dogfood-crm-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dogfood-crm-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -48493,6 +48514,15 @@ target "sports-rankings-lists-mock" {
   context    = "../docker/sports-rankings-lists-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sports-rankings-lists-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "spree-mock" {
+  name       = "spree-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/spree-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/spree-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
