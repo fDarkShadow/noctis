@@ -3277,6 +3277,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## composer-files-mock
 - composer/composer-files-exposed
 
+## comsndftp-mock
+- comsndftp/CVE-2012-10055
+
 ## conceptronic-nas-mock
 - conceptronic/conceptronic-nas-log-cgi-traversal
 
@@ -3362,6 +3365,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## coreshop-mock
 - coreshop/CVE-2026-119655
 - coreshop/CVE-2026-119656
+
+## cors-anywhere-mock
+- cors-anywhere/CVE-2020-36851
 
 ## cost-calculator-builder-pro-mock
 - wordpress-cost-calculator-builder-pro/CVE-2026-14900
@@ -3570,6 +3576,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## customer-support-system-mock
 - sourcecodester-customer-support-system/CVE-2025-70141
+
+## cuteflow-mock
+- cuteflow/CVE-2012-10050
 
 ## cutenews-1659-mock
 - cutenews/CVE-2004-1659
@@ -5098,6 +5107,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - eftp/CVE-2001-1109
 - eftp/CVE-2001-1112
 
+## egallery-uploadify-mock
+- egallery/CVE-2012-10052
+
 ## egd-mock
 - general/egd-service
 
@@ -5111,6 +5123,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ehcp-applyforaccount-mock
 - ehcp/ehcp-applyforaccount-ftp-account-bypass
+
+## eibiz-imedia-files-mock
+- eibiz-imedia/CVE-2020-36893
+- eibiz-imedia/CVE-2020-36894
 
 ## ejabberd-detect-mock
 - ejabberd/ejabberd-http-detect
@@ -5819,6 +5835,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## flashchat-topcmm-mock
 - flash-chat/flash-chat-error-page-xss
+
+## flashchat-upload-mock
+- flashchat/CVE-2013-10038
 
 ## flashlight-mock
 - flashlight/CVE-2009-4204
@@ -6826,6 +6845,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## hastymail-4542-mock
 - hastymail/CVE-2011-4542
+
+## havalite-upload-mock
+- havalite/CVE-2013-10055
 
 ## haxcms-mock
 - haxcms/CVE-2025-54137
@@ -15193,6 +15215,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## librenms-mock
 - librenms/CVE-2026-86426
 
+## librettocms-upload-mock
+- librettocms/CVE-2013-10054
+
 ## libupnp-detect-mock
 - libupnp/libupnp-detect
 
@@ -21451,6 +21476,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## rasa-mock
 - rasa/CVE-2024-49375
 
+## ratemypet-mock
+- ratemypet/CVE-2012-10038
+
 ## raytha-mock
 - raytha/CVE-2026-12076
 
@@ -21581,6 +21609,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## request-f3-msglog-mock
 - request-serious-play/CVE-2020-36876
+
+## request-serious-play-mock
+- request-serious-play/CVE-2020-36877
+- request-serious-play/CVE-2020-36877-upload
 
 ## request-tracker-mock
 - request-tracker/CVE-2009-3585
@@ -25422,6 +25454,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## webtareas-mock
 - webtareas/CVE-2023-53972
 
+## webtester-install-mock
+- webtester/CVE-2013-10037
+
 ## webtester-phpinfo-mock
 - webtester/webtester-phpinfo-exposure
 
@@ -27773,6 +27808,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-hash-form-mock
 - wordpress-hash-form/CVE-2026-81780
 
+## wp-helpdesk-uploads-mock
+- wordpress-better-messages/CVE-2024-13611
+- wordpress-fluent-support/CVE-2024-13568
+- wordpress-js-support-ticket/CVE-2024-13606
+- wordpress-kb-support/CVE-2024-13604
+- wordpress-majestic-support/CVE-2024-13600
+
 ## wp-hide-my-wp-lite-mock
 - wordpress-hide-my-wp-lite/CVE-2026-13347
 
@@ -28353,6 +28395,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-saveto-wishlist-mock
 - wordpress-saveto-wishlist-lite/CVE-2026-89236
+
+## wp-sds-mock
+- wordpress-custom-searchable-data-entry-system/CVE-2020-36852
 
 ## wp-sendpress-2026-mock
 - wordpress-sendpress/CVE-2026-92988
@@ -29244,6 +29289,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## znc-web-detect-mock
 - znc/znc-web-detect
+
+## zombify-thegrid-linkfactory-mock
+- wordpress-link-factory/CVE-2026-15413
+- wordpress-modular-connector/CVE-2026-23800
+- wordpress-the-grid/CVE-2026-94169
+- wordpress-zombify/CVE-2026-94503
 
 ## zoneminder-5367-mock
 - zoneminder/CVE-2017-5367
