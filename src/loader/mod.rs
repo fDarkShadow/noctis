@@ -1,3 +1,5 @@
+pub mod cache;
+
 use std::collections::HashSet;
 use std::path::{Path, PathBuf};
 
@@ -6,6 +8,10 @@ use indexmap::IndexMap;
 use crate::error::{NoctisError, Result};
 use crate::model::step::Step;
 use crate::model::test_def::TestDef;
+use cache::Stamp;
+
+/// The files a definition was read from, each with its state at that time.
+type Dependencies = Vec<(PathBuf, Option<Stamp>)>;
 
 /// Load a test definition from `path`, recursively resolving `includes:`.
 ///
@@ -13,9 +19,18 @@ use crate::model::test_def::TestDef;
 ///   - Included vars are merged first; the base test's vars override on conflict.
 ///   - Included steps are prepended before the base test's steps.
 ///   - Cycles are detected and rejected.
+#[cfg(test)]
 pub fn load(path: &Path) -> Result<TestDef> {
+    load_tracked(path).map(|(def, _)| def)
+}
+
+/// [`load`], also returning the state of every file the definition was built
+/// from (the feed and its includes), so a cache can tell when it goes stale.
+fn load_tracked(path: &Path) -> Result<(TestDef, Dependencies)> {
     let mut visited = HashSet::new();
-    load_inner(path, &mut visited)
+    let mut deps = Vec::new();
+    let def = load_inner(path, &mut visited, &mut deps)?;
+    Ok((def, deps))
 }
 
 /// Parse one feed document.
@@ -36,7 +51,15 @@ fn parse_feed(raw: &str) -> std::result::Result<TestDef, serde_saphyr::Error> {
     serde_saphyr::from_str_with_options(raw, options)
 }
 
-fn load_inner(path: &Path, visited: &mut HashSet<PathBuf>) -> Result<TestDef> {
+fn load_inner(
+    path: &Path,
+    visited: &mut HashSet<PathBuf>,
+    deps: &mut Dependencies,
+) -> Result<TestDef> {
+    // Taken before the read: a write racing with it changes the stamp afterwards.
+    // `path` as given, so that a retargeted symlink is noticed too.
+    deps.push((path.to_path_buf(), Stamp::of(path)));
+
     let canonical = path
         .canonicalize()
         .map_err(|_| NoctisError::IncludeNotFound(path.display().to_string()))?;
@@ -64,7 +87,7 @@ fn load_inner(path: &Path, visited: &mut HashSet<PathBuf>) -> Result<TestDef> {
 
     for include_path in &def.includes {
         let inc_path = base_dir.join(include_path);
-        let included = load_inner(&inc_path, visited)?;
+        let included = load_inner(&inc_path, visited, deps)?;
 
         // Merge vars: included vars come first, base wins on key conflict
         for (k, v) in included.vars {

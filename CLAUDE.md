@@ -35,7 +35,7 @@ noctis/
 │   │   ├── tcp.rs          # connect_and_grab() — raw socket
 │   │   ├── tls.rs          # rustls — cert/cipher inspection
 │   │   └── ssh.rs          # libssh2 — banner + auth methods
-│   ├── loader/             # YAML loading + resolution (includes, glob)
+│   ├── loader/             # YAML loading + resolution (includes, glob); cache.rs: shared feed index
 │   ├── expr/               # {{var}} templates and Rhai scripts
 │   ├── crawl/              # Web crawler behind http_crawl — one crawl per origin and scan
 │   └── oob/                # OOB callback server — HTTP + LDAP (JNDI) on one port

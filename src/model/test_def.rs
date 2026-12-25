@@ -61,3 +61,79 @@ pub struct TestDef {
 fn default_confidence() -> f32 {
     0.75
 }
+
+/// The fields that decide whether a scan runs a test, and on which ports.
+/// The feed index ([`crate::loader::cache`]) keeps only these, so a selection
+/// rule can read nothing else: a new criterion needs its field added here.
+#[derive(Debug, Clone)]
+pub struct FeedMeta {
+    pub uid: Uuid,
+    pub name: String,
+    pub cves: Vec<String>,
+    pub category: Option<String>,
+    pub tags: Vec<String>,
+    pub services: Vec<String>,
+    pub ports: Vec<u16>,
+    pub requires_credentials: bool,
+}
+
+impl From<&TestDef> for FeedMeta {
+    fn from(d: &TestDef) -> Self {
+        Self {
+            uid: d.uid,
+            name: d.name.clone(),
+            cves: d.cves.clone(),
+            category: d.category.clone(),
+            tags: d.tags.clone(),
+            services: d.services.clone(),
+            ports: d.ports.clone(),
+            requires_credentials: d.requires_credentials,
+        }
+    }
+}
+
+/// Read access to the selection fields, shared by a loaded [`TestDef`] and its
+/// [`FeedMeta`] so both go through the same rules.
+pub trait Selectable {
+    fn uid(&self) -> Uuid;
+    fn name(&self) -> &str;
+    fn cves(&self) -> &[String];
+    fn category(&self) -> Option<&str>;
+    fn tags(&self) -> &[String];
+    fn services(&self) -> &[String];
+    fn ports(&self) -> &[u16];
+    fn requires_credentials(&self) -> bool;
+}
+
+macro_rules! selectable {
+    ($t:ty) => {
+        impl Selectable for $t {
+            fn uid(&self) -> Uuid {
+                self.uid
+            }
+            fn name(&self) -> &str {
+                &self.name
+            }
+            fn cves(&self) -> &[String] {
+                &self.cves
+            }
+            fn category(&self) -> Option<&str> {
+                self.category.as_deref()
+            }
+            fn tags(&self) -> &[String] {
+                &self.tags
+            }
+            fn services(&self) -> &[String] {
+                &self.services
+            }
+            fn ports(&self) -> &[u16] {
+                &self.ports
+            }
+            fn requires_credentials(&self) -> bool {
+                self.requires_credentials
+            }
+        }
+    };
+}
+selectable!(TestDef);
+selectable!(FeedMeta);
