@@ -300,6 +300,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## advantech-webaccess-detect-mock
 - advantech/advantech-webaccess-detect
 
+## aem-forms-debug-mock
+- adobe-aem/CVE-2025-54253
+
 ## aenovo-db-mock
 - aenovo/aenovo-database-disclosure
 
@@ -1163,6 +1166,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## autobangumi-mock
 - autobangumi/CVE-2026-58466
+
+## autogpt-mock
+- autogpt/CVE-2026-130169
 
 ## automad-mock
 - automad/CVE-2026-45332
@@ -4256,6 +4262,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - dgraph/CVE-2026-40173
 - dgraph/CVE-2026-54061
 
+## dgraph-debugvars-mock
+- dgraph/CVE-2026-41492
+
 ## dgraph-zero-mock
 - dgraph/CVE-2026-102748
 - dgraph/CVE-2026-142181
@@ -6577,6 +6586,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## goanywhere-0669-mock
 - goanywhere/CVE-2023-0669
+
+## goanywhere-license-mock
+- goanywhere/CVE-2025-10035
 
 ## goanywhere-mock
 - goanywhere/CVE-2024-0204
@@ -13436,6 +13448,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ibsng-show-multistr-xss-mock
 - ibsng/ibsng-show-multistr-xss
 
+## icagenda-autologin-mock
+- joomla-icagenda/CVE-2026-154499
+
 ## icecms-111673-mock
 - icecms/CVE-2026-111673
 
@@ -14080,6 +14095,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## jeewms-mock
 - jeewms/CVE-2021-48015
+
+## jehc-bpm-mock
+- jehc-bpm/CVE-2025-45854
 
 ## jenkins-0792-mock
 - jenkins/CVE-2016-0792
@@ -14976,6 +14994,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## koha-help-lfi-mock
 - koha/koha-help-pl-url-lfi
+
+## koha-lateissues-mock
+- koha/CVE-2025-22954
 
 ## koha-mock
 - koha/CVE-2011-4715
@@ -16306,6 +16327,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## mcp-memory-service-mock
 - mcp-memory-service/CVE-2026-157277
+
+## mcp-memory-sse-mock
+- mcp-memory-service/CVE-2026-157276
 
 ## mcp-python-interpreter-mock
 - mcp-python-interpreter/CVE-2026-155815
@@ -22134,6 +22158,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## saurus-cms-1562-mock
 - saurus-cms/CVE-2015-1562
 
+## saurus-cms-50567-mock
+- saurus-cms/CVE-2025-50567
+
 ## sauter-modulo-mock
 - sauter-modulo/CVE-2025-41722
 - sauter-modulo/CVE-2025-41723
@@ -22167,6 +22194,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## screen-sft-dab-mock
 - screen-sft-dab/CVE-2023-53968
+
+## screen-sftdab-userlist-mock
+- screen-sft-dab/CVE-2023-7328
 
 ## screenconnect-mock
 - screenconnect/CVE-2024-1709
@@ -24488,6 +24518,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## typo3-scripts-download-mock
 - typo3/typo3-scripts-download-path-traversal
 
+## typo3-sr-feuser-register-mock
+- typo3-sr-feuser-register/CVE-2025-48200
+
 ## typo3-translations-mock
 - typo3/typo3-translations-php-file-disclosure
 
@@ -25576,6 +25609,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wegia/CVE-2026-28411
 
 ## wegia-mock
+- wegia/CVE-2025-26615
 - wegia/CVE-2025-46828
 - wegia/CVE-2025-50201
 - wegia/CVE-2025-53091
@@ -29050,6 +29084,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## xwiki-4640-mock
 - xwiki/CVE-2010-4640
+
+## xwiki-fullcalendar-mock
+- xwiki/CVE-2025-65091
 
 ## xwiki-mock
 - xwiki/CVE-2025-24893
