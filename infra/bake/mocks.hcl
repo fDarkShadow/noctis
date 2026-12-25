@@ -356,6 +356,7 @@ group "default" {
     "authorizer-mock",
     "autoagent-mock",
     "autobangumi-mock",
+    "autogpt-mock",
     "automad-mock",
     "autonomic-controls-detect-mock",
     "av-arcade-mock",
@@ -4416,6 +4417,7 @@ group "default" {
     "sato-printer-http-detect-mock",
     "sato-printers-default-credentials-mock",
     "saurus-cms-1562-mock",
+    "saurus-cms-50567-mock",
     "sauter-modulo-mock",
     "savant-mock",
     "sawmill-users-cfg-mock",
@@ -5132,6 +5134,7 @@ group "default" {
     "typo3-html5vp-mock",
     "typo3-mock",
     "typo3-scripts-download-mock",
+    "typo3-sr-feuser-register-mock",
     "typo3-translations-mock",
     "tz-portfolio-mock",
     "u8c-h3c-augmented-mock",
@@ -9655,6 +9658,15 @@ target "autobangumi-mock" {
   context    = "../docker/autobangumi-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/autobangumi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "autogpt-mock" {
+  name       = "autogpt-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/autogpt-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/autogpt-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -45958,6 +45970,15 @@ target "saurus-cms-1562-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "saurus-cms-50567-mock" {
+  name       = "saurus-cms-50567-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/saurus-cms-50567-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/saurus-cms-50567-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "sauter-modulo-mock" {
   name       = "sauter-modulo-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -52361,6 +52382,15 @@ target "typo3-scripts-download-mock" {
   context    = "../docker/typo3-scripts-download-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/typo3-scripts-download-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "typo3-sr-feuser-register-mock" {
+  name       = "typo3-sr-feuser-register-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/typo3-sr-feuser-register-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/typo3-sr-feuser-register-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
