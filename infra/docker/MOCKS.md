@@ -3363,6 +3363,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - coreshop/CVE-2026-119655
 - coreshop/CVE-2026-119656
 
+## cors-anywhere-mock
+- cors-anywhere/CVE-2020-36851
+
 ## cost-calculator-builder-pro-mock
 - wordpress-cost-calculator-builder-pro/CVE-2026-14900
 
@@ -5121,6 +5124,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ehcp-applyforaccount-mock
 - ehcp/ehcp-applyforaccount-ftp-account-bypass
 
+## eibiz-imedia-files-mock
+- eibiz-imedia/CVE-2020-36893
+- eibiz-imedia/CVE-2020-36894
+
 ## ejabberd-detect-mock
 - ejabberd/ejabberd-http-detect
 
@@ -5828,6 +5835,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## flashchat-topcmm-mock
 - flash-chat/flash-chat-error-page-xss
+
+## flashchat-upload-mock
+- flashchat/CVE-2013-10038
 
 ## flashlight-mock
 - flashlight/CVE-2009-4204
@@ -6835,6 +6845,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## hastymail-4542-mock
 - hastymail/CVE-2011-4542
+
+## havalite-upload-mock
+- havalite/CVE-2013-10055
 
 ## haxcms-mock
 - haxcms/CVE-2025-54137
@@ -15048,6 +15061,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## landray-oa-treexml-mock
 - landray-oa/CVE-2022-51036
 
+## langflow-10134-mock
+- langflow/CVE-2026-10134
+
 ## langflow-10561-mock
 - langflow/CVE-2026-10561
 - langflow/CVE-2026-85025
@@ -15204,6 +15220,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## librenms-mock
 - librenms/CVE-2026-86426
+
+## librettocms-upload-mock
+- librettocms/CVE-2013-10054
 
 ## libupnp-detect-mock
 - libupnp/libupnp-detect
@@ -15984,6 +16003,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## mailspect-login-xss-mock
 - mailspect/mailspect-login-cgi-xss
+
+## mailster-giftpro-omgfpro-uacf7pro-mock
+- wordpress-giftware/CVE-2026-45444
+- wordpress-omgf-pro/CVE-2026-57700
+- wordpress-ultimate-addons-contact-form-7/CVE-2026-152461
+- wordpress-wp-mailster/CVE-2026-111832
 
 ## mailu-dkim-mock
 - mailu/CVE-2026-149986
@@ -21603,6 +21628,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## request-f3-msglog-mock
 - request-serious-play/CVE-2020-36876
 
+## request-serious-play-mock
+- request-serious-play/CVE-2020-36877
+- request-serious-play/CVE-2020-36877-upload
+
 ## request-tracker-mock
 - request-tracker/CVE-2009-3585
 - request-tracker/CVE-2011-0009
@@ -25440,6 +25469,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## webtareas-mock
 - webtareas/CVE-2023-53972
 
+## webtester-install-mock
+- webtester/CVE-2013-10037
+
 ## webtester-phpinfo-mock
 - webtester/webtester-phpinfo-exposure
 
@@ -28378,6 +28410,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-saveto-wishlist-mock
 - wordpress-saveto-wishlist-lite/CVE-2026-89236
+
+## wp-sds-mock
+- wordpress-custom-searchable-data-entry-system/CVE-2020-36852
 
 ## wp-sendpress-2026-mock
 - wordpress-sendpress/CVE-2026-92988
