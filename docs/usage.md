@@ -183,16 +183,22 @@ confidence in `[0,1]`, a [QoD score](writing-feeds.html#confidence--qod), and ev
 
 ## Performance
 
-At the default concurrency (`5`) with a 10 s step timeout, a scan of about 50 services against
-the full feed set runs thousands of tasks. Rough wall-clock times:
+A scan of one host with every test in the catalog, on 4 vCPUs. The target exposed two web
+servers (WordPress and Apache httpd 2.4.49), SSH and MariaDB: 28,884 tasks.
 
-| Concurrency | Local network | Remote / WAN |
-|-------------|---------------|--------------|
-| 5 (default) | 10–20 min | 20–40 min |
-| 20 | 3–6 min | 8–15 min |
-| 50 | 1–3 min | 3–8 min |
+| Concurrency | Duration | CPU time | Peak RAM |
+|-------------|----------|----------|----------|
+| 5 (default) | 4 min 18 s | 69 s | 532 MB |
+| 50 | 1 min 46 s | 59 s | 532 MB |
 
-Most of the time goes to step timeouts against services that don't answer the way a feed
-expects. Raise `concurrency` (up to 100) and narrow `tests` to the products you run to speed up
-large scans.
+A scan limited to a handful of tests finishes in under a second with about 25 MB.
+
+These figures come from the `main` branch in December 2026, with the target on the same
+machine. Expect longer scans against a remote target: most of the wall-clock time is spent
+waiting for replies, including step timeouts (10 s by default) against services that don't
+answer the way a test expects. Every web port adds a run of the web tests.
+
+To go faster, raise `concurrency` (up to 100) and narrow `tests` to the products you run.
+Every scan loads the files listed in `tests` before it starts (about 2 s for the whole
+catalog), so a narrower list also saves memory.
 {% endraw %}

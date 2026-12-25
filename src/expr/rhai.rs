@@ -1,18 +1,31 @@
 use std::collections::HashMap;
+use std::sync::LazyLock;
 
 use rhai::{Dynamic, Engine, Scope};
 
 use crate::error::{NoctisError, Result};
 
+/// Rhai operation budget of a `condition:` or a `script` step.
+const MAX_OPERATIONS: u64 = 100_000;
+
+/// Building an engine registers every builtin and costs far more than most
+/// conditions and scripts do, so one is built per budget and shared by all scans.
+/// Evaluation takes `&Engine` and keeps variables in a per-call [`Scope`], so
+/// nothing a feed defines carries over to the next one.
+/// [`build_engine`] turns off the string interner for the same reason.
+static ENGINE: LazyLock<Engine> = LazyLock::new(|| build_engine(MAX_OPERATIONS));
+/// Engine of `loop: over_expr:` (see [`OVER_EXPR_MAX_OPERATIONS`]).
+static OVER_EXPR_ENGINE: LazyLock<Engine> =
+    LazyLock::new(|| build_engine(OVER_EXPR_MAX_OPERATIONS));
+
 pub fn eval_condition(expr: &str, vars: &HashMap<String, serde_json::Value>) -> Result<bool> {
-    let engine = build_engine();
     let mut scope = Scope::new();
 
     for (key, val) in vars {
         scope.push_dynamic(key.replace('.', "_"), json_to_dynamic(val));
     }
 
-    let result: Dynamic = engine
+    let result: Dynamic = ENGINE
         .eval_expression_with_scope::<Dynamic>(&mut scope, expr)
         .map_err(|e| NoctisError::ExprError {
             step: "<condition>".to_string(),
@@ -27,14 +40,13 @@ pub fn eval_script(
     vars: &mut HashMap<String, serde_json::Value>,
     step_id: &str,
 ) -> Result<serde_json::Value> {
-    let engine = build_engine();
     let mut scope = Scope::new();
 
     for (key, val) in vars.iter() {
         scope.push_dynamic(key.replace('.', "_"), json_to_dynamic(val));
     }
 
-    let result: Dynamic = engine
+    let result: Dynamic = ENGINE
         .eval_with_scope::<Dynamic>(&mut scope, code)
         .map_err(|e| NoctisError::ExprError {
             step: step_id.to_string(),
@@ -57,8 +69,9 @@ pub fn eval_script(
     Ok(dynamic_to_json(result))
 }
 
-/// Rhai operation budget of a `loop: over_expr:` (the default 100,000 stops a nested
-/// builder around 3,000 items).
+/// Rhai operation budget of a `loop: over_expr:`. A list builder walks every item of a
+/// (target-sized) stored result: it needs room to reach the runner's 10,000-item cap,
+/// while [`MAX_OPERATIONS`] stops a nested builder around 3,000 items.
 const OVER_EXPR_MAX_OPERATIONS: u64 = 5_000_000;
 
 /// Evaluate Rhai `code` (statements allowed, the last expression is the value) against
@@ -69,15 +82,11 @@ pub fn eval_value(
     vars: &HashMap<String, serde_json::Value>,
     step_id: &str,
 ) -> Result<serde_json::Value> {
-    let mut engine = build_engine();
-    // A list builder walks every item of a (target-sized) stored result: give it room to
-    // reach the runner's 10,000-item cap instead of failing at the default budget.
-    engine.set_max_operations(OVER_EXPR_MAX_OPERATIONS);
     let mut scope = Scope::new();
     for (key, val) in vars {
         scope.push_dynamic(key.replace('.', "_"), json_to_dynamic(val));
     }
-    let result: Dynamic = engine
+    let result: Dynamic = OVER_EXPR_ENGINE
         .eval_with_scope::<Dynamic>(&mut scope, code)
         .map_err(|e| NoctisError::ExprError {
             step: step_id.to_string(),
@@ -86,9 +95,13 @@ pub fn eval_value(
     Ok(dynamic_to_json(result))
 }
 
-fn build_engine() -> Engine {
+fn build_engine(max_operations: u64) -> Engine {
     let mut engine = Engine::new();
-    engine.set_max_operations(100_000);
+    engine.set_max_operations(max_operations);
+    // The string interner is the one cache an evaluation writes to. On a shared engine
+    // it would keep target strings across scans, and on contention Rhai puts the
+    // thread to sleep (10 ms a try), which here is a tokio worker.
+    engine.set_max_strings_interned(0);
     // Rhai sums every string of an array / map against this limit: a stored crawl result
     // with page bodies (`http_crawl` `bodies: true`, up to 2 MiB) must fit.
     engine.set_max_string_size(8 * 1024 * 1024);
@@ -163,6 +176,22 @@ mod tests {
     }
 
     // ── eval_condition ────────────────────────────────────────────────────
+
+    #[test]
+    fn shared_engine_keeps_nothing_between_evaluations() {
+        let mut vars = HashMap::new();
+        eval_script("fn leaked() { 1 } let secret = 2;", &mut vars, "a").unwrap();
+        assert!(eval_condition("leaked() == 1", &vars).is_err());
+        assert!(eval_script("leaked()", &mut vars, "b").is_err());
+        assert!(eval_script("secret", &mut vars, "c").is_err());
+    }
+
+    #[test]
+    fn over_expr_has_its_own_operation_budget() {
+        let code = "let n = 0; for i in 0..100000 { n += 1; } n";
+        assert!(eval_script(code, &mut HashMap::new(), "s").is_err());
+        assert_eq!(eval_value(code, &HashMap::new(), "l").unwrap(), 100_000);
+    }
 
     #[test]
     fn condition_literal_true() {
