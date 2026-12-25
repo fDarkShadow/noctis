@@ -2058,6 +2058,7 @@ group "default" {
     "humax-hg100r-mock",
     "hummingbird-log-mock",
     "husky-116401-mock",
+    "hybridauth-edoc-clipbucket-kaseya-mock",
     "hybris-mock",
     "hydrabooking-68027-mock",
     "hyperip-detect-mock",
@@ -24846,6 +24847,15 @@ target "husky-116401-mock" {
   context    = "../docker/husky-116401-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/husky-116401-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "hybridauth-edoc-clipbucket-kaseya-mock" {
+  name       = "hybridauth-edoc-clipbucket-kaseya-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hybridauth-edoc-clipbucket-kaseya-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hybridauth-edoc-clipbucket-kaseya-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
