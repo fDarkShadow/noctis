@@ -1089,6 +1089,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## atmail-dbconfig-mock
 - atmail/atmail-dbconfig-ini-disclosure
 
+## atomcms-53975-mock
+- atomcms/CVE-2023-53975
+
 ## atomcms-mock
 - atomcms/CVE-2014-4852
 
@@ -22155,6 +22158,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sfs-ez-hotscripts-mock
 - sfs-ez-hotscripts/CVE-2008-6237
 
+## sftdab-usermanager-pswd-mock
+- screen-sft-dab/CVE-2023-53969
+
 ## sgallery-mock
 - sgallery/CVE-2005-0377
 
@@ -25226,6 +25232,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## websvn-5221-mock
 - websvn/CVE-2011-5221
 
+## webtareas-mock
+- webtareas/CVE-2023-53972
+
 ## webtester-phpinfo-mock
 - webtester/webtester-phpinfo-exposure
 
@@ -27540,6 +27549,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-frontend-dashboard-mock
 - wordpress-frontend-dashboard/CVE-2026-103693
 
+## wp-frontend-file-delete-mock
+- wordpress-frontend-file-manager/CVE-2023-7306
+
 ## wp-fsml-lfi-mock
 - wordpress-floating-social-media-links/fsml-hideshow-wpp-lfi
 
@@ -27600,6 +27612,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-job-listings-mock
 - wordpress-job-listings/CVE-2025-3918
+
+## wp-jobboard-36525-mock
+- wordpress-wpjobboard/CVE-2023-36525
 
 ## wp-jobsearch-54186-mock
 - wordpress-wp-jobsearch/CVE-2026-54186
