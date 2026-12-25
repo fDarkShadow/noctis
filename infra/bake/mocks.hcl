@@ -260,6 +260,7 @@ group "default" {
     "apphp-microblog-mock",
     "apple-tv-airplay-detect-mock",
     "apple-tv-detect-mock",
+    "appointments-flickr-regmagic-mock",
     "apprain-mock",
     "appserv-appservlang-mock",
     "apptha-mac-gallery-mock",
@@ -1097,6 +1098,7 @@ group "default" {
     "dbpower-c300-mock",
     "dcerpc-epmapper-mock",
     "dcm4che-mock",
+    "dcos-marathon-mock",
     "dcp-portal-2511-mock",
     "dcshop-mock",
     "dd-wrt-info-live-mock",
@@ -8833,6 +8835,15 @@ target "apple-tv-detect-mock" {
   tags       = ["noctis/apple-tv-detect-mock:${variant}"]
 }
 
+target "appointments-flickr-regmagic-mock" {
+  name       = "appointments-flickr-regmagic-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/appointments-flickr-regmagic-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/appointments-flickr-regmagic-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "apprain-mock" {
   name       = "apprain-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -16321,6 +16332,15 @@ target "dcm4che-mock" {
   context    = "../docker/dcm4che-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dcm4che-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dcos-marathon-mock" {
+  name       = "dcos-marathon-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dcos-marathon-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dcos-marathon-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
