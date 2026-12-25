@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-import os, re
+import os, re, time
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from mocklib import serve
 
-# MITRE Caldera /file/download agent build. vuln: the server header may carry linker flags;
-# patched: refused; catchall: every request answers like a built agent.
+# MITRE Caldera /file/download agent build. vuln: the sleep in the external linker flag runs; patched: the
+# header is refused; nogo: no Go toolchain, the stored agent is served at once whatever the header holds.
 MODE = os.environ.get("CALDERA_MODE", "patched")
 
 class Handler(BaseHTTPRequestHandler):
@@ -27,12 +27,13 @@ class Handler(BaseHTTPRequestHandler):
         name = self.headers.get("file", "")
         server = self.headers.get("server", "")
         built = [("CONTENT-DISPOSITION", "attachment; filename=sandcat.go-linux"), ("FILENAME", "sandcat.go-linux")]
-        if MODE == "catchall":
-            return self._send(200, "agent", "application/octet-stream", built)
         if name != "sandcat.go":
             return self._send(404, "File not found")
-        if MODE != "vuln" and " " in server:
+        if MODE == "patched" and " " in server:
             return self._send(404, "Invalid characters in server LDFLAG value")
+        flag = re.fullmatch(r"""noctis -linkmode=external -extld "sh -c 'sleep (\d); false'\"""", server)
+        if MODE == "vuln" and flag:
+            time.sleep(int(flag.group(1)))
         self._send(200, "agent", "application/octet-stream", built)
 
     do_GET = do_HEAD

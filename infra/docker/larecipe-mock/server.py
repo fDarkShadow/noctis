@@ -22,15 +22,14 @@ class Handler(BaseHTTPRequestHandler):
             self.wfile.write(body)
 
     def do_GET(self):
-        from urllib.parse import unquote
         path, _, query = self.path.partition("?")
         if path == "/docs":
             return self._send(302, "", "text/html", [("Location", "/docs/1.0/overview")])
-        if path != "/docs/1.0/overview":
+        if re.sub(r"(?<=/)\./", "", path) != "/docs/1.0/overview":
             return self._send(404, "not found")
         link = path
         if query and MODE == "vuln":
-            link += "?" + re.sub(r"\{\{(\d+)\*(\d+)\}\}", lambda m: str(int(m.group(1)) * int(m.group(2))), unquote(query))
+            link += "?" + re.sub(r"\{\{(\d+)\*(\d+)\}\}", lambda m: str(int(m.group(1)) * int(m.group(2))), query)
         elif query and MODE == "reflect":
             link += "?" + query
         self._send(200, '<html><body><div class="larecipe"><h1><a href="%s#section-1">Overview</a></h1></div></body></html>' % link, "text/html")

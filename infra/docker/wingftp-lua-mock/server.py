@@ -46,14 +46,16 @@ class Handler(BaseHTTPRequestHandler):
             if user is None:
                 return self._send(200, "<script>location.href='login.html'</script>", "text/html")
             out = ""
-            m = re.search(r"print%28(\d+)%2A(\d+)%29|print\((\d+)\*(\d+)\)", user)
+            m = re.fullmatch(r"anonymous%00%5D%5D%0Dprint\((\d+)\*(\d+)\)%0D--", user)
             if MODE == "vuln" and m:
-                a, b = [int(x) for x in m.groups() if x]
+                a, b = [int(x) for x in m.groups()]
                 out = "%d\n" % (a * b)
             return self._send(200, out + "<?xml version='1.0'?><alldata><nowdir>/</nowdir></alldata>", "text/xml")
         self._send(404, "not found")
 
     def do_GET(self):
+        if self.path == "/login.html":
+            return self._send(200, "<title>Wing FTP Server Web Client</title>", "text/html")
         if self.path == "/logout.html":
             Handler.sessions.pop(self._cookie(), None)
             return self._send(200, "<script>location.href='login.html'</script>", "text/html")
