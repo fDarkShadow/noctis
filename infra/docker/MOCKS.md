@@ -2253,6 +2253,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - bugzilla/CVE-2012-4747
 - bugzilla/CVE-2013-0785
 
+## builderengine-mock
+- builderengine/CVE-2025-34100
+- builderengine/CVE-2025-34100-upload
+
 ## bulk-editor-mock
 - wordpress-bulk-editor/CVE-2026-14234
 
@@ -3511,6 +3515,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## cryptographp-lfi-mock
 - cryptographp/cryptographp-lfi
+
+## cryptolog-mock
+- cryptolog/CVE-2025-34102
 
 ## cs-whois-lookup-mock
 - cs-whois-lookup/cs-whois-lookup-command-execution
@@ -6172,6 +6179,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## fretsweb-lfi-mock
 - fretsweb/charts-lfi
+
+## frevvo-mock
+- frevvo/CVE-2026-19677
 
 ## freznoshop-mock
 - freznoshop/freznoshop-product-details-sqli
@@ -16159,6 +16169,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## manageengine-admanager-plus-detect-mock
 - manageengine/manageengine-admanager-plus-detect
 
+## manageengine-analytics-plus-mock
+- manageengine-analytics-plus/CVE-2025-8324
+
 ## manageengine-applications-manager-mock
 - manageengine/CVE-2012-1062
 
@@ -19469,6 +19482,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## openobserve-63645-mock
 - openobserve/CVE-2026-63645
 
+## openpanel-mock
+- openpanel/CVE-2026-116818
+
 ## openpdc-gep-mock
 - openpdc/CVE-2026-105281
 
@@ -21682,6 +21698,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## remote-api-mock
 - wordpress-remote-api/CVE-2026-14602
+
+## remote-for-mac-mock
+- remote-for-mac/CVE-2025-34089
 
 ## remotelyanywhere-mock
 - remotelyanywhere/remotelyanywhere-http-detection
