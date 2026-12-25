@@ -5996,6 +5996,7 @@ group "default" {
     "wp-adivaha-mock",
     "wp-adrotate-mock",
     "wp-aimogen-pro-mock",
+    "wp-aimogen-staggs-givewp-readme-mock",
     "wp-all-in-one-event-calendar-1835-mock",
     "wp-amazon-associate-callback-xss-mock",
     "wp-amerisale-re-edit-xss-mock",
@@ -60147,6 +60148,15 @@ target "wp-aimogen-pro-mock" {
   context    = "../docker/wp-aimogen-pro-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-aimogen-pro-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-aimogen-staggs-givewp-readme-mock" {
+  name       = "wp-aimogen-staggs-givewp-readme-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-aimogen-staggs-givewp-readme-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-aimogen-staggs-givewp-readme-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
