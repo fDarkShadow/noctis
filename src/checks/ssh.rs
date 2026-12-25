@@ -1,5 +1,7 @@
-use std::net::TcpStream;
-use std::time::Duration;
+use std::io::Read;
+use std::net::{Shutdown, TcpStream};
+use std::sync::mpsc;
+use std::time::{Duration, Instant};
 
 use serde::{Deserialize, Serialize};
 
@@ -31,6 +33,9 @@ pub struct SshResult {
 /// Kex methods a legacy-capable build must offer (see `.cargo/config.toml`).
 const LEGACY_KEX: &str = "diffie-hellman-group14-sha1";
 
+/// Cap on the captured output of each stream of a remote command.
+const MAX_OUTPUT: usize = 1024 * 1024;
+
 /// Appended to a handshake error when this binary was built without the legacy
 /// SSH algorithms (SHA-1 key exchange, ssh-dss): an EOL appliance offering only
 /// those cannot be reached, and the operator should know why (#1455).
@@ -48,6 +53,66 @@ fn legacy_hint(sess: &ssh2::Session) -> &'static str {
     }
 }
 
+/// Bounds every blocking libssh2 call by what is left of the step's `timeout_secs`:
+/// without it a server that stops answering hangs the step forever.
+fn arm(sess: &ssh2::Session, deadline: Instant) -> Result<()> {
+    let left = deadline.saturating_duration_since(Instant::now());
+    if left.is_zero() {
+        return Err(NoctisError::Ssh("timeout".into()));
+    }
+    // libssh2 reads 0 as "no timeout", hence the floor of 1 ms.
+    sess.set_timeout(left.as_millis().clamp(1, u32::MAX as u128) as u32);
+    Ok(())
+}
+
+/// Shuts the socket down at `deadline`. The libssh2 timeout only applies while it
+/// waits for data, so a server that keeps sending ignored packets would never hit it.
+/// Dropping the value stops the watch.
+struct Watchdog(#[allow(dead_code)] mpsc::Sender<()>);
+
+impl Watchdog {
+    fn new(tcp: &TcpStream, deadline: Instant) -> Result<Self> {
+        let socket = tcp
+            .try_clone()
+            .map_err(|e| NoctisError::Ssh(format!("socket: {e}")))?;
+        let (stop, stopped) = mpsc::channel();
+        std::thread::spawn(move || {
+            let left = deadline.saturating_duration_since(Instant::now());
+            if stopped.recv_timeout(left) == Err(mpsc::RecvTimeoutError::Timeout) {
+                let _ = socket.shutdown(Shutdown::Both);
+            }
+        });
+        Ok(Self(stop))
+    }
+}
+
+/// Append a channel stream to `out` until it ends or `deadline` passes. Returns
+/// whether the end was reached; what was read before a failure is kept. Output past
+/// `MAX_OUTPUT` is discarded.
+fn read_stream(
+    sess: &ssh2::Session,
+    mut stream: impl Read,
+    deadline: Instant,
+    out: &mut Vec<u8>,
+) -> bool {
+    let mut chunk = [0u8; 8192];
+    let mut kept = 0;
+    loop {
+        if arm(sess, deadline).is_err() {
+            return false;
+        }
+        match stream.read(&mut chunk) {
+            Ok(0) => return true,
+            Ok(n) => {
+                let take = n.min(MAX_OUTPUT - kept);
+                out.extend_from_slice(&chunk[..take]);
+                kept += take;
+            }
+            Err(_) => return false,
+        }
+    }
+}
+
 pub async fn inspect(
     host: &str,
     port: u16,
@@ -56,7 +121,8 @@ pub async fn inspect(
 ) -> Result<SshResult> {
     let addr = format!("{host}:{port}");
     let timeout = Duration::from_secs(timeout_secs);
-    let start = std::time::Instant::now();
+    let start = Instant::now();
+    let deadline = start + timeout;
 
     // ssh2 is synchronous; run in a blocking thread
     let _host = host.to_string();
@@ -76,7 +142,9 @@ pub async fn inspect(
         let mut sess =
             ssh2::Session::new().map_err(|e| NoctisError::Ssh(format!("session: {e}")))?;
 
+        let _watchdog = Watchdog::new(&tcp, deadline)?;
         sess.set_tcp_stream(tcp);
+        arm(&sess, deadline)?;
         sess.handshake()
             .map_err(|e| NoctisError::Ssh(format!("handshake: {e}{}", legacy_hint(&sess))))?;
 
@@ -84,6 +152,7 @@ pub async fn inspect(
 
         let host_key_algo = sess.host_key().map(|(_, kt)| format!("{kt:?}"));
 
+        arm(&sess, deadline)?;
         let auth_methods = sess
             .auth_methods(&probe_user)
             .unwrap_or_default()
@@ -123,7 +192,8 @@ pub async fn exec(
 ) -> Result<SshResult> {
     let addr = format!("{host}:{port}");
     let timeout = Duration::from_secs(timeout_secs);
-    let start = std::time::Instant::now();
+    let start = Instant::now();
+    let deadline = start + timeout;
 
     let result = tokio::task::spawn_blocking(move || -> Result<SshResult> {
         let socket = addr
@@ -134,7 +204,9 @@ pub async fn exec(
 
         let mut sess =
             ssh2::Session::new().map_err(|e| NoctisError::Ssh(format!("session: {e}")))?;
+        let _watchdog = Watchdog::new(&tcp, deadline)?;
         sess.set_tcp_stream(tcp);
+        arm(&sess, deadline)?;
         sess.handshake()
             .map_err(|e| NoctisError::Ssh(format!("handshake: {e}{}", legacy_hint(&sess))))?;
 
@@ -144,6 +216,7 @@ pub async fn exec(
             .first()
             .map(|(u, _)| u.as_str())
             .unwrap_or("root");
+        arm(&sess, deadline)?;
         let auth_methods = sess
             .auth_methods(probe_user)
             .unwrap_or_default()
@@ -166,29 +239,41 @@ pub async fn exec(
         };
 
         for (user, pass) in &credentials {
+            arm(&sess, deadline)?;
             if sess.userauth_password(user, pass).is_ok() && sess.authenticated() {
                 out.authenticated = true;
                 out.auth_user = Some(user.clone());
                 break;
             }
         }
+        if !out.authenticated {
+            // A login that ran out of time is not a rejected login.
+            arm(&sess, deadline)?;
+        }
 
         if out.authenticated {
             if let Some(cmd) = &command {
+                arm(&sess, deadline)?;
                 if let Ok(mut channel) = sess.channel_session() {
+                    arm(&sess, deadline)?;
                     if channel.exec(cmd).is_ok() {
-                        let mut buf = String::new();
-                        use std::io::Read;
-                        let _ = channel.read_to_string(&mut buf);
-                        let mut err = String::new();
-                        let _ = channel.stderr().read_to_string(&mut err);
-                        let _ = channel.wait_close();
-                        if !err.is_empty() {
-                            buf.push_str(&err);
+                        let mut buf = Vec::new();
+                        let complete = read_stream(&sess, &mut channel, deadline, &mut buf)
+                            && read_stream(&sess, channel.stderr(), deadline, &mut buf);
+                        // A command cut short still reports what it printed.
+                        if complete || !buf.is_empty() {
+                            out.exec_output = Some(String::from_utf8_lossy(&buf).into_owned());
                         }
-                        out.exec_output = Some(buf);
-                        out.exit_status = channel.exit_status().ok();
+                        // A server slow to close the channel only costs the exit status.
+                        if complete && arm(&sess, deadline).is_ok() && channel.wait_close().is_ok()
+                        {
+                            out.exit_status = channel.exit_status().ok();
+                        }
                     }
+                }
+                if out.exec_output.is_none() {
+                    // Fail the step when the command gave nothing for lack of time.
+                    arm(&sess, deadline)?;
                 }
             }
         }
@@ -258,6 +343,34 @@ mod tests {
             );
         }
         assert_eq!(legacy_hint(&sess), "");
+    }
+
+    /// A server that sends `greeting` and then nothing, keeping the connection open.
+    fn mute_server(greeting: &'static [u8]) -> u16 {
+        let listener = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+        let port = listener.local_addr().unwrap().port();
+        std::thread::spawn(move || {
+            let mut held = Vec::new();
+            for mut stream in listener.incoming().flatten() {
+                use std::io::Write;
+                let _ = stream.write_all(greeting);
+                held.push(stream);
+            }
+        });
+        port
+    }
+
+    #[tokio::test]
+    async fn a_server_that_stops_answering_fails_the_step() {
+        for greeting in [&b""[..], &b"SSH-2.0-mute\r\n"[..]] {
+            let port = mute_server(greeting);
+            let creds = vec![("root".to_string(), "x".to_string())];
+            let limit = Duration::from_secs(10);
+            let exec = exec("127.0.0.1", port, creds, Some("id".into()), 1);
+            assert!(tokio::time::timeout(limit, exec).await.unwrap().is_err());
+            let inspect = inspect("127.0.0.1", port, "probe", 1);
+            assert!(tokio::time::timeout(limit, inspect).await.unwrap().is_err());
+        }
     }
 
     #[test]
