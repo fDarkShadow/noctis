@@ -670,6 +670,7 @@ group "default" {
     "charx-mqtt-mock",
     "chaskiq-mock",
     "chatdev-mock",
+    "chatfiles-seobackup-export-mock",
     "chatlive-27302-mock",
     "chatterbug-125055-mock",
     "chatwiki-mock",
@@ -12420,6 +12421,15 @@ target "chatdev-mock" {
   context    = "../docker/chatdev-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/chatdev-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "chatfiles-seobackup-export-mock" {
+  name       = "chatfiles-seobackup-export-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/chatfiles-seobackup-export-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/chatfiles-seobackup-export-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
