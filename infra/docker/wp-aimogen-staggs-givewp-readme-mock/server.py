@@ -2,9 +2,11 @@
 """WordPress plugin readme mock for CVE-2026-57719, 57811, 52704, 78287 and 82222.
 
 MOCK_PRODUCT picks the plugin. MOCK_MODE: vuln (readme of the last affected release), patched (first fixed release),
-subdir (affected readme under /wordpress), other (another plugin's readme with an old version). For aimogen only,
+subdir (affected readme under /wordpress), other (another plugin's readme with an old version),
+oldtitle (Realtyna readme titled as before 4.0.2). For aimogen only,
 without a readme: asset (assets at 2.8.0 on the home page), asset_patched (2.8.3.1), asset_ambiguous (2.8.3),
-libs (bundled library assets only)."""
+libs (bundled library assets only),
+asset_foreign (an unknown 1.x library alone)."""
 import os
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
@@ -23,6 +25,7 @@ BASE = "/wp-content/plugins/aiomatic-automatic-ai-content-writer/"
 ASSETS = {
     "asset": [BASE + "scripts/forms-front.js?ver=2.8.0"],
     "asset_patched": [BASE + "res/unlisted-widget/widget.js?ver=1.0.0", BASE + "scripts/forms-front.js?ver=2.8.3.1"],
+    "asset_foreign": [BASE + "res/foo/bar.js?ver=1.2.3"],
     "asset_ambiguous": [BASE + "scripts/forms-front.js?ver=2.8.3"],
     "libs": [BASE + "js/swiper.min.js?ver=2.0.1", BASE + "res/select2/select2.js?ver=1.0.0",
              BASE + "styles/form-front.css?ver=6.8.1"],
@@ -44,8 +47,8 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         path = self.path.split("?")[0]
         prefix = "/wordpress" if MODE == "subdir" else ""
-        if path == "%s/wp-content/plugins/%s/%s" % (prefix, SLUG, README) and MODE in ("vuln", "patched", "subdir", "other"):
-            title = "Some Other Plugin" if MODE == "other" else TITLE
+        if path == "%s/wp-content/plugins/%s/%s" % (prefix, SLUG, README) and MODE in ("vuln", "patched", "subdir", "other", "oldtitle"):
+            title = {"other": "Some Other Plugin", "oldtitle": "WPL Real Estate"}.get(MODE, TITLE)
             version = FIXED if MODE == "patched" else VULN
             return self._send(200, "=== %s ===\nContributors: mock\nStable tag: %s\n" % (title, version))
         if path == "/":
