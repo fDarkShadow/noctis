@@ -27429,6 +27429,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-aimogen-pro-mock
 - wordpress-aimogen-pro/CVE-2026-15982
 
+## wp-aimogen-staggs-givewp-readme-mock
+- wordpress-aimogen-pro/CVE-2026-57719
+- wordpress-give/CVE-2026-82222
+- wordpress-realtyna-wpl/CVE-2026-57811
+- wordpress-staggs/CVE-2026-78287
+- wordpress-woo-pdf-invoice-builder/CVE-2026-52704
+
 ## wp-all-in-one-event-calendar-1835-mock
 - wordpress/CVE-2012-1835
 
