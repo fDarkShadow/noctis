@@ -17,7 +17,7 @@
 # (OID 1.3.6.1.4.1.25623.1.0.103793, GPL-2.0-only). Improvement over the NASL: a zero-second
 # control request, so a device that is merely slow is not reported.
 uid: 025bd442-046e-47e4-a727-20ed5a4565cf
-name: "NAS timeHandler.cgi timeZone command injection (RaidSonic IB-NAS5220 / IB-NAS4220-B)"
+name: "NAS timeHandler.cgi timeZone command injection (RaidSonic IB-NAS5220 / IB-NAS4220-B, CVE-2013-10049)"
 description: |
   The time settings handler of the web interface of several NAS devices (RaidSonic IB-NAS5220,
   IB-NAS4220-B and others) passes the timeZone form field to a shell, which allows remote command
@@ -26,15 +26,19 @@ description: |
   This check requires the NAS login page, then posts the time form to /cgi/time/timeHandler.cgi
   with a sleep command in the timeZone field: a sleep of 0 seconds must answer quickly, sleeps of
   3 and 5 seconds must delay the reply accordingly. The injected command only sleeps.
-cves: []
+
+  Posting the time form also saves the date and time zone it carries, so this test changes the clock settings
+  of the device and only runs when destructive tests are allowed.
+cves: [CVE-2013-10049]
 severity: critical
 category: rce
 confidence_base: 0.30
-tags: [nas, raidsonic, command-injection, time-based, intrusive]
+tags: [nas, raidsonic, command-injection, time-based, intrusive, destructive]
 services: [http, https]
 author: noctis
-version: "1.0.0"
+version: "1.0.1"
 references:
+  - "https://nvd.nist.gov/vuln/detail/CVE-2013-10049"
   - "https://www.exploit-db.com/exploits/24499"
   # OpenVAS/Greenbone NASL 2013/gb_multiple_nas_57958.nasl (GPL-2.0-only)
 

@@ -4,7 +4,7 @@
   gather_facts: false
   vars:
     cve_id: "webid-converter-code-injection"
-    expected_cves: []
+    expected_cves: [CVE-2011-10011]
     feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/webid/webid-converter-code-injection.yaml"
   roles:
     - common_docker

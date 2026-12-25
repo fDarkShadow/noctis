@@ -2,8 +2,8 @@
 """WordPress FoxyPress plugin uploadify script mock (no CVE).
 
 FOXYPRESS_MODE
-  vuln      plugin readme.txt and /uploadify/uploadify.php answer 200
-  patched   plugin present, upload.php removed (404)
+  vuln      plugin readme.txt answers 200, /uploadify/uploadify.php answers "1" (0.4.2.1)
+  patched   plugin present, uploadify.php refuses direct access (0.4.2.2)
   catchall  every path answers 200 (the nonexistent-path control must keep it clean)
 FOXYPRESS_BASE  WordPress folder, default "" (web root)
 """
@@ -39,8 +39,8 @@ class Handler(BaseHTTPRequestHandler):
             return
         if path == PLUGIN + "/readme.txt":
             self._send(200, "=== FoxyPress ===\nStable tag: 0.4.2.5", "text/plain")
-        elif path == PLUGIN + "/uploadify/uploadify.php" and MODE == "vuln":
-            self._send(200, "")
+        elif path == PLUGIN + "/uploadify/uploadify.php":
+            self._send(200, "1" if MODE == "vuln" else "Direct access not permitted.")
         else:
             self._send(404, "Not found")
 

@@ -1,71 +1,45 @@
 #!/usr/bin/env python3
-import os, ssl, threading
+"""Kloxo lbin/webcommand.php mock (CVE-2014-125123), following the Kloxo sources. No SQL is run.
+
+KLOXO_MODE:
+  vuln     < 6.1.12: the injected condition decides whether the password check passes
+  patched  6.1.12: the login name is escaped, every injection fails the check
+  alwaysok the login check is passed whatever the condition (must stay clean)
+"""
+import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
-from urllib.parse import unquote
+from urllib.parse import parse_qs, urlsplit
+
 from mocklib import serve
 
-VULN_MODE = os.environ.get("KLOXO_MODE", "patched") == "vuln"
-
-# Precondition marker — served by EVERY Kloxo (patched or not) on the
-# webcommand.php endpoint. The NASL uses it only to confirm the endpoint exists.
-PRECONDITION = "__error_only_clients_and_auxiliary_allowed_to_login"
-# Server-computed marker emitted only when the injected UNION SELECT actually
-# executes (login proceeds past the SQL stage). This is NOT present in the URL.
-LOGIN_ERROR = "_error_login_error"
+MODE = os.environ.get("KLOXO_MODE", "patched")
 
 
 class Handler(BaseHTTPRequestHandler):
-    def log_message(self, *args): pass
+    def log_message(self, *args):
+        pass
 
-    def _send(self, code, body, ct="text/html"):
-        if isinstance(body, str):
-            body = body.encode()
+    def _send(self, code, body):
+        data = body.encode()
         self.send_response(code)
-        self.send_header("Content-Type", ct)
-        self.send_header("Content-Length", str(len(body)))
+        self.send_header("Content-Type", "text/html")
+        self.send_header("Content-Length", str(len(data)))
         self.end_headers()
-        self.wfile.write(body)
-
-    def _is_real_injection(self):
-        # Decode the request and require the genuine NASL login-name payload:
-        # a UNION SELECT reading the `realpass` column from `client`. A bare
-        # request to the endpoint must NOT trip this (not self-fulfilling).
-        decoded = unquote(self.path).lower()
-        return ("login-name=" in decoded
-                and "union select" in decoded
-                and "realpass" in decoded
-                and "from client" in decoded)
+        self.wfile.write(data)
 
     def do_GET(self):
-        # Kloxo command endpoint — present on every Kloxo install.
-        if self.path.startswith("/lbin/webcommand.php"):
-            if self._is_real_injection():
-                # The injected SQL executes: a vulnerable Kloxo proceeds past
-                # the SQL stage to the login/password check and emits the
-                # login-error marker. A patched Kloxo sanitises the input and
-                # just re-serves the normal "clients only" screen.
-                if VULN_MODE:
-                    self._send(200,
-                        "<html><body>"
-                        "<error>%s</error>"
-                        "</body></html>" % LOGIN_ERROR)
-                else:
-                    self._send(200,
-                        "<html><body>"
-                        "<error>%s</error>"
-                        "</body></html>" % PRECONDITION)
-            else:
-                # Bare request / endpoint confirmation — served identically in
-                # both modes so the precondition gate passes on vuln AND patched.
-                self._send(200,
-                    "<html><body>"
-                    "<error>%s</error>"
-                    "</body></html>" % PRECONDITION)
-        else:
-            self._send(404, "<html><body>404 Not Found</body></html>")
-
-    def do_POST(self):
-        self.do_GET()
+        url = urlsplit(self.path)
+        if url.path != "/lbin/webcommand.php":
+            return self._send(404, "Not found")
+        query = parse_qs(url.query)
+        if query.get("login-class", [""])[0] not in ("client", "auxiliary"):
+            return self._send(200, "__error_only_clients_and_auxiliary_allowed_to_login")
+        name = query.get("login-name", [""])[0]
+        injected = "union select '$1$Tw5.g72.$/0X4oceEHjGOgJB/fqRww/' from client where " in name \
+            and name.endswith("#") and query.get("login-password") == ["123456"]
+        if MODE == "alwaysok" or (MODE == "vuln" and injected and name.endswith("where 1=1#")):
+            return self._send(200, "__error_login_error\n")
+        self._send(200, "_error_login_error")
 
 
 if __name__ == "__main__":
