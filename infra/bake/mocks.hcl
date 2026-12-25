@@ -429,6 +429,7 @@ group "default" {
     "bamboo-5229-mock",
     "banner-ftp-mock",
     "banner-mail-mock",
+    "barcodelite-oliver-awesome-mock",
     "barracuda-esg-116606-mock",
     "barracuda-esg-mock",
     "barracuda-mock",
@@ -10263,6 +10264,15 @@ target "banner-mail-mock" {
   context    = "../docker/banner-mail-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/banner-mail-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "barcodelite-oliver-awesome-mock" {
+  name       = "barcodelite-oliver-awesome-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/barcodelite-oliver-awesome-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/barcodelite-oliver-awesome-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

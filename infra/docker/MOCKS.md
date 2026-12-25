@@ -1766,6 +1766,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - windows-smtp/ms10-024-smtp-mx-parsing-and-reply-memory
 - xlight-ftp/CVE-2010-2695
 
+## barcodelite-oliver-awesome-mock
+- wordpress-awesome-support/CVE-2024-13567
+- wordpress-barcode-scanner/CVE-2024-32589
+- wordpress-oliver-pos/CVE-2024-13513
+- wordpress-wp-database-backup/CVE-2024-12330
+- wordpress-wp-ultimate-exporter/CVE-2024-12315
+
 ## barracuda-esg-116606-mock
 - barracuda-esg/CVE-2026-116606
 
