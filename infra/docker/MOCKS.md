@@ -6513,6 +6513,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## goanywhere-0669-mock
 - goanywhere/CVE-2023-0669
 
+## goanywhere-license-mock
+- goanywhere/CVE-2025-10035
+
 ## goanywhere-mock
 - goanywhere/CVE-2024-0204
 
@@ -14889,6 +14892,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## koha-help-lfi-mock
 - koha/koha-help-pl-url-lfi
 
+## koha-lateissues-mock
+- koha/CVE-2025-22954
+
 ## koha-mock
 - koha/CVE-2011-4715
 - koha/CVE-2014-1922
@@ -22002,6 +22008,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## scm-files-mock
 - general/scm-files-accessible-http
 
+## screen-sftdab-userlist-mock
+- screen-sft-dab/CVE-2023-7328
+
 ## screenconnect-mock
 - screenconnect/CVE-2024-1709
 
@@ -25368,6 +25377,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wegia/CVE-2026-28411
 
 ## wegia-mock
+- wegia/CVE-2025-26615
 - wegia/CVE-2025-46828
 - wegia/CVE-2025-50201
 - wegia/CVE-2025-53091

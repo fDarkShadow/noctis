@@ -10,7 +10,7 @@ from urllib.parse import parse_qs, unquote, urlsplit
 
 from mocklib import serve
 
-# vuln | patched | other (another product) | slow (every reply is late)
+# vuln | patched | other (another product) | slow (every reply is late) | catchall (passwd for any src)
 MODE = os.environ.get("WEGIA_MODE", "patched")
 PREFIX = os.environ.get("WEGIA_PREFIX", "")
 VULN = MODE == "vuln"
@@ -65,6 +65,14 @@ class Handler(BaseHTTPRequestHandler):
             if params.get("status") == "-1":
                 return self._send(200, "null")  # no member matches status -1
             return self._send(500)
+        if path == "/assets/vendor/jquery-datatables/examples/resources/examples.php" and (VULN or MODE == "catchall"):
+            passwd = "root:x:0:0:root:/root:/bin/bash\n"
+            if MODE == "catchall":
+                return self._send(200, passwd)
+            src = params.get("src", "")
+            if self.command == "POST" and re.search(r"scripts/[a-zA-Z_-]+\.php", src):
+                return self._send(200, passwd if src.endswith("/../etc/passwd") else "")
+            return self._send(200, "")
         if path == "/html/configuracao/debug_info.php":
             if VULN:
                 branch = params.get("branch", "")
