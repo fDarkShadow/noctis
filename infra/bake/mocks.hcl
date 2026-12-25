@@ -3056,6 +3056,7 @@ group "default" {
     "minibb-5673-mock",
     "minibb-mock",
     "minicms-update-mock",
+    "minidvblinux-webif-mock",
     "minio-mock",
     "miniorange-47670-mock",
     "miniorange-78074-mock",
@@ -3986,6 +3987,7 @@ group "default" {
     "pie-register-34077-mock",
     "pie-register-7377-mock",
     "pihole-dns-detect-mock",
+    "pimpmylog-mock",
     "pineapp-4067-mock",
     "pineapp-ldapsyncnow-mock",
     "pineapp-mock",
@@ -4999,6 +5001,7 @@ group "default" {
     "tinyproxy-mock",
     "tinyweb-mock",
     "tinywebgallery-admin-mock",
+    "tinywebgallery-release-mock",
     "tippingpoint-sms-detect-mock",
     "titan-ftp-detect-mock",
     "tls-client-cert-required-mock",
@@ -5135,6 +5138,7 @@ group "default" {
     "ueditor-mock",
     "uhttp-traversal-mock",
     "uicore-elements-mock",
+    "ulicms-admin-mock",
     "ulisting-church-sqli-mock",
     "ultimate-member-1702-mock",
     "ultimate-member-93428-mock",
@@ -33801,6 +33805,15 @@ target "minicms-update-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "minidvblinux-webif-mock" {
+  name       = "minidvblinux-webif-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/minidvblinux-webif-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/minidvblinux-webif-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "minio-mock" {
   name       = "minio-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -42117,6 +42130,15 @@ target "pihole-dns-detect-mock" {
   context    = "../docker/pihole-dns-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/pihole-dns-detect-mock:${variant}"]
+}
+
+target "pimpmylog-mock" {
+  name       = "pimpmylog-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pimpmylog-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pimpmylog-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "pineapp-4067-mock" {
@@ -51153,6 +51175,15 @@ target "tinywebgallery-admin-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "tinywebgallery-release-mock" {
+  name       = "tinywebgallery-release-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tinywebgallery-release-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tinywebgallery-release-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "tippingpoint-sms-detect-mock" {
   name       = "tippingpoint-sms-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -52373,6 +52404,15 @@ target "uicore-elements-mock" {
   context    = "../docker/uicore-elements-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/uicore-elements-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ulicms-admin-mock" {
+  name       = "ulicms-admin-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ulicms-admin-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ulicms-admin-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

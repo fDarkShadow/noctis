@@ -16551,6 +16551,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## minicms-update-mock
 - minicms/minicms-update-code-injection
 
+## minidvblinux-webif-mock
+- minidvblinux/CVE-2022-50691
+- minidvblinux/CVE-2023-53771
+
 ## minio-mock
 - minio/CVE-2023-28432
 
@@ -20632,6 +20636,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## pihole-dns-detect-mock
 - pi-hole/pihole-dns-detect
 
+## pimpmylog-mock
+- pimpmylog/CVE-2023-53895
+
 ## pineapp-4067-mock
 - pineapp/pineapp-livelog-command-injection
 
@@ -23955,6 +23962,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## tinywebgallery-admin-mock
 - tinywebgallery/tinywebgallery-admin-xss-lfi
 
+## tinywebgallery-release-mock
+- tinywebgallery/CVE-2023-53922
+
 ## tippingpoint-sms-detect-mock
 - tippingpoint-sms/tippingpoint-sms-detect
 
@@ -24384,6 +24394,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## uicore-elements-mock
 - uicore-elements/CVE-2025-6253
+
+## ulicms-admin-mock
+- ulicms/CVE-2023-53914
 
 ## ulisting-church-sqli-mock
 - wordpress-altcoin-payment-gateway/CVE-2025-26535
