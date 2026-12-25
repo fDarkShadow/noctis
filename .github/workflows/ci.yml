@@ -57,12 +57,12 @@ jobs:
         uses: actions/cache@v6
         with:
           path: ~/.cargo/bin/cargo-audit
-          key: cargo-audit-${{ runner.os }}-0.22
+          key: cargo-audit-${{ runner.os }}-0.23.0
       - uses: dtolnay/rust-toolchain@stable
         if: steps.cache-audit.outputs.cache-hit != 'true'
       - name: Install cargo-audit
         if: steps.cache-audit.outputs.cache-hit != 'true'
-        run: cargo install cargo-audit --locked
+        run: cargo install cargo-audit --version 0.23.0 --locked
       - run: cargo audit
 
   feeds:
@@ -76,14 +76,14 @@ jobs:
         uses: actions/cache@v6
         with:
           path: ~/.cargo/bin/ys
-          key: ys-${{ runner.os }}-0.9.1
+          key: ys-${{ runner.os }}-0.9.3
 
       - uses: dtolnay/rust-toolchain@stable
         if: steps.cache-ys.outputs.cache-hit != 'true'
 
       - name: Install yaml-schema (ys)
         if: steps.cache-ys.outputs.cache-hit != 'true'
-        run: cargo install yaml-schema --locked
+        run: cargo install yaml-schema --version 0.9.3 --locked
 
       - name: Validate feeds
         run: |
