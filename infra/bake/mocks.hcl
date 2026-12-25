@@ -586,6 +586,7 @@ group "default" {
     "bugtracker-net-52279-mock",
     "bugtracker-net-mock",
     "bugzilla-mock",
+    "builderengine-mock",
     "bulk-editor-mock",
     "burden-mock",
     "burning-board-dereferrer-mock",
@@ -958,6 +959,7 @@ group "default" {
     "cruxcms-template-lfi-mock",
     "cruxpa-mock",
     "cryptographp-lfi-mock",
+    "cryptolog-mock",
     "cs-whois-lookup-mock",
     "cs121-ups-mock",
     "csghub-mock",
@@ -1722,6 +1724,7 @@ group "default" {
     "freewebshop-xss-mock",
     "freightco-belletrist-themes-mock",
     "fretsweb-lfi-mock",
+    "frevvo-mock",
     "freznoshop-mock",
     "friendica-photos-mock",
     "fritz-wlan-repeater-mock",
@@ -2923,6 +2926,7 @@ group "default" {
     "manageengine-7390-mock",
     "manageengine-8249-mock",
     "manageengine-admanager-plus-detect-mock",
+    "manageengine-analytics-plus-mock",
     "manageengine-applications-manager-mock",
     "manageengine-appmgr-schedule-mock",
     "manageengine-assetexplorer-detect-mock",
@@ -3614,6 +3618,7 @@ group "default" {
     "opennms-hawtio-mock",
     "opennms-mock",
     "openobserve-63645-mock",
+    "openpanel-mock",
     "openpdc-gep-mock",
     "openpresse-mock",
     "openpro-mock",
@@ -4306,6 +4311,7 @@ group "default" {
     "registration-form-woocommerce-54807-mock",
     "regresshion-mock",
     "remote-api-mock",
+    "remote-for-mac-mock",
     "remotelyanywhere-mock",
     "remotelyanywhere-xss-mock",
     "remotenc-4202-mock",
@@ -11780,6 +11786,15 @@ target "bugzilla-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "builderengine-mock" {
+  name       = "builderengine-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/builderengine-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/builderengine-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "bulk-editor-mock" {
   name       = "bulk-editor-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -15103,6 +15118,15 @@ target "cryptographp-lfi-mock" {
   context    = "../docker/cryptographp-lfi-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cryptographp-lfi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cryptolog-mock" {
+  name       = "cryptolog-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cryptolog-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cryptolog-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -21937,6 +21961,15 @@ target "fretsweb-lfi-mock" {
   context    = "../docker/fretsweb-lfi-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/fretsweb-lfi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "frevvo-mock" {
+  name       = "frevvo-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/frevvo-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/frevvo-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -32683,6 +32716,15 @@ target "manageengine-admanager-plus-detect-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "manageengine-analytics-plus-mock" {
+  name       = "manageengine-analytics-plus-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/manageengine-analytics-plus-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/manageengine-analytics-plus-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "manageengine-applications-manager-mock" {
   name       = "manageengine-applications-manager-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -38855,6 +38897,15 @@ target "openobserve-63645-mock" {
   context    = "../docker/openobserve-63645-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/openobserve-63645-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "openpanel-mock" {
+  name       = "openpanel-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/openpanel-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/openpanel-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -45037,6 +45088,15 @@ target "remote-api-mock" {
   context    = "../docker/remote-api-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/remote-api-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "remote-for-mac-mock" {
+  name       = "remote-for-mac-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/remote-for-mac-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/remote-for-mac-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
