@@ -37,6 +37,7 @@ group "default" {
     "accessally-mock",
     "acemanager-mock",
     "acer-wave7-mock",
+    "acf-export-include-mock",
     "achecker-4501-mock",
     "achievo-detect-mock",
     "achievo-xss-mock",
@@ -313,6 +314,7 @@ group "default" {
     "aspnet-trace-axd-mock",
     "aspupload-mock",
     "assesi-cms-mock",
+    "asset-manager-upload-mock",
     "asterisk-2536-mock",
     "asterisk-guest-mock",
     "astium-mock",
@@ -1665,6 +1667,7 @@ group "default" {
     "four-faith-mock",
     "foxel-mock",
     "foxweb-mock",
+    "foxypress-uploadify-mock",
     "fprime-gds-mock",
     "frankenphp-mock",
     "free-articles-directory-mock",
@@ -1698,6 +1701,7 @@ group "default" {
     "friendica-photos-mock",
     "fritz-wlan-repeater-mock",
     "fritzbox-mock",
+    "front-end-editor-upload-mock",
     "frontaccounting-mock",
     "frontis-blocks-mock",
     "froxlor-147652-mock",
@@ -3068,6 +3072,7 @@ group "default" {
     "mlflow-2652-mock",
     "mlflow-53995-mock",
     "mnogosearch-mock",
+    "mobilecartly-savepage-mock",
     "mobileiron-mock",
     "mobotix-webcam-mock",
     "mod-rootme-mock",
@@ -6759,6 +6764,15 @@ target "acer-wave7-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "acf-export-include-mock" {
+  name       = "acf-export-include-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/acf-export-include-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/acf-export-include-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "achecker-4501-mock" {
   name       = "achecker-4501-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -9223,6 +9237,15 @@ target "assesi-cms-mock" {
   context    = "../docker/assesi-cms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/assesi-cms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "asset-manager-upload-mock" {
+  name       = "asset-manager-upload-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/asset-manager-upload-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/asset-manager-upload-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -21324,6 +21347,15 @@ target "foxweb-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "foxypress-uploadify-mock" {
+  name       = "foxypress-uploadify-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/foxypress-uploadify-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/foxypress-uploadify-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "fprime-gds-mock" {
   name       = "fprime-gds-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -21617,6 +21649,15 @@ target "fritzbox-mock" {
   context    = "../docker/fritzbox-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/fritzbox-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "front-end-editor-upload-mock" {
+  name       = "front-end-editor-upload-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/front-end-editor-upload-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/front-end-editor-upload-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -33874,6 +33915,15 @@ target "mnogosearch-mock" {
   context    = "../docker/mnogosearch-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mnogosearch-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mobilecartly-savepage-mock" {
+  name       = "mobilecartly-savepage-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mobilecartly-savepage-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mobilecartly-savepage-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

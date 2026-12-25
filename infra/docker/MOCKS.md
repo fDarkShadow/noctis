@@ -112,6 +112,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## acer-wave7-mock
 - acer-wave7/CVE-2026-49200
 
+## acf-export-include-mock
+- wordpress-advanced-custom-fields/CVE-2012-10025
+
 ## achecker-4501-mock
 - achecker/achecker-sqli-xss
 
@@ -1017,6 +1020,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## assesi-cms-mock
 - assesi/assesi-vereadores-bg-sqli
+
+## asset-manager-upload-mock
+- wordpress-asset-manager/CVE-2012-10026-upload
 
 ## asterisk-2536-mock
 - asterisk/CVE-2011-2536
@@ -5982,6 +5988,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## foxweb-mock
 - foxweb/CVE-2003-0762
 
+## foxypress-uploadify-mock
+- wordpress-foxypress/CVE-2012-10020-upload
+
 ## fprime-gds-mock
 - fprime-gds/CVE-2026-72577
 
@@ -6088,6 +6097,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - fritzbox/CVE-2014-9727
 - fritzbox/CVE-2024-54767
 - fritzbox/avm-fritzbox-default-no-password
+
+## front-end-editor-upload-mock
+- wordpress-front-end-editor/CVE-2012-10019
+- wordpress-front-end-editor/CVE-2012-10019-upload
 
 ## frontaccounting-mock
 - frontaccounting/frontaccounting-login-sqli
@@ -16578,6 +16591,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## mnogosearch-mock
 - mnogosearch/search-cgi-template-include
+
+## mobilecartly-savepage-mock
+- mobilecartly/CVE-2012-10044
+- mobilecartly/CVE-2012-10044-upload
 
 ## mobileiron-mock
 - mobileiron/CVE-2020-15505

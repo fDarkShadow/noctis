@@ -1,10 +1,11 @@
-# WordPress FoxyPress plugin — uploadify.php arbitrary file upload (no CVE)
+# WordPress FoxyPress plugin — uploadify.php arbitrary file upload (CVE-2012-10020)
 #
 # The FoxyPress plugin ships uploadify/uploadify.php, which stores any file posted to it under the plugin folder,
 # so a PHP file can be uploaded and run. Detection (QoD 70, nothing is uploaded), per WordPress folder (web root,
 # /wordpress, /wp):
 #   1. GET <dir>/wp-content/plugins/foxypress/readme.txt must answer 200 and name the plugin (=== FoxyPress ===).
-#   2. GET <dir>/wp-content/plugins/foxypress/uploadify/uploadify.php must answer 200 (the script exists and runs).
+#   2. GET <dir>/wp-content/plugins/foxypress/uploadify/uploadify.php must answer 200 with the body "1": releases up
+#      to 0.4.2.1 answer that when no file is sent, 0.4.2.2 answers "Direct access not permitted.".
 #   3. Control: a script name that cannot exist in the same folder must answer 404, so catch-all servers are not
 #      reported.
 #
@@ -18,10 +19,12 @@ description: |
   anyone and stores them in the plugin folder, which allows uploading and running PHP code.
 
   Under the web root and the common WordPress folders, this check confirms that the FoxyPress plugin is installed
-  from its readme, then requests the upload script and reports it when it answers 200. A script name that cannot
+  from its readme, then requests the upload script and reports it when it runs and answers "1", as releases up to 0.4.2.1 do (fixed
+  releases refuse direct access). A script name that cannot
   exist in the same folder must answer 404, so servers that answer 200 to everything are not reported. Nothing is
   uploaded.
-cves: []
+cves: [CVE-2012-10020]
+cvss: 9.8
 severity: critical
 category: rce
 confidence_base: 0.30
@@ -97,7 +100,9 @@ steps:
   - id: verdict
     action: script
     code: |
-      #{ ok: fp.ok && up.status == 200 && ctl.status == 404 }
+      let u = if type_of(up.body) == "string" { up.body } else { "" };
+      u.trim();
+      #{ ok: fp.ok && up.status == 200 && u == "1" && ctl.status == 404 }
     store_as: v
 
   - id: report
@@ -108,9 +113,9 @@ steps:
     on_match:
       finding:
         title: "WordPress FoxyPress plugin upload script exposed"
-        description: "The FoxyPress plugin is installed and its upload script uploadify/uploadify.php answers 200 while a script name that cannot exist answers 404, so the upload endpoint that lets anyone store and run PHP files is reachable. Nothing was uploaded."
+        description: "The FoxyPress plugin is installed and its upload script uploadify/uploadify.php runs for an anonymous request while a script name that cannot exist answers 404, so the upload endpoint that lets anyone store and run PHP files is reachable. Nothing was uploaded."
         remediation: "Update the FoxyPress plugin or delete uploadify/uploadify.php, then check the plugin folder for files that were uploaded."
         confidence_delta: 0.40
         qod: 70
-        evidence: "{{adir}}/wp-content/plugins/foxypress/uploadify/uploadify.php answered 200; a script name that cannot exist answered 404"
+        evidence: "{{adir}}/wp-content/plugins/foxypress/uploadify/uploadify.php answered \"1\"; a script name that cannot exist answered 404"
       stop: true
