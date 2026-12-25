@@ -329,6 +329,12 @@ resp.transcript    string          ← full text transcript
 resp.response_hex  string | null   ← raw reply bytes as hex — use for binary protocols
 ```
 
+### Shared greetings (listen-only feeds)
+When a feed's single network step only reads the greeting (`tcp_open` + `read_banner`,
+`tcp_connect` without `send`, `tcp_dialogue` without `commands`/`send_hex`, no `loop:`), the
+scan reads it once per port and shares the result (`src/engine/greeting.rs`). Generic, no
+protocol knowledge. Anything that sends, or looks at the port twice, reads for itself.
+
 ### `tcp_open` / `tcp_send` / `tcp_close` — persistent multi-round-trip socket
 Keeps **one** TCP/TLS connection open across several steps so a later frame can be
 *computed from* an earlier reply — the building block for binary challenge–response

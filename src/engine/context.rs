@@ -67,6 +67,10 @@ pub struct Context {
     /// outside a scan: the step then crawls on its own with the default limits.
     pub crawl: Option<Arc<crate::crawl::CrawlCache>>,
 
+    /// The scan's shared greetings, set only for a test that does nothing but
+    /// read one (see [`crate::engine::greeting::only_listens`]).
+    pub greetings: Option<Arc<crate::engine::greeting::GreetingCache>>,
+
     /// Secret values (credential password / token) scrubbed from every finding
     /// field and from logged URLs via [`Context::redact`]. Never exposed.
     secrets: Vec<String>,
@@ -125,6 +129,7 @@ impl Context {
             oob_server,
             connections: HashMap::new(),
             crawl: None,
+            greetings: None,
             secrets: Vec::new(),
             secret_re: None,
             raw_secrets: Vec::new(),

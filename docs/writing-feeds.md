@@ -387,6 +387,14 @@ timing proof that needs a read to come back *before* a delayed reply (sleep inje
 a short `timeout_secs` (e.g. `1`) on that read — see
 `tests/vulnerabilities/spamass-milter/CVE-2010-1132.yaml`.
 
+**Shared greetings** — when a feed's only network step is a read of what the server says
+unprompted (`tcp_open` with `read_banner: true`, `tcp_connect` without `send`, or
+`tcp_dialogue` with neither `commands` nor `send_hex`; `tcp_close`, `script`, `match` and
+`set_var` do not count, a `loop:` rules it out), the scan reads the greeting once per port and
+hands the same result, `duration_ms` and `local_port` included, to every such feed. A feed
+that sends anything, or reads the port twice, always reads for itself. A first read that got
+no greeting is not shared.
+
 ## Validate a feed
 
 ```sh
