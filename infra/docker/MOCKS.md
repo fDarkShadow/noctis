@@ -21474,6 +21474,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## request-a-quote-14249-mock
 - wordpress-request-a-quote/CVE-2026-14249
 
+## request-f3-msglog-mock
+- request-serious-play/CVE-2020-36876
+
 ## request-tracker-mock
 - request-tracker/CVE-2009-3585
 - request-tracker/CVE-2011-0009
@@ -22935,6 +22938,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## spikster-mock
 - spikster/CVE-2026-67594
 
+## spinetix-fusion-mock
+- spinetix-fusion/CVE-2020-36887
+
 ## spip-4557-mock
 - spip/CVE-2013-4557
 
@@ -23954,6 +23960,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## toshiba-printer-http-detect-mock
 - toshiba-estudio/toshiba-printer-http-detect
+
+## total-upkeep-36848-mock
+- wordpress-total-upkeep/CVE-2020-36848
 
 ## totalcalendar-mock
 - totalcalendar/CVE-2009-4973
@@ -27445,6 +27454,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-custom-pages-mock
 - wordpress/CVE-2011-1669
+
+## wp-db-backup-25224-mock
+- wordpress-wp-db-backup/CVE-2019-25224
 
 ## wp-db-backup-4029-mock
 - wordpress-wp-db-backup/CVE-2026-4029
