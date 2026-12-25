@@ -4256,6 +4256,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - dgraph/CVE-2026-40173
 - dgraph/CVE-2026-54061
 
+## dgraph-debugvars-mock
+- dgraph/CVE-2026-41492
+
 ## dgraph-zero-mock
 - dgraph/CVE-2026-102748
 - dgraph/CVE-2026-142181
@@ -16306,6 +16309,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## mcp-memory-service-mock
 - mcp-memory-service/CVE-2026-157277
+
+## mcp-memory-sse-mock
+- mcp-memory-service/CVE-2026-157276
 
 ## mcp-python-interpreter-mock
 - mcp-python-interpreter/CVE-2026-155815
