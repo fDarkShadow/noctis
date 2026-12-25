@@ -1087,6 +1087,7 @@ group "default" {
     "db2-monitoring-console-mock",
     "db4web-mock",
     "db4web-relay-mock",
+    "dbgate-mock",
     "dbman-mock",
     "dbpower-c300-mock",
     "dcerpc-epmapper-mock",
@@ -2514,6 +2515,7 @@ group "default" {
     "junos-space-default-credentials-mock",
     "junos-space-detect-mock",
     "junos-web-login-mock",
+    "jupyter-eg-mock",
     "jupyter-mock",
     "justaddcommerce-rtm-log-mock",
     "justvisual-mock",
@@ -2988,6 +2990,7 @@ group "default" {
     "mercuryboard-path-xss-mock",
     "mereo-traversal-mock",
     "meshery-mock",
+    "mesop-33054-mock",
     "mesop-mock",
     "mestres-kubio-exporter-zzcms-2025-mock",
     "meta-box-aio-mock",
@@ -3448,6 +3451,7 @@ group "default" {
     "nuxt-vitenode-mock",
     "nvidia-dynamo-mock",
     "nvms9000-mock",
+    "oathkeeper-mock",
     "oauth2-proxy-mock",
     "obby-service-detect-mock",
     "obm-mock",
@@ -5149,6 +5153,7 @@ group "default" {
     "ungallery-source-pic-lfi-mock",
     "ungallery-source-zip-lfi-mock",
     "unifi-mock",
+    "unifi-network-mock",
     "uniform-server-2113-mock",
     "unitrends-bpserverd-mock",
     "university-bbs-mock",
@@ -16185,6 +16190,15 @@ target "db4web-relay-mock" {
   context    = "../docker/db4web-relay-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/db4web-relay-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dbgate-mock" {
+  name       = "dbgate-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dbgate-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dbgate-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -28950,6 +28964,15 @@ target "junos-web-login-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "jupyter-eg-mock" {
+  name       = "jupyter-eg-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/jupyter-eg-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/jupyter-eg-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "jupyter-mock" {
   name       = "jupyter-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -33189,6 +33212,15 @@ target "meshery-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "mesop-33054-mock" {
+  name       = "mesop-33054-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mesop-33054-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mesop-33054-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "mesop-mock" {
   name       = "mesop-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -37291,6 +37323,15 @@ target "nvms9000-mock" {
   context    = "../docker/nvms9000-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/nvms9000-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "oathkeeper-mock" {
+  name       = "oathkeeper-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/oathkeeper-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/oathkeeper-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -52496,6 +52537,15 @@ target "unifi-mock" {
   context    = "../docker/unifi-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/unifi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "unifi-network-mock" {
+  name       = "unifi-network-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/unifi-network-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/unifi-network-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
