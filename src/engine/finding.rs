@@ -166,6 +166,7 @@ mod tests {
             tls: None,
             line_ending: None,
             handle: None,
+            reply_framing: None,
             reserved_source_port: None,
             source_port: None,
             window: None,

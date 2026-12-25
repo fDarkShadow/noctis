@@ -348,7 +348,10 @@ frame depends on a value a previous reply produced.
   (binary, templated then hex-decoded) wins over `send:` (text, templated). Templates
   resolve **at send time**, so `send_hex: "{{digest}}"` can carry a value a prior `script`
   step computed. Runs `on_success` when a reply arrived (`responded == true`), else
-  `on_failure` (also when the handle is unknown or the write failed).
+  `on_failure` (also when the handle is unknown or the write failed). For a length-prefixed
+  protocol set `reply_framing: nbss` (SMB over TCP) or `dcerpc` (connection-oriented DCE/RPC):
+  the read ends as soon as the announced frame is in, instead of after the 500 ms idle gap —
+  needed when a feed exchanges hundreds of frames (`netlogon/CVE-2020-1472.yaml`).
 - **`tcp_starttls`** — upgrade the cleartext socket `handle:` to TLS in place (STARTTLS,
   `AUTH TLS`, LDAP StartTLS, a vendor init frame before TLS…): a TLS client handshake on the
   same connection, any certificate accepted, bounded by `timeout_secs`. Later `tcp_send`

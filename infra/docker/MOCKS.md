@@ -18635,6 +18635,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## netlinx-telnet-detect-mock
 - amx-netlinx/netlinx-telnet-detect
 
+## netlogon-mock
+- netlogon/CVE-2020-1472
+
 ## netmaster-modem-snmp-mock
 - netmaster-cable-modem/CVE-2014-4862
 
@@ -22936,6 +22939,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## smb-mock
 - general/smb-signing-not-required
 - general/smbv1-enabled
+
+## smb-ms08-067-mock
+- windows-server-service/CVE-2008-4250
+
+## smb-ms17-010-mock
+- windows-smb/CVE-2017-0144
 
 ## smbghost-mock
 - general/CVE-2020-0796

@@ -95,6 +95,10 @@ pub struct Step {
     /// Lets a feed keep several sockets open at once; defaults to `"sock"`.
     #[serde(default)]
     pub handle: Option<String>,
+    /// `tcp_send`: end the reply read as soon as this length-prefixed frame is
+    /// complete, instead of waiting for the idle gap.
+    #[serde(default)]
+    pub reply_framing: Option<crate::checks::raw_socket::ReplyFraming>,
     /// `tcp_open`: bind the local end to a reserved source port (512–1023)
     /// before connecting, as BSD r-services (rsh/rlogin/rexec) and some RPC
     /// daemons require. Needs root or CAP_NET_BIND_SERVICE; without it the
