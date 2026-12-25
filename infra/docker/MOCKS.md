@@ -20576,6 +20576,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## phptax-mock
 - phptax/CVE-2012-10037
+- phptax/CVE-2012-10037-exec
 
 ## phpthumb-mock
 - phpthumb/CVE-2010-1598
