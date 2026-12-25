@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Work The Flow File Upload mock (CVE-2015-10138). Nothing is executed: the product is read from the probe text.
 
-WTF_MODE    vuln (2.5.2, upload handler open) | stored (PHP served as source) | blocked (handler forbidden, 2.5.2)
+WTF_MODE    vuln (2.5.2, upload handler open) | stored (PHP served as source) | unreadable (stored file answers 403)
+            | blocked (handler forbidden, 2.5.2)
             | patched (2.5.3, handler removed) | other (another plugin's readme) | catchall (every GET is a file list)
 WTF_VERSION stable tag, default 2.5.2 (patched: 2.5.3)
 WTF_DIR     install folder, default "/wordpress" ("" = web root)
@@ -41,7 +42,9 @@ class Handler(BaseHTTPRequestHandler):
         if path == PLUGIN + "README.txt":
             title = "Another Plugin" if MODE == "other" else "Work The Flow File Upload"
             return self._send(200, "=== %s ===\nContributors: someone\nStable tag: %s\n" % (title, VERSION))
-        if MODE in ("vuln", "stored"):
+        if MODE == "unreadable" and path.startswith(FILES_DIR):
+            return self._send(403, "Forbidden")
+        if MODE in ("vuln", "stored", "unreadable"):
             if path == HANDLER:
                 return self._send(200, '{"files":[]}')
             name = path[len(FILES_DIR):] if path.startswith(FILES_DIR) else None
@@ -58,7 +61,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         body = self.rfile.read(int(self.headers.get("Content-Length", "0")))
-        if self.path != HANDLER or MODE not in ("vuln", "stored"):
+        if self.path != HANDLER or MODE not in ("vuln", "stored", "unreadable"):
             return self._send(404, "Not found")
         head = b"Content-Type: " + self.headers.get("Content-Type", "").encode() + b"\r\n\r\n"
         for part in BytesParser(policy=default).parsebytes(head + body).iter_parts():
