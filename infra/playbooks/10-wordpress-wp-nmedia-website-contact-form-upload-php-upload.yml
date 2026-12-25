@@ -4,7 +4,7 @@
   gather_facts: false
   vars:
     cve_id: "wp-nmedia-website-contact-form-upload-php-upload"
-    expected_cves: []
+    expected_cves: ["CVE-2015-10137"]
     feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wordpress/wp-nmedia-website-contact-form-upload-php-upload.yaml"
   roles:
     - common_docker

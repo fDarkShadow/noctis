@@ -6070,6 +6070,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - freebsd/CVE-2011-4862
 
 ## freefloat-ftp-mock
+- freefloat-ftp/CVE-2012-10030
 - freefloat-ftp/freefloat-ftp-cwd-traversal
 
 ## freenac-mock
@@ -6906,6 +6907,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## hfs-session-61500-mock
 - hfs/CVE-2026-61500
+
+## hibos-server-ping-mock
+- amtt-hibos/CVE-2016-15048
 
 ## hidden-www-server-mock
 - general/hidden-www-server
@@ -14753,6 +14757,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## jvc-camera-mock
 - jvc/jvc-network-camera-default-credentials
 
+## jvc-checkcgi-mock
+- jvc/CVE-2016-15055
+
 ## jx-dating-lot350-mock
 - support-board/CVE-2026-27395
 - wordpress-cf7-active-campaign/CVE-2026-9691
@@ -15177,6 +15184,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - gila-cms/CVE-2021-47900
 - mini-mouse/CVE-2021-47851
 - tianxin-behavior-management/CVE-2021-4473
+
+## legacy-upload-2012-mock
+- projectpier/CVE-2012-10036
+- projectpier/CVE-2012-10036-upload
+- umbraco/CVE-2012-10054
+- wordpress-wp-property/CVE-2012-10027
+- wordpress-wp-property/CVE-2012-10027-rce
 
 ## lerobot-mock
 - lerobot/CVE-2026-25874
@@ -20594,7 +20608,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - phpsurveyor/CVE-2005-4586
 
 ## phptax-mock
-- phptax/phptax-drawimage-command-execution
+- phptax/CVE-2012-10037
+- phptax/CVE-2012-10037-exec
 
 ## phpthumb-mock
 - phpthumb/CVE-2010-1598
@@ -24452,6 +24467,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## uaepd-mock
 - uaepd-shopping-cart/CVE-2014-1618
 
+## ubee-backup-mock
+- ubee-evw3226/CVE-2016-15056
+
 ## ubiquiti-airos-mock
 - ubiquiti-airos/airos-admin-cgi-command-injection
 
@@ -27563,6 +27581,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-aimogen-pro-mock
 - wordpress-aimogen-pro/CVE-2026-15982
 
+## wp-aimogen-staggs-givewp-readme-mock
+- wordpress-aimogen-pro/CVE-2026-57719
+- wordpress-give/CVE-2026-82222
+- wordpress-realtyna-wpl/CVE-2026-57811
+- wordpress-staggs/CVE-2026-78287
+- wordpress-woo-pdf-invoice-builder/CVE-2026-52704
+
 ## wp-all-in-one-event-calendar-1835-mock
 - wordpress/CVE-2012-1835
 
@@ -28670,6 +28695,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wpquiz-mock
 - wpquiz/CVE-2010-3608
+
+## wpshop-ajaxupload-mock
+- wordpress-wpshop/CVE-2015-10135
 
 ## wpstorecart-3576-mock
 - wordpress/CVE-2012-3576
