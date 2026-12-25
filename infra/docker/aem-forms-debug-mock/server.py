@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""AEM Forms /adminui/debug. Modes: vuln, patched (redirect to login), echo, lc (vulnerable under /lc only)."""
+"""AEM Forms /adminui/debug. Modes: vuln, patched (redirect to login), echo, lc (vulnerable under /lc only), filter (login filter in front)."""
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
 import re
@@ -33,8 +33,13 @@ class Aem(Handler):
             self._send(200, "<pre>%s</pre>" % unquote(url.query))
             return
         base = "/lc" if MODE == "lc" else ""
-        m = re.fullmatch(r"expression='(\w+)'\+'(\w+)'", unquote(url.query))
-        if MODE != "patched" and url.path == base + "/adminui/debug" and m:
+        m = re.fullmatch(r"debug=command&expression='(\w+)'\+'(\w+)'", unquote(url.query))
+        path = url.path
+        if path.endswith(";login."):
+            path = path[: -len(";login.")]
+        elif MODE == "filter":
+            path = ""
+        if MODE != "patched" and path == base + "/adminui/debug" and m:
             self._send(200, m.group(1) + m.group(2), "text/plain")
         elif url.path.startswith("/adminui/") and MODE == "patched":
             self.send_response(302)
