@@ -1,5 +1,6 @@
 use std::io::Read;
-use std::net::TcpStream;
+use std::net::{Shutdown, TcpStream};
+use std::sync::mpsc;
 use std::time::{Duration, Instant};
 
 use serde::{Deserialize, Serialize};
@@ -64,23 +65,52 @@ fn arm(sess: &ssh2::Session, deadline: Instant) -> Result<()> {
     Ok(())
 }
 
-/// Read a channel stream to its end, within `deadline`. Output past `MAX_OUTPUT` is
-/// discarded.
-fn read_stream(sess: &ssh2::Session, mut stream: impl Read, deadline: Instant) -> Result<String> {
-    let mut out = Vec::new();
-    let mut chunk = [0u8; 8192];
-    loop {
-        arm(sess, deadline)?;
-        match stream.read(&mut chunk) {
-            Ok(0) => break,
-            Ok(n) => {
-                let room = MAX_OUTPUT.saturating_sub(out.len());
-                out.extend_from_slice(&chunk[..n.min(room)]);
+/// Shuts the socket down at `deadline`. The libssh2 timeout only applies while it
+/// waits for data, so a server that keeps sending ignored packets would never hit it.
+/// Dropping the value stops the watch.
+struct Watchdog(#[allow(dead_code)] mpsc::Sender<()>);
+
+impl Watchdog {
+    fn new(tcp: &TcpStream, deadline: Instant) -> Result<Self> {
+        let socket = tcp
+            .try_clone()
+            .map_err(|e| NoctisError::Ssh(format!("socket: {e}")))?;
+        let (stop, stopped) = mpsc::channel();
+        std::thread::spawn(move || {
+            let left = deadline.saturating_duration_since(Instant::now());
+            if stopped.recv_timeout(left) == Err(mpsc::RecvTimeoutError::Timeout) {
+                let _ = socket.shutdown(Shutdown::Both);
             }
-            Err(e) => return Err(NoctisError::Ssh(format!("read: {e}"))),
+        });
+        Ok(Self(stop))
+    }
+}
+
+/// Append a channel stream to `out` until it ends or `deadline` passes. Returns
+/// whether the end was reached; what was read before a failure is kept. Output past
+/// `MAX_OUTPUT` is discarded.
+fn read_stream(
+    sess: &ssh2::Session,
+    mut stream: impl Read,
+    deadline: Instant,
+    out: &mut Vec<u8>,
+) -> bool {
+    let mut chunk = [0u8; 8192];
+    let mut kept = 0;
+    loop {
+        if arm(sess, deadline).is_err() {
+            return false;
+        }
+        match stream.read(&mut chunk) {
+            Ok(0) => return true,
+            Ok(n) => {
+                let take = n.min(MAX_OUTPUT - kept);
+                out.extend_from_slice(&chunk[..take]);
+                kept += take;
+            }
+            Err(_) => return false,
         }
     }
-    Ok(String::from_utf8_lossy(&out).into_owned())
 }
 
 pub async fn inspect(
@@ -112,6 +142,7 @@ pub async fn inspect(
         let mut sess =
             ssh2::Session::new().map_err(|e| NoctisError::Ssh(format!("session: {e}")))?;
 
+        let _watchdog = Watchdog::new(&tcp, deadline)?;
         sess.set_tcp_stream(tcp);
         arm(&sess, deadline)?;
         sess.handshake()
@@ -173,6 +204,7 @@ pub async fn exec(
 
         let mut sess =
             ssh2::Session::new().map_err(|e| NoctisError::Ssh(format!("session: {e}")))?;
+        let _watchdog = Watchdog::new(&tcp, deadline)?;
         sess.set_tcp_stream(tcp);
         arm(&sess, deadline)?;
         sess.handshake()
@@ -214,6 +246,10 @@ pub async fn exec(
                 break;
             }
         }
+        if !out.authenticated {
+            // A login that ran out of time is not a rejected login.
+            arm(&sess, deadline)?;
+        }
 
         if out.authenticated {
             if let Some(cmd) = &command {
@@ -221,19 +257,22 @@ pub async fn exec(
                 if let Ok(mut channel) = sess.channel_session() {
                     arm(&sess, deadline)?;
                     if channel.exec(cmd).is_ok() {
-                        let mut buf = read_stream(&sess, &mut channel, deadline)?;
-                        let err = read_stream(&sess, channel.stderr(), deadline)?;
-                        buf.push_str(&err);
-                        out.exec_output = Some(buf);
-                        // The output is complete: a server slow to close the channel
-                        // only costs the exit status.
-                        if arm(&sess, deadline).is_ok() && channel.wait_close().is_ok() {
+                        let mut buf = Vec::new();
+                        let complete = read_stream(&sess, &mut channel, deadline, &mut buf)
+                            && read_stream(&sess, channel.stderr(), deadline, &mut buf);
+                        // A command cut short still reports what it printed.
+                        if complete || !buf.is_empty() {
+                            out.exec_output = Some(String::from_utf8_lossy(&buf).into_owned());
+                        }
+                        // A server slow to close the channel only costs the exit status.
+                        if complete && arm(&sess, deadline).is_ok() && channel.wait_close().is_ok()
+                        {
                             out.exit_status = channel.exit_status().ok();
                         }
                     }
                 }
                 if out.exec_output.is_none() {
-                    // Fail the step when the command never ran for lack of time.
+                    // Fail the step when the command gave nothing for lack of time.
                     arm(&sess, deadline)?;
                 }
             }
