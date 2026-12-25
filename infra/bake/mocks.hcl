@@ -2669,6 +2669,7 @@ group "default" {
     "learnpress-ajax-nonce-mock",
     "leemons-mock",
     "legacy-2021-rce-sqli-mock",
+    "legacy-upload-2012-mock",
     "lerobot-mock",
     "letta-postgres-mock",
     "lexmark-fingerd-detect-mock",
@@ -30371,6 +30372,15 @@ target "legacy-2021-rce-sqli-mock" {
   context    = "../docker/legacy-2021-rce-sqli-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/legacy-2021-rce-sqli-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "legacy-upload-2012-mock" {
+  name       = "legacy-upload-2012-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/legacy-upload-2012-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/legacy-upload-2012-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

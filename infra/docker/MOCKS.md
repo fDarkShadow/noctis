@@ -6067,6 +6067,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - freebsd/CVE-2011-4862
 
 ## freefloat-ftp-mock
+- freefloat-ftp/CVE-2012-10030
 - freefloat-ftp/freefloat-ftp-cwd-traversal
 
 ## freenac-mock
@@ -15181,6 +15182,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - mini-mouse/CVE-2021-47851
 - tianxin-behavior-management/CVE-2021-4473
 
+## legacy-upload-2012-mock
+- projectpier/CVE-2012-10036
+- projectpier/CVE-2012-10036-upload
+- umbraco/CVE-2012-10054
+- wordpress-wp-property/CVE-2012-10027
+- wordpress-wp-property/CVE-2012-10027-rce
+
 ## lerobot-mock
 - lerobot/CVE-2026-25874
 
@@ -20594,7 +20602,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - phpsurveyor/CVE-2005-4586
 
 ## phptax-mock
-- phptax/phptax-drawimage-command-execution
+- phptax/CVE-2012-10037
+- phptax/CVE-2012-10037-exec
 
 ## phpthumb-mock
 - phpthumb/CVE-2010-1598
