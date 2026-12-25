@@ -19800,6 +19800,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## owncloud-graphapi-mock
 - owncloud-graphapi/CVE-2023-49103
 
+## ozeki-sms-gateway-mock
+- ozeki-sms-gateway/CVE-2023-7327
+
 ## p1-wimax-modem-login-mock
 - p1-wimax/p1-wimax-modem-default-credentials
 
@@ -21870,6 +21873,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ruijie-nbr-mock
 - ruijie/CVE-2025-34057
+
+## ruijie-nbr-upload-mock
+- ruijie/CVE-2023-7330
+
+## ruijie-rg-uac-mock
+- ruijie/CVE-2023-7304
 
 ## runtipi-mock
 - runtipi/CVE-2026-25116
@@ -24017,6 +24026,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## tinycontrol-lk3-mock
 - tinycontrol-lk3/CVE-2023-53739
+
+## tinycontrol-lk3-webui-mock
+- tinycontrol-lk3/CVE-2023-54327
+- tinycontrol-lk3/CVE-2023-7329
 
 ## tinyice-mock
 - tinyice/CVE-2026-45327
