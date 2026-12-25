@@ -4138,6 +4138,7 @@ group "default" {
     "qexo-mock",
     "qianbo-search-mock",
     "qianbo-search-xss-mock",
+    "qihang-signage-mock",
     "qlik-sense-mock",
     "qloapps-review-mock",
     "qmtp-detect-mock",
@@ -43417,6 +43418,15 @@ target "qianbo-search-xss-mock" {
   context    = "../docker/qianbo-search-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/qianbo-search-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "qihang-signage-mock" {
+  name       = "qihang-signage-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/qihang-signage-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/qihang-signage-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

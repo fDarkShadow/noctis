@@ -21104,6 +21104,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## qianbo-search-xss-mock
 - qianbo/qianbo-search-keyword-xss
 
+## qihang-signage-mock
+- qihang-signage/CVE-2020-36896
+- qihang-signage/CVE-2020-36897
+- qihang-signage/CVE-2020-36898
+- qihang-signage/CVE-2020-36899
+
 ## qlik-sense-mock
 - qlik-sense/CVE-2023-41266
 
