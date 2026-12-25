@@ -300,6 +300,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## advantech-webaccess-detect-mock
 - advantech/advantech-webaccess-detect
 
+## aem-forms-debug-mock
+- adobe-aem/CVE-2025-54253
+
 ## aenovo-db-mock
 - aenovo/aenovo-database-disclosure
 
@@ -14077,6 +14080,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## jeewms-mock
 - jeewms/CVE-2021-48015
+
+## jehc-bpm-mock
+- jehc-bpm/CVE-2025-45854
 
 ## jenkins-0792-mock
 - jenkins/CVE-2016-0792
@@ -29035,6 +29041,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## xwiki-4640-mock
 - xwiki/CVE-2010-4640
+
+## xwiki-fullcalendar-mock
+- xwiki/CVE-2025-65091
 
 ## xwiki-mock
 - xwiki/CVE-2025-24893
