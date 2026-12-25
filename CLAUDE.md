@@ -431,6 +431,8 @@ resp.exec_output   string | null   ← command stdout, when a command ran
 resp.exit_status   int | null
 resp.auth_methods  [string]
 ```
+`timeout_secs` bounds the whole exchange of `ssh_check` / `ssh_exec` (connect, handshake,
+authentication, command output); past it the step fails. Each output stream is cut at 1 MiB.
 
 ### `tls_check` — result fields
 ```
