@@ -7,7 +7,7 @@ use crate::crawl::{CrawlCache, CrawlConfig};
 use crate::error::Result;
 use crate::model::finding::Finding;
 use crate::model::step::{LoopConfig, Step};
-use crate::model::test_def::TestDef;
+use crate::model::test_def::{Selectable, TestDef};
 use crate::oob::OobServer;
 use crate::scan::request::{Credentials, DiscoveredService};
 
@@ -137,9 +137,9 @@ fn redact_error(
 
 /// `true` when `def` declares `requires_credentials: true` but the scan has none.
 /// Such a feed is skipped cleanly — no finding, only a debug log.
-pub fn skip_for_missing_credentials(def: &TestDef, has_credentials: bool) -> bool {
-    if def.requires_credentials && !has_credentials {
-        debug!(test = %def.uid, name = %def.name, "requires credentials, none supplied — skipped");
+pub fn skip_for_missing_credentials(def: &impl Selectable, has_credentials: bool) -> bool {
+    if def.requires_credentials() && !has_credentials {
+        debug!(test = %def.uid(), name = %def.name(), "requires credentials, none supplied — skipped");
         return true;
     }
     false

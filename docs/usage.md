@@ -199,6 +199,7 @@ waiting for replies, including step timeouts (10 s by default) against services 
 answer the way a test expects. Every web port adds a run of the web tests.
 
 To go faster, raise `concurrency` (up to 100) and narrow `tests` to the products you run.
-Every scan loads the files listed in `tests` before it starts (about 2 s for the whole
-catalog), so a narrower list also saves memory.
+The server indexes the feeds on the first scan that reads them (about 2 s for the whole
+catalog), then loads only the tests a scan runs, chosen by its services and filters. Edited
+files and `noctis feeds update` are picked up by the next scan, without a restart.
 {% endraw %}

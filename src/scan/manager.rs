@@ -12,8 +12,9 @@ use crate::engine::runner::skip_for_missing_credentials;
 use crate::engine::Runner;
 use crate::error::Result;
 use crate::loader;
+use crate::loader::cache::FeedCache;
 use crate::model::finding::Finding;
-use crate::model::test_def::TestDef;
+use crate::model::test_def::{Selectable, TestDef};
 use crate::oob::OobServer;
 use crate::scan::request::{skip_destructive, ScanRequest};
 
@@ -27,6 +28,8 @@ pub struct ScanManager {
     webhook_client: reqwest::Client,
     /// Fallback root for relative `tests` entries (`noctis feeds update`).
     feeds_dir: Option<PathBuf>,
+    /// Feed index and loaded definitions, shared by all scans.
+    feeds: FeedCache,
 }
 
 impl ScanManager {
@@ -36,6 +39,7 @@ impl ScanManager {
             daemon_oob,
             webhook_client: reqwest::Client::new(),
             feeds_dir,
+            feeds: FeedCache::default(),
         })
     }
 
@@ -138,36 +142,38 @@ impl ScanManager {
         let filters = request.filters.clone().unwrap_or_default();
         let has_credentials = request.credentials.is_some();
 
-        let mut defs = Vec::new();
+        // Only the tests this scan runs are loaded: the others are ruled out
+        // from the index, without reading their file again.
+        let mut defs_count = 0;
+        // The tasks of one test share its definition instead of holding a copy each.
+        let mut tasks: Vec<(Arc<TestDef>, u16, String)> = Vec::new();
         for path in &paths {
-            match loader::load(path) {
-                Ok(d) => {
-                    if filters.is_excluded(&d) {
-                        tracing::debug!(test = %d.uid, "excluded by filter");
-                    } else if skip_destructive(&d, request.allow_destructive) {
-                        tracing::debug!(test = %d.uid, "destructive, not allowed — skipped");
-                    } else if skip_for_missing_credentials(&d, has_credentials) {
-                        // Authenticated feed without credentials: no task is created.
-                    } else {
-                        defs.push(d);
+            let loaded = self.feeds.load_if(path, |meta| {
+                if filters.is_excluded(meta) {
+                    tracing::debug!(test = %meta.uid, "excluded by filter");
+                    false
+                } else if skip_destructive(meta, request.allow_destructive) {
+                    tracing::debug!(test = %meta.uid, "destructive, not allowed — skipped");
+                    false
+                } else if skip_for_missing_credentials(meta, has_credentials) {
+                    // Authenticated feed without credentials: no task is created.
+                    false
+                } else {
+                    !matched_services(meta, &request).is_empty()
+                }
+            });
+            match loaded {
+                Ok(Some(def)) => {
+                    defs_count += 1;
+                    // Expand to one task per matched (port, service_name).
+                    for (port, svc) in matched_services(def.as_ref(), &request) {
+                        tasks.push((Arc::clone(&def), port, svc));
                     }
                 }
+                Ok(None) => {}
                 Err(e) => tracing::warn!(path = %path.display(), "skipping: {e}"),
             }
         }
-
-        // Expand each def to one task per matched (port, service_name).
-        let defs_count = defs.len();
-        // The tasks of one test share its definition instead of holding a copy each.
-        let tasks: Vec<(Arc<TestDef>, u16, String)> = defs
-            .into_iter()
-            .flat_map(|def| {
-                let def = Arc::new(def);
-                matched_services(&def, &request)
-                    .into_iter()
-                    .map(move |(p, svc)| (Arc::clone(&def), p, svc))
-            })
-            .collect();
 
         let total = tasks.len();
 
@@ -312,8 +318,8 @@ impl ScanManager {
 ///   UDP entry never matches by port, the feed's steps would speak TCP). Each
 ///   discovered entry yields at most one pair, so a port matching both rules
 ///   still runs the test once.
-fn matched_services(def: &TestDef, request: &ScanRequest) -> Vec<(u16, String)> {
-    if def.services.is_empty() {
+fn matched_services(def: &impl Selectable, request: &ScanRequest) -> Vec<(u16, String)> {
+    if def.services().is_empty() {
         return request
             .services
             .iter()
@@ -324,8 +330,8 @@ fn matched_services(def: &TestDef, request: &ScanRequest) -> Vec<(u16, String)> 
         .services
         .iter()
         .filter(|s| {
-            def.services.contains(&s.service)
-                || (s.protocol.eq_ignore_ascii_case("tcp") && def.ports.contains(&s.port))
+            def.services().contains(&s.service)
+                || (s.protocol.eq_ignore_ascii_case("tcp") && def.ports().contains(&s.port))
         })
         .map(|s| (s.port, s.service.clone()))
         .collect()
@@ -456,6 +462,72 @@ mod tests {
             vec![svc(1, "a"), svc(2, "b")],
         );
         assert_eq!(got, vec![(1, "a".into()), (2, "b".into())]);
+    }
+
+    async fn finished(mgr: &Arc<ScanManager>, req: &ScanRequest) -> ScanSummary {
+        let id = mgr.clone().submit(req.clone()).await.unwrap();
+        for _ in 0..500 {
+            let s = mgr.get(id).await.unwrap();
+            if matches!(s.status, ScanStatus::Completed | ScanStatus::Failed) {
+                return s;
+            }
+            tokio::time::sleep(std::time::Duration::from_millis(10)).await;
+        }
+        panic!("scan did not finish");
+    }
+
+    /// One manager serves many scans: the index must follow each request and
+    /// each change on disk.
+    #[tokio::test]
+    async fn successive_scans_follow_their_request_and_the_disk() {
+        let dir = std::env::temp_dir().join(format!("noctis-index-{}", Uuid::new_v4()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let feed = |name: &str, extra: &str| {
+            std::fs::write(
+                dir.join(name),
+                format!(
+                    "uid: {}\nname: {name}\nseverity: info\n{extra}\nsteps: []\n",
+                    Uuid::new_v4()
+                ),
+            )
+            .unwrap();
+        };
+        feed("web.yaml", "services: [http]");
+        feed("ssh.yaml", "services: [ssh]");
+        feed("write.yaml", "services: [ssh]\ntags: [destructive]");
+
+        let mgr = ScanManager::new(None, None);
+        let mut req = ScanRequest {
+            host: "127.0.0.1".into(),
+            services: vec![svc(1, "http")],
+            tests: vec![dir.to_string_lossy().into_owned()],
+            concurrency: 2,
+            webhook_url: None,
+            oob: None,
+            filters: None,
+            allow_destructive: false,
+            credentials: None,
+            crawl: None,
+        };
+        assert_eq!(finished(&mgr, &req).await.progress.total, 1);
+        // Feeds left out of the first scan are still there for the next ones.
+        req.services = vec![svc(2, "ssh")];
+        assert_eq!(finished(&mgr, &req).await.progress.total, 1);
+        req.allow_destructive = true;
+        req.services = vec![svc(1, "http"), svc(2, "ssh"), svc(3, "ssh")];
+        assert_eq!(finished(&mgr, &req).await.progress.total, 5);
+        // Concurrent scans share the index.
+        let (a, b) = tokio::join!(finished(&mgr, &req), finished(&mgr, &req));
+        assert_eq!((a.progress.total, b.progress.total), (5, 5));
+
+        feed("web.yaml", "services: [ssh]");
+        feed("new.yaml", "services: [http]");
+        std::fs::remove_file(dir.join("write.yaml")).unwrap();
+        // web + ssh on both ssh ports, new on http.
+        assert_eq!(finished(&mgr, &req).await.progress.total, 5);
+        req.services = vec![svc(1, "http")];
+        assert_eq!(finished(&mgr, &req).await.progress.total, 1);
+        std::fs::remove_dir_all(&dir).unwrap();
     }
 
     #[tokio::test]
