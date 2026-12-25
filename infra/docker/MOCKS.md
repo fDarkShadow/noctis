@@ -3254,6 +3254,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## composer-files-mock
 - composer/composer-files-exposed
 
+## comsndftp-mock
+- comsndftp/CVE-2012-10055
+
 ## conceptronic-nas-mock
 - conceptronic/conceptronic-nas-log-cgi-traversal
 
@@ -3547,6 +3550,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## customer-support-system-mock
 - sourcecodester-customer-support-system/CVE-2025-70141
+
+## cuteflow-mock
+- cuteflow/CVE-2012-10050
 
 ## cutenews-1659-mock
 - cutenews/CVE-2004-1659
@@ -5065,6 +5071,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## eftp-mock
 - eftp/CVE-2001-1109
 - eftp/CVE-2001-1112
+
+## egallery-uploadify-mock
+- egallery/CVE-2012-10052
 
 ## egd-mock
 - general/egd-service
@@ -21360,6 +21369,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## rasa-mock
 - rasa/CVE-2024-49375
+
+## ratemypet-mock
+- ratemypet/CVE-2012-10038
 
 ## raytha-mock
 - raytha/CVE-2026-12076

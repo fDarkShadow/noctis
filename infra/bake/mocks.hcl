@@ -878,6 +878,7 @@ group "default" {
     "compare-booster-mock",
     "comparison-engine-power-mock",
     "composer-files-mock",
+    "comsndftp-mock",
     "conceptronic-nas-mock",
     "concrete5-mock",
     "conductor-mock",
@@ -972,6 +973,7 @@ group "default" {
     "cups-mock",
     "current-students-mock",
     "customer-support-system-mock",
+    "cuteflow-mock",
     "cutenews-1659-mock",
     "cutenews-mock",
     "cutenews-search-path-xss-mock",
@@ -1400,6 +1402,7 @@ group "default" {
     "efront-pathinfo-mock",
     "efront-save-template-mock",
     "eftp-mock",
+    "egallery-uploadify-mock",
     "egd-mock",
     "egroupware-jscalendar-xss-mock",
     "egroupware-mock",
@@ -4212,6 +4215,7 @@ group "default" {
     "raritan-poweriq-mock",
     "raritan-poweriq-secret-token-mock",
     "rasa-mock",
+    "ratemypet-mock",
     "raytha-mock",
     "rcblog-mock",
     "rclone-mock",
@@ -14285,6 +14289,14 @@ target "composer-files-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "comsndftp-mock" {
+  name       = "comsndftp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/comsndftp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/comsndftp-mock:${variant}"]
+}
+
 target "conceptronic-nas-mock" {
   name       = "conceptronic-nas-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -15125,6 +15137,15 @@ target "customer-support-system-mock" {
   context    = "../docker/customer-support-system-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/customer-support-system-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cuteflow-mock" {
+  name       = "cuteflow-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cuteflow-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cuteflow-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -18954,6 +18975,15 @@ target "eftp-mock" {
   context    = "../docker/eftp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/eftp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "egallery-uploadify-mock" {
+  name       = "egallery-uploadify-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/egallery-uploadify-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/egallery-uploadify-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -44092,6 +44122,15 @@ target "rasa-mock" {
   context    = "../docker/rasa-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/rasa-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ratemypet-mock" {
+  name       = "ratemypet-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ratemypet-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ratemypet-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

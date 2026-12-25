@@ -1,4 +1,4 @@
-# WeBid converter.php persistent PHP code injection into includes/currencies.php (no CVE)
+# WeBid converter.php persistent PHP code injection into includes/currencies.php (CVE-2011-10011; NVD has no v3 score)
 #
 # The currency converter of WeBid writes the posted "to" currency code into the generated
 # includes/currencies.php without escaping it, so a NUL byte followed by a quote, "))" and a
@@ -20,7 +20,7 @@
 # Ported from OpenVAS/Greenbone NVT 2011/gb_webid_48554.nasl (OID 1.3.6.1.4.1.25623.1.0.103186,
 # GPL-2.0-only).
 uid: 3f0c90e0-a026-4be6-af79-7eb70e6032df
-name: "WeBid converter.php persistent PHP code injection"
+name: "WeBid converter.php persistent PHP code injection (CVE-2011-10011)"
 description: |
   WeBid's currency converter writes the posted currency code into includes/currencies.php
   without sanitizing it, which lets a remote attacker plant PHP code that runs whenever that
@@ -32,8 +32,8 @@ description: |
   statement printing a per-run arithmetic result, then requests includes/currencies.php. The
   computed result in the reply confirms that the injected statement ran. The statement is inert
   but stays in the generated file until it is regenerated or restored.
-cves: []
-severity: high
+cves: [CVE-2011-10011]
+severity: critical
 confidence_base: 0.30
 category: rce
 tags: [webid, php, code-injection, rce, intrusive, destructive]
@@ -41,6 +41,7 @@ services: [http, https]
 author: noctis
 version: "1.0.0"
 references:
+  - "https://nvd.nist.gov/vuln/detail/CVE-2011-10011"
   - "https://www.securityfocus.com/bid/48554"
   - "OpenVAS/Greenbone NASL 2011/gb_webid_48554.nasl (GPL-2.0-only)"
 
@@ -106,7 +107,7 @@ steps:
     on_match:
       stop: true
       finding:
-        title: "WeBid converter.php persistent PHP code injection"
+        title: "WeBid converter.php persistent PHP code injection (CVE-2011-10011)"
         description: "The currency converter of WeBid writes the posted currency code into includes/currencies.php without escaping, and an injected statement was executed when that file was requested."
         remediation: "Update WeBid to a release that validates the currency code, then regenerate or restore includes/currencies.php to remove the injected statement."
         confidence_delta: 0.65
