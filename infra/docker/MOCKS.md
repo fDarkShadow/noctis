@@ -29352,6 +29352,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## zombify-thegrid-linkfactory-mock
 - wordpress-link-factory/CVE-2026-15413
+- wordpress-modular-connector/CVE-2026-23550
 - wordpress-modular-connector/CVE-2026-23800
 - wordpress-the-grid/CVE-2026-94169
 - wordpress-zombify/CVE-2026-94503
