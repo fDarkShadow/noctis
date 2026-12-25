@@ -2285,6 +2285,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - cactushop/CVE-2004-1881
 - cactushop/CVE-2004-1882
 
+## caldera-mock
+- mitre-caldera/CVE-2025-27364
+
 ## calendar-express-mock
 - calendar-express/calendar-express-search-xss
 
@@ -15065,6 +15068,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## laravel-token-guard-mock
 - laravel/CVE-2026-114509
 
+## larecipe-mock
+- larecipe/CVE-2025-53833
+
 ## lasernet-cms-sqli-mock
 - lasernet-cms/index-id-sqli
 
@@ -19057,6 +19063,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - oneuptime/CVE-2026-34758
 - oneuptime/CVE-2026-35053
 
+## oneview-mock
+- hpe-oneview/CVE-2025-37164
+
 ## online-grades-mock
 - online-grades/CVE-2009-2037
 
@@ -21051,6 +21060,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## psychostats-1417-mock
 - psychostats/CVE-2004-1417
+
+## pterodactyl-mock
+- pterodactyl/CVE-2025-49132
 
 ## ptzoptics-mock
 - ptzoptics/CVE-2024-8956
@@ -25531,6 +25543,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-pinevale-theme/CVE-2025-60065
 - wordpress-renewal-theme/CVE-2025-60064
 - wordpress-winger-theme/CVE-2025-60056
+
+## wingftp-lua-mock
+- wing-ftp/CVE-2025-47812
 
 ## winmail-server-mock
 - winmail-server/winmail-chgpwd-error-disclosure

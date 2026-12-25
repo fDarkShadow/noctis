@@ -598,6 +598,7 @@ group "default" {
     "cacti-mock",
     "cactushop-mock",
     "calcom-mock",
+    "caldera-mock",
     "calendar-express-mock",
     "calendarix-cal-login-xss-mock",
     "calendarix-mock",
@@ -2632,6 +2633,7 @@ group "default" {
     "laravel-http-detect-mock",
     "laravel-mock",
     "laravel-token-guard-mock",
+    "larecipe-mock",
     "lasernet-cms-sqli-mock",
     "latepoint-sqli-mock",
     "latest-registered-users-mock",
@@ -3488,6 +3490,7 @@ group "default" {
     "oneorzero-51549-mock",
     "oneorzero-mock",
     "oneuptime-mock",
+    "oneview-mock",
     "online-grades-mock",
     "onlyoffice-wp-mock",
     "op5-monitor-mock",
@@ -4124,6 +4127,7 @@ group "default" {
     "psnews-1665-mock",
     "psychoblogger-mock",
     "psychostats-1417-mock",
+    "pterodactyl-mock",
     "ptzoptics-mock",
     "pubnet-mock",
     "pulsar-manager-mock",
@@ -5491,6 +5495,7 @@ group "default" {
     "wing-ftp-mock",
     "wing-ftp-web-detect-mock",
     "winger-detailx-renewal-themes-mock",
+    "wingftp-lua-mock",
     "winmail-server-mock",
     "winsatan-ftp-mock",
     "winstone-mock",
@@ -11793,6 +11798,15 @@ target "calcom-mock" {
   context    = "../docker/calcom-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/calcom-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "caldera-mock" {
+  name       = "caldera-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/caldera-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/caldera-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -29989,6 +30003,15 @@ target "laravel-token-guard-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "larecipe-mock" {
+  name       = "larecipe-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/larecipe-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/larecipe-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "lasernet-cms-sqli-mock" {
   name       = "lasernet-cms-sqli-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -37639,6 +37662,15 @@ target "oneuptime-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "oneview-mock" {
+  name       = "oneview-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/oneview-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/oneview-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "online-grades-mock" {
   name       = "online-grades-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -43324,6 +43356,15 @@ target "psychostats-1417-mock" {
   context    = "../docker/psychostats-1417-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/psychostats-1417-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "pterodactyl-mock" {
+  name       = "pterodactyl-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pterodactyl-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pterodactyl-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -55547,6 +55588,15 @@ target "winger-detailx-renewal-themes-mock" {
   context    = "../docker/winger-detailx-renewal-themes-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/winger-detailx-renewal-themes-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wingftp-lua-mock" {
+  name       = "wingftp-lua-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wingftp-lua-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wingftp-lua-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
