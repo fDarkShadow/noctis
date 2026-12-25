@@ -3328,6 +3328,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## contenido-9433-mock
 - contenido/CVE-2014-9433
 
+## contentkeeper-mock
+- contentkeeper/CVE-2009-20011
+
 ## context-forge-sandbox-mock
 - mcp-context-forge/CVE-2026-53710
 
@@ -4699,6 +4702,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## docusafe-mock
 - docusafe/CVE-2010-4736
+
+## dogfood-crm-mock
+- dogfood-crm/CVE-2009-20010
 
 ## dokeos-3363-mock
 - dokeos/CVE-2008-3363
@@ -13240,7 +13246,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - httpcombiner/httpcombiner-web-config-disclosure
 
 ## httpdasm-mock
-- httpdasm/httpdasm-traversal
+- httpdasm/CVE-2010-10012
 
 ## httpdx-35006-mock
 - httpdx/httpdx-ftp-multiple-buffer-overflow
@@ -23187,6 +23193,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sports-rankings-lists-mock
 - wordpress-sports-rankings-lists/CVE-2025-25162
 
+## spree-mock
+- spree/CVE-2011-10019
+- spree/CVE-2011-10026
+
 ## spring-boot-error-json-detect-mock
 - spring-boot/spring-boot-error-json-detect
 
@@ -24262,7 +24272,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-translatepress-multilingual/CVE-2026-19632
 
 ## traq-plugin-injection-mock
-- traq/traq-admincp-plugin-code-injection
+- traq/CVE-2011-10013
 
 ## trend-iwsva-detect-mock
 - trend-micro-iwsva/trend-micro-iwsva-detect
