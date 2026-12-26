@@ -1918,6 +1918,7 @@ group "default" {
     "groupoffice-mock",
     "groupwise-admin-console-detect-mock",
     "gscripts-dns-tools-mock",
+    "gtb-console-mock",
     "guardian-34113-mock",
     "guardian-language-system-mock",
     "guppy-2026-mock",
@@ -3108,6 +3109,7 @@ group "default" {
     "minicms-update-mock",
     "minidvblinux-webif-mock",
     "minio-mock",
+    "miniorange-2172-mock",
     "miniorange-47670-mock",
     "miniorange-77995-mock",
     "miniorange-78074-mock",
@@ -23732,6 +23734,15 @@ target "gscripts-dns-tools-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "gtb-console-mock" {
+  name       = "gtb-console-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/gtb-console-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/gtb-console-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "guardian-34113-mock" {
   name       = "guardian-34113-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -34373,6 +34384,15 @@ target "minio-mock" {
   context    = "../docker/minio-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/minio-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "miniorange-2172-mock" {
+  name       = "miniorange-2172-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/miniorange-2172-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/miniorange-2172-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
