@@ -26620,6 +26620,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-sign-in-with-google/CVE-2024-11015
 - wordpress-user-extra-fields/CVE-2024-10801
 
+## wordpress-canto-mock
+- wordpress-canto/CVE-2024-4936
+
 ## wordpress-car-park-booking-mock
 - wordpress-car-park-booking/CVE-2017-20243
 
@@ -26933,6 +26936,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-instawp-connect-2667-mock
 - wordpress-instawp-connect/CVE-2024-2667
+
+## wordpress-instawp-connect-4898-mock
+- wordpress-instawp-connect/CVE-2024-4898
 
 ## wordpress-ipaymu-mock
 - wordpress-ipaymu-for-woocommerce/CVE-2026-0656
