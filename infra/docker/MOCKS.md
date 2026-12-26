@@ -29443,6 +29443,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-payment-gateway-stripe-webtoffee/CVE-2024-0705
 - wordpress-piraeus-bank-gateway/CVE-2024-0610
 
+## wp-shortcode-4113-mock
+- wordpress-active-products-tables/CVE-2024-10959
+- wordpress-authors-list/CVE-2024-10952
+- wordpress-get-a-quote-button/CVE-2024-11034
+- wordpress-wp-photo-album-plus/CVE-2024-10958
+
 ## wp-shortcode-lot4114-mock
 - wordpress-download-manager/CVE-2024-11740
 - wordpress-kk-star-ratings/CVE-2024-11977
