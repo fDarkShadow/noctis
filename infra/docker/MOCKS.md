@@ -696,6 +696,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## anyshare-mock
 - anyshare/CVE-2024-58403
 
+## anythingllm-dataimport-mock
+- anythingllm/CVE-2024-3279
+
 ## anythingllm-setup-mock
 - anythingllm/CVE-2024-6842
 
@@ -1201,6 +1204,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## audistat-mock
 - audistat/CVE-2010-1050
 - audistat/CVE-2010-1052
+
+## aurora-mock
+- apache-aurora/CVE-2024-27905
 
 ## autel-maxicharger-mock
 - autel-maxicharger/CVE-2026-8984
@@ -3052,6 +3058,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## cleantalk-emptykey-mock
 - cleantalk-anti-spam/CVE-2024-10781
+
+## cleantalk-rc-blogger-fwdmsp-mock
+- dlink-dsl/CVE-2024-11067
+- wordpress-blogger-301-redirect/CVE-2024-10645
+- wordpress-cleantalk-security/CVE-2024-10570
+- wordpress-fwdmsp/CVE-2024-10803
+- wordpress-lu-radioplayer/CVE-2024-10816
 
 ## clearbudget-mock
 - clearbudget/clearbudget-sqlite-database-exposure
@@ -12782,6 +12795,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-tipsy-theme/CVE-2025-69173
 - wordpress-translatepress-multilingual/CVE-2021-24610
 - wordpress-translatepress-multilingual/CVE-2022-3141
+- wordpress-traveler-theme/CVE-2024-11912
 - wordpress-tutor-pro/CVE-2026-0953
 - wordpress-tutor-pro/CVE-2026-22332
 - wordpress-two-factor-authentication/CVE-2018-20231
@@ -13008,6 +13022,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-google-places-review-slider/CVE-2019-25745
 - wordpress-wp-inject/CVE-2018-5284
 - wordpress-wp-inject/CVE-2018-5285
+- wordpress-wp-job-portal/CVE-2024-11711
 - wordpress-wp-job-portal/CVE-2025-47438
 - wordpress-wp-job-portal/CVE-2025-48273
 - wordpress-wp-jobsearch/CVE-2024-11917
@@ -15468,6 +15483,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## last-viewed-posts-mock
 - wordpress-last-viewed-posts/CVE-2024-3070
 
+## latepoint-2472-mock
+- wordpress-latepoint/CVE-2024-2472
+
 ## latepoint-sqli-mock
 - wordpress-latepoint/CVE-2026-96662
 
@@ -15590,6 +15608,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## light-4j-113682-mock
 - light-4j/CVE-2026-113682
+
+## lightftp-mock
+- lightftp/CVE-2024-11144
 
 ## lighthouse-studio-mock
 - lighthouse-studio/CVE-2025-34300
@@ -23159,6 +23180,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - asterisk/CVE-2022-26651
 - audiocodes/CVE-2025-32106
 - kamailio/CVE-2026-159624
+- mitel-sip-phone/CVE-2024-31967
 - mitel-sip-phone/CVE-2025-47187
 
 ## sit-2235-mock
@@ -25366,6 +25388,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## verizon-fios-router-detect-mock
 - verizon-fios/verizon-fios-router-detect
 
+## verowa-connect-mock
+- wordpress-verowa-connect/CVE-2024-11460
+
 ## versa-concerto-mock
 - versa-concerto/CVE-2025-34026
 - versa-concerto/CVE-2025-34027
@@ -26857,6 +26882,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-bsecure-52830-mock
 - wordpress-bsecure/CVE-2025-52830
 
+## wordpress-buddyforms-1169-mock
+- wordpress-buddyforms/CVE-2024-1169
+
+## wordpress-buddyforms-32830-mock
+- wordpress-buddyforms/CVE-2024-32830
+
 ## wordpress-buddystream-sharebox-content-xss-mock
 - wordpress-buddystream/wordpress-buddystream-sharebox-content-xss
 
@@ -27237,6 +27268,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-greenify-theme/CVE-2025-58994
 - wordpress-karzo-theme/CVE-2025-58955
 - wordpress-leblix-theme/CVE-2025-58995
+
+## wordpress-kivicare-11728-mock
+- kivicare/CVE-2024-11728
 
 ## wordpress-kuantokusta-mock
 - wordpress-feed-kuantokusta-for-woocommerce/CVE-2026-39441
@@ -28565,6 +28599,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-hash-form/CVE-2024-5084
 - wordpress-login-with-phone-number/CVE-2024-5150
 - wordpress-wpzoom-addons/CVE-2024-5147
+
+## wp-hide-mock
+- wordpress-wp-hide/CVE-2024-11585
+- wordpress-wp-hide/CVE-2024-11585-write
 
 ## wp-hide-my-wp-lite-mock
 - wordpress-hide-my-wp-lite/CVE-2026-13347
