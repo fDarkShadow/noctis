@@ -2386,6 +2386,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## calibre-73249-mock
 - calibre/CVE-2026-73249
 
+## calibre-cdbcmd-mock
+- calibre/CVE-2024-6782
+
 ## calibre-static-traversal-mock
 - calibre/calibre-static-traversal
 
@@ -23193,6 +23196,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## smartos-mock
 - adtran-smartos/CVE-2026-132152
 
+## smartsearchwp-mock
+- wordpress-smartsearchwp/CVE-2024-6847
+
 ## smartshop-25341-mock
 - smartshop/CVE-2018-25341
 
@@ -26037,6 +26043,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## whatsupgold-2531-mock
 - whatsupgold/CVE-2006-2531
 
+## whatsupgold-appjson-mock
+- whatsupgold/CVE-2024-5012
+
 ## whatsupgold-maincfgret-mock
 - whatsupgold/CVE-2004-0798
 
@@ -26045,6 +26054,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## whatsupgold-sqli-mock
 - whatsupgold/CVE-2024-6670
+
+## whatsupgold-statmon-mock
+- whatsupgold/CVE-2024-6671
 
 ## whatsupgold-testcontroller-mock
 - whatsupgold/CVE-2024-4883
