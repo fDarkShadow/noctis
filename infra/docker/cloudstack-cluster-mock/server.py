@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # Apache CloudStack cluster service mock (CVE-2024-38346).
 # CSCLUSTER_MODE: vuln (anonymous POST /clusterservice), patched (drops clients without a certificate),
-# catchall (true for everything).
+# catchall (true for everything), other (another product).
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from urllib.parse import parse_qs
@@ -30,8 +30,8 @@ class Handler(BaseHTTPRequestHandler):
             return
         if MODE == "catchall":
             return self._send(200, "true")
-        if self.path != "/clusterservice":
-            return self._send(501, "")
+        if MODE == "other" or self.path != "/clusterservice":
+            return self._send(404 if MODE == "other" else 501, "")
         if form.get("method") == ["4"]:
             return self._send(200, "true")
         self._send(400, "")

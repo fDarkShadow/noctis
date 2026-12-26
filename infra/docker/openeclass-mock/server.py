@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # Open eClass /info/about.php mock (CVE-2024-38530).
-# ECLASS_MODE: vuln (3.15), patched (3.16), other (another product quoting a version).
+# ECLASS_MODE: vuln (3.15), patched (3.16), old (3.11, no H5P tool), other (another product quoting a version).
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
@@ -29,7 +29,7 @@ class Handler(BaseHTTPRequestHandler):
         if MODE == "other":
             return self._send(200, "<html><body>Moodle tutorial: migrating from Open eClass 3.15</body></html>")
         self._send(200, "<html><head><title>Campus | About</title></head><body>"
-                   + LINE % ("3.15" if MODE == "vuln" else "3.16") + "</body></html>")
+                   + LINE % {"vuln": "3.15", "old": "3.11"}.get(MODE, "3.16") + "</body></html>")
 
 
 if __name__ == "__main__":
