@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""nginx in front of authentik forward-auth (CVE-2026-160086): vuln (outpost allows the raw prefix), patched
-(outpost normalises the path), open (no forward-auth)."""
+"""nginx in front of authentik forward-auth (CVE-2026-160086): vuln (outpost allows the raw prefix), vuln_raw (the application gets
+the raw path), patched (outpost normalises the path), open (no forward-auth)."""
 import os
 import posixpath
 import re
@@ -37,12 +37,13 @@ class Handler(BaseHTTPRequestHandler):
         if location.startswith("/outpost.goauthentik.io"):
             self._send(404, "Not found")
             return
-        allowed = MODE == "open" or (MODE == "vuln" and outpost_path(raw).startswith("/outpost.goauthentik.io"))
+        allowed = MODE == "open" or (MODE in ("vuln", "vuln_raw") and outpost_path(raw).startswith("/outpost.goauthentik.io"))
         if not allowed:
             start = "/outpost.goauthentik.io/start?rd=http://%s%s" % (self.headers.get("Host", ""), self.path)
             self._send(302, "<html>302 Found</html>", headers=[("Location", start)])
             return
-        if location != "/":
+        # vuln_raw: proxy_pass without a URI, so the application gets the raw path and does not know it
+        if location != "/" or (MODE == "vuln_raw" and raw != "/"):
             self._send(404, "Not found")
             return
         self._send(200, "<html><head><title>Internal dashboard</title></head><body>protected</body></html>")
