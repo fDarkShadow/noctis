@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""WP JobSearch mock for CVE-2026-54186. JOBSEARCH_MODE: vuln | patched | readme (no asset on the home page) | wpver (patched, asset versioned by WordPress) | other (another product only)."""
+"""WP JobSearch mock for CVE-2026-54186. JOBSEARCH_MODE: vuln | patched | readme (no asset on the home page) | wpver (patched, asset versioned by WordPress) | other (another product only) | v234 | v235 (CVE-2024-43245 boundary)."""
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from mocklib import serve
 
 MODE = os.environ.get("JOBSEARCH_MODE", "patched")
-VERSION = "3.2.9" if MODE in ("vuln", "readme") else "3.3.0"
+VERSION = {"vuln": "3.2.9", "readme": "3.2.9", "v234": "2.3.4", "v235": "2.3.5"}.get(MODE, "3.3.0")
 SLUG = "wp-jobsearch"
 ASSET = "/wp-content/plugins/wp-jobsearch/css/plugin.css"
 
