@@ -33,7 +33,7 @@ class Handler(BaseHTTPRequestHandler):
             self._redirect("https://engine.invalid/ovirt-engine/",
                            ("locale=en_US; Path=/", "JSESSIONID=mocksession.1; Path=/ovirt-engine; HttpOnly"))
             return
-        if self.path != "/ovirt-engine/":
+        if self.path != "/ovirt-engine/?locale=en_US":
             self._send(404, "Not Found")
             return
         if "JSESSIONID=mocksession.1" not in self.headers.get("Cookie", ""):
