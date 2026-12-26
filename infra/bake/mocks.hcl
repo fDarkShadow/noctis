@@ -5449,6 +5449,7 @@ group "default" {
     "vault-ldap-nullbind-mock",
     "vbexperience-sortorder-xss-mock",
     "vbseo-mock",
+    "vbsso-forumwp-mock",
     "vbulletin-16759-mock",
     "vbulletin-1824-mock",
     "vbulletin-6129-mock",
@@ -6063,7 +6064,6 @@ group "default" {
     "wordpress-lot393-mock",
     "wordpress-lot4005-mock",
     "wordpress-lot4129-upload-mock",
-    "wordpress-lot4148-mock",
     "wordpress-lot419-mock",
     "wordpress-lot433-mock",
     "wordpress-lot434-mock",
@@ -55543,6 +55543,15 @@ target "vbseo-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "vbsso-forumwp-mock" {
+  name       = "vbsso-forumwp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vbsso-forumwp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vbsso-forumwp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "vbulletin-16759-mock" {
   name       = "vbulletin-16759-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -61053,15 +61062,6 @@ target "wordpress-lot4129-upload-mock" {
   context    = "../docker/wordpress-lot4129-upload-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-lot4129-upload-mock:${variant}"]
-  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
-}
-
-target "wordpress-lot4148-mock" {
-  name       = "wordpress-lot4148-mock-${variant}"
-  matrix     = { variant = ["vuln", "patched"] }
-  context    = "../docker/wordpress-lot4148-mock"
-  dockerfile = "Dockerfile.${variant}"
-  tags       = ["noctis/wordpress-lot4148-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
