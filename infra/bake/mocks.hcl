@@ -4915,6 +4915,7 @@ group "default" {
     "splunk-8380-mock",
     "splunk-mock",
     "splunk-pg-mock",
+    "spoiler-fox-wp-mock",
     "spon-broadcast-mock",
     "sports-rankings-lists-mock",
     "spree-mock",
@@ -5706,6 +5707,7 @@ group "default" {
     "whmcs-cart-templatefile-traversal-mock",
     "whmcs-detect-mock",
     "whmcs-dl-mock",
+    "wholesalex-lot4120-mock",
     "wiccle-member-search-xss-mock",
     "wiccle-web-builder-mock",
     "wideimage-5519-mock",
@@ -6203,6 +6205,7 @@ group "default" {
     "wowstore-mock",
     "wowza-engine-manager-web-detect-mock",
     "wowza-streaming-engine-detect-mock",
+    "wp-2024-lot4118-mock",
     "wp-2025-lot2182-mock",
     "wp-2026-lot300-mock",
     "wp-2026-lot381-mock",
@@ -50699,6 +50702,15 @@ target "splunk-pg-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "spoiler-fox-wp-mock" {
+  name       = "spoiler-fox-wp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/spoiler-fox-wp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/spoiler-fox-wp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "spon-broadcast-mock" {
   name       = "spon-broadcast-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -57784,6 +57796,15 @@ target "whmcs-dl-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wholesalex-lot4120-mock" {
+  name       = "wholesalex-lot4120-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wholesalex-lot4120-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wholesalex-lot4120-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wiccle-member-search-xss-mock" {
   name       = "wiccle-member-search-xss-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -62252,6 +62273,15 @@ target "wowza-streaming-engine-detect-mock" {
   context    = "../docker/wowza-streaming-engine-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wowza-streaming-engine-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-2024-lot4118-mock" {
+  name       = "wp-2024-lot4118-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-2024-lot4118-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-2024-lot4118-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
