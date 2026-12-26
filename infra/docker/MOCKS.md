@@ -27751,6 +27751,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-aprils-100026-mock
 - wordpress/CVE-2014-100026
 
+## wp-arforms-biagiotti-mock
+- wordpress-arforms-form-builder/CVE-2024-13784
+- wordpress-biagiotti-membership/CVE-2024-12287
+
 ## wp-aspose-mock
 - wordpress-aspose-doc-exporter/CVE-2015-20123
 - wordpress-aspose-importer-exporter/CVE-2015-20124
