@@ -2915,6 +2915,7 @@ group "default" {
     "lucee-mock",
     "lucent-vitalsuite-mock",
     "luischen-my-site-mock",
+    "lunary-mock",
     "lunna-catamaran-theme-mock",
     "lupsonline-link-netwerk-15285-mock",
     "lutron-detect-mock",
@@ -32763,6 +32764,15 @@ target "luischen-my-site-mock" {
   context    = "../docker/luischen-my-site-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/luischen-my-site-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "lunary-mock" {
+  name       = "lunary-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lunary-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lunary-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

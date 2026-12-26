@@ -16201,6 +16201,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## luischen-my-site-mock
 - my-site/my-site-admin-auth-bypass
 
+## lunary-mock
+- lunary/CVE-2024-7475
+- lunary/lunary-dataset-delete-auth-bypass
+
 ## lunna-catamaran-theme-mock
 - wordpress-basil-theme/CVE-2025-58940
 - wordpress-catamaran-theme/CVE-2025-58936
