@@ -4,8 +4,9 @@ version checks of User Extra Fields, WooCommerce Upload Files and WooCommerce Su
 PRODUCT picks one; MODE vuln|patched.
 VARIANT: '' (full behaviour), 'readme' (version only: the flaw does not answer), 'asset' (only the
 ?ver= of the plugin's script), 'libs' (only bundled libraries), 'other' (nothing of the product),
-'foreign' (another plugin's readme under the same slug), 'echo' (returns every request body) or
-'slow' (every POST answers late)."""
+'foreign' (another plugin's readme under the same slug), 'echo' (returns every request body),
+'slow' (every POST answers late), 'throttle' (every POST after the first answers late) or
+'noreadme' (readme.txt refused, the home page links the plugin)."""
 import json
 import os
 import re
@@ -17,6 +18,7 @@ from mocklib import serve
 VULN = os.environ.get("MODE", "patched") == "vuln"
 PRODUCT = os.environ.get("PRODUCT", "")
 VARIANT = os.environ.get("VARIANT", "")
+POSTS = 0
 
 # product: (slug, readme title, affected version, later version)
 PLUGINS = {
@@ -54,6 +56,8 @@ class Handler(BaseHTTPRequestHandler):
             if VARIANT in ("", "readme", "echo", "slow", "foreign") and path == base + "readme.txt":
                 name = "Another Plugin" if VARIANT == "foreign" else title
                 return self._send(200, f"=== {name} ===\nContributors: someone\nStable tag: {ver}\n")
+            if VARIANT == "noreadme":
+                core += f'<link rel="stylesheet" href="{base}v10/v10-css/style.css?ver={ver}">'
             if VARIANT == "asset":
                 core += f'<script src="{base}assets/js/frontend.js?ver={ver}"></script>'
             if VARIANT == "libs":
@@ -71,6 +75,11 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(200, raw, "text/html")
         if VARIANT == "slow":
             time.sleep(6)
+        if VARIANT == "throttle":
+            global POSTS
+            POSTS += 1
+            if POSTS > 1:
+                time.sleep(10)
         form = parse_qs(raw)
         action = form.get("action", [""])[0]
         if self.path != "/wp-admin/admin-ajax.php" or VARIANT == "other":
