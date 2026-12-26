@@ -16258,6 +16258,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## lunary-mock
 - lunary/CVE-2024-7475
+- lunary/CVE-2024-8765
 - lunary/lunary-dataset-delete-auth-bypass
 
 ## lunna-catamaran-theme-mock
