@@ -28797,6 +28797,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-hunk-companion/CVE-2024-9707
 - wordpress-wp-advanced-search/CVE-2024-9796
 
+## wp-lot4085-mock
+- wordpress-heateor-social-login/CVE-2024-10020
+- wordpress-loginizer/CVE-2024-10097
+- wordpress-miniorange-oauth-client/CVE-2024-10111
+- wordpress-swift-performance-lite/CVE-2024-10516
+
 ## wp-lot416-mock
 - wordpress-headless-sso/CVE-2026-28149
 - wordpress-miniorange-oauth-client/CVE-2026-28008
