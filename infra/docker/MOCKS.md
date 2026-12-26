@@ -3684,6 +3684,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - joomla-vmap/CVE-2019-25753
 - joomla-vrestaurant/CVE-2019-25754
 
+## cve-2024-lot4028-mock
+- cdata/cdata-jetty-auth-bypass
+- cyberpower-powerpanel/CVE-2024-32735
+- wordpress-salon-booking/CVE-2024-3229
+
 ## cve-2025-lot2001-mock
 - samba/CVE-2025-10230
 - whodb/CVE-2025-24786
