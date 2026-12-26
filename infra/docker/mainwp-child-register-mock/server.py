@@ -9,7 +9,7 @@ from mocklib import serve
 # vuln / vuln53: 5.2 / 5.3, not connected, no unique ID; uniqueid / connected: 5.2 protected; patched: 5.3.4;
 # silent: 5.3.3 whose registration never reaches the plugin (version only); hidden: vulnerable with the readme forbidden,
 # as the plugin's .htaccess does; other: a WordPress site without the plugin;
-# cron: registration and readme unreachable, the version only in the wp-cron header
+# cron / cron_patched: registration and readme unreachable, 5.3.3 / 5.3.4 only in the wp-cron header
 MODE = os.environ.get("MAINWP_MODE", "patched")
 VERSION = {"patched": "5.3.4", "silent": "5.3.3"}.get(MODE, "5.2")
 REPLIES = {
@@ -33,13 +33,13 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(data)
 
     def do_GET(self):
-        if MODE == "cron" and urlsplit(self.path).path == "/wp-cron.php":
+        if MODE in ("cron", "cron_patched") and urlsplit(self.path).path == "/wp-cron.php":
             self.send_response(200)
-            self.send_header("X-MainWP-Child-Version", "5.3.3")
+            self.send_header("X-MainWP-Child-Version", "5.3.3" if MODE == "cron" else "5.3.4")
             self.send_header("Content-Length", "11")
             self.end_headers()
             return self.wfile.write(b"MainWP Test")
-        if urlsplit(self.path).path == "/wp-content/plugins/mainwp-child/readme.txt" and MODE not in ("hidden", "other", "cron"):
+        if urlsplit(self.path).path == "/wp-content/plugins/mainwp-child/readme.txt" and MODE not in ("hidden", "other", "cron", "cron_patched"):
             return self._send(200, "=== MainWP Child - Securely Connects to the MainWP Dashboard ===\nStable tag: %s\n" % VERSION,
                               "text/plain")
         if urlsplit(self.path).path == "/":
