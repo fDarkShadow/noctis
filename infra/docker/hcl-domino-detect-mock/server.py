@@ -8,6 +8,8 @@ HDOM_MODE
   patched  nothing Domino-like (404)
   echo     every path returns the fileset page (control must suppress it)
   partial  200 pages without the markers (FP guard)
+  express  IDURAR-like Express API: a two-part /download path ends IDURAR 2.1.0-3.0.0-beta.11, so here it answers the
+           fileset marker and a feed that sends one turns the clean result into a finding
 """
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -39,6 +41,11 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         path = urlsplit(self.path).path
+        if MODE == "express":
+            parts = path.strip("/").split("/")
+            if len(parts) == 3 and parts[0] == "download" and not parts[2].startswith("noctis"):
+                return self._send(200, INF)
+            return self._send(404, '{"success":false,"message":"Api url doesn\'t exist "}')
         if MODE == "echo":
             return self._send(200, INF + NSF)
         if MODE == "vuln" and path == "/download/filesets/l_LOTUS_SCRIPT.inf":
