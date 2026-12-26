@@ -26973,6 +26973,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-add-product-frontend-mock
 - wordpress-add-product-frontend/CVE-2025-32593
 
+## wordpress-adirectory-mock
+- wordpress-adirectory/CVE-2024-50420
+- wordpress-adirectory/CVE-2024-50420-upload
+
 ## wordpress-ads-pro-mock
 - wordpress-ads-pro/CVE-2025-4380
 - wordpress-ads-pro/CVE-2025-4381
@@ -27900,6 +27904,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-photocrati-100016-mock
 - wordpress/CVE-2014-100016
 
+## wordpress-photokit-mock
+- wordpress-photokit/CVE-2024-49610
+- wordpress-photokit/CVE-2024-49610-upload
+
 ## wordpress-php-speedy-mock
 - wordpress/wordpress-php-speedy-admin-container-rce
 
@@ -27965,6 +27973,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-product-sales-reporting-mock
 - wordpress-woocommerce-product-sales-reporting/CVE-2025-31553
+
+## wordpress-product-website-showcase-mock
+- wordpress-product-website-showcase/CVE-2024-49611
+- wordpress-product-website-showcase/CVE-2024-49611-upload
 
 ## wordpress-project-notebooks-mock
 - wordpress-project-notebooks/CVE-2025-5304
@@ -28345,6 +28357,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-userplus-9518-mock
 - wordpress-userplus/CVE-2024-9518
+
+## wordpress-verbalize-wp-mock
+- wordpress-verbalize-wp/CVE-2024-49668
+- wordpress-verbalize-wp/CVE-2024-49668-upload
 
 ## wordpress-video-list-mock
 - wordpress-video-list-manager/CVE-2025-52831
