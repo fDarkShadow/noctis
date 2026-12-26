@@ -1004,6 +1004,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## artemis-mock
 - artemis/CVE-2026-27446
 
+## artica-2053-mock
+- artica/CVE-2024-2053
+
 ## artica-2054-mock
 - artica/CVE-2024-2054
 
@@ -5056,6 +5059,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## download-counter-mock
 - wordpress-download-counter/CVE-2025-60242
 
+## download-manager-2098-mock
+- wordpress-download-manager/CVE-2024-2098
+
 ## dragonfly-mock
 - dragonfly/CVE-2021-33564
 
@@ -5389,6 +5395,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## electrolink-mock
 - electrolink/CVE-2024-1491
+- electrolink/CVE-2024-21872
 - electrolink/CVE-2025-28228
 
 ## elemata-cms-sqli-mock
@@ -14171,6 +14178,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## invokeai-delete-mock
 - invokeai/CVE-2024-11042
+
+## iodine-mock
+- iodine/CVE-2024-22050
 
 ## ion-p-mock
 - ion-p/CVE-2002-1559
