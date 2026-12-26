@@ -2,6 +2,7 @@
 """WP-Recall public searches (CVE-2024-32709).
 
 RECALL_MODE: vuln (the OR condition of fs / group-name reaches SQL) or patched (the value is only searched).
+RECALL_ALWAYS=1: every search lists a row (no difference between the conditions).
 RECALL_README: version announced by the readme. RECALL_PAGES: "forum", "group" or "forum,group" (default both);
 "none" serves no search page.
 """
@@ -38,7 +39,7 @@ class Handler(BaseHTTPRequestHandler):
             ("group", "/group-page/", "group-name", '<div class="group-row"></div>', "rcl-groups"),
         ):
             if url.path == path and name in PAGES:
-                hit = MODE == "vuln" and "OR 1=1" in q.get(param, [""])[0]
+                hit = os.environ.get("RECALL_ALWAYS") == "1" or MODE == "vuln" and "OR 1=1" in q.get(param, [""])[0]
                 return self._send(200, f'<div class="{shell}">{row if hit else ""}</div>')
         return self._send(404, "Not found", "text/plain")
 
