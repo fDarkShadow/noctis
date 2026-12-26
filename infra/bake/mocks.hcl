@@ -5141,6 +5141,7 @@ group "default" {
     "transform-fs-2577-mock",
     "translatepress-19632-mock",
     "traq-plugin-injection-mock",
+    "trellix-esm-mock",
     "trend-iwsva-detect-mock",
     "trend-micro-imss-console-mock",
     "trend-micro-iwss-console-mock",
@@ -52520,6 +52521,15 @@ target "traq-plugin-injection-mock" {
   context    = "../docker/traq-plugin-injection-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/traq-plugin-injection-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "trellix-esm-mock" {
+  name       = "trellix-esm-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/trellix-esm-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/trellix-esm-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
