@@ -2,7 +2,7 @@
 """Sunshine web UI mock for CVE-2024-31220.
 
 SUNSHINE_MODE: vuln (no password set yet), configured (vulnerable, login set), windows (vulnerable on Windows),
-patched (400 outside node_modules), catchall (every /node_modules/ path returns passwd), other (not Sunshine).
+remote (vulnerable, pages refused with 403 to this address), patched (400 outside node_modules), catchall (every /node_modules/ path returns passwd), other (not Sunshine).
 """
 import os
 import re
@@ -32,7 +32,11 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         path = self.path
+        if path == "/images/logo-sunshine-45.png" and MODE != "other":
+            return self._send(200, "PNG", "image/png")
         if path == "/":
+            if MODE == "remote":
+                return self._send(403, "")
             if MODE == "other":
                 return self._send(401, "", headers=[("WWW-Authenticate", 'Basic realm="Router"')])
             if MODE in ("configured", "windows"):
