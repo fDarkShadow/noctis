@@ -1892,6 +1892,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## bblog-mock
 - bblog/CVE-2004-1570
 
+## bc-security-empire-mock
+- bc-security-empire/CVE-2024-6127
+
 ## beanshell-http-mock
 - beanshell/beanshell-remote-session-http
 
@@ -12002,6 +12005,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-email-subscribers/CVE-2022-3981
 - wordpress-email-subscribers/CVE-2023-5414
 - wordpress-email-subscribers/CVE-2024-4295
+- wordpress-email-subscribers/CVE-2024-6172
 - wordpress-emojination-theme/CVE-2026-62014
 - wordpress-enable-media-replace/CVE-2022-2554
 - wordpress-enable-media-replace/CVE-2023-0255
@@ -28265,6 +28269,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-filemanager-mock
 - wp-filemanager/wordpress-wp-filemanager-file-download
 
+## wp-filter-grids-mock
+- wordpress-filter-grids/CVE-2024-6164
+
 ## wp-flagem-cid-xss-mock
 - wordpress-flagem/flagem-flagit-cid-xss
 
@@ -28397,6 +28404,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-kento-post-view-counter-geo-xss-mock
 - wordpress/wp-kento-post-view-counter-geo-xss
+
+## wp-keydatas-mock
+- wordpress-keydatas/CVE-2024-6220
 
 ## wp-keyword-strategy-4537-mock
 - wp-keyword-strategy/CVE-2014-4537
@@ -28844,6 +28854,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-paypal-converter-mock
 - wordpress/paypal-currency-converter-proxy-file-read
+
+## wp-payplus-mock
+- wordpress-payplus-payment-gateway/CVE-2024-6205
 
 ## wp-peprodev-ups-mock
 - wordpress-peprodev-ups/CVE-2025-3844
