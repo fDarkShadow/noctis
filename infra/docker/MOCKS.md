@@ -3508,6 +3508,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## coppermine-4693-mock
 - coppermine/CVE-2010-4693
 
+## copymatic-wppa-mock
+- wordpress-copymatic/CVE-2024-31351
+- wordpress-wp-photo-album-plus/CVE-2024-31377
+
 ## copyscape-sqli-mock
 - copyscape/ancillary-id-sqli
 
@@ -12386,6 +12390,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-kadence-woocommerce-email-designer/CVE-2023-47186
 - wordpress-kadence-woocommerce-email-designer/CVE-2026-28005
 - wordpress-kbx-pro/CVE-2025-60232
+- wordpress-kognetiks-chatbot/CVE-2024-32700
 - wordpress-kute-boutique-theme/CVE-2026-62099
 - wordpress-kuteshop-theme/CVE-2026-62115
 - wordpress-latepoint/CVE-2024-8911
@@ -13065,6 +13070,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-db-backup/CVE-2022-0255
 - wordpress-wp-db-backup/CVE-2022-1577
 - wordpress-wp-db-backup/CVE-2026-4030
+- wordpress-wp-dummy-content-generator/CVE-2024-32599
 - wordpress-wp-duplicate-page/CVE-2022-2093
 - wordpress-wp-duplicate/CVE-2026-123751
 - wordpress-wp-e-commerce/CVE-2024-1514
