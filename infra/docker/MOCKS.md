@@ -15606,6 +15606,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## light-4j-113682-mock
 - light-4j/CVE-2026-113682
 
+## lightftp-mock
+- lightftp/CVE-2024-11144
+
 ## lighthouse-studio-mock
 - lighthouse-studio/CVE-2025-34300
 
@@ -25379,6 +25382,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## verizon-fios-router-detect-mock
 - verizon-fios/verizon-fios-router-detect
 
+## verowa-connect-mock
+- wordpress-verowa-connect/CVE-2024-11460
+
 ## versa-concerto-mock
 - versa-concerto/CVE-2025-34026
 - versa-concerto/CVE-2025-34027
@@ -28577,6 +28583,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-hash-form/CVE-2024-5084
 - wordpress-login-with-phone-number/CVE-2024-5150
 - wordpress-wpzoom-addons/CVE-2024-5147
+
+## wp-hide-mock
+- wordpress-wp-hide/CVE-2024-11585
+- wordpress-wp-hide/CVE-2024-11585-write
 
 ## wp-hide-my-wp-lite-mock
 - wordpress-hide-my-wp-lite/CVE-2026-13347

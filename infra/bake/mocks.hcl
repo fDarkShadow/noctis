@@ -2767,6 +2767,7 @@ group "default" {
     "liferay-upload-progress-xss-mock",
     "lifterlms-52717-mock",
     "light-4j-113682-mock",
+    "lightftp-mock",
     "lighthouse-studio-mock",
     "lightllm-103040-mock",
     "lightllm-embed-cache-mock",
@@ -5408,6 +5409,7 @@ group "default" {
     "veritas-backup-exec-ndmp-detect-mock",
     "verizon-fios-mock",
     "verizon-fios-router-detect-mock",
+    "verowa-connect-mock",
     "versa-concerto-mock",
     "vertrigoserv-5102-mock",
     "vertx-static-mock",
@@ -6262,6 +6264,7 @@ group "default" {
     "wp-hash-form-mock",
     "wp-helpdesk-uploads-mock",
     "wp-hfzoomphone-mock",
+    "wp-hide-mock",
     "wp-hide-my-wp-lite-mock",
     "wp-hmwp-woc-ltl-schedule-mock",
     "wp-hotel-booking-mock",
@@ -31457,6 +31460,15 @@ target "light-4j-113682-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "lightftp-mock" {
+  name       = "lightftp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lightftp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lightftp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "lighthouse-studio-mock" {
   name       = "lighthouse-studio-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -55067,6 +55079,15 @@ target "verizon-fios-router-detect-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "verowa-connect-mock" {
+  name       = "verowa-connect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/verowa-connect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/verowa-connect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "versa-concerto-mock" {
   name       = "versa-concerto-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -62740,6 +62761,15 @@ target "wp-hfzoomphone-mock" {
   context    = "../docker/wp-hfzoomphone-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-hfzoomphone-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-hide-mock" {
+  name       = "wp-hide-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-hide-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-hide-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
