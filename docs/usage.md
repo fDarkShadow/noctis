@@ -98,6 +98,7 @@ To drive the API from a pipeline, see [vulnerability scanning in CI/CD](vulnerab
 | `webhook_url` | *(optional)* URL notified when the scan completes |
 | `filters` | *(optional)* exclude by `exclude_uids`, `exclude_cve`, `exclude_categories`, `exclude_tags`. Categories are a closed list — e.g. `hardening` (TLS / headers / legacy protocols), `default-credentials` (login attempts), `exposure`; see [categories](writing-feeds.html#categories) |
 | `allow_destructive` | *(optional, default `false`)* run feeds tagged `destructive` — tests that write to or change the target (file upload, persistent injection, mail relay…). Skipped otherwise; see [destructive tests](#destructive-tests) |
+| `allow_bruteforce` | *(optional, default `false`)* run feeds tagged `bruteforce` (password guessing); see [brute force tests](#brute-force-tests) |
 | `oob` | *(optional)* `enabled`, `host`, `port` — per-scan OOB callback server |
 | `credentials` | *(optional)* `username`, `password`, `token` for authenticated feeds — see below |
 | `crawl` | *(optional)* limits of the web crawl that crawler-based feeds read — see below |
@@ -118,6 +119,20 @@ for them. Enable them only on a target you are authorized to modify:
 (for example a real login with a default account that can lock it) and still runs by default; exclude it with
 `filters.exclude_tags: ["intrusive"]`. `filters.exclude_tags: ["destructive"]` has no extra
 effect when `allow_destructive` is off.
+
+### Brute force tests
+
+A feed tagged `bruteforce` tries a list of user / password pairs (for now SSH). It can lock
+accounts and get the scanner's address banned, so it is **disabled by default**: without
+`"allow_bruteforce": true` in the request no task is created for it.
+
+```json
+{ "host": "10.0.0.1", "services": [{"port": 22, "service": "ssh"}],
+  "tests": ["vulnerabilities/"], "allow_bruteforce": true }
+```
+
+The short default-account checks (`category: default-credentials`) are not affected and
+still run by default.
 
 ### Authenticated scans
 

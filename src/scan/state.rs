@@ -124,6 +124,7 @@ mod tests {
             oob: None,
             filters: None,
             allow_destructive: false,
+            allow_bruteforce: false,
             credentials: None,
             crawl: None,
         }

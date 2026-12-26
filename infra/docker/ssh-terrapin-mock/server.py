@@ -66,12 +66,13 @@ BANNER = b"SSH-2.0-OpenSSH_9.5p1 Alpine Linux\r\n" if VULN_MODE else b"SSH-2.0-O
 
 def handle(conn: socket.socket):
     try:
-        # Send banner + KEXINIT together immediately on connect, without waiting
-        # for the client banner. This ensures noctis's single read() call receives
-        # both the banner and the KEXINIT in one burst (real OpenSSH sends KEXINIT
-        # only after receiving client banner, but for test purposes sending early
-        # lets the detector read everything in one syscall).
-        conn.sendall(BANNER + KEXINIT_PKT)
+        conn.settimeout(15)
+        conn.sendall(BANNER)
+        # Like OpenSSH: KEXINIT only after the client identification string.
+        if conn.recv(256).startswith(b"SSH-"):
+            conn.sendall(KEXINIT_PKT)
+            while conn.recv(256):
+                pass
     except OSError:
         pass
     finally:

@@ -1,0 +1,41 @@
+# SSH server without post-quantum key exchange (no CVE)
+uid: 0d2b8e64-91c7-4f0e-8f4a-7e5b2c9d1a36
+name: "SSH without post-quantum key exchange"
+description: |
+  Reads the key exchange methods the SSH server offers, without authenticating. A finding is reported when
+  none of them is a post-quantum hybrid (ML-KEM, sntrup761 or Kyber): traffic recorded today could be
+  decrypted later by a quantum computer.
+cves: []
+category: hardening
+severity: info
+confidence_base: 0.45
+tags: [ssh, cryptography, post-quantum, hardening]
+services: [ssh]
+includes: ["../../common/ssh_kexinit.yaml"]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.openssh.com/pq.html"
+
+steps:
+  - id: pq
+    action: script
+    condition: "ssh_kex.ok"
+    store_as: pq
+    code: |
+      let k = ssh_kex.kex;
+      #{ missing: stridx(k, hexstr("mlkem")) < 0 && stridx(k, hexstr("sntrup")) < 0 && stridx(k, hexstr("kyber")) < 0 }
+
+  - id: report
+    action: match
+    source: pq.missing
+    pattern: "^true$"
+    condition: "pq.missing"
+    on_match:
+      finding:
+        title: "SSH offers no post-quantum key exchange"
+        description: "No ML-KEM, sntrup761 or Kyber hybrid is among the server's key exchange methods."
+        remediation: "Upgrade to OpenSSH 9.0 or later (mlkem768x25519-sha256 from 9.9) and keep the post-quantum methods in KexAlgorithms."
+        confidence_delta: 0.45
+        qod: 80
+        evidence: "no post-quantum key exchange offered. Banner: {{ssh_kex.banner}}"

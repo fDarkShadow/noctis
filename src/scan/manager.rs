@@ -16,7 +16,7 @@ use crate::loader::cache::FeedCache;
 use crate::model::finding::Finding;
 use crate::model::test_def::{Selectable, TestDef};
 use crate::oob::OobServer;
-use crate::scan::request::{skip_destructive, ScanRequest};
+use crate::scan::request::{skip_bruteforce, skip_destructive, ScanRequest};
 
 use super::{OobConfig, ScanState, ScanStatus, ScanSummary};
 
@@ -154,6 +154,9 @@ impl ScanManager {
                     false
                 } else if skip_destructive(meta, request.allow_destructive) {
                     tracing::debug!(test = %meta.uid, "destructive, not allowed — skipped");
+                    false
+                } else if skip_bruteforce(meta, request.allow_bruteforce) {
+                    tracing::debug!(test = %meta.uid, "brute force, not allowed — skipped");
                     false
                 } else if skip_for_missing_credentials(meta, has_credentials) {
                     // Authenticated feed without credentials: no task is created.
@@ -375,6 +378,7 @@ mod tests {
             oob: None,
             filters: None,
             allow_destructive: false,
+            allow_bruteforce: false,
             credentials,
             crawl: None,
         };
@@ -414,6 +418,7 @@ mod tests {
             oob: None,
             filters: None,
             allow_destructive: false,
+            allow_bruteforce: false,
             credentials: None,
             crawl: None,
         };
@@ -506,6 +511,7 @@ mod tests {
             oob: None,
             filters: None,
             allow_destructive: false,
+            allow_bruteforce: false,
             credentials: None,
             crawl: None,
         };

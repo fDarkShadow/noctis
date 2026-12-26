@@ -1,5 +1,5 @@
 use std::io::Read;
-use std::net::{Shutdown, TcpStream};
+use std::net::{Shutdown, SocketAddr, TcpStream};
 use std::sync::mpsc;
 use std::time::{Duration, Instant};
 
@@ -180,6 +180,24 @@ pub async fn inspect(
     result
 }
 
+/// Connect and run the SSH handshake, bounded by `deadline`.
+fn open(
+    socket: &SocketAddr,
+    addr: &str,
+    timeout: Duration,
+    deadline: Instant,
+) -> Result<(ssh2::Session, Watchdog)> {
+    let tcp = TcpStream::connect_timeout(socket, timeout)
+        .map_err(|e| NoctisError::Ssh(format!("connect {addr}: {e}")))?;
+    let mut sess = ssh2::Session::new().map_err(|e| NoctisError::Ssh(format!("session: {e}")))?;
+    let watchdog = Watchdog::new(&tcp, deadline)?;
+    sess.set_tcp_stream(tcp);
+    arm(&sess, deadline)?;
+    sess.handshake()
+        .map_err(|e| NoctisError::Ssh(format!("handshake: {e}{}", legacy_hint(&sess))))?;
+    Ok((sess, watchdog))
+}
+
 /// Try each `(user, password)` credential in order; on the first that authenticates,
 /// optionally run `command` and capture its stdout+stderr. Credentials are supplied
 /// explicitly by the feed (no generated brute-force).
@@ -196,19 +214,10 @@ pub async fn exec(
     let deadline = start + timeout;
 
     let result = tokio::task::spawn_blocking(move || -> Result<SshResult> {
-        let socket = addr
+        let socket: SocketAddr = addr
             .parse()
             .map_err(|_| NoctisError::Ssh(format!("bad addr: {addr}")))?;
-        let tcp = TcpStream::connect_timeout(&socket, timeout)
-            .map_err(|e| NoctisError::Ssh(format!("connect {addr}: {e}")))?;
-
-        let mut sess =
-            ssh2::Session::new().map_err(|e| NoctisError::Ssh(format!("session: {e}")))?;
-        let _watchdog = Watchdog::new(&tcp, deadline)?;
-        sess.set_tcp_stream(tcp);
-        arm(&sess, deadline)?;
-        sess.handshake()
-            .map_err(|e| NoctisError::Ssh(format!("handshake: {e}{}", legacy_hint(&sess))))?;
+        let (mut sess, mut _watchdog) = open(&socket, &addr, timeout, deadline)?;
 
         let banner = sess.banner().map(|b| b.trim().to_string());
         let host_key_algo = sess.host_key().map(|(_, kt)| format!("{kt:?}"));
@@ -238,7 +247,12 @@ pub async fn exec(
             duration_ms: start.elapsed().as_millis() as u64,
         };
 
-        for (user, pass) in &credentials {
+        for (i, (user, pass)) in credentials.iter().enumerate() {
+            // One connection per attempt: servers hang up when the user name changes
+            // (OpenSSH) or after a few failures (MaxAuthTries).
+            if i > 0 {
+                (sess, _watchdog) = open(&socket, &addr, timeout, deadline)?;
+            }
             arm(&sess, deadline)?;
             if sess.userauth_password(user, pass).is_ok() && sess.authenticated() {
                 out.authenticated = true;
