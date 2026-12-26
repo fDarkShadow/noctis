@@ -822,6 +822,7 @@ group "default" {
     "cloudflare-trace-mock",
     "cloudpaste-mock",
     "cloudsaml-49264-mock",
+    "cloudstack-cluster-mock",
     "cms-faethon-mock",
     "cms-made-simple-mock",
     "cms-sqli-lot696-mock",
@@ -3598,6 +3599,7 @@ group "default" {
     "opencode-studio-mock",
     "opendj-jmx-mock",
     "opendocman-mock",
+    "openeclass-mock",
     "openemr-0991-mock",
     "openemr-2115-mock",
     "openemr-4453-mock",
@@ -5181,6 +5183,7 @@ group "default" {
     "tts-be-mock",
     "tugtainer-agent-mock",
     "turbogears-mock",
+    "turbomeeting-mock",
     "turboseek-tseekdir-mock",
     "turnkey-ebook-store-mock",
     "turnkeyforms-classifieds-mock",
@@ -13922,6 +13925,15 @@ target "cloudsaml-49264-mock" {
   context    = "../docker/cloudsaml-49264-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cloudsaml-49264-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cloudstack-cluster-mock" {
+  name       = "cloudstack-cluster-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cloudstack-cluster-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cloudstack-cluster-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -38750,6 +38762,15 @@ target "opendocman-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "openeclass-mock" {
+  name       = "openeclass-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/openeclass-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/openeclass-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "openemr-0991-mock" {
   name       = "openemr-0991-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -52892,6 +52913,15 @@ target "turbogears-mock" {
   context    = "../docker/turbogears-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/turbogears-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "turbomeeting-mock" {
+  name       = "turbomeeting-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/turbomeeting-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/turbomeeting-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
