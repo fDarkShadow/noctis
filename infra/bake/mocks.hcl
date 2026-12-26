@@ -1655,6 +1655,7 @@ group "default" {
     "floci-mock",
     "flowise-8943-mock",
     "flowise-lot638-mock",
+    "flowmon-mock",
     "fluent-async-ssrf-mock",
     "flussonic-traversal-lfi-mock",
     "flynax-flr-mock",
@@ -5257,6 +5258,7 @@ group "default" {
     "user-registration-67956-mock",
     "userpro-mock",
     "usvn-4719-mock",
+    "uvdesk-mock",
     "uxper-leyka-maya-youtube-mock",
     "uz801-mock",
     "v-webmail-mock",
@@ -21357,6 +21359,15 @@ target "flowise-lot638-mock" {
   context    = "../docker/flowise-lot638-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/flowise-lot638-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "flowmon-mock" {
+  name       = "flowmon-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/flowmon-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/flowmon-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -53555,6 +53566,15 @@ target "usvn-4719-mock" {
   context    = "../docker/usvn-4719-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/usvn-4719-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "uvdesk-mock" {
+  name       = "uvdesk-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/uvdesk-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/uvdesk-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
