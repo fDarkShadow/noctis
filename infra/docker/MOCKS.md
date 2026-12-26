@@ -3089,6 +3089,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cloudsaml-49264-mock
 - wordpress-cloud-saml-sso/CVE-2025-49264
 
+## cloudstack-39864-mock
+- cloudstack/CVE-2024-39864
+
 ## cms-faethon-mock
 - cms-faethon/CVE-2009-5094
 
@@ -6571,6 +6574,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## glfusion-mock
 - glfusion/CVE-2009-4796
+
+## glinet-39227-mock
+- gl-inet/CVE-2024-39227
 
 ## glpi-139990-mock
 - glpi/CVE-2026-139990
@@ -21102,6 +21108,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ppim-mock
 - ppim/CVE-2008-4425
 
+## ppom-3962-mock
+- ppom/CVE-2024-3962
+
 ## ppom-mock
 - ppom/CVE-2025-11391
 - ppom/CVE-2026-104801
@@ -24181,6 +24190,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## timetics-wp-mock
 - wordpress-timetics/CVE-2025-64268
+
+## timetrax-mock
+- timetrax/CVE-2024-39250
 
 ## timthumb-mock
 - wordpress/CVE-2014-4663
