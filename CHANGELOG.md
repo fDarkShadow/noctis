@@ -1,6 +1,27 @@
 # Changelog
 
 All notable changes to noctis are documented here.
+
+## [1.2.0] — 2026-12-26
+
+### Features
+
+- **feeds:** EternalBlue, MS08-067 and Zerologon tests (#17256)
+- **ssh:** Weak-algorithm and post-quantum key exchange checks, opt-in brute force (#17263)
+- **feeds:** Active tests for 11 configuration-dependent Apache httpd CVEs (#17275)
+- **feeds:** Tests for RSA Authentication Manager, imperia CMS and authentik (CVE-2026-103052, -110355, -160086) (#17281)
+
+### Bug fixes
+
+- **ssh:** Every default credential pair is now tried, not only the first user (#17263)
+- **ssh:** Fix Terrapin false negatives; ETM MACs are now reported only when a CBC cipher is offered too (#17263)
+
+### Performance
+
+- **engine:** Share the Rhai engine and the test definitions (#17250)
+- **scan:** Load only the tests a scan runs, from a shared feed index (#17255)
+- **engine:** Read a port's greeting once for listen-only tests and reuse HTTP connections (#17257)
+
 ## [1.1.0] — 2026-12-25
 
 ### Bug fixes
