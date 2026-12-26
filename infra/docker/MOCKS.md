@@ -1891,6 +1891,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## batflat-mock
 - batflat/CVE-2026-111559
 
+## bazarr-swagger-mock
+- bazarr/CVE-2024-40348
+
 ## bblog-mock
 - bblog/CVE-2004-1570
 
@@ -11889,6 +11892,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-broken-link-checker/CVE-2022-2438
 - wordpress-broken-link-checker/CVE-2022-3922
 - wordpress-broken-link-checker/CVE-2024-8981
+- wordpress-buddyforms/CVE-2024-1170
 - wordpress-burst-statistics/CVE-2023-5761
 - wordpress-calculated-fields-form/CVE-2020-7228
 - wordpress-calendar/CVE-2018-18872
@@ -11916,6 +11920,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-code-snippets/CVE-2022-25617
 - wordpress-colibri-page-builder/CVE-2023-2188
 - wordpress-colibri-page-builder/CVE-2023-50833
+- wordpress-coming-soon/CVE-2024-1072
 - wordpress-companion-auto-update/CVE-2018-20972
 - wordpress-companion-auto-update/CVE-2018-20973
 - wordpress-complianz-gdpr/CVE-2022-0193
@@ -22173,6 +22178,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## roxy-wi-mock
 - roxy-wi/CVE-2026-33432
 - roxy-wi/CVE-2026-45567
+
+## royal-upload-mock
+- wordpress-royal-elementor-addons/CVE-2024-1567
 
 ## rpcbind-dump-detect-mock
 - general/rpcbind-dump-detect
