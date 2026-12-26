@@ -5837,6 +5837,8 @@ group "default" {
     "wordpress-braintree-12903-mock",
     "wordpress-broken-link-checker-18937-mock",
     "wordpress-bsecure-52830-mock",
+    "wordpress-buddyforms-1169-mock",
+    "wordpress-buddyforms-32830-mock",
     "wordpress-buddystream-sharebox-content-xss-mock",
     "wordpress-caf-rsssl-social-mock",
     "wordpress-canto-mock",
@@ -5945,6 +5947,7 @@ group "default" {
     "wordpress-jsmultihotel-mock",
     "wordpress-kali-forms-mock",
     "wordpress-karzo-greenify-leblix-mock",
+    "wordpress-kivicare-11728-mock",
     "wordpress-kuantokusta-mock",
     "wordpress-leadsnap-mock",
     "wordpress-learnpress-mock",
@@ -58921,6 +58924,24 @@ target "wordpress-bsecure-52830-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-buddyforms-1169-mock" {
+  name       = "wordpress-buddyforms-1169-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-buddyforms-1169-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-buddyforms-1169-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-buddyforms-32830-mock" {
+  name       = "wordpress-buddyforms-32830-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-buddyforms-32830-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-buddyforms-32830-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-buddystream-sharebox-content-xss-mock" {
   name       = "wordpress-buddystream-sharebox-content-xss-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -59890,6 +59911,15 @@ target "wordpress-karzo-greenify-leblix-mock" {
   context    = "../docker/wordpress-karzo-greenify-leblix-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-karzo-greenify-leblix-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-kivicare-11728-mock" {
+  name       = "wordpress-kivicare-11728-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-kivicare-11728-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-kivicare-11728-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
