@@ -18813,6 +18813,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## nginxwebui-mock
 - nginxwebui/CVE-2023-54419
 
+## ngrinder-mock
+- ngrinder/CVE-2024-28213
+
 ## ni-grpc-device-mock
 - ni-grpc-device/CVE-2026-9142
 
@@ -24330,6 +24333,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## totaljs-mock
 - totaljs/CVE-2019-8903
 
+## totemomail-mock
+- totemomail/CVE-2024-28064
+
 ## totolink-n300rt-mock
 - totolink-n300rt/CVE-2025-34319
 
@@ -27071,6 +27077,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-my-auctions-12850-mock
 - wordpress-my-auctions-allegro/CVE-2025-12850
+
+## wordpress-network-summary-mock
+- wordpress-network-summary/CVE-2024-2804
 
 ## wordpress-newsletter-subscription-xss-mock
 - wordpress/wordpress-newsletter-subscription-xss
