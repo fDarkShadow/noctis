@@ -3658,7 +3658,7 @@
   "grandstream/CVE-2013-3542.yaml": "26ce930f15c6213e3a54675f1492aadab291d3c135d655219f08a523ac690237",
   "graphite/CVE-2013-5093.yaml": "be6f05c9facb0015f037e541d40573f90ec8a700f92b8ff202c7090897b5477b",
   "wordpress-eyewear-prescription-form/CVE-2024-54239.yaml": "f25bf3ddd4b91b0932376fb6782563f58dd0b5a49241df65802ad2b35020edc5",
-  "wordpress-firebase-otp-authentication/CVE-2024-54294.yaml": "db0a6db52c237b79277f523393b333b59ba38f8cfd5987a15c991f669bce9acc",
+  "wordpress-firebase-otp-authentication/CVE-2024-54294.yaml": "7b742f338b9bfbb25131e5714ddbfcdb9af1e2e90fe106b267847d1f3cf6c4f8",
   "wordpress-instawp-connect/CVE-2024-37228.yaml": "f73e8e983c7269ef73670e5ae30daab93fecaa4f6bdc05cb45aa456515dded45",
   "wordpress-mail-picker/CVE-2024-54273.yaml": "732a2143ba1e7cbbceea11f62d09b18024a3f199eead9ae1dece6457470655b0",
   "wordpress-searchpro/CVE-2024-43160.yaml": "7d443931110893ab490cd48559aeb64b86ba7a5400e45328765972eacf36ed14",
