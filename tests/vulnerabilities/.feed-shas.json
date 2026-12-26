@@ -8658,6 +8658,7 @@
   "panasonic-ip-camera/panasonic-ip-camera-default-credentials.yaml": "863b37eba575ca5434ab3b90cd02a8f3fdb95b97fe36bb31fb2d91509d1671ef",
   "pandora-fms/CVE-2010-4278.yaml": "5af3a47856e578d5be27dce0e784bfd4e3c0e8bb05d41a9fe3b12c9af871e9d9",
   "pandora-fms/CVE-2014-125115.yaml": "5a5afc72b53d8aa25aec8dea46615c02c41fe89bfe76b96180ef75109bcffd6e",
+  "wordpress-html5-video-player/CVE-2024-5522.yaml": "2ce87b370317b2ec3dfd5f2455b322b2cf1288d44692ae9c478f07b3011b7c9c",
   "pandora-fms/CVE-2024-35307.yaml": "d595a2ac8c9fa0b84855ac81fd2b6c8b27dcbfc42e230451dcbb3f557242aa51",
   "pandora-fms/pandora-fms-estado-agente-search-xss.yaml": "be3d7b5f0e823af1cff877f8c15d54708e31e1b3f26e356f84482f424ed7b8df",
   "pandora-itsm/CVE-2026-107109.yaml": "55dbf648b4353e08d5945798650b7186b38ddf1e9695de1aaf1259b3a8aa3291",
