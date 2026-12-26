@@ -6,14 +6,14 @@ FTP_MODE  vuln     ABOR with no transfer closes the passive listener (up to 2.3)
           other    the vuln behaviour behind another product's greeting
           firewall vuln greeting, but no passive port ever accepts
 
-Passive ports are fixed (41144 then 41145) so the inventory can publish them.
+The passive port is fixed (41144) so the inventory can publish it.
 """
 import os
 import socket
 import threading
 
 MODE = os.environ.get("FTP_MODE", "patched")
-PASSIVE = (41144, 41145)
+PASSIVE = 41144
 BANNER = "220 Other FTP server ready" if MODE == "other" else "220 LightFTP server ready"
 
 
@@ -29,7 +29,6 @@ def handle(conn):
     conn.settimeout(20)
     f = conn.makefile("rb")
     data = None
-    count = 0
 
     def send(line):
         conn.sendall((line + "\r\n").encode())
@@ -49,8 +48,7 @@ def handle(conn):
                 if data:
                     data.close()
                     data = None
-                port = PASSIVE[count % len(PASSIVE)]
-                count += 1
+                port = PASSIVE
                 if MODE != "firewall":
                     data = listen(port)
                 send("227 Entering Passive Mode (127,0,0,1,%d,%d)." % (port // 256, port % 256))
