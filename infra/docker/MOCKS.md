@@ -6643,6 +6643,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## goanywhere-mock
 - goanywhere/CVE-2024-0204
 
+## gocast-mock
+- gocast/CVE-2024-28892
+- gocast/CVE-2024-29224
+
 ## gofound-mock
 - gofound/CVE-2026-120444
 
@@ -18859,6 +18863,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## nginxwebui-mock
 - nginxwebui/CVE-2023-54419
 
+## ngrinder-mock
+- ngrinder/CVE-2024-28213
+
 ## ni-grpc-device-mock
 - ni-grpc-device/CVE-2026-9142
 
@@ -24382,6 +24389,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## totaljs-mock
 - totaljs/CVE-2019-8903
 
+## totemomail-mock
+- totemomail/CVE-2024-28064
+
 ## totolink-n300rt-mock
 - totolink-n300rt/CVE-2025-34319
 
@@ -27140,6 +27150,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-mailgun-mock
 - wordpress-mailgun/CVE-2026-78003
 
+## wordpress-masterstudy-lms-mock
+- wordpress-masterstudy-lms/CVE-2024-2409
+- wordpress-masterstudy-lms/CVE-2024-2411
+- wordpress-masterstudy-lms/CVE-2024-3136
+
 ## wordpress-material-dashboard-6079-mock
 - wordpress-material-dashboard/CVE-2026-6079
 
@@ -27158,6 +27173,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-my-auctions-12850-mock
 - wordpress-my-auctions-allegro/CVE-2025-12850
+
+## wordpress-network-summary-mock
+- wordpress-network-summary/CVE-2024-2804
 
 ## wordpress-newsletter-subscription-xss-mock
 - wordpress/wordpress-newsletter-subscription-xss
@@ -28005,6 +28023,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-ecommerce-cart-messages-xss-mock
 - wordpress-wp-e-commerce/wp-e-commerce-cart-messages-xss
 
+## wp-email-subscribers-2876-mock
+- wordpress-email-subscribers/CVE-2024-2876
+
 ## wp-email-subscribers-mock
 - wordpress-email-subscribers/wordpress-email-subscribers-export
 
@@ -28173,6 +28194,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-keyword-strategy-4537-mock
 - wp-keyword-strategy/CVE-2014-4537
+
+## wp-layerslider-2879-mock
+- wordpress-layerslider/CVE-2024-2879
 
 ## wp-levelfourstorefront-mock
 - wordpress/levelfourstorefront-id-sqli
