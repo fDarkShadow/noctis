@@ -4891,6 +4891,7 @@ group "default" {
     "survey-and-poll-mock",
     "surya-mock",
     "suse-sdbsearch-mock",
+    "sv100-companion-mock",
     "sveltekit-114063-mock",
     "svn-entries-mock",
     "swdesk-signin-mock",
@@ -50288,6 +50289,15 @@ target "suse-sdbsearch-mock" {
   context    = "../docker/suse-sdbsearch-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/suse-sdbsearch-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sv100-companion-mock" {
+  name       = "sv100-companion-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sv100-companion-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sv100-companion-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
