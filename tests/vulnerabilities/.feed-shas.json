@@ -4279,7 +4279,7 @@
   "jeewms/CVE-2021-48015.yaml": "ffbec7eb341883411e1652827454619bbd0a46199bfe3e2114de22de18dd6c8b",
   "jehc-bpm/CVE-2025-45854.yaml": "8fea370a3360aa195243519ceeee242e9a5c880650d2d18a9161277b6d72421e",
   "interinfo-dreammaker/CVE-2024-11978.yaml": "86598d25a86b2177bd996443fb3b4db9d939907ff2a12fd311cf839822b78c8d",
-  "wordpress-beautiful-taxonomy-filters/CVE-2024-12270.yaml": "c07894acc26ab1b288163aab43367911c842935d359c1acf69b73ba2e7f7d2c7",
+  "wordpress-beautiful-taxonomy-filters/CVE-2024-12270.yaml": "68ce7b7be705d44ae18e5d218a6464bb84687615230e2f5d79ba9f2dbb843086",
   "wordpress-cloak-affiliate-links/CVE-2024-1308.yaml": "c3313c7980eabc14af6d8d67f778a49c706b2d8889b769e8d6779a9dd6108526",
   "wordpress-collapsing-categories/CVE-2024-12025.yaml": "398df9aae90e6e63813a3e5225d05898d819f26bfaecdb86526472d4657b81c6",
   "wordpress-wp-data-access/CVE-2024-12428.yaml": "a6ab68f4266434963771f39b7da8328c786ef87a8d953703cf2506306455c432",
