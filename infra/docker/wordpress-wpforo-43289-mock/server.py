@@ -56,8 +56,9 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(400, "0")
         if form.get("_wpfnonce", [""])[0] != NONCE:
             return self._send(403, "-1")
-        if not (self.headers.get("Referer") or "").startswith(("http://", "https://")):
-            return self._send(200, "Error 2252 | Please contact the forum administrator.")
+        host = self.headers.get("Host") or ""
+        if not (self.headers.get("Referer") or "").startswith((f"http://{host}{PREFIX}/", f"https://{host}{PREFIX}/")):
+            return self._send(200, "Error 2253 | Please contact the forum administrator.")
         if topic not in ("", "0") and MODE != "patched":
             return self._send(200, '{"success":true,"data":{"html":""}}', "application/json")
         self._send(200, '{"success":false}', "application/json")
