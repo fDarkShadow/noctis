@@ -23058,6 +23058,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - general/shttp-detect
 
 ## sick-lector-mock
+- sick-inspector/CVE-2024-10774
 - sick-inspector/CVE-2026-11841
 - sick-lector/CVE-2026-2330
 - sick-lector/CVE-2026-2331
@@ -24651,6 +24652,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## tianqing-mock
 - qianxin-tianqing/CVE-2024-13984
+
+## tickera-fox-grid-timetics-mock
+- wordpress-currency-switcher/CVE-2024-10640
+- wordpress-grid-plus/CVE-2024-10910
+- wordpress-tickera/CVE-2024-10263
+- wordpress-timetics/CVE-2024-1094
 
 ## tickets-cad-guest-tables-mock
 - tickets-cad/tickets-cad-guest-tables-disclosure

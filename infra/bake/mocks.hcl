@@ -5171,6 +5171,7 @@ group "default" {
     "ti-wishlist-sqli-mock",
     "tiandy-ipcam-mock",
     "tianqing-mock",
+    "tickera-fox-grid-timetics-mock",
     "tickets-cad-guest-tables-mock",
     "tickets-cad-sqli-mock",
     "tiger-dms-mock",
@@ -52988,6 +52989,15 @@ target "tianqing-mock" {
   context    = "../docker/tianqing-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/tianqing-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "tickera-fox-grid-timetics-mock" {
+  name       = "tickera-fox-grid-timetics-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tickera-fox-grid-timetics-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tickera-fox-grid-timetics-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
