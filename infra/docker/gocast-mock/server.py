@@ -42,7 +42,9 @@ class Handler(BaseHTTPRequestHandler):
                 return self._send(400, "Invalid request, need app name specified\n", "text/plain")
             return self._send(200, "")
         if url.path == "/register":
-            nat = query.get("nat", [""])[0] or query.get("monitor", [""])[0]
+            monitor = query.get("monitor", [""])[0]
+            # GoCast takes an exec monitor only as exactly "exec:<command>"
+            nat = query.get("nat", [""])[0] or (monitor[5:] if monitor.startswith("exec:") and monitor.count(":") == 1 else "")
             if MODE == "sanitised":
                 return self._send(400, "Invalid request: bad protocol\n", "text/plain")
             hit = re.search(r'/dev/tcp/([^/]+)/(\d+);printf "GET (/[0-9a-f-]+) ', nat)
