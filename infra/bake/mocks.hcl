@@ -213,6 +213,7 @@ group "default" {
     "anycomment-lfi-mock",
     "anyquery-mock",
     "anyshare-mock",
+    "anythingllm-dataimport-mock",
     "anythingllm-setup-mock",
     "aomei-cyber-backup-mock",
     "ap-page-builder-mock",
@@ -361,6 +362,7 @@ group "default" {
     "audiocodes-fax-mock",
     "audiocodes-ovoc-mock",
     "audistat-mock",
+    "aurora-mock",
     "autel-maxicharger-mock",
     "authenex-asas-mock",
     "authentik-forward-auth-mock",
@@ -2709,6 +2711,7 @@ group "default" {
     "larecipe-mock",
     "lasernet-cms-sqli-mock",
     "last-viewed-posts-mock",
+    "latepoint-2472-mock",
     "latepoint-sqli-mock",
     "latest-registered-users-mock",
     "laundry-system-mock",
@@ -8545,6 +8548,15 @@ target "anyshare-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "anythingllm-dataimport-mock" {
+  name       = "anythingllm-dataimport-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/anythingllm-dataimport-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/anythingllm-dataimport-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "anythingllm-setup-mock" {
   name       = "anythingllm-setup-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -9862,6 +9874,15 @@ target "audistat-mock" {
   context    = "../docker/audistat-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/audistat-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "aurora-mock" {
+  name       = "aurora-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/aurora-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/aurora-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -30870,6 +30891,15 @@ target "last-viewed-posts-mock" {
   context    = "../docker/last-viewed-posts-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/last-viewed-posts-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "latepoint-2472-mock" {
+  name       = "latepoint-2472-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/latepoint-2472-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/latepoint-2472-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

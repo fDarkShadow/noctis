@@ -694,6 +694,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## anyshare-mock
 - anyshare/CVE-2024-58403
 
+## anythingllm-dataimport-mock
+- anythingllm/CVE-2024-3279
+
 ## anythingllm-setup-mock
 - anythingllm/CVE-2024-6842
 
@@ -1198,6 +1201,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## audistat-mock
 - audistat/CVE-2010-1050
 - audistat/CVE-2010-1052
+
+## aurora-mock
+- apache-aurora/CVE-2024-27905
 
 ## autel-maxicharger-mock
 - autel-maxicharger/CVE-2026-8984
@@ -15357,6 +15363,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## last-viewed-posts-mock
 - wordpress-last-viewed-posts/CVE-2024-3070
 
+## latepoint-2472-mock
+- wordpress-latepoint/CVE-2024-2472
+
 ## latepoint-sqli-mock
 - wordpress-latepoint/CVE-2026-96662
 
@@ -22998,6 +23007,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - asterisk/CVE-2022-26651
 - audiocodes/CVE-2025-32106
 - kamailio/CVE-2026-159624
+- mitel-sip-phone/CVE-2024-31967
 - mitel-sip-phone/CVE-2025-47187
 
 ## sit-2235-mock
