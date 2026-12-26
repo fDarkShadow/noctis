@@ -806,6 +806,7 @@ group "default" {
     "clanlite-mock",
     "clansphere-100010-mock",
     "claroline-mock",
+    "cleantalk-emptykey-mock",
     "clearbudget-mock",
     "clearpass-snmp-mock",
     "clearsite-mock",
@@ -2958,6 +2959,7 @@ group "default" {
     "mailster-giftpro-omgfpro-uacf7pro-mock",
     "mailu-dkim-mock",
     "mailu-token-api-mock",
+    "mainwp-child-register-mock",
     "majordomo-mock",
     "majordomo2-mock",
     "mako-detect-mock",
@@ -13906,6 +13908,15 @@ target "claroline-mock" {
   context    = "../docker/claroline-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/claroline-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cleantalk-emptykey-mock" {
+  name       = "cleantalk-emptykey-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cleantalk-emptykey-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cleantalk-emptykey-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -33158,6 +33169,15 @@ target "mailu-token-api-mock" {
   context    = "../docker/mailu-token-api-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mailu-token-api-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mainwp-child-register-mock" {
+  name       = "mainwp-child-register-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mainwp-child-register-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mainwp-child-register-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
