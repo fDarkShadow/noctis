@@ -1401,6 +1401,7 @@ group "default" {
     "eclime-mock",
     "eclipse-help-4647-mock",
     "eclipse-help-7271-mock",
+    "eclipse-rse-mock",
     "ecoder-edit-mode-xss-mock",
     "edgecore-es3526xa-detect-mock",
     "edgecore-es3526xa-mock",
@@ -6253,6 +6254,7 @@ group "default" {
     "wp-sendpress-2026-mock",
     "wp-seotheme-mock",
     "wp-shop-styling-mock",
+    "wp-shop-widgets-mock",
     "wp-sicaptcha-5190-mock",
     "wp-signup-signin-mock",
     "wp-simple-ads-manager-mock",
@@ -19081,6 +19083,15 @@ target "eclipse-help-7271-mock" {
   context    = "../docker/eclipse-help-7271-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/eclipse-help-7271-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "eclipse-rse-mock" {
+  name       = "eclipse-rse-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/eclipse-rse-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/eclipse-rse-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -62502,6 +62513,15 @@ target "wp-shop-styling-mock" {
   context    = "../docker/wp-shop-styling-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-shop-styling-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-shop-widgets-mock" {
+  name       = "wp-shop-widgets-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-shop-widgets-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-shop-widgets-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
