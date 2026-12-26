@@ -2,7 +2,8 @@
 """CasGate mock for CVE-2024-36108.
 
 MOCK_MODE: vuln (anonymous/anonymous opens the list), patched (refused both times), open (the list is public without
-the parameter, so nothing is proven), reflect (any request answers status ok).
+the parameter, so nothing is proven), reflect (any request answers status ok), array (vulnerable old Casdoor: the
+list comes back as a bare JSON array).
 """
 import os
 import json
@@ -40,6 +41,8 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(404, "Not found")
         if MODE == "vuln" and query == "id=anonymous/anonymous":
             return self._send(200, ok, "application/json")
+        if MODE == "array" and query == "id=anonymous/anonymous":
+            return self._send(200, "[]", "application/json")
         self._send(403, denied, "application/json")
 
 
