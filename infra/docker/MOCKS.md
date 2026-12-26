@@ -12203,6 +12203,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-kbx-pro/CVE-2025-60232
 - wordpress-kute-boutique-theme/CVE-2026-62099
 - wordpress-kuteshop-theme/CVE-2026-62115
+- wordpress-latepoint/CVE-2024-8911
+- wordpress-latepoint/CVE-2024-8943
 - wordpress-latepoint/CVE-2025-7038
 - wordpress-latepoint/CVE-2026-92966
 - wordpress-leadin/CVE-2022-1239
@@ -12777,6 +12779,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wcfm-membership/CVE-2026-120526
 - wordpress-wcfm-rest-api/CVE-2026-39794
 - wordpress-web-stories/CVE-2023-1979
+- wordpress-webo-facto/CVE-2024-8853
 - wordpress-webp-converter-for-media/CVE-2021-25074
 - wordpress-webp-express/CVE-2019-15330
 - wordpress-webp-express/CVE-2019-15837
@@ -12975,6 +12978,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-super-cache/CVE-2021-24209
 - wordpress-wp-super-cache/CVE-2021-24312
 - wordpress-wp-super-cache/CVE-2021-24329
+- wordpress-wp-time-capsule/CVE-2024-8856
 - wordpress-wp-travel-engine/CVE-2026-49770
 - wordpress-wp-ultimate-recipe/CVE-2019-15836
 - wordpress-wp-user-avatar/CVE-2021-24450
