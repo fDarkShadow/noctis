@@ -4018,6 +4018,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cyberpanel-mock
 - cyberpanel/CVE-2024-51567
 
+## cyberpower-powerpanel-32736-mock
+- cyberpower-powerpanel/CVE-2024-32736
+
 ## cyberstrong-eshop-mock
 - cyberstrong-eshop/CVE-2003-0509
 
@@ -14190,6 +14193,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## istrobe-help-mock
 - compuware-istrobe/CVE-2024-58298
 
+## italtel-embrace-mock
+- italtel-embrace/CVE-2024-31841
+
 ## itop-exec-mock
 - itop/CVE-2026-34741
 
@@ -18853,6 +18859,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## netgear-prosafe-mock
 - netgear-prosafe/CVE-2013-4775
 
+## netgear-r6850-mock
+- netgear-routers/CVE-2024-30569
+- netgear-routers/CVE-2024-30571
+
 ## netgear-readynas-mock
 - netgear-readynas/netgear-readynas-cmd-injection
 
@@ -23129,6 +23139,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - asterisk/CVE-2022-26651
 - audiocodes/CVE-2025-32106
 - kamailio/CVE-2026-159624
+- mitel-sip-phone/CVE-2024-31964
 - mitel-sip-phone/CVE-2025-47187
 
 ## sit-2235-mock
