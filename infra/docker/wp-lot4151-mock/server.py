@@ -3,6 +3,7 @@
 
 LOT_PRODUCT: at | sd | aim | sslw | edd
 LOT_MODE:    vuln | patched | other (no such plugin) | echo (catch-all that answers every request the same way)
+             | blocked (vulnerable, but the firewall refuses the probe)
 """
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -46,10 +47,10 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(500 if PRODUCT == "at" else 200, DIE if PRODUCT == "at" else EXPORT)
         if MODE == "other":
             return self._send(404, "Not found")
-        if PRODUCT == "sd" and url.path == "/" and "Download_Current_Settings" in parse_qs(url.query) and MODE == "vuln":
+        if PRODUCT == "sd" and url.path == "/" and "Download_Current_Settings" in parse_qs(url.query) and MODE in ("vuln", "blocked"):
             return self._send(200, EXPORT, "application/octet-stream")
         if url.path == "/wp-content/plugins/%s/%s" % (SLUG, README):
-            return self._send(200, "=== %s ===\nStable tag: %s\n" % (TITLE, OLD if MODE == "vuln" else NEW), "text/plain")
+            return self._send(200, "=== %s ===\nStable tag: %s\n" % (TITLE, OLD if MODE in ("vuln", "blocked") else NEW), "text/plain")
         if url.path == "/":
             return self._send(200, "<html><body>mock site</body></html>")
         self._send(404, "Not found")
@@ -58,6 +59,20 @@ class Handler(BaseHTTPRequestHandler):
         body = self.rfile.read(int(self.headers.get("Content-Length") or 0)).decode("latin-1")
         if MODE == "echo":
             return self.do_GET()
+        if MODE == "blocked":
+            return self._send(403, "Forbidden")
+        if PRODUCT == "aim" and self.path == "/wp-admin/admin-ajax.php":
+            form = parse_qs(body, keep_blank_values=True)
+            action = form.get("action", [""])[0]
+            if MODE != "vuln":
+                return self._send(400, "0")
+            if action == "save_generate_text":
+                return self._send(200, '{"success":false,"data":"Error while generating text"}', "application/json")
+            if action == "save_plugin_settings" and form.get("settings", [""])[0].startswith("alloptions="):
+                return self._send(200, "alloptions is a protected WP option and may not be modified")
+            if action == "save_plugin_settings":
+                return self._send(200, '{"success":true,"data":"Settings saved successfully"}', "application/json")
+            return self._send(400, "0")
         field = {"at": "agency_toolkit_import", "sd": "Upload_Settings"}.get(PRODUCT)
         if MODE == "vuln" and field and ('name="%s"' % field) in body and "alloptions" in body:
             return self._send(500, DIE)
