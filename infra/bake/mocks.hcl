@@ -5077,6 +5077,7 @@ group "default" {
     "tabbycat-mock",
     "taifajobs-mock",
     "taiko-ag1000-mock",
+    "talkback-recently-mock",
     "talkd-detect-mock",
     "tandberg-telnet-mock",
     "tangocms-mock",
@@ -52184,6 +52185,15 @@ target "taiko-ag1000-mock" {
   context    = "../docker/taiko-ag1000-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/taiko-ag1000-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "talkback-recently-mock" {
+  name       = "talkback-recently-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/talkback-recently-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/talkback-recently-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
