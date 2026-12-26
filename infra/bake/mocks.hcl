@@ -1663,6 +1663,7 @@ group "default" {
     "fitnesse-mock",
     "five-lfi-themes-2025-mock",
     "fiyo-cms-4032-mock",
+    "fk-9186-mock",
     "flagforge-59932-mock",
     "flagforge-mock",
     "flashcard-mock",
@@ -2833,6 +2834,7 @@ group "default" {
     "logstash-detect-mock",
     "lokomedia-downlot-mock",
     "lollms-10595-mock",
+    "lollms-xtts-mock",
     "longjing-bems-mock",
     "lot105-2026-mock",
     "lot129-2026-mock",
@@ -21537,6 +21539,15 @@ target "fiyo-cms-4032-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "fk-9186-mock" {
+  name       = "fk-9186-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/fk-9186-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/fk-9186-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "flagforge-59932-mock" {
   name       = "flagforge-59932-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -31993,6 +32004,15 @@ target "lollms-10595-mock" {
   context    = "../docker/lollms-10595-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/lollms-10595-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "lollms-xtts-mock" {
+  name       = "lollms-xtts-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lollms-xtts-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lollms-xtts-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

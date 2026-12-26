@@ -2617,6 +2617,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - general/CVE-1999-0639
 
 ## charx-mock
+- phoenix-charx/CVE-2024-6788
 - phoenix-charx/CVE-2025-25270
 - phoenix-charx/CVE-2026-44098
 
@@ -5977,6 +5978,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## fiyo-cms-4032-mock
 - fiyo-cms/CVE-2014-4032
+
+## fk-9186-mock
+- wordpress-wp-marketing-automations/CVE-2024-9186
 
 ## flagforge-59932-mock
 - flagforge/CVE-2025-59932
@@ -15774,6 +15778,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## lollms-10595-mock
 - lollms/CVE-2026-10595
+
+## lollms-xtts-mock
+- lollms/CVE-2024-6085
 
 ## longjing-bems-mock
 - longjing-bems/CVE-2021-4463
