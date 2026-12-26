@@ -1684,6 +1684,7 @@ group "default" {
     "fnwc-saferpay-mock",
     "fog-getfiles-mock",
     "fog-server-sqli-mock",
+    "folio-mock",
     "fonality-trixbox-mock",
     "foosun-dotnetcms-mock",
     "forgerock-openam-mock",
@@ -3048,6 +3049,7 @@ group "default" {
     "mediawiki-9276-mock",
     "mediawiki-9477-mock",
     "mediawiki-version-mock",
+    "megabip-mock",
     "megacms-mock",
     "megafilemanager-cimages-traversal-mock",
     "megaparse-mock",
@@ -5127,6 +5129,7 @@ group "default" {
     "tinywebgallery-release-mock",
     "tippingpoint-sms-detect-mock",
     "titan-ftp-detect-mock",
+    "titannit-mock",
     "tls-client-cert-required-mock",
     "tls-crime-mock",
     "tls-dh-weak-group-mock",
@@ -21705,6 +21708,15 @@ target "fog-server-sqli-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "folio-mock" {
+  name       = "folio-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/folio-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/folio-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "fonality-trixbox-mock" {
   name       = "fonality-trixbox-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -33905,6 +33917,15 @@ target "mediawiki-version-mock" {
   context    = "../docker/mediawiki-version-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mediawiki-version-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "megabip-mock" {
+  name       = "megabip-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/megabip-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/megabip-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -52472,6 +52493,15 @@ target "titan-ftp-detect-mock" {
   context    = "../docker/titan-ftp-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/titan-ftp-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "titannit-mock" {
+  name       = "titannit-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/titannit-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/titannit-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

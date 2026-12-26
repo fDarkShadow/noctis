@@ -6042,6 +6042,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## fog-server-sqli-mock
 - fog-server/fog-server-updates-sqli
 
+## folio-mock
+- folio/CVE-2024-23687
+
 ## fonality-trixbox-mock
 - fonality-trixbox/CVE-2014-5110
 - fonality-trixbox/CVE-2014-5112
@@ -16586,6 +16589,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - mediawiki/CVE-2014-9479
 - mediawiki/CVE-2014-9480
 
+## megabip-mock
+- megabip/CVE-2024-6527
+
 ## megacms-mock
 - megacms/CVE-2026-3325
 
@@ -24418,6 +24424,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## titan-ftp-detect-mock
 - titan-ftp/titan-ftp-detect
+
+## titannit-mock
+- titannit/CVE-2024-9166
 
 ## tls-client-cert-required-mock
 - general/tls-client-cert-required
