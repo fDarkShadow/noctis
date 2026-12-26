@@ -648,6 +648,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## andromeda-xss-mock
 - andromeda-mp3-server/andromeda-mp3-server-xss
 
+## angular-base64-upload-mock
+- angular-base64-upload/CVE-2024-42640
+- angular-base64-upload/CVE-2024-42640-exposed
+
 ## anima-gallery-mock
 - anima-gallery/CVE-2015-4415
 
@@ -995,6 +999,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - aruba-aos-s/CVE-2026-76743
 - arubaos-cx/CVE-2026-73749
 - arubaos-cx/CVE-2026-73778
+- arubaos/CVE-2024-42507
+- arubaos/CVE-2024-42509
 - arubaos/CVE-2026-79844
 - arubaos/CVE-2026-79846
 - arubaos/CVE-2026-79848
@@ -11901,6 +11907,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-email-subscribers/CVE-2022-0439
 - wordpress-email-subscribers/CVE-2022-3981
 - wordpress-email-subscribers/CVE-2023-5414
+- wordpress-email-subscribers/CVE-2024-4295
 - wordpress-emojination-theme/CVE-2026-62014
 - wordpress-enable-media-replace/CVE-2022-2554
 - wordpress-enable-media-replace/CVE-2023-0255
@@ -27726,6 +27733,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-xili-language-lang-xss-mock
 - wordpress-xili-language/wordpress-xili-language-lang-xss
+
+## wordpress-yotuwp-mock
+- wordpress-yotuwp/CVE-2024-4258
 
 ## wordpress-zella-theme-mock
 - wordpress-zella-theme/CVE-2026-75873

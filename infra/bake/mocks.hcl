@@ -199,6 +199,7 @@ group "default" {
     "ancora-lot2349-theme-mock",
     "ancora-rareradio-to-fabrica-lfi-mock",
     "andromeda-xss-mock",
+    "angular-base64-upload-mock",
     "anima-gallery-mock",
     "annuaire-0899-mock",
     "anodyne-simm-mock",
@@ -6037,6 +6038,7 @@ group "default" {
     "wordpress-wpss-mock",
     "wordpress-wptouch-4779-mock",
     "wordpress-xili-language-lang-xss-mock",
+    "wordpress-yotuwp-mock",
     "wordpress-zella-theme-mock",
     "wordpress-zingiri-tickets-mock",
     "workadventure-mock",
@@ -8345,6 +8347,15 @@ target "andromeda-xss-mock" {
   context    = "../docker/andromeda-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/andromeda-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "angular-base64-upload-mock" {
+  name       = "angular-base64-upload-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/angular-base64-upload-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/angular-base64-upload-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -60577,6 +60588,15 @@ target "wordpress-xili-language-lang-xss-mock" {
   context    = "../docker/wordpress-xili-language-lang-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-xili-language-lang-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-yotuwp-mock" {
+  name       = "wordpress-yotuwp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-yotuwp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-yotuwp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
