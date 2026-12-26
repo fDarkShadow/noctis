@@ -22608,6 +22608,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## salescart-login-mock
 - salescart/salescart-login-sqli
 
+## salesking-moveto-ere-mock
+- wordpress-ere-recently-viewed/CVE-2024-24797
+- wordpress-moveto/CVE-2024-25910
+- wordpress-moveto/CVE-2024-25912
+- wordpress-salesking/CVE-2024-22157
+
 ## salon-booking-mock
 - wordpress-salon-booking/CVE-2026-6320
 
