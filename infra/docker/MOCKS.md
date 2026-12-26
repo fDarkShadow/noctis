@@ -16739,6 +16739,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mgb-guestbook-mock
 - mgb-guestbook/CVE-2018-25411
 
+## micollab-47223-mock
+- micollab/CVE-2024-47223
+
 ## micollab-mock
 - micollab/CVE-2024-41713
 - micollab/CVE-2025-52913
@@ -21289,6 +21292,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## powerjob-mock
 - powerjob/CVE-2026-75429
 
+## powermonitor1000-mock
+- rockwell-powermonitor/CVE-2024-12371
+
 ## powerportal-mock
 - powerportal/CVE-2004-0662
 
@@ -24192,6 +24198,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## teltonika-router-detect-mock
 - teltonika/teltonika-router-detect
 
+## tem-opera-plus-mock
+- tem-opera-plus/CVE-2024-41988
+
 ## tematres-mock
 - tematres/tematres-xss-sqli
 
@@ -26816,6 +26825,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-cron-22622-mock
 - wordpress/CVE-2023-22622
+
+## wordpress-crypto-tool-mock
+- wordpress-crypto-tool/CVE-2024-9988
+- wordpress-crypto-tool/CVE-2024-9989
 
 ## wordpress-custom-api-generator-mock
 - wordpress-custom-api-generator/CVE-2025-5288
