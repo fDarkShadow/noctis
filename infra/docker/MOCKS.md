@@ -972,6 +972,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## artemis-mock
 - artemis/CVE-2026-27446
 
+## artica-2054-mock
+- artica/CVE-2024-2054
+
 ## artica-mailattach-mock
 - artica/artica-listener-mailattach-traversal
 
@@ -28364,6 +28367,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-woo-paypal-gateway/CVE-2026-59547
 - wordpress-wpdm-premium-packages/CVE-2026-61943
 - wordpress-ziina/CVE-2026-59554
+
+## wp-lot4019-mock
+- wordpress-mediavine-create/CVE-2024-1711
+- wordpress-simple-job-board/CVE-2024-1813
+- wordpress-wpvivid-backuprestore/CVE-2024-1981
 
 ## wp-lot406-mock
 - wordpress-alisha-williams-theme/CVE-2026-65572

@@ -300,6 +300,7 @@ group "default" {
     "arris-muhttpd-mock",
     "arsc-mock",
     "artemis-mock",
+    "artica-2054-mock",
     "artica-mailattach-mock",
     "articlefr-mock",
     "articlesetup-mock",
@@ -6192,6 +6193,7 @@ group "default" {
     "wp-lot377-mock",
     "wp-lot380-2026-mock",
     "wp-lot390-mock",
+    "wp-lot4019-mock",
     "wp-lot406-mock",
     "wp-lot416-mock",
     "wp-lot464-mock",
@@ -9228,6 +9230,15 @@ target "artemis-mock" {
   context    = "../docker/artemis-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/artemis-mock:${variant}"]
+}
+
+target "artica-2054-mock" {
+  name       = "artica-2054-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/artica-2054-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/artica-2054-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "artica-mailattach-mock" {
@@ -61953,6 +61964,15 @@ target "wp-lot390-mock" {
   context    = "../docker/wp-lot390-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-lot390-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-lot4019-mock" {
+  name       = "wp-lot4019-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-lot4019-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-lot4019-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
