@@ -28,6 +28,16 @@ class Handler(BaseHTTPRequestHandler):
         tail = (" SetCookie('Login','OK',exp);\n window.location.replace(\"FrameSetCore.html\");\n }\n}\n")
         written_in = head + " if(user=='mockuser' && password=='mockpass'){\n" + tail
         server_side = head + " if(checkOnServer(user, password)){\n" + tail
+        # CVE-2024-21872: menu without login, administrator page opened by a forged cookie.
+        if self.path in ("/home.htm", "/admin.htm") and MODE in ("vuln", "locked"):
+            if self.path == "/home.htm":
+                return self._send(200, '<a class="linkm admin superadmin" href="/admin.htm">Setting admin</a>\n'
+                                       '<a class="linkm admin superadmin" href="/terminal.htm">Terminal</a>\n')
+            if MODE == "vuln" and "Login=ZSL" in self.headers.get("Cookie", ""):
+                return self._send(200, "<html><title>Admin</title><form action='/admin.htm'>mock settings</form></html>")
+            return self._send(200, "<html><script src='controlloLogin.js'></script><a href='login.html'>Login</a></html>")
+        if MODE == "locked" and self.path == "/controlloLogin.js":
+            return self._send(200, server_side, "application/javascript")
         form = ('<html><body style="margin:100px"><form method=post action="/upload" '
                 'enctype="multipart/form-data"><b>MPFS Image Upload</b><p><input type=file name=i size=40> '
                 '&nbsp; <input type=submit value="Upload"></form></body></html>')
