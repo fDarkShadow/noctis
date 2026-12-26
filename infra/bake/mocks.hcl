@@ -2969,6 +2969,7 @@ group "default" {
     "marmite-mock",
     "masa-cms-mock",
     "master-ip-camera-detect-mock",
+    "masterstudy-lms-mock",
     "material-dashboard-mock",
     "mathopd-1050-mock",
     "matt-wright-guestbook-mock",
@@ -33107,6 +33108,15 @@ target "master-ip-camera-detect-mock" {
   context    = "../docker/master-ip-camera-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/master-ip-camera-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "masterstudy-lms-mock" {
+  name       = "masterstudy-lms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/masterstudy-lms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/masterstudy-lms-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
