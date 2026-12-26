@@ -6019,6 +6019,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - floci/CVE-2026-108598
 - floci/CVE-2026-108598-template-injection
 
+## flowise-8181-mock
+- flowise/CVE-2024-8181
+
 ## flowise-8943-mock
 - flowise/CVE-2025-8943
 
@@ -21474,6 +21477,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## pubnet-mock
 - pubnet/CVE-2025-65112
 
+## pulpcore-mock
+- pulpcore/CVE-2024-7923
+
 ## pulsar-manager-mock
 - pulsar-manager/CVE-2026-105944
 
@@ -23515,6 +23521,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - spip/CVE-2026-27743
 - spip/CVE-2026-27744
 
+## spip-porte-plume-mock
+- spip/CVE-2024-7954
+
 ## splunk-5198-mock
 - splunk/CVE-2014-5198
 
@@ -24887,6 +24896,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ultimate-member-93428-mock
 - wordpress-ultimate-member/CVE-2026-93428
+
+## ultimate-store-kit-8030-mock
+- wordpress-ultimate-store-kit/CVE-2024-8030
 
 ## ultimate-store-kit-mock
 - wordpress-ultimate-store-kit/CVE-2024-5335
@@ -28377,6 +28389,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-job-listings-mock
 - wordpress-job-listings/CVE-2025-3918
+
+## wp-job-portal-7950-mock
+- wordpress-wp-job-portal/CVE-2024-7950
 
 ## wp-jobboard-36525-mock
 - wordpress-wpjobboard/CVE-2023-36525
