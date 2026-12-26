@@ -808,6 +808,7 @@ group "default" {
     "clansphere-100010-mock",
     "claroline-mock",
     "cleantalk-emptykey-mock",
+    "cleantalk-rc-blogger-fwdmsp-mock",
     "clearbudget-mock",
     "clearpass-snmp-mock",
     "clearsite-mock",
@@ -13931,6 +13932,15 @@ target "cleantalk-emptykey-mock" {
   context    = "../docker/cleantalk-emptykey-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cleantalk-emptykey-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cleantalk-rc-blogger-fwdmsp-mock" {
+  name       = "cleantalk-rc-blogger-fwdmsp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cleantalk-rc-blogger-fwdmsp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cleantalk-rc-blogger-fwdmsp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
