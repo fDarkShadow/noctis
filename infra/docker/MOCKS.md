@@ -14956,6 +14956,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - juniper-screenos/CVE-2015-7754
 
 ## junos-snmp-version-mock
+- juniper-junos/CVE-2024-39565
 - juniper-junos/CVE-2026-101955
 - juniper-junos/CVE-2026-101983
 - juniper-junos/CVE-2026-101997
@@ -26120,6 +26121,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## winstone-mock
 - winstone/CVE-2026-56122
+
+## winter-dusk-mock
+- wintercms/CVE-2024-32003
 
 ## wisecampaign-mock
 - wisecampaign/CVE-2026-7529

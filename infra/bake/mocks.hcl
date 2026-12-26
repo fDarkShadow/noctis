@@ -5654,6 +5654,7 @@ group "default" {
     "winmail-server-mock",
     "winsatan-ftp-mock",
     "winstone-mock",
+    "winter-dusk-mock",
     "wisecampaign-mock",
     "wisegiga-nas-detect-mock",
     "wisegiga-nas-mock",
@@ -57211,6 +57212,15 @@ target "winstone-mock" {
   context    = "../docker/winstone-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/winstone-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "winter-dusk-mock" {
+  name       = "winter-dusk-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/winter-dusk-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/winter-dusk-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
