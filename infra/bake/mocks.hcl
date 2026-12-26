@@ -3130,6 +3130,7 @@ group "default" {
     "mlflow-11200-mock",
     "mlflow-2652-mock",
     "mlflow-53995-mock",
+    "mmex-webapp-mock",
     "mnogosearch-mock",
     "mobilecartly-savepage-mock",
     "mobileiron-mock",
@@ -3550,6 +3551,7 @@ group "default" {
     "oneorzero-mock",
     "oneuptime-mock",
     "oneview-mock",
+    "online-exam-mock",
     "online-grades-mock",
     "onlyoffice-wp-mock",
     "op5-monitor-mock",
@@ -4123,6 +4125,7 @@ group "default" {
     "postgresql-weak-password-mock",
     "postiz-19264-mock",
     "postx-eventprime-wpshop-mock",
+    "poultry-farm-mock",
     "power-phlogger-mock",
     "powerjob-mock",
     "powerportal-mock",
@@ -4571,6 +4574,7 @@ group "default" {
     "sharebar-mock",
     "sharefile-mock",
     "sharepoint-0817-mock",
+    "shariff-4098-mock",
     "sharp-mx-m850-mock",
     "sharp-printer-http-detect-mock",
     "shellshock-mock",
@@ -34569,6 +34573,15 @@ target "mlflow-53995-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "mmex-webapp-mock" {
+  name       = "mmex-webapp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mmex-webapp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mmex-webapp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "mnogosearch-mock" {
   name       = "mnogosearch-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -38311,6 +38324,15 @@ target "oneview-mock" {
   context    = "../docker/oneview-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/oneview-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "online-exam-mock" {
+  name       = "online-exam-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/online-exam-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/online-exam-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -43444,6 +43466,15 @@ target "postx-eventprime-wpshop-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "poultry-farm-mock" {
+  name       = "poultry-farm-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/poultry-farm-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/poultry-farm-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "power-phlogger-mock" {
   name       = "power-phlogger-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -47432,6 +47463,15 @@ target "sharepoint-0817-mock" {
   context    = "../docker/sharepoint-0817-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sharepoint-0817-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "shariff-4098-mock" {
+  name       = "shariff-4098-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/shariff-4098-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/shariff-4098-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
