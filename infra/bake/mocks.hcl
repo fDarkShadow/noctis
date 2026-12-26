@@ -5423,6 +5423,7 @@ group "default" {
     "v-webmail-mock",
     "vacron-mock",
     "valarsoft-webmatic-mock",
+    "valvepress-automatic-mock",
     "vanderbilt-chklogin-mock",
     "vanderbilt-ip-camera-detect-mock",
     "vanilla-forum-lfi-mock",
@@ -55298,6 +55299,15 @@ target "valarsoft-webmatic-mock" {
   context    = "../docker/valarsoft-webmatic-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/valarsoft-webmatic-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "valvepress-automatic-mock" {
+  name       = "valvepress-automatic-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/valvepress-automatic-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/valvepress-automatic-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
