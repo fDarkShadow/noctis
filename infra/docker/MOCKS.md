@@ -19637,6 +19637,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ollance-member-login-mock
 - ollance/ollance-member-login-cookie-sqli
 
+## omflow-mock
+- omflow/CVE-2024-8777
+
 ## omni-secure-browse-mock
 - omni-secure/omni-secure-browsefiles-file-disclosure
 
@@ -22060,6 +22063,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - raidenhttpd/directory-traversal
 - raidenhttpd/raidenhttpd-webadmin-version
 
+## raidenmaild-mock
+- raidenmaild/CVE-2024-7693
+
 ## raidsonic-nas-mock
 - raidsonic-ib-nas/raidsonic-nas-timehandler-rce
 - raidsonic-ib-nas/raidsonic-nas-user-auth-bypass
@@ -22293,6 +22299,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## rest-api-log-mock
 - wordpress-rest-api-log/CVE-2026-66443
+
+## rest-api-to-miniprogram-8484-mock
+- wordpress-rest-api-to-miniprogram/CVE-2024-8484
 
 ## rest-api-to-miniprogram-mock
 - wordpress-rest-api-to-miniprogram/CVE-2024-8485
@@ -23571,6 +23580,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## soappy-3242-mock
 - soappy/CVE-2014-3242
+
+## social-web-suite-8352-mock
+- social-web-suite/CVE-2024-8352
 
 ## social-web-suite-mock
 - social-web-suite/CVE-2026-88930
@@ -27310,6 +27322,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-fiber-admin-mock
 - wordpress-fiber-admin/CVE-2026-121491
+
+## wordpress-file-manager-pro-mock
+- wordpress-file-manager-pro/CVE-2024-8746
 
 ## wordpress-filedownload-mock
 - wordpress/wordpress-filedownload-path-traversal
