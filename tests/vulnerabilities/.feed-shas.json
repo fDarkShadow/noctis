@@ -8670,6 +8670,7 @@
   "panos/CVE-2017-15944.yaml": "48e6f5fa2e9a557c92d08352f5cff8dad2ec092bf7be75a3e5b22e7b6c90f8f4",
   "panos/CVE-2024-0012.yaml": "1acc514e704106d497a76f3c594ce25a190c7fdda9422c5f4961bebdcc229a1f",
   "panos/CVE-2024-3400.yaml": "fe2c5b4553034aef7fadfaf0c372cb07e58f4b2ce06540a442dcd338ef041ba7",
+  "wordpress-html5-video-player/CVE-2024-5522.yaml": "5637e8e3c3ed7a72bd796c8447b0ae46b1903dd430ecdd859c3a07fc2abf2b51",
   "panos/CVE-2025-0108.yaml": "33afa6b0e2b617b7ac7dfece9e77a51ea88ca1e600041f5e0501c6adf51ba9ca",
   "panos/CVE-2026-0257.yaml": "a2c64dc62721526bf21bd24e4ae3828362bf1b38ceb2db96eaeca084f262aa92",
   "panos/CVE-2026-0265.yaml": "722b1b1f3e5c5bb0aaf755c15f1b4bf3c836800e5e048f2f80b1699d634c8bf2",
