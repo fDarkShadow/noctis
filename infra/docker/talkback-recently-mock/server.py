@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Mock for five WordPress plugin feeds. PRODUCT picks the plugin, LAB_MODE is vuln, patched or other.
-Variants: ROLE_FORM=off (registration closed), NO_PRODUCT=1, COOKIE_ECHO=off (headers already sent)."""
+Variants: ROLE_FORM=off (registration closed), NO_PRODUCT=1, COOKIE_ECHO=off (cookie stripped by a proxy),
+INACTIVE=1 (plugin files present but the plugin is not active)."""
 import os
 import re
 from base64 import b64decode
@@ -57,7 +58,8 @@ class Handler(BaseHTTPRequestHandler):
             if os.environ.get("ROLE_FORM") == "off":
                 return self._send(302, "", headers=[("Location", "/wp-login.php?registration=disabled")]) \
                     if "action=register" in url.query else self._send(200, "<form id=\"loginform\"></form>")
-            return self._send(200, '<form id="registerform"><select name="role" class="input"></select></form>')
+            field = "" if os.environ.get("INACTIVE") == "1" else '<select name="role" class="input"></select>'
+            return self._send(200, '<form id="registerform">' + field + '</form>')
         if PRODUCT == "recently" and MODE != "other":
             if "sitemap=posts" in url.query:
                 if os.environ.get("NO_PRODUCT") == "1":
@@ -71,8 +73,11 @@ class Handler(BaseHTTPRequestHandler):
     def _product(self):
         match = re.search(r"recently_viewed_products=([^;\s]+)", self.headers.get("Cookie", ""))
         value = unquote(match.group(1)) if match else ""
+        if os.environ.get("INACTIVE") == "1":
+            return self._send(200, "<h1>Widget</h1>")
+        trace = '<div id="recently-viewed-products-for-woocommerce-modal"></div>'
         if not VULN:  # a release that reads the cookie as JSON: serialized input is ignored
-            return self._send(200, "<h1>Widget</h1>",
+            return self._send(200, "<h1>Widget</h1>" + trace,
                               headers=[("Set-Cookie", "recently_viewed_products=%5B4%5D; path=/")])
         if value.startswith("O:"):
             return self._send(500, "<p>There has been a critical error on this website.</p>")
@@ -83,7 +88,7 @@ class Handler(BaseHTTPRequestHandler):
             out = "a%%3A2%%3A%%7Bi%%3A0%%3Bs%%3A%d%%3A%%22%s%%22%%3Bi%%3A1%%3Bi%%3A4%%3B%%7D" % (len(marker), marker)
             headers = [("Set-Cookie", "recently_viewed_products=" + out + "; path=/"),
                        ("Set-Cookie", "session=1; path=/")]
-        self._send(200, "<h1>Widget</h1>", headers=headers)
+        self._send(200, "<h1>Widget</h1>" + trace, headers=headers)
 
     def do_POST(self):
         length = int(self.headers.get("Content-Length") or 0)
