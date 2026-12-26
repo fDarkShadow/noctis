@@ -6226,6 +6226,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## forticlientems-21643-mock
 - forticlientems/CVE-2026-21643
 
+## forticlientems-33508-mock
+- forticlientems/CVE-2024-33508
+
 ## forticlientems-35616-mock
 - forticlientems/CVE-2026-35616
 
@@ -8760,6 +8763,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-booking-activities/CVE-2026-97248
 - wordpress-bookingpress-pro/CVE-2026-68566
 - wordpress-bookingpress-pro/CVE-2026-6960
+- wordpress-bricksforge/CVE-2024-31243
+- wordpress-bricksforge/CVE-2024-31244
 - wordpress-bricksforge/CVE-2026-147724
 - wordpress-bricksforge/CVE-2026-34888
 - wordpress-bricksforge/CVE-2026-85097
@@ -8792,6 +8797,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-curcy/CVE-2024-13320
 - wordpress-customer-area/CVE-2025-60201
 - wordpress-deliciosa-theme/CVE-2025-69121
+- wordpress-demo-my-wordpress/CVE-2024-31290
 - wordpress-denticare-theme/CVE-2025-54723
 - wordpress-depot-theme/CVE-2025-54003
 - wordpress-divi-ajax-filter/CVE-2026-11613
@@ -9032,6 +9038,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-woocommerce-delivery-notes/CVE-2025-13773
 - wordpress-woocommerce-live-preview/CVE-2026-87751
 - wordpress-woocommerce-refund-and-exchange/CVE-2025-6222
+- wordpress-woocommerce-simple-registration/CVE-2024-32511
 - wordpress-woocommerce-support-ticket-system/CVE-2024-10625
 - wordpress-woodly-core/CVE-2025-69310
 - wordpress-woodmart/CVE-2025-6744
@@ -22608,6 +22615,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## salescart-login-mock
 - salescart/salescart-login-sqli
 
+## salesking-moveto-ere-mock
+- wordpress-ere-recently-viewed/CVE-2024-24797
+- wordpress-moveto/CVE-2024-25910
+- wordpress-moveto/CVE-2024-25912
+- wordpress-salesking/CVE-2024-22157
+
 ## salon-booking-mock
 - wordpress-salon-booking/CVE-2026-6320
 
@@ -24150,6 +24163,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## sunny-webbox-mock
 - sunny-webbox/CVE-2015-3964
+
+## sunshine-31220-mock
+- sunshine/CVE-2024-31220
 
 ## sunsolve-cd-mock
 - solaris/CVE-2002-0436
@@ -26242,6 +26258,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## webplus-mock
 - webplus/webplus-install-path-disclosure
 - webplus/webplus-version-detection
+
+## webproxy-28033-mock
+- webproxy/CVE-2024-28033
 
 ## websense-triton-jsp-mock
 - websense-triton/websense-triton-jsp-source-disclosure
@@ -29753,6 +29772,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wpdatatables-3820-mock
 - wordpress-wpdatatables/CVE-2024-3820
 
+## wpdatatables-3821-mock
+- wordpress-wpdatatables/CVE-2024-3821
+
 ## wpdatatables-49080-mock
 - wordpress-wpdatatables/CVE-2026-49080
 
@@ -30084,6 +30106,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## xstore-3326-mock
 - wordpress-xstore/CVE-2026-3326
+
+## xstore-33552-mock
+- wordpress-xstore/CVE-2024-33552
 
 ## xtel-detect-mock
 - xtel/xtel-detect
