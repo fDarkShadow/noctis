@@ -9387,6 +9387,7 @@
   "planet-uni-nms/CVE-2025-46271.yaml": "488aacf29e94f39f0209bfa371ac23b94534d9c13bfbd802d28ca6c4a18e4542",
   "planet-uni-nms/CVE-2025-46273.yaml": "89c17ed14968d15468240c7649ad1c2267e2d6b3d4461c89b9d5a7120d1a0761",
   "planet-uni-nms/CVE-2025-46274.yaml": "7812f1f4d28be4bde8bfd36be0b821034c348b0ef5a5189d796e46087f019287",
+  "planet-wgs-switch/CVE-2024-52320.yaml": "1cd440201ee0ed89064b33b0daa52438fbb42e483f2dce5fa2552dd1408ca51d",
   "planet-wgs-switch/CVE-2025-46272.yaml": "6d729dcf7ec9221fcf11392cf2764b15ee0068b0845f8c85dde4fb3e041de05c",
   "planet-wgs-switch/CVE-2025-46275.yaml": "c45b12f70c43458d996ad89be802db21545e27d03a3d28c4cf446caf7c4be36f",
   "planet/planet-ip-camera-default-credentials.yaml": "a634e0f52c1dc380f5f943c7665f925c7dcd106ed469580039df139e55ce385d",
