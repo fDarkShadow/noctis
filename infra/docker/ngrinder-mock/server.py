@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 # NAVER nGrinder (CVE-2024-28213): /login page and the agent controller on 16001.
 # Modes: vuln (3.5.8, runs the pause), patched (3.5.9, resets), closed (3.5.8, port filtered),
-# silent (3.5.8, port that never answers), other (another product, same delays on 16001).
+# silent (3.5.8, port that never answers), hotfix (3.5.8 page, port resets), old (3.4 release, would delay
+# if probed, but must not be), other (another product, same delays on 16001).
 import os
 import socket
 import struct
@@ -12,7 +13,7 @@ from urllib.parse import urlsplit, parse_qs
 from mocklib import serve
 
 MODE = os.environ.get("NGRINDER_MODE", "patched")
-VERSION = "3.5.9" if MODE == "patched" else "3.5.8"
+VERSION = {"patched": "3.5.9", "old": "3.4.4"}.get(MODE, "3.5.8")
 
 
 def agent(conn):
@@ -27,7 +28,7 @@ def agent(conn):
                 data += chunk
             if MODE == "silent":
                 time.sleep(20)
-            elif MODE == "patched":
+            elif MODE in ("patched", "hotfix"):
                 conn.setsockopt(socket.SOL_SOCKET, socket.SO_LINGER, struct.pack("ii", 1, 0))
             else:
                 time.sleep(min(struct.unpack(">q", data[1108:1116])[0], 10000) / 1000)
