@@ -1950,6 +1950,7 @@ group "default" {
     "guppy-2853-mock",
     "guppy-3156-mock",
     "gutenberg-data-lot2413-mock",
+    "gutenkit-mock",
     "gw-security-camera-default-mock",
     "gwpmergetags-49271-mock",
     "gym-management-mock",
@@ -5279,6 +5280,7 @@ group "default" {
     "ultimate-member-1702-mock",
     "ultimate-member-93428-mock",
     "ultimate-store-kit-mock",
+    "ultimateai-mock",
     "ultra-protect-mock",
     "ultraseek-mock",
     "ultravnc-dsm-mock",
@@ -5594,6 +5596,7 @@ group "default" {
     "webtrees-100006-mock",
     "webui-mock",
     "webwasher-mock",
+    "wechat-social-mock",
     "wecodex-cms-mock",
     "weddingshare-mock",
     "wedgeos-management-console-detect-mock",
@@ -5612,6 +5615,7 @@ group "default" {
     "wepresent-wipg-detect-mock",
     "wepresent-wipg-mock",
     "werss-mock",
+    "wfu-9047-mock",
     "wfu-9939-mock",
     "wgdashboard-mock",
     "whaticket-mock",
@@ -24101,6 +24105,15 @@ target "gutenberg-data-lot2413-mock" {
   context    = "../docker/gutenberg-data-lot2413-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/gutenberg-data-lot2413-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "gutenkit-mock" {
+  name       = "gutenkit-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/gutenkit-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/gutenkit-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -53859,6 +53872,15 @@ target "ultimate-store-kit-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "ultimateai-mock" {
+  name       = "ultimateai-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ultimateai-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ultimateai-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "ultra-protect-mock" {
   name       = "ultra-protect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -56682,6 +56704,15 @@ target "webwasher-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wechat-social-mock" {
+  name       = "wechat-social-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wechat-social-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wechat-social-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wecodex-cms-mock" {
   name       = "wecodex-cms-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -56840,6 +56871,15 @@ target "werss-mock" {
   context    = "../docker/werss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/werss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wfu-9047-mock" {
+  name       = "wfu-9047-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wfu-9047-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wfu-9047-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
