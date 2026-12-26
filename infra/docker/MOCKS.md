@@ -30182,8 +30182,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-xstore/CVE-2024-33552
 
 ## xstore-price-sqli-mock
-- wordpress-xstore/CVE-2024-33551
-- wordpress-xstore/CVE-2024-33559
+- wordpress-xstore/xstore-price-filter-sqli
 
 ## xtel-detect-mock
 - xtel/xtel-detect
