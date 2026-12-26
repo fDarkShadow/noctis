@@ -615,6 +615,7 @@ group "default" {
     "calendarix-cal-login-xss-mock",
     "calendarix-mock",
     "calibre-73249-mock",
+    "calibre-cdbcmd-mock",
     "calibre-static-traversal-mock",
     "callbackery-mock",
     "cambium-cnpilot-detect-mock",
@@ -4706,6 +4707,7 @@ group "default" {
     "smarterstats-mock",
     "smartertrack-mock",
     "smartos-mock",
+    "smartsearchwp-mock",
     "smartshop-25341-mock",
     "smartwares-home-easy-detect-mock",
     "smartweares-home-easy-data-dat-disclosure-mock",
@@ -5587,9 +5589,11 @@ group "default" {
     "whaticket-mock",
     "whatsup-gold-detect-mock",
     "whatsupgold-2531-mock",
+    "whatsupgold-appjson-mock",
     "whatsupgold-maincfgret-mock",
     "whatsupgold-mock",
     "whatsupgold-sqli-mock",
+    "whatsupgold-statmon-mock",
     "whd-26399-mock",
     "whd-28987-mock",
     "whd-40551-mock",
@@ -12110,6 +12114,15 @@ target "calibre-73249-mock" {
   context    = "../docker/calibre-73249-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/calibre-73249-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "calibre-cdbcmd-mock" {
+  name       = "calibre-cdbcmd-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/calibre-cdbcmd-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/calibre-cdbcmd-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -48685,6 +48698,15 @@ target "smartos-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "smartsearchwp-mock" {
+  name       = "smartsearchwp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/smartsearchwp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/smartsearchwp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "smartshop-25341-mock" {
   name       = "smartshop-25341-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -56572,6 +56594,15 @@ target "whatsupgold-2531-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "whatsupgold-appjson-mock" {
+  name       = "whatsupgold-appjson-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/whatsupgold-appjson-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/whatsupgold-appjson-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "whatsupgold-maincfgret-mock" {
   name       = "whatsupgold-maincfgret-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -56596,6 +56627,15 @@ target "whatsupgold-sqli-mock" {
   context    = "../docker/whatsupgold-sqli-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/whatsupgold-sqli-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "whatsupgold-statmon-mock" {
+  name       = "whatsupgold-statmon-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/whatsupgold-statmon-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/whatsupgold-statmon-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
