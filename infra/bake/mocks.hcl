@@ -6332,6 +6332,7 @@ group "default" {
     "wp-lot631-mock",
     "wp-lot711-2026-mock",
     "wp-mailpoet-4725-mock",
+    "wp-mailster-mock",
     "wp-mailz-mock",
     "wp-media-folder-addon-11974-mock",
     "wp-medialib-categories-mock",
@@ -63344,6 +63345,15 @@ target "wp-mailpoet-4725-mock" {
   context    = "../docker/wp-mailpoet-4725-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-mailpoet-4725-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-mailster-mock" {
+  name       = "wp-mailster-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-mailster-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-mailster-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
