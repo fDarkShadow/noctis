@@ -995,6 +995,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - aruba-aos-s/CVE-2026-76743
 - arubaos-cx/CVE-2026-73749
 - arubaos-cx/CVE-2026-73778
+- arubaos/CVE-2024-42393
+- arubaos/CVE-2024-42394
+- arubaos/CVE-2024-42395
+- arubaos/CVE-2024-42505
+- arubaos/CVE-2024-42506
 - arubaos/CVE-2026-79844
 - arubaos/CVE-2026-79846
 - arubaos/CVE-2026-79848
@@ -4057,6 +4062,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## databuff-mock
 - databuff/CVE-2026-111692
 - databuff/CVE-2026-111693
+
+## datacube3-mock
+- datacube3/CVE-2024-25833
 
 ## datacycle-32820-mock
 - datacycle/CVE-2026-32820
@@ -9243,6 +9251,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - concrete5/CVE-2021-40104
 - concrete5/CVE-2021-40105
 - concrete5/CVE-2021-40106
+- cucm/CVE-2024-20253
 - dedecms/CVE-2022-40886
 - dedecms/CVE-2022-43192
 - dedecms/CVE-2022-46442
@@ -12822,6 +12831,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-job-portal/CVE-2025-48273
 - wordpress-wp-jobsearch/CVE-2024-11917
 - wordpress-wp-jobsearch/CVE-2024-11925
+- wordpress-wp-jobsearch/CVE-2024-8615
 - wordpress-wp-maintenance-mode/CVE-2018-20154
 - wordpress-wp-maintenance-mode/CVE-2018-20155
 - wordpress-wp-maintenance-mode/CVE-2018-20156
@@ -23261,6 +23271,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sophos-xg-firewall-user-detect-mock
 - sophos-xg/sophos-xg-firewall-user-detect
 
+## soplanning-cve-2024-mock
+- soplanning/CVE-2024-27112
+- soplanning/CVE-2024-27114
+- soplanning/CVE-2024-27115
+
 ## soplanning-mock
 - soplanning/CVE-2026-40543
 
@@ -26709,6 +26724,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-flexible-chat-mock
 - wordpress-flexible-chat/CVE-2026-116861
 
+## wordpress-fluent-forms-mock
+- wordpress-fluent-forms/CVE-2024-2771
+
 ## wordpress-formidable-charts-mock
 - wordpress-formidable-charts/CVE-2026-15990
 
@@ -26793,6 +26811,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-insert-php-mock
 - wordpress-insert-php/CVE-2017-20251
 
+## wordpress-instawp-connect-2667-mock
+- wordpress-instawp-connect/CVE-2024-2667
+
 ## wordpress-ipaymu-mock
 - wordpress-ipaymu-for-woocommerce/CVE-2026-0656
 
@@ -26836,6 +26857,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-leadsnap/CVE-2026-90888
 
 ## wordpress-learnpress-mock
+- wordpress-learnpress/CVE-2024-8529
 - wordpress-learnpress/CVE-2026-13765
 
 ## wordpress-levelfour-storefront-mock

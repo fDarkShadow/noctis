@@ -1086,6 +1086,7 @@ group "default" {
     "data-center-expert-mock",
     "databasus-mock",
     "databuff-mock",
+    "datacube3-mock",
     "datacycle-32820-mock",
     "dataease-mock",
     "datagear-mock",
@@ -4772,6 +4773,7 @@ group "default" {
     "sophos-web-appliance-mock",
     "sophos-xg-firewall-admin-detect-mock",
     "sophos-xg-firewall-user-detect-mock",
+    "soplanning-cve-2024-mock",
     "soplanning-mock",
     "sound4-log-mock",
     "sound4-mock",
@@ -5805,6 +5807,7 @@ group "default" {
     "wordpress-fiber-admin-mock",
     "wordpress-filedownload-mock",
     "wordpress-flexible-chat-mock",
+    "wordpress-fluent-forms-mock",
     "wordpress-formidable-charts-mock",
     "wordpress-foxypress-mock",
     "wordpress-foxypress-upload-mock",
@@ -5832,6 +5835,7 @@ group "default" {
     "wordpress-in5-embed-upload-mock",
     "wordpress-inline-gallery-browser-do-xss-mock",
     "wordpress-insert-php-mock",
+    "wordpress-instawp-connect-2667-mock",
     "wordpress-ipaymu-mock",
     "wordpress-issuu-panel-mock",
     "wordpress-iwantonebutton-xss-mock",
@@ -16299,6 +16303,15 @@ target "databuff-mock" {
   context    = "../docker/databuff-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/databuff-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "datacube3-mock" {
+  name       = "datacube3-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/datacube3-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/datacube3-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -49247,6 +49260,15 @@ target "sophos-xg-firewall-user-detect-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "soplanning-cve-2024-mock" {
+  name       = "soplanning-cve-2024-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/soplanning-cve-2024-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/soplanning-cve-2024-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "soplanning-mock" {
   name       = "soplanning-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -58507,6 +58529,15 @@ target "wordpress-flexible-chat-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-fluent-forms-mock" {
+  name       = "wordpress-fluent-forms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-fluent-forms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-fluent-forms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-formidable-charts-mock" {
   name       = "wordpress-formidable-charts-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -58747,6 +58778,15 @@ target "wordpress-insert-php-mock" {
   context    = "../docker/wordpress-insert-php-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-insert-php-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-instawp-connect-2667-mock" {
+  name       = "wordpress-instawp-connect-2667-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-instawp-connect-2667-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-instawp-connect-2667-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
