@@ -735,6 +735,18 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## apache-httpd-9798-mock
 - apache-httpd/CVE-2017-9798
 
+## apache-httpd-config-mock
+- apache-httpd/CVE-2016-5387
+- apache-httpd/CVE-2019-10092
+- apache-httpd/CVE-2019-10098
+- apache-httpd/CVE-2021-44224
+- apache-httpd/CVE-2022-22720
+- apache-httpd/CVE-2024-38474
+- apache-httpd/CVE-2024-38475
+- apache-httpd/CVE-2024-39884
+- apache-httpd/CVE-2024-40725
+- apache-httpd/CVE-2025-49812
+
 ## apache-httpd-detect-mock
 - apache-httpd/apache-httpd-detect
 
