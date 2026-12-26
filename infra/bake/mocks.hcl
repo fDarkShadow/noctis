@@ -602,6 +602,7 @@ group "default" {
     "bugtracker-net-mock",
     "bugzilla-mock",
     "builderengine-mock",
+    "bulgarisation-woo-0683-mock",
     "bulk-editor-mock",
     "burden-mock",
     "burning-board-dereferrer-mock",
@@ -3653,6 +3654,7 @@ group "default" {
     "openbmcs-mock",
     "openc3-68271-mock",
     "opencart-1621-mock",
+    "opencart-divido-21514-mock",
     "opencart-error-log-mock",
     "opencart-fckeditor-connector-mock",
     "opencart-mock",
@@ -4170,6 +4172,7 @@ group "default" {
     "pligg-search-xss-mock",
     "plone-gpg-services-mock",
     "plume-cms-mock",
+    "pms-10261-mock",
     "pmwiki-4748-mock",
     "pmwiki-mock",
     "pnfpb-wp-mock",
@@ -6258,6 +6261,7 @@ group "default" {
     "wp-fgallery-plus-album-xss-mock",
     "wp-file-delete-actions-mock",
     "wp-file-manager-25213-mock",
+    "wp-file-manager-pro-8918-mock",
     "wp-fileinc-2283-mock",
     "wp-filemanager-mock",
     "wp-filter-grids-mock",
@@ -12112,6 +12116,15 @@ target "builderengine-mock" {
   context    = "../docker/builderengine-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/builderengine-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "bulgarisation-woo-0683-mock" {
+  name       = "bulgarisation-woo-0683-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/bulgarisation-woo-0683-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/bulgarisation-woo-0683-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -39399,6 +39412,15 @@ target "opencart-1621-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "opencart-divido-21514-mock" {
+  name       = "opencart-divido-21514-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/opencart-divido-21514-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/opencart-divido-21514-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "opencart-error-log-mock" {
   name       = "opencart-error-log-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -44033,6 +44055,15 @@ target "plume-cms-mock" {
   context    = "../docker/plume-cms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/plume-cms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "pms-10261-mock" {
+  name       = "pms-10261-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pms-10261-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pms-10261-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -62723,6 +62754,15 @@ target "wp-file-manager-25213-mock" {
   context    = "../docker/wp-file-manager-25213-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-file-manager-25213-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-file-manager-pro-8918-mock" {
+  name       = "wp-file-manager-pro-8918-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-file-manager-pro-8918-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-file-manager-pro-8918-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
