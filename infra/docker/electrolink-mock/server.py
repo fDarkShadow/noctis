@@ -30,7 +30,13 @@ class Handler(BaseHTTPRequestHandler):
         server_side = head + " if(checkOnServer(user, password)){\n" + tail
         if MODE == "catchall":
             self._send(200, written_in, "application/javascript")
-        elif self.path != "/controlloLogin.js":
+        elif self.path == "/upload" and MODE in ("vuln", "generic"):
+            self._send(200, '<html><body style="margin:100px"><form method=post action="/upload" '
+                       'enctype="multipart/form-data"><b>MPFS Image Upload</b><p><input type=file name=i size=40> '
+                       '&nbsp; <input type=submit value="Upload"></form></body></html>')
+        elif self.path == "/upload":
+            self._send(401, "Unauthorized")
+        elif self.path != "/controlloLogin.js" or MODE == "generic":
             self._send(404, "Not found")
         else:
             self._send(200, written_in if MODE == "vuln" else server_side, "application/javascript")
