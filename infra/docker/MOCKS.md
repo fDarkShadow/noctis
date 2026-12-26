@@ -1879,6 +1879,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## barcodelite-oliver-awesome-mock
 - wordpress-awesome-support/CVE-2024-13567
 - wordpress-barcode-scanner/CVE-2024-32589
+- wordpress-barcode-scanner/CVE-2024-33567
 - wordpress-oliver-pos/CVE-2024-13513
 - wordpress-wp-database-backup/CVE-2024-12330
 - wordpress-wp-ultimate-exporter/CVE-2024-12315
@@ -8954,6 +8955,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-ninja-forms-uploads/CVE-2026-81773
 - wordpress-noisa-theme/CVE-2025-60039
 - wordpress-nokri-theme/CVE-2024-12824
+- wordpress-noo-jobmonster-theme/CVE-2024-37927
 - wordpress-noo-jobmonster-theme/CVE-2025-5397
 - wordpress-noo-jobmonster-theme/CVE-2025-54738
 - wordpress-nuts-theme/CVE-2026-62006
@@ -8961,6 +8963,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-orpheus-theme/CVE-2026-62008
 - wordpress-paid-member-subscriptions/CVE-2025-49870
 - wordpress-paid-member-subscriptions/CVE-2025-54017
+- wordpress-participants-database/CVE-2024-43141
 - wordpress-pdf-for-woocommerce/CVE-2026-109220
 - wordpress-pedalo-connector/CVE-2024-9822
 - wordpress-pedalo-connector/CVE-2024-9822-active
@@ -9061,6 +9064,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wbw-product-table/CVE-2024-13234
 - wordpress-wc-pagaleve/CVE-2025-48287
 - wordpress-windsor-theme/CVE-2026-66563
+- wordpress-wishlist-member/CVE-2024-37113
 - wordpress-woo-vehicle-parts-finder/CVE-2025-49380
 - wordpress-woocommerce-abandoned-cart-pro/CVE-2026-66682
 - wordpress-woocommerce-delivery-notes/CVE-2025-13773
@@ -9088,6 +9092,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-scraper-extendons/CVE-2025-69131
 - wordpress-wp-smart-contracts/CVE-2025-31565
 - wordpress-wp-stats-manager/CVE-2026-96267
+- wordpress-wp-time-capsule/CVE-2024-38770
 - wordpress-wp-user-manager/CVE-2025-60245
 - wordpress-wp-webhooks/CVE-2025-66074
 - wordpress-wpbot-pro/CVE-2024-13091
