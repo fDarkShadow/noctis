@@ -1668,6 +1668,7 @@ group "default" {
     "fitnesse-mock",
     "five-lfi-themes-2025-mock",
     "fiyo-cms-4032-mock",
+    "fk-9186-mock",
     "flagforge-59932-mock",
     "flagforge-mock",
     "flashcard-mock",
@@ -1684,6 +1685,7 @@ group "default" {
     "flir-camera-mock",
     "flir-stream-mock",
     "floci-mock",
+    "flowise-8181-mock",
     "flowise-8943-mock",
     "flowise-lot638-mock",
     "flowmon-mock",
@@ -2842,6 +2844,7 @@ group "default" {
     "logstash-detect-mock",
     "lokomedia-downlot-mock",
     "lollms-10595-mock",
+    "lollms-xtts-mock",
     "longjing-bems-mock",
     "lot105-2026-mock",
     "lot129-2026-mock",
@@ -4255,6 +4258,7 @@ group "default" {
     "pterodactyl-mock",
     "ptzoptics-mock",
     "pubnet-mock",
+    "pulpcore-mock",
     "pulsar-manager-mock",
     "pulse-cms-mock",
     "pulse-secure-mock",
@@ -4864,6 +4868,7 @@ group "default" {
     "spip-filtre-mock",
     "spip-mock",
     "spip-plugins-mock",
+    "spip-porte-plume-mock",
     "splunk-5198-mock",
     "splunk-8301-mock",
     "splunk-8380-mock",
@@ -5299,6 +5304,7 @@ group "default" {
     "ulisting-church-sqli-mock",
     "ultimate-member-1702-mock",
     "ultimate-member-93428-mock",
+    "ultimate-store-kit-8030-mock",
     "ultimate-store-kit-mock",
     "ultimateai-mock",
     "ultra-protect-mock",
@@ -6259,6 +6265,7 @@ group "default" {
     "wp-ip-logger-mock",
     "wp-is-human-mock",
     "wp-job-listings-mock",
+    "wp-job-portal-7950-mock",
     "wp-jobboard-36525-mock",
     "wp-jobsearch-54186-mock",
     "wp-joomla-lot276-mock",
@@ -21610,6 +21617,15 @@ target "fiyo-cms-4032-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "fk-9186-mock" {
+  name       = "fk-9186-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/fk-9186-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/fk-9186-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "flagforge-59932-mock" {
   name       = "flagforge-59932-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -21751,6 +21767,15 @@ target "floci-mock" {
   context    = "../docker/floci-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/floci-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "flowise-8181-mock" {
+  name       = "flowise-8181-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/flowise-8181-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/flowise-8181-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -32102,6 +32127,15 @@ target "lollms-10595-mock" {
   context    = "../docker/lollms-10595-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/lollms-10595-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "lollms-xtts-mock" {
+  name       = "lollms-xtts-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lollms-xtts-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lollms-xtts-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -44744,6 +44778,15 @@ target "pubnet-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "pulpcore-mock" {
+  name       = "pulpcore-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pulpcore-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pulpcore-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "pulsar-manager-mock" {
   name       = "pulsar-manager-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -50177,6 +50220,15 @@ target "spip-plugins-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "spip-porte-plume-mock" {
+  name       = "spip-porte-plume-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/spip-porte-plume-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/spip-porte-plume-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "splunk-5198-mock" {
   name       = "splunk-5198-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -54068,6 +54120,15 @@ target "ultimate-member-93428-mock" {
   context    = "../docker/ultimate-member-93428-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ultimate-member-93428-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ultimate-store-kit-8030-mock" {
+  name       = "ultimate-store-kit-8030-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ultimate-store-kit-8030-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ultimate-store-kit-8030-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -62693,6 +62754,15 @@ target "wp-job-listings-mock" {
   context    = "../docker/wp-job-listings-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-job-listings-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-job-portal-7950-mock" {
+  name       = "wp-job-portal-7950-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-job-portal-7950-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-job-portal-7950-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
