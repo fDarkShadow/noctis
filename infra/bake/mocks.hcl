@@ -932,6 +932,7 @@ group "default" {
     "count-per-day-3434-mock",
     "count-per-day-download-lfi-mock",
     "count-per-day-notes-xss-mock",
+    "country-state-city-mock",
     "couponapi-mock",
     "coursems-download-mock",
     "cp-creator-mock",
@@ -3786,6 +3787,7 @@ group "default" {
     "panasonic-camera-mock",
     "panda-rosalinda-themes-mock",
     "pandora-fms-mock",
+    "pandora-fms-realtime-graph-mock",
     "pandora-fms-search-xss-mock",
     "pandora-itsm-mock",
     "pandora-mock",
@@ -4770,6 +4772,7 @@ group "default" {
     "sound4-upgfile-mock",
     "sound4-username-mock",
     "sourcebans-xajax-mock",
+    "sourcecodester-payroll-mock",
     "sourcefire-report-cgi-lfi-mock",
     "sp-client-document-manager-mock",
     "sp-property-avideo-2026-mock",
@@ -14900,6 +14903,15 @@ target "count-per-day-notes-xss-mock" {
   context    = "../docker/count-per-day-notes-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/count-per-day-notes-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "country-state-city-mock" {
+  name       = "country-state-city-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/country-state-city-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/country-state-city-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -40430,6 +40442,15 @@ target "pandora-fms-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "pandora-fms-realtime-graph-mock" {
+  name       = "pandora-fms-realtime-graph-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pandora-fms-realtime-graph-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pandora-fms-realtime-graph-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "pandora-fms-search-xss-mock" {
   name       = "pandora-fms-search-xss-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -49209,6 +49230,15 @@ target "sourcebans-xajax-mock" {
   context    = "../docker/sourcebans-xajax-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sourcebans-xajax-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sourcecodester-payroll-mock" {
+  name       = "sourcecodester-payroll-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sourcecodester-payroll-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sourcecodester-payroll-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
