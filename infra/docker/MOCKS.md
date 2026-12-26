@@ -2649,6 +2649,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - general/CVE-1999-0639
 
 ## charx-mock
+- phoenix-charx/CVE-2024-25998
 - phoenix-charx/CVE-2024-6788
 - phoenix-charx/CVE-2025-25270
 - phoenix-charx/CVE-2026-44098
@@ -23828,6 +23829,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## splunk-pg-mock
 - splunk/CVE-2026-20253
 
+## spoiler-fox-wp-mock
+- wordpress-affiliate-super-assistent/CVE-2024-8478
+- wordpress-simple-spoiler/CVE-2024-8479
+- wordpress-social-auto-poster/CVE-2024-6750
+- wordpress-woocommerce-currency-switcher/CVE-2024-8271
+- wordpress-woocommerce-pdf-vouchers/CVE-2024-7027
+
 ## spon-broadcast-mock
 - spon-broadcast/CVE-2024-13982
 
@@ -28397,6 +28405,15 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wowza-streaming-engine-detect-mock
 - wowza-streaming-engine/wowza-streaming-engine-detect
 
+## wp-2024-lot4118-mock
+- wordpress-aadmy/CVE-2024-9837
+- wordpress-enable-shortcodes-widgets/CVE-2024-9846
+- wordpress-enable-shortcodes-widgets/CVE-2024-9846-comment
+- wordpress-redux-framework/CVE-2024-6828
+- wordpress-social-link-pages/CVE-2024-3555
+- wordpress-uix-slideshow/CVE-2024-9839
+- wordpress-uix-slideshow/CVE-2024-9839-comment
+
 ## wp-2025-lot2182-mock
 - wordpress-azurecurve-shortcodes-in-comments/CVE-2025-2809
 - wordpress-azurecurve-shortcodes-in-comments/CVE-2025-2809-comment
@@ -29392,6 +29409,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-cryptocurrency-price-ticker/CVE-2024-0709
 - wordpress-payment-gateway-stripe-webtoffee/CVE-2024-0705
 - wordpress-piraeus-bank-gateway/CVE-2024-0610
+
+## wp-shortcode-lot4114-mock
+- wordpress-download-manager/CVE-2024-11740
+- wordpress-kk-star-ratings/CVE-2024-11977
+- wordpress-wpb-popup-for-contact-form-7/CVE-2024-11038
 
 ## wp-sicaptcha-5190-mock
 - wordpress/CVE-2014-5190
