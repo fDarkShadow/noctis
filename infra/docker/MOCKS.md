@@ -7774,6 +7774,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - cybozu-office/CVE-2017-2114
 - cybozu-office/CVE-2018-0526
 - cybozu-office/CVE-2018-0565
+- dell-avamar/CVE-2024-47484
+- dell-insightiq/CVE-2024-39581
 - dlink-dir/CVE-2026-151066
 - drupal/CVE-2009-1576
 - drupal/CVE-2009-2374
@@ -8509,6 +8511,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - mediawiki/mediawiki-1-15-4-xss-csrf
 - mediawiki/mediawiki-1-19-10-multiple
 - mediawiki/mediawiki-1-23-11-multiple
+- micollab/CVE-2024-47912
 - microsens-nmp/CVE-2025-49151
 - microsens-nmp/CVE-2025-49153
 - moinmoin/CVE-2009-4762
