@@ -26448,6 +26448,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-buddystream-sharebox-content-xss-mock
 - wordpress-buddystream/wordpress-buddystream-sharebox-content-xss
 
+## wordpress-caf-rsssl-social-mock
+- wordpress-category-ajax-filter/CVE-2024-10871
+- wordpress-oa-social-login/CVE-2024-10961
+- wordpress-really-simple-ssl/CVE-2024-10924
+- wordpress-sign-in-with-google/CVE-2024-11015
+- wordpress-user-extra-fields/CVE-2024-10801
+
 ## wordpress-car-park-booking-mock
 - wordpress-car-park-booking/CVE-2017-20243
 
