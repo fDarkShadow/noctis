@@ -1854,6 +1854,7 @@ group "default" {
     "goanywhere-0669-mock",
     "goanywhere-license-mock",
     "goanywhere-mock",
+    "gocast-mock",
     "gofound-mock",
     "gogs-25242-mock",
     "golabi-cms-lfi-mock",
@@ -6094,6 +6095,7 @@ group "default" {
     "wp-easycart-4942-mock",
     "wp-easypost-4524-mock",
     "wp-ecommerce-cart-messages-xss-mock",
+    "wp-email-subscribers-2876-mock",
     "wp-email-subscribers-mock",
     "wp-emember-54811-mock",
     "wp-event-aggregator-mock",
@@ -6144,6 +6146,7 @@ group "default" {
     "wp-jssor-eventer-plugins-mock",
     "wp-kento-post-view-counter-geo-xss-mock",
     "wp-keyword-strategy-4537-mock",
+    "wp-layerslider-2879-mock",
     "wp-levelfourstorefront-mock",
     "wp-libre-form-mock",
     "wp-light-post-lfi-mock",
@@ -23133,6 +23136,15 @@ target "goanywhere-mock" {
   context    = "../docker/goanywhere-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/goanywhere-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "gocast-mock" {
+  name       = "gocast-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/gocast-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/gocast-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -61074,6 +61086,15 @@ target "wp-ecommerce-cart-messages-xss-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wp-email-subscribers-2876-mock" {
+  name       = "wp-email-subscribers-2876-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-email-subscribers-2876-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-email-subscribers-2876-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wp-email-subscribers-mock" {
   name       = "wp-email-subscribers-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -61521,6 +61542,15 @@ target "wp-keyword-strategy-4537-mock" {
   context    = "../docker/wp-keyword-strategy-4537-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-keyword-strategy-4537-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-layerslider-2879-mock" {
+  name       = "wp-layerslider-2879-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-layerslider-2879-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-layerslider-2879-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
