@@ -28390,6 +28390,15 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wowza-streaming-engine-detect-mock
 - wowza-streaming-engine/wowza-streaming-engine-detect
 
+## wp-2024-lot4118-mock
+- wordpress-aadmy/CVE-2024-9837
+- wordpress-enable-shortcodes-widgets/CVE-2024-9846
+- wordpress-enable-shortcodes-widgets/CVE-2024-9846-comment
+- wordpress-redux-framework/CVE-2024-6828
+- wordpress-social-link-pages/CVE-2024-3555
+- wordpress-uix-slideshow/CVE-2024-9839
+- wordpress-uix-slideshow/CVE-2024-9839-comment
+
 ## wp-2025-lot2182-mock
 - wordpress-azurecurve-shortcodes-in-comments/CVE-2025-2809
 - wordpress-azurecurve-shortcodes-in-comments/CVE-2025-2809-comment
