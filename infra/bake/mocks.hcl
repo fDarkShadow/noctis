@@ -1045,6 +1045,7 @@ group "default" {
     "cwp-67888-mock",
     "cwp-detect-mock",
     "cyberaudit-web-mock",
+    "cyberpanel-51568-mock",
     "cyberpanel-mock",
     "cyberstrong-eshop-mock",
     "cyclades-detect-mock",
@@ -1403,6 +1404,7 @@ group "default" {
     "eclime-mock",
     "eclipse-help-4647-mock",
     "eclipse-help-7271-mock",
+    "eclipse-rse-mock",
     "ecoder-edit-mode-xss-mock",
     "edgecore-es3526xa-detect-mock",
     "edgecore-es3526xa-mock",
@@ -1916,6 +1918,7 @@ group "default" {
     "groupoffice-mock",
     "groupwise-admin-console-detect-mock",
     "gscripts-dns-tools-mock",
+    "gtb-console-mock",
     "guardian-34113-mock",
     "guardian-language-system-mock",
     "guppy-2026-mock",
@@ -3107,6 +3110,7 @@ group "default" {
     "minicms-update-mock",
     "minidvblinux-webif-mock",
     "minio-mock",
+    "miniorange-2172-mock",
     "miniorange-47670-mock",
     "miniorange-77995-mock",
     "miniorange-78074-mock",
@@ -3269,6 +3273,7 @@ group "default" {
     "myre-agent-sqli-mock",
     "myre-mock",
     "myscada-mypro-24865-mock",
+    "myscada-mypro-47407-mock",
     "myserver-2516-mock",
     "myserver-mock",
     "mysql-enterprise-monitor-detect-mock",
@@ -4892,6 +4897,7 @@ group "default" {
     "survey-and-poll-mock",
     "surya-mock",
     "suse-sdbsearch-mock",
+    "sv100-companion-mock",
     "sveltekit-114063-mock",
     "svn-entries-mock",
     "swdesk-signin-mock",
@@ -6270,6 +6276,7 @@ group "default" {
     "wp-sendpress-2026-mock",
     "wp-seotheme-mock",
     "wp-shop-styling-mock",
+    "wp-shop-widgets-mock",
     "wp-sicaptcha-5190-mock",
     "wp-signup-signin-mock",
     "wp-simple-ads-manager-mock",
@@ -15919,6 +15926,15 @@ target "cyberaudit-web-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "cyberpanel-51568-mock" {
+  name       = "cyberpanel-51568-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cyberpanel-51568-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cyberpanel-51568-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "cyberpanel-mock" {
   name       = "cyberpanel-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -19116,6 +19132,15 @@ target "eclipse-help-7271-mock" {
   context    = "../docker/eclipse-help-7271-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/eclipse-help-7271-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "eclipse-rse-mock" {
+  name       = "eclipse-rse-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/eclipse-rse-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/eclipse-rse-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -23707,6 +23732,15 @@ target "gscripts-dns-tools-mock" {
   context    = "../docker/gscripts-dns-tools-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/gscripts-dns-tools-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "gtb-console-mock" {
+  name       = "gtb-console-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/gtb-console-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/gtb-console-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -34363,6 +34397,15 @@ target "minio-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "miniorange-2172-mock" {
+  name       = "miniorange-2172-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/miniorange-2172-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/miniorange-2172-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "miniorange-47670-mock" {
   name       = "miniorange-47670-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -35805,6 +35848,15 @@ target "myscada-mypro-24865-mock" {
   context    = "../docker/myscada-mypro-24865-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/myscada-mypro-24865-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "myscada-mypro-47407-mock" {
+  name       = "myscada-mypro-47407-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/myscada-mypro-47407-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/myscada-mypro-47407-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -50301,6 +50353,15 @@ target "suse-sdbsearch-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "sv100-companion-mock" {
+  name       = "sv100-companion-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sv100-companion-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sv100-companion-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "sveltekit-114063-mock" {
   name       = "sveltekit-114063-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -62672,6 +62733,15 @@ target "wp-shop-styling-mock" {
   context    = "../docker/wp-shop-styling-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-shop-styling-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-shop-widgets-mock" {
+  name       = "wp-shop-widgets-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-shop-widgets-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-shop-widgets-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
-"""GFI Archiver ArchiverSpaApi (CVE-2025-35940). Modes (GFI_MODE): vuln (tokens signed with the shared key
-are accepted), patched (another key), open (answers everything, no authentication at all)."""
+"""GFI Archiver ArchiverSpaApi (CVE-2025-35940) and Telerik upload handler (CVE-2024-11948). Modes (GFI_MODE): vuln (tokens signed with the shared key
+are accepted), patched (another key), open (answers everything, no authentication at all),
+echo (reflects uploads back)."""
 import base64
 import hashlib
 import hmac
 import json
 import os
+import re
 import time
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
@@ -30,6 +32,10 @@ def valid(token):
     except (ValueError, KeyError):
         return False
 
+# CVE-2024-11948: Telerik RadAsyncUpload handler. Only the vuln mode accepts the settings made with the default key.
+RAU_PATH = "/Archiver/Telerik.Web.UI.WebResource.axd?type=rau"
+RAU_DEFAULT = ("ATTu5i4R+ViNFYO6kst0jC11wM/1iqH+W/isjhaDjNuCI7eJ/BY5d1E9eqZK27CJCMuon9u8/hgRIM/cTlgLlv4qOYjPBjs81Y3dAZAdtIr3TXiCmZi9M09a1BYMxjvGKfVky3b7PoOppeWS/3rglRz+k6vJPHJ6XN7FeOPwogtkUK+rVtxVkbM1c2vaKmO/QzAaeEK3rnIXuHN31yujs9lq8/n2u76zLgthZ1l4VHq+WeJt0KI4czTfrT6QhMSmqT/ypO6aa4xwxd/4gpildc4ilvMicisz3EsX+iOkAXmCPlRmkDeMT/JMkvpJyJxv6kuVl2fLxluBIwTP5suY4AUf+busEZPZsr0l26S/3UCytMyzCQSQIa6AjqKXsiFrhg/asoQbc2gpptlUrR2hVs5gVL3UH6DmqkNwKMxu1ivKc/CXjs+JDycX6RQwmVexKztoNYqKbUX+MDfDx0gzL1eyXdizqJnpNvrWVe5ppk1SFl/74Bj1utUp4Bc8Hds2RnB+LT9fQBNiWnwCypL8b9qM4+Icj3bnQxomqZsfCX5qKiPu3pst75YSbiz9EnAjm32bkizTp/gVucx700Hzpa/E0qndozOhYAwK9d344oQUZzpGskFh1slJvOlbmTniJ6W9DWACtHvmJPDoSmVEhga0+M4DCAmax13vheBvXK7lGYmqYgV06RIBBPjtFDZzzcaXxwoPG/88s7HOBdLcAjMIholIaOevqlukzEx5E3aX97iHynuvJLUwjTvlXVndMVAMKG5fW6MKhzRd+rrakCwYqQV43UN4L7/MlwWsnpSM8BbSBW23NWvnrW7yGkJ1Bg42gQBk0eYi7a2xgpjEo/E7gpvQS0NTHqxVoHVL+CNRzXtcnoFjAmXfPjt3L7Wk07JHMpLgLYnqA2qXEfDu3HBMGpjeMSJI0rygJg4qC9Ca+5iBg1FIYdn0XaXb+SpOqJO21uxugrNRXno4Hei36M/7eER7WpqeW2x2zybrNm9euhMi/fxz6IPK+9JaIs9H&6R/cGaqQeHVAzdJ9wTFOyCsrMSTtqcjLe8AHwiPckPDUwecnJyNlkDYwDQpxGYQ9hs6YxhupK310sbCbtXB4H6Dz5rGNL40nkkyo4j2clmRr08jtFsPQ0RpE5BGsulPT3l0MxyAvPFMs8bMybUyAP+9RB9LoHE3Xo8BqDadX3HTm9fLowZsSG1mduE0zfyrJxg6L1QuIVne83dmr2l3ZYg3uvRgTqe3glVYOrb+4LmDXjJU5NOWh8NdxtLqHhtAumCs2gg7LLX+N7ECKHc+n5jizD5ECNpqc2KEROmt743mT4JRBB9x1f0gX5IrKBJECdZ86JyDb4PEIuHpQwM+1SA==")
+
 
 class Handler(BaseHTTPRequestHandler):
     def log_message(self, *args):
@@ -43,7 +49,22 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
+    def do_POST(self):
+        body = self.rfile.read(int(self.headers.get("Content-Length", 0))).decode(errors="replace")
+        name = re.search(r'name="fileName"\r\n\r\n([A-Za-z0-9.-]+)\r\n', body)
+        if self.path == RAU_PATH and name and MODE == "echo":
+            self._send(200, body, "text/plain")
+        elif self.path == RAU_PATH and name and MODE == "vuln" and RAU_DEFAULT in body:
+            self._send(200, json.dumps({"fileInfo": {"FileName": name.group(1), "ContentLength": 12}, "metaData": "x"}))
+        elif self.path == RAU_PATH:
+            self._send(500, "error", "text/plain")
+        else:
+            self._send(404, "Not found", "text/plain")
+
     def do_GET(self):
+        if self.path == RAU_PATH and MODE in ("vuln", "patched", "echo"):
+            self._send(200, '{ "message" : "RadAsyncUpload handler is registered successfully, however, it may not be accessed directly." }')
+            return
         if self.path != "/ArchiverSpaApi/api/archive/search/saved":
             self._send(404, "Not found", "text/plain")
             return
