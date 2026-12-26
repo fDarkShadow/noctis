@@ -2,7 +2,7 @@
 """Mock for CVE-2024-32589, 33567, 13513, 12315, 12330 and 13567 (five WordPress plugins).
 
 BOA_MODE: vuln, patched, other (plain WordPress), catchall (every probe answers positively
-whatever it asks, no Barcode Scanner readme) or activeonly (vulnerable behaviour, no readme).
+whatever it asks, no Barcode Scanner readme), activeonly (vulnerable behaviour, no readme) or refuseonly (fixed behaviour, no readme).
 """
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -54,7 +54,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         path = urlsplit(self.path).path
-        if MODE not in ("other", "activeonly") and path in readmes() and not (MODE == "catchall" and path == BARCODE):
+        if MODE not in ("other", "activeonly", "refuseonly") and path in readmes() and not (MODE == "catchall" and path == BARCODE):
             return self._send(200, readmes()[path], "text/plain")
         if MODE == "activeonly" and path == P + "oliver-pos/readme.txt":
             return self._send(200, readme("Oliver POS - A WooCommerce Point of Sale (POS)", "trunk"), "text/plain")
