@@ -12043,6 +12043,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-fluent-community/CVE-2025-39550
 - wordpress-fluent-smtp/CVE-2021-24528
 - wordpress-fluent-smtp/CVE-2023-0219
+- wordpress-fluent-smtp/CVE-2024-9511
 - wordpress-follow-my-blog-post/CVE-2025-64258
 - wordpress-follow-my-blog-post/CVE-2025-68547
 - wordpress-foogallery/CVE-2023-29439
@@ -12940,6 +12941,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-smart-import/CVE-2025-47453
 - wordpress-wp-smushit/CVE-2017-15079
 - wordpress-wp-smushit/CVE-2022-1009
+- wordpress-wp-social/CVE-2024-9501
 - wordpress-wp-statistics/CVE-2017-10991
 - wordpress-wp-statistics/CVE-2017-18515
 - wordpress-wp-statistics/CVE-2019-10864
@@ -13015,6 +13017,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wpdiscuz/CVE-2023-3869
 - wordpress-wpdiscuz/CVE-2023-3998
 - wordpress-wpdiscuz/CVE-2023-47185
+- wordpress-wpdiscuz/CVE-2024-9488
 - wordpress-wpforms-lite/CVE-2024-11205
 - wordpress-wpforms-lite/CVE-2024-13403
 - wordpress-wpforo/CVE-2018-16613
@@ -27868,6 +27871,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-user-files/CVE-2025-23953
 - wordpress-user-files/CVE-2025-23953-upload
 
+## wordpress-userplus-9518-mock
+- wordpress-userplus/CVE-2024-9518
+
 ## wordpress-video-list-mock
 - wordpress-video-list-manager/CVE-2025-52831
 
@@ -27923,6 +27929,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-wpforo-4203-mock
 - wordpress-wpforo/CVE-2025-4203
+
+## wordpress-wpforo-43289-mock
+- wordpress-wpforo/CVE-2024-43289
 
 ## wordpress-wpforo-5097-mock
 - wordpress-wpforo/CVE-2026-5097

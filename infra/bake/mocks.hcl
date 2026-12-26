@@ -6071,6 +6071,7 @@ group "default" {
     "wordpress-ultimate-auction-pro-mock",
     "wordpress-urna-cozystay-patiotime-photography-docket-mock",
     "wordpress-user-files-mock",
+    "wordpress-userplus-9518-mock",
     "wordpress-video-list-mock",
     "wordpress-videowall-xss-mock",
     "wordpress-vidshop-filemanager-mock",
@@ -6089,6 +6090,7 @@ group "default" {
     "wordpress-wpformify-mock",
     "wordpress-wpforo-119155-mock",
     "wordpress-wpforo-4203-mock",
+    "wordpress-wpforo-43289-mock",
     "wordpress-wpforo-5097-mock",
     "wordpress-wpguppy-mock",
     "wordpress-wpguppy-typing-mock",
@@ -60954,6 +60956,15 @@ target "wordpress-user-files-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-userplus-9518-mock" {
+  name       = "wordpress-userplus-9518-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-userplus-9518-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-userplus-9518-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-video-list-mock" {
   name       = "wordpress-video-list-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -61113,6 +61124,15 @@ target "wordpress-wpforo-4203-mock" {
   context    = "../docker/wordpress-wpforo-4203-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-wpforo-4203-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-wpforo-43289-mock" {
+  name       = "wordpress-wpforo-43289-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-wpforo-43289-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-wpforo-43289-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
