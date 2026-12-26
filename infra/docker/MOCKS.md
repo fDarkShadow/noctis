@@ -15795,6 +15795,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-loginpress-pro/CVE-2026-12597
 - wordpress-loginpress-pro/CVE-2026-12598
 
+## lot4036-wp-mock
+- wordpress-edwiser-bridge/CVE-2024-4186
+- wordpress-tutor-lms/CVE-2024-4223
+
 ## lot477-mock
 - aisoc/CVE-2026-103055
 - marmite/CVE-2026-102811
@@ -20844,6 +20848,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## pihole-dns-detect-mock
 - pi-hole/pihole-dns-detect
+
+## pimax-rpc-mock
+- pimax-play/CVE-2024-41889
 
 ## pimpmylog-mock
 - pimpmylog/CVE-2023-53895
