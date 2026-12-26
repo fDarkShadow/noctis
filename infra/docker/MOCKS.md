@@ -5658,6 +5658,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## facilcms-albums-mock
 - facilcms/facilcms-modules-albums-id-sqli
 
+## factorytalk-view-mock
+- factorytalk-view/CVE-2024-45824
+
 ## fake-identd-mock
 - general/fake-identd
 
@@ -19632,6 +19635,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## openvas-oap-detect-mock
 - greenbone/openvas-administrator-detect
+
+## openvidreview-mock
+- openvidreview/CVE-2024-46054
 
 ## openviking-mock
 - openviking/CVE-2026-22207
