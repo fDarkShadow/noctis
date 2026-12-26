@@ -450,6 +450,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## aj-report-mock
 - aj-report/CVE-2026-120209
 
+## aj-report-swagger-mock
+- aj-report/CVE-2024-7314
+
 ## aj-report-tokenfilter-mock
 - aj-report/CVE-2024-52786
 
@@ -30592,6 +30595,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## zywall-usg-export-mock
 - zywall-usg/zywall-usg-export-cgi-config-disclosure
 
+## zyxel-11494-mock
+- zyxel/CVE-2024-11494
+
 ## zyxel-28770-mock
 - zyxel/zyxel-export-log-file-read
 
@@ -30601,8 +30607,14 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## zyxel-4093-mock
 - zyxel/zyxel-rompager-rpauth-xss
 
+## zyxel-42057-mock
+- zyxel/CVE-2024-42057
+
 ## zyxel-4473-mock
 - zyxel/zyxel-nas-favicon-auth-bypass
+
+## zyxel-8234-mock
+- zyxel/CVE-2024-8234
 
 ## zyxel-9054-mock
 - zyxel/CVE-2020-9054
