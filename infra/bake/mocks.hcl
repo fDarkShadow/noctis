@@ -1995,6 +1995,7 @@ group "default" {
     "hcl-domino-detect-mock",
     "headlessx-redis-mock",
     "healthd-detect-mock",
+    "heateor-loginizer-swift-mock",
     "helmholz-rex100-mock",
     "helpcenterlive-mock",
     "helpdesk-knowledgebase-xss-mock",
@@ -24568,6 +24569,15 @@ target "healthd-detect-mock" {
   context    = "../docker/healthd-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/healthd-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "heateor-loginizer-swift-mock" {
+  name       = "heateor-loginizer-swift-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/heateor-loginizer-swift-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/heateor-loginizer-swift-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
