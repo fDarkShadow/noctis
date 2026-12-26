@@ -13628,7 +13628,7 @@
   "wordpress-miniorange-discord-integration/CVE-2025-47672.yaml": "ecd886c1c89372ef7d73637c1c1d1b54b26d48664995fd20ae68eb895c2a7336",
   "wordpress-miniorange-discord-integration/CVE-2026-59545.yaml": "7816f3625fbda1570065b782420a130a35d814ed1e6ca969104ba240cb6338c3",
   "wordpress-miniorange-firebase-otp/CVE-2025-7665.yaml": "0606c29ccaf7187613caaa8b5424ad61d69cd5eefcd92dd8fb79dba5861e8c2f",
-  "wordpress-miniorange-malware-scanner/CVE-2024-2172.yaml": "192b0e854748fec4d5874cee7fb8edec8536195f13837c1ac2723aff80b8308e",
+  "wordpress-miniorange-malware-scanner/CVE-2024-2172.yaml": "cb63fbf1c9253b98756cfa0fe0a912d27b7e3a51236cf394af1d4d7baa9ea32f",
   "wordpress-miniorange-oauth-20-server/CVE-2026-65520.yaml": "888a7ac2b43cbaa7227ce052879e698ed98c689246615b9646046fe17e676506",
   "wordpress-miniorange-oauth-client/CVE-2025-9485.yaml": "e0d73aaf6d4aef2aafd620bc71841a504593c8b4bb2ce270efb053d767ca1ec1",
   "wordpress-miniorange-oauth-client/CVE-2026-28008.yaml": "1ce2a868d6a0c760d980c9ae49972926552fb386120505a62b1841f0cbd9ef6c",

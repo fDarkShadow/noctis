@@ -29,7 +29,7 @@ class Handler(BaseHTTPRequestHandler):
         if MODE == "other" or url.path != "/ccapi.php":
             return self._send(404, "Not found", "text/html")
         query = parse_qs(url.query)
-        delay = re.search(r";SELECT pg_sleep\((\d+)\)", query.get("userId", [""])[0])
+        delay = re.fullmatch(r"-1;SELECT pg_sleep\((\d+)\);SELECT 1/0\Z", query.get("userId", [""])[0])
         if MODE == "slow":
             time.sleep(7)
         elif MODE == "vuln" and query.get("action") == ["setTermsHash"] and delay:
