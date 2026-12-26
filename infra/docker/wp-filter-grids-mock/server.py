@@ -6,7 +6,6 @@ noasset: vulnerable inclusion, assets without ?ver=. filtered: 2.8.31 assets, ad
 catchall: every admin-ajax reply carries OPML. other: a site without the plugin."""
 import os
 import re
-import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlsplit
 

@@ -3,7 +3,7 @@
 
 vuln: 6.6.8, the callback sleeps when more_info carries SLEEP(n). patched: 6.6.9, no delay.
 filtered: 6.6.8 readme but the delay never happens (a filtering proxy). slow: every callback takes 6 s.
-other: the readme of another plugin, and a callback that would sleep."""
+old: a 1.x readme. other: the readme of another plugin, and a callback that would sleep."""
 import os
 import re
 import time
@@ -44,14 +44,13 @@ class Handler(BaseHTTPRequestHandler):
         path, q = self._route()
         if path == "/wp-content/plugins/payplus-payment-gateway/readme.txt":
             title = "Some Other Gateway" if MODE == "other" else "PayPlus Payment Gateway"
-            return self._send(200, readme(title, "6.6.9" if MODE == "patched" else "6.6.8"), "text/plain")
+            return self._send(200, readme(title, {"patched": "6.6.9", "old": "1.4.23"}.get(MODE, "6.6.8")), "text/plain")
         if path == "/" and q.get("wc-api") == ["payplus_gateway"]:
             sleep = re.search(r"SLEEP\((\d+)\)", q.get("more_info", [""])[0])
             if MODE == "slow":
                 time.sleep(6)
-            elif sleep and MODE in ("vuln", "other", "patched"):
-                if MODE != "patched":
-                    time.sleep(min(int(sleep.group(1)), 10))
+            elif sleep and MODE in ("vuln", "other", "old"):
+                time.sleep(min(int(sleep.group(1)), 10))
             return self._send(302, "", extra=[("Location", "/checkout/order-received/")])
         return self._send(404, "Not found")
 

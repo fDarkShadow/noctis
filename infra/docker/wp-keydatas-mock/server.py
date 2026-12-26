@@ -5,8 +5,6 @@ vuln: 2.5.2 with the default publishing password. changed: 2.5.2, password set b
 patched: 2.6.2, password empty until set. keptdefault: 2.6.2 whose owner saved keydatas.com.
 catchall: 2.5.2 readme, and a publishing request that succeeds with any password. other: another plugin's readme."""
 import os
-import re
-import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlsplit
 

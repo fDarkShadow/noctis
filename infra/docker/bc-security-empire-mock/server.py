@@ -4,8 +4,6 @@
 vuln: 5.9.2, default account. patched: 5.9.3, default account. changed: 5.9.2, password changed.
 other: another API that hands out a token to the same form but has no Empire version."""
 import os
-import re
-import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlsplit
 
