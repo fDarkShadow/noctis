@@ -328,6 +328,7 @@ group "default" {
     "astrospaces-mock",
     "asus-1437-mock",
     "asus-4497-mock",
+    "asus-acl-bypass-mock",
     "asus-dsl-n55u-mock",
     "asus-mock",
     "asus-rt56u-mock",
@@ -5498,6 +5499,7 @@ group "default" {
     "webgrind-mock",
     "webgrind-rce-mock",
     "webgui-search-xss-mock",
+    "webhood-mock",
     "webid-4873-mock",
     "webid-converter-mock",
     "webid-getthumb-mock",
@@ -9519,6 +9521,15 @@ target "asus-4497-mock" {
   context    = "../docker/asus-4497-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/asus-4497-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "asus-acl-bypass-mock" {
+  name       = "asus-acl-bypass-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/asus-acl-bypass-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/asus-acl-bypass-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -55755,6 +55766,15 @@ target "webgui-search-xss-mock" {
   context    = "../docker/webgui-search-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/webgui-search-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "webhood-mock" {
+  name       = "webhood-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/webhood-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/webhood-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

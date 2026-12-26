@@ -995,6 +995,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - aruba-aos-s/CVE-2026-76743
 - arubaos-cx/CVE-2026-73749
 - arubaos-cx/CVE-2026-73778
+- arubaos/CVE-2024-31471
+- arubaos/CVE-2024-31472
+- arubaos/CVE-2024-31473
 - arubaos/CVE-2024-42393
 - arubaos/CVE-2024-42394
 - arubaos/CVE-2024-42395
@@ -1079,6 +1082,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## asus-4497-mock
 - asus/CVE-2011-4497
+
+## asus-acl-bypass-mock
+- asus/CVE-2024-3080
 
 ## asus-dsl-n55u-mock
 - asus/asus-dsl-n55u-reflected-xss
@@ -25595,6 +25601,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## webgui-search-xss-mock
 - webgui/webgui-search-keywords-xss
+
+## webhood-mock
+- webhood/CVE-2024-31218
 
 ## webid-4873-mock
 - webid/webid-active-auctions-lfi
