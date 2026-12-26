@@ -7444,7 +7444,6 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - chamilo/CVE-2023-4224
 - chamilo/CVE-2023-4225
 - chamilo/CVE-2023-4226
-- cleantalk-anti-spam/CVE-2024-10542
 - confluence/CVE-2015-8399
 - confluence/CVE-2016-4317
 - confluence/CVE-2016-6283
@@ -26467,6 +26466,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-clasifico-listing-mock
 - wordpress-clasifico-listing/CVE-2025-12882
+
+## wordpress-cleantalk-noc-mock
+- cleantalk-anti-spam/CVE-2024-10542
 
 ## wordpress-click-n-chat-mock
 - wordpress-click-n-chat/CVE-2026-92997

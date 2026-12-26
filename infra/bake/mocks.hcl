@@ -5736,6 +5736,7 @@ group "default" {
     "wordpress-cherry-plugin-mock",
     "wordpress-ciyashop-wpams-mock",
     "wordpress-clasifico-listing-mock",
+    "wordpress-cleantalk-noc-mock",
     "wordpress-click-n-chat-mock",
     "wordpress-clockstone-upload-mock",
     "wordpress-cloudflare-image-resizing-mock",
@@ -57851,6 +57852,15 @@ target "wordpress-clasifico-listing-mock" {
   context    = "../docker/wordpress-clasifico-listing-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-clasifico-listing-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-cleantalk-noc-mock" {
+  name       = "wordpress-cleantalk-noc-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-cleantalk-noc-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-cleantalk-noc-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
