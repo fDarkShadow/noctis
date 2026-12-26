@@ -205,6 +205,7 @@ group "default" {
     "andromeda-xss-mock",
     "angular-base64-upload-mock",
     "anima-gallery-mock",
+    "anka-build-cloud-mock",
     "annuaire-0899-mock",
     "anodyne-simm-mock",
     "ansibleforms-mock",
@@ -3521,6 +3522,7 @@ group "default" {
     "nitroshare-mock",
     "nitter-mock",
     "nivocart-mock",
+    "nixos-hydra-mock",
     "nntp-detect-mock",
     "nntp-server-detect-mock",
     "nntp-starttls-detect-mock",
@@ -5508,6 +5510,7 @@ group "default" {
     "vodafone-h500s-mock",
     "voipnow-mock",
     "voltronic-mock",
+    "vonets-traversal-mock",
     "vordel-traversal-mock",
     "voxlog-getphp-mock",
     "vpasswd-cgi-mock",
@@ -8601,6 +8604,15 @@ target "anima-gallery-mock" {
   context    = "../docker/anima-gallery-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/anima-gallery-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "anka-build-cloud-mock" {
+  name       = "anka-build-cloud-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/anka-build-cloud-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/anka-build-cloud-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -38263,6 +38275,15 @@ target "nivocart-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "nixos-hydra-mock" {
+  name       = "nixos-hydra-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/nixos-hydra-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/nixos-hydra-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "nntp-detect-mock" {
   name       = "nntp-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -56024,6 +56045,15 @@ target "voltronic-mock" {
   context    = "../docker/voltronic-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/voltronic-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "vonets-traversal-mock" {
+  name       = "vonets-traversal-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vonets-traversal-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vonets-traversal-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
