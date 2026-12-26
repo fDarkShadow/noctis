@@ -94,6 +94,7 @@ group "default" {
     "advantech-5152-mock",
     "advantech-deviceon-mock",
     "advantech-eki-mock",
+    "advantech-eki6333-mock",
     "advantech-mesr901-mock",
     "advantech-mock",
     "advantech-webaccess-detect-mock",
@@ -1958,6 +1959,7 @@ group "default" {
     "happy-helpdesk-67977-mock",
     "haproxy-dpapi-mock",
     "harmonic-nsg-9000-detect-mock",
+    "hasomed-elefant-mock",
     "hassan-shopping-cart-mock",
     "hastymail-4541-mock",
     "hastymail-4542-mock",
@@ -7460,6 +7462,15 @@ target "advantech-eki-mock" {
   context    = "../docker/advantech-eki-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/advantech-eki-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "advantech-eki6333-mock" {
+  name       = "advantech-eki6333-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/advantech-eki6333-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/advantech-eki6333-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -24138,6 +24149,15 @@ target "harmonic-nsg-9000-detect-mock" {
   context    = "../docker/harmonic-nsg-9000-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/harmonic-nsg-9000-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "hasomed-elefant-mock" {
+  name       = "hasomed-elefant-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hasomed-elefant-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hasomed-elefant-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
