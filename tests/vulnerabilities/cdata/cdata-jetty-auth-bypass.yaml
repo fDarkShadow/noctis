@@ -1,16 +1,18 @@
-# CData API Server / Connect (Java, embedded Jetty) path traversal (Tenable TRA-2024-09, CData KB "Jetty Security
+# CData API Server, Connect, Arc and Sync (Java, embedded Jetty) path traversal (Tenable TRA-2024-09, CData KB "Jetty Security
 # Notice"). Read-only: one request for the settings, one for the same settings behind /ui/..\ . tcp_connect keeps the
 # backslashes on the wire.
 uid: 2fa8af8d-9dc8-444d-b22a-efe6650d8531
-name: "CData API Server / Connect path traversal authentication bypass (CVE-2024-31848, CVE-2024-31849)"
+name: "CData Jetty path traversal authentication bypass (CVE-2024-31848 to CVE-2024-31851)"
 description: |
-  The Java editions of CData API Server (before 23.4.8844) and CData Connect (before 23.4.8846) on the embedded
-  Jetty server accept backslashes in the path, so a path that starts in the public /ui/ folder reaches pages that
-  require a session. The test first asks for the settings directly and expects the redirect to the login page, then
-  asks for them through /ui/ with a backslash traversal. The finding is raised when the second request returns the
-  settings file. Both requests only read, and the returned settings are not copied into the report.
+  The Java editions of CData API Server (before 23.4.8844), Connect (before 23.4.8846), Arc (before 23.4.8839)
+  and Sync (before 23.4.8843) on the embedded Jetty server accept backslashes in the path, so a path that starts
+  in the public /ui/ folder reaches pages that require a session. The test first asks for the settings directly and
+  expects the redirect to the login page, then asks for them through /ui/ with a backslash traversal. The finding
+  is raised when the second request returns the settings file. Both requests only read, and the returned settings
+  are not copied into the report. Nothing seen before login tells the four products apart: CVE-2024-31848 is API
+  Server, 31849 Connect, 31850 Arc and 31851 Sync.
 category: auth-bypass
-cves: [CVE-2024-31848, CVE-2024-31849]
+cves: [CVE-2024-31848, CVE-2024-31849, CVE-2024-31850, CVE-2024-31851]
 cvss: 9.8
 severity: critical
 confidence_base: 0.30
@@ -21,6 +23,8 @@ version: "1.0.0"
 references:
   - "https://nvd.nist.gov/vuln/detail/CVE-2024-31848"
   - "https://nvd.nist.gov/vuln/detail/CVE-2024-31849"
+  - "https://nvd.nist.gov/vuln/detail/CVE-2024-31850"
+  - "https://nvd.nist.gov/vuln/detail/CVE-2024-31851"
   - "https://www.tenable.com/security/research/tra-2024-09"
   - "https://www.cdata.com/kb/entries/jetty-cve-0324.rst"
 
@@ -47,17 +51,26 @@ steps:
     timeout_secs: 15
     store_as: bypass
 
+  # The match step copies its whole source into the report, so it only ever sees a boolean, never the settings.
+  - id: check-settings
+    action: script
+    store_as: leaked
+    condition: "gate"
+    code: |
+      let b = if type_of(bypass) == "map" && type_of(bypass.banner) == "string" { bypass.banner } else { "" };
+      ereg("^HTTP/1\\.[01] 200", b) && egrep("(?i)^content-disposition:.*filename=\"?GetSettings\\.json", b) != ""
+
   - id: settings-returned
     action: match
-    source: bypass.banner
-    pattern: '(?is)^HTTP/1\.[01] 200.*content-disposition:[^\n]*filename="?GetSettings\.json'
-    condition: "gate"
+    source: leaked
+    pattern: '^true$'
+    condition: "gate && leaked == true"
     on_match:
       stop: true
       finding:
         title: "CData settings read without authentication through a path traversal"
         description: "The settings are refused on their direct address and returned through /ui/ with a backslash traversal."
-        remediation: "Upgrade CData API Server to 23.4.8844 or later, or CData Connect to 23.4.8846 or later."
+        remediation: "Upgrade to API Server 23.4.8844, Connect 23.4.8846, Arc 23.4.8839, Sync 23.4.8843 or later."
         confidence_delta: 0.65
         qod: 97
         evidence: "GET /src/getSettings.rsb redirects to login.rst; GET /ui/..\\src\\getSettings.rsb returns GetSettings.json"

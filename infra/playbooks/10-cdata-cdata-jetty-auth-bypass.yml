@@ -4,7 +4,7 @@
   gather_facts: false
   vars:
     cve_id: "cdata-jetty-auth-bypass"
-    expected_cves: ["CVE-2024-31848", "CVE-2024-31849"]
+    expected_cves: ["CVE-2024-31848", "CVE-2024-31849", "CVE-2024-31850", "CVE-2024-31851"]
     feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/cdata/cdata-jetty-auth-bypass.yaml"
   roles:
     - common_docker
