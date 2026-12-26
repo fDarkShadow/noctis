@@ -27059,6 +27059,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-author-enum-mock
 - wordpress/author-id-user-disclosure
 
+## wordpress-automatic-translation-mock
+- wordpress-automatic-translation/CVE-2024-50493
+
 ## wordpress-avada-2340-mock
 - wordpress/CVE-2024-2340
 
@@ -27855,6 +27858,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-motors-6806-mock
 - wordpress-motors/CVE-2026-6806
 
+## wordpress-multi-purpose-mail-form-mock
+- wordpress-multi-purpose-mail-form/CVE-2024-50484
+
 ## wordpress-music-store-welcart-mock
 - wordpress-music-store/CVE-2026-82304
 - wordpress-welcart/CVE-2026-19887
@@ -28404,6 +28410,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-watchtowerhq-mock
 - wordpress-watchtowerhq/CVE-2024-9933
 
+## wordpress-wc-sudan-payment-gateway-mock
+- wordpress-wc-sudan-payment-gateway/CVE-2024-50494
+
 ## wordpress-wcpa-pro-mock
 - wordpress-woo-custom-product-addons-pro/CVE-2026-4001
 
@@ -28412,6 +28421,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-woo-events-mock
 - wordpress-woo-events/CVE-2024-8671
+
+## wordpress-woo-product-design-mock
+- wordpress-woo-product-design/CVE-2024-50482
 
 ## wordpress-woo-social-login-mock
 - wordpress-woo-social-login/CVE-2024-10114
@@ -28436,6 +28448,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-wp-members-mock
 - wordpress-wp-members/wp-members-register-xss
+
+## wordpress-wp-propagator-mock
+- wordpress-wp-propagator/CVE-2024-50495
 
 ## wordpress-wp-realestate-mock
 - wordpress-wp-realestate/CVE-2025-2237
