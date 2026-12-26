@@ -2386,6 +2386,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## calibre-73249-mock
 - calibre/CVE-2026-73249
 
+## calibre-cdbcmd-mock
+- calibre/CVE-2024-6782
+
 ## calibre-static-traversal-mock
 - calibre/calibre-static-traversal
 
@@ -4303,6 +4306,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - dell-unity/CVE-2025-24383
 - dell-unity/CVE-2025-36604
 
+## delmia-apriso-mock
+- delmia-apriso/CVE-2024-3300
+
 ## delta-dvp12se-mock
 - delta-dvp12se/CVE-2026-12819
 
@@ -5157,6 +5163,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## eccube-154041-mock
 - eccube/CVE-2026-154041
+
+## echarge-salia-mock
+- echarge-salia/CVE-2024-11666
 
 ## echelon-ilon-detect-mock
 - echelon-ilon/echelon-ilon-detect
@@ -8597,6 +8606,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-ads-pro/CVE-2024-13322
 - wordpress-advanced-posts-listing/CVE-2026-39796
 - wordpress-aeroscroll-gallery/CVE-2025-49451
+- wordpress-affiliate-pro/CVE-2024-9289
 - wordpress-affiliatewp/CVE-2025-8877
 - wordpress-age-restriction/CVE-2025-7401
 - wordpress-agora-theme/CVE-2026-65578
@@ -8668,6 +8678,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-dzs-videogallery/CVE-2025-47552
 - wordpress-easyeat-theme/CVE-2025-53433
 - wordpress-ebook-store/CVE-2025-7437
+- wordpress-echo-rss/CVE-2024-9265
 - wordpress-echo-rss/CVE-2025-4391
 - wordpress-echo-theme/CVE-2025-53432
 - wordpress-education-theme/CVE-2026-66483
@@ -8846,6 +8857,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-store-toolkit/CVE-2025-60204
 - wordpress-storekeeper/CVE-2025-47687
 - wordpress-story-chief/CVE-2025-7441
+- wordpress-super-backup/CVE-2024-9290
 - wordpress-super-store-finder/CVE-2025-52720
 - wordpress-swp-portfolio/CVE-2025-69375
 - wordpress-taskbot/CVE-2026-39753
@@ -8853,6 +8865,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-the-wound/CVE-2025-2558
 - wordpress-theme-exzo/CVE-2025-69393
 - wordpress-tiger-theme/CVE-2025-13675
+- wordpress-timetics/CVE-2024-9263
 - wordpress-tmm-content-composer/CVE-2025-53299
 - wordpress-topper-pack/CVE-2025-68841
 - wordpress-tourfic-pro/CVE-2026-39774
@@ -14995,6 +15008,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## jupyter-mock
 - general/jupyter-no-auth
 
+## jupyter-server-proxy-mock
+- jupyter/CVE-2024-28179
+
 ## justaddcommerce-rtm-log-mock
 - rich-media-justaddcommerce/justaddcommerce-rtm-log-exposed
 
@@ -15579,6 +15595,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## linear-emerge-7256-mock
 - linear-emerge/CVE-2019-7256
+
+## linear-emerge-9441-mock
+- linear-emerge/CVE-2024-9441
 
 ## link-station-pro-login-mock
 - link-station-pro/link-station-pro-admin-login-sqli-bypass
@@ -23199,6 +23218,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## smartos-mock
 - adtran-smartos/CVE-2026-132152
 
+## smartsearchwp-mock
+- wordpress-smartsearchwp/CVE-2024-6847
+
 ## smartshop-25341-mock
 - smartshop/CVE-2018-25341
 
@@ -26046,6 +26068,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## whatsupgold-2531-mock
 - whatsupgold/CVE-2006-2531
 
+## whatsupgold-appjson-mock
+- whatsupgold/CVE-2024-5012
+
 ## whatsupgold-maincfgret-mock
 - whatsupgold/CVE-2004-0798
 
@@ -26054,6 +26079,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## whatsupgold-sqli-mock
 - whatsupgold/CVE-2024-6670
+
+## whatsupgold-statmon-mock
+- whatsupgold/CVE-2024-6671
 
 ## whatsupgold-testcontroller-mock
 - whatsupgold/CVE-2024-4883
@@ -27976,6 +28004,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-whois-5194-mock
 - wordpress/CVE-2011-5194
+
+## wordpress-woo-events-mock
+- wordpress-woo-events/CVE-2024-8671
 
 ## wordpress-woo-social-login-mock
 - wordpress-woo-social-login/CVE-2024-10114
