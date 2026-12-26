@@ -1214,6 +1214,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## audi-utr-mock
 - audi-utr/CVE-2025-45584
 
+## audio-record-mock
+- wordpress-audio-record/CVE-2024-51792
+- wordpress-audio-record/CVE-2024-51792-upload
+
 ## audiobookshelf-mock
 - audiobookshelf/CVE-2025-25205
 
@@ -4447,6 +4451,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## developer-tools-mock
 - developer-tools/CVE-2025-9314
 
+## devexhub-gallery-mock
+- wordpress-devexhub-gallery/CVE-2024-52373
+- wordpress-devexhub-gallery/CVE-2024-52373-upload
+
 ## device42-appliance-manager-mock
 - device42/device42-appliance-manager-default-credentials
 - device42/device42-appliance-manager-ping-command-injection
@@ -5226,6 +5234,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ea-gbook-mock
 - ea-gbook/CVE-2009-5095
+
+## easy-csv-importer-mock
+- wordpress-easy-csv-importer/CVE-2024-52372
+- wordpress-easy-csv-importer/CVE-2024-52372-upload
 
 ## easy-file-sharing-mock
 - easy-file-sharing/CVE-2006-5714
@@ -16462,6 +16474,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## madara-mock
 - wordpress-theme-madara/CVE-2025-4524
 
+## made-it-forms-mock
+- wordpress-forms-by-made-it/CVE-2024-51791
+
 ## madong-mock
 - madong/CVE-2026-120446
 
@@ -22287,6 +22302,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## reos-jobs-lang-lfi-mock
 - reos/reos-jobs-lang-lfi
 
+## repairbuddy-mock
+- wordpress-computer-repair-shop/CVE-2024-51793
+- wordpress-computer-repair-shop/CVE-2024-51793-upload
+
 ## repomix-web-mock
 - repomix/CVE-2026-59703
 
@@ -27098,10 +27117,6 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-assistant-nextgen-mock
 - wordpress-assistant-for-nextgen-gallery/CVE-2025-7641
 
-## wordpress-audio-record-mock
-- wordpress-audio-record/CVE-2024-51792
-- wordpress-audio-record/CVE-2024-51792-upload
-
 ## wordpress-author-enum-mock
 - wordpress/author-id-user-disclosure
 
@@ -27258,10 +27273,6 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-community-events-12646-mock
 - wordpress-community-events/CVE-2025-12646
 
-## wordpress-computer-repair-shop-mock
-- wordpress-computer-repair-shop/CVE-2024-51793
-- wordpress-computer-repair-shop/CVE-2024-51793-upload
-
 ## wordpress-contact-form-by-supsystic-mock
 - wordpress-contact-form-by-supsystic/CVE-2026-4257
 
@@ -27340,10 +27351,6 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-designfolio-plus-mock
 - wordpress/wordpress-designfolio-plus-upload-file
 
-## wordpress-devexhub-gallery-mock
-- wordpress-devexhub-gallery/CVE-2024-52373
-- wordpress-devexhub-gallery/CVE-2024-52373-upload
-
 ## wordpress-directiq-mock
 - wordpress-directiq/CVE-2025-52829
 
@@ -27374,10 +27381,6 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-dzs-videogallery-xss-mock
 - wordpress/wordpress-dzs-videogallery-ajax-xss
-
-## wordpress-easy-csv-importer-mock
-- wordpress-easy-csv-importer/CVE-2024-52372
-- wordpress-easy-csv-importer/CVE-2024-52372-upload
 
 ## wordpress-easy-form-builder-mock
 - wordpress-easy-form-builder/CVE-2025-54678
@@ -27450,9 +27453,6 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-formidable-charts-mock
 - wordpress-formidable-charts/CVE-2026-15990
-
-## wordpress-forms-by-made-it-mock
-- wordpress-forms-by-made-it/CVE-2024-51791
 
 ## wordpress-foxypress-mock
 - wordpress/wordpress-foxypress-inventory-csv-exposure
