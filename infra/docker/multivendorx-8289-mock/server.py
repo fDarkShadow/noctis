@@ -2,7 +2,7 @@
 """WordPress + MultiVendorX CVE-2024-8289 mock.
 
 MVX_MODE: vuln (4.2.0, empty vendor list), vuln_listed (one vendor), plain (/wp-json not served),
-norest (REST API off, vulnerable readme), patched (4.2.1, 401), refused (old readme, 401), catchall ([] everywhere), other.
+norest (REST API off, vulnerable readme), patched (4.2.1, 401), refused (old readme, 401), legacy (3.8.12, wcmp/v1 refuses), catchall ([] everywhere), other.
 """
 import json
 import os
@@ -51,10 +51,14 @@ class Handler(BaseHTTPRequestHandler):
         if MODE == "catchall":
             return self._send(200, "[]")
         if path == "/wp-content/plugins/dc-woocommerce-multi-vendor/readme.txt" and MODE != "other":
-            version = "4.2.1" if MODE == "patched" else "4.2.0"
+            version = {"patched": "4.2.1", "legacy": "3.8.12"}.get(MODE, "4.2.0")
             return self._send(200, "=== MultiVendorX ===\nStable tag: %s\n" % version, "text/plain")
         if route is None or MODE in ("other", "norest"):
             return self._no_route() if route is not None else self._send(404, "Not found", "text/plain")
+        if MODE == "legacy":
+            if route != "/wcmp/v1/vendors":
+                return self._no_route()
+            return self._json(401, {"code": "wcmp_rest_cannot_access", "message": "Sorry, you cannot check list vendors.", "data": {"status": 401}})
         if route != "/mvx/v1/vendors":
             return self._no_route()
         if MODE in ("patched", "refused"):
