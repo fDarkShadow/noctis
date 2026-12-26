@@ -6219,6 +6219,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## forticlientems-21643-mock
 - forticlientems/CVE-2026-21643
 
+## forticlientems-33508-mock
+- forticlientems/CVE-2024-33508
+
 ## forticlientems-35616-mock
 - forticlientems/CVE-2026-35616
 
@@ -24148,6 +24151,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sunny-webbox-mock
 - sunny-webbox/CVE-2015-3964
 
+## sunshine-31220-mock
+- sunshine/CVE-2024-31220
+
 ## sunsolve-cd-mock
 - solaris/CVE-2002-0436
 
@@ -26239,6 +26245,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## webplus-mock
 - webplus/webplus-install-path-disclosure
 - webplus/webplus-version-detection
+
+## webproxy-28033-mock
+- webproxy/CVE-2024-28033
 
 ## websense-triton-jsp-mock
 - websense-triton/websense-triton-jsp-source-disclosure
@@ -29749,6 +29758,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wpdatatables-3820-mock
 - wordpress-wpdatatables/CVE-2024-3820
+
+## wpdatatables-3821-mock
+- wordpress-wpdatatables/CVE-2024-3821
 
 ## wpdatatables-49080-mock
 - wordpress-wpdatatables/CVE-2026-49080
