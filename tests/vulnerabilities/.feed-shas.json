@@ -15591,7 +15591,7 @@
   "wordpress-wps-hide-login/CVE-2021-3332.yaml": "41b51a1f6b086dab276632b64a269804e4a35b5137c87637de6139aec868fc25",
   "wordpress-wpshop/CVE-2015-10135.yaml": "372ad81589c320ddf26c78526abdab6975edb805c552616b2420af0b0043298a",
   "wordpress-wpshop/CVE-2025-69383.yaml": "65c87d6501d57f25d418d490dbd2f4389a164d2967ef2eb5aa54b4491d40d349",
-  "wordpress-wpstickybar/CVE-2024-5765.yaml": "7ec5fd387727680d2017d90bdb5c89b32ffb7c4b46f847dd4c8c2e5343eca033",
+  "wordpress-wpstickybar/CVE-2024-5765.yaml": "af5855800745825d00fc30bbf83512e8df3651c063913cd6874a8a39e24fa29b",
   "wordpress-wpstorecart/CVE-2026-84099.yaml": "f29eb51d1c55b9655a839fe6cc9faa6da6957b9e98f2561950c9eefd34da60c6",
   "wordpress-wpsubscription/CVE-2025-69347.yaml": "3d1119dd54fe98a1586fbacf2d28a617a574b6f93053fc7082baa19bfbadf550",
   "wordpress-wpt-whatsapp/CVE-2025-39411.yaml": "efc949257b33b114952534558330047e2d22f569d4631bce33fb262009fa1766",

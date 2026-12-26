@@ -17,7 +17,7 @@ from urllib.parse import parse_qs, urlsplit
 from mocklib import serve
 
 MODE = os.environ.get("WSB_MODE", "patched")
-SLEEP = re.compile(r"^\(SELECT -1 FROM \(SELECT SLEEP\((\d+)\)\)x\) ORDER BY 1$")
+SLEEP = re.compile(r"^\(SELECT -1 FROM \(SELECT SLEEP\((\d+)\)\)x\) GROUP BY 1$")
 README = "/wp-content/plugins/wpstickybar-sticky-bar-sticky-header/README.txt"
 
 
