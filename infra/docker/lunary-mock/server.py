@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Lunary backend mock (CVE-2024-7475, CVE-2024-3761/5129/5130).
+"""Lunary backend mock (CVE-2024-7475, CVE-2024-8765, CVE-2024-3761/5129/5130).
 
 Replies follow lunary-ai/lunary's backend. LUNARY_MODE:
   vuln     anonymous SAML update and dataset deletion accepted
@@ -55,6 +55,8 @@ class Handler(BaseHTTPRequestHandler):
             if MODE in ("vuln", "vuln_early"):
                 return self._send(200, "OK", "text/plain")
             return self._send(500, '{"message":"Cannot read properties of undefined (reading \'role\')"}')
+        if MODE == "vuln" and self.command == "GET" and "/auth/" in self.path:
+            return self._send(404, '{"message":"Not Found"}')
         self._send(401, '{"message":"Invalid access token"}')
 
     do_GET = do_POST = do_DELETE = _handle
