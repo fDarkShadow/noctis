@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """WordPress plugin mock for the CVE-2024-1061 and CVE-2024-5522 feeds.
 
-WP_VARIANT  a plugin version: its REST view and video routes behave like that release and readme.txt announces it
-            readme-<version>  only readme.txt answers (REST API closed)
+WP_VARIANT  a plugin version (on a site that has its tables): its REST view and video routes behave like that release and readme.txt announces it
+            readme-<version>  only readme.txt answers (REST API closed, or a new install without the video table)
             catchall          every request gets the same 200 reply echoing the request target
             other             another plugin's readme.txt, no route
 WP_PREFIX   directory WordPress lives under (default "")
