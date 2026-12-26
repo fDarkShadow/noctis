@@ -11802,6 +11802,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-contact-form-maker/CVE-2019-11591
 - wordpress-contact-manager/CVE-2025-1028
 - wordpress-contact-manager/CVE-2025-68853
+- wordpress-contest-gallery/CVE-2024-11103
 - wordpress-contest-gallery/CVE-2026-3180
 - wordpress-contest-gallery/CVE-2026-40771
 - wordpress-contest-gallery/CVE-2026-8912
@@ -17087,6 +17088,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## multilingual-ecommerce-lfi-mock
 - multilingual-ecommerce/multilingual-ecommerce-lang-lfi
+
+## multimanager-wp-mock
+- wordpress-multimanager-wp/CVE-2024-11028
 
 ## multiple-dvr-10676-mock
 - multiple-dvr/CVE-2018-10676
