@@ -1,4 +1,9 @@
 {
+  "wordpress-woo-social-login/CVE-2024-5871.yaml": "cf40f9d2af52fb4d957eeecea256bb5aa5c5e3314ee5f30ba293a3af88284874",
+  "wordpress-woo-social-login/CVE-2024-6636.yaml": "aba22a8b5b075667d650d6cff7d13f156880e8c76d60a173b802f4e754e7a517",
+  "wordpress-woo-social-login/CVE-2024-7503.yaml": "d7358d2919715737d9a51de2df512dd62c0fc59ef7d190f3136c83d6a5d11c43",
+  "wordpress-woo-social-login/CVE-2024-10114.yaml": "66911eeab0f2ac2ce878f8c92611acad4b462c5db7b8d9b11c343c386122b37b",
+  "wordpress-woo-social-login/CVE-2024-6635.yaml": "3086030042418206372e5c98821c193e6ebbccbbe0ad752f3caf68ba0e01ca5f",
   "1024cms/1024cms-force-download-lfi.yaml": "4065529c6dce8cac77817c8bd8bade1f0fa792d3f9b0d4a2e245b6da1640b707",
   "11in1/CVE-2012-0996.yaml": "9b968f770d7df1cf162d10eb5ebb91cb6a155987175d614041461b7ea86f77c9",
   "12planet-chat/CVE-2004-0678.yaml": "4f62f6f94804f47f0c27e6ca986aa8ee8c8e493bbc45a075601590d85e54fe86",

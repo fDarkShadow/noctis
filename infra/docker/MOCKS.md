@@ -27736,6 +27736,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress/CVE-2011-5194
 
 ## wordpress-woo-social-login-mock
+- wordpress-woo-social-login/CVE-2024-10114
+- wordpress-woo-social-login/CVE-2024-5871
+- wordpress-woo-social-login/CVE-2024-6635
+- wordpress-woo-social-login/CVE-2024-6636
+- wordpress-woo-social-login/CVE-2024-7503
 - wordpress-woo-social-login/CVE-2026-8457
 
 ## wordpress-work-the-flow-mock
