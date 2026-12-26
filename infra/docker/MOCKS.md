@@ -23828,6 +23828,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## splunk-pg-mock
 - splunk/CVE-2026-20253
 
+## spoiler-fox-wp-mock
+- wordpress-affiliate-super-assistent/CVE-2024-8478
+- wordpress-simple-spoiler/CVE-2024-8479
+- wordpress-social-auto-poster/CVE-2024-6750
+- wordpress-woocommerce-currency-switcher/CVE-2024-8271
+- wordpress-woocommerce-pdf-vouchers/CVE-2024-7027
+
 ## spon-broadcast-mock
 - spon-broadcast/CVE-2024-13982
 

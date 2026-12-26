@@ -4915,6 +4915,7 @@ group "default" {
     "splunk-8380-mock",
     "splunk-mock",
     "splunk-pg-mock",
+    "spoiler-fox-wp-mock",
     "spon-broadcast-mock",
     "sports-rankings-lists-mock",
     "spree-mock",
@@ -50697,6 +50698,15 @@ target "splunk-pg-mock" {
   context    = "../docker/splunk-pg-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/splunk-pg-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "spoiler-fox-wp-mock" {
+  name       = "spoiler-fox-wp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/spoiler-fox-wp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/spoiler-fox-wp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
