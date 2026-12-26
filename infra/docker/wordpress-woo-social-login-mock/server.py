@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""WordPress home page enqueuing the WooCommerce Social Login assets (CVE-2026-8457)."""
+"""WordPress home page enqueuing the WooCommerce Social Login assets (version tests)."""
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from mocklib import serve
 
-VERSION = "2.8.7" if os.environ.get("WOOSLG_MODE", "patched") == "vuln" else "2.8.8"
+VERSION = os.environ.get("WOOSLG_VERSION") or (
+    "2.8.7" if os.environ.get("WOOSLG_MODE", "patched") == "vuln" else "2.8.8")
 VARIANT = os.environ.get("MOCK_VARIANT", "")
 BASE = "/wp-content/plugins/woo-social-login/includes/"
 

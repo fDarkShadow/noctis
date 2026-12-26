@@ -4,6 +4,7 @@
 CALIBRE_CDBCMD_MODE:
   vuln     7.14.0: an anonymous Python template is evaluated
   empty    7.14.0 with an empty library (no book, nothing to evaluate)
+  empty715 7.15.0 with an empty library
   patched  7.16.0: "Template not allowed"
   auth     7.14.0 requiring authentication for /cdb/cmd (401)
   echo     catch-all that repeats the request body in a 200 reply
@@ -13,7 +14,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from mocklib import serve
 
 MODE = os.environ.get("CALIBRE_CDBCMD_MODE", "patched")
-VERSION = "7.16.0" if MODE == "patched" else "7.14.0"
+VERSION = {"patched": "7.16.0", "empty715": "7.15.0"}.get(MODE, "7.14.0")
 # The only template shape the mock "runs": return 'noctis' + str(a * c)
 PRODUCT_RE = re.compile(r"^python:\ndef evaluate\(book, context\):\n    return 'noctis' \+ str\((\d+) \* (\d+)\)\n$")
 
@@ -55,7 +56,7 @@ class Handler(BaseHTTPRequestHandler):
         except Exception:
             self._send(400, "bad request")
             return
-        ids, data = ([], {}) if MODE == "empty" else ([1], {})
+        ids, data = ([], {}) if MODE.startswith("empty") else ([1], {})
         if MODE == "patched":
             data = {"template": "Template not allowed"}
         else:
