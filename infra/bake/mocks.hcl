@@ -1162,6 +1162,7 @@ group "default" {
     "dgraph-zero-mock",
     "dhcart-mock",
     "dhcp-detect-mock",
+    "diaenergie-4548-mock",
     "dialup-admin-detect-mock",
     "diarise-mock",
     "didiwiki-mock",
@@ -1232,6 +1233,7 @@ group "default" {
     "dlink-dir850l-telnet-mock",
     "dlink-dir8xx-16190-mock",
     "dlink-dir8xx-mock",
+    "dlink-dirx4860-hnap-mock",
     "dlink-dns-detect-mock",
     "dlink-dns-info-mock",
     "dlink-dns-login-mock",
@@ -6167,6 +6169,7 @@ group "default" {
     "wp-jssor-eventer-plugins-mock",
     "wp-kento-post-view-counter-geo-xss-mock",
     "wp-keyword-strategy-4537-mock",
+    "wp-kognetiks-4560-mock",
     "wp-levelfourstorefront-mock",
     "wp-libre-form-mock",
     "wp-light-post-lfi-mock",
@@ -6289,6 +6292,7 @@ group "default" {
     "wp-social-connect-4551-mock",
     "wp-social-invitations-4597-mock",
     "wp-social-login-4576-mock",
+    "wp-social-login-lite-4552-mock",
     "wp-social-network-tabs-20555-mock",
     "wp-sort-order-mock",
     "wp-spicy-blogroll-lfi-mock",
@@ -16976,6 +16980,14 @@ target "dhcp-detect-mock" {
   tags       = ["noctis/dhcp-detect-mock:${variant}"]
 }
 
+target "diaenergie-4548-mock" {
+  name       = "diaenergie-4548-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/diaenergie-4548-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/diaenergie-4548-mock:${variant}"]
+}
+
 target "dialup-admin-detect-mock" {
   name       = "dialup-admin-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -17601,6 +17613,15 @@ target "dlink-dir8xx-mock" {
   context    = "../docker/dlink-dir8xx-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dlink-dir8xx-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dlink-dirx4860-hnap-mock" {
+  name       = "dlink-dirx4860-hnap-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dlink-dirx4860-hnap-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dlink-dirx4860-hnap-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -61758,6 +61779,15 @@ target "wp-keyword-strategy-4537-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wp-kognetiks-4560-mock" {
+  name       = "wp-kognetiks-4560-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-kognetiks-4560-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-kognetiks-4560-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wp-levelfourstorefront-mock" {
   name       = "wp-levelfourstorefront-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -62853,6 +62883,15 @@ target "wp-social-login-4576-mock" {
   context    = "../docker/wp-social-login-4576-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-social-login-4576-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-social-login-lite-4552-mock" {
+  name       = "wp-social-login-lite-4552-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-social-login-lite-4552-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-social-login-lite-4552-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
