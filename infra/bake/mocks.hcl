@@ -5348,6 +5348,7 @@ group "default" {
     "unifi-network-mock",
     "uniform-server-2113-mock",
     "unitrends-bpserverd-mock",
+    "unitronics-pcom-mock",
     "university-bbs-mock",
     "unla-mock",
     "unraid-detect-mock",
@@ -54551,6 +54552,15 @@ target "unitrends-bpserverd-mock" {
   context    = "../docker/unitrends-bpserverd-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/unitrends-bpserverd-mock:${variant}"]
+}
+
+target "unitronics-pcom-mock" {
+  name       = "unitronics-pcom-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/unitronics-pcom-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/unitronics-pcom-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "university-bbs-mock" {

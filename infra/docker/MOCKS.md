@@ -5371,6 +5371,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - electro-industries/electro-industries-gaugetech-detect
 
 ## electrolink-mock
+- electrolink/CVE-2024-1491
 - electrolink/CVE-2025-28228
 
 ## elemata-cms-sqli-mock
@@ -25204,6 +25205,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## unitrends-bpserverd-mock
 - unitrends/CVE-2017-12477
 
+## unitronics-pcom-mock
+- unitronics-vision/CVE-2024-1480
+
 ## university-bbs-mock
 - university-bbs/CVE-2025-63807
 
@@ -26535,6 +26539,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-affiliates-manager/CVE-2026-73355
 - wordpress-google-maps-easy/CVE-2026-73367
 - wordpress-jet-appointments/CVE-2026-73365
+- wordpress-wp-compress/CVE-2024-1934
 - wordpress-wp-compress/CVE-2026-73343
 - wordpress-youzify/CVE-2026-73397
 
