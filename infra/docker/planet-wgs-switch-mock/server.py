@@ -2,7 +2,8 @@
 """Planet WGS managed switch mock: /util.js (HTTP and HTTPS) and SNMP v2c sysDescr (161/udp).
 
 WGS_MODE: vuln (old script), patched (script of the fixed firmware), other_product (no switch
-script). WGS_MODEL sets the SNMP system description; SNMP_OFF=1 starts no SNMP agent.
+script), v1_vuln / v1_patched (size and markers of the hardware 1.0 scripts, CVE-2024-52320).
+WGS_MODEL sets the SNMP system description; SNMP_OFF=1 starts no SNMP agent.
 """
 import os
 import socket
@@ -24,13 +25,23 @@ function stringCheck_psti(id, minlen, maxlen) {
 FIXED_LINES = "    //var el = el_src.trim();                   //To avoid hidden space is added\n"
 
 
+BASE = "function util_addClass(b,a){}\nfunction stringCheck3(id, minlen, maxlen) { return true; }\n"
+ADDED = "var d = document;\nfunction stringCheck_psti(id, minlen, maxlen) { return true; }\n"
+V1 = {"v1_vuln": (BASE, 12755), "v1_patched": (BASE + ADDED, 18605)}
+
+
+def v1_script(mode):
+    text, size = V1[mode]
+    return text + "/" * (size - len(text))
+
+
 class Handler(BaseHTTPRequestHandler):
     def log_message(self, *args):
         pass
 
     def do_GET(self):
         if self.path == "/util.js" and MODE != "other_product":
-            code, body = 200, SCRIPT % (FIXED_LINES if MODE == "patched" else "")
+            code, body = 200, v1_script(MODE) if MODE in V1 else SCRIPT % (FIXED_LINES if MODE == "patched" else "")
         else:
             code, body = 404, "Not Found"
         data = body.encode()
