@@ -2,7 +2,7 @@
 """Three WordPress plugins that deserialise visitor input (CVE-2024-48026, -48028, -48030).
 
 POI_PRODUCT: disc | iploc | telecash.
-POI_MODE: vuln | patched | present (plugin served, flaw not reachable) | errors (every request
+POI_MODE: vuln | php5 (telecash, PHP 5 output) | patched | present (plugin served, flaw not reachable) | errors (every request
 carrying a cookie fails) | other (another site, every cookie request fails)."""
 import base64
 import os
@@ -21,7 +21,7 @@ README = {
     "iploc": ("readme.txt", "=== IP Loc8 ===\nStable tag: %s\n" % ("1.2" if MODE == "patched" else "1.1")),
     "telecash": ("readme.md", "# Telecash Ricaricaweb\n\nImplements the Ricaricaweb payment page\n"),
 }[PRODUCT]
-INSTALLED = MODE in ("vuln", "present", "errors") or (MODE == "patched" and PRODUCT == "iploc")
+INSTALLED = MODE in ("vuln", "php5", "present", "errors") or (MODE == "patched" and PRODUCT == "iploc")
 
 
 def decode(value):
@@ -60,7 +60,9 @@ class Handler(BaseHTTPRequestHandler):
             data = decode(parse_qs(url.query).get("its", [""])[0])
             found = re.search('O:9:"Exception":1:\\{s:10:"\x00\\*\x00message";s:14:"([A-Za-z0-9]{14})";\\}', data)
             text = ""
-            if MODE == "vuln" and found:
+            if MODE == "php5" and found:
+                text = f"exception 'Exception' with message '{found.group(1)}' in /var/www/html{url.path}:2"
+            elif MODE == "vuln" and found:
                 text = f"Exception: {found.group(1)} in /var/www/html{url.path}:2\nStack trace:\n#0 {{main}}"
             self._send(200, f"tinymce.PluginManager.add('TelecashRicaricaweb', {{ values: [{text}] }});")
         else:
