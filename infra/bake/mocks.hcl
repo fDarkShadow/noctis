@@ -3428,6 +3428,7 @@ group "default" {
     "nginx-ui-version-mock",
     "nginxpulse-mock",
     "nginxwebui-mock",
+    "ngrinder-mock",
     "ni-grpc-device-mock",
     "niagara-fox-detect-mock",
     "ninja-forms-1239-mock",
@@ -5124,6 +5125,7 @@ group "default" {
     "total-upkeep-36848-mock",
     "totalcalendar-mock",
     "totaljs-mock",
+    "totemomail-mock",
     "totolink-n300rt-mock",
     "totolink-shttpd-mock",
     "totolink-t6-mock",
@@ -5898,6 +5900,7 @@ group "default" {
     "wordpress-motors-6806-mock",
     "wordpress-music-store-welcart-mock",
     "wordpress-my-auctions-12850-mock",
+    "wordpress-network-summary-mock",
     "wordpress-newsletter-subscription-xss-mock",
     "wordpress-newsletters-consent-mock",
     "wordpress-ngg-52832-mock",
@@ -37234,6 +37237,15 @@ target "nginxwebui-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "ngrinder-mock" {
+  name       = "ngrinder-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ngrinder-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ngrinder-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "ni-grpc-device-mock" {
   name       = "ni-grpc-device-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -52386,6 +52398,15 @@ target "totaljs-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "totemomail-mock" {
+  name       = "totemomail-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/totemomail-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/totemomail-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "totolink-n300rt-mock" {
   name       = "totolink-n300rt-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -59334,6 +59355,15 @@ target "wordpress-my-auctions-12850-mock" {
   context    = "../docker/wordpress-my-auctions-12850-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-my-auctions-12850-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-network-summary-mock" {
+  name       = "wordpress-network-summary-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-network-summary-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-network-summary-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
