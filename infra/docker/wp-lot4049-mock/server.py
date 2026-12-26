@@ -5,6 +5,8 @@ MOCK_PRODUCT  seopress | lifeline | wiw
 MOCK_STATE    vuln | patched
 MOCK_MODE     "" | noactive (vulnerable release, active route blocked) | other (unrelated site)
               | accept_all (every REST write answers success)
+              | older (SEOPress 6.7.1, before the flaw appeared)
+MOCK_DIR      directory WordPress is served from (e.g. /blog)
 """
 import base64
 import os
@@ -16,6 +18,7 @@ from mocklib import serve
 PRODUCT = os.environ.get("MOCK_PRODUCT", "seopress")
 VULN = os.environ.get("MOCK_STATE", "patched") == "vuln"
 MODE = os.environ.get("MOCK_MODE", "")
+DIR = os.environ.get("MOCK_DIR", "")
 
 READMES = {
     "seopress": ("wp-seopress", "=== SEOPress - On-site SEO ===", "7.8", "7.9"),
@@ -45,7 +48,9 @@ class Handler(BaseHTTPRequestHandler):
 
     def _route(self):
         parts = urlsplit(self.path)
-        return parts.path, parse_qs(parts.query).get("rest_route", [""])[0]
+        if not parts.path.startswith(DIR + "/"):
+            return "", ""
+        return parts.path[len(DIR):], parse_qs(parts.query).get("rest_route", [""])[0]
 
     def do_GET(self):
         path, route = self._route()
@@ -53,7 +58,8 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(200, "<html><body>Welcome</body></html>", "text/html")
         slug, header, old, new = READMES[PRODUCT]
         if path == f"/wp-content/plugins/{slug}/readme.txt":
-            return self._send(200, f"{header}\nStable tag: {old if VULN else new}\n")
+            version = "6.7.1" if MODE == "older" else old if VULN else new
+            return self._send(200, f"{header}\nStable tag: {version}\n")
         if PRODUCT == "seopress" and route == "/wp/v2/users":
             return self._send(200, '[{"id":2,"name":"Editor","slug":"editor"}]', "application/json")
         self._send(404, "Not found")
@@ -67,7 +73,7 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(404, "Not found")
         auth = self.headers.get("Authorization", "")
         user = base64.b64decode(auth[6:] or "").decode("latin-1").split(":")[0] if auth.startswith("Basic ") else ""
-        if VULN and MODE != "noactive" and user in ("editor", "admin"):
+        if VULN and MODE != "noactive" and user == "editor" and MODE != "older":
             return self._send(200, '{"code":"success"}', "application/json")
         self._send(401, '{"code":"rest_forbidden","message":"Sorry, you are not allowed to do that.",'
                         '"data":{"status":401}}', "application/json")
