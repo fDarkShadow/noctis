@@ -3130,6 +3130,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cloudstack-39864-mock
 - cloudstack/CVE-2024-39864
 
+## cloudstack-cluster-mock
+- cloudstack/CVE-2024-38346
+
 ## cms-faethon-mock
 - cms-faethon/CVE-2009-5094
 
@@ -19544,6 +19547,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - opendocman/CVE-2014-1945
 - opendocman/opendocman-login-sqli
 
+## openeclass-mock
+- openeclass/CVE-2024-38530
+
 ## openemr-0991-mock
 - openemr/CVE-2012-0991
 
@@ -24699,6 +24705,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## turbogears-mock
 - turbogears/CVE-2026-150360
+
+## turbomeeting-mock
+- turbomeeting/CVE-2024-38289
 
 ## turboseek-tseekdir-mock
 - turboseek/turboseek-tseekdir-file-read
