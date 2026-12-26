@@ -6814,6 +6814,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## gscripts-dns-tools-mock
 - gscripts-dns-tools/gscripts-dns-tools-dig-rce
 
+## gtb-console-mock
+- gtb-central-console/CVE-2024-22108
+
 ## guardian-34113-mock
 - guardian-language-system/CVE-2026-34113
 - guardian-language-system/CVE-2026-34114
@@ -16716,6 +16719,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## minio-mock
 - minio/CVE-2023-28432
+
+## miniorange-2172-mock
+- wordpress-miniorange-malware-scanner/CVE-2024-2172
 
 ## miniorange-47670-mock
 - wordpress-miniorange-social-login/CVE-2025-47670
