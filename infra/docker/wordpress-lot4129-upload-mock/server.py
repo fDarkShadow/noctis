@@ -114,7 +114,8 @@ class Handler(BaseHTTPRequestHandler):
                 return self._send(403, "-1")
             ext = fields.get("ext", "")
             if VULN and ext == "php":
-                self._store(f"/wp-content/uploads/{month}/{now}.php", base64.b64decode(fields["blob"]).decode("latin-1"))
+                self._store(f"/wp-content/uploads/{month}/{now + 4}.php"  # named after a slow WordPress boot
+                            , base64.b64decode(fields["blob"]).decode("latin-1"))
             elif not VULN and ext not in ("jpg", "png", "gif"):
                 return self._send(200, "Image could not be uploaded")
             return self._send(200, "Image sucessfully uploaded")
