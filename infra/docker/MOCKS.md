@@ -12713,6 +12713,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-w3-total-cache/CVE-2026-9282
 - wordpress-waiting/CVE-2023-28659
 - wordpress-wastia-theme/CVE-2025-49060
+- wordpress-wbw-product-table/CVE-2024-6365
 - wordpress-wc-product-table-lite/CVE-2026-34902
 - wordpress-wc-product-table-lite/CVE-2026-96814
 - wordpress-wcfm-membership/CVE-2026-120526
@@ -28988,6 +28989,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-webengage-4574-mock
 - wordpress/CVE-2014-4574
+
+## wp-woof-news-jau-mock
+- wordpress-json-api-user/CVE-2024-6624
+- wordpress-news-element/CVE-2024-6459
+- wordpress-woocommerce-products-filter/CVE-2024-6457
 
 ## wp-wpbookit-7852-mock
 - wordpress-wpbookit/CVE-2025-7852
