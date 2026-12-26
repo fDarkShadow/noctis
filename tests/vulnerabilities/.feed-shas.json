@@ -12953,7 +12953,7 @@
   "wordpress-front-end-editor/CVE-2012-10019-upload.yaml": "16e040815e5718085b2b730de939142fb15faa79ba4d4fa8f64d5ee868e0b072",
   "wordpress-front-end-editor/CVE-2012-10019.yaml": "e35e2f2ec097fd909d6ed87a080745d59b25c03a91e915cb468b9c846ef5e8fe",
   "wordpress-front-end-only-users/CVE-2025-2005.yaml": "46c2159982e2cfe24d94df83aa6773a9808076d63a6f800b1661d1aaa275f49d",
-  "wordpress-frontend-admin/CVE-2024-3729.yaml": "bb56632c1dd5e85e9526f8fff8b186754254cd35cfb210b45253f8e73c6a5eda",
+  "wordpress-frontend-admin/CVE-2024-3729.yaml": "8176392b74cecc0fad92d61296324427c96f93daa36e7c13fad4396dc90f6366",
   "wordpress-frontend-admin/CVE-2025-13342.yaml": "5d8ddf1c54de3ef803fb2fa90d6fac42630aa908dbf5ef54a4ef4885f08edcac",
   "wordpress-frontend-admin/CVE-2025-14736.yaml": "744464b8805b812a5083daada631e841a2e60affd78dd5c2e8fa35c1963edb9c",
   "wordpress-frontend-admin/CVE-2025-14741.yaml": "4921d8e52cfc2a1923d4cb91603d326477657a3a4b765b8b2d8564a6b720bb5f",
