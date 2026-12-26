@@ -5423,6 +5423,7 @@ group "default" {
     "v-webmail-mock",
     "vacron-mock",
     "valarsoft-webmatic-mock",
+    "valvepress-automatic-mock",
     "vanderbilt-chklogin-mock",
     "vanderbilt-ip-camera-detect-mock",
     "vanilla-forum-lfi-mock",
@@ -5788,6 +5789,7 @@ group "default" {
     "wordpress-119977-mock",
     "wordpress-1233-mock",
     "wordpress-1409-mock",
+    "wordpress-2024-lot4119-mock",
     "wordpress-2025-lot2113-mock",
     "wordpress-2025-lot2136-mock",
     "wordpress-2025-lot2138-mock",
@@ -55301,6 +55303,15 @@ target "valarsoft-webmatic-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "valvepress-automatic-mock" {
+  name       = "valvepress-automatic-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/valvepress-automatic-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/valvepress-automatic-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "vanderbilt-chklogin-mock" {
   name       = "vanderbilt-chklogin-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -58570,6 +58581,15 @@ target "wordpress-1409-mock" {
   context    = "../docker/wordpress-1409-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-1409-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-2024-lot4119-mock" {
+  name       = "wordpress-2024-lot4119-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-2024-lot4119-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-2024-lot4119-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
