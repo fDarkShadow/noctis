@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Themify WooCommerce Product Filter (CVE-2024-6027): readme, a shop page with a filter form and its submission.\nMOCK_VARIANT=instock-off: the form does not hide out-of-stock products, so nothing reaches the query."""
+"""Themify WooCommerce Product Filter (CVE-2024-6027): readme, a shop page with a filter form and its submission.\nMOCK_VARIANT=instock-off: the form does not hide out-of-stock products, so nothing reaches the query.
+MOCK_VARIANT=attribute: the form filters on an attribute only, under the field's own title."""
 import os
 import re
 import time
@@ -35,7 +36,7 @@ class Handler(BaseHTTPRequestHandler):
         if path == "/shop/":
             host = self.headers.get("Host", "localhost")
             return self._send(200, '<form\n data-post-id="11"\n data-slug="myform"\n action="http://%s/filter/"\n method="get"\n>'
-                                   '<input type="hidden" name="wpf" value="myform" /><input name="pa_color" /></form>' % host)
+                                   '<input type="hidden" name="wpf" value="myform" /><input name="wpf_couleur" /></form>' % host)
         self._send(404, "Not found")
 
     def do_POST(self):
@@ -50,7 +51,7 @@ class Handler(BaseHTTPRequestHandler):
             fields = dict(parse_qsl(data, keep_blank_values=True))
             if VULN and VARIANT not in ("instock-off", "slow") and fields.get("wpf") == "myform":
                 m = re.match(r'x"\)\) AND 0 UNION SELECT \* FROM \(SELECT SLEEP\((\d)\)\)a JOIN \(SELECT 1\)b#$',
-                             unquote_plus(fields.get("wpf_cat", "")))
+                             unquote_plus(fields.get("wpf_couleur" if VARIANT == "attribute" else "wpf_cat", "")))
                 if m:
                     time.sleep(int(m.group(1)))
             return self._send(200, "<html><body>products</body></html>")
