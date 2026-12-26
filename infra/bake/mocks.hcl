@@ -396,6 +396,7 @@ group "default" {
     "awcm-1668-mock",
     "awcm-mock",
     "awiki-index-page-lfi-mock",
+    "awkblog-mock",
     "awstats-awredir-xss-mock",
     "awstats-mock",
     "awstats-rawlog-mock",
@@ -1170,6 +1171,7 @@ group "default" {
     "diaenergie-4548-mock",
     "dialup-admin-detect-mock",
     "diarise-mock",
+    "dical-red-telnet-mock",
     "didiwiki-mock",
     "dienstplan-predictable-password-mock",
     "dify-remote-files-mock",
@@ -1746,6 +1748,7 @@ group "default" {
     "fritzbox-mock",
     "front-end-editor-upload-mock",
     "frontaccounting-mock",
+    "frontend-admin-3729-mock",
     "frontis-blocks-mock",
     "froxlor-147652-mock",
     "froxlor-mock",
@@ -10151,6 +10154,15 @@ target "awiki-index-page-lfi-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "awkblog-mock" {
+  name       = "awkblog-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/awkblog-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/awkblog-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "awstats-awredir-xss-mock" {
   name       = "awstats-awredir-xss-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -17081,6 +17093,15 @@ target "diarise-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "dical-red-telnet-mock" {
+  name       = "dical-red-telnet-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dical-red-telnet-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dical-red-telnet-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "didiwiki-mock" {
   name       = "didiwiki-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -22227,6 +22248,15 @@ target "frontaccounting-mock" {
   context    = "../docker/frontaccounting-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/frontaccounting-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "frontend-admin-3729-mock" {
+  name       = "frontend-admin-3729-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/frontend-admin-3729-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/frontend-admin-3729-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
