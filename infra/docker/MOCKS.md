@@ -296,6 +296,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - advantech/CVE-2026-73173
 
 ## advantech-eki6333-mock
+- advantech/CVE-2024-50370
+- advantech/CVE-2024-50371
 - advantech/CVE-2024-50372
 - advantech/CVE-2024-50373
 - advantech/CVE-2024-50374

@@ -109,6 +109,8 @@
   "advantech/CVE-2013-1627.yaml": "6d416901771311ec7ef3ed0f2f676cf90d1be7739c24f7a2471e4a27c2de569a",
   "advantech/CVE-2017-5152.yaml": "c307bd0f94ffa82f67d94e1ae500d0adeaf95fa35ec90ffbd858b92b608ad7d5",
   "advantech/CVE-2017-7909.yaml": "ac76e87def983a307250d6dd7e9176370cdb3af7b1cdf84db33f1b4c9137372c",
+  "advantech/CVE-2024-50370.yaml": "d02de7cb0f6119057c22b783dd02cac1eceb1bef4cc9aa7f5f57d27fc92cfa9e",
+  "advantech/CVE-2024-50371.yaml": "dadb204ec5ee1baba0c97dde4d8ed96c329cbda059109d67f43b355159e728fd",
   "advantech/CVE-2024-50372.yaml": "c6750991848fa7db0b146f500eb177fe59604ea53ebd5e79c726243b36fd26c4",
   "advantech/CVE-2024-50373.yaml": "155f949cec4ca4c7cc471aa583ca61eab2226ae46a33aaf584315e32576f63d1",
   "advantech/CVE-2024-50374.yaml": "e24b736c39e6e7ea4d03e3b801d13929eee9498b6f74c3243d070837d2a5b0e8",
