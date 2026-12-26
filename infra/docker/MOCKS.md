@@ -1307,6 +1307,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## awiki-index-page-lfi-mock
 - awiki/awiki-index-page-lfi
 
+## awkblog-mock
+- awkblog/CVE-2024-36360
+
 ## awstats-awredir-xss-mock
 - awstats/awredir-xss
 
@@ -4307,6 +4310,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## diarise-mock
 - wordpress-diarise/CVE-2019-25779
 
+## dical-red-telnet-mock
+- swissphone-dical-red/CVE-2024-36445
+
 ## didiwiki-mock
 - didiwiki/CVE-2013-7448
 
@@ -6225,6 +6231,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## frontaccounting-mock
 - frontaccounting/frontaccounting-login-sqli
+
+## frontend-admin-3729-mock
+- wordpress-frontend-admin/CVE-2024-3729
 
 ## frontis-blocks-mock
 - wordpress-frontis-blocks/CVE-2025-68030
@@ -12353,6 +12362,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-popup-maker/CVE-2022-47597
 - wordpress-popup-maker/CVE-2024-2336
 - wordpress-porto-functionality/CVE-2026-42415
+- wordpress-porto/CVE-2024-3806
 - wordpress-post-duplicator/CVE-2021-33852
 - wordpress-post-expirator/CVE-2021-24783
 - wordpress-post-smtp/CVE-2021-4422
