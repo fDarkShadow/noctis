@@ -6644,6 +6644,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - goanywhere/CVE-2024-0204
 
 ## gocast-mock
+- gocast/CVE-2024-21855
 - gocast/CVE-2024-28892
 - gocast/CVE-2024-29224
 
