@@ -412,6 +412,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## airflow-13927-mock
 - airflow/CVE-2020-13927
 
+## airflow-45784-mock
+- airflow/CVE-2024-45784
+
 ## airleader-mock
 - airleader/CVE-2026-1358
 
@@ -6908,6 +6911,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - gpustack/CVE-2026-58658
 
 ## gradio-mock
+- gradio/CVE-2024-47868
 - gradio/CVE-2026-28414
 - gradio/CVE-2026-49119
 
@@ -19650,6 +19654,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## onecms-mock
 - onecms/CVE-2010-4877
 
+## onedev-mock
+- onedev/CVE-2024-45309
+
 ## onehttpd-mock
 - onehttpd/onehttpd-traversal
 
@@ -23324,6 +23331,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sitecore-100004-mock
 - sitecore/CVE-2014-100004
 
+## sitecore-46938-mock
+- sitecore/CVE-2024-46938
+
 ## sitecore-mock
 - sitecore/CVE-2021-42237
 
@@ -25803,6 +25813,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wampserver-mock
 - wampserver/CVE-2010-0700
+
+## wampserver-phpinfo-mock
+- wampserver/CVE-2024-46547
 
 ## wanem-mock
 - wanem/CVE-2012-10041
