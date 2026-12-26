@@ -3,6 +3,7 @@
 
 LOT4092_PRODUCT: tutor | tutor-pro | droip | wishlist. LOT4092_MODE: vuln | patched.
 LOT4092_VARIANT: "other" (another plugin's readme), "php8" (tutor: the rating value is rejected),
+"php8_no_readme" (both), "stale_asset" (droip: fixed readme, old asset version),
 "no_readme" (droip: version only on the asset; tutor: readme blocked), "libs_only" (droip: only bundled libraries).
 """
 import os
@@ -46,7 +47,7 @@ class Handler(BaseHTTPRequestHandler):
         slug, title, old, new = PLUGINS[PRODUCT]
         version = old if VULN else new
         if url.path == f"/wp-content/plugins/{slug}/readme.txt":
-            if VARIANT in ("no_readme", "libs_only"):
+            if VARIANT in ("no_readme", "libs_only", "php8_no_readme"):
                 return self._send(403, "Forbidden")
             if VARIANT == "other":
                 title = "Some Other Plugin"
@@ -59,10 +60,11 @@ class Handler(BaseHTTPRequestHandler):
         head = ""
         if PRODUCT == "tutor" and VARIANT != "other":
             head = f'<script>var _tutorobject = {{"tutor_url":"x","nonce_key":"_tutor_nonce","_tutor_nonce":"{NONCE}"}};</script>'
+            head += f'<meta name="generator" content="TutorLMS {version}" />'
         if PRODUCT == "droip" and VARIANT != "other":
             head = '<script src="/wp-content/plugins/droip/assets/lib/swiper.min.js?ver=1.0.0"></script>'
             if VARIANT != "libs_only":
-                head += f'<script src="/wp-content/plugins/droip/public/droip.min.js?ver={version}"></script>'
+                head += f'<script src="/wp-content/plugins/droip/public/droip.min.js?ver={"1.0.0" if VARIANT == "stale_asset" else version}"></script>'
         return self._send(200, f"<html><head>{head}</head><body>Home</body></html>")
 
     def do_POST(self):
@@ -76,7 +78,7 @@ class Handler(BaseHTTPRequestHandler):
         # One approved instructor without any rating: a numeric filter hides them, an injected true condition
         # ("N OR x") lists them again.
         listed = not rating
-        if rating and VARIANT == "php8" and not rating.isdigit():
+        if rating and VARIANT.startswith("php8") and not rating.isdigit():
             listed = True
         elif VULN and re.match(r"^\d+ OR \d+(=|>)\d+$", rating):
             listed = True
