@@ -292,6 +292,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - advantech/CVE-2026-73172
 - advantech/CVE-2026-73173
 
+## advantech-eki6333-mock
+- advantech/CVE-2024-50372
+- advantech/CVE-2024-50373
+- advantech/CVE-2024-50374
+- advantech/CVE-2024-50375
+
 ## advantech-mesr901-mock
 - advantech/CVE-2017-7909
 
@@ -6926,6 +6932,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## harmonic-nsg-9000-detect-mock
 - harmonic-nsg/harmonic-nsg-9000-detect
+
+## hasomed-elefant-mock
+- hasomed-elefant/CVE-2024-50588
 
 ## hassan-shopping-cart-mock
 - hassan-shopping-cart/CVE-2001-0985
