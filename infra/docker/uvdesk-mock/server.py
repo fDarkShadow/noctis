@@ -66,7 +66,7 @@ class Handler(BaseHTTPRequestHandler):
             return
         if name and code:
             product = int(code.group(1)) * int(code.group(2))
-            FILES[f"/assets/threads/{THREAD_ID}/{name.group(1)}"] = f"NOCTIS{product}"
+            FILES[f"/assets/threads/{THREAD_ID}/{name.group(1)}"] = f"noctis security test\nNOCTIS{product}"
         self._send(302, "", location="/en/")
 
 
