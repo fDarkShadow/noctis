@@ -26676,6 +26676,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## woosa-ai-14301-mock
 - wordpress-woosa-ai-for-woocommerce/CVE-2025-14301
 
+## woozone-mock
+- wordpress-woozone/CVE-2024-33544
+
 ## wordpress-0235-mock
 - wordpress/CVE-2013-0235
 
@@ -29594,6 +29597,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-realty-xss-mock
 - wordpress-wp-realty/wp-realty-listing-id-xss
 
+## wp-recall-32709-mock
+- wordpress-wp-recall/CVE-2024-32709
+
 ## wp-recommend-7276-mock
 - wordpress/CVE-2013-7276
 
@@ -30213,6 +30219,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## xstore-33552-mock
 - wordpress-xstore/CVE-2024-33552
+
+## xstore-price-sqli-mock
+- wordpress-xstore/xstore-price-filter-sqli
 
 ## xtel-detect-mock
 - xtel/xtel-detect
