@@ -5026,7 +5026,7 @@
   "juggle/CVE-2026-67208.yaml": "4ddf6e779e571a8424875db9552940e9a5771a75431b21176d61d7091cee645d",
   "jung-smart-visu/jung-smart-visu-path-traversal.yaml": "322ad4e0076b17ed8b221a5459d5975691aff66a911ba282cc4f531eb4b5da9b",
   "juniper-junos/CVE-2023-36845.yaml": "6ae27f35c7b3bf4db7c0d88436d3f22b7023471a5bf114a6024305e1766b0803",
-  "juniper-junos/CVE-2024-39565.yaml": "fc90563bbf6894aa0ca8df05644f59d7e0cc2d8e5af62cd10d8cec8229b94bd6",
+  "juniper-junos/CVE-2024-39565.yaml": "a2547d1551bcc5d0240116eb03cd60f5ceeac88c4be2c2bae2d2cdd04b3c0fb5",
   "juniper-junos/CVE-2026-101955.yaml": "2be2bdcffbab6aa0b2151865fc0c8e8658670d1814b9b0459febeee869d4f03f",
   "juniper-junos/CVE-2026-101983.yaml": "6b4c2a3bc3c29c63d8f83ca347706da1824805df6c89fe74a6a228acbc1ae716",
   "juniper-junos/CVE-2026-101997.yaml": "a8a95eb96e4986d2a92fadf3074a8186ee89ef31f6023b6b7bfe26afa57c51c6",
