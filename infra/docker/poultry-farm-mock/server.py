@@ -29,7 +29,7 @@ class Handler(BaseHTTPRequestHandler):
             if MODE == "patched":
                 return self._send(302, "", extra=[("Location", "../index.php")])
             return self._send(200, '<form method="post" enctype="multipart/form-data">'
-                                   '<input type="file" name="productimage"></form>')
+                                   '<select name="category"></select><input name="price"><input type="file" name="productimage"></form>')
         prefix = "/farm/assets/img/productimages/"
         code = self.files.get(self.path[len(prefix):]) if self.path.startswith(prefix) else None
         if code is None:
