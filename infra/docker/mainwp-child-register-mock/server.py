@@ -6,13 +6,14 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from urllib.parse import parse_qs, urlsplit
 from mocklib import serve
 
-# vuln: 5.2, not connected, no unique ID; uniqueid / connected: 5.2 protected; patched: 6.5.1;
-# silent: 5.2 whose registration never reaches the plugin (version only); hidden: vulnerable with the readme forbidden,
+# vuln / vuln53: 5.2 / 5.3, not connected, no unique ID; uniqueid / connected: 5.2 protected; patched: 5.3.4;
+# silent: 5.3.3 whose registration never reaches the plugin (version only); hidden: vulnerable with the readme forbidden,
 # as the plugin's .htaccess does; other: a WordPress site without the plugin
 MODE = os.environ.get("MAINWP_MODE", "patched")
-VERSION = "6.5.1" if MODE == "patched" else "5.2"
+VERSION = {"patched": "5.3.4", "silent": "5.3.3"}.get(MODE, "5.2")
 REPLIES = {
     "vuln": "Unexisting administrator user. Please verify that it is an existing administrator.",
+    "vuln53": "Unable to connect to the site. Please verify that your Admin Username and Password are correct and try again.",
     "uniqueid": "This child site is set to require a unique security ID. Please enter it before the connection can be established.",
     "connected": "Public key already set. Please deactivate &amp; reactivate the MainWP Child plugin on the child site and try again.",
     "patched": "Your current MainWP Dashboard version is not compatible with the new connection protocol.",
