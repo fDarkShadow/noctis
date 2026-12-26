@@ -27188,6 +27188,16 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-startklar/CVE-2024-4346-active
 - wordpress-startklar/CVE-2024-5153
 
+## wordpress-cve-2024-lot4124-mock
+- wordpress-ajax-extend/CVE-2024-49254
+- wordpress-azz-anonim-posting/CVE-2024-49257
+- wordpress-azz-anonim-posting/CVE-2024-49257-upload
+- wordpress-cooked-pro/CVE-2024-49291
+- wordpress-jiangqie-mini-program/CVE-2024-49314
+- wordpress-jiangqie-mini-program/CVE-2024-49314-upload
+- wordpress-sovratec-case-management/CVE-2024-49324
+- wordpress-sovratec-case-management/CVE-2024-49324-upload
+
 ## wordpress-dash-mock
 - wordpress-dash/CVE-2025-31049
 
