@@ -45,7 +45,7 @@ class Handler(BaseHTTPRequestHandler):
             nat = query.get("nat", [""])[0]
             if MODE == "sanitised":
                 return self._send(400, "Invalid request: bad protocol\n", "text/plain")
-            hit = re.search(r"/dev/tcp/([^/]+)/(\d+);printf 'GET (/[0-9a-f-]+) ", nat)
+            hit = re.search(r'/dev/tcp/([^/]+)/(\d+);printf "GET (/[0-9a-f-]+) ', nat)
             if hit:
                 with socket.create_connection((hit.group(1), int(hit.group(2))), timeout=5) as conn:
                     conn.sendall(("GET %s HTTP/1.0\r\n\r\n" % hit.group(3)).encode())
