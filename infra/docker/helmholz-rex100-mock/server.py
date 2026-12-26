@@ -51,18 +51,21 @@ def confnet():
     s.bind(("0.0.0.0", 25353))
     while True:
         msg, peer = s.recvfrom(2048)
+        # The device answers on UDP 25352, whatever the sender's port. Behind a container
+        # port forwarder the sender is not loopback and only its own port is reachable.
+        dest = (peer[0], 25352) if peer[0].startswith("127.") else peer
         if MODE in ("other", "catchall", "passwd") or len(msg) < 4 or struct.unpack("!H", msg[:2])[0] != len(msg) - 2:
             continue
         cmd = msg[2:4]
         if cmd == b"\x01\x03":
-            s.sendto(reply(SERIAL), peer)
+            s.sendto(reply(SERIAL), dest)
         elif cmd == b"\x01\x05":
-            s.sendto(reply(FW), peer)
+            s.sendto(reply(FW), dest)
         elif cmd == b"\x21\x02" and MODE in ("vuln", "noaccounts"):
             serial, _, command = msg[4:].partition(b"\x00")
             m = re.fullmatch(rb"echo NOCTIS\$\(\((\d+)\*(\d+)\)\)", command)
             if serial == SERIAL and m:
-                s.sendto(reply(b"NOCTIS%d\n" % (int(m[1]) * int(m[2]))), peer)
+                s.sendto(reply(b"NOCTIS%d\n" % (int(m[1]) * int(m[2]))), dest)
 
 
 if __name__ == "__main__":
