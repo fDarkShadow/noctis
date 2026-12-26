@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Devexhub Gallery mock (CVE-2024-52373): 2.0.1; patched is an imagined 2.0.2 that keeps images only.
 
-DEVEX_PAGE=none: no page carries the upload form.
+DEVEX_PAGE=none: no page is linked. form: the linked page only has the upload form (nothing handles it).
+DEVEX_PAGE=gallery: it only lists the uploaded images. Default: both shortcodes, after 40 KiB of inline CSS.
 
 DEVEX_MODE: vuln, patched, other (another plugin). DEVEX_PHP=off: stored files are served as text.
 No PHP is executed: a stored file that prints "NOCTIS".(a*b) answers with the result and is removed.
@@ -20,8 +21,18 @@ MODE = os.environ.get("DEVEX_MODE", "patched")
 VULN = MODE == "vuln"
 RUN_PHP = os.environ.get("DEVEX_PHP", "on") != "off"
 FILES = {}
-NO_PAGE = os.environ.get("DEVEX_PAGE") == "none"
+PAGE = os.environ.get("DEVEX_PAGE", "both")
+NO_PAGE = PAGE == "none"
 FORM = '<form id="bulk-image-upload-form" action="#" method="post" enctype="multipart/form-data"></form>'
+
+
+def page_html():
+    html = "<style>%s</style>" % (".x{}" * 10000)
+    if PAGE != "gallery":
+        html += FORM
+    if PAGE == "gallery":
+        html += "<h2>Uploaded Images</h2>"
+    return html
 
 
 def month_dir():
@@ -80,7 +91,7 @@ class Handler(BaseHTTPRequestHandler):
             link = "" if NO_PAGE else '<a href="/upload-images/">Upload</a>'
             return self._send(200, "<html><body><h1>Blog</h1>%s</body></html>" % link)
         if path == "/upload-images/" and not NO_PAGE:
-            return self._send(200, FORM)
+            return self._send(200, page_html())
         self._stored(path)
 
     def do_POST(self):
@@ -90,9 +101,9 @@ class Handler(BaseHTTPRequestHandler):
 
         if path != "/upload-images/" or NO_PAGE:
             return self._send(404, "Not found", "text/plain")
-        page = FORM
+        page = page_html()
         name, _, content = files.get("images[]", ("", "", ""))
-        if fields.get("submit") and name and (VULN or name.endswith(".png")):
+        if PAGE != "form" and fields.get("submit") and name and (VULN or name.endswith(".png")):
             FILES[month_dir() + name] = content
             page += '<h2>Uploaded Images</h2><img src="http://wp.example%s" class="card-img-top" alt="%s">' % (month_dir() + name, name)
         self._send(200, page)
