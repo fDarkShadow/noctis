@@ -60,7 +60,7 @@ class Handler(BaseHTTPRequestHandler):
         if PRODUCT == "profilegrid" and path == "/wp-admin/admin-ajax.php" \
                 and form.get("action") == "pm_get_all_groups":
             body = "<div class='pg-alert-warning pg-alert-info'>No group matches found.</div>"
-            if VULN and VARIANT != "nogroups" and "' OR 7331>1337-- -" in form.get("search", ""):
+            if VULN and VARIANT != "nogroups" and "' OR 7331>1337 AND group_name LIKE '" in form.get("search", ""):
                 body = '<div class="pm-group pm-difl"><div class="pm-group-heading">Default User Group</div></div>'
             return self._send(200, body + '<div class="pm-groups-pagination"></div>')
         if PRODUCT == "realtyna" and query.get("wpl_function") == "get_total_results":
