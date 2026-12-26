@@ -305,6 +305,7 @@ group "default" {
     "arris-muhttpd-mock",
     "arsc-mock",
     "artemis-mock",
+    "artica-2053-mock",
     "artica-2054-mock",
     "artica-mailattach-mock",
     "articlefr-mock",
@@ -1365,6 +1366,7 @@ group "default" {
     "dotproject-gantt-lfi-mock",
     "douran-portal-mock",
     "download-counter-mock",
+    "download-manager-2098-mock",
     "dragonfly-mock",
     "draytek-50994-mock",
     "draytek-8515-mock",
@@ -2300,6 +2302,7 @@ group "default" {
     "invoice-creator-mock",
     "invoiceplane-23491-mock",
     "invokeai-delete-mock",
+    "iodine-mock",
     "ion-p-mock",
     "ioncube-wizard-mock",
     "ioserver-4680-mock",
@@ -9415,6 +9418,15 @@ target "artemis-mock" {
   context    = "../docker/artemis-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/artemis-mock:${variant}"]
+}
+
+target "artica-2053-mock" {
+  name       = "artica-2053-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/artica-2053-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/artica-2053-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "artica-2054-mock" {
@@ -18907,6 +18919,15 @@ target "download-counter-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "download-manager-2098-mock" {
+  name       = "download-manager-2098-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/download-manager-2098-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/download-manager-2098-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "dragonfly-mock" {
   name       = "dragonfly-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -27267,6 +27288,15 @@ target "invokeai-delete-mock" {
   context    = "../docker/invokeai-delete-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/invokeai-delete-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "iodine-mock" {
+  name       = "iodine-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/iodine-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/iodine-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
