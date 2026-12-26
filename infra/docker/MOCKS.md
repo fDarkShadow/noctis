@@ -4376,6 +4376,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - general/dhcp-server-detect
 
 ## diaenergie-4548-mock
+- diaenergie/CVE-2024-4547
 - diaenergie/CVE-2024-4548
 
 ## dialup-admin-detect-mock
