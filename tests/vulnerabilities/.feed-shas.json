@@ -3811,6 +3811,8 @@
   "wordpress-uix-shortcodes/CVE-2024-9772-comment.yaml": "0989b950b25435f89a8f366e2abd9f4cddd6603787262325fe603aa1bb55d1da",
   "wordpress-uix-shortcodes/CVE-2024-9772.yaml": "82c7b14d416a6fb6790f41d8e5406c6ef41f6a27bc2cfdf275a88290b6bb1477",
   "wordpress-wp-query-console/CVE-2024-50498.yaml": "8ab550d77455519680fa45127ff926e2c17cb917368981bc1ef5efd8ed28a7f5",
+  "wordpress-yayextra/CVE-2024-7257-upload.yaml": "8d6f9e74aac70a75e6e584437d7fa14f9bda5169ee509d4db0382d42240f6bdb",
+  "wordpress-yayextra/CVE-2024-7257.yaml": "526b4d2da7d69425af18f4a57b3f6aeb3bc29885c039281d0ba1f4bee62fd26e",
   "wp-popup-builder/CVE-2024-9061.yaml": "25a71fd122f57d28a7bffd92e80ea0f297221d001898c36d3e4992058d89496f",
   "hikvision/CVE-2017-7921.yaml": "fcfee4dbe294dc0270ee504a55552bc6f001231bf5f86d6f04ea67703401ddc2",
   "hikvision/CVE-2021-36260.yaml": "6893c167c1e7847a918aceeaa5eed4870413100dc5e7882b95911ac69b21cb7c",
