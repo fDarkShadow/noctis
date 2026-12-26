@@ -273,6 +273,7 @@ group "default" {
     "aproxengine-include-mock",
     "aptabase-mock",
     "aptsys-gemscms-mock",
+    "aquilacms-mock",
     "ar-wp-mock",
     "arbor-peakflow-4685-mock",
     "arcadedb-mock",
@@ -5568,6 +5569,7 @@ group "default" {
     "whatsupgold-maincfgret-mock",
     "whatsupgold-mock",
     "whatsupgold-sqli-mock",
+    "whatsupgold-testcontroller-mock",
     "whd-26399-mock",
     "whd-28987-mock",
     "whd-40551-mock",
@@ -9019,6 +9021,15 @@ target "aptsys-gemscms-mock" {
   context    = "../docker/aptsys-gemscms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/aptsys-gemscms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "aquilacms-mock" {
+  name       = "aquilacms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/aquilacms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/aquilacms-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -56369,6 +56380,15 @@ target "whatsupgold-sqli-mock" {
   context    = "../docker/whatsupgold-sqli-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/whatsupgold-sqli-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "whatsupgold-testcontroller-mock" {
+  name       = "whatsupgold-testcontroller-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/whatsupgold-testcontroller-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/whatsupgold-testcontroller-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

@@ -888,6 +888,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## aptsys-gemscms-mock
 - aptsys-gemscms/CVE-2025-52026
 
+## aquilacms-mock
+- aquilacms/CVE-2024-48573
+
 ## ar-wp-mock
 - wordpress-ar-for-woocommerce/CVE-2026-14352-file-read
 - wordpress-ar-for-wordpress/CVE-2026-14327-file-read
@@ -25809,6 +25812,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## whatsupgold-sqli-mock
 - whatsupgold/CVE-2024-6670
+
+## whatsupgold-testcontroller-mock
+- whatsupgold/CVE-2024-4883
+- whatsupgold/CVE-2024-4884
 
 ## whd-26399-mock
 - whd/CVE-2025-26399
