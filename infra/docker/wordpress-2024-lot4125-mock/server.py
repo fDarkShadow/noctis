@@ -3,7 +3,8 @@
 
 LOT_MODE: vuln (affected releases), patched (hypothetical later releases, uploads refused),
 other (other plugins' readmes). LOT_PHP=off: stored files are served as text.
-LOT_AJAX=catchall: admin-ajax.php answers 200 to any action.
+LOT_AJAX=catchall: admin-ajax.php answers 200 to any action; inactive: readmes are served, no action is.
+LOT_WOO=off: no WooCommerce, so add_product is not registered and the REST index lists no wc/ namespace.
 No PHP is executed: the stored proof file answers with its computed product and is removed.
 """
 import datetime
@@ -20,6 +21,8 @@ MODE = os.environ.get("LOT_MODE", "patched")
 VULN = MODE == "vuln"
 RUN_PHP = os.environ.get("LOT_PHP", "on") != "off"
 CATCHALL = os.environ.get("LOT_AJAX") == "catchall"
+WOO = os.environ.get("LOT_WOO", "on") != "off"
+INACTIVE = os.environ.get("LOT_AJAX") == "inactive"
 FILES = {}
 
 # slug: (readme title, affected stable tag, later stable tag)
@@ -71,6 +74,9 @@ class Handler(BaseHTTPRequestHandler):
         m = re.fullmatch(r"/wp-content/plugins/([a-z-]+)/readme\.txt", path)
         if m and m[1] in PLUGINS:
             return self._send(200, readme(m[1]), "text/plain")
+        if urlsplit(self.path).query == "rest_route=/":
+            spaces = ["oembed\\/1.0", "wp\\/v2"] + (["wc\\/v3"] if WOO else [])
+            return self._send(200, '{"namespaces":["%s"]}' % '","'.join(spaces), "application/json")
         content = FILES.get(path)
         if content is None:
             return self._send(404, "Not found", "text/plain")
@@ -96,10 +102,10 @@ class Handler(BaseHTTPRequestHandler):
             action = f.get("action")
             if CATCHALL:
                 return self._send(200, "")
-            if action == "add_product" and VULN:
+            if action == "add_product" and VULN and WOO:
                 fetch(f.get("image_url", ""))
                 return self._send(200, "0")
-            if action == "chooser_upload" and VULN:
+            if action == "chooser_upload" and VULN and not INACTIVE:
                 return self._send(200, "")
             return self._send(400, "0")
         if u.path == "/" and f.get("ajaction") == "addproduct" and VULN:
