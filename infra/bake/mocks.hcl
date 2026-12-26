@@ -603,6 +603,7 @@ group "default" {
     "ca-arcserve-laptops-mock",
     "ca-license-mock",
     "cachelogic-expired-domains-mock",
+    "cacti-29895-mock",
     "cacti-mock",
     "cactushop-mock",
     "calcom-mock",
@@ -3403,6 +3404,7 @@ group "default" {
     "newsletters-lite-3018-mock",
     "newsportal-post-xss-mock",
     "nextcloud-mcp-mock",
+    "nextcloudpi-mock",
     "nextgen-gallery-filetree-mock",
     "nextgen-smooth-gallery-xss-mock",
     "nextjs-mock",
@@ -4283,6 +4285,7 @@ group "default" {
     "raritan-poweriq-mock",
     "raritan-poweriq-secret-token-mock",
     "rasa-mock",
+    "raspberrymatic-mock",
     "ratemypet-mock",
     "raytha-mock",
     "rcblog-mock",
@@ -6131,6 +6134,7 @@ group "default" {
     "wp-helpdesk-uploads-mock",
     "wp-hide-my-wp-lite-mock",
     "wp-hmwp-woc-ltl-schedule-mock",
+    "wp-hotel-booking-mock",
     "wp-html5-mp3-9177-mock",
     "wp-html5avmanager-upload-mock",
     "wp-icons-factory-mock",
@@ -11948,6 +11952,15 @@ target "cachelogic-expired-domains-mock" {
   context    = "../docker/cachelogic-expired-domains-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cachelogic-expired-domains-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cacti-29895-mock" {
+  name       = "cacti-29895-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cacti-29895-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cacti-29895-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -36988,6 +37001,15 @@ target "nextcloud-mcp-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "nextcloudpi-mock" {
+  name       = "nextcloudpi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/nextcloudpi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/nextcloudpi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "nextgen-gallery-filetree-mock" {
   name       = "nextgen-gallery-filetree-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -44853,6 +44875,15 @@ target "rasa-mock" {
   context    = "../docker/rasa-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/rasa-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "raspberrymatic-mock" {
+  name       = "raspberrymatic-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/raspberrymatic-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/raspberrymatic-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -61410,6 +61441,15 @@ target "wp-hmwp-woc-ltl-schedule-mock" {
   context    = "../docker/wp-hmwp-woc-ltl-schedule-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-hmwp-woc-ltl-schedule-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-hotel-booking-mock" {
+  name       = "wp-hotel-booking-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-hotel-booking-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-hotel-booking-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
