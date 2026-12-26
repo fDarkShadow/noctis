@@ -1253,6 +1253,7 @@ group "default" {
     "dlink-dsr-default-credentials-mock",
     "dlink-dsr-http-detect-mock",
     "dlink-dsr-mock",
+    "dlink-dview8-mock",
     "dlink-dwr-detection-mock",
     "dlink-dwr-mock",
     "dlink-exportsettings-mock",
@@ -1622,6 +1623,7 @@ group "default" {
     "file-replication-pro-lfi-mock",
     "fileaway-read-mock",
     "filebrowser-mock",
+    "filecatalyst-workflow-mock",
     "filecodebox-mock",
     "filecopa-ftp-mock",
     "filemaker-pro-auth-mock",
@@ -17817,6 +17819,15 @@ target "dlink-dsr-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "dlink-dview8-mock" {
+  name       = "dlink-dview8-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dlink-dview8-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dlink-dview8-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "dlink-dwr-detection-mock" {
   name       = "dlink-dwr-detection-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -21111,6 +21122,15 @@ target "filebrowser-mock" {
   context    = "../docker/filebrowser-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/filebrowser-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "filecatalyst-workflow-mock" {
+  name       = "filecatalyst-workflow-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/filecatalyst-workflow-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/filecatalyst-workflow-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
