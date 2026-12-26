@@ -15,6 +15,9 @@ import paramiko
 VULN = os.environ.get("SSH_MODE", "patched") == "vuln"
 PORT = int(os.environ.get("SSH_PORT", "22"))
 ALLOWED = {("root", "toor"), ("root", "root"), ("admin", "admin")}
+# SSH_ALLOWED="user:password" replaces the accepted pairs of the vuln mode.
+if os.environ.get("SSH_ALLOWED"):
+    ALLOWED = {tuple(os.environ["SSH_ALLOWED"].split(":", 1))}
 HOST_KEY = paramiko.RSAKey.generate(2048)
 ID_OUTPUT = b"uid=0(root) gid=0(root) groups=0(root)\n"
 

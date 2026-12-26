@@ -17,6 +17,10 @@ noctis_use_oob: false
 # target); sent as "allow_destructive" in POST /scans. Off by default, like the engine.
 noctis_allow_destructive: false
 
+# Set noctis_allow_bruteforce: true on hosts whose feed is tagged `bruteforce`; sent as
+# "allow_bruteforce" in POST /scans.
+noctis_allow_bruteforce: false
+
 # Optional per-host scan credentials for authenticated feeds (requires_credentials: true),
 # sent as "credentials" in POST /scans — e.g. noctis_credentials: {username: admin, password: admin}.
 # Leave undefined (the default) to scan unauthenticated. Not defined here on purpose:

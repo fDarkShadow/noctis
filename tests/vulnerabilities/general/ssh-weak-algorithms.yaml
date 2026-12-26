@@ -1,0 +1,97 @@
+# SSH server offering weak algorithms (no CVE)
+uid: 3a7e3f0c-7a0b-4c53-9c51-5a0f8a6a9e12
+name: "SSH weak algorithms offered"
+description: |
+  Reads the algorithm lists of the SSH server's key exchange message, without authenticating, and reports
+  SHA-1 key exchange, ssh-rsa or ssh-dss host keys, CBC, 3DES or RC4 ciphers, and MD5, SHA-1 or 64-bit MACs.
+  A client that negotiates one of them gets weaker protection.
+cves: []
+category: hardening
+severity: low
+confidence_base: 0.45
+tags: [ssh, cryptography, hardening]
+services: [ssh]
+includes: ["../../common/ssh_kexinit.yaml"]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.rfc-editor.org/rfc/rfc9142"
+
+steps:
+  - id: weak
+    action: script
+    condition: "ssh_kex.ok"
+    store_as: weak
+    code: |
+      fn offered(list, names) {
+        let out = "";
+        for name in names {
+          if stridx(list, "2c" + hexstr(name) + "2c") >= 0 {
+            if out != "" { out += ", "; }
+            out += name;
+          }
+        }
+        out
+      }
+      #{
+        kex: offered(ssh_kex.kex, ["diffie-hellman-group1-sha1", "diffie-hellman-group14-sha1", "diffie-hellman-group-exchange-sha1", "rsa1024-sha1"]),
+        hostkey: offered(ssh_kex.hostkey, ["ssh-rsa", "ssh-dss"]),
+        enc: offered(ssh_kex.enc, ["3des-cbc", "aes128-cbc", "aes192-cbc", "aes256-cbc", "blowfish-cbc", "cast128-cbc", "rijndael-cbc@lysator.liu.se", "arcfour", "arcfour128", "arcfour256"]),
+        mac: offered(ssh_kex.mac, ["hmac-md5", "hmac-md5-96", "hmac-sha1", "hmac-sha1-96", "umac-64@openssh.com", "hmac-md5-etm@openssh.com", "hmac-md5-96-etm@openssh.com", "hmac-sha1-etm@openssh.com", "hmac-sha1-96-etm@openssh.com", "umac-64-etm@openssh.com"])
+      }
+
+  - id: report-kex
+    action: match
+    source: weak.kex
+    pattern: "."
+    condition: "ssh_kex.ok && weak.kex != \"\""
+    on_match:
+      finding:
+        title: "SSH weak key exchange algorithms"
+        description: "The server offers SHA-1 based key exchange."
+        remediation: "Remove the SHA-1 methods from KexAlgorithms in sshd_config."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "offered: {{weak.kex}}"
+
+  - id: report-hostkey
+    action: match
+    source: weak.hostkey
+    pattern: "."
+    condition: "ssh_kex.ok && weak.hostkey != \"\""
+    on_match:
+      finding:
+        title: "SSH weak host key algorithms"
+        description: "The server offers SHA-1 or DSA host key signatures."
+        remediation: "Remove ssh-rsa and ssh-dss from HostKeyAlgorithms; keep ssh-ed25519 or rsa-sha2-*."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "offered: {{weak.hostkey}}"
+
+  - id: report-enc
+    action: match
+    source: weak.enc
+    pattern: "."
+    condition: "ssh_kex.ok && weak.enc != \"\""
+    on_match:
+      finding:
+        title: "SSH weak ciphers"
+        description: "The server offers CBC, 3DES or RC4 ciphers."
+        remediation: "Keep only AEAD or CTR ciphers in Ciphers."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "offered: {{weak.enc}}"
+
+  - id: report-mac
+    action: match
+    source: weak.mac
+    pattern: "."
+    condition: "ssh_kex.ok && weak.mac != \"\""
+    on_match:
+      finding:
+        title: "SSH weak MAC algorithms"
+        description: "The server offers MD5, SHA-1 or 64-bit MACs."
+        remediation: "Keep only hmac-sha2-* or umac-128 in MACs."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "offered: {{weak.mac}}"

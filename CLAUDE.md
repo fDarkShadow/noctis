@@ -164,6 +164,11 @@ injection, mail relay, setting change) carries `destructive` in `tags:`. The eng
 runs by default). In an inventory, set `noctis_allow_destructive: true` on the host so the
 role sends it; the patched/clean host needs it too.
 
+### `bruteforce` tag (opt-in)
+A feed that guesses passwords (more than a few known default pairs) carries `bruteforce` in
+`tags:`. The engine skips it unless the request sets `allow_bruteforce: true` (inventory:
+`noctis_allow_bruteforce: true`, on the patched host too).
+
 ### Service → port matching
 - Feed `services: []` → runs on **all** discovered ports
 - Feed `services: [http]` → only ports whose `service == "http"`

@@ -60,18 +60,24 @@ def _build_kexinit(vuln: bool) -> bytes:
     return struct.pack(">IB", pkt_len, pad) + payload + padding
 
 
-KEXINIT_PKT = _build_kexinit(VULN_MODE)
+# Other modes, both without strict-KEX: ETM MACs with CBC (vulnerable) or CTR only (not).
+_MODE = os.environ.get("SSH_MOCK_MODE", "patched")
+if _MODE in ("cbc_etm", "ctr_etm"):
+    _ENC = "aes128-cbc,aes256-ctr" if _MODE == "cbc_etm" else "aes256-gcm@openssh.com,aes256-ctr"
+
+KEXINIT_PKT = _build_kexinit(VULN_MODE or _MODE in ("cbc_etm", "ctr_etm"))
 BANNER = b"SSH-2.0-OpenSSH_9.5p1 Alpine Linux\r\n" if VULN_MODE else b"SSH-2.0-OpenSSH_9.6 Alpine Linux\r\n"
 
 
 def handle(conn: socket.socket):
     try:
-        # Send banner + KEXINIT together immediately on connect, without waiting
-        # for the client banner. This ensures noctis's single read() call receives
-        # both the banner and the KEXINIT in one burst (real OpenSSH sends KEXINIT
-        # only after receiving client banner, but for test purposes sending early
-        # lets the detector read everything in one syscall).
-        conn.sendall(BANNER + KEXINIT_PKT)
+        conn.settimeout(15)
+        conn.sendall(BANNER)
+        # Like OpenSSH: KEXINIT only after the client identification string.
+        if conn.recv(256).startswith(b"SSH-"):
+            conn.sendall(KEXINIT_PKT)
+            while conn.recv(256):
+                pass
     except OSError:
         pass
     finally:

@@ -23376,7 +23376,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## squirrelmail-3090-mock
 - squirrelmail/squirrelmail-read-body-xss
 
+## ssh-kexinit-mock
+- general/ssh-post-quantum-kex
+- general/ssh-weak-algorithms
+
 ## ssh-mock
+- general/ssh-bruteforce
 - general/ssh-default-credentials
 
 ## ssh-terrapin-mock

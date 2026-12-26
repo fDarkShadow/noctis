@@ -38,7 +38,7 @@
     },
     "tags": {
       "type": "array",
-      "description": "Free labels. `destructive` marks a test that writes to or changes the target: skipped unless the scan request sets allow_destructive: true.",
+      "description": "Free labels. `destructive` marks a test that writes to or changes the target: skipped unless the scan request sets allow_destructive: true. `bruteforce` marks a password-guessing test: skipped unless the request sets allow_bruteforce: true.",
       "items": { "type": "string" }
     },
     "services": {

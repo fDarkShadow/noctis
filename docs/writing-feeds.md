@@ -69,6 +69,11 @@ be proven benignly (read a file, echo a nonce, OOB callback) must not carry the 
 separate from `intrusive`, an informational label that does not disable the feed. Pair it
 with `category: rce` or the category that fits, and describe in `description:` what gets written.
 
+### The `bruteforce` tag
+
+Add `bruteforce` to a feed that guesses passwords beyond a few well-known default accounts.
+The engine skips it unless the scan request sets `allow_bruteforce: true`.
+
 ### Categories
 
 Every feed sets a `category` from this closed list (enforced by `scripts/check_feeds.py`

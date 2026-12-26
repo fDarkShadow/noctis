@@ -55,6 +55,11 @@ pub struct ScanRequest {
     #[serde(default)]
     pub allow_destructive: bool,
 
+    /// Opt in to feeds tagged `bruteforce` (password guessing: it can lock accounts
+    /// and get the scanner banned). Off by default: such feeds are skipped.
+    #[serde(default)]
+    pub allow_bruteforce: bool,
+
     /// Credentials for authenticated feeds (`requires_credentials: true`).
     /// Write-only: never serialized back out (GET /scans, webhooks) and
     /// redacted in `Debug` output.
@@ -208,6 +213,15 @@ pub fn skip_destructive(def: &impl Selectable, allow_destructive: bool) -> bool 
     !allow_destructive && def.tags().iter().any(|t| t == DESTRUCTIVE_TAG)
 }
 
+/// Feed tag marking a password-guessing test. Skipped unless the scan request sets
+/// `allow_bruteforce: true`.
+pub const BRUTEFORCE_TAG: &str = "bruteforce";
+
+/// `true` when `def` is tagged `bruteforce` and the scan did not opt in.
+pub fn skip_bruteforce(def: &impl Selectable, allow_bruteforce: bool) -> bool {
+    !allow_bruteforce && def.tags().iter().any(|t| t == BRUTEFORCE_TAG)
+}
+
 // ── Exclusion filters ─────────────────────────────────────────────────────
 
 /// Filters applied after YAML files are loaded, before execution.
@@ -287,6 +301,20 @@ mod tests {
         def.tags.push(DESTRUCTIVE_TAG.into());
         assert!(skip_destructive(&def, false));
         assert!(!skip_destructive(&def, true));
+    }
+
+    #[test]
+    fn bruteforce_feed_skipped_unless_opted_in() {
+        let mut def = make_def();
+        assert!(!skip_bruteforce(&def, false));
+        def.tags.push(BRUTEFORCE_TAG.into());
+        assert!(skip_bruteforce(&def, false));
+        assert!(!skip_bruteforce(&def, true));
+        let r: ScanRequest = serde_json::from_str(
+            r#"{"host":"h","services":[{"port":22,"service":"ssh"}],"tests":["t"]}"#,
+        )
+        .unwrap();
+        assert!(!r.allow_bruteforce);
     }
 
     #[test]

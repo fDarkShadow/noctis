@@ -1,0 +1,10 @@
+---
+- name: "ssh-post-quantum-kex"
+  hosts: ssh_post_quantum_kex
+  gather_facts: false
+  vars:
+    cve_id: "ssh-post-quantum-kex"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/general/ssh-post-quantum-kex.yaml"
+  roles:
+    - common_docker

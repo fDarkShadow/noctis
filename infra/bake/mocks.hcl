@@ -4812,6 +4812,7 @@ group "default" {
     "squid-cachemgr-mock",
     "squidclamav-4667-mock",
     "squirrelmail-3090-mock",
+    "ssh-kexinit-mock",
     "ssh-mock",
     "ssh-terrapin-mock",
     "st-joe-erp-mock",
@@ -49565,6 +49566,14 @@ target "squirrelmail-3090-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/squirrelmail-3090-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ssh-kexinit-mock" {
+  name       = "ssh-kexinit-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ssh-kexinit-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ssh-kexinit-mock:${variant}"]
 }
 
 target "ssh-mock" {
