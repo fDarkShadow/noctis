@@ -9,6 +9,26 @@ nav_order: 2
 
 This guide takes you from an installed noctis to findings on a live host in a few minutes.
 
+## Try the demo
+
+With Docker and a clone of the repository, one command starts noctis, two vulnerable services
+and a scan of both:
+
+```sh
+docker compose -f examples/demo/compose.yml run --rm scan
+```
+
+## From an nmap scan
+
+With noctis running, `examples/noctis_scan.py` (run with [uv](https://docs.astral.sh/uv/)) turns an nmap
+report into scan requests, one per host, and prints the findings:
+
+```sh
+nmap -sV -oX scan.xml 192.168.1.10
+uv run examples/noctis_scan.py scan.xml              # --min-qod 75: observed flaws only
+uv run examples/noctis_scan.py scan.xml --fail-on high   # exit code 3 in CI
+```
+
 ## 1. Start the daemon
 
 Install noctis first (see [Installation](installation.html)), then start the REST daemon:
