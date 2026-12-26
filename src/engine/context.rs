@@ -71,6 +71,9 @@ pub struct Context {
     /// read one (see [`crate::engine::greeting::only_listens`]).
     pub greetings: Option<Arc<crate::engine::greeting::GreetingCache>>,
 
+    /// The scan's HTTP clients, shared so connections are reused.
+    pub http_clients: Arc<crate::checks::http::HttpClients>,
+
     /// Secret values (credential password / token) scrubbed from every finding
     /// field and from logged URLs via [`Context::redact`]. Never exposed.
     secrets: Vec<String>,
@@ -130,6 +133,7 @@ impl Context {
             connections: HashMap::new(),
             crawl: None,
             greetings: None,
+            http_clients: Arc::default(),
             secrets: Vec::new(),
             secret_re: None,
             raw_secrets: Vec::new(),

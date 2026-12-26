@@ -3,6 +3,7 @@ use std::sync::Arc;
 use serde_json::Value;
 use tracing::{debug, info, warn};
 
+use crate::checks::http::HttpClients;
 use crate::crawl::{CrawlCache, CrawlConfig};
 use crate::error::Result;
 use crate::model::finding::Finding;
@@ -26,6 +27,8 @@ pub struct Runner {
     /// One greeting read per port for the whole scan, shared by the tests that
     /// only listen.
     greetings: Arc<GreetingCache>,
+    /// The scan's HTTP clients, so requests reuse connections.
+    http_clients: Arc<HttpClients>,
 }
 
 impl Runner {
@@ -36,6 +39,7 @@ impl Runner {
             services: Arc::new(Vec::new()),
             crawl: Arc::new(CrawlCache::new(CrawlConfig::default())),
             greetings: Arc::default(),
+            http_clients: Arc::default(),
         }
     }
 
@@ -80,6 +84,7 @@ impl Runner {
         if greeting::only_listens(def) {
             ctx.greetings = Some(self.greetings.clone());
         }
+        ctx.http_clients = self.http_clients.clone();
         ctx.seed_vars(&def.vars);
 
         info!(test = %def.uid, name = %def.name, target = %ctx.target_label(), "starting test");

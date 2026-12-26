@@ -1,6 +1,6 @@
 use indexmap::IndexMap;
 
-use crate::checks::http::{HttpCheck, HttpVersion};
+use crate::checks::http::HttpVersion;
 use crate::engine::context::Context;
 use crate::engine::finding::{handle_outcome, to_json};
 use crate::error::Result;
@@ -58,7 +58,7 @@ pub async fn run(step: &Step, def: &TestDef, ctx: &mut Context) -> Result<bool> 
     };
 
     let version = HttpVersion::parse(step.http_version.as_deref())?;
-    let checker = HttpCheck::new(
+    let checker = ctx.http_clients.check(
         step.follow_redirects.unwrap_or(true),
         step.tls_insecure,
         step.timeout_secs,

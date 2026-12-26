@@ -1,6 +1,7 @@
 use std::borrow::Cow;
 use std::collections::HashMap;
 use std::io::Read;
+use std::sync::{Mutex, PoisonError};
 use std::time::Duration;
 
 use bytes::Bytes;
@@ -97,7 +98,7 @@ pub(crate) fn decode_body(bytes: &[u8], content_type: Option<&str>) -> String {
 }
 
 /// Protocol version a step asks for (`http_version:`).
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum HttpVersion {
     #[default]
     Http11,
@@ -147,42 +148,90 @@ pub const DEFAULT_USER_AGENT: &str = "noctis";
 /// Most redirects followed, as reqwest's `Policy::limited(10)`.
 const MAX_REDIRECTS: usize = 10;
 
-impl HttpCheck {
-    pub fn new(
+/// How long an unused connection stays in a pool. Short on purpose: servers drop
+/// idle connections too (Apache after 5 s by default), and reusing one they are
+/// closing loses the request.
+const POOL_IDLE_TIMEOUT: Duration = Duration::from_secs(1);
+
+/// The HTTP clients of one scan, one per step configuration. Steps with the same
+/// configuration share a client, and so its kept-alive connections: a new one
+/// per request costs a TCP (and TLS) handshake each, and at a few tens of
+/// thousands of requests per scan most of the CPU goes to `connect()`. No cookie
+/// store, so nothing but the connection is shared between tests.
+#[derive(Default)]
+pub struct HttpClients(Mutex<HashMap<(bool, bool, u64, HttpVersion), Client>>);
+
+impl HttpClients {
+    /// An [`HttpCheck`] for a step, on the scan's client for that configuration.
+    pub fn check(
+        &self,
         follow_redirects: bool,
         tls_insecure: bool,
         timeout_secs: u64,
         version: HttpVersion,
-    ) -> Result<Self> {
-        let redirect = if follow_redirects {
-            Policy::limited(10)
-        } else {
-            Policy::none()
+    ) -> Result<HttpCheck> {
+        let key = (follow_redirects, tls_insecure, timeout_secs, version);
+        // Building under the lock keeps one client per key; it happens a
+        // handful of times per scan.
+        let mut clients = self.0.lock().unwrap_or_else(PoisonError::into_inner);
+        let client = match clients.get(&key) {
+            Some(c) => c.clone(),
+            None => {
+                let c = build_client(follow_redirects, tls_insecure, timeout_secs, version)?;
+                clients.insert(key, c.clone());
+                c
+            }
         };
-
-        let mut builder = Client::builder()
-            .user_agent(DEFAULT_USER_AGENT)
-            .redirect(redirect)
-            .timeout(Duration::from_secs(timeout_secs))
-            .danger_accept_invalid_certs(tls_insecure);
-        if version == HttpVersion::Http2 {
-            // ALPN `h2` only over TLS, prior knowledge over cleartext: the
-            // exchange is HTTP/2 or it fails, never a silent HTTP/1.1 fallback.
-            builder = builder.http2_prior_knowledge();
-        } else {
-            // The `http2` feature would otherwise advertise ALPN h2 on every
-            // https step; a default step stays HTTP/1.1 as before.
-            builder = builder.http1_only();
-        }
-        let client = builder.build().map_err(NoctisError::Http)?;
-
-        Ok(Self {
+        Ok(HttpCheck {
             client,
             follow_redirects,
             tls_insecure,
             version,
             timeout: Duration::from_secs(timeout_secs),
         })
+    }
+}
+
+fn build_client(
+    follow_redirects: bool,
+    tls_insecure: bool,
+    timeout_secs: u64,
+    version: HttpVersion,
+) -> Result<Client> {
+    let redirect = if follow_redirects {
+        Policy::limited(10)
+    } else {
+        Policy::none()
+    };
+
+    let mut builder = Client::builder()
+        .user_agent(DEFAULT_USER_AGENT)
+        .redirect(redirect)
+        .timeout(Duration::from_secs(timeout_secs))
+        .danger_accept_invalid_certs(tls_insecure)
+        .pool_idle_timeout(POOL_IDLE_TIMEOUT);
+    if version == HttpVersion::Http2 {
+        // ALPN `h2` only over TLS, prior knowledge over cleartext: the
+        // exchange is HTTP/2 or it fails, never a silent HTTP/1.1 fallback.
+        builder = builder.http2_prior_knowledge();
+    } else {
+        // The `http2` feature would otherwise advertise ALPN h2 on every
+        // https step; a default step stays HTTP/1.1 as before.
+        builder = builder.http1_only();
+    }
+    builder.build().map_err(NoctisError::Http)
+}
+
+impl HttpCheck {
+    /// A check on a client of its own.
+    #[cfg(test)]
+    pub fn new(
+        follow_redirects: bool,
+        tls_insecure: bool,
+        timeout_secs: u64,
+        version: HttpVersion,
+    ) -> Result<Self> {
+        HttpClients::default().check(follow_redirects, tls_insecure, timeout_secs, version)
     }
 
     pub async fn run(
@@ -869,5 +918,54 @@ mod tests {
             .await
             .unwrap();
         assert_eq!(res.http_version, "1.1");
+    }
+
+    /// Accepted connections of a keep-alive server after two requests made
+    /// with the two checks.
+    async fn connections_for(first: HttpCheck, second: HttpCheck) -> usize {
+        use std::sync::atomic::{AtomicUsize, Ordering};
+        use tokio::io::{AsyncReadExt, AsyncWriteExt};
+
+        let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let url = format!("http://{}/", listener.local_addr().unwrap());
+        let accepted = std::sync::Arc::new(AtomicUsize::new(0));
+        let count = accepted.clone();
+        tokio::spawn(async move {
+            while let Ok((mut sock, _)) = listener.accept().await {
+                count.fetch_add(1, Ordering::SeqCst);
+                tokio::spawn(async move {
+                    let mut buf = [0u8; 4096];
+                    while matches!(sock.read(&mut buf).await, Ok(n) if n > 0) {
+                        let reply = b"HTTP/1.1 200 OK\r\nContent-Length: 2\r\n\r\nok";
+                        if sock.write_all(reply).await.is_err() {
+                            break;
+                        }
+                    }
+                });
+            }
+        });
+        for check in [first, second] {
+            let r = check
+                .run("GET", &url, &IndexMap::new(), None)
+                .await
+                .unwrap();
+            assert_eq!(r.body, "ok");
+        }
+        accepted.load(Ordering::SeqCst)
+    }
+
+    #[tokio::test]
+    async fn steps_with_the_same_settings_reuse_a_connection() {
+        let clients = HttpClients::default();
+        let check = || clients.check(true, true, 10, HttpVersion::Http11).unwrap();
+        assert_eq!(connections_for(check(), check()).await, 1);
+    }
+
+    #[tokio::test]
+    async fn steps_with_different_settings_do_not_share_one() {
+        let clients = HttpClients::default();
+        let a = clients.check(true, true, 10, HttpVersion::Http11).unwrap();
+        let b = clients.check(false, true, 10, HttpVersion::Http11).unwrap();
+        assert_eq!(connections_for(a, b).await, 2);
     }
 }
