@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""NixOS Hydra mock. HYDRA_MODE: vuln, patched (backport: same release date), newer."""
+"""NixOS Hydra mock. HYDRA_MODE: vuln, patched (backport: same release date), newer,
+proxied (a reverse proxy changes the base URL)."""
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
@@ -35,9 +36,10 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         origin = self.headers.get("Origin", "")
-        if origin.split("://")[-1] != self.headers.get("Host", ""):
-            return self._send(403, '{"error":"POST requests should come from the base URL."}',
-                              "application/json")
+        base = "https://hydra.example.org" if MODE == "proxied" else "http://" + self.headers.get("Host", "")
+        if origin.split("://")[-1] != base.split("://")[-1]:
+            return self._send(403, '{"error":"POST requests should come from ‘%s/’."}' % base,
+                              "application/json; charset=utf-8")
         if not self.path.startswith("/api/push?jobsets="):
             return self._send(404, "Not found", "text/plain")
         self._send(200, REFUSED if MODE == "patched" else EMPTY, "application/json; charset=utf-8")

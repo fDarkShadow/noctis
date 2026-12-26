@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Vonets bridge web server mock. VONETS_MODE: vuln, patched, catchall, other."""
+"""Vonets bridge web server mock. VONETS_MODE: vuln, patched, catchall, other, reflect."""
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
@@ -25,10 +25,16 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
     def do_GET(self):
-        if self.path in ("/", "/home.asp"):
+        if MODE == "reflect" and self.path in ("/", "/home.asp"):
+            self.send_response(301)
+            self.send_header("Location", "http://%s/index" % self.headers.get("Host", ""))
+            self.send_header("Content-Length", "0")
+            self.send_header("Connection", "close")
+            self.end_headers()
+        elif self.path in ("/", "/home.asp"):
             self._send(200, HOME)
         elif (MODE == "catchall" and self.path.startswith("..")) or (
-                MODE in ("vuln", "other") and self.path == "../../etc/passwd"):
+                MODE in ("vuln", "other", "reflect") and self.path == "../../etc/passwd"):
             self._send(200, PASSWD)
         else:
             self._send(404, "Not Found")
