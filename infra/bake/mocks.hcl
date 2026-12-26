@@ -944,6 +944,7 @@ group "default" {
     "copilot-mock",
     "coppermine-3013-mock",
     "coppermine-4693-mock",
+    "copymatic-wppa-mock",
     "copyscape-sqli-mock",
     "core-ftp-mock",
     "core-php-admin-panel-70758-mock",
@@ -2902,7 +2903,6 @@ group "default" {
     "lot4036-wp-mock",
     "lot4092-wp-mock",
     "lot4110-mock",
-    "lot4121-wp-mock",
     "lot477-mock",
     "lot494-mock",
     "lot514-mock",
@@ -15213,6 +15213,15 @@ target "coppermine-4693-mock" {
   context    = "../docker/coppermine-4693-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/coppermine-4693-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "copymatic-wppa-mock" {
+  name       = "copymatic-wppa-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/copymatic-wppa-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/copymatic-wppa-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -32724,15 +32733,6 @@ target "lot4110-mock" {
   context    = "../docker/lot4110-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/lot4110-mock:${variant}"]
-  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
-}
-
-target "lot4121-wp-mock" {
-  name       = "lot4121-wp-mock-${variant}"
-  matrix     = { variant = ["vuln", "patched"] }
-  context    = "../docker/lot4121-wp-mock"
-  dockerfile = "Dockerfile.${variant}"
-  tags       = ["noctis/lot4121-wp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

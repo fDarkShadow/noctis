@@ -3497,6 +3497,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## coppermine-4693-mock
 - coppermine/CVE-2010-4693
 
+## copymatic-wppa-mock
+- wordpress-copymatic/CVE-2024-31351
+- wordpress-wp-photo-album-plus/CVE-2024-31377
+
 ## copyscape-sqli-mock
 - copyscape/ancillary-id-sqli
 
@@ -16147,10 +16151,6 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - servicenow/CVE-2024-8924
 - wordpress-ti-woocommerce-wishlist/CVE-2024-9156
 - wordpress-ti-woocommerce-wishlist/CVE-2024-9156-active
-
-## lot4121-wp-mock
-- wordpress-copymatic/CVE-2024-31351
-- wordpress-wp-photo-album-plus/CVE-2024-31377
 
 ## lot477-mock
 - aisoc/CVE-2026-103055
