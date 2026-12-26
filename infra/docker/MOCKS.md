@@ -23261,6 +23261,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sophos-xg-firewall-user-detect-mock
 - sophos-xg/sophos-xg-firewall-user-detect
 
+## soplanning-cve-2024-mock
+- soplanning/CVE-2024-27112
+- soplanning/CVE-2024-27114
+- soplanning/CVE-2024-27115
+
 ## soplanning-mock
 - soplanning/CVE-2026-40543
 
@@ -26708,6 +26713,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-flexible-chat-mock
 - wordpress-flexible-chat/CVE-2026-116861
+
+## wordpress-fluent-forms-mock
+- wordpress-fluent-forms/CVE-2024-2771
 
 ## wordpress-formidable-charts-mock
 - wordpress-formidable-charts/CVE-2026-15990

@@ -4772,6 +4772,7 @@ group "default" {
     "sophos-web-appliance-mock",
     "sophos-xg-firewall-admin-detect-mock",
     "sophos-xg-firewall-user-detect-mock",
+    "soplanning-cve-2024-mock",
     "soplanning-mock",
     "sound4-log-mock",
     "sound4-mock",
@@ -5805,6 +5806,7 @@ group "default" {
     "wordpress-fiber-admin-mock",
     "wordpress-filedownload-mock",
     "wordpress-flexible-chat-mock",
+    "wordpress-fluent-forms-mock",
     "wordpress-formidable-charts-mock",
     "wordpress-foxypress-mock",
     "wordpress-foxypress-upload-mock",
@@ -49246,6 +49248,15 @@ target "sophos-xg-firewall-user-detect-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "soplanning-cve-2024-mock" {
+  name       = "soplanning-cve-2024-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/soplanning-cve-2024-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/soplanning-cve-2024-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "soplanning-mock" {
   name       = "soplanning-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -58503,6 +58514,15 @@ target "wordpress-flexible-chat-mock" {
   context    = "../docker/wordpress-flexible-chat-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-flexible-chat-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-fluent-forms-mock" {
+  name       = "wordpress-fluent-forms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-fluent-forms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-fluent-forms-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
