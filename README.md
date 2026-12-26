@@ -47,12 +47,11 @@ minute. The two vulnerable services publish no port: only the demo's own contain
 Stop everything with `docker compose -f examples/demo/compose.yml down`.
 
 To scan a host of your own from an nmap report (only hosts you are allowed to test), with
-noctis running:
+noctis running and [uv](https://docs.astral.sh/uv/) installed:
 
 ```sh
-pip install -r examples/requirements.txt    # click and rich
 nmap -sV -oX scan.xml 192.168.1.10
-python3 examples/noctis_scan.py scan.xml
+uv run examples/noctis_scan.py scan.xml
 ```
 
 ---

@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S uv run --script
 # /// script
 # requires-python = ">=3.9"
 # dependencies = ["click>=8.1", "rich>=13"]
@@ -179,8 +179,8 @@ def main(nmap_xml, targets, api, tests, concurrency, min_qod, min_severity, as_j
 
     \b
       nmap -sV -oX scan.xml 192.168.1.10
-      python3 noctis_scan.py scan.xml
-      python3 noctis_scan.py -t 192.168.1.10:80/http -t 192.168.1.10:6379/redis
+      uv run noctis_scan.py scan.xml
+      uv run noctis_scan.py -t 192.168.1.10:80/http -t 192.168.1.10:6379/redis
 
     Scan only hosts you are allowed to test.
     """

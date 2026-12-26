@@ -28,20 +28,21 @@ services:
       - "127.0.0.1:${NOCTIS_PORT:-8080}:8080"
 
   scan:
-    image: noctis-demo-scan
-    build:
-      context: ..
-      dockerfile_inline: |
-        FROM python:3-alpine
-        COPY requirements.txt /tmp/
-        RUN pip install --no-cache-dir -r /tmp/requirements.txt
+    # uv installs click and rich from the dependencies declared in the script.
+    image: ghcr.io/astral-sh/uv:python3.13-alpine
     depends_on: [noctis, apache, redis]
     volumes:
       - ../noctis_scan.py:/noctis_scan.py:ro
+      - uv-cache:/root/.cache/uv
     command:
-      - python3
+      - uv
+      - run
+      - --no-project
       - /noctis_scan.py
       - --api=http://noctis:8080
       - --target=apache:80/http
       - --target=redis:6379/redis
     profiles: [scan]
+
+volumes:
+  uv-cache:
