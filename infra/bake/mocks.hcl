@@ -2337,6 +2337,7 @@ group "default" {
     "issabel-mock",
     "istrobe-help-mock",
     "itop-exec-mock",
+    "ivanti-avalanche-4105-mock",
     "ivanti-csa-44529-mock",
     "ivanti-csa-mock",
     "ivanti-epm-mock",
@@ -3858,6 +3859,7 @@ group "default" {
     "panos-http-detect-mock",
     "panos-mock",
     "panos-ztp-mock",
+    "pantera-crm-mock",
     "papercut-27350-mock",
     "papercut-81578-mock",
     "papercut-mock",
@@ -27607,6 +27609,15 @@ target "itop-exec-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "ivanti-avalanche-4105-mock" {
+  name       = "ivanti-avalanche-4105-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ivanti-avalanche-4105-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ivanti-avalanche-4105-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "ivanti-csa-44529-mock" {
   name       = "ivanti-csa-44529-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -41205,6 +41216,15 @@ target "panos-ztp-mock" {
   context    = "../docker/panos-ztp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/panos-ztp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "pantera-crm-mock" {
+  name       = "pantera-crm-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pantera-crm-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pantera-crm-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

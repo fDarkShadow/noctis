@@ -14206,6 +14206,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## itop-exec-mock
 - itop/CVE-2026-34741
 
+## ivanti-avalanche-4105-mock
+- ivanti-avalanche/CVE-2024-38653
+- ivanti-avalanche/CVE-2024-47008
+- ivanti-avalanche/CVE-2024-47009
+
 ## ivanti-csa-44529-mock
 - ivanti-csa/CVE-2021-44529
 
@@ -20339,6 +20344,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## panos-ztp-mock
 - panos/CVE-2024-0012
+
+## pantera-crm-mock
+- pantera-crm/CVE-2024-40530
 
 ## papercut-27350-mock
 - papercut/CVE-2023-27350
