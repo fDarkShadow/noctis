@@ -3896,6 +3896,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - tickets-cad/CVE-2018-25400
 - tickets-cad/CVE-2018-25401
 
+## cve2024-lot4060-mock
+- secom-drid/CVE-2024-7731
+- secom-drid/CVE-2024-7732
+- wordpress-bookingpress/CVE-2024-7350
+- wordpress-jupiterx-core/CVE-2024-7772
+- wpcom-member/CVE-2024-7493
+
 ## cve2025-lot2033-mock
 - wordpress-academist/CVE-2025-1671
 - wordpress-alloggio/CVE-2025-1638
