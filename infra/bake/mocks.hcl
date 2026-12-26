@@ -1690,6 +1690,7 @@ group "default" {
     "flowise-lot638-mock",
     "flowmon-mock",
     "fluent-async-ssrf-mock",
+    "fluentform-settings-mock",
     "flussonic-traversal-lfi-mock",
     "flynax-flr-mock",
     "fnwc-saferpay-mock",
@@ -2683,6 +2684,7 @@ group "default" {
     "kuang2-mock",
     "kubeflow-pipelines-mock",
     "kubernetes-mock",
+    "kura-logservlet-mock",
     "kusabax-animation-id-xss-mock",
     "kuwfi-cpf908-mock",
     "kuwfi-gc111-mock",
@@ -3391,6 +3393,7 @@ group "default" {
     "netdynamics-mock",
     "netgain-download-mock",
     "netgain-inout-jettweb-mock",
+    "netgear-cbk40-mock",
     "netgear-dgn2200-17373-mock",
     "netgear-dgn2200-currentsetting-mock",
     "netgear-dgn2200-detect-mock",
@@ -4412,6 +4415,7 @@ group "default" {
     "resin-doc-inputfile-mock",
     "resin-doc-viewfile-mock",
     "responsive-filemanager-mock",
+    "responsive-theme-mock",
     "rest-api-log-mock",
     "rest-api-to-miniprogram-mock",
     "restaurant-ms-mock",
@@ -4521,6 +4525,7 @@ group "default" {
     "sangfor-edr-mock",
     "sangoma-nsc-mock",
     "sangoma-sbc-detect-mock",
+    "sannav-ssh-mock",
     "santafox-mock",
     "sante-pacs-2264-mock",
     "sanyo-camera-mock",
@@ -21817,6 +21822,15 @@ target "fluent-async-ssrf-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "fluentform-settings-mock" {
+  name       = "fluentform-settings-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/fluentform-settings-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/fluentform-settings-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "flussonic-traversal-lfi-mock" {
   name       = "flussonic-traversal-lfi-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -30699,6 +30713,15 @@ target "kubernetes-mock" {
   tags       = ["noctis/kubernetes-mock:${variant}"]
 }
 
+target "kura-logservlet-mock" {
+  name       = "kura-logservlet-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/kura-logservlet-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/kura-logservlet-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "kusabax-animation-id-xss-mock" {
   name       = "kusabax-animation-id-xss-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -37026,6 +37049,15 @@ target "netgain-inout-jettweb-mock" {
   context    = "../docker/netgain-inout-jettweb-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/netgain-inout-jettweb-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "netgear-cbk40-mock" {
+  name       = "netgear-cbk40-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/netgear-cbk40-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/netgear-cbk40-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -46153,6 +46185,15 @@ target "responsive-filemanager-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "responsive-theme-mock" {
+  name       = "responsive-theme-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/responsive-theme-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/responsive-theme-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "rest-api-log-mock" {
   name       = "rest-api-log-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -47122,6 +47163,14 @@ target "sangoma-sbc-detect-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sangoma-sbc-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sannav-ssh-mock" {
+  name       = "sannav-ssh-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sannav-ssh-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sannav-ssh-mock:${variant}"]
 }
 
 target "santafox-mock" {
