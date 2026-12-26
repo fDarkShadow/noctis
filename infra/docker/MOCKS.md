@@ -1948,6 +1948,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## belkin-n150-webproc-mock
 - belkin-n150/belkin-n150-webproc-xss
 
+## berqwp-lottery-feedcomments-mock
+- wordpress-digital-lottery/CVE-2024-49242
+- wordpress-feed-comments-number/CVE-2024-49216
+- wordpress-instawp-connect/CVE-2024-37228
+- wordpress-searchpro/CVE-2024-43160
+- wordpress-wbw-product-table-pro/CVE-2024-43918
+
 ## berta-cms-mock
 - berta-cms/CVE-2015-2780
 
@@ -3500,6 +3507,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## coppermine-4693-mock
 - coppermine/CVE-2010-4693
+
+## copymatic-wppa-mock
+- wordpress-copymatic/CVE-2024-31351
+- wordpress-wp-photo-album-plus/CVE-2024-31377
 
 ## copyscape-sqli-mock
 - copyscape/ancillary-id-sqli
@@ -12379,6 +12390,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-kadence-woocommerce-email-designer/CVE-2023-47186
 - wordpress-kadence-woocommerce-email-designer/CVE-2026-28005
 - wordpress-kbx-pro/CVE-2025-60232
+- wordpress-kognetiks-chatbot/CVE-2024-32700
 - wordpress-kute-boutique-theme/CVE-2026-62099
 - wordpress-kuteshop-theme/CVE-2026-62115
 - wordpress-latepoint/CVE-2024-8911
@@ -13058,6 +13070,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-db-backup/CVE-2022-0255
 - wordpress-wp-db-backup/CVE-2022-1577
 - wordpress-wp-db-backup/CVE-2026-4030
+- wordpress-wp-dummy-content-generator/CVE-2024-32599
 - wordpress-wp-duplicate-page/CVE-2022-2093
 - wordpress-wp-duplicate/CVE-2026-123751
 - wordpress-wp-e-commerce/CVE-2024-1514
@@ -22608,6 +22621,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## salescart-login-mock
 - salescart/salescart-login-sqli
 
+## salesking-moveto-ere-mock
+- wordpress-ere-recently-viewed/CVE-2024-24797
+- wordpress-moveto/CVE-2024-25910
+- wordpress-moveto/CVE-2024-25912
+- wordpress-salesking/CVE-2024-22157
+
 ## salon-booking-mock
 - wordpress-salon-booking/CVE-2026-6320
 
@@ -27046,6 +27065,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-author-enum-mock
 - wordpress/author-id-user-disclosure
 
+## wordpress-automatic-translation-mock
+- wordpress-automatic-translation/CVE-2024-50493
+
 ## wordpress-avada-2340-mock
 - wordpress/CVE-2024-2340
 
@@ -27851,6 +27873,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-motors-6806-mock
 - wordpress-motors/CVE-2026-6806
 
+## wordpress-multi-purpose-mail-form-mock
+- wordpress-multi-purpose-mail-form/CVE-2024-50484
+
 ## wordpress-music-store-welcart-mock
 - wordpress-music-store/CVE-2026-82304
 - wordpress-welcart/CVE-2026-19887
@@ -28400,6 +28425,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-watchtowerhq-mock
 - wordpress-watchtowerhq/CVE-2024-9933
 
+## wordpress-wc-sudan-payment-gateway-mock
+- wordpress-wc-sudan-payment-gateway/CVE-2024-50494
+
 ## wordpress-wcpa-pro-mock
 - wordpress-woo-custom-product-addons-pro/CVE-2026-4001
 
@@ -28408,6 +28436,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-woo-events-mock
 - wordpress-woo-events/CVE-2024-8671
+
+## wordpress-woo-product-design-mock
+- wordpress-woo-product-design/CVE-2024-50482
 
 ## wordpress-woo-social-login-mock
 - wordpress-woo-social-login/CVE-2024-10114
@@ -28432,6 +28463,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-wp-members-mock
 - wordpress-wp-members/wp-members-register-xss
+
+## wordpress-wp-propagator-mock
+- wordpress-wp-propagator/CVE-2024-50495
 
 ## wordpress-wp-realestate-mock
 - wordpress-wp-realestate/CVE-2025-2237
@@ -30176,6 +30210,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## yaws-4495-mock
 - yaws/CVE-2009-4495
+
+## yayextra-mock
+- wordpress-yayextra/CVE-2024-7257
+- wordpress-yayextra/CVE-2024-7257-upload
 
 ## yaypricing-wpvc-polopag-mock
 - wordpress-lazy-load-optimizer/CVE-2025-60074
