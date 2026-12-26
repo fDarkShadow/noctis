@@ -7468,6 +7468,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - adforest/CVE-2024-12857
 - aeromail/aeromail-2-80-xss-csrf-html-injection
 - allegra/CVE-2025-6216
+- anpviz/CVE-2024-35341
 - atlassian-bamboo/CVE-2015-6576
 - atlassian-bamboo/CVE-2017-14589
 - atlassian-bamboo/CVE-2017-14590
@@ -7822,7 +7823,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - dwt-listing/CVE-2024-12827
 - ekuiper/CVE-2025-54379
 - elca-star-transmitter/CVE-2025-63209
+- esri-portal-arcgis/CVE-2024-38040
 - esri-portal-arcgis/CVE-2025-4967
+- flowise/CVE-2024-36421
 - flowise/CVE-2025-71324
 - flowise/CVE-2025-71327
 - flowise/CVE-2025-71333
@@ -30062,6 +30065,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - zitadel/CVE-2026-109373
 - zitadel/CVE-2026-155593
 - zitadel/CVE-2026-32130
+
+## zkbio-cvsecurity-mock
+- zkteco-zkbio-cvsecurity/CVE-2024-35431
 
 ## zkbiosecurity-tomcat-manager-mock
 - zkteco-zkbiosecurity/zkbiosecurity-tomcat-manager-default-credentials
