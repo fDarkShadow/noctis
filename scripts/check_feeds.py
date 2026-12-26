@@ -250,6 +250,7 @@ _CATEGORY_RE = re.compile(
 CATEGORY_EXEMPT = {
     "servu/CVE-2026-28318.yaml",  # denial of service, version check
     "sunway-forcecontrol/sunway-forcecontrol-netserver-dos.yaml",  # denial of service, crash proof
+    "lightftp/CVE-2024-11144.yaml",  # denial of service, behaviour check
 }
 
 
