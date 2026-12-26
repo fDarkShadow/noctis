@@ -4,7 +4,7 @@
 PRODUCT picks the plugin. WP_MODE=vuln behaves like the affected release, patched like the fixed one.
 MOCK_MODE=other: the plugin is not installed. MOCK_MODE=inert: the readme is there but comments are printed
 verbatim. MOCK_MODE=block: the page title never runs shortcodes (block theme). MOCK_MODE=blocked: direct PHP
-access is refused. MOCK_MODE=catchall: every admin-post.php request redirects to the plugin's admin page."""
+access is refused. MOCK_MODE=subdir: WordPress is installed under /wordpress. MOCK_MODE=catchall: every admin-post.php request redirects to the plugin's admin page."""
 import hashlib
 import html
 import os
@@ -49,10 +49,21 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(data)
 
+    def _subdir(self):
+        """False when the path is outside the WordPress directory."""
+        if MODE != "subdir":
+            return True
+        if not self.path.startswith("/wordpress/"):
+            return False
+        self.path = self.path[len("/wordpress"):]
+        return True
+
     def _missing(self):
         return self._send(404, "<html><body>Not found</body></html>")
 
     def do_GET(self):
+        if not self._subdir():
+            return self._missing()
         url = urlsplit(self.path)
         query = parse_qs(url.query)
         if MODE == "other":
@@ -82,11 +93,12 @@ class Handler(BaseHTTPRequestHandler):
         return self._missing()
 
     def do_POST(self):
+        inside = self._subdir()
         url = urlsplit(self.path)
         query = parse_qs(url.query)
         body = self.rfile.read(int(self.headers.get("Content-Length", "0"))).decode("latin-1")
         form = {k: v[0] for k, v in parse_qs(body).items()}
-        if MODE == "other":
+        if MODE == "other" or not inside:
             return self._missing()
         if PRODUCT == "slp" and url.path == "/wp-admin/admin-post.php":
             importing = query.get("slp-action") == ["import-pages"]
