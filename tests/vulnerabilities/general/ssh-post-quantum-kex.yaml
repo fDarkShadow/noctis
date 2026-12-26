@@ -37,5 +37,5 @@ steps:
         description: "No ML-KEM, sntrup761 or Kyber hybrid is among the server's key exchange methods."
         remediation: "Upgrade to OpenSSH 9.0 or later (mlkem768x25519-sha256 from 9.9) and keep the post-quantum methods in KexAlgorithms."
         confidence_delta: 0.45
-        qod: 80
+        qod: 75
         evidence: "no post-quantum key exchange offered. Banner: {{ssh_kex.banner}}"

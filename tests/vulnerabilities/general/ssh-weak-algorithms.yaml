@@ -51,7 +51,7 @@ steps:
         description: "The server offers SHA-1 based key exchange."
         remediation: "Remove the SHA-1 methods from KexAlgorithms in sshd_config."
         confidence_delta: 0.45
-        qod: 80
+        qod: 75
         evidence: "offered: {{weak.kex}}"
 
   - id: report-hostkey
@@ -65,7 +65,7 @@ steps:
         description: "The server offers SHA-1 or DSA host key signatures."
         remediation: "Remove ssh-rsa and ssh-dss from HostKeyAlgorithms; keep ssh-ed25519 or rsa-sha2-*."
         confidence_delta: 0.45
-        qod: 80
+        qod: 75
         evidence: "offered: {{weak.hostkey}}"
 
   - id: report-enc
@@ -79,7 +79,7 @@ steps:
         description: "The server offers CBC, 3DES or RC4 ciphers."
         remediation: "Keep only AEAD or CTR ciphers in Ciphers."
         confidence_delta: 0.45
-        qod: 80
+        qod: 75
         evidence: "offered: {{weak.enc}}"
 
   - id: report-mac
@@ -93,5 +93,5 @@ steps:
         description: "The server offers MD5, SHA-1 or 64-bit MACs."
         remediation: "Keep only hmac-sha2-* or umac-128 in MACs."
         confidence_delta: 0.45
-        qod: 80
+        qod: 75
         evidence: "offered: {{weak.mac}}"
