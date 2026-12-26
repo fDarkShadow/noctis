@@ -6106,6 +6106,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## fluent-async-ssrf-mock
 - wordpress-ninja-tables/CVE-2025-2940
 
+## fluentform-settings-mock
+- wordpress-fluent-forms/CVE-2024-2782
+
 ## flussonic-traversal-lfi-mock
 - flussonic/flussonic-media-server-path-traversal
 
@@ -15390,6 +15393,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## kubernetes-mock
 - general/kubernetes-anonymous
 
+## kura-logservlet-mock
+- eclipse-kura/CVE-2024-3046
+
 ## kusabax-animation-id-xss-mock
 - kusabax/kusabax-animation-id-xss
 
@@ -18918,6 +18924,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - jettweb-rent-a-car/CVE-2019-25482
 - netgain/CVE-2019-25468
 
+## netgear-cbk40-mock
+- netgear-routers/CVE-2024-28340
+
 ## netgear-dgn2200-17373-mock
 - netgear-routers/CVE-2019-17373
 
@@ -22221,6 +22230,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## responsive-filemanager-mock
 - responsive-filemanager/CVE-2026-5482
 
+## responsive-theme-mock
+- wordpress-responsive-theme/CVE-2024-2848
+
 ## rest-api-log-mock
 - wordpress-rest-api-log/CVE-2026-66443
 
@@ -22574,6 +22586,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## sangoma-sbc-detect-mock
 - sangoma-nsc/sangoma-sbc-detect
+
+## sannav-ssh-mock
+- brocade-sannav/CVE-2024-29966
 
 ## santafox-mock
 - santafox/CVE-2010-3463
