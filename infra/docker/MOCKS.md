@@ -222,6 +222,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - adcon-a840/adcon-a840-telnet-default-root
 
 ## adforest-mock
+- adforest/CVE-2024-11349
 - adforest/CVE-2024-11350
 - adforest/CVE-2025-8359
 - adforest/CVE-2026-1729
@@ -24407,6 +24408,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## traq-plugin-injection-mock
 - traq/CVE-2011-10013
+
+## trellix-esm-mock
+- trellix-esm/CVE-2024-11482
 
 ## trend-iwsva-detect-mock
 - trend-micro-iwsva/trend-micro-iwsva-detect
