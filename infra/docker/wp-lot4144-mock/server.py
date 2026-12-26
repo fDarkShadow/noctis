@@ -2,7 +2,9 @@
 """Version files and unauthenticated handlers of the lot 4144 WordPress plugins and themes.
 
 MODE: vuln or patched. PRODUCT: the plugin or theme slug, or "other" (another product's version file under every
-slug). BEHAVIOR: always500 (every handler request fails), inactive (version file present, code does not run).
+slug). BEHAVIOR: always500 (every handler request fails), inactive (version file present, code does not run),
+breaks (every handler request fails once the date object was received, as on an overloaded server),
+display_errors (the fatal error is printed in a 200 reply), silent (the fatal error gives an empty 200 reply).
 """
 import base64
 import os
@@ -26,6 +28,17 @@ PRODUCTS = {
 BAD = 'O:8:"DateTime":0:{}'
 HOME = "<html><head><title>Blog</title></head><body><ul><li>Hello</li></ul></body></html>"
 CRITICAL = "<p>There has been a critical error on this website.</p>"
+FATAL = "<br />\n<b>Fatal error</b>:  Invalid serialization data for DateTime object in <b>x.php</b>"
+# the harmless payload of each feed; anything else fails, so that a broken control does not pass the tests
+CONTROLS = {
+    'a:1:{s:7:"post_id";i:1;}',
+    "a:0:{}",
+    'a:1:{s:21:"geoplugin_countryName";s:1:"x";}',
+    'a:1:{s:9:"post_type";s:13:"noctis-absent";}',
+    'O:8:"DateTime":3:{s:4:"date";s:26:"2000-01-01 00:00:00.000000";s:13:"timezone_type";i:3;'
+    's:8:"timezone";s:3:"UTC";}',
+}
+broken = []
 
 
 def version_file(kind, title, version):
@@ -55,9 +68,19 @@ class Handler(BaseHTTPRequestHandler):
 
     def _answer(self, payload, safe_body):
         """A handler that unserializes `payload`; the fixed release never fails on it."""
-        if VULN and payload == BAD:
+        if BEHAVIOR == "breaks" and (payload == BAD or broken):
+            broken.append(True)
             return self._send(500, CRITICAL)
-        return self._send(200, safe_body)
+        if payload == BAD:
+            if not VULN:
+                return self._send(200, safe_body)
+            if BEHAVIOR == "display_errors":
+                return self._send(200, FATAL)
+            if BEHAVIOR == "silent":
+                return self._send(200, "")
+        elif payload in CONTROLS:
+            return self._send(200, safe_body)
+        return self._send(500, CRITICAL)
 
     def _active(self, slug):
         return PRODUCT == slug and BEHAVIOR != "inactive"
