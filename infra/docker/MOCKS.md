@@ -7486,6 +7486,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-lbg-cleverbakery/CVE-2025-31070
 - wordpress-woo-product-feed-marketing-channels/CVE-2025-31377
 
+## html5vp-mock
+- wordpress-html5-video-player/CVE-2024-1061
+
 ## http-client-cert-required-mock
 - general/http-client-certificate-required
 

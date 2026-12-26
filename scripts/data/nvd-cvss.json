@@ -3411,6 +3411,7 @@
   "CVE-2019-1003004": {"primary":[7.2],"secondary":[]},
   "CVE-2019-1003049": {"primary":[8.1],"secondary":[]},
   "CVE-2019-1003050": {"primary":[5.4],"secondary":[]},
+  "CVE-2024-1061": {"primary":[9.8],"secondary":[8.6]},
   "CVE-2019-10065": {"primary":[4.3],"secondary":[]},
   "CVE-2019-10066": {"primary":[5.4],"secondary":[]},
   "CVE-2019-10067": {"primary":[5.4],"secondary":[]},
