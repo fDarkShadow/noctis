@@ -1090,7 +1090,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - asus/CVE-2011-4497
 
 ## asus-acl-bypass-mock
-- asus/CVE-2024-3080
+- asus/asus-dsl-ac88u-path-auth-bypass
 
 ## asus-dsl-n55u-mock
 - asus/asus-dsl-n55u-reflected-xss
