@@ -3046,6 +3046,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## claroline-mock
 - claroline/CVE-2009-1907
 
+## cleantalk-rc-blogger-fwdmsp-mock
+- dlink-dsl/CVE-2024-11067
+- wordpress-blogger-301-redirect/CVE-2024-10645
+- wordpress-cleantalk-security/CVE-2024-10570
+- wordpress-fwdmsp/CVE-2024-10803
+- wordpress-lu-radioplayer/CVE-2024-10816
+
 ## clearbudget-mock
 - clearbudget/clearbudget-sqlite-database-exposure
 
