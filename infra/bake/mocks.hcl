@@ -64,6 +64,7 @@ group "default" {
     "actualanalyzer-4409-mock",
     "acute-control-panel-mock",
     "ad-manager-pro-mock",
+    "adapt-authoring-mock",
     "adaptbb-box-injection-mock",
     "adaptbb-detect-mock",
     "adaptcms-mock",
@@ -6154,6 +6155,7 @@ group "default" {
     "wp-google-maps-10692-mock",
     "wp-hash-form-mock",
     "wp-helpdesk-uploads-mock",
+    "wp-hfzoomphone-mock",
     "wp-hide-my-wp-lite-mock",
     "wp-hmwp-woc-ltl-schedule-mock",
     "wp-hotel-booking-mock",
@@ -7156,6 +7158,15 @@ target "ad-manager-pro-mock" {
   context    = "../docker/ad-manager-pro-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ad-manager-pro-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "adapt-authoring-mock" {
+  name       = "adapt-authoring-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/adapt-authoring-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/adapt-authoring-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -61648,6 +61659,15 @@ target "wp-helpdesk-uploads-mock" {
   context    = "../docker/wp-helpdesk-uploads-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-helpdesk-uploads-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-hfzoomphone-mock" {
+  name       = "wp-hfzoomphone-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-hfzoomphone-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-hfzoomphone-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

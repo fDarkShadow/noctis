@@ -198,6 +198,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ad-manager-pro-mock
 - ad-manager-pro/ad-manager-pro-advertiser-xss
 
+## adapt-authoring-mock
+- adapt-authoring/CVE-2024-50672
+
 ## adaptbb-box-injection-mock
 - adaptbb/adaptbb-profile-box-code-injection
 
@@ -28127,6 +28130,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-js-support-ticket/CVE-2024-13606
 - wordpress-kb-support/CVE-2024-13604
 - wordpress-majestic-support/CVE-2024-13600
+
+## wp-hfzoomphone-mock
+- wordpress-hash-form/CVE-2024-5084
+- wordpress-login-with-phone-number/CVE-2024-5150
+- wordpress-wpzoom-addons/CVE-2024-5147
 
 ## wp-hide-my-wp-lite-mock
 - wordpress-hide-my-wp-lite/CVE-2026-13347
