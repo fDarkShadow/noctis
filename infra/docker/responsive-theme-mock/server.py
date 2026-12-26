@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Responsive WordPress theme style.css (CVE-2024-2848). Modes: vuln (5.0.2), patched (5.0.3), subdir (vulnerable
-under /wordpress), other (another theme named Responsive Portfolio)."""
+under /wordpress), other (another theme named Responsive Portfolio), old (5.0.0, without the action)."""
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
@@ -27,7 +27,7 @@ class Handler(BaseHTTPRequestHandler):
             self._send(404, "Not found")
             return
         name = "Responsive Portfolio" if MODE == "other" else "Responsive"
-        version = "5.0.3" if MODE == "patched" else "5.0.2"
+        version = {"patched": "5.0.3", "old": "5.0.0"}.get(MODE, "5.0.2")
         self._send(200, "/**\n * Theme name:\t%s\n * Version:\t\t%s\n * Author:\t\tCyberChimps\n */\n" % (name, version),
                    "text/css")
 

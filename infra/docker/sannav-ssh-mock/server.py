@@ -44,7 +44,8 @@ def handle(conn):
     transport.add_server_key(HOST_KEY)
     try:
         transport.start_server(server=Server())
-        if transport.accept(20) is not None:
+        channel = transport.accept(20)  # keep a reference: a collected channel is closed
+        if channel is not None:
             time.sleep(1)  # let the exec reply flush before teardown
     except Exception:
         pass

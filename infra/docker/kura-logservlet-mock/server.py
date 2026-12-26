@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Eclipse Kura web console (CVE-2024-3046), status codes as observed on the official images. Modes: vuln (5.4.1),
+"""Eclipse Kura web console (CVE-2024-3046), status codes as observed on the official images. Modes: vuln (5.4.1), kura50 (5.0.0),
 patched (5.4.2), catchall500 (every request but the login page fails), other (not Kura)."""
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -19,7 +19,17 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Content-Type", ctype)
         self.send_header("Content-Length", str(len(body)))
         self.end_headers()
-        self.wfile.write(body)
+        if self.command != "HEAD":
+            self.wfile.write(body)
+
+    def do_HEAD(self):
+        if MODE == "kura50" and self.path == "/admin/denali/log":
+            self.send_response(200)
+            self.send_header("Content-Type", "application/zip")
+            self.send_header("Content-Disposition", 'attachment; filename="Kura_Logs.zip"')
+            self.end_headers()
+        else:
+            self.do_GET()
 
     def do_GET(self):
         title = "Device Login" if MODE == "other" else "Eclipse Kura\u2122 Login"
