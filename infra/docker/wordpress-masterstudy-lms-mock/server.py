@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""WordPress with MasterStudy LMS. MS_SITE = <version>[-pro|-noajax], "other" or "catchall"."""
+"""WordPress with MasterStudy LMS. MS_SITE = <version>[-pro|-noajax|-subdir], "other" or "catchall"."""
 import json
 import os
 import posixpath
@@ -11,7 +11,8 @@ from mocklib import serve
 SITE = os.environ.get("MS_SITE", "3.3.4")
 VERSION = SITE.split("-")[0]
 PRO = SITE.endswith("-pro")
-NOAJAX = SITE.endswith("-noajax")  # readme readable, admin-ajax.php blocked
+NOAJAX = SITE.endswith("-noajax")  # token and readme readable, admin-ajax.php blocked
+CORE = "/wordpress" if SITE.endswith("-subdir") else ""  # WordPress core in a sub-directory, site at /
 PLUGIN = "/wp-content/plugins/masterstudy-lms-learning-management-system"
 OPML = '<?xml version="1.0"?>\n<opml version="1.0">\n<head><title>Links for mock</title></head><body></body></opml>\n'
 NONCES = {"load_modal": "1c0b5fce28", "load_content": "81ac9766e0"}
@@ -62,14 +63,16 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(200 if url.path == "/" else 404, "<html><title>Just another site</title></html>")
         if url.path == "/":
             html = "<html><head><script>var stm_lms_nonces = %s;</script></head>" % json.dumps(NONCES, separators=(",", ":"))
-            if NOAJAX:
-                html = "<html><head></head>"
+            if CORE:
+                html += "<script>var stm_lms_ajaxurl = 'http://mock.invalid%s/wp-admin/admin-ajax.php';</script>" % CORE
             if PRO:
                 html += f'<link href="{PLUGIN}-pro/assets/css/main.css?ver=4.3.0" rel="stylesheet">'
             return self._send(200, html + "<body>Courses</body></html>")
-        if url.path == PLUGIN + "/readme.txt":
+        if url.path == CORE + PLUGIN + "/readme.txt":
             return self._send(200, f"=== MasterStudy LMS WordPress Plugin - for Online Courses ===\nStable tag: {VERSION}\n", "text/plain")
-        if url.path == "/wp-admin/admin-ajax.php" and not NOAJAX:
+        if url.path == CORE + "/wp-admin/admin-ajax.php":
+            if NOAJAX:
+                return self._send(403, "Forbidden")
             return self._ajax(parse_qs(url.query))
         self._send(404, "Not found")
 
