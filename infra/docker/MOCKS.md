@@ -12553,6 +12553,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-salon-booking/CVE-2026-66453
 - wordpress-sassy-social-share/CVE-2021-39321
 - wordpress-sassy-social-share/CVE-2022-4451
+- wordpress-school-management/CVE-2024-9659
 - wordpress-seo-by-rank-math/CVE-2019-14786
 - wordpress-seo-by-rank-math/CVE-2020-11514
 - wordpress-seo-by-rank-math/CVE-2020-11515
@@ -28697,6 +28698,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-staff-training/CVE-2026-65541
 - wordpress-super-socializer/CVE-2026-65542
 - wordpress-wpbruiser/CVE-2026-65556
+
+## wp-lot4068-mock
+- wordpress-give/CVE-2024-37099
+- wordpress-give/CVE-2024-9634
+- wordpress-hunk-companion/CVE-2024-9707
+- wordpress-wp-advanced-search/CVE-2024-9796
 
 ## wp-lot416-mock
 - wordpress-headless-sso/CVE-2026-28149
