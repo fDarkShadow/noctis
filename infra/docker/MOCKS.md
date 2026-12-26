@@ -1132,6 +1132,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## at-tftp-mock
 - at-tftp/at-tftp-dir-traversal
 
+## atarim-2038-mock
+- wordpress-atarim-visual-collaboration/CVE-2024-2038
+
 ## atarim-ays-passster-umw-mock
 - wordpress-atarim-visual-collaboration/CVE-2025-60188
 - wordpress-ays-chatgpt-assistant/CVE-2025-62039
@@ -2791,6 +2794,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cisco-esa-detect-mock
 - cisco-esa/cisco-esa-detect
 
+## cisco-finesse-20404-mock
+- cisco-finesse/CVE-2024-20404
+
 ## cisco-finesse-detect-mock
 - cisco-finesse/cisco-finesse-detect
 
@@ -2826,6 +2832,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## cisco-ise-mock
 - cisco-ise/CVE-2025-20281
+
+## cisco-mpp-phone-mock
+- cisco-ip-phone/CVE-2024-20378
 
 ## cisco-mse-detect-mock
 - cisco-mse/cisco-mse-detect
