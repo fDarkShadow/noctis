@@ -1977,6 +1977,7 @@ group "default" {
     "hcl-domino-detect-mock",
     "headlessx-redis-mock",
     "healthd-detect-mock",
+    "helmholz-rex100-mock",
     "helpcenterlive-mock",
     "helpdesk-knowledgebase-xss-mock",
     "helpdezk-logo-upload-mock",
@@ -4085,6 +4086,7 @@ group "default" {
     "pickplugins-qa-mock",
     "pie-register-34077-mock",
     "pie-register-7377-mock",
+    "pie-register-social-mock",
     "pihole-dns-detect-mock",
     "pimax-rpc-mock",
     "pimpmylog-mock",
@@ -24340,6 +24342,15 @@ target "healthd-detect-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "helmholz-rex100-mock" {
+  name       = "helmholz-rex100-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/helmholz-rex100-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/helmholz-rex100-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "helpcenterlive-mock" {
   name       = "helpcenterlive-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -43194,6 +43205,15 @@ target "pie-register-7377-mock" {
   context    = "../docker/pie-register-7377-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/pie-register-7377-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "pie-register-social-mock" {
+  name       = "pie-register-social-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pie-register-social-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pie-register-social-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

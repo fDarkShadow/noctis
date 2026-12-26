@@ -7041,6 +7041,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## healthd-detect-mock
 - healthd/healthd-detect
 
+## helmholz-rex100-mock
+- helmholz-rex100/CVE-2024-45274
+- helmholz-rex100/CVE-2024-45275
+- helmholz-rex100/CVE-2024-45276
+
 ## helpcenterlive-mock
 - helpcenterlive/CVE-2005-3639
 
@@ -21010,6 +21015,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## pie-register-7377-mock
 - wordpress/CVE-2015-7377
+
+## pie-register-social-mock
+- wordpress-pie-register-social-site/CVE-2024-4544
 
 ## pihole-dns-detect-mock
 - pi-hole/pihole-dns-detect
