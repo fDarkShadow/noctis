@@ -1602,6 +1602,7 @@ group "default" {
     "fabrik-folders-mock",
     "facesentry-ssh-mock",
     "facilcms-albums-mock",
+    "factorytalk-view-mock",
     "fake-identd-mock",
     "falkordb-browser-mock",
     "famd-mock",
@@ -2915,6 +2916,7 @@ group "default" {
     "lucee-mock",
     "lucent-vitalsuite-mock",
     "luischen-my-site-mock",
+    "lunary-mock",
     "lunna-catamaran-theme-mock",
     "lupsonline-link-netwerk-15285-mock",
     "lutron-detect-mock",
@@ -3705,6 +3707,7 @@ group "default" {
     "openurgence-vaccin-mock",
     "openvas-administrator-mock",
     "openvas-oap-detect-mock",
+    "openvidreview-mock",
     "openviking-mock",
     "openvpn-as-detect-mock",
     "openvpn-tcp-detect-mock",
@@ -21026,6 +21029,15 @@ target "facilcms-albums-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "factorytalk-view-mock" {
+  name       = "factorytalk-view-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/factorytalk-view-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/factorytalk-view-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "fake-identd-mock" {
   name       = "fake-identd-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -32766,6 +32778,15 @@ target "luischen-my-site-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "lunary-mock" {
+  name       = "lunary-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lunary-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lunary-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "lunna-catamaran-theme-mock" {
   name       = "lunna-catamaran-theme-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -39828,6 +39849,15 @@ target "openvas-oap-detect-mock" {
   context    = "../docker/openvas-oap-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/openvas-oap-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "openvidreview-mock" {
+  name       = "openvidreview-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/openvidreview-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/openvidreview-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
