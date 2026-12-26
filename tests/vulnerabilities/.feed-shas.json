@@ -12531,7 +12531,7 @@
   "wordpress-doctreat-core/CVE-2026-39773.yaml": "f7623dbbeb576ef4b3f79dbbf23a088efc23b44eb0c7da9040d643f992b30959",
   "wordpress-doctreat/CVE-2026-39770.yaml": "68854dbb436e762d2d8e9d9e8e238e1fdf8c3c1261dbb548f7468908a5e89106",
   "wordpress-document-embedder/CVE-2025-12384.yaml": "af2aa757758622076a3bb78e379e945e8759def25288141e6ba84fde2f8759c5",
-  "wordpress-dokan-pro/CVE-2024-3922.yaml": "4d5ab3b4fd0600652c7530b9332a219ee35a4758690ababaaffeaafb56182be0",
+  "wordpress-dokan-pro/CVE-2024-3922.yaml": "e654088257b1113192b353df03bfca1f227060480f39ecee3ec6635cfb0ea33d",
   "wordpress-dokan-pro/CVE-2026-56033.yaml": "fc7411c8c281aba7558f1abbe30666023d1b20040e539c00945d0e33dc528006",
   "wordpress-dokan-pro/CVE-2026-65495.yaml": "6f66b2af38d1f4fbf2e254f66cc84943e0b4921eec1a3d914df70a9f5af47c96",
   "wordpress-dokan/CVE-2026-119220.yaml": "13e72578a4c399b3e7ca22c22e1190c500dfca7ceffcdbc72104ff7d685baea2",
