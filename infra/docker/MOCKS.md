@@ -5092,6 +5092,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## eclipse-help-7271-mock
 - eclipse-ide/CVE-2008-7271
 
+## eclipse-rse-mock
+- eclipse-target-management/CVE-2024-0740
+
 ## ecoder-edit-mode-xss-mock
 - ecoder/ecoder-edit-mode-xss
 
@@ -28676,6 +28679,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-shop-styling-mock
 - wordpress/CVE-2013-0724
+
+## wp-shop-widgets-mock
+- wordpress-cryptocurrency-price-ticker/CVE-2024-0709
+- wordpress-payment-gateway-stripe-webtoffee/CVE-2024-0705
+- wordpress-piraeus-bank-gateway/CVE-2024-0610
 
 ## wp-sicaptcha-5190-mock
 - wordpress/CVE-2014-5190
