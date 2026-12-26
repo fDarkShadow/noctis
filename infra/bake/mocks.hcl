@@ -341,6 +341,7 @@ group "default" {
     "asustor-adm-auth-bypass-mock",
     "asustor-mock",
     "at-tftp-mock",
+    "atarim-2038-mock",
     "atarim-ays-passster-umw-mock",
     "atcom-pbx-auth-bypass-mock",
     "athena-web-registration-mock",
@@ -747,6 +748,7 @@ group "default" {
     "cisco-ddr2200-mock",
     "cisco-dpc2420-config-disclosure-mock",
     "cisco-esa-detect-mock",
+    "cisco-finesse-20404-mock",
     "cisco-finesse-detect-mock",
     "cisco-fmc-20079-mock",
     "cisco-fmc-detect-mock",
@@ -759,6 +761,7 @@ group "default" {
     "cisco-ise-76460-mock",
     "cisco-ise-detect-mock",
     "cisco-ise-mock",
+    "cisco-mpp-phone-mock",
     "cisco-mse-detect-mock",
     "cisco-nam-detect-mock",
     "cisco-pi-health-monitor-mock",
@@ -1069,6 +1072,7 @@ group "default" {
     "cyberaudit-web-mock",
     "cyberpanel-51568-mock",
     "cyberpanel-mock",
+    "cyberpower-powerpanel-32736-mock",
     "cyberstrong-eshop-mock",
     "cyclades-detect-mock",
     "cyclonedds-mock",
@@ -1991,6 +1995,7 @@ group "default" {
     "hcl-domino-detect-mock",
     "headlessx-redis-mock",
     "healthd-detect-mock",
+    "heateor-loginizer-swift-mock",
     "helmholz-rex100-mock",
     "helpcenterlive-mock",
     "helpdesk-knowledgebase-xss-mock",
@@ -2340,6 +2345,7 @@ group "default" {
     "ispy-detect-mock",
     "issabel-mock",
     "istrobe-help-mock",
+    "italtel-embrace-mock",
     "itop-exec-mock",
     "ivanti-csa-44529-mock",
     "ivanti-csa-mock",
@@ -2879,6 +2885,7 @@ group "default" {
     "lot365-mock",
     "lot379-2026-mock",
     "lot4036-wp-mock",
+    "lot4092-wp-mock",
     "lot477-mock",
     "lot494-mock",
     "lot514-mock",
@@ -3411,6 +3418,7 @@ group "default" {
     "netgear-n300-bypass-mock",
     "netgear-prosafe-detect-mock",
     "netgear-prosafe-mock",
+    "netgear-r6850-mock",
     "netgear-readynas-mock",
     "netgear-routers-12847-mock",
     "netgear-routers-5649-mock",
@@ -6363,6 +6371,7 @@ group "default" {
     "wp-lot631-mock",
     "wp-lot711-2026-mock",
     "wp-mailpoet-4725-mock",
+    "wp-mailster-mock",
     "wp-mailz-mock",
     "wp-media-folder-addon-11974-mock",
     "wp-medialib-categories-mock",
@@ -9758,6 +9767,15 @@ target "at-tftp-mock" {
   context    = "../docker/at-tftp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/at-tftp-mock:${variant}"]
+}
+
+target "atarim-2038-mock" {
+  name       = "atarim-2038-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/atarim-2038-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/atarim-2038-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "atarim-ays-passster-umw-mock" {
@@ -13398,6 +13416,15 @@ target "cisco-esa-detect-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "cisco-finesse-20404-mock" {
+  name       = "cisco-finesse-20404-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cisco-finesse-20404-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cisco-finesse-20404-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "cisco-finesse-detect-mock" {
   name       = "cisco-finesse-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -13503,6 +13530,15 @@ target "cisco-ise-mock" {
   context    = "../docker/cisco-ise-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cisco-ise-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cisco-mpp-phone-mock" {
+  name       = "cisco-mpp-phone-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cisco-mpp-phone-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cisco-mpp-phone-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -16280,6 +16316,15 @@ target "cyberpanel-mock" {
   context    = "../docker/cyberpanel-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cyberpanel-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cyberpower-powerpanel-32736-mock" {
+  name       = "cyberpower-powerpanel-32736-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cyberpower-powerpanel-32736-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cyberpower-powerpanel-32736-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -24529,6 +24574,15 @@ target "healthd-detect-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "heateor-loginizer-swift-mock" {
+  name       = "heateor-loginizer-swift-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/heateor-loginizer-swift-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/heateor-loginizer-swift-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "helmholz-rex100-mock" {
   name       = "helmholz-rex100-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -27647,6 +27701,15 @@ target "istrobe-help-mock" {
   context    = "../docker/istrobe-help-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/istrobe-help-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "italtel-embrace-mock" {
+  name       = "italtel-embrace-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/italtel-embrace-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/italtel-embrace-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -32465,6 +32528,15 @@ target "lot4036-wp-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "lot4092-wp-mock" {
+  name       = "lot4092-wp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lot4092-wp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lot4092-wp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "lot477-mock" {
   name       = "lot477-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -37224,6 +37296,15 @@ target "netgear-prosafe-mock" {
   context    = "../docker/netgear-prosafe-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/netgear-prosafe-mock:${variant}"]
+}
+
+target "netgear-r6850-mock" {
+  name       = "netgear-r6850-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/netgear-r6850-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/netgear-r6850-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "netgear-readynas-mock" {
@@ -63656,6 +63737,15 @@ target "wp-mailpoet-4725-mock" {
   context    = "../docker/wp-mailpoet-4725-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-mailpoet-4725-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-mailster-mock" {
+  name       = "wp-mailster-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-mailster-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-mailster-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
