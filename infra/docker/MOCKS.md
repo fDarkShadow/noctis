@@ -6499,6 +6499,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-gf-salesmate-add-on/CVE-2025-31551
 
 ## gfi-archiver-mock
+- gfi-archiver/CVE-2024-11948
 - gfi-archiver/CVE-2025-35940
 
 ## gforge-mock
@@ -9489,6 +9490,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - ibm-elm/CVE-2025-36157
 - ibm-elm/CVE-2026-3660
 - idoit/CVE-2019-25581
+- interinfo-dreammaker/CVE-2024-11979
 - iobroker-lovelace/CVE-2026-130841
 - jay-login-register/CVE-2025-15027
 - jetformbuilder/CVE-2026-28140
@@ -12720,6 +12722,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-all-import/CVE-2022-36386
 - wordpress-wp-asset-clean-up/CVE-2021-24937
 - wordpress-wp-asset-clean-up/CVE-2021-24983
+- wordpress-wp-booking-calendar/CVE-2024-1207
 - wordpress-wp-booking-system/CVE-2019-12239
 - wordpress-wp-central/CVE-2020-9043
 - wordpress-wp-cerber/CVE-2022-0429
@@ -12785,6 +12788,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-job-portal/CVE-2025-47438
 - wordpress-wp-job-portal/CVE-2025-48273
 - wordpress-wp-jobsearch/CVE-2024-11917
+- wordpress-wp-jobsearch/CVE-2024-11925
 - wordpress-wp-maintenance-mode/CVE-2018-20154
 - wordpress-wp-maintenance-mode/CVE-2018-20155
 - wordpress-wp-maintenance-mode/CVE-2018-20156
@@ -23607,6 +23611,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## suse-sdbsearch-mock
 - suse-sdb/CVE-2001-1130
+
+## sv100-companion-mock
+- wordpress-sv100-companion/CVE-2024-12155
 
 ## sveltekit-114063-mock
 - sveltekit/CVE-2026-114063
