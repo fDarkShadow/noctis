@@ -4576,6 +4576,7 @@ group "default" {
     "seo-beginner-auto-post-mock",
     "seo-link-rotator-xss-mock",
     "seo-panel-4331-mock",
+    "seopress-lifeline-wiw-mock",
     "seowonintech-lfi-mock",
     "seowonintech-mock",
     "seportal-mock",
@@ -47574,6 +47575,15 @@ target "seo-panel-4331-mock" {
   context    = "../docker/seo-panel-4331-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/seo-panel-4331-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "seopress-lifeline-wiw-mock" {
+  name       = "seopress-lifeline-wiw-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/seopress-lifeline-wiw-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/seopress-lifeline-wiw-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

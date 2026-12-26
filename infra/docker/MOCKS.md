@@ -22611,6 +22611,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## seo-panel-4331-mock
 - seo-panel/CVE-2010-4331
 
+## seopress-lifeline-wiw-mock
+- wordpress-lifeline-donation/CVE-2024-5432
+- wordpress-where-i-was-where-i-will-be/CVE-2024-5577
+- wordpress-wp-seopress/CVE-2024-5488
+
 ## seowonintech-lfi-mock
 - seowonintech/system-config-lfi
 
