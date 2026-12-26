@@ -2459,6 +2459,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## case-theme-user-mock
 - wordpress-case-theme-user/CVE-2025-5821
 
+## casgate-mock
+- casgate/CVE-2024-36108
+
 ## cassandra-mock
 - general/cassandra-no-auth
 
@@ -20235,6 +20238,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## pelco-videoxpert-mock
 - pelco-videoxpert/CVE-2017-9965
 
+## penci-data-migrator-mock
+- wordpress-penci-soledad-data-migrator/CVE-2024-3551
+
 ## pentaho-43939-mock
 - pentaho/CVE-2022-43939
 
@@ -22713,6 +22719,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## silex-usb-web-mock
 - silex-usb/silex-usb-web-default-credentials
+
+## silverpeas-mock
+- silverpeas/CVE-2024-36042
 
 ## silverstream-dirlisting-mock
 - silverstream/silverstream-directory-listing
@@ -25460,6 +25469,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## web-directory-free-28904-mock
 - wordpress-web-directory-free/CVE-2025-28904
+
+## web-directory-free-3552-mock
+- wordpress-web-directory-free/CVE-2024-3552
 
 ## web-file-browser-4831-mock
 - web-file-browser/CVE-2011-4831

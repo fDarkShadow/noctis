@@ -644,6 +644,7 @@ group "default" {
     "cartheme-lot2287-mock",
     "cartweaver-adminhelp-lfi-mock",
     "case-theme-user-mock",
+    "casgate-mock",
     "cassandra-mock",
     "cassandra-thrift-mock",
     "cassandra-web-mock",
@@ -3845,6 +3846,7 @@ group "default" {
     "pelco-sarix-detect-mock",
     "pelco-videoxpert-detect-mock",
     "pelco-videoxpert-mock",
+    "penci-data-migrator-mock",
     "pentaho-43939-mock",
     "pentaho-5099-mock",
     "pentaho-6940-mock",
@@ -4616,6 +4618,7 @@ group "default" {
     "silex-sitemap-xss-mock",
     "silex-usb-telnet-mock",
     "silex-usb-web-mock",
+    "silverpeas-mock",
     "silverstream-dirlisting-mock",
     "silverstream-meta-tables-mock",
     "silverstripe-5062-mock",
@@ -5456,6 +5459,7 @@ group "default" {
     "web-crawl-mock",
     "web-directory-free-28142-mock",
     "web-directory-free-28904-mock",
+    "web-directory-free-3552-mock",
     "web-file-browser-4831-mock",
     "web-inf-disclosure-mock",
     "web-inf-dot-mock",
@@ -12351,6 +12355,15 @@ target "case-theme-user-mock" {
   context    = "../docker/case-theme-user-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/case-theme-user-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "casgate-mock" {
+  name       = "casgate-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/casgate-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/casgate-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -40979,6 +40992,15 @@ target "pelco-videoxpert-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "penci-data-migrator-mock" {
+  name       = "penci-data-migrator-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/penci-data-migrator-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/penci-data-migrator-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "pentaho-43939-mock" {
   name       = "pentaho-43939-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -47857,6 +47879,15 @@ target "silex-usb-web-mock" {
   context    = "../docker/silex-usb-web-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/silex-usb-web-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "silverpeas-mock" {
+  name       = "silverpeas-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/silverpeas-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/silverpeas-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -55374,6 +55405,15 @@ target "web-directory-free-28904-mock" {
   context    = "../docker/web-directory-free-28904-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/web-directory-free-28904-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "web-directory-free-3552-mock" {
+  name       = "web-directory-free-3552-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/web-directory-free-3552-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/web-directory-free-3552-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
