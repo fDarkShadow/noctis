@@ -3,7 +3,8 @@
 
 LOT4054_MODE: vuln, patched, other (unrelated readme and pages), catchall (answers every
 request with a page quoting every marker).
-LOT4054_VARIANT: active (default), versiononly (no proof, readme only), activeonly (no readme).
+LOT4054_VARIANT: active (default), versiononly (no proof, readme only), activeonly (no readme),
+slow (every users list reply takes 4.5 s, no readme).
 LOT4054_PREFIX: WordPress sub-directory. LOT4054_POST: id of the only published post.
 """
 import os
@@ -18,7 +19,7 @@ MODE = os.environ.get("LOT4054_MODE", "patched")
 VARIANT = os.environ.get("LOT4054_VARIANT", "active")
 PREFIX = os.environ.get("LOT4054_PREFIX", "")
 POST = os.environ.get("LOT4054_POST", "1")
-ACTIVE = MODE == "vuln" and VARIANT != "versiononly"
+ACTIVE = MODE == "vuln" and VARIANT not in ("versiononly", "slow")
 OPML = ('<?xml version="1.0"?>\n<opml version="1.0">\n<head>\n<title>Links for test</title>\n'
         '<!-- generator="WordPress/6.5" -->\n</head>\n<body>\n</body>\n</opml>\n')
 READMES = {
@@ -58,12 +59,15 @@ class Handler(BaseHTTPRequestHandler):
         if url.path == PREFIX + "/" and query.get("rest_route") == ["/wp/v2/posts"]:
             return self._send(200, '[{"id":%s}]' % POST, "application/json")
         if url.path == PREFIX + "/" and query.get("pagename") == ["users"]:
-            sleep = re.search(r"SLEEP\((\d+)\)", query.get("uwp_sort_by", [""])[0])
+            sleep = re.fullmatch(r"user_id,\(SELECT 1 FROM \(SELECT SLEEP\((\d+)\)\)\w+\)_asc",
+                                 query.get("uwp_sort_by", [""])[0])
+            if VARIANT == "slow":
+                time.sleep(4.5)
             if ACTIVE and sleep:
                 time.sleep(min(int(sleep.group(1)), 10))
             return self._send(200, '<body class="page uwp_users_page"><ul class="users-list"></ul></body>')
         found = re.fullmatch(re.escape(PREFIX) + r"/wp-content/plugins/([a-z0-9-]+)/readme\.txt", url.path)
-        if found and found.group(1) in READMES and VARIANT != "activeonly":
+        if found and found.group(1) in READMES and VARIANT not in ("activeonly", "slow"):
             title, old, new = READMES[found.group(1)]
             version = old if MODE == "vuln" else new
             return self._send(200, "=== %s ===\nStable tag: %s\n" % (title, version), "text/plain")
@@ -79,6 +83,9 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(404, "not found", "text/plain")
         if not ACTIVE:
             return self._send(200, "")
+        if (form.get("form[component]") != ["posts_locator"] or form.get("form[prefix]") != ["pt"]
+                or "location[location_id]" not in form):
+            return self._send(500, "<p>There has been a critical error on this website.</p>")
         if form.get("location[object_id]") != [POST]:
             return self._send(500, "<p>There has been a critical error on this website.</p>")
         if form.get("form[info_window_template][content_path]") == ["../wp-links-opml.php"]:

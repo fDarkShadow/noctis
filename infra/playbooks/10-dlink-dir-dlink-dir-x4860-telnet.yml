@@ -1,0 +1,10 @@
+---
+- name: "dlink-dir-x4860-telnet — dlink-dir"
+  hosts: dlink_dir_x4860_telnet
+  gather_facts: false
+  vars:
+    cve_id: "CVE-2024-45697"
+    expected_cves: ["CVE-2024-45697", "CVE-2024-45698"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/dlink-dir/dlink-dir-x4860-telnet.yaml"
+  roles:
+    - common_docker
