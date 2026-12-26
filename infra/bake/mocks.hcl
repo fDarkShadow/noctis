@@ -5724,6 +5724,7 @@ group "default" {
     "wordpress-broken-link-checker-18937-mock",
     "wordpress-bsecure-52830-mock",
     "wordpress-buddystream-sharebox-content-xss-mock",
+    "wordpress-caf-rsssl-social-mock",
     "wordpress-car-park-booking-mock",
     "wordpress-cargo-events-2026-mock",
     "wordpress-ce21-aihub-felan-mock",
@@ -57741,6 +57742,15 @@ target "wordpress-buddystream-sharebox-content-xss-mock" {
   context    = "../docker/wordpress-buddystream-sharebox-content-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-buddystream-sharebox-content-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-caf-rsssl-social-mock" {
+  name       = "wordpress-caf-rsssl-social-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-caf-rsssl-social-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-caf-rsssl-social-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
