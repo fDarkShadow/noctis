@@ -12526,6 +12526,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-product-shortlist/CVE-2026-16950
 - wordpress-productive-commerce/CVE-2025-47657
 - wordpress-profile-builder/CVE-2014-8492
+- wordpress-profile-builder/CVE-2024-0324
 - wordpress-profile-builder/CVE-2026-15826
 - wordpress-promo-theme/CVE-2026-22325
 - wordpress-psw-login-registration/CVE-2025-4607
@@ -29116,6 +29117,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-time-capsule/CVE-2020-37255
 - wordpress-wp-time-capsule/CVE-2020-37255-login
 - wordpress-wp-time-capsule/CVE-2026-107236
+
+## wp-time-clock-mock
+- wordpress-time-clock/CVE-2024-9593
 
 ## wp-titan-6444-mock
 - wordpress/CVE-2014-6444
