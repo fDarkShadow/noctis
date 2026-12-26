@@ -679,6 +679,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## answerbook2-mock
 - solaris/CVE-1999-1417
 
+## anteeo-wms-mock
+- anteeo-wms/CVE-2024-44349
+
 ## anti-web-mock
 - anti-web/antiweb-write-cgi-file-read
 
@@ -2331,6 +2334,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## butterfly-organizer-mock
 - butterfly-organizer/CVE-2008-6328
+
+## byob-mock
+- byob/CVE-2024-45256
 
 ## bytebase-mock
 - bytebase/CVE-2022-51026
@@ -24797,6 +24803,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - typo3/select-image-rtetsconfigparams-xss
 - typo3/typo3-core-sa-2011-001
 
+## typo3-powermail-mock
+- typo3-powermail/CVE-2024-45233
+
 ## typo3-scripts-download-mock
 - typo3/typo3-scripts-download-path-traversal
 
@@ -28672,6 +28681,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-mediavine-create/CVE-2024-1711
 - wordpress-simple-job-board/CVE-2024-1813
 - wordpress-wpvivid-backuprestore/CVE-2024-1981
+
+## wp-lot4040-mock
+- business-directory-plugin/CVE-2024-4443
+- wordpress-learnpress/CVE-2024-4434
 
 ## wp-lot406-mock
 - wordpress-alisha-williams-theme/CVE-2026-65572

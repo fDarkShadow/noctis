@@ -208,6 +208,7 @@ group "default" {
     "ansibleforms-mock",
     "answerbook2-0548-mock",
     "answerbook2-mock",
+    "anteeo-wms-mock",
     "anti-web-mock",
     "anycomment-lfi-mock",
     "anyquery-mock",
@@ -604,6 +605,7 @@ group "default" {
     "busybox-telnet-mock",
     "busybox-tftpd-mock",
     "butterfly-organizer-mock",
+    "byob-mock",
     "bytebase-mock",
     "c2s-dvr-mock",
     "ca-arcserve-d2d-3011-mock",
@@ -5247,6 +5249,7 @@ group "default" {
     "typo3-fileadmin-download-mock",
     "typo3-html5vp-mock",
     "typo3-mock",
+    "typo3-powermail-mock",
     "typo3-scripts-download-mock",
     "typo3-sr-feuser-register-mock",
     "typo3-translations-mock",
@@ -6273,6 +6276,7 @@ group "default" {
     "wp-lot390-mock",
     "wp-lot4011-mock",
     "wp-lot4019-mock",
+    "wp-lot4040-mock",
     "wp-lot406-mock",
     "wp-lot416-mock",
     "wp-lot464-mock",
@@ -8491,6 +8495,15 @@ target "answerbook2-mock" {
   context    = "../docker/answerbook2-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/answerbook2-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "anteeo-wms-mock" {
+  name       = "anteeo-wms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/anteeo-wms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/anteeo-wms-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -12036,6 +12049,15 @@ target "butterfly-organizer-mock" {
   context    = "../docker/butterfly-organizer-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/butterfly-organizer-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "byob-mock" {
+  name       = "byob-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/byob-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/byob-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -53549,6 +53571,15 @@ target "typo3-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "typo3-powermail-mock" {
+  name       = "typo3-powermail-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/typo3-powermail-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/typo3-powermail-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "typo3-scripts-download-mock" {
   name       = "typo3-scripts-download-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -62765,6 +62796,15 @@ target "wp-lot4019-mock" {
   context    = "../docker/wp-lot4019-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-lot4019-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-lot4040-mock" {
+  name       = "wp-lot4040-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-lot4040-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-lot4040-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
