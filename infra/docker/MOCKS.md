@@ -21599,6 +21599,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - quixplorer/CVE-2013-1641
 - quixplorer/CVE-2013-1642
 
+## quiz-maker-6028-mock
+- wordpress-quiz-maker/CVE-2024-6028
+
 ## quotes-llama-56062-mock
 - wordpress-quotes-llama/CVE-2026-56062
 
@@ -24150,6 +24153,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-grecko-theme/CVE-2025-69162
 - wordpress-snowy-theme/CVE-2025-69161
 - wordpress-wineshop-theme/CVE-2025-69163
+
+## themify-product-filter-mock
+- wordpress-themify-product-filter/CVE-2024-6027
 
 ## theserver-mock
 - theserver/CVE-2002-2389

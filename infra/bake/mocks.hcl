@@ -4269,6 +4269,7 @@ group "default" {
     "quirky-gita-themerex-mock",
     "quixplorer-download-mock",
     "quixplorer-mock",
+    "quiz-maker-6028-mock",
     "quotes-llama-56062-mock",
     "qwen-agent-mock",
     "qwerty-cms-mock",
@@ -5044,6 +5045,7 @@ group "default" {
     "theia-mock",
     "themegoods-theme-poi-mock",
     "themerex-lfi-lot616-mock",
+    "themify-product-filter-mock",
     "theserver-mock",
     "thesystem-gsoap-labc-mock",
     "thin-webserver-detect-mock",
@@ -44774,6 +44776,15 @@ target "quixplorer-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "quiz-maker-6028-mock" {
+  name       = "quiz-maker-6028-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/quiz-maker-6028-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/quiz-maker-6028-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "quotes-llama-56062-mock" {
   name       = "quotes-llama-56062-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -51684,6 +51695,15 @@ target "themerex-lfi-lot616-mock" {
   context    = "../docker/themerex-lfi-lot616-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/themerex-lfi-lot616-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "themify-product-filter-mock" {
+  name       = "themify-product-filter-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/themify-product-filter-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/themify-product-filter-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
