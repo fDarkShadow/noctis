@@ -714,6 +714,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## apache-archiva-mock
 - apache-archiva/CVE-2011-1026
 - apache-archiva/CVE-2011-1077
+- apache-archiva/CVE-2024-27139
 
 ## apache-cve-2021-41773
 - apache-httpd/CVE-2021-41773
@@ -2734,6 +2735,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## chronoframe-mock
 - chronoframe/CVE-2026-111650
+
+## chuanhuchatgpt-mock
+- chuanhuchatgpt/CVE-2024-2217
 
 ## churchcrm-39339-mock
 - churchcrm/CVE-2026-39339
@@ -7108,6 +7112,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## healthd-detect-mock
 - healthd/healthd-detect
 
+## heateor-loginizer-swift-mock
+- wordpress-heateor-social-login/CVE-2024-10020
+- wordpress-loginizer/CVE-2024-10097
+- wordpress-miniorange-oauth-client/CVE-2024-10111
+- wordpress-swift-performance-lite/CVE-2024-10516
+
 ## helmholz-rex100-mock
 - helmholz-rex100/CVE-2024-45274
 - helmholz-rex100/CVE-2024-45275
@@ -7476,6 +7486,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-lbg-cleverbakery/CVE-2025-31070
 - wordpress-woo-product-feed-marketing-channels/CVE-2025-31377
 
+## html5vp-mock
+- wordpress-html5-video-player/CVE-2024-1061
+
 ## http-client-cert-required-mock
 - general/http-client-certificate-required
 
@@ -7496,6 +7509,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - adforest/CVE-2024-12857
 - aeromail/aeromail-2-80-xss-csrf-html-injection
 - allegra/CVE-2025-6216
+- anpviz/CVE-2024-35341
 - atlassian-bamboo/CVE-2015-6576
 - atlassian-bamboo/CVE-2017-14589
 - atlassian-bamboo/CVE-2017-14590
@@ -7852,7 +7866,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - dwt-listing/CVE-2024-12827
 - ekuiper/CVE-2025-54379
 - elca-star-transmitter/CVE-2025-63209
+- esri-portal-arcgis/CVE-2024-38040
 - esri-portal-arcgis/CVE-2025-4967
+- flowise/CVE-2024-36421
 - flowise/CVE-2025-71324
 - flowise/CVE-2025-71327
 - flowise/CVE-2025-71333
@@ -13819,6 +13835,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - idoit/idoit-lang-lfi
 
 ## idurar-mock
+- apache-archiva/CVE-2024-27139
+- idurar/CVE-2024-25164
 - idurar/CVE-2026-72600
 
 ## ifm-filemanager-mock
@@ -16066,6 +16084,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-edwiser-bridge/CVE-2024-4186
 - wordpress-tutor-lms/CVE-2024-4223
 
+## lot4092-wp-mock
+- wordpress-droip/CVE-2024-43955
+- wordpress-ti-woocommerce-wishlist/CVE-2024-10567
+- wordpress-ti-woocommerce-wishlist/CVE-2024-10567-active
+- wordpress-tutor-lms/CVE-2024-10400
+- wordpress-tutor-pro/CVE-2024-4222
+
 ## lot477-mock
 - aisoc/CVE-2026-103055
 - marmite/CVE-2026-102811
@@ -16373,6 +16398,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## maian-gallery-mock
 - maian-gallery/maian-gallery-search-type-sqli
+
+## mailcow-41959-mock
+- mailcow/CVE-2024-41959
 
 ## mailenable-0389-mock
 - mailenable/CVE-2012-0389
@@ -16867,6 +16895,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## mgb-guestbook-mock
 - mgb-guestbook/CVE-2018-25411
+
+## micollab-47189-mock
+- micollab/CVE-2024-47189
 
 ## micollab-47223-mock
 - micollab/CVE-2024-47223
@@ -20243,6 +20274,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ovidentia-mult-vuln-mock
 - ovidentia/ovidentia-gantt-xss
+
+## ovirt-engine-0822-mock
+- ovirt-engine/CVE-2024-0822
 
 ## owa-1456-mock
 - open-web-analytics/CVE-2014-1456
@@ -30165,6 +30199,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - zitadel/CVE-2026-109373
 - zitadel/CVE-2026-155593
 - zitadel/CVE-2026-32130
+
+## zkbio-cvsecurity-mock
+- zkteco-zkbio-cvsecurity/CVE-2024-35431
 
 ## zkbiosecurity-tomcat-manager-mock
 - zkteco-zkbiosecurity/zkbiosecurity-tomcat-manager-default-credentials
