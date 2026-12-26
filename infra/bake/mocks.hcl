@@ -3249,6 +3249,7 @@ group "default" {
     "multiple-dvr-thttpd-traversal-mock",
     "multiple-dvr-webgui-mock",
     "multivendorx-0493-mock",
+    "multivendorx-8289-mock",
     "multivendorx-mock",
     "mundi-mail-mypid-injection-mock",
     "murrelektronik-impact67-mock",
@@ -4377,6 +4378,7 @@ group "default" {
     "resin-doc-viewfile-mock",
     "responsive-filemanager-mock",
     "rest-api-log-mock",
+    "rest-api-to-miniprogram-mock",
     "restaurant-ms-mock",
     "restaurant-seafile-2026-mock",
     "restrict-content-mock",
@@ -35681,6 +35683,15 @@ target "multivendorx-0493-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "multivendorx-8289-mock" {
+  name       = "multivendorx-8289-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/multivendorx-8289-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/multivendorx-8289-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "multivendorx-mock" {
   name       = "multivendorx-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -45759,6 +45770,15 @@ target "rest-api-log-mock" {
   context    = "../docker/rest-api-log-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/rest-api-log-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "rest-api-to-miniprogram-mock" {
+  name       = "rest-api-to-miniprogram-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/rest-api-to-miniprogram-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/rest-api-to-miniprogram-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
