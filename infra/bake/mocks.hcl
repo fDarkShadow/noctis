@@ -341,6 +341,7 @@ group "default" {
     "asustor-adm-auth-bypass-mock",
     "asustor-mock",
     "at-tftp-mock",
+    "atarim-2038-mock",
     "atarim-ays-passster-umw-mock",
     "atcom-pbx-auth-bypass-mock",
     "athena-web-registration-mock",
@@ -747,6 +748,7 @@ group "default" {
     "cisco-ddr2200-mock",
     "cisco-dpc2420-config-disclosure-mock",
     "cisco-esa-detect-mock",
+    "cisco-finesse-20404-mock",
     "cisco-finesse-detect-mock",
     "cisco-fmc-20079-mock",
     "cisco-fmc-detect-mock",
@@ -759,6 +761,7 @@ group "default" {
     "cisco-ise-76460-mock",
     "cisco-ise-detect-mock",
     "cisco-ise-mock",
+    "cisco-mpp-phone-mock",
     "cisco-mse-detect-mock",
     "cisco-nam-detect-mock",
     "cisco-pi-health-monitor-mock",
@@ -9759,6 +9762,15 @@ target "at-tftp-mock" {
   tags       = ["noctis/at-tftp-mock:${variant}"]
 }
 
+target "atarim-2038-mock" {
+  name       = "atarim-2038-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/atarim-2038-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/atarim-2038-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "atarim-ays-passster-umw-mock" {
   name       = "atarim-ays-passster-umw-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -13397,6 +13409,15 @@ target "cisco-esa-detect-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "cisco-finesse-20404-mock" {
+  name       = "cisco-finesse-20404-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cisco-finesse-20404-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cisco-finesse-20404-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "cisco-finesse-detect-mock" {
   name       = "cisco-finesse-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -13502,6 +13523,15 @@ target "cisco-ise-mock" {
   context    = "../docker/cisco-ise-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cisco-ise-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cisco-mpp-phone-mock" {
+  name       = "cisco-mpp-phone-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cisco-mpp-phone-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cisco-mpp-phone-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
