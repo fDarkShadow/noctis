@@ -5204,6 +5204,8 @@
   "wordpress-bp-cover/CVE-2024-35746.yaml": "80b46498156b04a8aec5d4b4b9ae2698aabaa644f4360effb64a2a2c654be2ec",
   "wordpress-orderconvo/CVE-2024-33566.yaml": "cba697721f625324e7ddd11d7281083acc730e4ce4d7319698fd228274b4b024",
   "wordpress-wishlist-member/CVE-2024-37112.yaml": "a06149fa289294435cd633e9335478ba17c8848309cf86c18f4710329be26e4b",
+  "wordpress-yayextra/CVE-2024-7257-upload.yaml": "8d6f9e74aac70a75e6e584437d7fa14f9bda5169ee509d4db0382d42240f6bdb",
+  "wordpress-yayextra/CVE-2024-7257.yaml": "526b4d2da7d69425af18f4a57b3f6aeb3bc29885c039281d0ba1f4bee62fd26e",
   "wordpress-z-downloads/CVE-2024-34555.yaml": "72a7fdf0bb1bc40bdb4f5b831a0479aa9ad2eafd772669b0808ca2e9f1d0e637",
   "kimai/CVE-2013-10033.yaml": "33ce71037d3c48212f0395608baeb2e63b68bd4e785b6fdf882d4112d9e0a554",
   "king-addons/CVE-2025-6325.yaml": "bd6cd045c17fe60f52d0bf26aea56be5e96a43aebea8447576ef9e5f19db5896",

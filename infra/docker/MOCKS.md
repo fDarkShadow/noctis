@@ -30202,6 +30202,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## yaws-4495-mock
 - yaws/CVE-2009-4495
 
+## yayextra-mock
+- wordpress-yayextra/CVE-2024-7257
+- wordpress-yayextra/CVE-2024-7257-upload
+
 ## yaypricing-wpvc-polopag-mock
 - wordpress-lazy-load-optimizer/CVE-2025-60074
 - wordpress-lingotek-translation/CVE-2025-60076
