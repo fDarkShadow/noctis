@@ -15314,6 +15314,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## kilerrat-mock
 - kilerrat/kilerrat-trojan
 
+## kiln-wp-lot4122-mock
+- wordpress-activedemand/CVE-2024-32809
+- wordpress-bp-cover/CVE-2024-35746
+- wordpress-orderconvo/CVE-2024-33566
+- wordpress-wishlist-member/CVE-2024-37112
+- wordpress-z-downloads/CVE-2024-34555
+
 ## kiloview-encoder-mock
 - kiloview-encoder/CVE-2026-1453
 
@@ -27663,13 +27670,6 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-inpost-for-woocommerce/CVE-2024-6500
 - wordpress-learnpress/CVE-2024-8522
 - wordpress-woo-inquiry/CVE-2024-7854
-
-## wordpress-lot4122-mock
-- wordpress-activedemand/CVE-2024-32809
-- wordpress-bp-cover/CVE-2024-35746
-- wordpress-orderconvo/CVE-2024-33566
-- wordpress-wishlist-member/CVE-2024-37112
-- wordpress-z-downloads/CVE-2024-34555
 
 ## wordpress-lot419-mock
 - wordpress-cartify-theme/CVE-2026-66465

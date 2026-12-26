@@ -2671,6 +2671,7 @@ group "default" {
     "kf-webserver-mock",
     "kibana-mock",
     "kilerrat-mock",
+    "kiln-wp-lot4122-mock",
     "kiloview-encoder-mock",
     "kimai-mock",
     "king-addons-mock",
@@ -6027,7 +6028,6 @@ group "default" {
     "wordpress-lot368-mock",
     "wordpress-lot393-mock",
     "wordpress-lot4005-mock",
-    "wordpress-lot4122-mock",
     "wordpress-lot419-mock",
     "wordpress-lot433-mock",
     "wordpress-lot434-mock",
@@ -30654,6 +30654,15 @@ target "kilerrat-mock" {
   context    = "../docker/kilerrat-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/kilerrat-mock:${variant}"]
+}
+
+target "kiln-wp-lot4122-mock" {
+  name       = "kiln-wp-lot4122-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/kiln-wp-lot4122-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/kiln-wp-lot4122-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "kiloview-encoder-mock" {
@@ -60676,15 +60685,6 @@ target "wordpress-lot4005-mock" {
   context    = "../docker/wordpress-lot4005-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-lot4005-mock:${variant}"]
-  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
-}
-
-target "wordpress-lot4122-mock" {
-  name       = "wordpress-lot4122-mock-${variant}"
-  matrix     = { variant = ["vuln", "patched"] }
-  context    = "../docker/wordpress-lot4122-mock"
-  dockerfile = "Dockerfile.${variant}"
-  tags       = ["noctis/wordpress-lot4122-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
