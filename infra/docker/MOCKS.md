@@ -9246,6 +9246,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - concrete5/CVE-2021-40104
 - concrete5/CVE-2021-40105
 - concrete5/CVE-2021-40106
+- cucm/CVE-2024-20253
 - dedecms/CVE-2022-40886
 - dedecms/CVE-2022-43192
 - dedecms/CVE-2022-46442
@@ -12825,6 +12826,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-job-portal/CVE-2025-48273
 - wordpress-wp-jobsearch/CVE-2024-11917
 - wordpress-wp-jobsearch/CVE-2024-11925
+- wordpress-wp-jobsearch/CVE-2024-8615
 - wordpress-wp-maintenance-mode/CVE-2018-20154
 - wordpress-wp-maintenance-mode/CVE-2018-20155
 - wordpress-wp-maintenance-mode/CVE-2018-20156
@@ -26850,6 +26852,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-leadsnap/CVE-2026-90888
 
 ## wordpress-learnpress-mock
+- wordpress-learnpress/CVE-2024-8529
 - wordpress-learnpress/CVE-2026-13765
 
 ## wordpress-levelfour-storefront-mock
