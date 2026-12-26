@@ -722,6 +722,7 @@ group "default" {
     "chromadb-mock",
     "chromic-pdf-mock",
     "chronoframe-mock",
+    "chuanhuchatgpt-mock",
     "churchcrm-39339-mock",
     "chyrp-2743-mock",
     "chyrp-2744-mock",
@@ -13150,6 +13151,15 @@ target "chronoframe-mock" {
   context    = "../docker/chronoframe-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/chronoframe-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "chuanhuchatgpt-mock" {
+  name       = "chuanhuchatgpt-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/chuanhuchatgpt-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/chuanhuchatgpt-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
