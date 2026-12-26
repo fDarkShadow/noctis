@@ -5775,6 +5775,7 @@ group "default" {
     "woocommerce-blocks-mock",
     "woolentor-lfi-mock",
     "woosa-ai-14301-mock",
+    "woozone-mock",
     "wordpress-0235-mock",
     "wordpress-0740-mock",
     "wordpress-11911-mock",
@@ -6469,6 +6470,7 @@ group "default" {
     "wp-rankology-empik-tableon-kata-bao-mock",
     "wp-realestate-manager-mock",
     "wp-realty-xss-mock",
+    "wp-recall-32709-mock",
     "wp-recommend-7276-mock",
     "wp-reflex-gallery-mock",
     "wp-related-posts-exit-popup-mock",
@@ -6660,6 +6662,7 @@ group "default" {
     "xspringboot-gestsup-rqq-mock",
     "xstore-3326-mock",
     "xstore-33552-mock",
+    "xstore-price-sqli-mock",
     "xtel-detect-mock",
     "xtreamerpro-traversal-mock",
     "xuezhuli-filesharing-mock",
@@ -58445,6 +58448,15 @@ target "woosa-ai-14301-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "woozone-mock" {
+  name       = "woozone-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/woozone-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/woozone-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-0235-mock" {
   name       = "wordpress-0235-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -64691,6 +64703,15 @@ target "wp-realty-xss-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wp-recall-32709-mock" {
+  name       = "wp-recall-32709-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-recall-32709-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-recall-32709-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wp-recommend-7276-mock" {
   name       = "wp-recommend-7276-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -66403,6 +66424,15 @@ target "xstore-33552-mock" {
   context    = "../docker/xstore-33552-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/xstore-33552-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "xstore-price-sqli-mock" {
+  name       = "xstore-price-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/xstore-price-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/xstore-price-sqli-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
