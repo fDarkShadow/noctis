@@ -29134,6 +29134,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-special-textboxes/CVE-2024-8481
 - wordpress-special-textboxes/CVE-2024-8481-comment
 - wordpress-uix-shortcodes/CVE-2024-9772
+- wordpress-uix-shortcodes/CVE-2024-9772-comment
 - wp-popup-builder/CVE-2024-9061
 
 ## wp-lot416-mock

@@ -4,6 +4,7 @@
 PLUGIN_SLUG picks the plugin. WP_MODE=vuln runs anonymous shortcodes; patched announces the fixed release
 (when there is one) and prints or refuses them. MOCK_MODE=other: the plugin is not installed.
 MOCK_MODE=inert: the readme shows an affected release but shortcodes never run.
+MOCK_MODE=samever: a fixed MDTF build that still announces 1.3.3.3.
 MOCK_MODE=refused: affected readme, the AJAX action answers 403 (WP Popup Builder 1.3.5 nonce check)."""
 import html
 import os
@@ -29,9 +30,8 @@ PLUGINS = {
 AJAX = {
     "wp-meta-data-filter-and-taxonomy-filter": ("mdf_get_ajax_auto_recount_data", "shortcode_txt", True),
     "wp-popup-builder": ("shortcode_Api_Add", "shortcode", False),
-    "uix-shortcodes": ("uixscform_ajax_shortcodepreview", "previewcode", False),
 }
-COMMENT_PLUGINS = ("wp-special-textboxes", "shortcodes-anywhere")
+COMMENT_PLUGINS = ("wp-special-textboxes", "shortcodes-anywhere", "uix-shortcodes")
 CAPTION = re.compile(r"\[caption width=99 caption=(\w+)\]x\[/caption\]|"
                      r'\[caption width="99" caption="(\w+)"\]x\[/caption\]')
 COMMENTS = {}
@@ -41,6 +41,8 @@ def readme():
     title, tag, fixed = PLUGINS[SLUG]
     if not VULN and fixed:
         tag = fixed
+    if MODE == "samever":
+        tag = PLUGINS[SLUG][1]
     if MODE == "refused":
         tag = "1.3.5"
     return "%s\r\nContributors: someone\r\nStable tag: %s\r\n\r\nText.\r\n" % (title, tag)
@@ -116,6 +118,8 @@ class Handler(BaseHTTPRequestHandler):
         if bare:
             code = "[%s]" % code
         out = render(code) if VULN and MODE == "" else ""
+        if MODE == "inert":
+            return self._send(500, "error")
         if bare:
             body = '{"form":"","content":"%s"}' % out.replace('"', '\\"').replace("/", "\\/")
             return self._send(200, body, "application/json")
