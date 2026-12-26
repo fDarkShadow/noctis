@@ -23,8 +23,9 @@ description: |
 
   This check requests the Domino fileset descriptors under /download/filesets/, the /iNotes/Forms5.nsf to
   /iNotes/Forms9.nsf databases and the root page, and reports the product when one answers HTTP 200 with the Domino
-  release marker (or a Domino Server header), while a random absent path does not. Nothing is written or changed on
-  the target.
+  release marker (or a Domino Server header), while a random absent path does not. A longer, absent /download path is
+  requested first: when the reply shows another API serving /download, the fileset descriptors are not requested, because
+  some applications stop on such a request. Nothing is written or changed on the target.
 cves: []
 severity: info
 category: exposure
