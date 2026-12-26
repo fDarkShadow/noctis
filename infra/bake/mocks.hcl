@@ -3096,6 +3096,7 @@ group "default" {
     "metro-mock",
     "metz-ewio2-mock",
     "mgb-guestbook-mock",
+    "micollab-47223-mock",
     "micollab-mock",
     "microasp-portal-mock",
     "microfocus-filr-admin-detect-mock",
@@ -4178,6 +4179,7 @@ group "default" {
     "poultry-farm-mock",
     "power-phlogger-mock",
     "powerjob-mock",
+    "powermonitor1000-mock",
     "powerportal-mock",
     "powerscale-snmp-mock",
     "powerup-html-mock",
@@ -5061,6 +5063,7 @@ group "default" {
     "telpho10-backup-mock",
     "telpho10-detect-mock",
     "teltonika-router-detect-mock",
+    "tem-opera-plus-mock",
     "tematres-mock",
     "tembria-3684-mock",
     "ten-framework-mock",
@@ -5841,6 +5844,7 @@ group "default" {
     "wordpress-cptda-mock",
     "wordpress-crawlrate-yolink-mock",
     "wordpress-cron-22622-mock",
+    "wordpress-crypto-tool-mock",
     "wordpress-custom-api-generator-mock",
     "wordpress-custom-css-js-php-mock",
     "wordpress-cve-2024-lot4009-mock",
@@ -34375,6 +34379,15 @@ target "mgb-guestbook-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "micollab-47223-mock" {
+  name       = "micollab-47223-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/micollab-47223-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/micollab-47223-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "micollab-mock" {
   name       = "micollab-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -44049,6 +44062,15 @@ target "powerjob-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "powermonitor1000-mock" {
+  name       = "powermonitor1000-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/powermonitor1000-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/powermonitor1000-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "powerportal-mock" {
   name       = "powerportal-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -51921,6 +51943,15 @@ target "teltonika-router-detect-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "tem-opera-plus-mock" {
+  name       = "tem-opera-plus-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tem-opera-plus-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tem-opera-plus-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "tematres-mock" {
   name       = "tematres-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -58920,6 +58951,15 @@ target "wordpress-cron-22622-mock" {
   context    = "../docker/wordpress-cron-22622-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-cron-22622-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-crypto-tool-mock" {
+  name       = "wordpress-crypto-tool-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-crypto-tool-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-crypto-tool-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
