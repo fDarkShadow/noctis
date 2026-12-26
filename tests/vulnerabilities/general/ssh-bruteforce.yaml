@@ -3,7 +3,7 @@ uid: 8c4a1d92-5f3b-4a76-b0e8-2d9c6f7a3b15
 name: "SSH guessable password (brute force)"
 description: |
   Tries a list of common user / password pairs over SSH, one connection per pair, and stops at the first
-  accepted one, then runs `id`. It can lock accounts and get the scanner banned, so it only runs when the
+  accepted one, then runs `id`. The accepted login alone confirms the finding. It can lock accounts and get the scanner banned, so it only runs when the
   scan request sets allow_bruteforce.
 cves: []
 category: default-credentials
@@ -56,14 +56,14 @@ steps:
 
   - id: check-login
     action: match
-    source: ssh.exec_output
-    pattern: "uid=\\d+.*gid=\\d+"
+    source: ssh.authenticated
+    pattern: "^true$"
     condition: "ssh.authenticated == true"
     on_match:
       finding:
         title: "SSH account with a guessable password"
-        description: "A common user / password pair was accepted and `id` ran over the session."
+        description: "A common user / password pair was accepted."
         remediation: "Change the password, prefer key authentication and rate-limit or ban repeated failures."
         confidence_delta: 0.55
         qod: 97
-        evidence: "authenticated as {{ssh.auth_user}} — id: {{ssh.exec_output}}"
+        evidence: "authenticated as {{ssh.auth_user}} — id output: {{ssh.exec_output}}"

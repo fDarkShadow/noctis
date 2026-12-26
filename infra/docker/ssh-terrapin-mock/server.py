@@ -60,7 +60,12 @@ def _build_kexinit(vuln: bool) -> bytes:
     return struct.pack(">IB", pkt_len, pad) + payload + padding
 
 
-KEXINIT_PKT = _build_kexinit(VULN_MODE)
+# Other modes, both without strict-KEX: ETM MACs with CBC (vulnerable) or CTR only (not).
+_MODE = os.environ.get("SSH_MOCK_MODE", "patched")
+if _MODE in ("cbc_etm", "ctr_etm"):
+    _ENC = "aes128-cbc,aes256-ctr" if _MODE == "cbc_etm" else "aes256-gcm@openssh.com,aes256-ctr"
+
+KEXINIT_PKT = _build_kexinit(VULN_MODE or _MODE in ("cbc_etm", "ctr_etm"))
 BANNER = b"SSH-2.0-OpenSSH_9.5p1 Alpine Linux\r\n" if VULN_MODE else b"SSH-2.0-OpenSSH_9.6 Alpine Linux\r\n"
 
 

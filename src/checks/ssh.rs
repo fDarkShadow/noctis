@@ -251,7 +251,27 @@ pub async fn exec(
             // One connection per attempt: servers hang up when the user name changes
             // (OpenSSH) or after a few failures (MaxAuthTries).
             if i > 0 {
-                (sess, _watchdog) = open(&socket, &addr, timeout, deadline)?;
+                // A server throttling repeated logins refuses for a while: wait and
+                // retry, and say how far the list got if it never lets us back in.
+                let mut wait = Duration::from_secs(2);
+                (sess, _watchdog) = loop {
+                    match open(&socket, &addr, timeout, deadline) {
+                        Ok(c) => break c,
+                        Err(_)
+                            if wait <= Duration::from_secs(8)
+                                && Instant::now() + wait < deadline =>
+                        {
+                            std::thread::sleep(wait);
+                            wait *= 2;
+                        }
+                        Err(e) => {
+                            return Err(NoctisError::Ssh(format!(
+                                "gave up after {i} of {} credentials: {e}",
+                                credentials.len()
+                            )))
+                        }
+                    }
+                };
             }
             arm(&sess, deadline)?;
             if sess.userauth_password(user, pass).is_ok() && sess.authenticated() {

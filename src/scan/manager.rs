@@ -536,6 +536,25 @@ mod tests {
         std::fs::remove_dir_all(&dir).unwrap();
     }
 
+    /// The shipped brute force feed creates no task unless the request opts in.
+    #[tokio::test]
+    async fn bruteforce_feed_needs_the_opt_in() {
+        let feed = concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/tests/vulnerabilities/general/ssh-bruteforce.yaml"
+        );
+        let mgr = ScanManager::new(None, None);
+        let mut req: ScanRequest = serde_json::from_value(serde_json::json!({
+            "host": "127.0.0.1",
+            "services": [{"port": 1, "service": "ssh"}],
+            "tests": [feed],
+        }))
+        .unwrap();
+        assert_eq!(finished(&mgr, &req).await.progress.total, 0);
+        req.allow_bruteforce = true;
+        assert_eq!(finished(&mgr, &req).await.progress.total, 1);
+    }
+
     #[tokio::test]
     async fn authenticated_feed_without_credentials_creates_no_task() {
         let s = run_scan(None).await;
