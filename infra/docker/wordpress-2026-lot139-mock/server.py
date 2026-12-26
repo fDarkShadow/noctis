@@ -56,7 +56,9 @@ class Handler(BaseHTTPRequestHandler):
         if MODE == "other":
             return self._send(200, "<html><body>A site about gardening.</body></html>")
         if TITLE and path == f"{BASE}/readme.txt":
-            return self._send(200, f"=== {TITLE} ===\nContributors: vendor\nStable tag: {VERSION}\n", "text/plain")
+            tag = os.environ.get("WP_STABLE_TAG")
+            log = f"\n== Changelog ==\n\n= {VERSION} =\n* Fixes\n\n= 1.0.0 =\n* First release\n" if tag else ""
+            return self._send(200, f"=== {TITLE} ===\nContributors: vendor\nStable tag: {tag or VERSION}\n{log}", "text/plain")
         if PRODUCT == "affiliates-manager" and FORM and path == "/affiliate-register/":
             return self._send(200, self._form())
         if PRODUCT == "jet-appointments" and path == "/":

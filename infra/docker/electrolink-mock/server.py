@@ -28,12 +28,15 @@ class Handler(BaseHTTPRequestHandler):
         tail = (" SetCookie('Login','OK',exp);\n window.location.replace(\"FrameSetCore.html\");\n }\n}\n")
         written_in = head + " if(user=='mockuser' && password=='mockpass'){\n" + tail
         server_side = head + " if(checkOnServer(user, password)){\n" + tail
-        if MODE == "catchall":
+        form = ('<html><body style="margin:100px"><form method=post action="/upload" '
+                'enctype="multipart/form-data"><b>MPFS Image Upload</b><p><input type=file name=i size=40> '
+                '&nbsp; <input type=submit value="Upload"></form></body></html>')
+        if MODE == "catchall_form" and self.path != "/controlloLogin.js":
+            self._send(200, form)
+        elif MODE == "catchall":
             self._send(200, written_in, "application/javascript")
         elif self.path == "/upload" and MODE in ("vuln", "generic"):
-            self._send(200, '<html><body style="margin:100px"><form method=post action="/upload" '
-                       'enctype="multipart/form-data"><b>MPFS Image Upload</b><p><input type=file name=i size=40> '
-                       '&nbsp; <input type=submit value="Upload"></form></body></html>')
+            self._send(200, form)
         elif self.path == "/upload":
             self._send(401, "Unauthorized")
         elif self.path != "/controlloLogin.js" or MODE == "generic":
