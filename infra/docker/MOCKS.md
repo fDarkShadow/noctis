@@ -5935,6 +5935,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - flowise/CVE-2025-71334
 - flowise/CVE-2025-71336
 
+## flowmon-mock
+- flowmon/CVE-2024-2389
+
 ## fluent-async-ssrf-mock
 - wordpress-ninja-tables/CVE-2025-2940
 
@@ -24800,6 +24803,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## usvn-4719-mock
 - user-friendly-svn/CVE-2014-4719
+
+## uvdesk-mock
+- uvdesk/CVE-2024-0916
 
 ## uxper-leyka-maya-youtube-mock
 - wordpress-import-youtube-videos/CVE-2025-52802
