@@ -365,6 +365,7 @@ group "default" {
     "atutor-social-index-public-xss-mock",
     "audemat-fmb80-telnet-mock",
     "audi-utr-mock",
+    "audio-record-mock",
     "audiobookshelf-mock",
     "audiocodes-fax-mock",
     "audiocodes-ovoc-mock",
@@ -1192,6 +1193,7 @@ group "default" {
     "desknow-mock",
     "devana-mock",
     "developer-tools-mock",
+    "devexhub-gallery-mock",
     "device42-appliance-manager-mock",
     "deviceexpert-traversal-mock",
     "devkit-pro-mock",
@@ -1430,6 +1432,7 @@ group "default" {
     "e107-3731-mock",
     "e107-mock",
     "ea-gbook-mock",
+    "easy-csv-importer-mock",
     "easy-file-sharing-mock",
     "easy-paypal-events-tickets-mock",
     "easy-quotes-26943-mock",
@@ -2972,6 +2975,7 @@ group "default" {
     "macos-ds-store-mock",
     "macosx-finder-mock",
     "madara-mock",
+    "made-it-forms-mock",
     "madong-mock",
     "magazine-glamer-employee-mock",
     "magento-2461-mock",
@@ -4447,6 +4451,7 @@ group "default" {
     "remotenc-4202-mock",
     "reolink-ip-camera-default-credentials-mock",
     "reos-jobs-lang-lfi-mock",
+    "repairbuddy-mock",
     "repomix-web-mock",
     "reportico-52608-mock",
     "request-a-quote-14249-mock",
@@ -10066,6 +10071,15 @@ target "audi-utr-mock" {
   context    = "../docker/audi-utr-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/audi-utr-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "audio-record-mock" {
+  name       = "audio-record-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/audio-record-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/audio-record-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -17478,6 +17492,15 @@ target "developer-tools-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "devexhub-gallery-mock" {
+  name       = "devexhub-gallery-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/devexhub-gallery-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/devexhub-gallery-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "device42-appliance-manager-mock" {
   name       = "device42-appliance-manager-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -19601,6 +19624,15 @@ target "ea-gbook-mock" {
   context    = "../docker/ea-gbook-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ea-gbook-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "easy-csv-importer-mock" {
+  name       = "easy-csv-importer-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/easy-csv-importer-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/easy-csv-importer-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -33395,6 +33427,15 @@ target "madara-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "made-it-forms-mock" {
+  name       = "made-it-forms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/made-it-forms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/made-it-forms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "madong-mock" {
   name       = "madong-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -46576,6 +46617,15 @@ target "reos-jobs-lang-lfi-mock" {
   context    = "../docker/reos-jobs-lang-lfi-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/reos-jobs-lang-lfi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "repairbuddy-mock" {
+  name       = "repairbuddy-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/repairbuddy-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/repairbuddy-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
