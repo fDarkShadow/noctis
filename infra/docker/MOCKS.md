@@ -24299,6 +24299,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - taiko-ag1000/CVE-2026-9139
 - taiko-ag1000/CVE-2026-9141
 
+## talkback-recently-mock
+- wordpress-better-bp-registration/CVE-2024-49247
+- wordpress-drop-down-roles-in-registration/CVE-2024-49217
+- wordpress-free-stock-photos-foter/CVE-2024-49227
+- wordpress-recently-viewed-products/CVE-2024-49218
+- wordpress-talkback/CVE-2024-48033
+
 ## talkd-detect-mock
 - general/talkd-detect
 
