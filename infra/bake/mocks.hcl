@@ -826,6 +826,7 @@ group "default" {
     "cloudflare-trace-mock",
     "cloudpaste-mock",
     "cloudsaml-49264-mock",
+    "cloudstack-39864-mock",
     "cms-faethon-mock",
     "cms-made-simple-mock",
     "cms-sqli-lot696-mock",
@@ -1851,6 +1852,7 @@ group "default" {
     "glassfish-mock",
     "glfusion-1466-mock",
     "glfusion-mock",
+    "glinet-39227-mock",
     "glpi-139990-mock",
     "glpi-26263-mock",
     "glpi-66417-mock",
@@ -4156,6 +4158,7 @@ group "default" {
     "powerup-html-mock",
     "ppblocks-48332-mock",
     "ppim-mock",
+    "ppom-3962-mock",
     "ppom-mock",
     "pppblog-search-xss-mock",
     "pptp-detect-mock",
@@ -5093,6 +5096,7 @@ group "default" {
     "tikiwiki-flv-stream-mock",
     "timelive-filedownload-mock",
     "timetics-wp-mock",
+    "timetrax-mock",
     "timthumb-mock",
     "tinacms-mock",
     "tine-jama-xss-mock",
@@ -13999,6 +14003,15 @@ target "cloudsaml-49264-mock" {
   context    = "../docker/cloudsaml-49264-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cloudsaml-49264-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cloudstack-39864-mock" {
+  name       = "cloudstack-39864-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cloudstack-39864-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cloudstack-39864-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -23170,6 +23183,15 @@ target "glfusion-mock" {
   context    = "../docker/glfusion-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/glfusion-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "glinet-39227-mock" {
+  name       = "glinet-39227-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/glinet-39227-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/glinet-39227-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -43787,6 +43809,15 @@ target "ppim-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "ppom-3962-mock" {
+  name       = "ppom-3962-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ppom-3962-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ppom-3962-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "ppom-mock" {
   name       = "ppom-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -52141,6 +52172,15 @@ target "timetics-wp-mock" {
   context    = "../docker/timetics-wp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/timetics-wp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "timetrax-mock" {
+  name       = "timetrax-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/timetrax-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/timetrax-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
