@@ -8939,6 +8939,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-rehub/CVE-2025-7366
 - wordpress-relais-2fa/CVE-2024-10245
 - wordpress-restaurant-reservations/CVE-2025-68044
+- wordpress-revy/CVE-2024-54214
 - wordpress-rexcoin-theme/CVE-2026-54856
 - wordpress-rsvpmaker/CVE-2025-31552
 - wordpress-s2member/CVE-2025-58998
@@ -8978,6 +8979,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-super-store-finder/CVE-2025-52720
 - wordpress-swp-portfolio/CVE-2025-69375
 - wordpress-taskbot/CVE-2026-39753
+- wordpress-tax-service-hdm/CVE-2024-54261
 - wordpress-tf-woo-product-grid/CVE-2025-59007
 - wordpress-the-wound/CVE-2025-2558
 - wordpress-theme-exzo/CVE-2025-69393
@@ -9037,6 +9039,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wpbot-pro/CVE-2025-47582
 - wordpress-wpeventplus/CVE-2025-47581
 - wordpress-wpguppy/CVE-2024-49222
+- wordpress-wplms/CVE-2024-56046
 - wordpress-wplms/CVE-2025-49925
 - wordpress-wplms/CVE-2025-69097
 - wordpress-wpml/CVE-2026-76877
@@ -28506,6 +28509,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-aspose-doc-exporter/CVE-2015-20123
 - wordpress-aspose-importer-exporter/CVE-2015-20124
 - wordpress-aspose-pdf-exporter/CVE-2015-20125
+
+## wp-automatic-mock
+- wordpress-wp-automatic/CVE-2024-27956
 
 ## wp-background-animation-blocks-lfi-mock
 - wordpress-background-animation-blocks/CVE-2025-23948

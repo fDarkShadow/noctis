@@ -6229,6 +6229,7 @@ group "default" {
     "wp-aprils-100026-mock",
     "wp-arforms-biagiotti-mock",
     "wp-aspose-mock",
+    "wp-automatic-mock",
     "wp-background-animation-blocks-lfi-mock",
     "wp-baiduseo-mock",
     "wp-banners-lite-cid-xss-mock",
@@ -62497,6 +62498,15 @@ target "wp-aspose-mock" {
   context    = "../docker/wp-aspose-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-aspose-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-automatic-mock" {
+  name       = "wp-automatic-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-automatic-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-automatic-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
