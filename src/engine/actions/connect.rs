@@ -2,11 +2,13 @@ use crate::checks::raw_socket::{Conn, OpenResult, SendResult, StartTlsResult};
 use crate::checks::{dialogue, snmp, ssh, synscan, synttl, tcp, tls, udp};
 use crate::engine::context::Context;
 use crate::engine::finding::{handle_outcome, to_json};
+use crate::engine::greeting::Key;
 use crate::error::{NoctisError, Result};
 use crate::model::step::Step;
 use crate::model::test_def::TestDef;
 
 use super::http::resolve_port;
+use serde_json::Value;
 
 pub async fn run_tcp(step: &Step, def: &TestDef, ctx: &mut Context) -> Result<bool> {
     let port = resolve_port(&step.port, ctx)
@@ -24,29 +26,29 @@ pub async fn run_tcp(step: &Step, def: &TestDef, ctx: &mut Context) -> Result<bo
 
     let use_tls = ctx.vars.get("scheme").and_then(|v| v.as_str()) == Some("https");
 
-    match tcp::connect_and_grab(
-        &ctx.target_host,
-        port,
-        send.as_deref(),
-        step.timeout_secs,
-        use_tls,
-    )
-    .await
-    {
+    let host = ctx.target_host.clone();
+    let read = || async {
+        let r =
+            tcp::connect_and_grab(&host, port, send.as_deref(), step.timeout_secs, use_tls).await?;
+        to_json(&r, step, def)
+    };
+
+    match shared_or_read(ctx, "tcp_connect", port, use_tls, read).await {
         Ok(r) => {
             tracing::debug!(
                 step = %step.id,
                 host = %ctx.target_host,
                 port,
                 tls = use_tls,
-                connected = r.connected,
-                duration_ms = r.duration_ms,
+                connected = %r["connected"],
+                duration_ms = %r["duration_ms"],
                 "tcp"
             );
+            let connected = r["connected"] == true;
             if let Some(key) = &step.store_as {
-                ctx.set(key.clone(), to_json(&r, step, def)?);
+                ctx.set(key.clone(), r);
             }
-            if r.connected {
+            if connected {
                 handle_outcome(&step.on_success, step, def, ctx, None)
             } else {
                 handle_outcome(&step.on_failure, step, def, ctx, None)
@@ -56,6 +58,33 @@ pub async fn run_tcp(step: &Step, def: &TestDef, ctx: &mut Context) -> Result<bo
             tracing::warn!(step = %step.id, host = %ctx.target_host, port, "tcp error: {e}");
             handle_outcome(&step.on_failure, step, def, ctx, None)
         }
+    }
+}
+
+/// `read`'s result, or the one another test of the scan already got: `ctx`
+/// carries the shared greetings only for a test that does nothing but listen.
+async fn shared_or_read<F, Fut>(
+    ctx: &Context,
+    action: &'static str,
+    port: u16,
+    tls: bool,
+    read: F,
+) -> Result<Value>
+where
+    F: FnOnce() -> Fut,
+    Fut: std::future::Future<Output = Result<Value>>,
+{
+    match &ctx.greetings {
+        Some(cache) => {
+            let key = Key {
+                action,
+                host: ctx.target_host.clone(),
+                port,
+                tls,
+            };
+            cache.get_or_read(key, read).await
+        }
+        None => read().await,
     }
 }
 
@@ -248,32 +277,38 @@ pub async fn run_tcp_dialogue(step: &Step, def: &TestDef, ctx: &mut Context) -> 
         None => None,
     };
 
-    match dialogue::run(
-        &ctx.target_host,
-        port,
-        use_tls,
-        read_banner,
-        commands,
-        line_ending,
-        send_hex,
-        step.timeout_secs,
-    )
-    .await
-    {
+    let host = ctx.target_host.clone();
+    let read = || async {
+        let r = dialogue::run(
+            &host,
+            port,
+            use_tls,
+            read_banner,
+            commands,
+            line_ending,
+            send_hex,
+            step.timeout_secs,
+        )
+        .await?;
+        to_json(&r, step, def)
+    };
+
+    match shared_or_read(ctx, "tcp_dialogue", port, use_tls, read).await {
         Ok(r) => {
             tracing::debug!(
                 step = %step.id,
                 host = %ctx.target_host,
                 port,
                 tls = use_tls,
-                connected = r.connected,
-                replies = r.responses.len(),
+                connected = %r["connected"],
+                replies = r["responses"].as_array().map_or(0, Vec::len),
                 "tcp_dialogue"
             );
+            let connected = r["connected"] == true;
             if let Some(key) = &step.store_as {
-                ctx.set(key.clone(), to_json(&r, step, def)?);
+                ctx.set(key.clone(), r);
             }
-            if r.connected {
+            if connected {
                 handle_outcome(&step.on_success, step, def, ctx, None)
             } else {
                 handle_outcome(&step.on_failure, step, def, ctx, None)
@@ -310,41 +345,27 @@ pub async fn run_tcp_open(step: &Step, def: &TestDef, ctx: &mut Context) -> Resu
     let use_tls = step
         .tls
         .unwrap_or_else(|| ctx.vars.get("scheme").and_then(|v| v.as_str()) == Some("https"));
-    let read_banner = step.read_banner.unwrap_or(false);
     let start = std::time::Instant::now();
+    let host = ctx.target_host.clone();
 
-    let reserved = step.reserved_source_port.unwrap_or(false);
-    match Conn::open(&ctx.target_host, port, use_tls, step.timeout_secs, reserved).await {
-        Ok(mut conn) => {
-            let (banner, banner_hex) = if read_banner {
-                let bytes = conn
-                    .read_reply(crate::checks::raw_socket::first_byte_wait(
-                        step.timeout_secs,
-                    ))
-                    .await;
-                if bytes.is_empty() {
-                    (None, None)
-                } else {
-                    (
-                        Some(String::from_utf8_lossy(&bytes).trim_end().to_string()),
-                        Some(bytes.iter().map(|b| format!("{b:02x}")).collect()),
-                    )
-                }
-            } else {
-                (None, None)
-            };
-            let result = OpenResult {
-                connected: true,
-                banner,
-                banner_hex,
-                local_port: conn.local_port(),
-                local_ip: conn.local_ip(),
-                duration_ms: start.elapsed().as_millis() as u64,
-            };
-            tracing::debug!(step = %step.id, host = %ctx.target_host, port, tls = use_tls, %handle, local_port = result.local_port, "tcp_open");
-            ctx.connections.insert(handle, conn);
+    // The socket stays `None` when the greeting came from another test: this one
+    // sends nothing, so it has no use for a connection of its own.
+    let mut socket = None;
+    let (opened, peer) = (&mut socket, &host);
+    let read = || async move {
+        let (conn, result) = open_socket(peer, port, use_tls, step).await?;
+        *opened = Some(conn);
+        to_json(&result, step, def)
+    };
+
+    match shared_or_read(ctx, "tcp_open", port, use_tls, read).await {
+        Ok(result) => {
+            tracing::debug!(step = %step.id, host = %ctx.target_host, port, tls = use_tls, %handle, local_port = %result["local_port"], "tcp_open");
+            if let Some(conn) = socket {
+                ctx.connections.insert(handle, conn);
+            }
             if let Some(key) = &step.store_as {
-                ctx.set(key.clone(), to_json(&result, step, def)?);
+                ctx.set(key.clone(), result);
             }
             handle_outcome(&step.on_success, step, def, ctx, None)
         }
@@ -364,6 +385,39 @@ pub async fn run_tcp_open(step: &Step, def: &TestDef, ctx: &mut Context) -> Resu
             handle_outcome(&step.on_failure, step, def, ctx, None)
         }
     }
+}
+
+/// Connect for `tcp_open`, reading the greeting when the step asks for it.
+async fn open_socket(
+    host: &str,
+    port: u16,
+    use_tls: bool,
+    step: &Step,
+) -> Result<(Conn, OpenResult)> {
+    let start = std::time::Instant::now();
+    let reserved = step.reserved_source_port.unwrap_or(false);
+    let mut conn = Conn::open(host, port, use_tls, step.timeout_secs, reserved).await?;
+    let (mut banner, mut banner_hex) = (None, None);
+    if step.read_banner.unwrap_or(false) {
+        let bytes = conn
+            .read_reply(crate::checks::raw_socket::first_byte_wait(
+                step.timeout_secs,
+            ))
+            .await;
+        if !bytes.is_empty() {
+            banner = Some(String::from_utf8_lossy(&bytes).trim_end().to_string());
+            banner_hex = Some(bytes.iter().map(|b| format!("{b:02x}")).collect());
+        }
+    }
+    let result = OpenResult {
+        connected: true,
+        banner,
+        banner_hex,
+        local_port: conn.local_port(),
+        local_ip: conn.local_ip(),
+        duration_ms: start.elapsed().as_millis() as u64,
+    };
+    Ok((conn, result))
 }
 
 /// `tcp_send` — write a frame on an already-open `handle` and read one reply.

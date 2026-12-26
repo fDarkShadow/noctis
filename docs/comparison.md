@@ -15,7 +15,7 @@ how to use it alongside the tools you already have.
 ## At a glance
 
 The table is deliberately broad-strokes: each tool covers a wide range. It's about how they
-*approach* detection, and it isn't a benchmark.
+*approach* detection; measurements are in the [benchmark](#benchmark) below.
 
 <div class="cmp-table" markdown="1">
 
@@ -95,6 +95,45 @@ active tests that observe the bug, and remote banner tests that read the version
 **Where OpenVAS wins today:** breadth and product coverage. Tens of thousands of checks, authenticated local
 security checks on hosts, compliance policies, and a full management UI. noctis is a
 black-box network scanner and does none of that.
+
+## Benchmark
+
+One measurement, December 2026, on a 4 vCPU machine. The target was an Ubuntu 16.04 container
+running vsftpd 3.0.3, OpenSSH 7.2p2, Exim 4.86.2, Apache httpd 2.4.18 and MySQL 5.7.33. Each
+scanner was given the same five ports, and the targets were recreated before every run.
+
+<div class="cmp-table" markdown="1">
+
+| | **noctis** | **Nuclei** | **OpenVAS** |
+|---|---|---|---|
+| **One target, duration** | 1 min 5 s | 1 min 54 s | 15 min 39 s |
+| **One target, CPU time** | 30 s | 31 s | 562 s |
+| **One target, peak RAM** | 475 MB | 920 MB | 837 MB |
+| **One target, findings** | 95 | 29 (28 of them info) | 116 |
+| **Three targets, duration** | 1 min 7 s | 5 min 34 s | 16 min 17 s |
+| **Three targets, CPU time** | 89 s | 70 s | 1,512 s |
+| **Three targets, peak RAM** | 1,328 MB | 1,069 MB | 1,179 MB |
+
+</div>
+
+Settings: noctis with the whole catalog (15,378 tasks per target) and the default concurrency;
+Nuclei with templates v10.5.0 (10,935 loaded) and out-of-band checks off; openvasd 23.54.2
+with the community feed of 25 December 2026, safe checks and no credentials.
+
+How to read it:
+
+- **The findings are not equivalent.** On one target, 38 CVEs are reported by both noctis and
+  OpenVAS, 161 only by OpenVAS and 46 only by noctis. Most of the OpenVAS-only ones are version
+  checks noctis does not have yet, mainly for Apache httpd, MySQL and OpenSSH. Nuclei reports 1 CVE here.
+- **Version findings were not verified.** Ubuntu backports fixes without changing the version
+  number, so some version findings of both noctis and OpenVAS are likely false positives.
+- **Active tests are not affected by that.** noctis runs them where it is safe, and reads the
+  version from the target itself, never from nmap, for the others.
+- **The tools do different work.** OpenVAS does its own service detection and keeps a
+  knowledge base; noctis is given the services. OpenVAS also idles at about 670 MB with its
+  feed loaded, which its peak includes.
+- **RAM** is anonymous and shared memory of the scanner's containers, sampled every 0.2 s.
+  A local lab target answers faster than a real network would.
 
 ## Using noctis with the tools you already have
 

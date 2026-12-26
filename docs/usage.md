@@ -198,22 +198,29 @@ confidence in `[0,1]`, a [QoD score](writing-feeds.html#confidence--qod), and ev
 
 ## Performance
 
-A scan of one host with every test in the catalog, on 4 vCPUs. The target exposed two web
-servers (WordPress and Apache httpd 2.4.49), SSH and MariaDB: 28,884 tasks.
+Scans of one host with every test in the catalog, on 4 vCPUs. The whole host is two web
+servers (WordPress and Apache httpd 2.4.49), SSH and MariaDB.
 
-| Concurrency | Duration | CPU time | Peak RAM |
-|-------------|----------|----------|----------|
-| 5 (default) | 4 min 18 s | 69 s | 532 MB |
-| 50 | 1 min 46 s | 59 s | 532 MB |
+| Scan | Tasks | Duration | CPU time | Peak RAM |
+|------|-------|----------|----------|----------|
+| Whole host, concurrency 5 (default) | 28,904 | 1 min 36 s | 50 s | about 600 MB |
+| Whole host, concurrency 20 | 28,904 | 1 min 20 s | 55 s | about 600 MB |
+| Whole host, concurrency 50 | 28,904 | 1 min 7 s to 1 min 28 s | 44 to 59 s | about 600 MB |
+| One web server only | 13,848 | 33 s | 25 s | 473 MB |
+| SSH only | 84 | 11 s | 2 s | 57 MB |
+| MariaDB only | 1,124 | 3.5 s | 2 s | 72 MB |
 
-A scan limited to a handful of tests finishes in under a second with about 25 MB.
+Each figure is for the noctis process alone: wall-clock time of the scan, user plus system
+CPU time, and peak resident memory. Every configuration ran twice with the same findings; the
+table gives the average, or the range when the two runs differed by more than a few seconds.
 
-These figures come from the `main` branch in December 2026, with the target on the same
-machine. Expect longer scans against a remote target: most of the wall-clock time is spent
-waiting for replies, including step timeouts (10 s by default) against services that don't
-answer the way a test expects. Every web port adds a run of the web tests.
+Measured in December 2026, with the targets on the same machine. Expect longer scans against a
+remote target, where more of the time is spent waiting for replies, including step timeouts
+(10 s by default) against services that don't answer the way a test expects. Every web port
+adds a run of the web tests.
 
-To go faster, raise `concurrency` (up to 100) and narrow `tests` to the products you run.
+To go faster, narrow `tests` to the products you run. Raising `concurrency` (up to 100) helps
+most against slow targets; on this local one it saved little.
 The server indexes the feeds on the first scan that reads them (about 2 s for the whole
 catalog), then loads only the tests a scan runs, chosen by its services and filters. Edited
 files and `noctis feeds update` are picked up by the next scan, without a restart.

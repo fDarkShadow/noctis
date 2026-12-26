@@ -291,6 +291,11 @@ resp.body_md5    string          ← MD5 (lowercase hex) of the RAW body bytes �
                                    (`body` is lossy UTF-8, so `md5(resp.body)` is wrong for binary files)
 ```
 
+All `http_request` steps of a scan with the same `follow_redirects` / `tls_insecure` /
+`timeout_secs` / `http_version` share one client, so kept-alive connections are reused across
+tests (idle ones are dropped after 1 s; no cookie store). A check that needs a connection of
+its own uses `tcp_connect` or `tcp_open`.
+
 `http_version: "2"` on the step forces HTTP/2 only: ALPN `h2` over TLS, prior knowledge
 over cleartext. The step fails (`on_failure`) when the server does not speak it, there is
 never a silent HTTP/1.1 fallback (the legacy OpenSSL retry is HTTP/1.1 only and is skipped).
@@ -333,6 +338,12 @@ resp.responses     [string]        ← one text reply per command / frame
 resp.transcript    string          ← full text transcript
 resp.response_hex  string | null   ← raw reply bytes as hex — use for binary protocols
 ```
+
+### Shared greetings (listen-only feeds)
+When a feed's single network step only reads the greeting (`tcp_open` + `read_banner`,
+`tcp_connect` without `send`, `tcp_dialogue` without `commands`/`send_hex`, no `loop:`), the
+scan reads it once per port and shares the result (`src/engine/greeting.rs`). Generic, no
+protocol knowledge. Anything that sends, or looks at the port twice, reads for itself.
 
 ### `tcp_open` / `tcp_send` / `tcp_close` — persistent multi-round-trip socket
 Keeps **one** TCP/TLS connection open across several steps so a later frame can be
