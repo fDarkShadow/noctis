@@ -20,6 +20,8 @@ PLUGINS = {
 
 
 class Handler(BaseHTTPRequestHandler):
+    prefix = ""
+
     def log_message(self, *args):
         pass
 
@@ -35,6 +37,8 @@ class Handler(BaseHTTPRequestHandler):
         self._send(404, '{"code":"rest_no_route","message":"No route was found matching the URL and request method."}')
 
     def _handle(self, form):
+        if VARIANT == "prefixed":
+            self.prefix = "\n"
         if VARIANT == "other":
             return self._send(200, "<html><title>Blog</title></html>", "text/html")
         folder, name, old, new = PLUGINS[PRODUCT]
@@ -66,7 +70,7 @@ class Handler(BaseHTTPRequestHandler):
             if not live or parse_qs(url.query).get("action") != ["bp_caver_avatar_handle_upload"]:
                 return self._send(400, "0", "text/html")
             message = "Echec : aucune image" if VARIANT == "translated" else "Upload Failed! No image sent"
-            return self._send(200, '["0","%s"]' % message, "text/html")
+            return self._send(200, self.prefix + '["0","%s"]' % message, "text/html")
         return self._missing()
 
     def do_GET(self):
