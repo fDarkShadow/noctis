@@ -16050,6 +16050,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-edwiser-bridge/CVE-2024-4186
 - wordpress-tutor-lms/CVE-2024-4223
 
+## lot4112-wp-mock
+- wordpress-currency-switcher/CVE-2024-10640
+- wordpress-grid-plus/CVE-2024-10910
+- wordpress-tickera/CVE-2024-10263
+- wordpress-timetics/CVE-2024-1094
+
 ## lot477-mock
 - aisoc/CVE-2026-103055
 - marmite/CVE-2026-102811
@@ -22934,6 +22940,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - general/shttp-detect
 
 ## sick-lector-mock
+- sick-inspector/CVE-2024-10774
 - sick-inspector/CVE-2026-11841
 - sick-lector/CVE-2026-2330
 - sick-lector/CVE-2026-2331
