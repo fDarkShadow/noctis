@@ -6174,6 +6174,7 @@ group "default" {
     "wp-business-intelligence-mock",
     "wp-businessdirectory-mock",
     "wp-captivate-rabbit-mock",
+    "wp-catcat-btf-mock",
     "wp-catgrid-4117-mock",
     "wp-ccb-12529-mock",
     "wp-cforms-3977-mock",
@@ -61925,6 +61926,15 @@ target "wp-captivate-rabbit-mock" {
   context    = "../docker/wp-captivate-rabbit-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-captivate-rabbit-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-catcat-btf-mock" {
+  name       = "wp-catcat-btf-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-catcat-btf-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-catcat-btf-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
