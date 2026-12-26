@@ -3,6 +3,7 @@
 
 MOCK_PRODUCT: xpresslane | quicklearn | geolocator | wawp
 MOCK_MODE: vuln | filtered (flaw not reachable, old readme) | fixed (release out of range, safe code)
+           | backport (Wawp: old readme, safe code)
            | catchall (same page for every request) | other (another product)
 """
 import base64
@@ -101,7 +102,7 @@ class Handler(BaseHTTPRequestHandler):
             cart = {fields[1]: fields[3], "total": 0} if len(fields) > 3 else {}
             return self._send(200, json.dumps({"status": 200, "cart_data": json.dumps(cart), "encrypt_payload": None}))
         if PRODUCT == "wawp" and action == "awp_login" and form.get("nonce") == ["0123abcdef"]:
-            if MODE == "fixed":
+            if MODE in ("fixed", "backport"):
                 return self._send(200, notice("OTP has expired or is invalid. Please request a new one."))
             if self._cookie("wc_log_awp") is None:
                 return self._send(200, notice("Required fields are missing."))
