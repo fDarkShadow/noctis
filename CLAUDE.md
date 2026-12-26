@@ -286,6 +286,11 @@ resp.body_md5    string          ‚Üê MD5 (lowercase hex) of the RAW body bytes ‚
                                    (`body` is lossy UTF-8, so `md5(resp.body)` is wrong for binary files)
 ```
 
+All `http_request` steps of a scan with the same `follow_redirects` / `tls_insecure` /
+`timeout_secs` / `http_version` share one client, so kept-alive connections are reused across
+tests (idle ones are dropped after 1 s; no cookie store). A check that needs a connection of
+its own uses `tcp_connect` or `tcp_open`.
+
 `http_version: "2"` on the step forces HTTP/2 only: ALPN `h2` over TLS, prior knowledge
 over cleartext. The step fails (`on_failure`) when the server does not speak it, there is
 never a silent HTTP/1.1 fallback (the legacy OpenSSL retry is HTTP/1.1 only and is skipped).

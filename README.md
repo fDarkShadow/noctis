@@ -215,7 +215,7 @@ One lab target (FTP, SSH, SMTP, HTTP, MySQL), 4 vCPUs, December 2026:
 
 | | Duration | CPU time | Peak RAM | Findings |
 |---|---|---|---|---|
-| noctis | 1 min 12 s | 100 s | 474 MB | 94 |
+| noctis | 1 min 5 s | 30 s | 475 MB | 95 |
 | Nuclei | 1 min 54 s | 31 s | 920 MB | 29 |
 | OpenVAS | 15 min 39 s | 562 s | 837 MB | 116 |
 

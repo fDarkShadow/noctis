@@ -395,6 +395,11 @@ hands the same result, `duration_ms` and `local_port` included, to every such fe
 that sends anything, or reads the port twice, always reads for itself. A first read that got
 no greeting is not shared.
 
+**Reused HTTP connections** — `http_request` steps of a scan with the same settings share one
+client, so a test may be served over a connection another test opened (idle ones are dropped
+after 1 s; no cookie store). A check that needs a connection of its own uses `tcp_connect` or
+`tcp_open`.
+
 ## Validate a feed
 
 ```sh

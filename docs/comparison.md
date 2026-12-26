@@ -106,13 +106,13 @@ scanner was given the same five ports, and the targets were recreated before eve
 
 | | **noctis** | **Nuclei** | **OpenVAS** |
 |---|---|---|---|
-| **One target, duration** | 1 min 12 s | 1 min 54 s | 15 min 39 s |
-| **One target, CPU time** | 100 s | 31 s | 562 s |
-| **One target, peak RAM** | 474 MB | 920 MB | 837 MB |
-| **One target, findings** | 94 | 29 (28 of them info) | 116 |
-| **Three targets, duration** | 1 min 36 s | 5 min 34 s | 16 min 17 s |
-| **Three targets, CPU time** | 197 s | 70 s | 1,512 s |
-| **Three targets, peak RAM** | 1,336 MB | 1,069 MB | 1,179 MB |
+| **One target, duration** | 1 min 5 s | 1 min 54 s | 15 min 39 s |
+| **One target, CPU time** | 30 s | 31 s | 562 s |
+| **One target, peak RAM** | 475 MB | 920 MB | 837 MB |
+| **One target, findings** | 95 | 29 (28 of them info) | 116 |
+| **Three targets, duration** | 1 min 7 s | 5 min 34 s | 16 min 17 s |
+| **Three targets, CPU time** | 89 s | 70 s | 1,512 s |
+| **Three targets, peak RAM** | 1,328 MB | 1,069 MB | 1,179 MB |
 
 </div>
 
