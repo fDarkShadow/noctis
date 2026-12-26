@@ -6705,6 +6705,7 @@ group "default" {
     "ziproxy-2350-mock",
     "ziproxy-mock",
     "zitadel-mock",
+    "zkbio-cvsecurity-mock",
     "zkbiosecurity-tomcat-manager-mock",
     "zkeacms-mock",
     "zksoftware-webserver-mock",
@@ -66743,6 +66744,15 @@ target "zitadel-mock" {
   context    = "../docker/zitadel-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/zitadel-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "zkbio-cvsecurity-mock" {
+  name       = "zkbio-cvsecurity-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/zkbio-cvsecurity-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/zkbio-cvsecurity-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
