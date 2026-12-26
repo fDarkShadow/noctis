@@ -2621,6 +2621,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - general/CVE-1999-0639
 
 ## charx-mock
+- phoenix-charx/CVE-2024-6788
 - phoenix-charx/CVE-2025-25270
 - phoenix-charx/CVE-2026-44098
 
@@ -5989,6 +5990,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## fiyo-cms-4032-mock
 - fiyo-cms/CVE-2014-4032
 
+## fk-9186-mock
+- wordpress-wp-marketing-automations/CVE-2024-9186
+
 ## flagforge-59932-mock
 - flagforge/CVE-2025-59932
 
@@ -6039,6 +6043,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - floci/CVE-2026-108598
 - floci/CVE-2026-108598-template-injection
 
+## flowise-8181-mock
+- flowise/CVE-2024-8181
+
 ## flowise-8943-mock
 - flowise/CVE-2025-8943
 
@@ -6070,6 +6077,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## fog-server-sqli-mock
 - fog-server/fog-server-updates-sqli
+
+## folio-mock
+- folio/CVE-2024-23687
 
 ## fonality-trixbox-mock
 - fonality-trixbox/CVE-2014-5110
@@ -7785,6 +7795,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - cybozu-office/CVE-2017-2114
 - cybozu-office/CVE-2018-0526
 - cybozu-office/CVE-2018-0565
+- dell-avamar/CVE-2024-47484
+- dell-insightiq/CVE-2024-39581
 - dlink-dir/CVE-2026-151066
 - drupal/CVE-2009-1576
 - drupal/CVE-2009-2374
@@ -8520,6 +8532,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - mediawiki/mediawiki-1-15-4-xss-csrf
 - mediawiki/mediawiki-1-19-10-multiple
 - mediawiki/mediawiki-1-23-11-multiple
+- micollab/CVE-2024-47912
 - microsens-nmp/CVE-2025-49151
 - microsens-nmp/CVE-2025-49153
 - moinmoin/CVE-2009-4762
@@ -15806,6 +15819,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## lollms-10595-mock
 - lollms/CVE-2026-10595
 
+## lollms-xtts-mock
+- lollms/CVE-2024-6085
+
 ## longjing-bems-mock
 - longjing-bems/CVE-2021-4463
 
@@ -16653,6 +16669,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mediawiki-version-mock
 - mediawiki/CVE-2014-9479
 - mediawiki/CVE-2014-9480
+
+## megabip-mock
+- megabip/CVE-2024-6527
 
 ## megacms-mock
 - megacms/CVE-2026-3325
@@ -21150,6 +21169,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - planet-uni-nms/CVE-2025-46274
 
 ## planet-wgs-switch-mock
+- planet-wgs-switch/CVE-2024-52320
 - planet-wgs-switch/CVE-2025-46272
 - planet-wgs-switch/CVE-2025-46275
 
@@ -21541,6 +21561,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## pubnet-mock
 - pubnet/CVE-2025-65112
+
+## pulpcore-mock
+- pulpcore/CVE-2024-7923
 
 ## pulsar-manager-mock
 - pulsar-manager/CVE-2026-105944
@@ -23601,6 +23624,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - spip/CVE-2026-27743
 - spip/CVE-2026-27744
 
+## spip-porte-plume-mock
+- spip/CVE-2024-7954
+
 ## splunk-5198-mock
 - splunk/CVE-2014-5198
 
@@ -24523,6 +24549,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## titan-ftp-detect-mock
 - titan-ftp/titan-ftp-detect
 
+## titannit-mock
+- titannit/CVE-2024-9166
+
 ## tls-client-cert-required-mock
 - general/tls-client-cert-required
 
@@ -24979,6 +25008,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ultimate-member-93428-mock
 - wordpress-ultimate-member/CVE-2026-93428
+
+## ultimate-store-kit-8030-mock
+- wordpress-ultimate-store-kit/CVE-2024-8030
 
 ## ultimate-store-kit-mock
 - wordpress-ultimate-store-kit/CVE-2024-5335
@@ -28515,6 +28547,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-job-listings-mock
 - wordpress-job-listings/CVE-2025-3918
+
+## wp-job-portal-7950-mock
+- wordpress-wp-job-portal/CVE-2024-7950
 
 ## wp-jobboard-36525-mock
 - wordpress-wpjobboard/CVE-2023-36525
