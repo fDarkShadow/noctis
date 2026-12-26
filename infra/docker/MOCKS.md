@@ -714,6 +714,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## apache-archiva-mock
 - apache-archiva/CVE-2011-1026
 - apache-archiva/CVE-2011-1077
+- apache-archiva/CVE-2024-27139
 
 ## apache-cve-2021-41773
 - apache-httpd/CVE-2021-41773
@@ -2735,6 +2736,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## chronoframe-mock
 - chronoframe/CVE-2026-111650
+
+## chuanhuchatgpt-mock
+- chuanhuchatgpt/CVE-2024-2217
 
 ## churchcrm-39339-mock
 - churchcrm/CVE-2026-39339
@@ -13826,6 +13830,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - idoit/idoit-lang-lfi
 
 ## idurar-mock
+- apache-archiva/CVE-2024-27139
+- idurar/CVE-2024-25164
 - idurar/CVE-2026-72600
 
 ## ifm-filemanager-mock
