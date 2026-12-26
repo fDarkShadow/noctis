@@ -3216,6 +3216,7 @@ group "default" {
     "multi-store-locator-26974-mock",
     "multicms-lng-lfi-mock",
     "multilingual-ecommerce-lfi-mock",
+    "multimanager-wp-mock",
     "multiple-dvr-10676-mock",
     "multiple-dvr-cross-mock",
     "multiple-dvr-mock",
@@ -35311,6 +35312,15 @@ target "multilingual-ecommerce-lfi-mock" {
   context    = "../docker/multilingual-ecommerce-lfi-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/multilingual-ecommerce-lfi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "multimanager-wp-mock" {
+  name       = "multimanager-wp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/multimanager-wp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/multimanager-wp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
