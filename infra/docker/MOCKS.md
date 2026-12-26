@@ -1948,6 +1948,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## belkin-n150-webproc-mock
 - belkin-n150/belkin-n150-webproc-xss
 
+## berqwp-lottery-feedcomments-mock
+- wordpress-digital-lottery/CVE-2024-49242
+- wordpress-feed-comments-number/CVE-2024-49216
+- wordpress-instawp-connect/CVE-2024-37228
+- wordpress-searchpro/CVE-2024-43160
+- wordpress-wbw-product-table-pro/CVE-2024-43918
+
 ## berta-cms-mock
 - berta-cms/CVE-2015-2780
 

@@ -480,6 +480,7 @@ group "default" {
     "belkin-n150-webproc-mock",
     "bentoml-27520-mock",
     "bentoml-mock",
+    "berqwp-lottery-feedcomments-mock",
     "berta-cms-mock",
     "bestshoppro-nowosci-str-xss-mock",
     "betsy-ress-page-lfi-mock",
@@ -11074,6 +11075,15 @@ target "bentoml-mock" {
   context    = "../docker/bentoml-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/bentoml-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "berqwp-lottery-feedcomments-mock" {
+  name       = "berqwp-lottery-feedcomments-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/berqwp-lottery-feedcomments-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/berqwp-lottery-feedcomments-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
