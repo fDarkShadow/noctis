@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Royal Elementor Addons upload handler (CVE-2024-1567) mock. Stores nothing.
 ROYAL_MODE: vuln | patched | subpage (vulnerable, nonce only on a linked page) |
-fixed_tag (fixed handler, readme still announcing 1.3.94) | nononce (no nonce anywhere,
+installdir (vulnerable, WordPress under /site, translated
+messages) | fixed_tag (fixed handler, readme still announcing 1.3.94) | nononce (no nonce anywhere,
 vulnerable readme) | nononce_fixed (no nonce, fixed readme) | other (unrelated site)."""
 import os
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -31,6 +32,8 @@ class Handler(BaseHTTPRequestHandler):
         path = self.path.split("?", 1)[0]
         if MODE == "other":
             return self._send(200, "<html><body>Welcome</body></html>")
+        if MODE == "installdir" and path == "/":
+            return self._send(200, "<html><body>%s</body></html>" % CONFIG.replace("x\\/wp-admin", "x\\/site\\/wp-admin"))
         if path == "/":
             if MODE == "subpage":
                 return self._send(200, '<html><body><a href="/contact/">contact</a></body></html>')
@@ -48,13 +51,14 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         length = int(self.headers.get("Content-Length") or 0)
         body = self.rfile.read(length).decode("latin-1")
-        if MODE == "other" or self.path != "/wp-admin/admin-ajax.php" or "wpr_addons_upload_file" not in body:
+        if MODE == "other" or self.path != ("/site" if MODE == "installdir" else "") + "/wp-admin/admin-ajax.php" or "wpr_addons_upload_file" not in body:
             return self._send(404, "Not found")
         if "b90b69bad2" not in body or "validate" not in body or ".zip" not in body:
             return self._send(200, '{"success":false,"data":{"message":"Security check failed."}}',
                               "application/json")
         fixed = MODE in ("patched", "fixed_tag")
-        self._send(200, REJECTED if fixed else PASSED, "application/json")
+        passed = PASSED.replace("File validation passed", "Fichier valide") if MODE == "installdir" else PASSED
+        self._send(200, REJECTED if fixed else passed, "application/json")
 
 
 if __name__ == "__main__":
