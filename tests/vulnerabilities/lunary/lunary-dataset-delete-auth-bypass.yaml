@@ -6,7 +6,8 @@
 # Commit 14078c1d (2024-04-13, release 1.2.8) added checkAccess("datasets", "delete"),
 # which an anonymous request cannot pass.
 #
-# The probe deletes a random UUID, which matches no dataset.
+# The probe deletes a random UUID, which matches no dataset. Vulnerable builds answer the
+# plain-text "OK" (their default-body middleware never ran until 6d2bcb4, 2024-04-15).
 # Gate: the public SAML metadata route, which only Lunary serves.
 uid: 0d9b7c14-5f3e-4e6a-8b21-9a4f6c3d2e58
 name: "Lunary dataset deletion without authentication (CVE-2024-3761, CVE-2024-5129, CVE-2024-5130)"
@@ -14,7 +15,7 @@ description: |
   Checks a Lunary server for dataset deletion without login. The server is first identified
   by its public SAML service provider metadata. A deletion of a randomly chosen,
   non-existent dataset identifier is then sent without credentials: a vulnerable server
-  answers 200 with an empty JSON object, a fixed server refuses the request. No dataset is
+  answers 200 "OK", a fixed server refuses the request. No dataset is
   deleted, because the identifier matches none.
 cves: [CVE-2024-3761, CVE-2024-5129, CVE-2024-5130]
 cvss: 8.2
@@ -56,7 +57,7 @@ steps:
   - id: accepted
     action: match
     source: removal.body
-    pattern: "^\\{\\}$"
+    pattern: "^OK$"
     condition: "removal.status == 200"
     on_match:
       finding:

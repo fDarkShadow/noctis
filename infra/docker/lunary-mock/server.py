@@ -3,6 +3,7 @@
 
 Replies follow lunary-ai/lunary's backend. LUNARY_MODE:
   vuln     anonymous SAML update and dataset deletion accepted
+  vuln_early  same, on a build that reads `url` in the SAML request and answers "Created"
   patched  both refused (403 on the SAML route, 500 on the deletion, as the fixes do)
   catchall not Lunary: answers 200/201 with accepting bodies everywhere
 """
@@ -35,7 +36,7 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
     def _handle(self):
-        self.rfile.read(int(self.headers.get("Content-Length") or 0))
+        request = self.rfile.read(int(self.headers.get("Content-Length") or 0))
         if MODE == "catchall":
             body = '{"success":true}' if self.command == "POST" else "{}"
             return self._send(201 if self.command == "POST" else 200, body)
@@ -45,10 +46,14 @@ class Handler(BaseHTTPRequestHandler):
         if saml and saml.group(1) == "download-idp-xml" and self.command == "POST":
             if MODE == "vuln":
                 return self._send(201, '{"success":true}')
+            if MODE == "vuln_early":
+                if b'"url"' not in request:
+                    return self._send(500, '{"message":"Failed to parse URL from undefined"}')
+                return self._send(201, "Created", "text/plain")
             return self._send(403, '{"message":"Forbidden: Insufficient permissions"}')
         if re.fullmatch(r"/v1/datasets/[^/]+", self.path) and self.command == "DELETE":
-            if MODE == "vuln":
-                return self._send(200, "{}")
+            if MODE in ("vuln", "vuln_early"):
+                return self._send(200, "OK", "text/plain")
             return self._send(500, '{"message":"Cannot read properties of undefined (reading \'role\')"}')
         self._send(401, '{"message":"Invalid access token"}')
 
