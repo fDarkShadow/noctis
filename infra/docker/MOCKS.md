@@ -3939,6 +3939,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-jupiterx-core/CVE-2024-7772
 - wpcom-member/CVE-2024-7493
 
+## cve2024-lot4089-mock
+- clickhouse/CVE-2024-6873
+- freebsd/CVE-2024-7589
+- wordpress-bit-file-manager/CVE-2024-7627
+- wordpress-jupiterx-core/CVE-2024-7781
+- wordpress-login-with-phone-number/CVE-2024-6125
+
 ## cve2025-lot2033-mock
 - wordpress-academist/CVE-2025-1671
 - wordpress-alloggio/CVE-2025-1638
@@ -12563,6 +12570,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-product-shortlist/CVE-2026-16950
 - wordpress-productive-commerce/CVE-2025-47657
 - wordpress-profile-builder/CVE-2014-8492
+- wordpress-profile-builder/CVE-2024-0324
 - wordpress-profile-builder/CVE-2026-15826
 - wordpress-promo-theme/CVE-2026-22325
 - wordpress-psw-login-registration/CVE-2025-4607
@@ -29262,6 +29270,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-time-capsule/CVE-2020-37255
 - wordpress-wp-time-capsule/CVE-2020-37255-login
 - wordpress-wp-time-capsule/CVE-2026-107236
+
+## wp-time-clock-mock
+- wordpress-time-clock/CVE-2024-9593
 
 ## wp-titan-6444-mock
 - wordpress/CVE-2014-6444
