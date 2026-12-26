@@ -34,8 +34,8 @@ class Handler(BaseHTTPRequestHandler):
             self._send(200, cookie)
             return
         if path == "/wp-content/plugins/last-viewed-posts/readme.txt" and MODE in VERSIONS:
-            self._send(200, "=== Last Viewed Posts by WPBeginner ===\nStable tag: %s\n" % VERSIONS[MODE],
-                       "text/plain")
+            title = "Last Viewed Posts" if MODE == "old" else "Last Viewed Posts by WPBeginner"
+            self._send(200, "=== %s ===\nStable tag: %s\n" % (title, VERSIONS[MODE]), "text/plain")
         elif path == "/":
             title = re.search(r'O:8:"stdClass":2:\{s:2:"ID";i:\d+;s:10:"post_title";s:\d+:"([a-z0-9]+)";\}', cookie)
             settings = '{"save_url":false,"legacy":false}'
