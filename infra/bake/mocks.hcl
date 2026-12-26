@@ -2834,6 +2834,7 @@ group "default" {
     "lot364-mock",
     "lot365-mock",
     "lot379-2026-mock",
+    "lot4036-wp-mock",
     "lot477-mock",
     "lot494-mock",
     "lot514-mock",
@@ -4059,6 +4060,7 @@ group "default" {
     "pie-register-34077-mock",
     "pie-register-7377-mock",
     "pihole-dns-detect-mock",
+    "pimax-rpc-mock",
     "pimpmylog-mock",
     "pineapp-4067-mock",
     "pineapp-ldapsyncnow-mock",
@@ -31945,6 +31947,15 @@ target "lot379-2026-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "lot4036-wp-mock" {
+  name       = "lot4036-wp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lot4036-wp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lot4036-wp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "lot477-mock" {
   name       = "lot477-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -42908,6 +42919,15 @@ target "pihole-dns-detect-mock" {
   context    = "../docker/pihole-dns-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/pihole-dns-detect-mock:${variant}"]
+}
+
+target "pimax-rpc-mock" {
+  name       = "pimax-rpc-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pimax-rpc-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pimax-rpc-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "pimpmylog-mock" {
