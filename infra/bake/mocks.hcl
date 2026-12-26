@@ -5891,6 +5891,7 @@ group "default" {
     "wordpress-lot76-mock",
     "wordpress-lot85-mock",
     "wordpress-mailgun-mock",
+    "wordpress-masterstudy-lms-mock",
     "wordpress-material-dashboard-6079-mock",
     "wordpress-midtrans-mock",
     "wordpress-mobilechief-captcha-xss-mock",
@@ -59270,6 +59271,15 @@ target "wordpress-mailgun-mock" {
   context    = "../docker/wordpress-mailgun-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-mailgun-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-masterstudy-lms-mock" {
+  name       = "wordpress-masterstudy-lms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-masterstudy-lms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-masterstudy-lms-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
