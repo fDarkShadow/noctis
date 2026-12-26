@@ -1995,6 +1995,7 @@ group "default" {
     "hcl-domino-detect-mock",
     "headlessx-redis-mock",
     "healthd-detect-mock",
+    "heateor-loginizer-swift-mock",
     "helmholz-rex100-mock",
     "helpcenterlive-mock",
     "helpdesk-knowledgebase-xss-mock",
@@ -2884,6 +2885,7 @@ group "default" {
     "lot365-mock",
     "lot379-2026-mock",
     "lot4036-wp-mock",
+    "lot4092-wp-mock",
     "lot477-mock",
     "lot494-mock",
     "lot514-mock",
@@ -6372,6 +6374,7 @@ group "default" {
     "wp-lot631-mock",
     "wp-lot711-2026-mock",
     "wp-mailpoet-4725-mock",
+    "wp-mailster-mock",
     "wp-mailz-mock",
     "wp-media-folder-addon-11974-mock",
     "wp-medialib-categories-mock",
@@ -24573,6 +24576,15 @@ target "healthd-detect-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "heateor-loginizer-swift-mock" {
+  name       = "heateor-loginizer-swift-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/heateor-loginizer-swift-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/heateor-loginizer-swift-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "helmholz-rex100-mock" {
   name       = "helmholz-rex100-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -32515,6 +32527,15 @@ target "lot4036-wp-mock" {
   context    = "../docker/lot4036-wp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/lot4036-wp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "lot4092-wp-mock" {
+  name       = "lot4092-wp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lot4092-wp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lot4092-wp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -63745,6 +63766,15 @@ target "wp-mailpoet-4725-mock" {
   context    = "../docker/wp-mailpoet-4725-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-mailpoet-4725-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-mailster-mock" {
+  name       = "wp-mailster-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-mailster-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-mailster-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

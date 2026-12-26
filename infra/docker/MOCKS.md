@@ -7108,6 +7108,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## healthd-detect-mock
 - healthd/healthd-detect
 
+## heateor-loginizer-swift-mock
+- wordpress-heateor-social-login/CVE-2024-10020
+- wordpress-loginizer/CVE-2024-10097
+- wordpress-miniorange-oauth-client/CVE-2024-10111
+- wordpress-swift-performance-lite/CVE-2024-10516
+
 ## helmholz-rex100-mock
 - helmholz-rex100/CVE-2024-45274
 - helmholz-rex100/CVE-2024-45275
@@ -12368,6 +12374,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-maintenance/CVE-2021-24533
 - wordpress-mainwp-child/CVE-2021-24877
 - wordpress-mainwp-child/CVE-2023-3132
+- wordpress-mainwp-child/CVE-2026-27366
 - wordpress-mane-theme/CVE-2026-66670
 - wordpress-mappress-google-maps-for-wordpress/CVE-2020-12077
 - wordpress-mappress-google-maps-for-wordpress/CVE-2020-12675
@@ -16064,6 +16071,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## lot4036-wp-mock
 - wordpress-edwiser-bridge/CVE-2024-4186
 - wordpress-tutor-lms/CVE-2024-4223
+
+## lot4092-wp-mock
+- wordpress-droip/CVE-2024-43955
+- wordpress-ti-woocommerce-wishlist/CVE-2024-10567
+- wordpress-ti-woocommerce-wishlist/CVE-2024-10567-active
+- wordpress-tutor-lms/CVE-2024-10400
+- wordpress-tutor-pro/CVE-2024-4222
 
 ## lot477-mock
 - aisoc/CVE-2026-103055
@@ -29117,6 +29131,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-mailpoet-4725-mock
 - wordpress/CVE-2014-4725
+
+## wp-mailster-mock
+- wordpress-wp-mailster/CVE-2024-53804
 
 ## wp-mailz-mock
 - wordpress/wordpress-mailz-wpabspath-lfi
