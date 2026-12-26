@@ -717,6 +717,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## apache-archiva-mock
 - apache-archiva/CVE-2011-1026
 - apache-archiva/CVE-2011-1077
+- apache-archiva/CVE-2024-27139
 
 ## apache-cve-2021-41773
 - apache-httpd/CVE-2021-41773
@@ -2737,6 +2738,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## chronoframe-mock
 - chronoframe/CVE-2026-111650
+
+## chuanhuchatgpt-mock
+- chuanhuchatgpt/CVE-2024-2217
 
 ## churchcrm-39339-mock
 - churchcrm/CVE-2026-39339
@@ -5370,6 +5374,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - electro-industries/electro-industries-gaugetech-detect
 
 ## electrolink-mock
+- electrolink/CVE-2024-1491
 - electrolink/CVE-2025-28228
 
 ## elemata-cms-sqli-mock
@@ -7486,6 +7491,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-lbg-cleverbakery/CVE-2025-31070
 - wordpress-woo-product-feed-marketing-channels/CVE-2025-31377
 
+## html5vp-mock
+- wordpress-html5-video-player/CVE-2024-1061
+
 ## http-client-cert-required-mock
 - general/http-client-certificate-required
 
@@ -7506,6 +7514,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - adforest/CVE-2024-12857
 - aeromail/aeromail-2-80-xss-csrf-html-injection
 - allegra/CVE-2025-6216
+- anpviz/CVE-2024-35341
 - atlassian-bamboo/CVE-2015-6576
 - atlassian-bamboo/CVE-2017-14589
 - atlassian-bamboo/CVE-2017-14590
@@ -7862,7 +7871,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - dwt-listing/CVE-2024-12827
 - ekuiper/CVE-2025-54379
 - elca-star-transmitter/CVE-2025-63209
+- esri-portal-arcgis/CVE-2024-38040
 - esri-portal-arcgis/CVE-2025-4967
+- flowise/CVE-2024-36421
 - flowise/CVE-2025-71324
 - flowise/CVE-2025-71327
 - flowise/CVE-2025-71333
@@ -13829,6 +13840,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - idoit/idoit-lang-lfi
 
 ## idurar-mock
+- apache-archiva/CVE-2024-27139
+- idurar/CVE-2024-25164
 - idurar/CVE-2026-72600
 
 ## ifm-filemanager-mock
@@ -14256,6 +14269,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## itop-exec-mock
 - itop/CVE-2026-34741
+
+## ivanti-avalanche-4105-mock
+- ivanti-avalanche/CVE-2024-38653
+- ivanti-avalanche/CVE-2024-47008
+- ivanti-avalanche/CVE-2024-47009
 
 ## ivanti-csa-44529-mock
 - ivanti-csa/CVE-2021-44529
@@ -16391,6 +16409,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## maian-gallery-mock
 - maian-gallery/maian-gallery-search-type-sqli
 
+## mailcow-41959-mock
+- mailcow/CVE-2024-41959
+
 ## mailenable-0389-mock
 - mailenable/CVE-2012-0389
 
@@ -16884,6 +16905,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## mgb-guestbook-mock
 - mgb-guestbook/CVE-2018-25411
+
+## micollab-47189-mock
+- micollab/CVE-2024-47189
 
 ## micollab-47223-mock
 - micollab/CVE-2024-47223
@@ -20264,6 +20288,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ovidentia-mult-vuln-mock
 - ovidentia/ovidentia-gantt-xss
 
+## ovirt-engine-0822-mock
+- ovirt-engine/CVE-2024-0822
+
 ## owa-1456-mock
 - open-web-analytics/CVE-2014-1456
 
@@ -20411,6 +20438,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## panos-ztp-mock
 - panos/CVE-2024-0012
+
+## pantera-crm-mock
+- pantera-crm/CVE-2024-40530
 
 ## papercut-27350-mock
 - papercut/CVE-2023-27350
@@ -25185,6 +25215,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## unitrends-bpserverd-mock
 - unitrends/CVE-2017-12477
 
+## unitronics-pcom-mock
+- unitronics-vision/CVE-2024-1480
+
 ## university-bbs-mock
 - university-bbs/CVE-2025-63807
 
@@ -26519,6 +26552,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-affiliates-manager/CVE-2026-73355
 - wordpress-google-maps-easy/CVE-2026-73367
 - wordpress-jet-appointments/CVE-2026-73365
+- wordpress-wp-compress/CVE-2024-1934
 - wordpress-wp-compress/CVE-2026-73343
 - wordpress-youzify/CVE-2026-73397
 
@@ -30182,6 +30216,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - zitadel/CVE-2026-109373
 - zitadel/CVE-2026-155593
 - zitadel/CVE-2026-32130
+
+## zkbio-cvsecurity-mock
+- zkteco-zkbio-cvsecurity/CVE-2024-35431
 
 ## zkbiosecurity-tomcat-manager-mock
 - zkteco-zkbiosecurity/zkbiosecurity-tomcat-manager-default-credentials

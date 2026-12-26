@@ -29,7 +29,12 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         sp = urlsplit(self.path)
-        if sp.path in ("/", "/index.action"):
+        # CVE-2024-27139: public runtime information service of the web interface (1.4-M3 and later).
+        if sp.path == "/restServices/archivaUiServices/runtimeInfoService/archivaRuntimeInfo/en" \
+                and ARCHIVA_VERSION.startswith(("1.4", "2.")):
+            self._send(200, '{"devMode":false,"version":"%s","copyrightRange":"2005 - 2024",'
+                            '"cookieInformation":{"path":"/"}}' % ARCHIVA_VERSION, "application/json")
+        elif sp.path in ("/", "/index.action"):
             self._send(200, HOME)
         elif sp.path == "/admin/addLegacyArtifactPath!commit.action":
             q = parse_qs(sp.query)
