@@ -25474,6 +25474,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - valarsoft-webmatic/CVE-2009-4379
 - valarsoft-webmatic/CVE-2009-4380
 
+## valvepress-automatic-mock
+- wordpress-wp-automatic/CVE-2024-27956
+
 ## vanderbilt-chklogin-mock
 - vanderbilt/vanderbilt-camera-chklogin-file-disclosure
 
@@ -28623,9 +28626,6 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-aspose-importer-exporter/CVE-2015-20124
 - wordpress-aspose-pdf-exporter/CVE-2015-20125
 
-## wp-automatic-mock
-- wordpress-wp-automatic/CVE-2024-27956
-
 ## wp-background-animation-blocks-lfi-mock
 - wordpress-background-animation-blocks/CVE-2025-23948
 
@@ -29327,6 +29327,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-ar-for-wordpress/CVE-2024-50496
 - wordpress-helloprint/CVE-2024-50525
 - wordpress-wp-query-console/CVE-2024-50498
+
+## wp-lot4142-mock
+- wordpress-acnoo-flutter-api/CVE-2024-50486
+- wordpress-exam-matrix/CVE-2024-50485
+- wordpress-maanstore-api/CVE-2024-50487
+- wordpress-meetup/CVE-2024-50483
+- wordpress-swoop-password-free-authentication/CVE-2024-50478
 
 ## wp-lot416-mock
 - wordpress-headless-sso/CVE-2026-28149
