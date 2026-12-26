@@ -431,7 +431,7 @@ resp.local_port    int             ← source port used (the requested one when 
 `source_port: <u16>` on the step binds the local socket to that port first, for services that only
 answer a client on a fixed port (DHCP replies to 68, RIP to 520). Ports < 1024 need root or
 CAP_NET_BIND_SERVICE; when the port cannot be bound the probe falls back to an ephemeral port, so
-gate on `resp.local_port == 68` if the feed needs to know. Two probes using the same `source_port` at once (several matched ports) race for it: the loser falls back (warned in the log). The value is a literal number, not a template; replies from the target IP on any port are accepted.
+gate on `resp.local_port == 68` if the feed needs to know. Probes of one noctis process using the same `source_port` take turns (up to 60 s of waiting); a port held by another program makes the probe fall back. The value is a literal number, not a template; replies from the target IP on any port are accepted.
 
 ### `snmp_get` — result fields (SNMP v2c)
 ```
