@@ -6425,6 +6425,7 @@ group "default" {
     "wp-theme-tuner-mock",
     "wp-themes-lot2342-mock",
     "wp-time-capsule-mock",
+    "wp-time-clock-mock",
     "wp-titan-6444-mock",
     "wp-tlp-team-mock",
     "wp-tours-analyser-2026-mock",
@@ -64194,6 +64195,15 @@ target "wp-time-capsule-mock" {
   context    = "../docker/wp-time-capsule-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-time-capsule-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-time-clock-mock" {
+  name       = "wp-time-clock-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-time-clock-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-time-clock-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
