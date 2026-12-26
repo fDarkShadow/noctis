@@ -4646,6 +4646,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dlink-dsr-mock
 - dlink-dsr/CVE-2013-5945
 
+## dlink-dview8-mock
+- dlink-dview8/CVE-2024-5296
+
 ## dlink-dwr-detection-mock
 - dlink-dwr/dlink-dwr-detection
 
@@ -5875,6 +5878,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## filebrowser-mock
 - filebrowser/CVE-2026-54088
 - filebrowser/CVE-2026-54091
+
+## filecatalyst-workflow-mock
+- fortra-filecatalyst-workflow/CVE-2024-5276
 
 ## filecodebox-mock
 - filecodebox/CVE-2026-64619
@@ -24879,6 +24885,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-ultimate-member/CVE-2026-93428
 
 ## ultimate-store-kit-mock
+- wordpress-ultimate-store-kit/CVE-2024-5335
 - wordpress-ultimate-store-kit/CVE-2025-39588
 
 ## ultra-protect-mock
