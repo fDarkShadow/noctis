@@ -115,6 +115,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## acf-export-include-mock
 - wordpress-advanced-custom-fields/CVE-2012-10025
 
+## achecker-34523-mock
+- achecker/CVE-2024-34523
+
 ## achecker-4501-mock
 - achecker/achecker-sqli-xss
 
@@ -4061,6 +4064,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## cyberpower-powerpanel-32736-mock
 - cyberpower-powerpanel/CVE-2024-32736
+
+## cyberpower-powerpanel-uid-sqli-mock
+- cyberpower-powerpanel/CVE-2024-32737
+- cyberpower-powerpanel/CVE-2024-32738
+- cyberpower-powerpanel/CVE-2024-32739
 
 ## cyberstrong-eshop-mock
 - cyberstrong-eshop/CVE-2003-0509
@@ -30212,6 +30220,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## zimaos-mock
 - zimaos/CVE-2026-28798
+
+## zimbra-33535-mock
+- zimbra/CVE-2024-33535
 
 ## zimbra-7091-mock
 - zimbra/CVE-2013-7091
