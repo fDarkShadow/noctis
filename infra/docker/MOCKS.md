@@ -3758,6 +3758,17 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - cyberpower-powerpanel/CVE-2024-32735
 - wordpress-salon-booking/CVE-2024-3229
 
+## cve-2024-lot4131-mock
+- wordpress-ai-image/CVE-2024-52377
+- wordpress-boat-rental-system/CVE-2024-52376
+- wordpress-boat-rental-system/CVE-2024-52376-upload
+- wordpress-datasets-manager/CVE-2024-52375
+- wordpress-datasets-manager/CVE-2024-52375-upload
+- wordpress-do-that-task/CVE-2024-52374
+- wordpress-do-that-task/CVE-2024-52374-upload
+- wordpress-kineticpay/CVE-2024-52379
+- wordpress-kineticpay/CVE-2024-52379-upload
+
 ## cve-2025-lot2001-mock
 - samba/CVE-2025-10230
 - whodb/CVE-2025-24786
