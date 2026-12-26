@@ -29224,6 +29224,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-uix-shortcodes/CVE-2024-9772-comment
 - wp-popup-builder/CVE-2024-9061
 
+## wp-lot4128-mock
+- wordpress-allpost-contactform/CVE-2024-50523
+- wordpress-ar-for-woocommerce/CVE-2024-50510
+- wordpress-ar-for-wordpress/CVE-2024-50496
+- wordpress-helloprint/CVE-2024-50525
+- wordpress-wp-query-console/CVE-2024-50498
+
 ## wp-lot416-mock
 - wordpress-headless-sso/CVE-2026-28149
 - wordpress-miniorange-oauth-client/CVE-2026-28008
