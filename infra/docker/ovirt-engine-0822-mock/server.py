@@ -20,9 +20,24 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
+    def _redirect(self, location, cookies=()):
+        self.send_response(302)
+        for cookie in cookies:
+            self.send_header("Set-Cookie", cookie)
+        self.send_header("Location", location)
+        self.send_header("Content-Length", "0")
+        self.end_headers()
+
     def do_GET(self):
+        if self.path == "/ovirt-engine/oauth2-callback?error=not_authenticated":
+            self._redirect("https://engine.invalid/ovirt-engine/",
+                           ("locale=en_US; Path=/", "JSESSIONID=mocksession.1; Path=/ovirt-engine; HttpOnly"))
+            return
         if self.path != "/ovirt-engine/":
             self._send(404, "Not Found")
+            return
+        if "JSESSIONID=mocksession.1" not in self.headers.get("Cookie", ""):
+            self._redirect("https://engine.invalid/ovirt-engine/sso/oauth/authorize")
             return
         version = "4.5.5-1.el8" if MODE == "vuln" else "4.5.6-1.el8"
         title = "oVirt Open Virtualization Manager"
