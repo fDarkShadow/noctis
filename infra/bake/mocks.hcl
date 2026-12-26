@@ -1072,6 +1072,7 @@ group "default" {
     "cyberaudit-web-mock",
     "cyberpanel-51568-mock",
     "cyberpanel-mock",
+    "cyberpower-powerpanel-32736-mock",
     "cyberstrong-eshop-mock",
     "cyclades-detect-mock",
     "cyclonedds-mock",
@@ -2343,6 +2344,7 @@ group "default" {
     "ispy-detect-mock",
     "issabel-mock",
     "istrobe-help-mock",
+    "italtel-embrace-mock",
     "itop-exec-mock",
     "ivanti-csa-44529-mock",
     "ivanti-csa-mock",
@@ -3414,6 +3416,7 @@ group "default" {
     "netgear-n300-bypass-mock",
     "netgear-prosafe-detect-mock",
     "netgear-prosafe-mock",
+    "netgear-r6850-mock",
     "netgear-readynas-mock",
     "netgear-routers-12847-mock",
     "netgear-routers-5649-mock",
@@ -16312,6 +16315,15 @@ target "cyberpanel-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "cyberpower-powerpanel-32736-mock" {
+  name       = "cyberpower-powerpanel-32736-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cyberpower-powerpanel-32736-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cyberpower-powerpanel-32736-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "cyberstrong-eshop-mock" {
   name       = "cyberstrong-eshop-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -27679,6 +27691,15 @@ target "istrobe-help-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "italtel-embrace-mock" {
+  name       = "italtel-embrace-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/italtel-embrace-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/italtel-embrace-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "itop-exec-mock" {
   name       = "itop-exec-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -37253,6 +37274,15 @@ target "netgear-prosafe-mock" {
   context    = "../docker/netgear-prosafe-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/netgear-prosafe-mock:${variant}"]
+}
+
+target "netgear-r6850-mock" {
+  name       = "netgear-r6850-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/netgear-r6850-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/netgear-r6850-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "netgear-readynas-mock" {
