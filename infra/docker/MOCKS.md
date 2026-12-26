@@ -995,6 +995,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - aruba-aos-s/CVE-2026-76743
 - arubaos-cx/CVE-2026-73749
 - arubaos-cx/CVE-2026-73778
+- arubaos/CVE-2024-42393
+- arubaos/CVE-2024-42394
+- arubaos/CVE-2024-42395
+- arubaos/CVE-2024-42505
+- arubaos/CVE-2024-42506
 - arubaos/CVE-2026-79844
 - arubaos/CVE-2026-79846
 - arubaos/CVE-2026-79848
