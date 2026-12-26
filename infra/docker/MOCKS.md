@@ -9513,6 +9513,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - joomla-dropfiles/CVE-2026-146806
 - joomla-dropfiles/CVE-2026-146807
 - joomla-easy-file-uploader/CVE-2026-107904
+- joomla-easy-folder-listing-pro/CVE-2024-11145
 - joomla-edocman/CVE-2026-133348
 - joomla-edocman/CVE-2026-136336
 - joomla-edocman/CVE-2026-136337
@@ -12683,6 +12684,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-woocommerce-pdf-invoices-packing-slips/CVE-2022-2092
 - wordpress-woocommerce-pdf-invoices-packing-slips/CVE-2022-2537
 - wordpress-woocommerce-pdf-invoices-packing-slips/CVE-2022-47148
+- wordpress-woocommerce-point-of-sale/CVE-2024-11281
 - wordpress-woocommerce-pos/CVE-2026-52711
 - wordpress-woocommerce-products-filter/CVE-2021-25085
 - wordpress-woocommerce-products-filter/CVE-2022-4489
