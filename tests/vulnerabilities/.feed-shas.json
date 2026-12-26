@@ -15220,7 +15220,7 @@
   "wordpress-wp-duplicate-page/CVE-2022-2093.yaml": "5dbcefec8ff92e5a73906a3879d1444a78616c2b1b6c195aa3bd178f7a2bed4e",
   "wordpress-wp-duplicate/CVE-2026-123751.yaml": "0404ee6506b3277fcb11110cf6f821cc63bc91fc1aca612bde94e348822f75c2",
   "wordpress-wp-duplicate/CVE-2026-14491.yaml": "5b2ceb3f11ee952fbf6391607784fcaaf2e0403397d20a3f6a3d0c16708eafe4",
-  "wordpress-wp-e-commerce/CVE-2024-1514.yaml": "40d6bc8b0ea632eb8187970cd69660df1d65c544d9389ab7b7669abf9a9b289c",
+  "wordpress-wp-e-commerce/CVE-2024-1514.yaml": "d57c17f1d2cbd170f61de146e75824decb3e358f2a82d5771022ca24435accbd",
   "wordpress-wp-e-commerce/wp-e-commerce-cart-messages-xss.yaml": "b3650d76e61d3678b1c63ec912bce1b9d4ab20a5d35fcaaae763b7ce98ab59e6",
   "wordpress-wp-easy-contact/CVE-2025-53572.yaml": "9be0eae16529fdb7da9d94f511f9f0a04c87803d1b7de9b1e327ef4b721eb3ba",
   "wordpress-wp-easy-pay/CVE-2026-39734.yaml": "5cd0652cf39c5cd723397f9f434fca44f33dfacc081e9487f78243bc3c29226f",
