@@ -1155,6 +1155,7 @@ group "default" {
     "dell-sonic-snmp-mock",
     "dell-storage-manager-mock",
     "dell-unity-mock",
+    "delmia-apriso-mock",
     "delta-dvp12se-mock",
     "delta-ups-daemon-exposed-mock",
     "deluxebb-mock",
@@ -1418,6 +1419,7 @@ group "default" {
     "eaton-nsm-54161-mock",
     "ecava-integraxor-mock",
     "eccube-154041-mock",
+    "echarge-salia-mock",
     "echelon-ilon-detect-mock",
     "echelon-smartserver-detect-mock",
     "echo-service-tcp-mock",
@@ -2588,6 +2590,7 @@ group "default" {
     "junos-web-login-mock",
     "jupyter-eg-mock",
     "jupyter-mock",
+    "jupyter-server-proxy-mock",
     "justaddcommerce-rtm-log-mock",
     "justvisual-mock",
     "jv2-folder-gallery-mock",
@@ -6091,6 +6094,7 @@ group "default" {
     "wordpress-vidshop-products-mock",
     "wordpress-wcpa-pro-mock",
     "wordpress-whois-5194-mock",
+    "wordpress-woo-events-mock",
     "wordpress-woo-social-login-mock",
     "wordpress-work-the-flow-mock",
     "wordpress-wp-autokeyword-mock",
@@ -16997,6 +17001,15 @@ target "dell-unity-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "delmia-apriso-mock" {
+  name       = "delmia-apriso-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/delmia-apriso-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/delmia-apriso-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "delta-dvp12se-mock" {
   name       = "delta-dvp12se-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -19345,6 +19358,15 @@ target "eccube-154041-mock" {
   context    = "../docker/eccube-154041-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/eccube-154041-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "echarge-salia-mock" {
+  name       = "echarge-salia-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/echarge-salia-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/echarge-salia-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -29810,6 +29832,15 @@ target "jupyter-mock" {
   context    = "../docker/jupyter-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/jupyter-mock:${variant}"]
+}
+
+target "jupyter-server-proxy-mock" {
+  name       = "jupyter-server-proxy-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/jupyter-server-proxy-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/jupyter-server-proxy-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "justaddcommerce-rtm-log-mock" {
@@ -61153,6 +61184,15 @@ target "wordpress-whois-5194-mock" {
   context    = "../docker/wordpress-whois-5194-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-whois-5194-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-woo-events-mock" {
+  name       = "wordpress-woo-events-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-woo-events-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-woo-events-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
