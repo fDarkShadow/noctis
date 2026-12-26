@@ -19,12 +19,9 @@ class Handler(BaseHTTPRequestHandler):
     def log_message(self, *args):
         pass
 
-    def version_string(self):
-        return "mock"
-
     def _send(self, code, body, static=False):
         body = body.encode()
-        self.send_response(code)
+        self.send_response_only(code)  # iodine sends no Server header
         if static:
             self.send_header("cache-control", "max-age=3600")
             self.send_header("etag", "M13fK9twles=")
