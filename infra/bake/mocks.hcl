@@ -946,6 +946,7 @@ group "default" {
     "copilot-mock",
     "coppermine-3013-mock",
     "coppermine-4693-mock",
+    "copymatic-wppa-mock",
     "copyscape-sqli-mock",
     "core-ftp-mock",
     "core-php-admin-panel-70758-mock",
@@ -6421,6 +6422,7 @@ group "default" {
     "wp-lot4087-mock",
     "wp-lot4117-shortcodes-mock",
     "wp-lot4128-mock",
+    "wp-lot4142-mock",
     "wp-lot416-mock",
     "wp-lot464-mock",
     "wp-lot499-mock",
@@ -6681,6 +6683,7 @@ group "default" {
     "yawcam-mock",
     "yaws-4181-mock",
     "yaws-4495-mock",
+    "yayextra-mock",
     "yaypricing-wpvc-polopag-mock",
     "yealink-ip-phone-detect-mock",
     "yealink-mock",
@@ -15253,6 +15256,15 @@ target "coppermine-4693-mock" {
   context    = "../docker/coppermine-4693-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/coppermine-4693-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "copymatic-wppa-mock" {
+  name       = "copymatic-wppa-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/copymatic-wppa-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/copymatic-wppa-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -64257,6 +64269,15 @@ target "wp-lot4128-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wp-lot4142-mock" {
+  name       = "wp-lot4142-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-lot4142-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-lot4142-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wp-lot416-mock" {
   name       = "wp-lot416-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -66588,6 +66609,15 @@ target "yaws-4495-mock" {
   context    = "../docker/yaws-4495-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/yaws-4495-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "yayextra-mock" {
+  name       = "yayextra-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/yayextra-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/yayextra-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
