@@ -28,7 +28,6 @@ class Handler(BaseHTTPRequestHandler):
         tail = (" SetCookie('Login','OK',exp);\n window.location.replace(\"FrameSetCore.html\");\n }\n}\n")
         written_in = head + " if(user=='mockuser' && password=='mockpass'){\n" + tail
         server_side = head + " if(checkOnServer(user, password)){\n" + tail
-<<<<<<< HEAD
         # CVE-2024-21872: menu without login, administrator page opened by a forged cookie.
         if self.path in ("/home.htm", "/admin.htm") and MODE in ("vuln", "locked"):
             if self.path == "/home.htm":
@@ -39,15 +38,12 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(200, "<html><script src='controlloLogin.js'></script><a href='login.html'>Login</a></html>")
         if MODE == "locked" and self.path == "/controlloLogin.js":
             return self._send(200, server_side, "application/javascript")
-        if MODE == "catchall":
-=======
         form = ('<html><body style="margin:100px"><form method=post action="/upload" '
                 'enctype="multipart/form-data"><b>MPFS Image Upload</b><p><input type=file name=i size=40> '
                 '&nbsp; <input type=submit value="Upload"></form></body></html>')
         if MODE == "catchall_form" and self.path != "/controlloLogin.js":
             self._send(200, form)
         elif MODE == "catchall":
->>>>>>> origin/main
             self._send(200, written_in, "application/javascript")
         elif self.path == "/upload" and MODE in ("vuln", "generic"):
             self._send(200, form)
