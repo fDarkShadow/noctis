@@ -2314,6 +2314,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cachelogic-expired-domains-mock
 - cachelogic-expired-domains/cachelogic-expired-domains-stats-xss
 
+## cacti-29895-mock
+- cacti/CVE-2024-29895
+
 ## cacti-mock
 - cacti/CVE-2022-46169
 
@@ -18768,6 +18771,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## nextcloud-mcp-mock
 - nextcloud-mcp-server/CVE-2026-55640
 
+## nextcloudpi-mock
+- nextcloudpi/CVE-2024-30247
+
 ## nextgen-gallery-filetree-mock
 - wordpress-nextgen-gallery/nextgen-gallery-jqueryfiletree-directory-traversal
 
@@ -21612,6 +21618,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## rasa-mock
 - rasa/CVE-2024-49375
+
+## raspberrymatic-mock
+- raspberrymatic/CVE-2024-24578
 
 ## ratemypet-mock
 - ratemypet/CVE-2012-10038
@@ -28016,6 +28025,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-lorem-ipsum-books-theme/CVE-2025-69405
 - wordpress-order-listener/CVE-2025-68018
 - wordpress-schedule/CVE-2025-22523
+
+## wp-hotel-booking-mock
+- wordpress-wp-hotel-booking/CVE-2024-3605
 
 ## wp-html5-mp3-9177-mock
 - wordpress/CVE-2014-9177
