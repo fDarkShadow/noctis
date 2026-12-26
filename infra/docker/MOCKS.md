@@ -2333,6 +2333,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - builderengine/CVE-2025-34100
 - builderengine/CVE-2025-34100-upload
 
+## bulgarisation-woo-0683-mock
+- wordpress-bulgarisation-for-woocommerce/CVE-2024-0683
+
 ## bulk-editor-mock
 - wordpress-bulk-editor/CVE-2026-14234
 
@@ -19740,6 +19743,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## opencart-1621-mock
 - opencart/CVE-2009-1621
 
+## opencart-divido-21514-mock
+- opencart/CVE-2024-21514
+
 ## opencart-error-log-mock
 - opencart/opencart-error-log-exposure
 
@@ -21376,6 +21382,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## plume-cms-mock
 - plume-cms/CVE-2006-0725
+
+## pms-10261-mock
+- wordpress-paid-member-subscriptions/CVE-2024-10261
 
 ## pmwiki-4748-mock
 - pmwiki/CVE-2010-4748
@@ -28620,6 +28629,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-file-manager-25213-mock
 - wordpress/CVE-2020-25213
+
+## wp-file-manager-pro-8918-mock
+- wordpress-wp-file-manager-pro/CVE-2024-8918
 
 ## wp-fileinc-2283-mock
 - wordpress-wp-food/CVE-2025-31040
