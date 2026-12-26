@@ -3047,6 +3047,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## claroline-mock
 - claroline/CVE-2009-1907
 
+## cleantalk-emptykey-mock
+- cleantalk-anti-spam/CVE-2024-10781
+
 ## clearbudget-mock
 - clearbudget/clearbudget-sqlite-database-exposure
 
@@ -12511,6 +12514,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-picu/CVE-2026-104406
 - wordpress-pie-forms/CVE-2025-12528
 - wordpress-pie-register-premium/CVE-2026-84999
+- wordpress-pie-register-social-site/CVE-2024-11293
 - wordpress-piotnet-addons-for-elementor-pro/CVE-2026-28192
 - wordpress-piotnet-addons-for-elementor-pro/CVE-2026-4885
 - wordpress-pixelyoursite/CVE-2018-0578
@@ -12705,6 +12709,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-social-rocket/CVE-2020-5611
 - wordpress-social-warfare/CVE-2019-9978
 - wordpress-softlab-core/CVE-2026-34895
+- wordpress-soledad-theme/CVE-2024-11289
 - wordpress-soledad-theme/CVE-2025-64188
 - wordpress-soledad-theme/CVE-2025-8105
 - wordpress-soledad-theme/CVE-2026-121684
@@ -12866,6 +12871,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-woo-order-export-lite/CVE-2020-11727
 - wordpress-woo-order-export-lite/CVE-2022-35275
 - wordpress-woo-order-export-lite/CVE-2022-40128
+- wordpress-woo-order-export-lite/CVE-2024-10828
 - wordpress-woo-product-bundle/CVE-2026-48883
 - wordpress-woo-product-filter/CVE-2026-32554
 - wordpress-woo-product-filter/CVE-2026-95601
@@ -16348,6 +16354,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## mailu-token-api-mock
 - mailu/CVE-2026-49217
+
+## mainwp-child-register-mock
+- wordpress-mainwp-child/CVE-2024-10783
 
 ## majordomo-mock
 - majordomo/CVE-2026-27174
