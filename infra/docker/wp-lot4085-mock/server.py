@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # WordPress mock for the CVE-2024 lot 4085 tests. LOT4085_MODE: vuln, patched, other (another product),
-# noajax (vulnerable readmes, admin-ajax refused), catchall (every admin-ajax call returns the links export,
-# no Swift readme).
+# old (Loginizer release without social login), noajax (vulnerable readmes, admin-ajax refused), catchall (every admin-ajax call returns the links export,
+# fixed Swift readme).
 import base64
 import json
 import os
@@ -43,7 +43,12 @@ class Handler(BaseHTTPRequestHandler):
             if MODE == "other":
                 return self._send(200, "=== Some Other Plugin ===\nStable tag: 1.0.0\n")
             if MODE == "catchall":
-                return self._send(404, "Not found") if slug == SWIFT else self._send(200, "welcome")
+                if slug != SWIFT:
+                    return self._send(200, "welcome")
+                # A fixed Swift readme: only the control request can clear this host.
+                return self._send(200, "=== Swift Performance Lite ===\n\n== Changelog ==\n2.3.7.2 - 03/12/2024\n")
+            if MODE == "old" and slug == "loginizer":
+                return self._send(200, "=== Loginizer ===\nStable tag: 1.8.6\n")
             if slug in PLUGINS:
                 name, version = PLUGINS[slug]
                 return self._send(200, f"=== {name} ===\nContributors: mock\nStable tag: {version}\n")
