@@ -4023,6 +4023,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-jupiterx-core/CVE-2024-7781
 - wordpress-login-with-phone-number/CVE-2024-6125
 
+## cve2024-lot4145-mock
+- lis-video-gallery/CVE-2024-52430
+- my-geo-posts-free/CVE-2024-52433
+- nix-anti-spam-light/CVE-2024-52432
+- team-rosters/CVE-2024-52439
+- wdes-responsive-mobile-menu/CVE-2024-52414
+
 ## cve2025-lot2033-mock
 - wordpress-academist/CVE-2025-1671
 - wordpress-alloggio/CVE-2025-1638
@@ -29330,6 +29337,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-ar-for-wordpress/CVE-2024-50496
 - wordpress-helloprint/CVE-2024-50525
 - wordpress-wp-query-console/CVE-2024-50498
+
+## wp-lot4142-mock
+- wordpress-acnoo-flutter-api/CVE-2024-50486
+- wordpress-exam-matrix/CVE-2024-50485
+- wordpress-maanstore-api/CVE-2024-50487
+- wordpress-meetup/CVE-2024-50483
+- wordpress-swoop-password-free-authentication/CVE-2024-50478
 
 ## wp-lot416-mock
 - wordpress-headless-sso/CVE-2026-28149
