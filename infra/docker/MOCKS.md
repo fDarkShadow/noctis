@@ -3937,6 +3937,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-jupiterx-core/CVE-2024-7772
 - wpcom-member/CVE-2024-7493
 
+## cve2024-lot4089-mock
+- clickhouse/CVE-2024-6873
+- freebsd/CVE-2024-7589
+- wordpress-bit-file-manager/CVE-2024-7627
+- wordpress-jupiterx-core/CVE-2024-7781
+- wordpress-login-with-phone-number/CVE-2024-6125
+
 ## cve2025-lot2033-mock
 - wordpress-academist/CVE-2025-1671
 - wordpress-alloggio/CVE-2025-1638
