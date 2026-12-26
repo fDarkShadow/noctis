@@ -1024,6 +1024,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - arubaos/CVE-2024-42506
 - arubaos/CVE-2024-42507
 - arubaos/CVE-2024-42509
+- arubaos/CVE-2024-47460
 - arubaos/CVE-2026-79844
 - arubaos/CVE-2026-79846
 - arubaos/CVE-2026-79848
@@ -28730,6 +28731,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-staff-training/CVE-2026-65541
 - wordpress-super-socializer/CVE-2026-65542
 - wordpress-wpbruiser/CVE-2026-65556
+
+## wp-lot4077-mock
+- wordpress-woolementor/CVE-2024-4371
+- wordpress-wp-clone-by-wp-academy/CVE-2024-10913
+- wordpress-wpvivid-backuprestore/CVE-2024-10962
 
 ## wp-lot416-mock
 - wordpress-headless-sso/CVE-2026-28149
