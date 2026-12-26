@@ -12736,6 +12736,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-tipsy-theme/CVE-2025-69173
 - wordpress-translatepress-multilingual/CVE-2021-24610
 - wordpress-translatepress-multilingual/CVE-2022-3141
+- wordpress-traveler-theme/CVE-2024-11912
 - wordpress-tutor-pro/CVE-2026-0953
 - wordpress-tutor-pro/CVE-2026-22332
 - wordpress-two-factor-authentication/CVE-2018-20231
@@ -12960,6 +12961,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-google-places-review-slider/CVE-2019-25745
 - wordpress-wp-inject/CVE-2018-5284
 - wordpress-wp-inject/CVE-2018-5285
+- wordpress-wp-job-portal/CVE-2024-11711
 - wordpress-wp-job-portal/CVE-2025-47438
 - wordpress-wp-job-portal/CVE-2025-48273
 - wordpress-wp-jobsearch/CVE-2024-11917
@@ -26773,6 +26775,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-bsecure-52830-mock
 - wordpress-bsecure/CVE-2025-52830
 
+## wordpress-buddyforms-1169-mock
+- wordpress-buddyforms/CVE-2024-1169
+
+## wordpress-buddyforms-32830-mock
+- wordpress-buddyforms/CVE-2024-32830
+
 ## wordpress-buddystream-sharebox-content-xss-mock
 - wordpress-buddystream/wordpress-buddystream-sharebox-content-xss
 
@@ -27145,6 +27153,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-greenify-theme/CVE-2025-58994
 - wordpress-karzo-theme/CVE-2025-58955
 - wordpress-leblix-theme/CVE-2025-58995
+
+## wordpress-kivicare-11728-mock
+- kivicare/CVE-2024-11728
 
 ## wordpress-kuantokusta-mock
 - wordpress-feed-kuantokusta-for-woocommerce/CVE-2026-39441
