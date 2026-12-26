@@ -127,6 +127,7 @@ group "default" {
     "aiopmsd-mock",
     "aircontrol-mock",
     "airflow-13927-mock",
+    "airflow-45784-mock",
     "airleader-mock",
     "airlink101-skyipcam-mock",
     "airlive-mock",
@@ -3633,6 +3634,7 @@ group "default" {
     "oncam-ip360-web-mock",
     "one-api-mock",
     "onecms-mock",
+    "onedev-mock",
     "onehttpd-mock",
     "oneorzero-0886-mock",
     "oneorzero-51549-mock",
@@ -4757,6 +4759,7 @@ group "default" {
     "sitecom-telnet-mock",
     "sitecom-wlm3500-backdoor-mock",
     "sitecore-100004-mock",
+    "sitecore-46938-mock",
     "sitecore-mock",
     "sitecore-servicesapi-mock",
     "siteengine-mock",
@@ -5536,6 +5539,7 @@ group "default" {
     "wallos-mock",
     "wampserver-detect-mock",
     "wampserver-mock",
+    "wampserver-phpinfo-mock",
     "wanem-mock",
     "wanscam-mock",
     "watchguard-firebox-web-detect-mock",
@@ -6451,6 +6455,7 @@ group "default" {
     "wp-seotheme-mock",
     "wp-shop-styling-mock",
     "wp-shop-widgets-mock",
+    "wp-shortcode-lot4114-mock",
     "wp-sicaptcha-5190-mock",
     "wp-signup-signin-mock",
     "wp-simple-ads-manager-mock",
@@ -7886,6 +7891,15 @@ target "airflow-13927-mock" {
   context    = "../docker/airflow-13927-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/airflow-13927-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "airflow-45784-mock" {
+  name       = "airflow-45784-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/airflow-45784-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/airflow-45784-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -39249,6 +39263,15 @@ target "onecms-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "onedev-mock" {
+  name       = "onedev-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/onedev-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/onedev-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "onehttpd-mock" {
   name       = "onehttpd-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -49290,6 +49313,15 @@ target "sitecore-100004-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "sitecore-46938-mock" {
+  name       = "sitecore-46938-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sitecore-46938-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sitecore-46938-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "sitecore-mock" {
   name       = "sitecore-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -56258,6 +56290,15 @@ target "wampserver-mock" {
   context    = "../docker/wampserver-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wampserver-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wampserver-phpinfo-mock" {
+  name       = "wampserver-phpinfo-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wampserver-phpinfo-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wampserver-phpinfo-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -64487,6 +64528,15 @@ target "wp-shop-widgets-mock" {
   context    = "../docker/wp-shop-widgets-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-shop-widgets-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-shortcode-lot4114-mock" {
+  name       = "wp-shortcode-lot4114-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-shortcode-lot4114-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-shortcode-lot4114-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
