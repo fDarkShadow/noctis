@@ -5686,6 +5686,32 @@
   "CVE-2024-0683": {"primary":[7.5],"secondary":[7.3]},
   "CVE-2024-0697": {"primary":[4.9],"secondary":[6.5]},
   "CVE-2024-0834": {"primary":[5.4],"secondary":[6.4]},
+  "CVE-2024-2053": {
+    "primary": [],
+    "secondary": [
+      7.5
+    ]
+  },
+  "CVE-2024-2098": {
+    "primary": [],
+    "secondary": [
+      7.5
+    ]
+  },
+  "CVE-2024-21872": {
+    "primary": [],
+    "secondary": [
+      7.5
+    ]
+  },
+  "CVE-2024-22050": {
+    "primary": [
+      7.5
+    ],
+    "secondary": [
+      7.5
+    ]
+  },
   "CVE-2024-2217": {"primary":[7.5],"secondary":[]},
   "CVE-2024-25096": {"primary":[9.8],"secondary":[10.0]},
   "CVE-2024-25100": {"primary":[9.8],"secondary":[10.0]},
@@ -5988,6 +6014,9 @@
   "CVE-2024-3272": {"primary":[9.8],"secondary":[9.8]},
   "CVE-2024-3273": {"primary":[9.8],"secondary":[7.3]},
   "CVE-2024-32735": {"primary":[],"secondary":[9.8]},
+  "CVE-2024-32737": {"primary":[7.5],"secondary":[7.5]},
+  "CVE-2024-32738": {"primary":[7.5],"secondary":[7.5]},
+  "CVE-2024-32739": {"primary":[7.5],"secondary":[7.5]},
   "CVE-2024-32763": {"primary":[8.8],"secondary":[]},
   "CVE-2024-32765": {"primary":[],"secondary":[4.2]},
   "CVE-2024-32766": {"primary":[],"secondary":[10.0]},
@@ -5995,6 +6024,7 @@
   "CVE-2024-3300": {"primary":[],"secondary":[9.0]},
   "CVE-2024-33209": {"primary":[5.4],"secondary":[5.4]},
   "CVE-2024-33210": {"primary":[],"secondary":[5.4]},
+  "CVE-2024-33535": {"primary":[7.5],"secondary":[7.5]},
   "CVE-2024-3400": {"primary":[10.0],"secondary":[10.0]},
   "CVE-2024-34102": {"primary":[],"secondary":[9.8]},
   "CVE-2024-34355": {"primary":[5.4],"secondary":[3.5]},
@@ -6005,6 +6035,7 @@
   "CVE-2024-34470": {"primary":[],"secondary":[8.6]},
   "CVE-2024-34506": {"primary":[],"secondary":[7.5]},
   "CVE-2024-34507": {"primary":[],"secondary":[7.4]},
+  "CVE-2024-34523": {"primary":[],"secondary":[7.5]},
   "CVE-2024-35341": {"primary":[],"secondary":[7.5]},
   "CVE-2024-35431": {"primary":[],"secondary":[7.5]},
   "CVE-2024-3551": {"primary":[],"secondary":[9.8]},
