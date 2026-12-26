@@ -4825,6 +4825,7 @@ group "default" {
     "spip-4557-mock",
     "spip-72708-mock",
     "spip-72709-mock",
+    "spip-8517-mock",
     "spip-acs-mock",
     "spip-crayons-mock",
     "spip-filtre-mock",
@@ -5363,6 +5364,7 @@ group "default" {
     "vibnode-detect-mock",
     "vicftps-mock",
     "vicidial-4468-mock",
+    "vicidial-8503-mock",
     "vicidial-mock",
     "vicon-camera-detect-mock",
     "vicon-mock",
@@ -5782,6 +5784,7 @@ group "default" {
     "wordpress-cf7-upload-mock",
     "wordpress-cf7integrations-6445-mock",
     "wordpress-charitable-73994-mock",
+    "wordpress-charitable-8791-mock",
     "wordpress-chartify-mock",
     "wordpress-chaty-medrx-mock",
     "wordpress-cherry-plugin-mock",
@@ -49761,6 +49764,15 @@ target "spip-72709-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "spip-8517-mock" {
+  name       = "spip-8517-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/spip-8517-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/spip-8517-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "spip-acs-mock" {
   name       = "spip-acs-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -54577,6 +54589,15 @@ target "vicidial-4468-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "vicidial-8503-mock" {
+  name       = "vicidial-8503-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vicidial-8503-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vicidial-8503-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "vicidial-mock" {
   name       = "vicidial-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -58335,6 +58356,15 @@ target "wordpress-charitable-73994-mock" {
   context    = "../docker/wordpress-charitable-73994-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-charitable-73994-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-charitable-8791-mock" {
+  name       = "wordpress-charitable-8791-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-charitable-8791-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-charitable-8791-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
