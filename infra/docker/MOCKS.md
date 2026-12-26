@@ -16280,6 +16280,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## maian-gallery-mock
 - maian-gallery/maian-gallery-search-type-sqli
 
+## mailcow-41959-mock
+- mailcow/CVE-2024-41959
+
 ## mailenable-0389-mock
 - mailenable/CVE-2012-0389
 
@@ -16767,6 +16770,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## mgb-guestbook-mock
 - mgb-guestbook/CVE-2018-25411
+
+## micollab-47189-mock
+- micollab/CVE-2024-47189
 
 ## micollab-mock
 - micollab/CVE-2024-41713
@@ -20133,6 +20139,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ovidentia-mult-vuln-mock
 - ovidentia/ovidentia-gantt-xss
+
+## ovirt-engine-0822-mock
+- ovirt-engine/CVE-2024-0822
 
 ## owa-1456-mock
 - open-web-analytics/CVE-2014-1456
