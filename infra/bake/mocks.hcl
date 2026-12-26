@@ -455,6 +455,7 @@ group "default" {
     "batavi-mock",
     "batflat-mock",
     "bblog-mock",
+    "bc-security-empire-mock",
     "beanshell-http-mock",
     "beanshell-server-mock",
     "beanshell-telnet-mock",
@@ -6149,6 +6150,7 @@ group "default" {
     "wp-file-manager-25213-mock",
     "wp-fileinc-2283-mock",
     "wp-filemanager-mock",
+    "wp-filter-grids-mock",
     "wp-flagem-cid-xss-mock",
     "wp-flash-album-gallery-4624-mock",
     "wp-flash-album-gallery-mock",
@@ -6187,6 +6189,7 @@ group "default" {
     "wp-jsrestaurant-mock",
     "wp-jssor-eventer-plugins-mock",
     "wp-kento-post-view-counter-geo-xss-mock",
+    "wp-keydatas-mock",
     "wp-keyword-strategy-4537-mock",
     "wp-layerslider-2879-mock",
     "wp-levelfourstorefront-mock",
@@ -6271,6 +6274,7 @@ group "default" {
     "wp-otpless-mock",
     "wp-ownid-mock",
     "wp-paypal-converter-mock",
+    "wp-payplus-mock",
     "wp-peprodev-ups-mock",
     "wp-photo-album-plus-search-xss-mock",
     "wp-photo-gallery-mock",
@@ -10665,6 +10669,15 @@ target "bblog-mock" {
   context    = "../docker/bblog-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/bblog-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "bc-security-empire-mock" {
+  name       = "bc-security-empire-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/bc-security-empire-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/bc-security-empire-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -61618,6 +61631,15 @@ target "wp-filemanager-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wp-filter-grids-mock" {
+  name       = "wp-filter-grids-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-filter-grids-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-filter-grids-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wp-flagem-cid-xss-mock" {
   name       = "wp-flagem-cid-xss-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -61957,6 +61979,15 @@ target "wp-kento-post-view-counter-geo-xss-mock" {
   context    = "../docker/wp-kento-post-view-counter-geo-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-kento-post-view-counter-geo-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-keydatas-mock" {
+  name       = "wp-keydatas-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-keydatas-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-keydatas-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -62713,6 +62744,15 @@ target "wp-paypal-converter-mock" {
   context    = "../docker/wp-paypal-converter-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-paypal-converter-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-payplus-mock" {
+  name       = "wp-payplus-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-payplus-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-payplus-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
