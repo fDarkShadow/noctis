@@ -1,34 +1,27 @@
-# ASUS router web interface: path-based login bypass (CVE-2024-3080).
+# ASUS DSL-AC88U web interface: path-based login bypass (no CVE found).
 #
-# The vendor and TWCERT/CC publish no request for CVE-2024-3080. The technique tested here was
-# published by a researcher for the DSL-AC88U (a path starting /js/..%2f%2f/ or /images/..%2f%2f/
-# skips the login check) and is referenced under this CVE by public detection templates. The models
-# named by TWCERT/CC (ZenWiFi XT8, RT-AX88U, RT-AX58U, RT-AX57, RT-AC86U, RT-AC68U) have no
-# published request, and their version is not readable without login: they are only reported if
-# they are bypassed by this technique. Not verified on real firmware.
+# A researcher published that a path starting /js/..%2f%2f/ or /images/..%2f%2f/ skips the login
+# check on the DSL-AC88U. Public detection templates file it under CVE-2024-3080, but the vendor and
+# TWCERT/CC do not list this model for that CVE, so no CVE is set. Not verified on real firmware.
 # Raw requests (tcp_connect) keep the %2f encoding.
 uid: 60dc655d-43a6-4ad5-b53f-05590a9e029e
-name: "ASUS router web interface authentication bypass (CVE-2024-3080)"
+name: "ASUS DSL-AC88U web login bypass through a crafted path"
 description: |
-  Tests ASUS routers for a login bypass in the web interface. Two pages are tried: the setup
-  wizard (/wizard.htm, DSL models) and the administration settings page
-  (/Advanced_System_Content.asp). Each is first requested directly, which must not return it, then
-  through /js/..%2f%2f/ and /images/..%2f%2f/. The router is reported when one of those returns
-  HTTP 200 with the page content without any credentials. Read only. The bypass path is the one
-  publicly documented for the DSL-AC88U; no request is published for the ZenWiFi and RT models
-  named in the advisory, so a clean result on them does not show that they are fixed.
-cves: [CVE-2024-3080]
-cvss: 9.8
+  Tests for a login bypass publicly documented on the ASUS DSL-AC88U router web interface. The
+  setup wizard (/wizard.htm) and the administration settings page (/Advanced_System_Content.asp)
+  are each requested directly, which must not return them, then through /js/..%2f%2f/ and
+  /images/..%2f%2f/. The router is reported when one of those returns HTTP 200 with the page
+  content without any credentials. Read only. Other models are reported only if they accept the
+  same path.
+cves: []
 severity: critical
 category: auth-bypass
 confidence_base: 0.30
-tags: [asus, router, auth-bypass, intrusive]
+tags: [asus, dsl-ac88u, router, auth-bypass, intrusive]
 services: [http, https]
 author: noctis
 version: "1.0.0"
 references:
-  - "https://nvd.nist.gov/vuln/detail/CVE-2024-3080"
-  - "https://www.twcert.org.tw/en/cp-139-7860-760b1-2.html"
   - "https://github.com/Shuanunio/CVE_Requests/blob/main/ASUS/DSL-AC88U/ACL%20bypass%20Vulnerability%20in%20ASUS%20DSL-AC88U.md"
 
 steps:
@@ -139,7 +132,7 @@ steps:
     pattern: "^/(js|images)/"
     on_match:
       finding:
-        title: "ASUS router web interface serves protected pages without login (CVE-2024-3080)"
+        title: "ASUS router web interface serves protected pages without login"
         description: "An administration page, refused on a direct request, is returned without credentials through a crafted path, so the web interface login can be bypassed."
         remediation: "Install the latest firmware published by ASUS for the model, disable web access from the WAN, and replace end-of-life models."
         confidence_delta: 0.45
