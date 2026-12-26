@@ -726,6 +726,7 @@ group "default" {
     "chromadb-mock",
     "chromic-pdf-mock",
     "chronoframe-mock",
+    "chuanhuchatgpt-mock",
     "churchcrm-39339-mock",
     "chyrp-2743-mock",
     "chyrp-2744-mock",
@@ -2109,6 +2110,7 @@ group "default" {
     "htdig-mock",
     "html5-video-player-4534-mock",
     "html5radio-debounce-instawp-fami-mock",
+    "html5vp-mock",
     "http-client-cert-required-mock",
     "http-cookie-httponly-attribute-mock",
     "http-cookie-secure-attribute-mock",
@@ -2960,6 +2962,7 @@ group "default" {
     "magmi-mock",
     "magnolia-4621-mock",
     "maian-gallery-mock",
+    "mailcow-41959-mock",
     "mailenable-0389-mock",
     "mailenable-http-detect-mock",
     "mailgust-mock",
@@ -3119,6 +3122,7 @@ group "default" {
     "metro-mock",
     "metz-ewio2-mock",
     "mgb-guestbook-mock",
+    "micollab-47189-mock",
     "micollab-47223-mock",
     "micollab-mock",
     "microasp-portal-mock",
@@ -3828,6 +3832,7 @@ group "default" {
     "outreach-project-tool-mock",
     "outstatic-mock",
     "ovidentia-mult-vuln-mock",
+    "ovirt-engine-0822-mock",
     "owa-1456-mock",
     "owls-mock",
     "owncloud-0201-mock",
@@ -13215,6 +13220,15 @@ target "chronoframe-mock" {
   context    = "../docker/chronoframe-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/chronoframe-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "chuanhuchatgpt-mock" {
+  name       = "chuanhuchatgpt-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/chuanhuchatgpt-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/chuanhuchatgpt-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -25596,6 +25610,15 @@ target "html5radio-debounce-instawp-fami-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "html5vp-mock" {
+  name       = "html5vp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/html5vp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/html5vp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "http-client-cert-required-mock" {
   name       = "http-client-cert-required-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -33203,6 +33226,15 @@ target "maian-gallery-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "mailcow-41959-mock" {
+  name       = "mailcow-41959-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mailcow-41959-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mailcow-41959-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "mailenable-0389-mock" {
   name       = "mailenable-0389-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -34626,6 +34658,15 @@ target "mgb-guestbook-mock" {
   context    = "../docker/mgb-guestbook-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mgb-guestbook-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "micollab-47189-mock" {
+  name       = "micollab-47189-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/micollab-47189-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/micollab-47189-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -40963,6 +41004,15 @@ target "ovidentia-mult-vuln-mock" {
   context    = "../docker/ovidentia-mult-vuln-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ovidentia-mult-vuln-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ovirt-engine-0822-mock" {
+  name       = "ovirt-engine-0822-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ovirt-engine-0822-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ovirt-engine-0822-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
