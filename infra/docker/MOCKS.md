@@ -948,6 +948,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## arelle-mock
 - arelle/CVE-2026-42796
 
+## argo-archive-mock
+- argo-workflows/CVE-2024-53862
+
 ## argosoft-detect-mock
 - argosoft-mail-server/argosoft-http-detect
 
@@ -2402,6 +2405,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## calibre-cdbcmd-mock
 - calibre/CVE-2024-6782
+
+## calibre-export-mock
+- calibre/CVE-2024-6781
 
 ## calibre-static-traversal-mock
 - calibre/calibre-static-traversal
@@ -5371,6 +5377,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - electro-industries/electro-industries-gaugetech-detect
 
 ## electrolink-mock
+- electrolink/CVE-2024-1491
 - electrolink/CVE-2025-28228
 
 ## elemata-cms-sqli-mock
@@ -6104,6 +6111,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## fluent-async-ssrf-mock
 - wordpress-ninja-tables/CVE-2025-2940
+
+## fluentform-settings-mock
+- wordpress-fluent-forms/CVE-2024-2782
 
 ## flussonic-traversal-lfi-mock
 - flussonic/flussonic-media-server-path-traversal
@@ -7509,6 +7519,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - adforest/CVE-2024-12857
 - aeromail/aeromail-2-80-xss-csrf-html-injection
 - allegra/CVE-2025-6216
+- anpviz/CVE-2024-35341
 - atlassian-bamboo/CVE-2015-6576
 - atlassian-bamboo/CVE-2017-14589
 - atlassian-bamboo/CVE-2017-14590
@@ -7865,7 +7876,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - dwt-listing/CVE-2024-12827
 - ekuiper/CVE-2025-54379
 - elca-star-transmitter/CVE-2025-63209
+- esri-portal-arcgis/CVE-2024-38040
 - esri-portal-arcgis/CVE-2025-4967
+- flowise/CVE-2024-36421
 - flowise/CVE-2025-71324
 - flowise/CVE-2025-71327
 - flowise/CVE-2025-71333
@@ -14262,6 +14275,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## itop-exec-mock
 - itop/CVE-2026-34741
 
+## ivanti-avalanche-4105-mock
+- ivanti-avalanche/CVE-2024-38653
+- ivanti-avalanche/CVE-2024-47008
+- ivanti-avalanche/CVE-2024-47009
+
 ## ivanti-csa-44529-mock
 - ivanti-csa/CVE-2021-44529
 
@@ -15381,6 +15399,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## kubernetes-mock
 - general/kubernetes-anonymous
 
+## kura-logservlet-mock
+- eclipse-kura/CVE-2024-3046
+
 ## kusabax-animation-id-xss-mock
 - kusabax/kusabax-animation-id-xss
 
@@ -15524,6 +15545,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## laundry-system-mock
 - laundry-system/CVE-2025-5906
+
+## lawo-vtimesync-mock
+- lawo-vsm/CVE-2024-6049
 
 ## lawyerdirectory-69181-mock
 - wordpress-lawyer-directory/CVE-2025-69181
@@ -18909,6 +18933,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - jettweb-rent-a-car/CVE-2019-25482
 - netgain/CVE-2019-25468
 
+## netgear-cbk40-mock
+- netgear-routers/CVE-2024-28340
+
 ## netgear-dgn2200-17373-mock
 - netgear-routers/CVE-2019-17373
 
@@ -20425,6 +20452,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## panos-ztp-mock
 - panos/CVE-2024-0012
+
+## pantera-crm-mock
+- pantera-crm/CVE-2024-40530
 
 ## papercut-27350-mock
 - papercut/CVE-2023-27350
@@ -22215,6 +22245,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## responsive-filemanager-mock
 - responsive-filemanager/CVE-2026-5482
 
+## responsive-theme-mock
+- wordpress-responsive-theme/CVE-2024-2848
+
 ## rest-api-log-mock
 - wordpress-rest-api-log/CVE-2026-66443
 
@@ -22571,6 +22604,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## sangoma-sbc-detect-mock
 - sangoma-nsc/sangoma-sbc-detect
+
+## sannav-ssh-mock
+- brocade-sannav/CVE-2024-29966
 
 ## santafox-mock
 - santafox/CVE-2010-3463
@@ -25205,6 +25241,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## unitrends-bpserverd-mock
 - unitrends/CVE-2017-12477
 
+## unitronics-pcom-mock
+- unitronics-vision/CVE-2024-1480
+
 ## university-bbs-mock
 - university-bbs/CVE-2025-63807
 
@@ -25332,6 +25371,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## vanna-mock
 - vanna/CVE-2026-65702
+
+## vanna-pgsql-mock
+- vanna/CVE-2024-5753
 
 ## vanna-sqlapi-mock
 - vanna/CVE-2024-8055
@@ -26536,6 +26578,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-affiliates-manager/CVE-2026-73355
 - wordpress-google-maps-easy/CVE-2026-73367
 - wordpress-jet-appointments/CVE-2026-73365
+- wordpress-wp-compress/CVE-2024-1934
 - wordpress-wp-compress/CVE-2026-73343
 - wordpress-youzify/CVE-2026-73397
 
@@ -30202,6 +30245,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - zitadel/CVE-2026-109373
 - zitadel/CVE-2026-155593
 - zitadel/CVE-2026-32130
+
+## zkbio-cvsecurity-mock
+- zkteco-zkbio-cvsecurity/CVE-2024-35431
 
 ## zkbiosecurity-tomcat-manager-mock
 - zkteco-zkbiosecurity/zkbiosecurity-tomcat-manager-default-credentials
