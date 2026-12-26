@@ -99,7 +99,7 @@ class Handler(BaseHTTPRequestHandler):
             return self._ab(url)
         if url.path == "/AvalancheWeb/login.jsf" and MODE in ("av_vuln", "av_patched", "av_other"):
             title = "Another console" if MODE == "av_other" else "Avalanche - User Login"
-            version = "6.4.7.160" if MODE == "av_patched" else "6.4.6.102"
+            version = os.environ.get("MOCK_AV_VERSION") or ("6.4.7.160" if MODE == "av_patched" else "6.4.6.102")
             return self._send(200, '<html><head><title>%s</title><link rel="stylesheet" '
                                    'href="/AvalancheWeb/css/login.css?v=%s"/></head></html>' % (title, version))
         return self._missing()

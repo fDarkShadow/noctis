@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""GoCast HTTP API mock for CVE-2024-28892 and CVE-2024-29224.
+"""GoCast HTTP API mock for CVE-2024-21855, CVE-2024-28892 and CVE-2024-29224.
 
 GOCAST_MODE:
-  vuln       open API; a command injected in nat connects back to the given host and port
+  vuln       open API; a command sent in nat or monitor connects back to the given host and port
   patched    the API sits behind an authenticating proxy (401)
-  sanitised  open API that rejects a non tcp/udp protocol in nat (no command runs)
+  sanitised  open API that rejects a non tcp/udp protocol in nat and any exec monitor
   echo       every reply repeats the request line (must stay clean)
 """
 import os
@@ -42,7 +42,9 @@ class Handler(BaseHTTPRequestHandler):
                 return self._send(400, "Invalid request, need app name specified\n", "text/plain")
             return self._send(200, "")
         if url.path == "/register":
-            nat = query.get("nat", [""])[0]
+            monitor = query.get("monitor", [""])[0]
+            # GoCast takes an exec monitor only as exactly "exec:<command>"
+            nat = query.get("nat", [""])[0] or (monitor[5:] if monitor.startswith("exec:") and monitor.count(":") == 1 else "")
             if MODE == "sanitised":
                 return self._send(400, "Invalid request: bad protocol\n", "text/plain")
             hit = re.search(r'/dev/tcp/([^/]+)/(\d+);printf "GET (/[0-9a-f-]+) ', nat)
