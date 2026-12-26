@@ -944,6 +944,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## arelle-mock
 - arelle/CVE-2026-42796
 
+## argo-archive-mock
+- argo-workflows/CVE-2024-53862
+
 ## argosoft-detect-mock
 - argosoft-mail-server/argosoft-http-detect
 
@@ -2392,6 +2395,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## calibre-cdbcmd-mock
 - calibre/CVE-2024-6782
+
+## calibre-export-mock
+- calibre/CVE-2024-6781
 
 ## calibre-static-traversal-mock
 - calibre/calibre-static-traversal
@@ -15471,6 +15477,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## laundry-system-mock
 - laundry-system/CVE-2025-5906
 
+## lawo-vtimesync-mock
+- lawo-vsm/CVE-2024-6049
+
 ## lawyerdirectory-69181-mock
 - wordpress-lawyer-directory/CVE-2025-69181
 
@@ -25240,6 +25249,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## vanna-mock
 - vanna/CVE-2026-65702
+
+## vanna-pgsql-mock
+- vanna/CVE-2024-5753
 
 ## vanna-sqlapi-mock
 - vanna/CVE-2024-8055
