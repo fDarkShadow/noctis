@@ -23498,6 +23498,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - spip/CVE-2026-72709
 - spip/CVE-2026-72710
 
+## spip-8517-mock
+- spip/CVE-2024-8517
+
 ## spip-acs-mock
 - spip/CVE-2026-104071
 
@@ -25219,6 +25222,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## vicidial-4468-mock
 - vicidial/CVE-2013-4468
 
+## vicidial-8503-mock
+- vicidial/CVE-2024-8503
+
 ## vicidial-mock
 - vicidial/CVE-2025-34099
 
@@ -26696,6 +26702,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-charitable-73994-mock
 - wordpress-charitable/CVE-2026-73994
+
+## wordpress-charitable-8791-mock
+- wordpress-charitable/CVE-2024-8791
 
 ## wordpress-chartify-mock
 - wordpress-chartify/CVE-2024-10571
