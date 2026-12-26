@@ -26463,6 +26463,16 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-1409-mock
 - wordpress/CVE-2013-1409
 
+## wordpress-2024-lot4125-mock
+- wordpress-affiliator/CVE-2024-49326
+- wordpress-affiliator/CVE-2024-49326-upload
+- wordpress-nicebackgrounds/CVE-2024-49330
+- wordpress-rest-api-fns/CVE-2024-49329
+- wordpress-rest-api-fns/CVE-2024-49329-upload
+- wordpress-woostagram-connect/CVE-2024-49327
+- wordpress-woostagram-connect/CVE-2024-49327-upload
+- wordpress-wp-dropbox-dropins/CVE-2024-49607
+
 ## wordpress-2025-lot2113-mock
 - e-xact-hosted-payment/CVE-2025-14829
 - formgent/CVE-2025-10916
