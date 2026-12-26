@@ -21169,6 +21169,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - planet-uni-nms/CVE-2025-46274
 
 ## planet-wgs-switch-mock
+- planet-wgs-switch/CVE-2024-52320
 - planet-wgs-switch/CVE-2025-46272
 - planet-wgs-switch/CVE-2025-46275
 
