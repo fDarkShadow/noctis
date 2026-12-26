@@ -963,7 +963,7 @@
   "busybox/CVE-2026-136411.yaml": "3273ee139c1c5a7d89239a3b63c01a87baf7b2a49006364497c9d3df1851afe4",
   "busybox/unprotected-telnet-console.yaml": "da9f92800b285440e95b9ea14e85ec31ec243006257da54a75aa2cb4328f3ac7",
   "butterfly-organizer/CVE-2008-6328.yaml": "d7c710ff5de27adf6d67392203af44e18fc6cee1e3c590997f41070660ed4752",
-  "byob/CVE-2024-45256.yaml": "67393da05f5ccaca1d7cfb21664f7ef9de986428967b5d407b63946edb042745",
+  "byob/CVE-2024-45256.yaml": "21eae3ddc8bd2d2048505c521854b7c99ac24acdb85536f2bbfe4f620dc37d57",
   "bytebase/CVE-2022-51026.yaml": "95218b7b5867f2471a0c6e4857a17e089237b049b769a69782cc535c17e55f73",
   "c2s-dvr/c2s-dvr-credentials-disclosure.yaml": "8ed366356d3a9cce94ddf654d6bc437a78e1fcf45a0ec3e6f68e341d2be51b66",
   "c4g-blis/CVE-2019-25678.yaml": "bd75d1ee4e354e7e96f0adeefa86090ae3350c67443c47cecf17ef16e3dd1d4c",
