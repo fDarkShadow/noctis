@@ -2,7 +2,8 @@
 """Mock for Linear eMerge E3-Series — CVE-2024-9441 forgot_password command injection.
 
 LINEAR_EMERGE_9441_MODE:
-  vuln     — `sleep N` inside backticks in login_id delays the reply by N seconds (nothing is executed)
+  vuln     — `sleep N` inside backticks in login_id delays the reply by N seconds, and a `wget URL` in them fetches
+             URL with its empty $() removed (nothing is executed)
   patched  — login_id is taken as a plain string, replies at once
   tarpit   — every login_id holding a backtick is delayed by the same 6 s (WAF-like negative control)
   catchall — every request answers 200 at once
@@ -10,6 +11,7 @@ LINEAR_EMERGE_9441_MODE:
 import os
 import re
 import time
+import urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlsplit
 
@@ -46,6 +48,12 @@ class Handler(BaseHTTPRequestHandler):
             m = re.search(r"`sleep (\d)`", login)
             if m:
                 time.sleep(int(m.group(1)))
+            m = re.search(r"`wget -q -T 5 -O /dev/null (http://[^|`]+)\|\|", login)
+            if m:
+                try:
+                    urllib.request.urlopen(m.group(1).replace("$()", ""), timeout=5).close()
+                except OSError:
+                    pass
         elif MODE == "tarpit" and "`" in login:
             time.sleep(6)
         self._send(200, "<html><body>If the account exists, a message was sent.</body></html>")
