@@ -1,0 +1,119 @@
+# D-Link DIR-X4860 A1 firmware 1.00 / 1.04: telnet is enabled when the WAN port is plugged in and accepts
+# hard-coded credentials (CVE-2024-45697), then injects commands (CVE-2024-45698). Fixed in 1.04B05.
+# The credentials are not public, so no login is attempted: version read from the unauthenticated HNAP reply.
+# A reply "1.04" without a build number cannot be told apart from 1.04B05: reported at a lower confidence.
+uid: 4830e0d0-b7a6-4f26-8ea2-ecfa43bcf661
+name: "CVE-2024-45697 / CVE-2024-45698 — D-Link DIR-X4860 telnet hard-coded credentials (firmware version)"
+description: |
+  Reads the model and firmware version of a D-Link router from its unauthenticated HNAP GetDeviceSettings reply and
+  reports a DIR-X4860 running firmware older than 1.04B05. Those releases open telnet when the WAN port is
+  connected, accept a hard-coded account and allow command injection. A 1.04 reply without a build number is
+  reported with lower confidence. A request for a random absent path must not return the same reply. No telnet
+  login is attempted.
+category: rce
+cves: [CVE-2024-45697, CVE-2024-45698]
+cvss: 9.8
+severity: critical
+confidence_base: 0.30
+tags: [dlink, router, hnap, telnet, hardcoded-credentials, version]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://nvd.nist.gov/vuln/detail/CVE-2024-45697"
+  - "https://nvd.nist.gov/vuln/detail/CVE-2024-45698"
+  - "https://www.csa.gov.sg/alerts-and-advisories/alerts/al-2024-118/"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: POST
+    path: "/HNAP1/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    headers:
+      Content-Type: "text/xml; charset=UTF-8"
+      SOAPAction: '"http://purenetworks.com/HNAP1/GetDeviceSettings"'
+    body: &soap '<?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"><soap:Body><GetDeviceSettings xmlns="http://purenetworks.com/HNAP1/" /></soap:Body></soap:Envelope>'
+    store_as: r
+
+  - id: control
+    action: http_request
+    method: POST
+    path: "/{{rnd.name}}/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    condition: "r.status == 200"
+    headers:
+      Content-Type: "text/xml; charset=UTF-8"
+      SOAPAction: '"http://purenetworks.com/HNAP1/GetDeviceSettings"'
+    body: *soap
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if r.status == 200 && type_of(r.body) == "string" { r.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      let model = b.contains("purenetworks.com/HNAP1") && ereg("<ModelName>\\s*DIR-X4860\\s*</ModelName>", b, true);
+      let m = eregmatch("<FirmwareVersion>\\s*v?([0-9]+)\\.([0-9]+)([^<0-9]{0,3}([0-9]+))?", b, true);
+      let level = "";
+      let ver = "";
+      if model && ctl.status > 0 && !c.contains("<ModelName>") && type_of(m) == "array" && m.len() > 2 {
+        let major = int(m[1]);
+        let minor = int(m[2]);
+        let build = if m.len() > 4 && m[4] != "" { int(m[4]) } else { -1 };
+        ver = m[1] + "." + m[2] + if build >= 0 { "B" + m[4] } else { "" };
+        if major == 0 || (major == 1 && (minor < 4 || (minor == 4 && build >= 0 && build < 5))) { level = "affected"; }
+        else if major == 1 && minor == 4 && build == -1 { level = "possible"; }
+      }
+      #{ level: level, version: ver }
+
+  - id: report
+    action: match
+    source: v.level
+    pattern: "^affected$"
+    condition: "v.level == \"affected\""
+    on_match:
+      finding:
+        title: "D-Link DIR-X4860 firmware with hard-coded telnet credentials and command injection"
+        description: "The router reports model DIR-X4860 with firmware older than 1.04B05, affected by CVE-2024-45697 and CVE-2024-45698."
+        remediation: "Install DIR-X4860 A1 firmware 1.04B05 or later and do not expose telnet or the management interface to untrusted networks."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "HNAP GetDeviceSettings reports DIR-X4860 firmware {{v.version}} (fixed in 1.04B05)"
+
+  - id: report-possible
+    action: match
+    source: v.level
+    pattern: "^possible$"
+    condition: "v.level == \"possible\""
+    on_match:
+      finding:
+        title: "D-Link DIR-X4860 firmware 1.04, possibly without the telnet fix"
+        description: "The router reports model DIR-X4860 with firmware 1.04 and no build number. Builds before 1.04B05 are affected by CVE-2024-45697 and CVE-2024-45698: check the build shown in the router's interface."
+        remediation: "Check the firmware build and install DIR-X4860 A1 firmware 1.04B05 or later."
+        confidence_delta: 0.20
+        qod: 50
+        evidence: "HNAP GetDeviceSettings reports DIR-X4860 firmware {{v.version}} without a build number (fixed in 1.04B05)"

@@ -4324,6 +4324,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dhcp-detect-mock
 - general/dhcp-server-detect
 
+## diaenergie-4548-mock
+- diaenergie/CVE-2024-4548
+
 ## dialup-admin-detect-mock
 - dialup-admin/dialup-admin-detect
 
@@ -4541,6 +4544,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## dlink-dir8xx-mock
 - dlink-dir8xx/CVE-2018-6530
+
+## dlink-dirx4860-hnap-mock
+- dlink-dir/dlink-dir-x4860-telnet
 
 ## dlink-dns-detect-mock
 - dlink-dns320/dlink-dns-detect
@@ -28266,6 +28272,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-keyword-strategy-4537-mock
 - wp-keyword-strategy/CVE-2014-4537
 
+## wp-kognetiks-4560-mock
+- wordpress-kognetiks-chatbot/CVE-2024-4560
+
 ## wp-layerslider-2879-mock
 - wordpress-layerslider/CVE-2024-2879
 
@@ -28830,6 +28839,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-social-login-4576-mock
 - wordpress/CVE-2014-4576
+
+## wp-social-login-lite-4552-mock
+- wordpress-social-login-lite-woocommerce/CVE-2024-4552
 
 ## wp-social-network-tabs-20555-mock
 - wordpress/CVE-2018-20555
