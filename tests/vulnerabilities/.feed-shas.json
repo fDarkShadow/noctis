@@ -15513,7 +15513,7 @@
   "wordpress-wp-jobsearch/CVE-2026-54186.yaml": "f99ee89c59c17cd57b65d3f78449a26358e99a8dea6722c388d22ba1f9332ea8",
   "wordpress-wp-jobsearch/CVE-2026-84834.yaml": "f928a97dae50b87c3a06a4bd8b40761d396cca548cab2e07f85f8d238d0fab7d",
   "wordpress-wp-js-external-link-info/wp-js-external-link-info-redirect-xss.yaml": "fc5a9bdff76e6c9a86c86b2241b9c54c9782ab0bee0ada9c12ef268df324406f",
-  "wordpress-wp-mailster/CVE-2024-53804.yaml": "98ee6ecc129e143b6d4240e69956356a1a60ec9618d81b2806490250e57c0671",
+  "wordpress-wp-mailster/CVE-2024-53804.yaml": "b6dc6f54dc78c45eab742cd60276d24a1e977145a0cd9190bd15b0d5a6993e06",
   "wordpress-wp-mailster/CVE-2026-111832.yaml": "8b60068aadb5935463f46178969dc123c2aea629e474de695877f4a2c8c07ef4",
   "wordpress-wp-maintenance-mode/CVE-2018-20154.yaml": "5c86ffe7ed9a41479fc97b7dcd8a4bba6fdc3922aea120096c9f14b530d70f50",
   "wordpress-wp-maintenance-mode/CVE-2018-20155.yaml": "4b2444506b9676c2be973c3f90860711a0317e860a52d31662740eb40a6ece9d",
