@@ -14,6 +14,10 @@ VULN = os.environ.get("LOT4121_MODE", "patched") == "vuln"
 APP = os.environ.get("LOT4121_APP", "copymatic")
 PREFIX = os.environ.get("LOT4121_PREFIX", "")
 PROBE = os.environ.get("LOT4121_PROBE", "on") == "on"
+# a second, fixed install at the web root (with LOT4121_PREFIX set)
+FIXED_ROOT = os.environ.get("LOT4121_FIXED_ROOT", "off") == "on"
+AJAX = "/wp-admin/admin-ajax.php"
+ENDPOINT = "/wp-content/plugins/copymatic/endpoint.php"
 
 README = {
     "copymatic": ("copymatic", "Copymatic - AI Content Writer & Generator", "1.6", "1.7"),
@@ -39,7 +43,9 @@ class Handler(BaseHTTPRequestHandler):
         if url.path == f"{PREFIX}/wp-content/plugins/{slug}/readme.txt":
             version = old if VULN else new
             return self._send(200, f"=== {name} ===\nContributors: noctis\nStable tag: {version}\n", "text/plain")
-        if APP == "wppa" and PROBE and url.path == f"{PREFIX}/wp-admin/admin-ajax.php":
+        if APP == "wppa" and FIXED_ROOT and url.path == AJAX:
+            return self._send(200, "Security check failure 91")
+        if APP == "wppa" and PROBE and url.path == PREFIX + AJAX:
             query = parse_qs(url.query)
             if query.get("action") == ["wppa"] and query.get("wppa-action") == ["import"]:
                 if VULN:
@@ -49,7 +55,9 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         body = self.rfile.read(int(self.headers.get("Content-Length") or 0))
-        if APP == "copymatic" and PROBE and self.path == f"{PREFIX}/wp-content/plugins/copymatic/endpoint.php":
+        if APP == "copymatic" and FIXED_ROOT and self.path == ENDPOINT:
+            return self._send(200, '{"success":false,"reason":"Access denied"}')
+        if APP == "copymatic" and PROBE and self.path == PREFIX + ENDPOINT:
             if not VULN:
                 return self._send(200, '{"success":false,"reason":"Access denied"}')
             if body and b'"content"' not in body:
