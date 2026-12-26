@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""UltimateAI version sources: vuln (2.8.3), patched (2.8.4), assets only, libraries only, other plugin."""
+"""UltimateAI version sources: vuln (2.8.3), patched (2.8.4), assets only, libraries only, one asset, trunk readme, other plugin."""
 import os
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from mocklib import serve
@@ -23,11 +23,14 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
     def do_GET(self):
-        if self.path == DIR + "/readme.txt" and MODE not in ("assets", "libs"):
+        if self.path == DIR + "/readme.txt" and MODE not in ("assets", "libs", "single"):
             title = "Contact Form" if MODE == "other" else "UltimateAI"
-            return self._send(200, "=== %s ===\nStable tag: %s\n" % (title, VERSION), "text/plain")
+            tag = "trunk" if MODE == "trunk" else VERSION
+            return self._send(200, "=== %s ===\nStable tag: %s\n" % (title, tag), "text/plain")
         if self.path == BASE + "/" and MODE != "other":
             own = "" if MODE == "libs" else "<link href='%s/assets/css/style.css?ver=%s'>" % (DIR, VERSION)
+            if own and MODE != "single":
+                own += "<script src='%s/assets/js/main.js?ver=%s'></script>" % (DIR, VERSION)
             return self._send(200, "<script src='%s/assets/js/swiper.min.js?ver=2.1.0'></script>%s" % (DIR, own))
         self._send(404, "Not found")
 
