@@ -25,14 +25,20 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(200, "<html><title>Welcome</title></html>", "text/html")
         if len(parts) != 3 or parts[0] != "download":
             return self._send(404, '{"success":false,"message":"Api url doesn\'t exist "}')
-        if MODE != "vuln":
+        if MODE not in ("vuln", "vuln_old"):
             return self._send(401, PATCHED_401)
         model = parts[1][:1].upper() + parts[1][1:]
         if model != "Invoice":
+            if MODE == "vuln_old":
+                os._exit(1)  # 2.1.0 to 3.0.0-beta.11: an unknown model name ends the process
             return self._send(404, '{"success":false,"result":null,"message":"Model \'%s\' does not exist"}' % model)
         if parts[2] == "invoice-%s.pdf" % ZERO:
             return self._send(400, '{"success":false,"result":null,"message":"Required fields are not supplied"}')
-        return self._send(400, '{"success":false,"result":null,"message":"Invalid ID"}')
+        if MODE == "vuln_old":
+            return self._send(400, '{"success":false,"result":null,"error":"Argument passed in must be a string of 12 bytes or '
+                                   'a string of 24 hex characters or an integer","message":"Invalid ID"}')
+        cast = 'Cast to ObjectId failed for value \\"noctis\\" (type string) at path \\"_id\\" for model \\"Invoice\\"'
+        return self._send(500, '{"success":false,"result":null,"error":"%s","message":"%s","controller":"downloadPDF.js"}' % (cast, cast))
 
 
 if __name__ == "__main__":
