@@ -12192,6 +12192,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-facebook-for-woocommerce/CVE-2019-15841
 - wordpress-falang/CVE-2025-58619
 - wordpress-favicon-by-realfavicongenerator/CVE-2022-0471
+- wordpress-fediverse-embeds/CVE-2024-52476
 - wordpress-file-upload/CVE-2026-17044
 - wordpress-file-uploader-for-woocommerce/CVE-2025-13329
 - wordpress-fileorganizer/CVE-2023-3664
@@ -12596,6 +12597,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-photo-gallery/CVE-2023-1427
 - wordpress-picu/CVE-2026-104406
 - wordpress-pie-forms/CVE-2025-12528
+- wordpress-pie-register-premium/CVE-2024-53822
 - wordpress-pie-register-premium/CVE-2026-84999
 - wordpress-pie-register-social-site/CVE-2024-11293
 - wordpress-piotnet-addons-for-elementor-pro/CVE-2026-28192
@@ -27786,6 +27788,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-orderconvo-mock
 - wordpress-orderconvo/CVE-2025-10162
 
+## wordpress-pathomation-mock
+- wordpress-pathomation/CVE-2024-52490
+
 ## wordpress-paymob-sqli-mock
 - wordpress-paymob-for-woocommerce/CVE-2026-15205
 
@@ -27816,6 +27821,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-php-speedy-title-xss-mock
 - wordpress/wordpress-php-speedy-title-xss
+
+## wordpress-picsmize-mock
+- wordpress-picsmize/CVE-2024-52380
 
 ## wordpress-pix-mock
 - wordpress-payment-gateway-pix-for-woocommerce/CVE-2026-3891

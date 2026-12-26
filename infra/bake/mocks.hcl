@@ -6056,6 +6056,7 @@ group "default" {
     "wordpress-online-contact-widget-mock",
     "wordpress-opal-estate-pro-mock",
     "wordpress-orderconvo-mock",
+    "wordpress-pathomation-mock",
     "wordpress-paymob-sqli-mock",
     "wordpress-payplug-mock",
     "wordpress-payu-india-2025-mock",
@@ -6066,6 +6067,7 @@ group "default" {
     "wordpress-photocrati-100016-mock",
     "wordpress-php-speedy-mock",
     "wordpress-php-speedy-title-xss-mock",
+    "wordpress-picsmize-mock",
     "wordpress-pix-mock",
     "wordpress-platform-theme-mock",
     "wordpress-plugins-587-mock",
@@ -60932,6 +60934,15 @@ target "wordpress-orderconvo-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-pathomation-mock" {
+  name       = "wordpress-pathomation-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-pathomation-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-pathomation-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-paymob-sqli-mock" {
   name       = "wordpress-paymob-sqli-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -61019,6 +61030,15 @@ target "wordpress-php-speedy-title-xss-mock" {
   context    = "../docker/wordpress-php-speedy-title-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-php-speedy-title-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-picsmize-mock" {
+  name       = "wordpress-picsmize-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-picsmize-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-picsmize-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
