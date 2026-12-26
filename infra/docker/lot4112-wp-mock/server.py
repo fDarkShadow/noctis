@@ -48,7 +48,7 @@ class Handler(BaseHTTPRequestHandler):
         action = args.get("action", "")
         fixed = MODE == "patched"
         if PRODUCT == "tickera" and action == "add_to_cart":
-            # 4.0 renders the button without do_shortcode and asks for another nonce
+            # fixed releases render the button without do_shortcode
             if fixed or args.get("nonce") != NONCE:
                 return self._send(200, "0")
             return self._send(200, shortcodes(args.get("tc_title", "")) + '" quantity=""]')
