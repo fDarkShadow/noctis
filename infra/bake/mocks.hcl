@@ -228,6 +228,7 @@ group "default" {
     "apache-httpd-25073-mock",
     "apache-httpd-3368-mock",
     "apache-httpd-9798-mock",
+    "apache-httpd-config-mock",
     "apache-httpd-detect-mock",
     "apache-httpd-error-page-detect-mock",
     "apache-mod-negotiation-multiviews-disclosure-mock",
@@ -8581,6 +8582,15 @@ target "apache-httpd-9798-mock" {
   context    = "../docker/apache-httpd-9798-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/apache-httpd-9798-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "apache-httpd-config-mock" {
+  name       = "apache-httpd-config-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/apache-httpd-config-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/apache-httpd-config-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
