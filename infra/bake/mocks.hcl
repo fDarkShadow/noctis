@@ -5423,6 +5423,7 @@ group "default" {
     "v-webmail-mock",
     "vacron-mock",
     "valarsoft-webmatic-mock",
+    "valvepress-automatic-mock",
     "vanderbilt-chklogin-mock",
     "vanderbilt-ip-camera-detect-mock",
     "vanilla-forum-lfi-mock",
@@ -5788,6 +5789,7 @@ group "default" {
     "wordpress-119977-mock",
     "wordpress-1233-mock",
     "wordpress-1409-mock",
+    "wordpress-2024-lot4119-mock",
     "wordpress-2025-lot2113-mock",
     "wordpress-2025-lot2136-mock",
     "wordpress-2025-lot2138-mock",
@@ -6055,6 +6057,7 @@ group "default" {
     "wordpress-lot368-mock",
     "wordpress-lot393-mock",
     "wordpress-lot4005-mock",
+    "wordpress-lot4129-upload-mock",
     "wordpress-lot419-mock",
     "wordpress-lot433-mock",
     "wordpress-lot434-mock",
@@ -55301,6 +55304,15 @@ target "valarsoft-webmatic-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "valvepress-automatic-mock" {
+  name       = "valvepress-automatic-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/valvepress-automatic-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/valvepress-automatic-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "vanderbilt-chklogin-mock" {
   name       = "vanderbilt-chklogin-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -58573,6 +58585,15 @@ target "wordpress-1409-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-2024-lot4119-mock" {
+  name       = "wordpress-2024-lot4119-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-2024-lot4119-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-2024-lot4119-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-2025-lot2113-mock" {
   name       = "wordpress-2025-lot2113-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -60973,6 +60994,15 @@ target "wordpress-lot4005-mock" {
   context    = "../docker/wordpress-lot4005-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-lot4005-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-lot4129-upload-mock" {
+  name       = "wordpress-lot4129-upload-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-lot4129-upload-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-lot4129-upload-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
