@@ -460,6 +460,7 @@ group "default" {
     "bastillion-mock",
     "batavi-mock",
     "batflat-mock",
+    "bazarr-swagger-mock",
     "bblog-mock",
     "bc-security-empire-mock",
     "beanshell-http-mock",
@@ -4460,6 +4461,7 @@ group "default" {
     "rowboat-mock",
     "roxen-counter-mock",
     "roxy-wi-mock",
+    "royal-upload-mock",
     "rpcbind-dump-detect-mock",
     "rpi-cam-control-mock",
     "rradio-fm-mock",
@@ -10810,6 +10812,15 @@ target "batflat-mock" {
   context    = "../docker/batflat-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/batflat-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "bazarr-swagger-mock" {
+  name       = "bazarr-swagger-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/bazarr-swagger-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/bazarr-swagger-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -46580,6 +46591,15 @@ target "roxy-wi-mock" {
   context    = "../docker/roxy-wi-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/roxy-wi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "royal-upload-mock" {
+  name       = "royal-upload-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/royal-upload-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/royal-upload-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
