@@ -7589,6 +7589,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - confluence/CVE-2023-22512
 - confluence/CVE-2023-22522
 - confluence/CVE-2023-22526
+- confluence/CVE-2024-21672
+- confluence/CVE-2024-21674
 - confluence/CVE-2024-21677
 - confluence/CVE-2026-21577
 - confluence/CVE-2026-21579
