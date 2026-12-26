@@ -48,7 +48,7 @@ class Handler(BaseHTTPRequestHandler):
             return self.reply(404, "Not found")
         tags = ""
         if PRODUCT == "ere" and VARIANT != "other":
-            sheet = "css/style.min.css" if VULN else "assets/css/style.min.css"
+            sheet = "css/style.min.css" if VULN else "assets/scss/frontend.min.css"
             tags = f"<link rel='stylesheet' href='{base}{sheet}?ver=6.4' />"
         elif VARIANT == "asset":
             tags = f'<script src="{base}{asset}?ver={version}"></script>'
