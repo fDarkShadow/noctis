@@ -8675,6 +8675,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-reformer-elementor/CVE-2025-49444
 - wordpress-rehub-framework/CVE-2025-14358
 - wordpress-rehub/CVE-2025-7366
+- wordpress-relais-2fa/CVE-2024-10245
 - wordpress-restaurant-reservations/CVE-2025-68044
 - wordpress-rexcoin-theme/CVE-2026-54856
 - wordpress-rsvpmaker/CVE-2025-31552
@@ -8731,6 +8732,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-universam/CVE-2025-60238
 - wordpress-urna-theme/CVE-2025-54689
 - wordpress-vavo-core/CVE-2026-28570
+- wordpress-vayu-blocks/CVE-2024-10124
 - wordpress-vikappointments/CVE-2026-15918
 - wordpress-vikappointments/CVE-2026-87115
 - wordpress-vizeon-theme/CVE-2025-31064
