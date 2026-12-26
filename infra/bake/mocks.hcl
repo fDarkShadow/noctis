@@ -38,6 +38,7 @@ group "default" {
     "acemanager-mock",
     "acer-wave7-mock",
     "acf-export-include-mock",
+    "achecker-34523-mock",
     "achecker-4501-mock",
     "achievo-detect-mock",
     "achievo-xss-mock",
@@ -1064,6 +1065,7 @@ group "default" {
     "cyberaudit-web-mock",
     "cyberpanel-51568-mock",
     "cyberpanel-mock",
+    "cyberpower-powerpanel-uid-sqli-mock",
     "cyberstrong-eshop-mock",
     "cyclades-detect-mock",
     "cyclonedds-mock",
@@ -6660,6 +6662,7 @@ group "default" {
     "zikula-mock",
     "zikzag-uxper-lfi-mock",
     "zimaos-mock",
+    "zimbra-33535-mock",
     "zimbra-7091-mock",
     "zimbra-9621-mock",
     "zimbra-9670-mock",
@@ -7032,6 +7035,15 @@ target "acf-export-include-mock" {
   context    = "../docker/acf-export-include-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/acf-export-include-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "achecker-34523-mock" {
+  name       = "achecker-34523-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/achecker-34523-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/achecker-34523-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -16217,6 +16229,15 @@ target "cyberpanel-mock" {
   context    = "../docker/cyberpanel-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cyberpanel-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cyberpower-powerpanel-uid-sqli-mock" {
+  name       = "cyberpower-powerpanel-uid-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cyberpower-powerpanel-uid-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cyberpower-powerpanel-uid-sqli-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -66304,6 +66325,15 @@ target "zimaos-mock" {
   context    = "../docker/zimaos-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/zimaos-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "zimbra-33535-mock" {
+  name       = "zimbra-33535-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/zimbra-33535-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/zimbra-33535-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
