@@ -50,6 +50,7 @@ To scan a host of your own from an nmap report (only hosts you are allowed to te
 noctis running:
 
 ```sh
+pip install -r examples/requirements.txt    # click and rich
 nmap -sV -oX scan.xml 192.168.1.10
 python3 examples/noctis_scan.py scan.xml
 ```

@@ -20,12 +20,14 @@ docker compose -f examples/demo/compose.yml run --rm scan
 
 ## From an nmap scan
 
-With noctis running, `examples/noctis_scan.py` (Python standard library only) turns an nmap
+With noctis running, `examples/noctis_scan.py` (needs click and rich) turns an nmap
 report into scan requests, one per host, and prints the findings:
 
 ```sh
+pip install -r examples/requirements.txt
 nmap -sV -oX scan.xml 192.168.1.10
 python3 examples/noctis_scan.py scan.xml              # --min-qod 75: observed flaws only
+python3 examples/noctis_scan.py scan.xml --fail-on high   # exit code 3 in CI
 ```
 
 ## 1. Start the daemon
