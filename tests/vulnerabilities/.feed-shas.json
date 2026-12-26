@@ -13287,6 +13287,7 @@
   "wordpress-ht-contactform/CVE-2025-7360.yaml": "e8f9f79a9af1ffc251c9d51c5bd455f853d8dc54ff40ed1ac8d83aa893739fe9",
   "wordpress-html5-audio-player/CVE-2025-13999.yaml": "1083d0c6d44c2d4b270033ae2f94153bfc93775aef80bbcda3cfa0115c1b5339",
   "wordpress-html5-maps/CVE-2019-5983.yaml": "4c97e1e59e92b64316e10487c92db8eea75e2e6b0a26c99499ad4a7d35002997",
+  "wordpress-html5-video-player/CVE-2024-1061.yaml": "d54632c7e9bba28611e5c77123000acfee379646e6e773bf71c5f18f12379a21",
   "wordpress-hummingbird-performance/CVE-2025-14437.yaml": "5bc58e3250eb862e793b3c0f0b8ba8ed71d6023d06cb645b020db3f0ba3a3d33",
   "wordpress-hunk-companion/CVE-2024-9707.yaml": "1c5747fa516827b74707484bc18fe8ec9c33c392e0ad83bd6bd3fd909a9108e7",
   "wordpress-hybrid-composer/CVE-2019-25738.yaml": "97a91d30997ab6e0f31416ad958713b825e694d07883c2c72fa09726308c22e0",
