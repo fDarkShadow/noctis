@@ -6046,6 +6046,7 @@ group "default" {
     "wp-amerisale-re-edit-xss-mock",
     "wp-anyfont-4515-mock",
     "wp-aprils-100026-mock",
+    "wp-arforms-biagiotti-mock",
     "wp-aspose-mock",
     "wp-background-animation-blocks-lfi-mock",
     "wp-baiduseo-mock",
@@ -60639,6 +60640,15 @@ target "wp-aprils-100026-mock" {
   context    = "../docker/wp-aprils-100026-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-aprils-100026-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-arforms-biagiotti-mock" {
+  name       = "wp-arforms-biagiotti-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-arforms-biagiotti-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-arforms-biagiotti-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
