@@ -29,6 +29,33 @@
 
 ---
 
+## Try it in one command
+
+With Docker and a clone of this repository:
+
+```sh
+docker compose -f examples/demo/compose.yml run --rm scan
+```
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/fDarkShadow/noctis/main/assets/noctis-demo.gif" alt="noctis scanning a vulnerable Apache httpd 2.4.49 and an open Redis: CVE-2021-41773, CVE-2021-42013 and the unauthenticated Redis are reported with their QoD scores">
+</p>
+
+It starts noctis, a vulnerable Apache httpd 2.4.49 and a Redis without a password, then scans
+both with the whole catalog. The first run downloads the images; the scan itself takes under a
+minute. The two vulnerable services publish no port: only the demo's own containers reach them.
+Stop everything with `docker compose -f examples/demo/compose.yml down`.
+
+To scan a host of your own from an nmap report (only hosts you are allowed to test), with
+noctis running:
+
+```sh
+nmap -sV -oX scan.xml 192.168.1.10
+python3 examples/noctis_scan.py scan.xml
+```
+
+---
+
 ## Why noctis?
 
 - **Evidence, graded.** Where it is safe, a check runs an active test and *observes* the

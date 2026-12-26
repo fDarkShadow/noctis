@@ -1,0 +1,42 @@
+# noctis demo: two deliberately vulnerable services and a scan of both.
+#
+#   docker compose -f examples/demo/compose.yml run --rm scan
+#   docker compose -f examples/demo/compose.yml down
+#
+# The vulnerable services publish no port: only the containers of this demo, on
+# their own network, can reach them. Do not add `ports:` to them.
+name: noctis-demo
+
+services:
+  # Apache httpd 2.4.49 (CVE-2021-41773), with the "Require all granted" setting
+  # that makes the flaw reachable.
+  apache:
+    image: httpd:2.4.49
+    command:
+      - sh
+      - -c
+      - "sed -i 's/Require all denied/Require all granted/' conf/httpd.conf && exec httpd-foreground"
+
+  # Redis open without a password.
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--protected-mode", "no"]
+
+  noctis:
+    image: ghcr.io/fdarkshadow/noctis:${NOCTIS_VERSION:-latest}
+    ports:
+      - "127.0.0.1:${NOCTIS_PORT:-8080}:8080"
+
+  scan:
+    image: python:3-alpine
+    depends_on: [noctis, apache, redis]
+    volumes:
+      - ../noctis_scan.py:/noctis_scan.py:ro
+    command:
+      - python3
+      - -u
+      - /noctis_scan.py
+      - --api=http://noctis:8080
+      - --target=apache:80/http
+      - --target=redis:6379/redis
+    profiles: [scan]
