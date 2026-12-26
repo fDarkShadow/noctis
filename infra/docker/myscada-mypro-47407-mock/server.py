@@ -5,6 +5,7 @@ MYPRO_MODE:
   vuln     1.2: anonymous getSettings, testEmail runs "&&curl <url>"
   patched  1.3: every command needs a login (401)
   fixed    1.3 bundle, getSettings still anonymous, testEmail not injectable
+  ambiguous  1.3 with a library constant "1.1" before the version (must stay clean)
   other    1.2-looking bundle of another product, no getSettings (must stay clean)
 """
 import json
@@ -22,6 +23,9 @@ SETTINGS = {"smtp": {"host": "mail.example.test", "port": 25, "auth": "login",
 PAGE = ('<!doctype html><html><head><title>myPRO Manager</title>'
         '<script type="module" crossorigin src="/assets/index-Noct1s.js"></script></head></html>')
 BUNDLE = ('const tm="1.7.2";const v="%s",q={command:"getSettings"},w={command:"testEmail"};' % VERSION)
+
+if MODE == "ambiguous":
+    BUNDLE = 'const xv="1.1";' + BUNDLE
 
 
 class Handler(BaseHTTPRequestHandler):
