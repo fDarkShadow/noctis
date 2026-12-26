@@ -4055,7 +4055,7 @@
   "interchange/interchange-detect.yaml": "bf7be7f1d7a848b433e0cfd02cd2f54a6a8d96cd54f7a3c03744b2b1dee3f8f7",
   "interchange/interchange-server-detect.yaml": "e75614e14cdcd9350b6faaa97e72a013ed8e49ebe03675c4c7e2cbc4673d7699",
   "interchange/response-splitting-version.yaml": "bda5454c53752e7175ce46ff5bca29db994e04ff4e7e71fb266893ea8189cf8d",
-  "interinfo-dreammaker/CVE-2024-11979.yaml": "fdeeaa0d2e5e08e10b1aaf160c73cefd98ecd70c5c45109884c80f764eb687d3",
+  "interinfo-dreammaker/CVE-2024-11979.yaml": "9164b8774416d3fedc2eb639f601830a2801a0f6d8551eb1dcc357934d01bf22",
   "interleave/basicstats-xss.yaml": "f39bbc51f129cc4f17f387ee8060aeaaf5491f392c1864f8f07961e89866134f",
   "interlogix-truvision/default-credentials.yaml": "03fe7e44f3518615cde77c9c1631d5ad3598679cbce50b13d44ebb0b2e0b2be4",
   "interscan-viruswall/CVE-2001-0432.yaml": "820d8482d9bf2c30c49835834f2045263ad093868cccff2556bdf96d3138e371",
