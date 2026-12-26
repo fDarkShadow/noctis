@@ -16860,6 +16860,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mlflow-53995-mock
 - mlflow/CVE-2026-53995
 
+## mmex-webapp-mock
+- money-manager-ex-webapp/CVE-2024-41617
+
 ## mnogosearch-mock
 - mnogosearch/search-cgi-template-include
 
@@ -19336,6 +19339,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## oneview-mock
 - hpe-oneview/CVE-2025-37164
 
+## online-exam-mock
+- kashipara-online-exam/CVE-2024-40480
+
 ## online-grades-mock
 - online-grades/CVE-2009-2037
 
@@ -21147,6 +21153,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## postiz-19264-mock
 - postiz/CVE-2026-19264
 
+## poultry-farm-mock
+- poultry-farm-management/CVE-2024-40110
+
 ## power-phlogger-mock
 - power-phlogger/CVE-2009-4253
 
@@ -22617,6 +22626,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## sharepoint-0817-mock
 - sharepoint/CVE-2010-0817
+
+## shariff-4098-mock
+- wordpress-shariff/CVE-2024-4098
 
 ## sharp-mx-m850-mock
 - sharp-mx/mx-m850-default-password
