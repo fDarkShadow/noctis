@@ -27053,6 +27053,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-mailgun-mock
 - wordpress-mailgun/CVE-2026-78003
 
+## wordpress-masterstudy-lms-mock
+- wordpress-masterstudy-lms/CVE-2024-2409
+- wordpress-masterstudy-lms/CVE-2024-2411
+- wordpress-masterstudy-lms/CVE-2024-3136
+
 ## wordpress-material-dashboard-6079-mock
 - wordpress-material-dashboard/CVE-2026-6079
 
