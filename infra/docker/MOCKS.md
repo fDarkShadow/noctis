@@ -3459,6 +3459,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## count-per-day-notes-xss-mock
 - wordpress-count-per-day/count-per-day-notes-stored-xss
 
+## country-state-city-mock
+- wordpress-country-state-city-auto-dropdown/CVE-2024-3495
+
 ## couponapi-mock
 - coupon-api/CVE-2026-127023
 
@@ -20111,6 +20114,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## pandora-fms-mock
 - pandora-fms/CVE-2010-4278
 
+## pandora-fms-realtime-graph-mock
+- pandora-fms/CVE-2024-35307
+
 ## pandora-fms-search-xss-mock
 - pandora-fms/pandora-fms-estado-agente-search-xss
 
@@ -23349,6 +23355,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## sourcebans-xajax-mock
 - sourcebans/xajax-refreshserver-sqli
+
+## sourcecodester-payroll-mock
+- sourcecodester-payroll-management-system/CVE-2024-34833
 
 ## sourcefire-report-cgi-lfi-mock
 - sourcefire-defense-center/sourcefire-report-cgi-file-lfi
