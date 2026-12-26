@@ -139,6 +139,7 @@ group "default" {
     "aitemi-m300-mock",
     "aiwu-mock",
     "aj-report-mock",
+    "aj-report-swagger-mock",
     "aj-report-tokenfilter-mock",
     "ajax-load-more-mock",
     "ajax-store-locator-download-lfi-mock",
@@ -5077,6 +5078,7 @@ group "default" {
     "tabbycat-mock",
     "taifajobs-mock",
     "taiko-ag1000-mock",
+    "talkback-recently-mock",
     "talkd-detect-mock",
     "tandberg-telnet-mock",
     "tangocms-mock",
@@ -6800,10 +6802,13 @@ group "default" {
     "zwickroell-tdm-mock",
     "zycoo-system-cmd-mock",
     "zywall-usg-export-mock",
+    "zyxel-11494-mock",
     "zyxel-28770-mock",
     "zyxel-30525-mock",
     "zyxel-4093-mock",
+    "zyxel-42057-mock",
     "zyxel-4473-mock",
+    "zyxel-8234-mock",
     "zyxel-9054-mock",
     "zyxel-nas-29973-mock",
     "zyxel-nas-http-detect-mock",
@@ -8037,6 +8042,15 @@ target "aj-report-mock" {
   context    = "../docker/aj-report-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/aj-report-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "aj-report-swagger-mock" {
+  name       = "aj-report-swagger-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/aj-report-swagger-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/aj-report-swagger-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -52190,6 +52204,15 @@ target "taiko-ag1000-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "talkback-recently-mock" {
+  name       = "talkback-recently-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/talkback-recently-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/talkback-recently-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "talkd-detect-mock" {
   name       = "talkd-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -67664,6 +67687,15 @@ target "zywall-usg-export-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "zyxel-11494-mock" {
+  name       = "zyxel-11494-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/zyxel-11494-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/zyxel-11494-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "zyxel-28770-mock" {
   name       = "zyxel-28770-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -67691,12 +67723,30 @@ target "zyxel-4093-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "zyxel-42057-mock" {
+  name       = "zyxel-42057-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/zyxel-42057-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/zyxel-42057-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "zyxel-4473-mock" {
   name       = "zyxel-4473-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
   context    = "../docker/zyxel-4473-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/zyxel-4473-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "zyxel-8234-mock" {
+  name       = "zyxel-8234-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/zyxel-8234-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/zyxel-8234-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
