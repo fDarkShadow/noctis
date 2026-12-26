@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """WordPress with Wux Blog Editor.
 
-WUX_MODE: vuln (no token stored), configured (token stored, same code), patched (refuses), absent (plugin off,
+WUX_MODE: vuln (no token stored), configured (token stored, same code), patched (hypothetical fix: refuses, no upload route), absent (plugin off,
 readme left), catchall (every URL answers a version number), other (another plugin in the folder).
 """
 import json
@@ -37,7 +37,8 @@ class Handler(BaseHTTPRequestHandler):
             return self.send(200, "=== %s ===\nStable tag: %s\n" % (TITLE, VERSION))
         if MODE not in ("absent", "other"):
             if route == "/" + NS:
-                routes = {"/%s/%s" % (NS, r): {} for r in ("autologin", "image-upload", "plugin-version")}
+                names = ["autologin", "plugin-version"] + ([] if MODE == "patched" else ["image-upload"])
+                routes = {"/%s/%s" % (NS, r): {} for r in names}
                 return self.send(200, json.dumps({"routes": routes}).replace("/", "\\/"), "application/json")
             if route == "/" + NS + "/plugin-version":
                 return self.send(200, "3.0.0" if MODE == "vuln" else "", "application/json")
