@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """WordPress plugin readme files: CoDesigner, Clone and WPvivid Backup (CVE-2024-4371, -10913, -10962).
 
-LOT_MODE: vuln | patched | other (another product's readme under the same paths).
+LOT_MODE: vuln | patched | other (another product's readme under the same paths) |
+oldtitle (affected release with an earlier readme title).
 """
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -15,6 +16,11 @@ PLUGINS = {
     "woolementor": ("CoDesigner - WooCommerce Builder for Elementor", "4.4.1", "4.5"),
     "wp-clone-by-wp-academy": ("Clone", "2.4.6", "2.4.7"),
     "wpvivid-backuprestore": ("Migration, Backup, Staging - WPvivid", "0.9.107", "0.9.108"),
+}
+
+OLD_TITLES = {
+    "woolementor": "Best WooCommerce Builder for Elementor: Customize Checkout, Shop and More",
+    "wpvivid-backuprestore": "Backup & Migration - WPvivid Backup and Migration Plugin",
 }
 
 
@@ -35,7 +41,10 @@ class Handler(BaseHTTPRequestHandler):
             if self.path == "/wp-content/plugins/%s/readme.txt" % slug:
                 version = old if OLD else new
                 name = "Another Plugin" if MODE == "other" else title
-                return self._send(200, "=== %s ===\nContributors: lab\nStable tag: %s\n\n== Changelog ==\n\n= %s =\n* notes\n"
+                prefix = ""
+                if MODE == "oldtitle" and slug in OLD_TITLES:
+                    name, prefix = OLD_TITLES[slug], "\ufeff"
+                return self._send(200, prefix + "=== %s ===\nContributors: lab\nStable tag: %s\n\n== Changelog ==\n\n= %s =\n* notes\n"
                                   % (name, version, version))
         self._send(404, "Not found")
 
