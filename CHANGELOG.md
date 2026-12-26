@@ -1,6 +1,7 @@
 # Changelog
 
 All notable changes to noctis are documented here.
+
 ## [1.2.0] — 2026-12-26
 
 ### Features
@@ -13,7 +14,7 @@ All notable changes to noctis are documented here.
 ### Bug fixes
 
 - **ssh:** Every default credential pair is now tried, not only the first user (#17263)
-- **ssh:** Fix Terrapin false negatives (#17263)
+- **ssh:** Fix Terrapin false negatives; ETM MACs are now reported only when a CBC cipher is offered too (#17263)
 
 ### Performance
 
