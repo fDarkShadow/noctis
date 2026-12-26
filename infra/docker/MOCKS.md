@@ -28724,6 +28724,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - business-directory-plugin/CVE-2024-4443
 - wordpress-learnpress/CVE-2024-4434
 
+## wp-lot4054-mock
+- wordpress-geo-my-wp/CVE-2024-6330
+- wordpress-gutenberg-forms/CVE-2024-6313
+- wordpress-iq-testimonials/CVE-2024-6314
+- wordpress-userswp/CVE-2024-6265
+
 ## wp-lot406-mock
 - wordpress-alisha-williams-theme/CVE-2026-65572
 - wordpress-clothing69-theme/CVE-2026-65571
