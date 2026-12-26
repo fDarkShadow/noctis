@@ -2,6 +2,8 @@
 //! reply. Covers request/response UDP services (DNS, NTP, NetBIOS, SIP,
 //! memcached-UDP, SSDP…) where the feed supplies the payload and matches the reply.
 
+use std::collections::HashMap;
+use std::sync::{Arc, Mutex, OnceLock};
 use std::time::Duration;
 
 use serde::{Deserialize, Serialize};
@@ -61,9 +63,26 @@ fn render(bytes: &[u8]) -> String {
     }
 }
 
+/// Wait for the fixed source port `port`, held until the reply is read. `None` after
+/// 60 s of waiting: the probe then goes on and may fall back to an ephemeral port.
+async fn port_turn(port: u16) -> Option<tokio::sync::OwnedMutexGuard<()>> {
+    static PORTS: OnceLock<Mutex<HashMap<u16, Arc<tokio::sync::Mutex<()>>>>> = OnceLock::new();
+    let lock = PORTS
+        .get_or_init(Default::default)
+        .lock()
+        .unwrap_or_else(|e| e.into_inner())
+        .entry(port)
+        .or_default()
+        .clone();
+    timeout(Duration::from_secs(60), lock.lock_owned())
+        .await
+        .ok()
+}
+
 /// `source_port`: bind the local end to this port first (services that only answer
 /// a fixed client port, e.g. DHCP 68); falls back to an ephemeral port when it
-/// cannot be bound (privileged port without root, already in use).
+/// cannot be bound (privileged port without root, already in use). Probes of this
+/// process that want the same port take turns.
 pub async fn probe(
     host: &str,
     port: u16,
@@ -71,11 +90,15 @@ pub async fn probe(
     timeout_secs: u64,
     source_port: Option<u16>,
 ) -> Result<UdpResult> {
+    // 0 means "any port", same as no option.
+    let source_port = source_port.filter(|p| *p != 0);
+    let _turn = match source_port {
+        Some(sp) => port_turn(sp).await,
+        None => None,
+    };
     let start = std::time::Instant::now();
     let budget = Duration::from_secs(timeout_secs.max(1));
 
-    // 0 means "any port", same as no option.
-    let source_port = source_port.filter(|p| *p != 0);
     let sock = match source_port {
         Some(sp) => match UdpSocket::bind(("0.0.0.0", sp)).await {
             Ok(s) => s,
@@ -245,5 +268,16 @@ mod tests {
         let r = probe("127.0.0.1", 1, b"x", 1, None).await.unwrap();
         assert!(!r.responded);
         assert_eq!(r.length, 0);
+    }
+
+    #[tokio::test]
+    async fn probes_sharing_a_source_port_take_turns() {
+        let want = free_udp_port().await;
+        let server = spawn_fixed_port_server(want).await;
+        let one = probe("127.0.0.1", server, b"a", 3, Some(want));
+        let two = probe("127.0.0.1", server, b"b", 3, Some(want));
+        let (one, two) = tokio::join!(one, two);
+        assert_eq!(one.unwrap().response.as_deref(), Some("a"));
+        assert_eq!(two.unwrap().response.as_deref(), Some("b"));
     }
 }
