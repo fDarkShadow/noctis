@@ -2,7 +2,7 @@
 """Ivanti Avalanche console and SmartDeviceServer mock (CVE-2024-38653, 47008, 47009).
 
 MOCK_MODE: vuln (login page 6.4.3, PUT /mdm/checkin fetches external entities), patched (6.4.5, entities
-refused), other (another console). MOCK_AV_VERSION overrides the announced build.
+refused), readable (/mdm/checkin answers GET with 200), other (another console). MOCK_AV_VERSION overrides the announced build.
 """
 import os
 import re
@@ -34,6 +34,8 @@ class Handler(BaseHTTPRequestHandler):
             version = os.environ.get("MOCK_AV_VERSION") or ("6.4.5.100" if MODE == "patched" else "6.4.3.602")
             return self._send(200, '<html><head><title>%s</title><link rel="stylesheet" '
                                    'href="/AvalancheWeb/css/login.css?v=%s"/></head></html>' % (title, version))
+        if path == "/mdm/checkin" and MODE == "readable":
+            return self._send(200, "a file")
         if path == "/mdm/checkin" and MODE != "other":
             return self._send(405, "Method Not Allowed")
         return self._send(404, "Not found")
@@ -43,7 +45,7 @@ class Handler(BaseHTTPRequestHandler):
         if urlsplit(self.path).path != "/mdm/checkin" or MODE == "other":
             return self._send(404, "Not found")
         m = re.search(r'<!ENTITY % \S+ SYSTEM "(http://[^"]+)"', body)
-        if m and MODE == "vuln":
+        if m and MODE in ("vuln", "readable"):
             try:
                 urllib.request.urlopen(m.group(1), timeout=5).read()
             except OSError:
