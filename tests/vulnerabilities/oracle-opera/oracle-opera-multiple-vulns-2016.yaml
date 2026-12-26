@@ -18,7 +18,7 @@
 # (OID 1.3.6.1.4.1.25623.1.0.106483, GPL-2.0-only). Differences: the NASL then
 # writes default.env through FileReceiver and injects a whoami command to confirm;
 # this feed stops after the harmless servlet fingerprint.
-# CVSS: 6.5 as in the issue; NVD v3 base scores of the three CVEs were not checked.
+# CVSS: 7.9, the highest NVD v3 base score of the three CVEs; NVD does not say which of them covers ProcessInfo.
 uid: 7902f974-19cc-4d03-a76f-aca38a82d42f
 name: "Oracle OPERA exposed Operajserv ProcessInfo servlet (CVE-2016-5563, CVE-2016-5564, CVE-2016-5565)"
 description: |
@@ -32,8 +32,8 @@ description: |
   operaias/default.env file of the installation. Only one harmless GET is sent;
   no file is written and no command is run.
 cves: [CVE-2016-5563, CVE-2016-5564, CVE-2016-5565]
-cvss: 6.5
-severity: medium
+cvss: 7.9
+severity: high
 category: exposure
 confidence_base: 0.30
 tags: [oracle, opera, hospitality, java]
