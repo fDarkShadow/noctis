@@ -1170,6 +1170,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## authenex-asas-mock
 - authenex-asas/CVE-2011-4801
 
+## authentik-forward-auth-mock
+- authentik/CVE-2026-160086
+
 ## authorizer-mock
 - authorizer/CVE-2026-145480
 
@@ -13677,6 +13680,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## imedia-mock
 - eibiz-imedia/CVE-2020-36892
 
+## imperia-cms-mock
+- imperia-cms/CVE-2026-110355
+
 ## impresspages-mock
 - impresspages/CVE-2011-4932
 
@@ -21954,6 +21960,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## rsa-authentication-agent-1118-mock
 - rsa-authentication-agent/CVE-2005-1118
+
+## rsa-authentication-manager-mock
+- rsa-authentication-manager/CVE-2026-103052
 
 ## rsdoctor-mock
 - rsdoctor/CVE-2026-61782

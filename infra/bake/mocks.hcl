@@ -356,6 +356,7 @@ group "default" {
     "audistat-mock",
     "autel-maxicharger-mock",
     "authenex-asas-mock",
+    "authentik-forward-auth-mock",
     "authorizer-mock",
     "autoagent-mock",
     "autobangumi-mock",
@@ -2195,6 +2196,7 @@ group "default" {
     "imap-mock",
     "imap-starttls-detect-mock",
     "imedia-mock",
+    "imperia-cms-mock",
     "impresspages-mock",
     "improveseo-mock",
     "includer-mock",
@@ -4386,6 +4388,7 @@ group "default" {
     "rpi-cam-control-mock",
     "rradio-fm-mock",
     "rsa-authentication-agent-1118-mock",
+    "rsa-authentication-manager-mock",
     "rsdoctor-mock",
     "rsh-service-detect-mock",
     "rstatd-mock",
@@ -9724,6 +9727,15 @@ target "authenex-asas-mock" {
   context    = "../docker/authenex-asas-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/authenex-asas-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "authentik-forward-auth-mock" {
+  name       = "authentik-forward-auth-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/authentik-forward-auth-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/authentik-forward-auth-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -26183,6 +26195,15 @@ target "imedia-mock" {
   context    = "../docker/imedia-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/imedia-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "imperia-cms-mock" {
+  name       = "imperia-cms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/imperia-cms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/imperia-cms-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -45762,6 +45783,15 @@ target "rsa-authentication-agent-1118-mock" {
   context    = "../docker/rsa-authentication-agent-1118-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/rsa-authentication-agent-1118-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "rsa-authentication-manager-mock" {
+  name       = "rsa-authentication-manager-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/rsa-authentication-manager-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/rsa-authentication-manager-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
