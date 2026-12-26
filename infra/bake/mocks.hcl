@@ -1589,6 +1589,7 @@ group "default" {
     "fabrik-folders-mock",
     "facesentry-ssh-mock",
     "facilcms-albums-mock",
+    "factorytalk-view-mock",
     "fake-identd-mock",
     "falkordb-browser-mock",
     "famd-mock",
@@ -3677,6 +3678,7 @@ group "default" {
     "openurgence-vaccin-mock",
     "openvas-administrator-mock",
     "openvas-oap-detect-mock",
+    "openvidreview-mock",
     "openviking-mock",
     "openvpn-as-detect-mock",
     "openvpn-tcp-detect-mock",
@@ -20835,6 +20837,15 @@ target "facilcms-albums-mock" {
   context    = "../docker/facilcms-albums-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/facilcms-albums-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "factorytalk-view-mock" {
+  name       = "factorytalk-view-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/factorytalk-view-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/factorytalk-view-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -39505,6 +39516,15 @@ target "openvas-oap-detect-mock" {
   context    = "../docker/openvas-oap-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/openvas-oap-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "openvidreview-mock" {
+  name       = "openvidreview-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/openvidreview-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/openvidreview-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
