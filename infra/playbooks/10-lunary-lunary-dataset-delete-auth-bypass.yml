@@ -1,0 +1,10 @@
+---
+- name: "lunary-dataset-delete-auth-bypass — Lunary missing authentication"
+  hosts: lunary_dataset_delete
+  gather_facts: false
+  vars:
+    cve_id: "CVE-2024-3761"
+    expected_cves: ["CVE-2024-3761", "CVE-2024-5129", "CVE-2024-5130"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/lunary/lunary-dataset-delete-auth-bypass.yaml"
+  roles:
+    - common_docker
