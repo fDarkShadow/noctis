@@ -44,7 +44,7 @@
   `sitemap.xml`; no form submitted, no JavaScript) feeds the crawl-based web application checks.
 - **One fast binary with a REST API.** Built in Rust, made for automation and CI/CD, and also
   shipped as a small multi-arch container image with no OS and no shell. The whole catalog
-  against one host takes [a few minutes and about 530 MB of RAM](#performance).
+  against one host takes [about a minute and a half and 600 MB of RAM](#performance).
 
 ---
 
@@ -190,19 +190,21 @@ action, variable and the QoD scale.
 
 ## Performance
 
-A full scan of one host, every test in the catalog, on 4 vCPUs:
+Scans of one host with every test in the catalog, on 4 vCPUs:
 
-| Concurrency | Duration | CPU time | Peak RAM |
-|-------------|----------|----------|----------|
-| 5 (default) | 4 min 18 s | 69 s | 532 MB |
-| 50 | 1 min 46 s | 59 s | 532 MB |
+| Scan | Tasks | Duration | CPU time | Peak RAM |
+|------|-------|----------|----------|----------|
+| Whole host, concurrency 5 (default) | 28,904 | 1 min 36 s | 50 s | about 600 MB |
+| Whole host, concurrency 20 | 28,904 | 1 min 20 s | 55 s | about 600 MB |
+| Whole host, concurrency 50 | 28,904 | 1 min 7 s to 1 min 28 s | 44 to 59 s | about 600 MB |
+| One web server only | 13,848 | 33 s | 25 s | 473 MB |
+| SSH only | 84 | 11 s | 2 s | 57 MB |
+| MariaDB only | 1,124 | 3.5 s | 2 s | 72 MB |
 
-That is 28,884 tasks: the target exposed two web servers (WordPress and Apache httpd 2.4.49),
-SSH and MariaDB, so web tests ran once per web port. A scan limited to a handful of tests
-finishes in under a second with about 25 MB.
-
-Measured on the `main` branch in December 2026, with the target on the same machine as the
-scanner. A remote or slow target takes longer, and more open web ports mean more tasks.
+The whole host is two web servers (WordPress and Apache httpd 2.4.49), SSH and MariaDB; the
+web tests run once per web port. Peak RAM and CPU time are those of the noctis process.
+Measured in December 2026 with the targets on the same machine as the scanner. A remote or
+slow target takes longer, and more open web ports mean more tasks.
 
 ---
 
