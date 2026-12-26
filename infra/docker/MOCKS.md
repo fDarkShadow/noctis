@@ -27881,6 +27881,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-vidshop-products-mock
 - wordpress-vidshop/CVE-2026-130055
 
+## wordpress-watchtowerhq-mock
+- wordpress-watchtowerhq/CVE-2024-9933
+
 ## wordpress-wcpa-pro-mock
 - wordpress-woo-custom-product-addons-pro/CVE-2026-4001
 
@@ -27934,6 +27937,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wpguppy/CVE-2025-49910
 
 ## wordpress-wpgym-mock
+- wordpress-wpgym/CVE-2024-9942
 - wordpress-wpgym/CVE-2025-7442
 
 ## wordpress-wproject-theme-mock
@@ -27945,6 +27949,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-wptouch-4779-mock
 - wordpress/CVE-2010-4779
+
+## wordpress-wux-blog-editor-mock
+- wordpress-wux-blog-editor/CVE-2024-9931
+- wordpress-wux-blog-editor/CVE-2024-9932
 
 ## wordpress-xili-language-lang-xss-mock
 - wordpress-xili-language/wordpress-xili-language-lang-xss
