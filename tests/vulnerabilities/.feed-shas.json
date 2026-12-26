@@ -16063,7 +16063,7 @@
   "wordpress-xserver-migrator/CVE-2026-102387.yaml": "b9642f3a7e28b25bcaa8a44de1150c786f10645705c3c32fb6c5d6cab2a48057",
   "wordpress-xstore/CVE-2024-33552.yaml": "21a217542ba4c7c40e01e3931c495a0d82cb1238d88c3b97f71197b0ff319ede",
   "wordpress-xstore/CVE-2026-3326.yaml": "b8699741a57e7eb193c9baf1080eb1a1a5e43de79f6bf325fdbadb7d13c038b1",
-  "wordpress-xstore/xstore-price-filter-sqli.yaml": "ffc1ba9260343046c29ec07e290141e9bec2ad8877df341002121e9be7faa7bf",
+  "wordpress-xstore/xstore-price-filter-sqli.yaml": "d246e007bace3c2674687a89d66a32d6683a02ac57814a1812af3e5e42f7e7f1",
   "wordpress-xv-random-quotes/CVE-2025-30971.yaml": "8748e7077f23411516e5c7d8f5fe0890d6a4a590457ff8331a5558b40e83e570",
   "wordpress-yacht-rental-theme/CVE-2026-62054.yaml": "b67af13297072b38b52102b71d180662e8b7f0af56aadc86f2e015df7241669d",
   "wordpress-yahman-add-ons/CVE-2026-75799.yaml": "69d10f875d36a1590ad8db0dd964f1bfa7cab156f189916a48ac4915b9f6574e",

@@ -273,6 +273,7 @@ steps:
         description: "The theme style.css announces release {{t.version}}, up to 9.3.5. This rests on the version alone."
         remediation: "Update the XStore theme to 9.3.9 or later."
         cves: [CVE-2024-33559]
+        cvss: 9.3
         confidence_delta: 0.4
         qod: 70
         evidence: "themes/xstore/style.css: Version {{t.version}}"
