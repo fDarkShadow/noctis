@@ -7527,6 +7527,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## html5vp-mock
 - wordpress-html5-video-player/CVE-2024-1061
+- wordpress-html5-video-player/CVE-2024-5522
 
 ## http-client-cert-required-mock
 - general/http-client-certificate-required
@@ -23838,6 +23839,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## splunk-pg-mock
 - splunk/CVE-2026-20253
 
+## spoiler-fox-wp-mock
+- wordpress-affiliate-super-assistent/CVE-2024-8478
+- wordpress-simple-spoiler/CVE-2024-8479
+- wordpress-social-auto-poster/CVE-2024-6750
+- wordpress-woocommerce-currency-switcher/CVE-2024-8271
+- wordpress-woocommerce-pdf-vouchers/CVE-2024-7027
+
 ## spon-broadcast-mock
 - spon-broadcast/CVE-2024-13982
 
@@ -26368,6 +26376,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## whmcs-dl-mock
 - whmcs/whmcs-dl-invoice-id-sqli
 
+## wholesalex-lot4120-mock
+- wordpress-easy-checkout-field-editor/CVE-2024-25925
+- wordpress-pie-register/CVE-2024-27957
+- wordpress-salon-booking/CVE-2024-30510
+- wordpress-wholesalex/CVE-2024-30224
+- wordpress-wp-migrate/CVE-2024-30225
+
 ## wiccle-member-search-xss-mock
 - wiccle-web-builder/wiccle-member-search-xss
 
@@ -28392,6 +28407,15 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wowza-streaming-engine-detect-mock
 - wowza-streaming-engine/wowza-streaming-engine-detect
+
+## wp-2024-lot4118-mock
+- wordpress-aadmy/CVE-2024-9837
+- wordpress-enable-shortcodes-widgets/CVE-2024-9846
+- wordpress-enable-shortcodes-widgets/CVE-2024-9846-comment
+- wordpress-redux-framework/CVE-2024-6828
+- wordpress-social-link-pages/CVE-2024-3555
+- wordpress-uix-slideshow/CVE-2024-9839
+- wordpress-uix-slideshow/CVE-2024-9839-comment
 
 ## wp-2025-lot2182-mock
 - wordpress-azurecurve-shortcodes-in-comments/CVE-2025-2809
