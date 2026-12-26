@@ -75,9 +75,10 @@ class Handler(BaseHTTPRequestHandler):
         if path != "/wp-content/plugins/canto/includes/lib/download.php":
             return self.reply(404, "Not found")
         abspath = query.get("wp_abspath", [""])[0]
-        if version != "3.0.6":
+        if version == "3.0.7":
             return self.reply(500, "")
-        if abspath != "../../../../..":
+        # 3.0.9 ignores wp_abspath and always redirects to the login page
+        if version == "3.0.6" and abspath != "../../../../..":
             if VARIANT == "errors":
                 return self.reply(200, "<br />\n<b>Warning</b>:  require_once(" + abspath +
                                   "/wp-admin/admin.php): Failed to open stream\n")
