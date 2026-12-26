@@ -2110,6 +2110,7 @@ group "default" {
     "htdig-mock",
     "html5-video-player-4534-mock",
     "html5radio-debounce-instawp-fami-mock",
+    "html5vp-mock",
     "http-client-cert-required-mock",
     "http-cookie-httponly-attribute-mock",
     "http-cookie-secure-attribute-mock",
@@ -6701,6 +6702,7 @@ group "default" {
     "ziproxy-2350-mock",
     "ziproxy-mock",
     "zitadel-mock",
+    "zkbio-cvsecurity-mock",
     "zkbiosecurity-tomcat-manager-mock",
     "zkeacms-mock",
     "zksoftware-webserver-mock",
@@ -25606,6 +25608,15 @@ target "html5radio-debounce-instawp-fami-mock" {
   context    = "../docker/html5radio-debounce-instawp-fami-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/html5radio-debounce-instawp-fami-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "html5vp-mock" {
+  name       = "html5vp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/html5vp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/html5vp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -66703,6 +66714,15 @@ target "zitadel-mock" {
   context    = "../docker/zitadel-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/zitadel-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "zkbio-cvsecurity-mock" {
+  name       = "zkbio-cvsecurity-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/zkbio-cvsecurity-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/zkbio-cvsecurity-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
