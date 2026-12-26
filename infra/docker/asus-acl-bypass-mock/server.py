@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""ASUS router web interface mock for the path-based login bypass (CVE-2024-3080 feed).
+"""ASUS router web interface mock for the path-based login bypass (asus-dsl-ac88u-path-auth-bypass feed).
 
 ASUS_MODE=vuln      /js/..%2f%2f/ and /images/..%2f%2f/ skip the login check
 ASUS_MODE=images    only the /images/ prefix is accepted
