@@ -22,9 +22,9 @@ MODE = os.environ.get("YOTU_MODE", "patched")
 GALLERY = os.environ.get("YOTU_GALLERY", "home")
 PREFIX = os.environ.get("YOTU_PREFIX", "")
 NONCE = "3989c1661b"
-VERSION = "1.4" if MODE == "patched" else "1.3.13"
+VERSION = "1.3.13" if MODE == "vuln" else "1.4"
 README = "=== Video Gallery - YouTube Playlist, Channel Gallery by YotuWP ===\nContributors: yotuwp\nStable tag: %s\n\n== Changelog ==\n\n= %s =\n* Release.\n" % (VERSION, VERSION)
-OPML = '<?xml version="1.0"?>\n<opml version="1.0">\n\t<head>\n\t\t<!-- generator="WordPress/6.4.3" -->\n\t</head>\n\t<body>\n</body>\n</opml>\n'
+OPML = '<?xml version="1.0"?>\n<opml version="1.0">\n\t<head>\n\t\t<dateCreated>Sat, 26 Dec 2026 16:31:07 GMT</dateCreated>\n\t\t<!-- generator="WordPress/6.4.3" -->\n\t</head>\n\t<body>\n</body>\n</opml>\n'
 
 
 def js(value):
