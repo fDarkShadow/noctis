@@ -13089,6 +13089,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-job-portal/CVE-2025-48273
 - wordpress-wp-jobsearch/CVE-2024-11917
 - wordpress-wp-jobsearch/CVE-2024-11925
+- wordpress-wp-jobsearch/CVE-2024-43931
+- wordpress-wp-jobsearch/CVE-2024-47636
 - wordpress-wp-jobsearch/CVE-2024-8615
 - wordpress-wp-maintenance-mode/CVE-2018-20154
 - wordpress-wp-maintenance-mode/CVE-2018-20155
@@ -27874,6 +27876,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-pods-ajax-mock
 - wordpress-pods/CVE-2026-19598
+
+## wordpress-poi-2024-mock
+- wordpress-disc-golf-manager/CVE-2024-48026
+- wordpress-ip-loc8/CVE-2024-48028
+- wordpress-telecash-ricaricaweb/CVE-2024-48030
 
 ## wordpress-popup-by-supsystic-73381-mock
 - wordpress-popup-by-supsystic/CVE-2026-73381

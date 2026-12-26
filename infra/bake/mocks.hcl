@@ -6079,6 +6079,7 @@ group "default" {
     "wordpress-pma-mod-mock",
     "wordpress-pods-115511-mock",
     "wordpress-pods-ajax-mock",
+    "wordpress-poi-2024-mock",
     "wordpress-popup-by-supsystic-73381-mock",
     "wordpress-premium-2026-mock",
     "wordpress-printcart-19803-mock",
@@ -61146,6 +61147,15 @@ target "wordpress-pods-ajax-mock" {
   context    = "../docker/wordpress-pods-ajax-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-pods-ajax-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-poi-2024-mock" {
+  name       = "wordpress-poi-2024-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-poi-2024-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-poi-2024-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
