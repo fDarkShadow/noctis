@@ -2,7 +2,7 @@
 """WP Job Portal shortcode pages (CVE-2024-7950).
 
 WPJP_MODE    vuln | patched | readme_only (vulnerable version, page not reachable) |
-             echo (every page holds an OPML document) | other (no plugin)
+             echo (every page holds an OPML document) | no_readme (vulnerable, readme.txt blocked) | other (no plugin)
 WPJP_PREFIX  optional WordPress directory (e.g. /wordpress)
 """
 import os
@@ -32,13 +32,13 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         url = urlsplit(self.path)
         query = parse_qs(url.query)
-        if MODE != "other" and url.path == PREFIX + "/wp-content/plugins/wp-job-portal/readme.txt":
+        if MODE not in ("other", "no_readme") and url.path == PREFIX + "/wp-content/plugins/wp-job-portal/readme.txt":
             return self._send(200, "=== WP Job Portal - A Complete Recruitment System ===\nStable tag: %s\n" % VERSION, "text/plain")
         if url.path != PREFIX + "/" or query.get("pagename") != ["wp-job-portal-jobseeker-controlpanel"] or MODE == "readme_only":
             return self._send(404, "Not found")
         layout = query.get("wpjobportallt", [""])[0]
         body = '<div id="wpjobportal-wrapper"></div>'
-        if MODE == "echo" or (MODE == "vuln" and layout == "../../../../../../wp-links-opml"):
+        if MODE == "echo" or (MODE in ("vuln", "no_readme") and layout == "../../../../../../wp-links-opml"):
             body += OPML
         self._send(200, "<html><body>%s</body></html>" % body)
 

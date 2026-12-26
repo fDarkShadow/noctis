@@ -2,6 +2,7 @@
 """Flowise login check (CVE-2024-8181).
 
 FLOWISE_MODE  vuln     a public route named anywhere in the URL skips the login
+              old      same flaw, on a release whose public list has no /api/v1/ping
               patched  only the path is compared
               open     no username set: the API answers anyone
               other    another application with the same routes
@@ -33,7 +34,8 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(200, "<html><head><title>%s</title></head></html>" % title, "text/html")
         if path != "/api/v1/chatflows":
             return self._send(404, "{}")
-        skips = MODE in ("vuln", "other") and "/api/v1/ping" in self.path
+        public = ["/api/v1/prediction/"] + ([] if MODE == "old" else ["/api/v1/ping"])
+        skips = MODE in ("vuln", "old", "other") and any(route in self.path for route in public)
         if MODE == "open" or skips:
             return self._send(200, "[]")
         self._send(401, "")
