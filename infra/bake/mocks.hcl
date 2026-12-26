@@ -2251,6 +2251,7 @@ group "default" {
     "intrusion-securenet-provider-mock",
     "intrusion-securenet-sensor-mock",
     "inverseflow-mock",
+    "invision-30163-mock",
     "invision-community-47916-mock",
     "invision-power-board-1785-mock",
     "invision-power-board-mock",
@@ -2678,6 +2679,7 @@ group "default" {
     "laravel-token-guard-mock",
     "larecipe-mock",
     "lasernet-cms-sqli-mock",
+    "last-viewed-posts-mock",
     "latepoint-sqli-mock",
     "latest-registered-users-mock",
     "laundry-system-mock",
@@ -4486,6 +4488,7 @@ group "default" {
     "scripteen-image-hosting-mock",
     "scrutinizer-mock",
     "sdmc-ne6037-mock",
+    "seacms-29275-mock",
     "seagate-blackarmor-detect-mock",
     "seagate-blackarmor-mock",
     "seagate-central-mock",
@@ -26692,6 +26695,15 @@ target "inverseflow-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "invision-30163-mock" {
+  name       = "invision-30163-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/invision-30163-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/invision-30163-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "invision-community-47916-mock" {
   name       = "invision-community-47916-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -30506,6 +30518,15 @@ target "lasernet-cms-sqli-mock" {
   context    = "../docker/lasernet-cms-sqli-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/lasernet-cms-sqli-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "last-viewed-posts-mock" {
+  name       = "last-viewed-posts-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/last-viewed-posts-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/last-viewed-posts-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -46658,6 +46679,15 @@ target "sdmc-ne6037-mock" {
   context    = "../docker/sdmc-ne6037-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sdmc-ne6037-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "seacms-29275-mock" {
+  name       = "seacms-29275-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/seacms-29275-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/seacms-29275-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

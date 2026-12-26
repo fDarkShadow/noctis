@@ -13849,6 +13849,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## inverseflow-mock
 - inverseflow/xss-ticketview
 
+## invision-30163-mock
+- invision-power-board/CVE-2024-30163
+
 ## invision-community-47916-mock
 - invision-power-board/CVE-2025-47916
 
@@ -15223,6 +15226,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## lasernet-cms-sqli-mock
 - lasernet-cms/index-id-sqli
+
+## last-viewed-posts-mock
+- wordpress-last-viewed-posts/CVE-2024-3070
 
 ## latepoint-sqli-mock
 - wordpress-latepoint/CVE-2026-96662
@@ -22269,6 +22275,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## sdmc-ne6037-mock
 - sdmc-ne6037/CVE-2026-24444
+
+## seacms-29275-mock
+- seacms/CVE-2024-29275
 
 ## seagate-blackarmor-detect-mock
 - seagate-blackarmor/seagate-blackarmor-detect
