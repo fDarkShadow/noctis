@@ -26270,6 +26270,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## whmcs-dl-mock
 - whmcs/whmcs-dl-invoice-id-sqli
 
+## wholesalex-lot4120-mock
+- wordpress-easy-checkout-field-editor/CVE-2024-25925
+- wordpress-pie-register/CVE-2024-27957
+- wordpress-salon-booking/CVE-2024-30510
+- wordpress-wholesalex/CVE-2024-30224
+- wordpress-wp-migrate/CVE-2024-30225
+
 ## wiccle-member-search-xss-mock
 - wiccle-web-builder/wiccle-member-search-xss
 

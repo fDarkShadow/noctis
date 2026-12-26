@@ -5681,6 +5681,7 @@ group "default" {
     "whmcs-cart-templatefile-traversal-mock",
     "whmcs-detect-mock",
     "whmcs-dl-mock",
+    "wholesalex-lot4120-mock",
     "wiccle-member-search-xss-mock",
     "wiccle-web-builder-mock",
     "wideimage-5519-mock",
@@ -57528,6 +57529,15 @@ target "whmcs-dl-mock" {
   context    = "../docker/whmcs-dl-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/whmcs-dl-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wholesalex-lot4120-mock" {
+  name       = "wholesalex-lot4120-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wholesalex-lot4120-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wholesalex-lot4120-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
