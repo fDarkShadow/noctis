@@ -714,6 +714,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## apache-archiva-mock
 - apache-archiva/CVE-2011-1026
 - apache-archiva/CVE-2011-1077
+- apache-archiva/CVE-2024-27139
 
 ## apache-cve-2021-41773
 - apache-httpd/CVE-2021-41773
@@ -2734,6 +2735,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## chronoframe-mock
 - chronoframe/CVE-2026-111650
+
+## chuanhuchatgpt-mock
+- chuanhuchatgpt/CVE-2024-2217
 
 ## churchcrm-39339-mock
 - churchcrm/CVE-2026-39339
@@ -7481,6 +7485,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-instawp-connect/CVE-2025-31387
 - wordpress-lbg-cleverbakery/CVE-2025-31070
 - wordpress-woo-product-feed-marketing-channels/CVE-2025-31377
+
+## html5vp-mock
+- wordpress-html5-video-player/CVE-2024-1061
 
 ## http-client-cert-required-mock
 - general/http-client-certificate-required
@@ -13825,6 +13832,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - idoit/idoit-lang-lfi
 
 ## idurar-mock
+- apache-archiva/CVE-2024-27139
+- idurar/CVE-2024-25164
 - idurar/CVE-2026-72600
 
 ## ifm-filemanager-mock
@@ -16387,6 +16396,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## maian-gallery-mock
 - maian-gallery/maian-gallery-search-type-sqli
 
+## mailcow-41959-mock
+- mailcow/CVE-2024-41959
+
 ## mailenable-0389-mock
 - mailenable/CVE-2012-0389
 
@@ -16880,6 +16892,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## mgb-guestbook-mock
 - mgb-guestbook/CVE-2018-25411
+
+## micollab-47189-mock
+- micollab/CVE-2024-47189
 
 ## micollab-47223-mock
 - micollab/CVE-2024-47223
@@ -20259,6 +20274,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ovidentia-mult-vuln-mock
 - ovidentia/ovidentia-gantt-xss
+
+## ovirt-engine-0822-mock
+- ovirt-engine/CVE-2024-0822
 
 ## owa-1456-mock
 - open-web-analytics/CVE-2014-1456
