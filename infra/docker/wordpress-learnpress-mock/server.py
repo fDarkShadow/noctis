@@ -1,9 +1,13 @@
 #!/usr/bin/env python3
 """LearnPress mock for CVE-2026-13765.
 Modes (LEARNPRESS_MODE): vuln (4.4.1), noroute (4.4.1 with the REST route unreachable),
-patched (4.4.2), other (not WordPress)."""
+patched (4.4.2), other (not WordPress).
+CVE-2024-8529 modes: sqli-vuln (4.2.7, computes the extra column), sqli-nocourse (4.2.7, no published course),
+sqli-patched (4.2.7.1, column ignored), sqli-echo (quotes the request, not LearnPress)."""
 import os
+import re
 from http.server import BaseHTTPRequestHandler, HTTPServer
+from urllib.parse import unquote
 
 from mocklib import serve
 
@@ -22,7 +26,25 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
+    def _sqli_get(self):
+        path = unquote(self.path)
+        if MODE == "sqli-echo":
+            return self._send(200, "<pre>%s</pre>" % path)
+        if path == "/wp-content/plugins/learnpress/readme.txt":
+            version = "4.2.7.1" if MODE == "sqli-patched" else "4.2.7"
+            return self._send(200, "=== LearnPress - WordPress LMS Plugin ===\nStable tag: %s\n" % version, "text/plain")
+        if path.startswith("/wp-json/lp/v1/courses/archive-course?"):
+            column = ""
+            m = re.search(r"CONCAT\(0x([0-9a-f]+),(\d+)\*(\d+)\) AS nx", path)
+            if MODE == "sqli-vuln" and m:
+                column = ',"nx":"%s%d"' % (bytes.fromhex(m.group(1)).decode(), int(m.group(2)) * int(m.group(3)))
+            courses = "" if MODE == "sqli-nocourse" else '{"ID":"11"%s}' % column
+            return self._send(200, '{"status":"success","data":{"courses":[%s]}}' % courses, "application/json")
+        return self._send(404, "Not found")
+
     def do_GET(self):
+        if MODE.startswith("sqli-"):
+            return self._sqli_get()
         if MODE != "other" and self.path == "/wp-content/plugins/learnpress/readme.txt":
             version = "4.4.2" if MODE == "patched" else "4.4.1"
             self._send(200, "=== LearnPress - WordPress LMS Plugin for Create and Sell Online Courses ===\n"

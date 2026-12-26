@@ -3,7 +3,8 @@
 
 BOOKING_MODE=vuln|patched. BOOKING_VARIANT: "nonce" (the calendar request requires a security token),
 "other" (no plugin, every page answers), "slow" (every calendar request takes the same three seconds),
-"noreadme" (the plugin readme is blocked). BOOKING_BASE: directory WordPress lives in ("" or "/blog");
+"noreadme" (the plugin readme is blocked),
+"oldtitle" (security token required, readme titled "WP Booking Calendar" as in 9.9). BOOKING_BASE: directory WordPress lives in ("" or "/blog");
 nothing answers outside it."""
 import os
 import re
@@ -22,6 +23,8 @@ Contributors: wpdevelop, oplugins
 Requires at least: 5.3
 Stable tag: {VERSION}
 """
+if VARIANT == "oldtitle":
+    README = README.replace("=== Booking", "=== WP Booking").replace(VERSION, "9.9" if VULN else "10.14.9")
 SLEEP = re.compile(r"^2000-01-01' \) OR \(SELECT 1 FROM \(SELECT SLEEP\((\d)\)\)a\d+\) AND \( '1'='1$")
 
 
@@ -54,7 +57,7 @@ class Handler(BaseHTTPRequestHandler):
         if self.path != BASE + "/wp-admin/admin-ajax.php" or form.get("action") != ["WPBC_AJX_CALENDAR_LOAD"]:
             self._send(400, "0")
             return
-        if VARIANT == "nonce":
+        if VARIANT in ("nonce", "oldtitle"):
             self._send(403, "-1")
             return
         m = SLEEP.match(form.get("calendar_request_params[dates_to_check][]", [""])[0])

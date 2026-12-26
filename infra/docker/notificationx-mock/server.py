@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 import os
 import re
-from http.server import BaseHTTPRequestHandler, HTTPServer
+import time
+from http.server import BaseHTTPRequestHandler, HTTPServer, ThreadingHTTPServer
 import hashlib
 import json
 from urllib.parse import parse_qs, urlparse
@@ -49,6 +50,19 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(200, "true", "application/json")
         self._send(401, '{"success":false,"data":{"message":"There is no notification created with this id:Array"}}', "application/json")
 
+    # CVE-2024-1698: the analytics route. 2.8.2 passes `type` to the UPDATE as a column name.
+    def do_POST(self):
+        query = parse_qs(urlparse(self.path).query)
+        form = parse_qs(self.rfile.read(int(self.headers.get("Content-Length") or 0)).decode("latin-1"))
+        if query.get("rest_route", [""])[0] != "/notificationx/v1/analytics" or VARIANT == "absent":
+            return self._send(404, '{"code":"rest_no_route"}', "application/json")
+        m = re.fullmatch(r"clicks` = IF\((\d+)\*(\d+)=(\d+),SLEEP\((\d+)\),0\) \+ `clicks", form.get("type", [""])[0])
+        if VARIANT == "slow" and form.get("type", [""])[0] != "views":
+            time.sleep(3)
+        elif VULN and m and int(m[1]) * int(m[2]) == int(m[3]):
+            time.sleep(int(m[4]))
+        self._send(200, '{"success":true}', "application/json")
+
 
 if __name__ == "__main__":
-    serve(Handler, HTTPServer)
+    serve(Handler, ThreadingHTTPServer)
