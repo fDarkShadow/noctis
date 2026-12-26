@@ -5731,6 +5731,7 @@ group "default" {
     "wordpress-cf7-upload-mock",
     "wordpress-cf7integrations-6445-mock",
     "wordpress-charitable-73994-mock",
+    "wordpress-chartify-mock",
     "wordpress-chaty-medrx-mock",
     "wordpress-cherry-plugin-mock",
     "wordpress-ciyashop-wpams-mock",
@@ -5752,6 +5753,7 @@ group "default" {
     "wordpress-custom-api-generator-mock",
     "wordpress-custom-css-js-php-mock",
     "wordpress-dash-mock",
+    "wordpress-debug-tool-mock",
     "wordpress-debugger-troubleshooter-mock",
     "wordpress-designfolio-plus-mock",
     "wordpress-directiq-mock",
@@ -57807,6 +57809,15 @@ target "wordpress-charitable-73994-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-chartify-mock" {
+  name       = "wordpress-chartify-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-chartify-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-chartify-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-chaty-medrx-mock" {
   name       = "wordpress-chaty-medrx-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -57993,6 +58004,15 @@ target "wordpress-dash-mock" {
   context    = "../docker/wordpress-dash-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-dash-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-debug-tool-mock" {
+  name       = "wordpress-debug-tool-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-debug-tool-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-debug-tool-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
