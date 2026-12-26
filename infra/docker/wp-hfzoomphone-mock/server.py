@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """WordPress with Hash Form, WPZOOM Addons for Elementor and Login with phone number
 (CVE-2024-5084, -5147, -5150). HZP_MODE: vuln, patched, vuln_nononce (affected releases, no public nonce),
-vuln_subpage (posts grid only on an inner page), catchall."""
+vuln_subpage (posts grid only on an inner page),
+vuln_noexec (upload accepted, PHP not run), catchall."""
 import json
 import os
 import re
@@ -37,7 +38,7 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
     def _home(self):
-        page = "<html><head></head><body>"
+        page = '<html><head><link href="/wp-content/themes/x/style.css"></head><body>'
         if MODE != "vuln_nononce":
             page += ('<script>var idehweb_lwp = {"ajaxurl":"x","nonce":"%s"};</script>\n'
                      '<script>var hashform_vars = {"ajaxurl":"x","ajax_nounce":"%s","preview_img":""};</script>\n'
@@ -60,8 +61,7 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(200, self._home())
         if url.path == "/blog-grid/" and MODE == "vuln_subpage":
             return self._send(200, "<html><body>%s</body></html>" % GRID)
-        if url.path in UPLOADS:
-            del UPLOADS[url.path]
+        if UPLOADS.pop(url.path, False):
             return self._send(200, "noctis-4011")
         if url.path == "/wp-admin/admin-ajax.php" and query.get("action") == ["lwp_ajax_register"]:
             if query.get("nonce") != [NONCE]:
@@ -99,7 +99,7 @@ class Handler(BaseHTTPRequestHandler):
             if not re.fullmatch(r"noctis[0-9a-f]+\.php", name) or "unlink(__FILE__)" not in raw:
                 return self._send(200, '{"error":"unexpected probe"}')
             path = "/wp-content/uploads/hashform/temp/" + name
-            UPLOADS[path] = True
+            UPLOADS[path] = MODE != "vuln_noexec"
             url_json = ("http://lab" + path).replace("/", "\\/")
             return self._send(200, '{"success":true,"url":"%s","path":"x"}' % url_json, "application/json")
         return self._send(400, "0")
