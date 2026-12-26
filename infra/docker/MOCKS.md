@@ -5752,6 +5752,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## facilcms-albums-mock
 - facilcms/facilcms-modules-albums-id-sqli
 
+## factorytalk-view-mock
+- factorytalk-view/CVE-2024-45824
+
 ## fake-identd-mock
 - general/fake-identd
 
@@ -16201,6 +16204,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## luischen-my-site-mock
 - my-site/my-site-admin-auth-bypass
 
+## lunary-mock
+- lunary/CVE-2024-7475
+- lunary/lunary-dataset-delete-auth-bypass
+
 ## lunna-catamaran-theme-mock
 - wordpress-basil-theme/CVE-2025-58940
 - wordpress-catamaran-theme/CVE-2025-58936
@@ -19845,6 +19852,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## openvas-oap-detect-mock
 - greenbone/openvas-administrator-detect
+
+## openvidreview-mock
+- openvidreview/CVE-2024-46054
 
 ## openviking-mock
 - openviking/CVE-2026-22207
