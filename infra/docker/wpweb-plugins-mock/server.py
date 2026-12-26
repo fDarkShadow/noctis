@@ -19,7 +19,7 @@ PRODUCT = os.environ.get("MOCK_PRODUCT", "vouchers")
 MODE = os.environ.get("MOCK_MODE", "readme")
 VERSION = os.environ.get("MOCK_VERSION", "1.0.0")
 PREFIX = os.environ.get("MOCK_PREFIX", "")
-WP = "6.6.1"
+WP = "1.5.0"
 
 # product: (slug, readme title, public asset)
 PRODUCTS = {
