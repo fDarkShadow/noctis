@@ -1043,6 +1043,7 @@ group "default" {
     "cwp-67888-mock",
     "cwp-detect-mock",
     "cyberaudit-web-mock",
+    "cyberpanel-51568-mock",
     "cyberpanel-mock",
     "cyberstrong-eshop-mock",
     "cyclades-detect-mock",
@@ -3264,6 +3265,7 @@ group "default" {
     "myre-agent-sqli-mock",
     "myre-mock",
     "myscada-mypro-24865-mock",
+    "myscada-mypro-47407-mock",
     "myserver-2516-mock",
     "myserver-mock",
     "mysql-enterprise-monitor-detect-mock",
@@ -15881,6 +15883,15 @@ target "cyberaudit-web-mock" {
   context    = "../docker/cyberaudit-web-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cyberaudit-web-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cyberpanel-51568-mock" {
+  name       = "cyberpanel-51568-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cyberpanel-51568-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cyberpanel-51568-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -35743,6 +35754,15 @@ target "myscada-mypro-24865-mock" {
   context    = "../docker/myscada-mypro-24865-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/myscada-mypro-24865-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "myscada-mypro-47407-mock" {
+  name       = "myscada-mypro-47407-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/myscada-mypro-47407-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/myscada-mypro-47407-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

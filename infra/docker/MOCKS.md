@@ -3926,6 +3926,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cyberaudit-web-mock
 - cyberaudit-web/CVE-2025-22375
 
+## cyberpanel-51568-mock
+- cyberpanel/CVE-2024-51568
+
 ## cyberpanel-mock
 - cyberpanel/CVE-2024-51567
 
@@ -17216,6 +17219,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## myscada-mypro-24865-mock
 - myscada-mypro/CVE-2025-24865
+
+## myscada-mypro-47407-mock
+- myscada-mypro/CVE-2024-47407
+- myscada-mypro/CVE-2024-52034
 
 ## myserver-2516-mock
 - myserver/CVE-2004-2516
