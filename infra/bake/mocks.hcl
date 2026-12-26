@@ -2327,6 +2327,7 @@ group "default" {
     "ivanti-epmm-mock",
     "ivanti-ics-0282-mock",
     "ivanti-ics-104935-mock",
+    "ivanti-ics-22024-mock",
     "ivanti-ics-mock",
     "ivanti-mock",
     "ivanti-rce-mock",
@@ -27448,6 +27449,15 @@ target "ivanti-ics-104935-mock" {
   context    = "../docker/ivanti-ics-104935-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ivanti-ics-104935-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ivanti-ics-22024-mock" {
+  name       = "ivanti-ics-22024-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ivanti-ics-22024-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ivanti-ics-22024-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

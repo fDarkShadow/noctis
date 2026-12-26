@@ -14116,6 +14116,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - ivanti-epm/CVE-2026-1603
 
 ## ivanti-epmm-7821-mock
+- ivanti-epmm/CVE-2024-36130
 - ivanti-epmm/CVE-2026-7821
 
 ## ivanti-epmm-mock
@@ -14127,6 +14128,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ivanti-ics-104935-mock
 - ivanti-ics/CVE-2026-104935
+
+## ivanti-ics-22024-mock
+- ivanti-ics/CVE-2024-22024
 
 ## ivanti-ics-mock
 - ivanti-ics/CVE-2025-22457
@@ -21184,6 +21188,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - avada-builder/CVE-2024-13345
 - ivanti-avalanche/CVE-2024-13179
 - ivanti-avalanche/CVE-2024-13181
+- ivanti-avalanche/CVE-2024-38652
 - wordpress-quiz-maker-pro/CVE-2024-10633
 - wordpress-wordpress-popular-posts/CVE-2024-11733
 
