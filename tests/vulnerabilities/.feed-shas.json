@@ -263,7 +263,7 @@
   "apache-guacamole/guacamole-default-credentials.yaml": "e9e8e70cef765e7807070f8afa94d34c0836a4eb6792906ff05dc7520fbbd788",
   "apache-hive/CVE-2026-53561.yaml": "5747955792a032981546d7c92d951f30eeddcff935a552d6543426e25fd272c0",
   "joomla-easy-folder-listing-pro/CVE-2024-11145.yaml": "81d186333843a93587aecc5f4cb40a457f6664699d09f1b6f99e157ec93d8b3e",
-  "wordpress-woocommerce-point-of-sale/CVE-2024-11281.yaml": "8bea5c880362ef7c3112d374bf1289fabe1893d1eabb94692919a9bbda9e5fdc",
+  "wordpress-woocommerce-point-of-sale/CVE-2024-11281.yaml": "0c21f921ad05bc3cb8d291819b46a8daabf54f81dfe1a74fbe17572701f68c8e",
   "apache-httpd/CVE-2001-0731.yaml": "9f59cbe433ecaf238bc71aa5d35a0b2f87718fc4dfbc77c39251afd6bd768d1d",
   "apache-httpd/CVE-2001-1013.yaml": "7c0633fee13cdaae48373c289a0b921f9936ff0607e3bdedb2ac9e0be13bbdda",
   "apache-httpd/CVE-2001-1379.yaml": "203410e8d1e5f9902c752d303f32d0451d558f87c7ebf82885a235d3e6fc24e0",
