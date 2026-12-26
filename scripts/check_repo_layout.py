@@ -14,7 +14,7 @@ ALLOWED_ROOT = {
     ".cargo", ".claude", ".devcontainer", ".dockerignore", ".github", ".gitignore",
     "CHANGELOG.md", "CITATION.cff", "CLAUDE.md", "CODE_OF_CONDUCT.md", "CONTRIBUTING.md",
     "Cargo.lock", "Cargo.toml", "Dockerfile", "LICENSE", "README.md", "SECURITY.md",
-    "assets", "automation", "cliff.toml", "docs", "infra", "schemas", "scripts", "src",
+    "assets", "automation", "cliff.toml", "docs", "examples", "infra", "schemas", "scripts", "src",
     "tests", ".gitattributes"
 }
 # Rejected anywhere in the tree.
