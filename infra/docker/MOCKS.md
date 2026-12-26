@@ -8259,6 +8259,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - kibana/CVE-2015-4093
 - kibana/CVE-2015-8131
 - logsign/CVE-2024-5716
+- logsign/CVE-2024-5718
+- logsign/CVE-2024-5721
 - logsign/CVE-2025-1044
 - lookyloo/CVE-2026-146430
 - magento/CVE-2009-0541
@@ -8722,6 +8724,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-goza-theme/CVE-2025-10690
 - wordpress-gravity-forms-google-sheets/CVE-2025-60209
 - wordpress-grip-theme/CVE-2025-26735
+- wordpress-hash-form/CVE-2024-5085
 - wordpress-hdforms/CVE-2025-68912
 - wordpress-hockeydata-los/CVE-2025-26889
 - wordpress-homey-login-register/CVE-2024-11951
@@ -8922,6 +8925,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wso2/CVE-2025-10611
 - yeswiki/CVE-2026-104445
 - yoshop/CVE-2025-56161
+- zen-cart/CVE-2024-5762
 - zitadel/CVE-2025-64717
 - zitadel/CVE-2026-105211
 - zitadel/CVE-2026-119128
