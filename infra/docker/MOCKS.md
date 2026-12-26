@@ -666,6 +666,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## anima-gallery-mock
 - anima-gallery/CVE-2015-4415
 
+## anka-build-cloud-mock
+- anka-build-cloud/CVE-2024-41163
+- anka-build-cloud/CVE-2024-41922
+
 ## annuaire-0899-mock
 - annuaire/CVE-2012-0899
 
@@ -19125,6 +19129,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## nivocart-mock
 - nivocart/CVE-2026-111277
 
+## nixos-hydra-mock
+- nixos-hydra/CVE-2024-45049
+
 ## nntp-detect-mock
 - nntp/nntp-detect
 
@@ -25528,6 +25535,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## voltronic-mock
 - voltronic-snmp-web-pro/CVE-2026-22192
 - voltronic-snmp-web-pro/CVE-2026-22199
+
+## vonets-traversal-mock
+- vonets/CVE-2024-41936
 
 ## vordel-traversal-mock
 - vordel/vordel-gateway-manager-traversal
