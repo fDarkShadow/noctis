@@ -9,7 +9,7 @@ from urllib.parse import parse_qs, urlsplit
 from mocklib import serve
 
 VULN = os.environ.get("LOT4143_MODE", "patched") == "vuln"
-# "" (the plugin), "catchall" (reflects every request) or "cookieblind" (same notice with or without cookie) or "nonotice" (no switch notice)
+# "" (the plugin), "catchall" (reflects every request) or "cookieblind" (same notice with or without cookie) or "nonotice" (no switch notice), "full" (five agents already: no fields in the New Agent form)
 EXTRA = os.environ.get("MOCK_MODE", "")
 SITE = "http://wp.example.test"
 NOTICE = ('<div id="switch_back_user"><p>You are logged in as . <a href="' + SITE +
@@ -63,7 +63,9 @@ class Handler(BaseHTTPRequestHandler):
         action = q.get("action", "")
         if action == "workstation_ajax" and VULN:
             if q.get("param") == "add_users":
-                return self._send(200, '<form id="add_Questions" action="#" method="post"><input type="text" name="first_name"></form>')
+                field = ('<div class="alert alert-danger">Please upgrade your plugin to PRO version to add more users. </div>'
+                         if EXTRA == "full" else '<input type="text" name="first_name">')
+                return self._send(200, '<form id="add_Questions" action="#" method="post">' + field + '</form>')
             return self._send(200, '{"msg":"Something was wrong"}')
         if action == "get_all_options":
             # The read-only listing stays anonymous on the patched mock: only the update must refuse.
