@@ -35,7 +35,7 @@ class Handler(BaseHTTPRequestHandler):
                 return self._send(200, "<html><body>Check Accessibility</body></html>")
             return self._send(200, '<html><head><title> : Web Accessibility Checker</title><meta name="Generator" '
                                    'content="AChecker - Copyright 2009 by ATRC" /></head><body>'
-                                   '<legend>Check Accessibility By:</legend></body></html>')
+                                   '<a id="AC_menu_by_uri">URL</a></body></html>')
         if parts.path != "/AChecker/checker/download.php":
             return self._send(404, "Not found")
         if "path[]" in q:
