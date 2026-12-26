@@ -1291,6 +1291,7 @@ group "default" {
     "docuform-mercury-fstate-mock",
     "docusafe-mock",
     "dogfood-crm-mock",
+    "dokan-pro-3922-mock",
     "dokeos-3363-mock",
     "dokeos-latex-xss-mock",
     "dokeos-mock",
@@ -6315,6 +6316,7 @@ group "default" {
     "wpbookingly-mock",
     "wpcasa-wp-mock",
     "wpcom-member-mock",
+    "wpdatatables-3820-mock",
     "wpdatatables-49080-mock",
     "wpdirectorykit-2026-mock",
     "wpdirectorykit-idfield-mock",
@@ -18097,6 +18099,15 @@ target "dogfood-crm-mock" {
   context    = "../docker/dogfood-crm-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dogfood-crm-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dokan-pro-3922-mock" {
+  name       = "dokan-pro-3922-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dokan-pro-3922-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dokan-pro-3922-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -63060,6 +63071,15 @@ target "wpcom-member-mock" {
   context    = "../docker/wpcom-member-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wpcom-member-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wpdatatables-3820-mock" {
+  name       = "wpdatatables-3820-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wpdatatables-3820-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wpdatatables-3820-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

@@ -4751,6 +4751,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dogfood-crm-mock
 - dogfood-crm/CVE-2009-20010
 
+## dokan-pro-3922-mock
+- wordpress-dokan-pro/CVE-2024-3922
+
 ## dokeos-3363-mock
 - dokeos/CVE-2008-3363
 
@@ -28803,6 +28806,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wpcom-member/CVE-2025-1475
 - wpcom-member/CVE-2025-2221
 - wpcom-member/CVE-2026-104803
+
+## wpdatatables-3820-mock
+- wordpress-wpdatatables/CVE-2024-3820
 
 ## wpdatatables-49080-mock
 - wordpress-wpdatatables/CVE-2026-49080
