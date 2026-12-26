@@ -4,6 +4,7 @@
 TIMECLOCK_MODE: vuln (runs pi), patched (action removed: WordPress answers 400 "0"), catchall
 (prints the digits of pi for every request, to prove the control request keeps it unreported).
 TIMECLOCK_PREFIX: WordPress installed in a sub-directory.
+TIMECLOCK_NOISE: stray output (BOM, blank line) printed before every answer, as broken PHP files do.
 """
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -13,6 +14,7 @@ from mocklib import serve
 
 MODE = os.environ.get("TIMECLOCK_MODE", "patched")
 PREFIX = os.environ.get("TIMECLOCK_PREFIX", "")
+NOISE = os.environ.get("TIMECLOCK_NOISE", "")
 PI = "3.1415926535898"
 
 
@@ -21,7 +23,7 @@ class Handler(BaseHTTPRequestHandler):
         pass
 
     def _send(self, code, body):
-        body = body.encode()
+        body = (("\ufeff\n" if NOISE else "") + body).encode()
         self.send_response(code)
         self.send_header("Content-Type", "text/html; charset=UTF-8")
         self.send_header("Content-Length", str(len(body)))
