@@ -714,6 +714,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## apache-archiva-mock
 - apache-archiva/CVE-2011-1026
 - apache-archiva/CVE-2011-1077
+- apache-archiva/CVE-2024-27139
 
 ## apache-cve-2021-41773
 - apache-httpd/CVE-2021-41773
@@ -2740,6 +2741,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## chronoframe-mock
 - chronoframe/CVE-2026-111650
+
+## chuanhuchatgpt-mock
+- chuanhuchatgpt/CVE-2024-2217
 
 ## churchcrm-39339-mock
 - churchcrm/CVE-2026-39339
@@ -7487,6 +7491,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-instawp-connect/CVE-2025-31387
 - wordpress-lbg-cleverbakery/CVE-2025-31070
 - wordpress-woo-product-feed-marketing-channels/CVE-2025-31377
+
+## html5vp-mock
+- wordpress-html5-video-player/CVE-2024-1061
 
 ## http-client-cert-required-mock
 - general/http-client-certificate-required
@@ -13831,6 +13838,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - idoit/idoit-lang-lfi
 
 ## idurar-mock
+- apache-archiva/CVE-2024-27139
+- idurar/CVE-2024-25164
 - idurar/CVE-2026-72600
 
 ## ifm-filemanager-mock

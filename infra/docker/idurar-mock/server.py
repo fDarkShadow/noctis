@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 import os
+import re
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from mocklib import serve
 
@@ -20,6 +21,8 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
     def do_GET(self):
+        if MODE in ("legacy_vuln", "legacy_patched", "catchall"):
+            return self._legacy()
         parts = self.path.split("?")[0].strip("/").split("/")
         if MODE == "other":
             return self._send(200, "<html><title>Welcome</title></html>", "text/html")
@@ -33,6 +36,20 @@ class Handler(BaseHTTPRequestHandler):
         if parts[2] == "invoice-%s.pdf" % ZERO:
             return self._send(400, '{"success":false,"result":null,"message":"Required fields are not supplied"}')
         return self._send(400, '{"success":false,"result":null,"message":"Invalid ID"}')
+
+    # CVE-2024-25164: the 2.0.x /download router, which joins both URL parts into a file path.
+    def _legacy(self):
+        passwd = "root:x:0:0:root:/root:/bin/bash\n"
+        if MODE == "catchall":
+            return self._send(200, passwd, "text/plain")
+        # 2.1.0: no file path any more, the parts are a model name and a document id.
+        if MODE == "legacy_patched" and self.path.startswith("/download/"):
+            return self._send(400, '{"success":false,"result":null,"message":"Invalid ID"}')
+        if re.fullmatch(r"/download/[^/]+/(\.\.%2f)+etc%2fpasswd", self.path):
+            return self._send(200, passwd, "application/octet-stream")
+        if self.path.startswith("/download/"):
+            return self._send(500, '{"success":false,"message":"couldn\'t find file"}')
+        return self._send(404, '{"success":false,"message":"Api url doesn\'t exist "}')
 
 
 if __name__ == "__main__":
