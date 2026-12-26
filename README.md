@@ -211,6 +211,17 @@ states in its QoD whether a step observed the bug or only read a version. Mature
 younger and growing. The details are in
 [noctis vs Nuclei vs OpenVAS](https://noctis-scanner.dev/comparison.html).
 
+One lab target (FTP, SSH, SMTP, HTTP, MySQL), 4 vCPUs, December 2026:
+
+| | Duration | CPU time | Peak RAM | Findings |
+|---|---|---|---|---|
+| noctis | 1 min 12 s | 100 s | 474 MB | 94 |
+| Nuclei | 1 min 54 s | 31 s | 920 MB | 29 |
+| OpenVAS | 15 min 39 s | 562 s | 837 MB | 116 |
+
+The findings are not equivalent and version findings were not verified: read the
+[method and limits](https://noctis-scanner.dev/comparison.html#benchmark) before comparing.
+
 ---
 
 ## Documentation
