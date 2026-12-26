@@ -4,6 +4,7 @@
 CALIBRE_EXPORT_MODE:
   vuln        7.14.0: any path is read for an anonymous client
   windows     7.15.0 on Windows: only Windows/win.ini exists
+  drive       7.15.0 on Windows, library on another drive: only C:/Windows/win.ini exists
   empty       7.14.0 with an empty library
   patched     7.16.0: paths outside the book are not found
   everywhere  answers /etc/passwd whatever the path
@@ -31,7 +32,7 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
     def version_string(self):
-        return "calibre " + {"patched": "7.16.0", "windows": "7.15.0"}.get(MODE, "7.14.0")
+        return "calibre " + {"patched": "7.16.0", "windows": "7.15.0", "drive": "7.15.0"}.get(MODE, "7.14.0")
 
     def do_GET(self):
         if self.path.startswith("/ajax/library-info"):
@@ -58,6 +59,8 @@ class Handler(BaseHTTPRequestHandler):
         if MODE == "vuln" and path.endswith("/etc/passwd"):
             return self._send(200, json.dumps({"result": PASSWD}))
         if MODE == "windows" and path.endswith("/Windows/win.ini"):
+            return self._send(200, json.dumps({"result": WININI}))
+        if MODE == "drive" and path == "C:/Windows/win.ini":
             return self._send(200, json.dumps({"result": WININI}))
         self._send(200, json.dumps({"err": "[Errno 2] No such file or directory: '%s'" % path}))
 
