@@ -1083,6 +1083,7 @@ group "default" {
     "data-center-expert-mock",
     "databasus-mock",
     "databuff-mock",
+    "datacube3-mock",
     "datacycle-32820-mock",
     "dataease-mock",
     "datagear-mock",
@@ -5809,6 +5810,7 @@ group "default" {
     "wordpress-in5-embed-upload-mock",
     "wordpress-inline-gallery-browser-do-xss-mock",
     "wordpress-insert-php-mock",
+    "wordpress-instawp-connect-2667-mock",
     "wordpress-ipaymu-mock",
     "wordpress-issuu-panel-mock",
     "wordpress-iwantonebutton-xss-mock",
@@ -16238,6 +16240,15 @@ target "databuff-mock" {
   context    = "../docker/databuff-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/databuff-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "datacube3-mock" {
+  name       = "datacube3-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/datacube3-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/datacube3-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -58506,6 +58517,15 @@ target "wordpress-insert-php-mock" {
   context    = "../docker/wordpress-insert-php-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-insert-php-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-instawp-connect-2667-mock" {
+  name       = "wordpress-instawp-connect-2667-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-instawp-connect-2667-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-instawp-connect-2667-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
