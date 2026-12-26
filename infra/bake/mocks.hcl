@@ -6577,6 +6577,7 @@ group "default" {
     "wptouch-redirect-mock",
     "wptwhatsapp-39411-mock",
     "wpvivid-1357-mock",
+    "wpweb-plugins-mock",
     "wrenam-mock",
     "writesrv-mock",
     "wsal-54806-mock",
@@ -65661,6 +65662,15 @@ target "wpvivid-1357-mock" {
   context    = "../docker/wpvivid-1357-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wpvivid-1357-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wpweb-plugins-mock" {
+  name       = "wpweb-plugins-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wpweb-plugins-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wpweb-plugins-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
