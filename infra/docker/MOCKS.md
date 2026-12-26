@@ -672,6 +672,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## anima-gallery-mock
 - anima-gallery/CVE-2015-4415
 
+## anka-build-cloud-mock
+- anka-build-cloud/CVE-2024-41163
+- anka-build-cloud/CVE-2024-41922
+
 ## annuaire-0899-mock
 - annuaire/CVE-2012-0899
 
@@ -3761,6 +3765,17 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - cdata/cdata-jetty-auth-bypass
 - cyberpower-powerpanel/CVE-2024-32735
 - wordpress-salon-booking/CVE-2024-3229
+
+## cve-2024-lot4131-mock
+- wordpress-ai-image/CVE-2024-52377
+- wordpress-boat-rental-system/CVE-2024-52376
+- wordpress-boat-rental-system/CVE-2024-52376-upload
+- wordpress-datasets-manager/CVE-2024-52375
+- wordpress-datasets-manager/CVE-2024-52375-upload
+- wordpress-do-that-task/CVE-2024-52374
+- wordpress-do-that-task/CVE-2024-52374-upload
+- wordpress-kineticpay/CVE-2024-52379
+- wordpress-kineticpay/CVE-2024-52379-upload
 
 ## cve-2025-lot2001-mock
 - samba/CVE-2025-10230
@@ -19261,6 +19276,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## nivocart-mock
 - nivocart/CVE-2026-111277
 
+## nixos-hydra-mock
+- nixos-hydra/CVE-2024-45049
+
 ## nntp-detect-mock
 - nntp/nntp-detect
 
@@ -22576,6 +22594,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## salescart-login-mock
 - salescart/salescart-login-sqli
 
+## salesking-moveto-ere-mock
+- wordpress-ere-recently-viewed/CVE-2024-24797
+- wordpress-moveto/CVE-2024-25910
+- wordpress-moveto/CVE-2024-25912
+- wordpress-salesking/CVE-2024-22157
+
 ## salon-booking-mock
 - wordpress-salon-booking/CVE-2026-6320
 
@@ -25726,6 +25750,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - voltronic-snmp-web-pro/CVE-2026-22192
 - voltronic-snmp-web-pro/CVE-2026-22199
 
+## vonets-traversal-mock
+- vonets/CVE-2024-41936
+
 ## vordel-traversal-mock
 - vordel/vordel-gateway-manager-traversal
 
@@ -26575,12 +26602,6 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-1409-mock
 - wordpress/CVE-2013-1409
-
-## wordpress-2024-lot4134-mock
-- wordpress-ere-recently-viewed/CVE-2024-24797
-- wordpress-moveto/CVE-2024-25910
-- wordpress-moveto/CVE-2024-25912
-- wordpress-salesking/CVE-2024-22157
 
 ## wordpress-2025-lot2113-mock
 - e-xact-hosted-payment/CVE-2025-14829
@@ -29229,6 +29250,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-uix-shortcodes/CVE-2024-9772
 - wordpress-uix-shortcodes/CVE-2024-9772-comment
 - wp-popup-builder/CVE-2024-9061
+
+## wp-lot4128-mock
+- wordpress-allpost-contactform/CVE-2024-50523
+- wordpress-ar-for-woocommerce/CVE-2024-50510
+- wordpress-ar-for-wordpress/CVE-2024-50496
+- wordpress-helloprint/CVE-2024-50525
+- wordpress-wp-query-console/CVE-2024-50498
 
 ## wp-lot416-mock
 - wordpress-headless-sso/CVE-2026-28149
