@@ -6932,6 +6932,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-simple-job-board/CVE-2025-59579
 - wordpress-woocommerce-orders-customers-exporter/CVE-2025-48331
 
+## gutenkit-mock
+- wordpress-gutenkit/CVE-2024-9234
+
 ## gw-security-camera-default-mock
 - gw-security/gw-security-camera-default-credentials
 
@@ -24852,6 +24855,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ultimate-store-kit-mock
 - wordpress-ultimate-store-kit/CVE-2025-39588
 
+## ultimateai-mock
+- wordpress-ultimateai/CVE-2024-9105
+
 ## ultra-protect-mock
 - ultra-protect/ultra-protect-login-realm-traversal
 
@@ -25856,6 +25862,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## webwasher-mock
 - webwasher/webwasher-conf-xss
 
+## wechat-social-mock
+- wordpress-wechat-social-login/CVE-2024-9106
+- wordpress-wechat-social-login/CVE-2024-9108
+
 ## wecodex-cms-mock
 - wecodex-hotel-cms/CVE-2018-25195
 - wecodex-restaurant-cms/CVE-2018-25185
@@ -25923,6 +25933,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## werss-mock
 - werss/CVE-2026-111687
+
+## wfu-9047-mock
+- wordpress-wp-file-upload/CVE-2024-9047
 
 ## wfu-9939-mock
 - wordpress-wp-file-upload/CVE-2024-9939
