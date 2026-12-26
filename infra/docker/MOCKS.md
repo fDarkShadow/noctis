@@ -2649,6 +2649,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - general/CVE-1999-0639
 
 ## charx-mock
+- phoenix-charx/CVE-2024-25998
 - phoenix-charx/CVE-2024-6788
 - phoenix-charx/CVE-2025-25270
 - phoenix-charx/CVE-2026-44098
@@ -29401,6 +29402,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-cryptocurrency-price-ticker/CVE-2024-0709
 - wordpress-payment-gateway-stripe-webtoffee/CVE-2024-0705
 - wordpress-piraeus-bank-gateway/CVE-2024-0610
+
+## wp-shortcode-lot4114-mock
+- wordpress-download-manager/CVE-2024-11740
+- wordpress-kk-star-ratings/CVE-2024-11977
+- wordpress-wpb-popup-for-contact-form-7/CVE-2024-11038
 
 ## wp-sicaptcha-5190-mock
 - wordpress/CVE-2014-5190
