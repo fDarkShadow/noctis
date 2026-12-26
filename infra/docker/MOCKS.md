@@ -4058,6 +4058,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - databuff/CVE-2026-111692
 - databuff/CVE-2026-111693
 
+## datacube3-mock
+- datacube3/CVE-2024-25833
+
 ## datacycle-32820-mock
 - datacycle/CVE-2026-32820
 
@@ -26800,6 +26803,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-insert-php-mock
 - wordpress-insert-php/CVE-2017-20251
+
+## wordpress-instawp-connect-2667-mock
+- wordpress-instawp-connect/CVE-2024-2667
 
 ## wordpress-ipaymu-mock
 - wordpress-ipaymu-for-woocommerce/CVE-2026-0656
