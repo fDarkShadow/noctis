@@ -6643,6 +6643,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## goanywhere-mock
 - goanywhere/CVE-2024-0204
 
+## gocast-mock
+- gocast/CVE-2024-28892
+- gocast/CVE-2024-29224
+
 ## gofound-mock
 - gofound/CVE-2026-120444
 
@@ -28014,6 +28018,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-ecommerce-cart-messages-xss-mock
 - wordpress-wp-e-commerce/wp-e-commerce-cart-messages-xss
 
+## wp-email-subscribers-2876-mock
+- wordpress-email-subscribers/CVE-2024-2876
+
 ## wp-email-subscribers-mock
 - wordpress-email-subscribers/wordpress-email-subscribers-export
 
@@ -28182,6 +28189,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-keyword-strategy-4537-mock
 - wp-keyword-strategy/CVE-2014-4537
+
+## wp-layerslider-2879-mock
+- wordpress-layerslider/CVE-2024-2879
 
 ## wp-levelfourstorefront-mock
 - wordpress/levelfourstorefront-id-sqli
