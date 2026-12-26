@@ -69,6 +69,11 @@ be proven benignly (read a file, echo a nonce, OOB callback) must not carry the 
 separate from `intrusive`, an informational label that does not disable the feed. Pair it
 with `category: rce` or the category that fits, and describe in `description:` what gets written.
 
+### The `bruteforce` tag
+
+Add `bruteforce` to a feed that guesses passwords beyond a few well-known default accounts.
+The engine skips it unless the scan request sets `allow_bruteforce: true`.
+
 ### Categories
 
 Every feed sets a `category` from this closed list (enforced by `scripts/check_feeds.py`
@@ -103,7 +108,7 @@ Feeds in `general/` use only `exposure`, `hardening` or `default-credentials`.
 | `http_crawl` | The scan's crawl of the target site (one per port, shared by every feed; see [Web crawl](usage.html#web-crawl)); result: `crawl.pages`, `crawl.endpoints`, `crawl.dirs`, `crawl.assets`, `crawl.external` — see below |
 | `tcp_connect` | Raw TCP connect + banner grab; result: `resp.banner` |
 | `tcp_dialogue` | Multi-line TCP exchange (text) **or** a binary `send_hex` frame; result: `resp.transcript`, `resp.response_hex` |
-| `tcp_open` / `tcp_send` / `tcp_close` | Persistent TCP/TLS socket kept across steps (`handle:`) — for challenge–response protocols where a frame is computed from an earlier reply; `reserved_source_port: true` connects from a port in 512–1023 (rsh/rlogin; needs root or `CAP_NET_BIND_SERVICE`, else an ephemeral port, see `resp.local_port`); `tcp_open` also stores `resp.local_ip` (the source address the target sees); `tcp_send` result: `resp.responded`, `resp.response_hex` |
+| `tcp_open` / `tcp_send` / `tcp_close` | Persistent TCP/TLS socket kept across steps (`handle:`) — for challenge–response protocols where a frame is computed from an earlier reply; `reserved_source_port: true` connects from a port in 512–1023 (rsh/rlogin; needs root or `CAP_NET_BIND_SERVICE`, else an ephemeral port, see `resp.local_port`); `tcp_open` also stores `resp.local_ip` (the source address the target sees); `tcp_send` result: `resp.responded`, `resp.response_hex`; `reply_framing: nbss` or `dcerpc` ends the read at the announced frame length |
 | `tcp_starttls` | Upgrades an open `tcp_open` cleartext socket to TLS in place (STARTTLS / mid-stream TLS); later `tcp_send` steps on the handle go over TLS; result: `resp.upgraded`, `resp.protocol_version`, `resp.cipher_suite`, `resp.cert_subject`, `resp.error` |
 | `tcp_syn` | TCP SYN probe (port state, reply TCP options as `options_hex`, reply IP header as `ip_id` / `ttl`, optional `window:`) |
 | `tcp_syn_ttl` | TTL-limited SYN sweep (`ttl_min`/`ttl_max`, a `ttl_max` below `ttl_min` is raised to it; `timeout_ms` = ICMP collection window after the last SYN); result `hops: [{ttl, icmp_src, inner_dst}]`, `state` (`ok` / `unprivileged` / `error`). Needs CAP_NET_RAW, not run in CI |

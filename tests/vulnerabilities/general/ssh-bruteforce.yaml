@@ -1,0 +1,69 @@
+# SSH password brute force (no CVE). Opt-in: tag `bruteforce`.
+uid: 8c4a1d92-5f3b-4a76-b0e8-2d9c6f7a3b15
+name: "SSH guessable password (brute force)"
+description: |
+  Tries a list of common user / password pairs over SSH, one connection per pair, and stops at the first
+  accepted one, then runs `id`. The accepted login alone confirms the finding. It can lock accounts and get the scanner banned, so it only runs when the
+  scan request sets allow_bruteforce.
+cves: []
+category: default-credentials
+severity: high
+confidence_base: 0.40
+tags: [ssh, bruteforce, intrusive, weak-auth]
+services: [ssh]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://cwe.mitre.org/data/definitions/521.html"
+
+steps:
+  - id: ssh-login
+    action: ssh_exec
+    port: "{{port}}"
+    # servers delay each refused password, so the whole list takes a while
+    timeout_secs: 180
+    credentials:
+      - "root:123456"
+      - "root:password"
+      - "root:admin"
+      - "root:1234"
+      - "root:12345"
+      - "root:12345678"
+      - "root:123"
+      - "root:qwerty"
+      - "root:letmein"
+      - "root:changeme"
+      - "root:default"
+      - "root:alpine"
+      - "root:calvin"
+      - "admin:password"
+      - "admin:123456"
+      - "admin:1234"
+      - "admin:changeme"
+      - "user:user"
+      - "user:password"
+      - "test:test"
+      - "guest:guest"
+      - "support:support"
+      - "ubuntu:ubuntu"
+      - "pi:raspberry"
+      - "ubnt:ubnt"
+      - "vagrant:vagrant"
+      - "oracle:oracle"
+      - "postgres:postgres"
+    command: "id"
+    store_as: ssh
+
+  - id: check-login
+    action: match
+    source: ssh.authenticated
+    pattern: "^true$"
+    condition: "ssh.authenticated == true"
+    on_match:
+      finding:
+        title: "SSH account with a guessable password"
+        description: "A common user / password pair was accepted."
+        remediation: "Change the password, prefer key authentication and rate-limit or ban repeated failures."
+        confidence_delta: 0.55
+        qod: 97
+        evidence: "authenticated as {{ssh.auth_user}} — id output: {{ssh.exec_output}}"

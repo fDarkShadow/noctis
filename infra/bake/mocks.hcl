@@ -228,6 +228,7 @@ group "default" {
     "apache-httpd-25073-mock",
     "apache-httpd-3368-mock",
     "apache-httpd-9798-mock",
+    "apache-httpd-config-mock",
     "apache-httpd-detect-mock",
     "apache-httpd-error-page-detect-mock",
     "apache-mod-negotiation-multiviews-disclosure-mock",
@@ -355,6 +356,7 @@ group "default" {
     "audistat-mock",
     "autel-maxicharger-mock",
     "authenex-asas-mock",
+    "authentik-forward-auth-mock",
     "authorizer-mock",
     "autoagent-mock",
     "autobangumi-mock",
@@ -2194,6 +2196,7 @@ group "default" {
     "imap-mock",
     "imap-starttls-detect-mock",
     "imedia-mock",
+    "imperia-cms-mock",
     "impresspages-mock",
     "improveseo-mock",
     "includer-mock",
@@ -3361,6 +3364,7 @@ group "default" {
     "netis-noauth-mock",
     "netjukebox-message-xss-mock",
     "netlinx-telnet-detect-mock",
+    "netlogon-mock",
     "netmaster-modem-snmp-mock",
     "netobserve-mock",
     "netoffice-dwins-mock",
@@ -4384,6 +4388,7 @@ group "default" {
     "rpi-cam-control-mock",
     "rradio-fm-mock",
     "rsa-authentication-agent-1118-mock",
+    "rsa-authentication-manager-mock",
     "rsdoctor-mock",
     "rsh-service-detect-mock",
     "rstatd-mock",
@@ -4675,6 +4680,8 @@ group "default" {
     "smartweares-home-easy-data-dat-disclosure-mock",
     "smartweares-home-easy-system-page-auth-bypass-mock",
     "smb-mock",
+    "smb-ms08-067-mock",
+    "smb-ms17-010-mock",
     "smbghost-mock",
     "smbind-mock",
     "smc2804wbr-mock",
@@ -4809,6 +4816,7 @@ group "default" {
     "squid-cachemgr-mock",
     "squidclamav-4667-mock",
     "squirrelmail-3090-mock",
+    "ssh-kexinit-mock",
     "ssh-mock",
     "ssh-terrapin-mock",
     "st-joe-erp-mock",
@@ -8580,6 +8588,15 @@ target "apache-httpd-9798-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "apache-httpd-config-mock" {
+  name       = "apache-httpd-config-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/apache-httpd-config-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/apache-httpd-config-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "apache-httpd-detect-mock" {
   name       = "apache-httpd-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -9710,6 +9727,15 @@ target "authenex-asas-mock" {
   context    = "../docker/authenex-asas-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/authenex-asas-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "authentik-forward-auth-mock" {
+  name       = "authentik-forward-auth-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/authentik-forward-auth-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/authentik-forward-auth-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -26172,6 +26198,15 @@ target "imedia-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "imperia-cms-mock" {
+  name       = "imperia-cms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/imperia-cms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/imperia-cms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "impresspages-mock" {
   name       = "impresspages-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -36602,6 +36637,14 @@ target "netlinx-telnet-detect-mock" {
   tags       = ["noctis/netlinx-telnet-detect-mock:${variant}"]
 }
 
+target "netlogon-mock" {
+  name       = "netlogon-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/netlogon-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/netlogon-mock:${variant}"]
+}
+
 target "netmaster-modem-snmp-mock" {
   name       = "netmaster-modem-snmp-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -45743,6 +45786,15 @@ target "rsa-authentication-agent-1118-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "rsa-authentication-manager-mock" {
+  name       = "rsa-authentication-manager-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/rsa-authentication-manager-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/rsa-authentication-manager-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "rsdoctor-mock" {
   name       = "rsdoctor-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -48339,6 +48391,22 @@ target "smb-mock" {
   tags       = ["noctis/smb-mock:${variant}"]
 }
 
+target "smb-ms08-067-mock" {
+  name       = "smb-ms08-067-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/smb-ms08-067-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/smb-ms08-067-mock:${variant}"]
+}
+
+target "smb-ms17-010-mock" {
+  name       = "smb-ms17-010-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/smb-ms17-010-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/smb-ms17-010-mock:${variant}"]
+}
+
 target "smbghost-mock" {
   name       = "smbghost-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -49538,6 +49606,14 @@ target "squirrelmail-3090-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/squirrelmail-3090-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ssh-kexinit-mock" {
+  name       = "ssh-kexinit-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ssh-kexinit-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ssh-kexinit-mock:${variant}"]
 }
 
 target "ssh-mock" {

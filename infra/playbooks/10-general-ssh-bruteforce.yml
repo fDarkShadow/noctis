@@ -1,0 +1,10 @@
+---
+- name: "ssh-bruteforce"
+  hosts: ssh_bruteforce
+  gather_facts: false
+  vars:
+    cve_id: "ssh-bruteforce"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/general/ssh-bruteforce.yaml"
+  roles:
+    - common_docker

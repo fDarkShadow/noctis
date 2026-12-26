@@ -164,6 +164,11 @@ injection, mail relay, setting change) carries `destructive` in `tags:`. The eng
 runs by default). In an inventory, set `noctis_allow_destructive: true` on the host so the
 role sends it; the patched/clean host needs it too.
 
+### `bruteforce` tag (opt-in)
+A feed that guesses passwords (more than a few known default pairs) carries `bruteforce` in
+`tags:`. The engine skips it unless the request sets `allow_bruteforce: true` (inventory:
+`noctis_allow_bruteforce: true`, on the patched host too).
+
 ### Service → port matching
 - Feed `services: []` → runs on **all** discovered ports
 - Feed `services: [http]` → only ports whose `service == "http"`
@@ -359,7 +364,10 @@ frame depends on a value a previous reply produced.
   (binary, templated then hex-decoded) wins over `send:` (text, templated). Templates
   resolve **at send time**, so `send_hex: "{{digest}}"` can carry a value a prior `script`
   step computed. Runs `on_success` when a reply arrived (`responded == true`), else
-  `on_failure` (also when the handle is unknown or the write failed).
+  `on_failure` (also when the handle is unknown or the write failed). For a length-prefixed
+  protocol set `reply_framing: nbss` (SMB over TCP) or `dcerpc` (connection-oriented DCE/RPC):
+  the read ends as soon as the announced frame is in, instead of after the 500 ms idle gap —
+  needed when a feed exchanges hundreds of frames (`netlogon/CVE-2020-1472.yaml`).
 - **`tcp_starttls`** — upgrade the cleartext socket `handle:` to TLS in place (STARTTLS,
   `AUTH TLS`, LDAP StartTLS, a vendor init frame before TLS…): a TLS client handshake on the
   same connection, any certificate accepted, bounded by `timeout_secs`. Later `tcp_send`

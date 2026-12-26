@@ -735,6 +735,18 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## apache-httpd-9798-mock
 - apache-httpd/CVE-2017-9798
 
+## apache-httpd-config-mock
+- apache-httpd/CVE-2016-5387
+- apache-httpd/CVE-2019-10092
+- apache-httpd/CVE-2019-10098
+- apache-httpd/CVE-2021-44224
+- apache-httpd/CVE-2022-22720
+- apache-httpd/CVE-2024-38474
+- apache-httpd/CVE-2024-38475
+- apache-httpd/CVE-2024-39884
+- apache-httpd/CVE-2024-40725
+- apache-httpd/CVE-2025-49812
+
 ## apache-httpd-detect-mock
 - apache-httpd/apache-httpd-detect
 
@@ -1157,6 +1169,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## authenex-asas-mock
 - authenex-asas/CVE-2011-4801
+
+## authentik-forward-auth-mock
+- authentik/CVE-2026-160086
 
 ## authorizer-mock
 - authorizer/CVE-2026-145480
@@ -13665,6 +13680,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## imedia-mock
 - eibiz-imedia/CVE-2020-36892
 
+## imperia-cms-mock
+- imperia-cms/CVE-2026-110355
+
 ## impresspages-mock
 - impresspages/CVE-2011-4932
 
@@ -18635,6 +18653,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## netlinx-telnet-detect-mock
 - amx-netlinx/netlinx-telnet-detect
 
+## netlogon-mock
+- netlogon/CVE-2020-1472
+
 ## netmaster-modem-snmp-mock
 - netmaster-cable-modem/CVE-2014-4862
 
@@ -21940,6 +21961,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## rsa-authentication-agent-1118-mock
 - rsa-authentication-agent/CVE-2005-1118
 
+## rsa-authentication-manager-mock
+- rsa-authentication-manager/CVE-2026-103052
+
 ## rsdoctor-mock
 - rsdoctor/CVE-2026-61782
 
@@ -22937,6 +22961,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - general/smb-signing-not-required
 - general/smbv1-enabled
 
+## smb-ms08-067-mock
+- windows-server-service/CVE-2008-4250
+
+## smb-ms17-010-mock
+- windows-smb/CVE-2017-0144
+
 ## smbghost-mock
 - general/CVE-2020-0796
 
@@ -23367,7 +23397,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## squirrelmail-3090-mock
 - squirrelmail/squirrelmail-read-body-xss
 
+## ssh-kexinit-mock
+- general/ssh-post-quantum-kex
+- general/ssh-weak-algorithms
+
 ## ssh-mock
+- general/ssh-bruteforce
 - general/ssh-default-credentials
 
 ## ssh-terrapin-mock

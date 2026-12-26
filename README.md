@@ -125,6 +125,9 @@ Feeds tagged `destructive` (they write to or change the target: file upload, mai
 are **off by default**; add `"allow_destructive": true` to the request to run them, on a target
 you are allowed to modify.
 
+Password brute force (feeds tagged `bruteforce`) is **off by default** too: it can lock accounts
+and get the scanner banned. Add `"allow_bruteforce": true` to the request to run it.
+
 `"tests": ["vulnerabilities/"]` finds the installed feeds with all three install methods. Filters
 (by CVE, tag or `category`), authenticated scans, webhooks and out-of-band callbacks are
 described in the [REST API guide](https://noctis-scanner.dev/usage.html). Feeds that need the site's
@@ -137,9 +140,9 @@ pages share one crawl per web port, on by default and limited by the request's `
 
 | | |
 |---|---|
-| **Vulnerability tests** | **<!-- feed-stats:feeds -->16426<!-- /feed-stats -->**, across <!-- feed-stats:products -->6098<!-- /feed-stats --> product directories |
-| **CVE detections** | <!-- feed-stats:cve_feeds -->14367<!-- /feed-stats -->, covering **<!-- feed-stats:cves -->15226<!-- /feed-stats --> distinct CVEs** |
-| **Misconfiguration and exposure checks** | <!-- feed-stats:nocve_feeds -->2059<!-- /feed-stats --> |
+| **Vulnerability tests** | **<!-- feed-stats:feeds -->16432<!-- /feed-stats -->**, across <!-- feed-stats:products -->6101<!-- /feed-stats --> product directories |
+| **CVE detections** | <!-- feed-stats:cve_feeds -->14370<!-- /feed-stats -->, covering **<!-- feed-stats:cves -->15233<!-- /feed-stats --> distinct CVEs** |
+| **Misconfiguration and exposure checks** | <!-- feed-stats:nocve_feeds -->2062<!-- /feed-stats --> |
 
 They cover headline CVEs (Apache, Confluence, F5 BIG-IP, Fortinet, Ivanti, Citrix, VMware,
 GitLab, Jenkins…) and protocol-level exposures: unauthenticated Redis, MongoDB, Elasticsearch

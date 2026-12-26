@@ -38,7 +38,7 @@
     },
     "tags": {
       "type": "array",
-      "description": "Free labels. `destructive` marks a test that writes to or changes the target: skipped unless the scan request sets allow_destructive: true.",
+      "description": "Free labels. `destructive` marks a test that writes to or changes the target: skipped unless the scan request sets allow_destructive: true. `bruteforce` marks a password-guessing test: skipped unless the request sets allow_bruteforce: true.",
       "items": { "type": "string" }
     },
     "services": {
@@ -187,6 +187,11 @@
           "type": "string",
           "default": "sock",
           "description": "tcp_open / tcp_send / tcp_starttls / tcp_close — name of the persistent socket opened, written, upgraded to TLS and closed across steps. Defaults to \"sock\". Supports {{var}} templates."
+        },
+        "reply_framing": {
+          "type": "string",
+          "enum": ["nbss", "dcerpc"],
+          "description": "tcp_send only — length-prefixed reply (SMB over TCP, or connection-oriented DCE/RPC): stop reading as soon as the announced frame is complete instead of waiting for the idle gap."
         },
         "reserved_source_port": {
           "type": "boolean",

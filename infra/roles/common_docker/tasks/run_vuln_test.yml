@@ -165,6 +165,9 @@
             | combine(
                 { "allow_destructive": true } if noctis_allow_destructive else {}
             )
+            | combine(
+                { "allow_bruteforce": true } if noctis_allow_bruteforce else {}
+            )
           }}
 
     # ── Verify server is alive before submitting ──────────────────────────────

@@ -478,9 +478,10 @@ pub async fn run_tcp_send(step: &Step, def: &TestDef, ctx: &mut Context) -> Resu
     }
 
     let reply = conn
-        .read_reply(crate::checks::raw_socket::first_byte_wait(
-            step.timeout_secs,
-        ))
+        .read_framed_reply(
+            crate::checks::raw_socket::first_byte_wait(step.timeout_secs),
+            step.reply_framing,
+        )
         .await;
     let responded = !reply.is_empty();
     let result = SendResult {

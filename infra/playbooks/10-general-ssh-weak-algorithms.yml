@@ -1,0 +1,10 @@
+---
+- name: "ssh-weak-algorithms"
+  hosts: ssh_weak_algorithms
+  gather_facts: false
+  vars:
+    cve_id: "ssh-weak-algorithms"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/general/ssh-weak-algorithms.yaml"
+  roles:
+    - common_docker
