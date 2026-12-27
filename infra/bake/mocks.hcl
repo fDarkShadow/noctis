@@ -1569,6 +1569,7 @@ group "default" {
     "eventum-forgot-password-xss-mock",
     "eventum-login-xss-mock",
     "everest-backup-10028-mock",
+    "everest-forms-1812-mock",
     "everest-forms-pro-5927-mock",
     "everest-frontend-listing-mock",
     "everfocus-lfi-mock",
@@ -2178,6 +2179,7 @@ group "default" {
     "humax-hg100r-mock",
     "hummingbird-log-mock",
     "husky-116401-mock",
+    "hustle-cas-nimble-mock",
     "hybridauth-edoc-clipbucket-kaseya-mock",
     "hybris-mock",
     "hydrabooking-68027-mock",
@@ -2622,6 +2624,7 @@ group "default" {
     "joomsport-6929-mock",
     "joostina-search-xss-mock",
     "jotty-mock",
+    "journyx-mock",
     "jpgraph-mock",
     "jpom-mock",
     "jquery-detect-mock",
@@ -4417,6 +4420,7 @@ group "default" {
     "rabbitwiki-title-xss-mock",
     "racktables-mock",
     "radar-terminal-mock",
+    "radio-player-wp-mock",
     "radius-detect-mock",
     "radmin-detect-mock",
     "ragflow-mock",
@@ -20921,6 +20925,15 @@ target "everest-backup-10028-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "everest-forms-1812-mock" {
+  name       = "everest-forms-1812-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/everest-forms-1812-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/everest-forms-1812-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "everest-forms-pro-5927-mock" {
   name       = "everest-forms-pro-5927-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -26374,6 +26387,15 @@ target "husky-116401-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "hustle-cas-nimble-mock" {
+  name       = "hustle-cas-nimble-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hustle-cas-nimble-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hustle-cas-nimble-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "hybridauth-edoc-clipbucket-kaseya-mock" {
   name       = "hybridauth-edoc-clipbucket-kaseya-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -30340,6 +30362,15 @@ target "jotty-mock" {
   context    = "../docker/jotty-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/jotty-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "journyx-mock" {
+  name       = "journyx-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/journyx-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/journyx-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -46388,6 +46419,15 @@ target "radar-terminal-mock" {
   context    = "../docker/radar-terminal-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/radar-terminal-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "radio-player-wp-mock" {
+  name       = "radio-player-wp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/radio-player-wp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/radio-player-wp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

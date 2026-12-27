@@ -1121,6 +1121,7 @@
   "CVE-2024-50492": {"primary":[9.8],"secondary":[8.3]},
   "CVE-2024-54374": {"primary":[],"secondary":[7.5]},
   "CVE-2024-54375": {"primary":[],"secondary":[7.5]},
+  "CVE-2024-54385": {"primary":[],"secondary":[7.2]},
   "CVE-2024-5598": {"primary":[],"secondary":[7.5]},
   "CVE-2024-5599": {"primary":[],"secondary":[7.5]},
   "CVE-2024-56214": {"primary":[],"secondary":[8.3]},
