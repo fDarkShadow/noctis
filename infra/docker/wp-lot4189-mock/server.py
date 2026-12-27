@@ -22,6 +22,10 @@ def spreadr_readme():
     if MODE == "other":
         return "=== Another Plugin ===\nStable tag: 1.0.0\n"
     last = {"vuln": "1.0.3", "php84": "1.0.3", "keyed": "1.0.4", "stale": "1.0.4"}.get(MODE, "1.1.0")
+    if MODE == "plain":
+        # 1.0.3 lists its releases without "=" headings.
+        return ("=== Spreadr Woocommerce Plugin - Amazon Importer ===\nStable tag: trunk\n\n== Changelog ==\n"
+                "1.0.2 - November 11, 2020\n1.0.3 - Tested up to wordpress version 5.7\n== Upgrade Notice ==\n= 1.0 =\n")
     return ("=== Spreadr Woocommerce Plugin - Amazon Importer ===\nStable tag: trunk\n\n"
             "== Changelog ==\n\n= " + last + " - December 11, 2024 =\n* Fixes\n\n= 1.0 =\n* First\n")
 
@@ -69,7 +73,7 @@ class Handler(BaseHTTPRequestHandler):
     def _spreadr(self, action, form):
         if MODE == "catchall":
             return self._send(200, "1")
-        if MODE == "other" or action != "spreadr_mark_product_available":
+        if MODE in ("other", "plain") or action != "spreadr_mark_product_available":
             return self._send(400, "0")
         if MODE in ("vuln", "php84"):
             return self._send(200, "" if MODE == "php84" else "1")
@@ -86,7 +90,9 @@ class Handler(BaseHTTPRequestHandler):
         if MODE == "catchall":
             return self._send(200, listing, "application/json")
         # 2.8.34 wants an admin-only nonce: the public one gets the same empty reply as a wrong one.
-        known = MODE in ("vuln", "noasset") and form.get("nonce_code") == ["502d6ecf1b"]
+        if MODE == "old":
+            listing = '{"data":"[]","lists_posts":"[]"}'
+        known = MODE in ("vuln", "noasset", "old") and form.get("nonce_code") == ["502d6ecf1b"]
         return self._send(200, listing if known else "", "application/json")
 
     def _mdtf(self, action, form):
