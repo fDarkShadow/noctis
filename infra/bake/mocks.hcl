@@ -2403,6 +2403,7 @@ group "default" {
     "issabel-mock",
     "istrobe-help-mock",
     "italtel-embrace-mock",
+    "italystrap-chuhpl-readme-mock",
     "itop-exec-mock",
     "ivanti-avalanche-4105-mock",
     "ivanti-csa-44529-mock",
@@ -28501,6 +28502,15 @@ target "italtel-embrace-mock" {
   context    = "../docker/italtel-embrace-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/italtel-embrace-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "italystrap-chuhpl-readme-mock" {
+  name       = "italystrap-chuhpl-readme-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/italystrap-chuhpl-readme-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/italystrap-chuhpl-readme-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
