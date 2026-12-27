@@ -12776,6 +12776,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-gravityforms/CVE-2026-19513
 - wordpress-greenmart-theme/CVE-2025-49883
 - wordpress-groundhogg/CVE-2024-37264
+- wordpress-groundhogg/CVE-2024-56289
 - wordpress-groundhogg/CVE-2026-104385
 - wordpress-gunslinger-theme/CVE-2026-62018
 - wordpress-haaken/CVE-2026-104747
@@ -12816,6 +12817,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-instant-appointment/CVE-2026-15282
 - wordpress-instawp-connect/CVE-2026-114428
 - wordpress-integrio-core/CVE-2026-34894
+- wordpress-interactive-uk-map/CVE-2024-56267
 - wordpress-intothedark-theme/CVE-2024-43958
 - wordpress-intuitive-custom-post-order/CVE-2022-4385
 - wordpress-intuitive-custom-post-order/CVE-2022-4386
@@ -29643,6 +29645,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-woo-social-login-mock
 - wordpress-woo-social-login/CVE-2024-10114
+- wordpress-woo-social-login/CVE-2024-37502
 - wordpress-woo-social-login/CVE-2024-5871
 - wordpress-woo-social-login/CVE-2024-6635
 - wordpress-woo-social-login/CVE-2024-6636
@@ -30726,6 +30729,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-creative-image-slider/CVE-2024-30447
 - wordpress-limit-attempts/CVE-2024-30439
 - wordpress-mangboard/CVE-2024-30431
+- wordpress-mangboard/CVE-2024-56296
 - wordpress-nexter-blocks/CVE-2024-30435
 - wordpress-post-grid/CVE-2024-30441
 
@@ -31331,6 +31335,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-woocommerce-pdf-vouchers/CVE-2024-39651
 - wordpress-woocommerce-pdf-vouchers/CVE-2024-39652
 - wordpress-woocommerce-pdf-vouchers/CVE-2024-54383
+- wordpress-woocommerce-pdf-vouchers/CVE-2024-56265
 
 ## wrenam-mock
 - wrenam/CVE-2026-142005
