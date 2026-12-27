@@ -6241,6 +6241,7 @@ group "default" {
     "wordpress-dyapress-mock",
     "wordpress-dzs-videogallery-source-xss-mock",
     "wordpress-dzs-videogallery-xss-mock",
+    "wordpress-easy-digital-downloads-2302-mock",
     "wordpress-easy-form-builder-mock",
     "wordpress-easy-post-submission-mock",
     "wordpress-ebook-download-mock",
@@ -63091,6 +63092,15 @@ target "wordpress-dzs-videogallery-xss-mock" {
   context    = "../docker/wordpress-dzs-videogallery-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-dzs-videogallery-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-easy-digital-downloads-2302-mock" {
+  name       = "wordpress-easy-digital-downloads-2302-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-easy-digital-downloads-2302-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-easy-digital-downloads-2302-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
