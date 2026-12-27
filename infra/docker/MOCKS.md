@@ -9037,6 +9037,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-abelle-theme/CVE-2025-69142
 - wordpress-ach-invoice-app/CVE-2025-22364
 - wordpress-acl-floating-cart-for-woocommerce/CVE-2024-49640
+- wordpress-action-network/CVE-2024-12394
 - wordpress-action-network/CVE-2024-25921
 - wordpress-add-categories-post-footer/CVE-2024-49239
 - wordpress-addify-registration-fields/CVE-2025-60207
@@ -9065,6 +9066,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-authorizer/CVE-2026-103752
 - wordpress-automation-web-platform/CVE-2026-14281
 - wordpress-automation-web-platform/CVE-2026-77264
+- wordpress-awesome-responsive-photo-gallery/CVE-2024-12403
 - wordpress-backupease/CVE-2026-97241
 - wordpress-belingogeo/CVE-2025-47603
 - wordpress-bet-wc-2018-russia/CVE-2024-49637
@@ -9185,6 +9187,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-evernote-sync/CVE-2024-54422
 - wordpress-exact-links/CVE-2025-28961
 - wordpress-exact-links/CVE-2025-28965
+- wordpress-export-customers-data/CVE-2024-12405
 - wordpress-export-woocommerce/CVE-2024-43127
 - wordpress-faith-hope-theme/CVE-2025-52768
 - wordpress-fami-sales-popup/CVE-2025-25141
@@ -9347,6 +9350,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-propovoice/CVE-2024-4747
 - wordpress-propovoice/CVE-2025-8422
 - wordpress-puca-theme/CVE-2025-30992
+- wordpress-push-notification-for-post-and-buddypress/CVE-2024-12407
 - wordpress-putter-theme/CVE-2025-69147
 - wordpress-quirky-theme/CVE-2026-54857
 - wordpress-racquet-theme/CVE-2025-69369
@@ -9470,6 +9474,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wishlist-member/CVE-2024-37110
 - wordpress-wishlist-member/CVE-2024-37111
 - wordpress-wishlist-member/CVE-2024-37113
+- wordpress-woo-additional-fees-on-checkout-wordpress/CVE-2024-12395
 - wordpress-woo-vehicle-parts-finder/CVE-2025-49380
 - wordpress-woocommerce-abandoned-cart-pro/CVE-2026-66682
 - wordpress-woocommerce-delivery-notes/CVE-2025-13773
@@ -12598,6 +12603,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-cf7-antispam/CVE-2024-27961
 - wordpress-cf7-google-sheets-connector/CVE-2024-5654
 - wordpress-cfdb-form-notifier/CVE-2026-125310
+- wordpress-chalet-montagne-tools/CVE-2024-12586
 - wordpress-chartify/CVE-2024-47347
 - wordpress-chatbot-chatgpt/CVE-2026-32579
 - wordpress-chatterbug-forms/CVE-2026-130010
@@ -12644,6 +12650,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-contact-form-entries/CVE-2024-3715
 - wordpress-contact-form-extender-for-divi-builder/CVE-2026-40769
 - wordpress-contact-form-maker/CVE-2019-11591
+- wordpress-contact-form-master/CVE-2024-12587
 - wordpress-contact-manager/CVE-2025-1028
 - wordpress-contact-manager/CVE-2025-68853
 - wordpress-contest-gallery/CVE-2024-11103
@@ -13359,6 +13366,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-profile-builder/CVE-2026-15826
 - wordpress-promo-theme/CVE-2026-22325
 - wordpress-proofreading/CVE-2024-12466
+- wordpress-propertyhive/CVE-2024-12585
 - wordpress-propertyhive/CVE-2024-29923
 - wordpress-propertyshift/CVE-2024-51762
 - wordpress-psw-login-registration/CVE-2025-4607
@@ -13805,6 +13813,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-armour/CVE-2024-29091
 - wordpress-wp-asset-clean-up/CVE-2021-24937
 - wordpress-wp-asset-clean-up/CVE-2021-24983
+- wordpress-wp-base-booking/CVE-2024-12469
 - wordpress-wp-booking-calendar/CVE-2024-1207
 - wordpress-wp-booking-system/CVE-2019-12239
 - wordpress-wp-bulk-delete/CVE-2024-47352
@@ -13924,6 +13933,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-slimstat/CVE-2023-4597
 - wordpress-wp-slimstat/CVE-2023-4598
 - wordpress-wp-smart-import/CVE-2022-40209
+- wordpress-wp-smart-import/CVE-2024-12701
 - wordpress-wp-smart-import/CVE-2025-47453
 - wordpress-wp-sms/CVE-2024-24881
 - wordpress-wp-smushit/CVE-2017-15079
