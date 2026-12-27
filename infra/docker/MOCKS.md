@@ -29577,6 +29577,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-limit-failed-login-attempts/CVE-2024-54234
 - wordpress-wpbookit/CVE-2024-54280
 
+## wp-lot4185-mock
+- wordpress-ahime-image-printer/CVE-2024-49245
+- wordpress-ssv-mailchimp/CVE-2024-49285
+- wordpress-wpoptin/CVE-2024-47645
+- wordpress-wpspx/CVE-2024-44034
+
 ## wp-lot464-mock
 - eduadmin-booking/CVE-2026-62101
 - wordpress-headless-sso/CVE-2026-62108
