@@ -12273,6 +12273,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-advanced-database-cleaner/CVE-2022-2173
 - wordpress-advanced-database-cleaner/CVE-2022-46813
 - wordpress-advanced-database-cleaner/CVE-2023-49764
+- wordpress-advanced-schedule-posts/CVE-2024-0249
 - wordpress-advanced-woo-search/CVE-2020-12070
 - wordpress-affiliates-manager/CVE-2019-15868
 - wordpress-affiliates-manager/CVE-2021-24844
@@ -12486,6 +12487,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-delete-comments-by-status/CVE-2025-25130
 - wordpress-demo-awesome/CVE-2024-37206
 - wordpress-devkit-pro/CVE-2026-14378
+- wordpress-distance-based-shipping-calculator/CVE-2024-56301
 - wordpress-doccure-core/CVE-2025-8900
 - wordpress-doccure-core/CVE-2025-9113
 - wordpress-doctreat/CVE-2026-39770
@@ -12979,6 +12981,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-nitropack/CVE-2023-52121
 - wordpress-noo-jobmonster-theme/CVE-2024-37928
 - wordpress-notificationx/CVE-2024-1698
+- wordpress-notify-odoo/CVE-2024-56299
 - wordpress-ocean-extra/CVE-2019-16250
 - wordpress-ocean-extra/CVE-2021-25104
 - wordpress-ocean-extra/CVE-2022-3374
@@ -13122,6 +13125,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-promo-theme/CVE-2026-22325
 - wordpress-propertyhive/CVE-2024-29923
 - wordpress-psw-login-registration/CVE-2025-4607
+- wordpress-pz-linkcard/CVE-2024-0672
 - wordpress-quick-event-manager/CVE-2023-23491
 - wordpress-quick-pagepost-redirect-plugin/CVE-2023-25063
 - wordpress-quiz-master-next/CVE-2019-9575
@@ -30003,6 +30007,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-icdm-lot5068-mock
 - pepperl-fuchs-icdm-rx/CVE-2024-38502
+- pepperl-fuchs-icdm-rx/CVE-2024-5849
 - wordpress-codoc/CVE-2024-37961
 - wordpress-mbe-eship/CVE-2024-37953
 - wordpress-predictive-search/CVE-2024-38669
