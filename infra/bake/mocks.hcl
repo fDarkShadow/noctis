@@ -5503,6 +5503,7 @@ group "default" {
     "viewvc-mock",
     "vigorconnect-mock",
     "vikappointments-guest-mock",
+    "vikrentcar-mock",
     "vikunja-mock",
     "viral-signup-6926-mock",
     "viralad-mock",
@@ -56038,6 +56039,15 @@ target "vikappointments-guest-mock" {
   context    = "../docker/vikappointments-guest-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/vikappointments-guest-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "vikrentcar-mock" {
+  name       = "vikrentcar-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vikrentcar-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vikrentcar-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
