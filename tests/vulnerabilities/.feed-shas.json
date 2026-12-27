@@ -9500,7 +9500,7 @@
   "pmwiki/CVE-2011-4453.yaml": "3d1fae5525c2cb842657b3091809be81aeef2298c9ac30b1946d157e0395000b",
   "pocketvj/CVE-2025-63334.yaml": "b71f2b33c075042e2b462cd724265f7c0599ed3f9a77cc92bfca40aac4a56073",
   "podcast-generator/podcast-generator-themes-xss.yaml": "31bb91cd824decc637fd03dbe7ca22a31299873d7b459bbb9cf3c3f33baf5a94",
-  "podlove-publisher/CVE-2024-32712.yaml": "534aaf5dad52fa7562308bff1b00bcec5e514989d90fb62c593ff5171c7c2ca3",
+  "podlove-publisher/CVE-2024-32712.yaml": "a66ddd2121120239d6c698b71777caec2aeb290597366b38683e9bea3a5dd69d",
   "podlove-publisher/CVE-2025-10147.yaml": "67705857d31693bd110786f30310615a2c2f3580823dd82c70d62876db54373c",
   "podlove-publisher/CVE-2026-13001.yaml": "dc4b82a04cc41d5044b58b9921a84755b5c5be4d61108193596ea82d998ba64e",
   "poll-it/CVE-2000-0590.yaml": "08f7ac06adae300c0e48450f1df72a5a3189756a23d07e13bd145536b3b70cc7",
