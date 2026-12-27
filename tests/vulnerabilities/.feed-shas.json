@@ -17489,9 +17489,9 @@
   "wordpress-booster/CVE-2024-13708.yaml": "41e3052eaf8680155e19a5c9c411d94cd65645e877bfd01377036cabfffa8149",
   "wordpress-ninja-forms-uploads/CVE-2024-1596.yaml": "b0b50864aa4aa31094ed6dab245ae5fbf25caf81b3a97908af6484347ae21b0f",
   "wordpress-customily/CVE-2024-1774.yaml": "ed1c11dfff603b95d0bf43c5a68c3df062c6ad9e09a80d411fee77c7c8158c07",
-  "wordpress-wpify-woo/CVE-2024-33946.yaml": "822d9c206135a133094b71b3af4ed8f06a8a9248b5f2d41a7b32da7a380004bd",
-  "wordpress-webpushr/CVE-2024-34369.yaml": "b89c6a6a091a09daed178cec708d63455ca4de523fa5f4250f6e4aca02b66c4a",
-  "wordpress-wp-etracker/CVE-2024-34431.yaml": "61d7efa79b324e13c266fd1f4c892f60f0c2e95b8fcb649e80b69141d047a4fa",
-  "wordpress-stockholm-core/CVE-2024-34553.yaml": "4b24519ab6c5c7b738a3a725f1029305a1e1ade0f0b11d24721f62f47a728f8b",
-  "wordpress-landing-page-builder/CVE-2024-34752.yaml": "f542c57bdc458c8cec0e96173cf65e5414c6ba191b3617304e7d68862bd8dfb3"
+  "wordpress-wpify-woo/CVE-2024-33946.yaml": "b95b0b96f780821d555fc1ee6f6068e291ed822caf3cee7d75649835067df7ba",
+  "wordpress-webpushr/CVE-2024-34369.yaml": "1cc5f9f4664049e99c5f56c660b63007b6f9fe192d6f20424f2b7b02a38735da",
+  "wordpress-wp-etracker/CVE-2024-34431.yaml": "49b7ef8d6b5f60211e58cc08d07d84fc269aa4fd128c82055e816f683df8eb1c",
+  "wordpress-stockholm-core/CVE-2024-34553.yaml": "d1895dd3253ee6547fb01c1a27c96388188afa5bb58ba545d3697507abb455f6",
+  "wordpress-landing-page-builder/CVE-2024-34752.yaml": "8cb2aacba0ea001bee22aaa4bfea9a9232e910a10216eab7ef74d2c9d92eace1"
 }
