@@ -481,7 +481,7 @@
   "wordpress-client-power-tools/CVE-2024-49670.yaml": "e5b74bf900d655625a49d7f602eeeb8ea0cf629adc10dc1e6ee7ddfdeb9a2494",
   "wordpress-give/CVE-2024-35679.yaml": "47e621df82df8a807d68c44337f664d60ca0b033278143d81d2f12ffaf214ebe",
   "wordpress-js-paper/CVE-2024-49678.yaml": "09005c9ce3f2156d71f36f40718632d135f6fa9381beef0a0ef8a67c6b2a69d2",
-  "wordpress-latex2html/CVE-2024-49673.yaml": "0d4f7630f57be497eddf9cbe7b3d756ceb02d3092853721e0a33ba2adf72458e",
+  "wordpress-latex2html/CVE-2024-49673.yaml": "3edea29710efcb599d6bec5d054f8af6571481cf572fd8d24a2a977b8ef882f4",
   "wordpress-wp-docs/CVE-2024-35696.yaml": "47aa3ab7a504d8c20cb7ac9e75af0c1ec7ae7b5a2bf0f38b1412e5dd0407e5a3",
   "wordpress-wpmobile-app/CVE-2024-35694.yaml": "30f46d2468db36ed7db7434cb5f42c0c1dc4609075ca840a61112c415e1f82e5",
   "apache-httpd/CVE-2001-0731.yaml": "9f59cbe433ecaf238bc71aa5d35a0b2f87718fc4dfbc77c39251afd6bd768d1d",
