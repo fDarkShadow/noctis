@@ -1,4 +1,9 @@
 {
+  "wordpress-traveltour-theme/CVE-2024-11846.yaml": "a506a03183e20fa88c80b52378aff8f845b6feeceb2159e93c53e7b58ae2c053",
+  "wordpress-pgall-for-woocommerce/CVE-2024-11943.yaml": "e7eb56e44d46a3080f628dc8c816791687b865c2eff1052b147a090de99621c4",
+  "wordpress-quran-text-multilanguage/CVE-2024-11973.yaml": "df5c858a270d06598e23aead1daf9981f3e697260a7535392cda0e45a830bd19",
+  "wordpress-media-library-assistant/CVE-2024-11974.yaml": "10eaadbb02f287cc619e42a551e2b0ba83257d2cb295f4f9232eeb38654bd5bf",
+  "wordpress-reactflow-session-replay-heatmap/CVE-2024-11975.yaml": "a7793ae3d355f657623f9c665343b9f582b29c200452f26e46be06712f07f025",
   "afterlogic-webmail/CVE-2024-58411.yaml": "2cea486ec0720b832a1835a737af8d7f14869811a4450e2900cf306bb8006f67",
   "bagisto/CVE-2024-58401.yaml": "8ca0d9f515a8b261f49610ca18992fa14a5a5a4ea8b6dce36d941e69297ed7f0",
   "ibm-verify-access/CVE-2024-40700.yaml": "71b25fcbcac046a940a4c73ce0208e6184146800e64ff20e7e4f619abef7df05",
