@@ -6481,6 +6481,7 @@ group "default" {
     "wp-2click-xing-url-xss-mock",
     "wp-5082-versions-mock",
     "wp-adivaha-mock",
+    "wp-admin-screen-lot5238-mock",
     "wp-adrotate-mock",
     "wp-aimogen-pro-mock",
     "wp-aimogen-staggs-givewp-readme-mock",
@@ -65082,6 +65083,15 @@ target "wp-adivaha-mock" {
   context    = "../docker/wp-adivaha-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-adivaha-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-admin-screen-lot5238-mock" {
+  name       = "wp-admin-screen-lot5238-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-admin-screen-lot5238-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-admin-screen-lot5238-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
