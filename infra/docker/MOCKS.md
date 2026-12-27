@@ -17560,6 +17560,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-share-button/CVE-2024-9219
 - wordpress-sku-for-woocommerce/CVE-2024-9212
 
+## lot5312-wp-mock
+- wordpress-brave-popup-builder/CVE-2024-30453
+- wordpress-evergreen-content-poster/CVE-2024-32824
+- wordpress-radio-player/CVE-2024-33592
+- wordpress-spiffy-calendar/CVE-2024-30427
+- wordpress-users-customers-import-export-for-wp-woocommerce/CVE-2024-32835
+
 ## lot558-2026-mock
 - dagu/CVE-2026-126752
 - dialoqbase/CVE-2026-63189
