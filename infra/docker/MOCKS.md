@@ -10293,6 +10293,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - limesurvey/CVE-2024-42901
 - limesurvey/CVE-2024-42902
 - limesurvey/CVE-2024-42903
+- link-library/CVE-2024-24879
+- link-library/CVE-2024-29123
+- link-library/CVE-2024-35687
+- link-library/CVE-2024-38711
 - link-library/CVE-2026-16532
 - link-library/CVE-2026-18855
 - listing-hub-cms/CVE-2019-25730
@@ -13422,6 +13426,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-slimstat/CVE-2023-4598
 - wordpress-wp-smart-import/CVE-2022-40209
 - wordpress-wp-smart-import/CVE-2025-47453
+- wordpress-wp-sms/CVE-2024-24881
 - wordpress-wp-smushit/CVE-2017-15079
 - wordpress-wp-smushit/CVE-2022-1009
 - wordpress-wp-social/CVE-2024-9501
@@ -16124,6 +16129,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## linear-emerge-9441-mock
 - linear-emerge/CVE-2024-9441
+
+## link-library-xss-mock
+- link-library/CVE-2024-24879
+- link-library/CVE-2024-29123
 
 ## link-station-pro-login-mock
 - link-station-pro/link-station-pro-admin-login-sqli-bypass
