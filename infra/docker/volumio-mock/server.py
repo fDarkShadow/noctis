@@ -10,6 +10,7 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from mocklib import serve
 
 MODE = os.environ.get("VOLUMIO_MODE", "patched")
+CALL = ('"audio_interface/alsa_controller"', '"getDSPDACOptions"', '"Hifiberry DAC Plus"')
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -44,8 +45,8 @@ class Handler(BaseHTTPRequestHandler):
             self._send(404, "Not found")
             return
         size, _, packet = body.partition(":")
-        url = re.search(r"; curl -s -m 8 (http://[^;\s]+);", packet)
-        if MODE == "vuln" and size == str(len(packet)) and url and '"getDSPDACOptions"' in packet:
+        url = re.search(r"; curl -s -m 8 (http://[^;\s]+) >/dev/null 2>&1 & #", packet)
+        if MODE == "vuln" and size == str(len(packet)) and url and all(n in packet for n in CALL):
             try:
                 urllib.request.urlopen(url.group(1), timeout=5).read()
             except OSError:
