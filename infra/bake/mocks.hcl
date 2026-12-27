@@ -2794,6 +2794,7 @@ group "default" {
     "lexmark-mve-mock",
     "lexmark-printer-detect-mock",
     "lexmark-snf-13771-mock",
+    "lfi-opml-wp-mock",
     "lg-smart-ip-default-credentials-mock",
     "librechat-realchar-uvp-mock",
     "librecrawl-mock",
@@ -6471,7 +6472,6 @@ group "default" {
     "wp-lot4158-mock",
     "wp-lot416-mock",
     "wp-lot4160-mock",
-    "wp-lot4174-mock",
     "wp-lot4178-mock",
     "wp-lot464-mock",
     "wp-lot499-mock",
@@ -31841,6 +31841,15 @@ target "lexmark-snf-13771-mock" {
   context    = "../docker/lexmark-snf-13771-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/lexmark-snf-13771-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "lfi-opml-wp-mock" {
+  name       = "lfi-opml-wp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lfi-opml-wp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lfi-opml-wp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -64764,15 +64773,6 @@ target "wp-lot4160-mock" {
   context    = "../docker/wp-lot4160-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-lot4160-mock:${variant}"]
-  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
-}
-
-target "wp-lot4174-mock" {
-  name       = "wp-lot4174-mock-${variant}"
-  matrix     = { variant = ["vuln", "patched"] }
-  context    = "../docker/wp-lot4174-mock"
-  dockerfile = "Dockerfile.${variant}"
-  tags       = ["noctis/wp-lot4174-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

@@ -15798,6 +15798,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## lexmark-snf-13771-mock
 - lexmark-snf/CVE-2017-13771
 
+## lfi-opml-wp-mock
+- wordpress-abcapp-creator/CVE-2024-44023
+- wordpress-ads-booster-by-ads-pro/CVE-2024-52428
+- wordpress-advanced-online-ordering/CVE-2024-50497
+- wordpress-wp-timeline/CVE-2024-47323
+- wordpress-zij-kart/CVE-2024-52381
+
 ## lg-smart-ip-default-credentials-mock
 - lg-smart-ip/smart-ip-default-credentials
 
@@ -29614,13 +29621,6 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-instant-appointment/CVE-2024-54361
 - wordpress-wp-limit-failed-login-attempts/CVE-2024-54234
 - wordpress-wpbookit/CVE-2024-54280
-
-## wp-lot4174-mock
-- wordpress-abcapp-creator/CVE-2024-44023
-- wordpress-ads-booster-by-ads-pro/CVE-2024-52428
-- wordpress-advanced-online-ordering/CVE-2024-50497
-- wordpress-wp-timeline/CVE-2024-47323
-- wordpress-zij-kart/CVE-2024-52381
 
 ## wp-lot4178-mock
 - wordpress-bizprint/CVE-2024-32777
