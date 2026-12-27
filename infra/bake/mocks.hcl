@@ -2949,6 +2949,7 @@ group "default" {
     "lot5001-2024-mock",
     "lot5003-mock",
     "lot5025-wp-xss-mock",
+    "lot5030-wp-xss-mock",
     "lot514-mock",
     "lot516-mock",
     "lot558-2026-mock",
@@ -4808,6 +4809,7 @@ group "default" {
     "simplehelp-mock",
     "simplehrm-mock",
     "simpleid-mock",
+    "simplemap-mock",
     "simply-classified-mock",
     "simpnews-mock",
     "sinecms-mock",
@@ -33284,6 +33286,15 @@ target "lot5025-wp-xss-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "lot5030-wp-xss-mock" {
+  name       = "lot5030-wp-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lot5030-wp-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lot5030-wp-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "lot514-mock" {
   name       = "lot514-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -49896,6 +49907,15 @@ target "simpleid-mock" {
   context    = "../docker/simpleid-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/simpleid-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "simplemap-mock" {
+  name       = "simplemap-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/simplemap-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/simplemap-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
