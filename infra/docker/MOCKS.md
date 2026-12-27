@@ -230,6 +230,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - adcon-a840/adcon-a840-telnet-default-adv
 - adcon-a840/adcon-a840-telnet-default-root
 
+## adfo-4104-mock
+- wordpress-adfo/CVE-2024-4104
+
 ## adforest-mock
 - adforest/CVE-2024-11349
 - adforest/CVE-2024-11350
@@ -419,6 +422,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - aiopmsd/CVE-2018-25418
 - aiopmsd/CVE-2018-25419
 
+## airc-mynet-35321-mock
+- airc-mynet/CVE-2024-35321
+- airc-mynet/CVE-2024-40317
+
 ## airc-mynet-xss-mock
 - airc-mynet/CVE-2024-25812
 - airc-mynet/CVE-2024-25814
@@ -539,6 +546,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## alerta-mock
 - alerta/CVE-2026-156577
+
+## alfresco-40347-mock
+- alfresco-content-services/CVE-2024-40347
 
 ## alfresco-transform-mock
 - alfresco-transform-service/CVE-2026-26337
@@ -20855,6 +20865,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## nvms9000-mock
 - tvt-dvr/CVE-2024-14007
+
+## oahms-40484-mock
+- phpgurukul-old-age-home/CVE-2024-40484
 
 ## oathkeeper-mock
 - oathkeeper/CVE-2026-33494
