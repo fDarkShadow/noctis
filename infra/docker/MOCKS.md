@@ -13329,6 +13329,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-pagelayer/CVE-2020-35947
 - wordpress-pagelayer/CVE-2023-4687
 - wordpress-pagelayer/CVE-2023-5087
+- wordpress-pagerank-tools/CVE-2024-5730
 - wordpress-paid-memberships-pro/CVE-2015-5532
 - wordpress-paid-memberships-pro/CVE-2020-36754
 - wordpress-paid-memberships-pro/CVE-2020-5579
@@ -13886,6 +13887,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wordpress-seo/CVE-2024-4041
 - wordpress-wordpress-seo/CVE-2024-4984
 - wordpress-workreap-theme/CVE-2024-13446
+- wordpress-wp-ajax-contact-form/CVE-2024-5809
 - wordpress-wp-all-export-pro/CVE-2024-7419
 - wordpress-wp-all-import/CVE-2018-20978
 - wordpress-wp-all-import/CVE-2022-2268
@@ -20979,6 +20981,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## online-grades-mock
 - online-grades/CVE-2009-2037
 
+## online-pizza-delivery-mock
+- online-pizza-delivery/CVE-2024-57326
+
 ## onlyoffice-wp-mock
 - wordpress-onlyoffice/CVE-2025-6380
 
@@ -22288,6 +22293,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## phpix-mock
 - phpix/CVE-2000-0919
+
+## phpjabbers-cinema-booking-mock
+- phpjabbers-cinema-booking/CVE-2024-57427
 
 ## phpkf-mock
 - phpkf/CVE-2021-47753
