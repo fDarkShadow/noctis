@@ -30,7 +30,7 @@ class Handler(BaseHTTPRequestHandler):
         url = urlsplit(self.path)
         css = '<link href="/wp-content/plugins/propertyshift/css/propertyshift.css?ver=1.0">'
         if url.path == "/wp-content/plugins/propertyshift/readme.txt":
-            version = "1.0.0" if VULN else "1.0.1"
+            version = os.environ.get("PROPERTYSHIFT_VERSION") or ("1.0.0" if VULN else "1.0.1")
             return self._send(200, f"=== PropertyShift ===\nContributors: noctis\nStable tag: {version}\n", "text/plain")
         if url.path == "/":
             return self._send(200, f'<html><head>{css}</head><body><a href="/search-homes/">Search Homes</a></body></html>')

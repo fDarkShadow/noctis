@@ -29,7 +29,7 @@ class Handler(BaseHTTPRequestHandler):
         url = urlsplit(self.path)
         base = "/wp-content/plugins/happiness-reports-for-help-scout/"
         if url.path == base + "readme.txt":
-            version = "2.0.3" if VULN else "2.0.4"
+            version = os.environ.get("HELPSCOUT_VERSION") or ("2.0.3" if VULN else "2.0.4")
             return self._send(200, f"=== Satisfaction Reports from Help Scout ===\nContributors: noctis\nStable tag: {version}\n", "text/plain")
         if url.path == base + "webhook.php":
             rows = "".join(f"    [{k}] => {v if VULN else html.escape(v)}\n" for k, v in parse_qsl(url.query))
