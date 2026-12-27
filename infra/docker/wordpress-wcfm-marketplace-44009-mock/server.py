@@ -34,7 +34,8 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(200, '[{"link":"%s"}]' % link, "application/json")
         if u.path == "/wp-content/plugins/wc-multivendor-marketplace/readme.txt":
             return self._send(200, "=== WCFM Marketplace - Multivendor Marketplace for WooCommerce ===\nStable tag: %s\n" % VERSION, "text/plain")
-        if u.path == PAGE:
+        page = urlsplit(PAGE)
+        if u.path == page.path and all(q.get(k) == v for k, v in parse_qs(page.query).items()):
             lat = q.get("wcfmmp_radius_lat", [""])[0].replace('"', '\\"')
             if not VULN:
                 lat = html.escape(lat)
