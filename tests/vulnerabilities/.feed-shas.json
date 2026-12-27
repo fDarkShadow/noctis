@@ -1,8 +1,11 @@
 {
+  "froxlor/CVE-2024-34070.yaml": "86e4781b30d41634d7edfe7c283ff7a7b58bf4db4012163a49c5f8bf9785272e",
+  "openhab/CVE-2024-42467.yaml": "8239f639931d5870677314bab0ea4e3ca22b58364013b50d009d5963fa8caf9f",
   "wordpress-ahime-image-printer/CVE-2024-49245.yaml": "f762e0614b1b3867fb8a789714e5b084170a2d91cfc612015c0c3d56256222cf",
   "wordpress-cryptocurrency-widgets-for-elementor/CVE-2024-53739.yaml": "6d3a1abb67061685221e24b22e74db25761bb51f1da939e62e941ccc3b7b3f3c",
   "wordpress-kali-forms/CVE-2024-22305.yaml": "3fd293ac7b994d17f95483a56ca83b2243b9c959688fb948aa6dcf4cd3f85742",
   "wordpress-layouts-for-elementor/CVE-2024-30533.yaml": "ab36a07dbf816db3afaf23f15273b32d388b8a52a2042a47d2177cb4577e1148",
+  "wordpress-registrations-for-the-events-calendar/CVE-2024-7982.yaml": "021238b64557adaff0986bbe602f5c19c2278d129806e87757798959dec068ca",
   "wordpress-salesking/CVE-2024-22154.yaml": "896bede87f89f0491dec8f4ff6e16df6caa797e170a12f7e290a720b903a1d8b",
   "wordpress-ssv-mailchimp/CVE-2024-49285.yaml": "1d659734ebc6e6b603caf49d250ba974319aa7ba5efb129a64c610ea1cce8e45",
   "wordpress-total-upkeep/CVE-2024-24869.yaml": "96b39812075e20b35008034e3966fa0c54c897c526dd6bc4006a493ab27424b0",
