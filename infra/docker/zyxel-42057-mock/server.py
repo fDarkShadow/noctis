@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Zyxel ZLD login page (CVE-2024-42057).
+"""Zyxel ZLD login page (CVE-2024-42057, CVE-2024-42061).
 
 ZLD_MODE: vuln / patched (5.39 build) / hseries (uOS model) / other (no Zyxel title).
 """
