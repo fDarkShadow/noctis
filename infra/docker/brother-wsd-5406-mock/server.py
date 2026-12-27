@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Mock of a Brother printer web interface and web services (CVE-2024-51977, 51980, 51981).
 
-MOCK_MODE (with MOCK_VULN=1): "" | events (legitimate event delivery, line breaks encoded) |
+MOCK_MODE (with MOCK_VULN=1): "" | events (standard delivery: reply and events sent to the address, line breaks encoded) |
 other (another device that serves a page for every path). The serial number below is fake.
 """
 import os
@@ -62,9 +62,17 @@ class Handler(BaseHTTPRequestHandler):
         soap = "application/soap+xml"
         if self.path == "/StableWSDiscoveryEndpoint/schemas-xmlsoap-org_ws_2005_04_discovery":
             m = re.search(r"<wsa:ReplyTo><wsa:Address>(http://[^<]+)</wsa:Address>", req)
-            if m and VULN and MODE != "other":
-                url = m.group(1)
-                send_raw(url, urlsplit(url).path)
+            if m and VULN and MODE == "":
+                # The connection is opened and left silent; the POST comes back to the caller.
+                u = urlsplit(m.group(1))
+                try:
+                    socket.create_connection((u.hostname, u.port or 80), timeout=5).close()
+                except OSError:
+                    return self._send(400, "<Fault>wsa:DestinationUnreachable</Fault>", soap)
+                return self._send(202, f"POST {u.path} HTTP/1.1\r\nHost: {u.netloc}\r\n\r\n<Envelope/>", soap)
+            if m and MODE == "events":
+                send_raw(m.group(1), urlsplit(m.group(1)).path)
+                return self._send(202, "", soap)
             return self._send(200, "<Envelope/>", soap)
         if self.path != "/WebServices/PrinterService":
             return self._send(404, "Not found")
