@@ -38,6 +38,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## 68kb-show-mock
 - 68kb/68kb-show-php-file-read
 
+## 71cms-mock
+- 71cms/CVE-2024-25187
+
 ## 9router-56681-mock
 - 9router/CVE-2026-56681
 
@@ -685,6 +688,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## anka-build-cloud-mock
 - anka-build-cloud/CVE-2024-41163
 - anka-build-cloud/CVE-2024-41922
+
+## anki-mock
+- anki/CVE-2024-32484
 
 ## annuaire-0899-mock
 - annuaire/CVE-2012-0899
@@ -1669,6 +1675,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - ws-ftp-server/CVE-2004-1885
 - ws-ftp-server/CVE-2008-5692
 - ws-ftp-server/CVE-2008-5693
+- ws-ftp-server/CVE-2024-1474
 - ws-ftp-server/CVE-2026-84295
 - wu-ftpd/CVE-2000-0573
 - wu-ftpd/CVE-2003-1327
@@ -2595,6 +2602,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## celerbb-mock
 - celerbb/CVE-2009-0711
+
+## celk-saude-mock
+- celk-saude/CVE-2024-48761
 
 ## centreon-awie-15026-mock
 - centreon/CVE-2025-15026
@@ -6348,6 +6358,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - fortimanager/CVE-2026-126170
 - fortimanager/CVE-2026-149136
 - fortimanager/CVE-2026-149137
+- fortios/CVE-2024-26006
 - fortios/CVE-2024-26009
 - fortios/CVE-2024-46668
 - rockwell-stratix/CVE-2025-7350
@@ -8764,6 +8775,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - moinmoin/moinmoin-1-9-3-multiple
 - moodle/CVE-2009-1171
 - moodle/moodle-1-9-8-multiple
+- nautobot/CVE-2024-32979
 - nerves-hub/CVE-2026-119446
 - ofbiz/CVE-2025-54466
 - opencti/CVE-2020-37041
@@ -8781,6 +8793,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - qanything/CVE-2026-85671
 - ruijie/CVE-2020-37015
 - sap-netweaver/CVE-2026-89103
+- sharp-mx/CVE-2024-47801
 - sickbeard/CVE-2020-37027
 - siyuan/CVE-2026-126266
 - smf/CVE-2008-6741
@@ -12180,6 +12193,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-booktics/CVE-2026-57621
 - wordpress-boost/CVE-2026-32555
 - wordpress-booster/CVE-2024-13342
+- wordpress-booster/CVE-2024-13708
 - wordpress-box-now-delivery-croatia/CVE-2026-65504
 - wordpress-bp-profile-search/CVE-2026-6436
 - wordpress-breeze/CVE-2022-29444
@@ -12188,6 +12202,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-bricks-theme/CVE-2026-118803
 - wordpress-bricks-theme/CVE-2026-118804
 - wordpress-bricks-theme/CVE-2026-119325
+- wordpress-brizy/CVE-2024-2087
 - wordpress-broken-link-checker/CVE-2015-5057
 - wordpress-broken-link-checker/CVE-2019-16521
 - wordpress-broken-link-checker/CVE-2022-2438
@@ -12196,6 +12211,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-buddyforms/CVE-2024-1170
 - wordpress-burst-statistics/CVE-2023-5761
 - wordpress-calculated-fields-form/CVE-2020-7228
+- wordpress-calculated-fields-form/CVE-2024-2020
 - wordpress-calendar/CVE-2018-18872
 - wordpress-capability-manager-enhanced/CVE-2021-25032
 - wordpress-capability-manager-enhanced/CVE-2022-3366
@@ -12237,6 +12253,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-contact-form-builder/CVE-2019-11557
 - wordpress-contact-form-cfdb7/CVE-2021-36885
 - wordpress-contact-form-cfdb7/CVE-2025-4665
+- wordpress-contact-form-entries/CVE-2024-3715
 - wordpress-contact-form-extender-for-divi-builder/CVE-2026-40769
 - wordpress-contact-form-maker/CVE-2019-11591
 - wordpress-contact-manager/CVE-2025-1028
@@ -12246,6 +12263,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-contest-gallery/CVE-2026-40771
 - wordpress-contest-gallery/CVE-2026-8912
 - wordpress-cookie-notice/CVE-2023-24400
+- wordpress-cost-calculator-builder/CVE-2024-4097
 - wordpress-count-per-day/CVE-2013-7472
 - wordpress-count-per-day/CVE-2015-5533
 - wordpress-court-reservation/CVE-2026-1250
@@ -12268,6 +12286,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-custom-post-type-ui/CVE-2023-1623
 - wordpress-custom-sidebars/CVE-2017-18510
 - wordpress-custom-sidebars/CVE-2017-18511
+- wordpress-customily/CVE-2024-1774
 - wordpress-cyr3lat/CVE-2022-4290
 - wordpress-data-tables-generator-by-supsystic/CVE-2020-12075
 - wordpress-data-tables-generator-by-supsystic/CVE-2020-12076
@@ -12305,6 +12324,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-edukart-pro/CVE-2025-13559
 - wordpress-elasticpress/CVE-2026-116518
 - wordpress-elated-membership/CVE-2025-13613
+- wordpress-eleforms/CVE-2024-2082
 - wordpress-elementor/CVE-2020-13864
 - wordpress-elementor/CVE-2020-13865
 - wordpress-elementor/CVE-2020-15020
@@ -12377,6 +12397,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-fileorganizer/CVE-2023-3664
 - wordpress-fish-house-theme/CVE-2025-31631
 - wordpress-flatastic-theme/CVE-2026-66672
+- wordpress-flexible-wishlist/CVE-2024-13696
 - wordpress-flozen-theme/CVE-2025-49071
 - wordpress-fluent-affiliate/CVE-2026-39789
 - wordpress-fluent-boards/CVE-2025-39551
@@ -12431,6 +12452,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-gamic-theme/CVE-2026-62016
 - wordpress-gamipress/CVE-2026-59538
 - wordpress-gdpr-cookie-compliance/CVE-2023-4013
+- wordpress-gdpr-cookie-consent/CVE-2024-4869
 - wordpress-gdpr-cookie-consent/CVE-2026-75865
 - wordpress-geo-controller/CVE-2026-78286
 - wordpress-geo-mashup/CVE-2026-4060
@@ -12688,6 +12710,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-nextmove-lite/CVE-2025-68048
 - wordpress-ngg-smart-image-search/CVE-2026-73185
 - wordpress-ni-woocommerce-product-enquiry/CVE-2025-31580
+- wordpress-ninja-forms-uploads/CVE-2024-1596
 - wordpress-ninja-forms/CVE-2018-19287
 - wordpress-ninja-forms/CVE-2018-19796
 - wordpress-ninja-forms/CVE-2018-7280
@@ -12860,6 +12883,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-quiz-master-next/CVE-2019-9575
 - wordpress-quiz-master-next/CVE-2020-35949
 - wordpress-quiz-master-next/CVE-2020-35951
+- wordpress-rafflepress/CVE-2024-1935
 - wordpress-real-time-find-and-replace/CVE-2020-13641
 - wordpress-real-time-validation-for-gravity-forms/CVE-2025-48330
 - wordpress-realhomes-theme/CVE-2024-32444
@@ -13012,6 +13036,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-super-socializer/CVE-2026-65542
 - wordpress-super-store-finder/CVE-2024-13440
 - wordpress-super-store-finder/CVE-2025-47571
+- wordpress-super-testimonial/CVE-2024-13704
 - wordpress-support-ticket/CVE-2025-49422
 - wordpress-supportcandy/CVE-2019-11223
 - wordpress-suremail/CVE-2025-13516
@@ -13142,6 +13167,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-webp-converter-for-media/CVE-2021-25074
 - wordpress-webp-express/CVE-2019-15330
 - wordpress-webp-express/CVE-2019-15837
+- wordpress-weforms/CVE-2024-0386
 - wordpress-white-label-cms/CVE-2022-0422
 - wordpress-white-label-cms/CVE-2022-4302
 - wordpress-wholesale-for-woocommerce/CVE-2024-31297
@@ -13243,6 +13269,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-e-commerce/CVE-2024-1514
 - wordpress-wp-editor/CVE-2016-10885
 - wordpress-wp-editor/CVE-2016-10886
+- wordpress-wp-erp/CVE-2024-0609
 - wordpress-wp-extra-file-types/CVE-2021-24936
 - wordpress-wp-fastest-cache/CVE-2015-4089
 - wordpress-wp-fastest-cache/CVE-2015-9316
@@ -13298,6 +13325,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-maintenance-mode/CVE-2018-20155
 - wordpress-wp-maintenance-mode/CVE-2018-20156
 - wordpress-wp-members/CVE-2019-15660
+- wordpress-wp-members/CVE-2024-1852
 - wordpress-wp-meta-seo/CVE-2023-0876
 - wordpress-wp-nested-pages/CVE-2023-49195
 - wordpress-wp-noexternallinks/CVE-2017-15863
@@ -13436,8 +13464,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-yikes-inc-easy-mailchimp-extender/CVE-2023-1325
 - wordpress-yikes-inc-easy-mailchimp-extender/CVE-2023-2518
 - wordpress-yikes-inc-easy-mailchimp-extender/CVE-2024-25095
+- wordpress-yith-woocommerce-ajax-search/CVE-2024-4455
 - wordpress-yop-poll/CVE-2019-9914
 - wordpress-youtube-embed-plus/CVE-2017-1000224
+- wordpress-youzify/CVE-2024-2864
 - wordpress-zoho-flow/CVE-2026-62131
 - wordpress-zuut-theme/CVE-2025-60233
 - wordpress/CVE-2010-0682
@@ -13606,6 +13636,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress/CVE-2023-5561
 - wordpress/CVE-2024-31210
 - wordpress/CVE-2024-31211
+- wordpress/CVE-2024-4439
 - wordpress/CVE-2026-119082
 - wordpress/CVE-2026-60137
 - wordpress/CVE-2026-63030
@@ -15504,6 +15535,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## kerio-control-34070-mock
 - kerio-control/CVE-2025-34070
 
+## kerio-control-52875-mock
+- kerio-control/CVE-2024-52875
+
 ## kerio-control-detect-mock
 - kerio-control/kerio-control-detect
 
@@ -16151,6 +16185,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## loadmaster-mock
 - loadmaster/CVE-2024-1212
 
+## lobe-chat-mock
+- lobe-chat/CVE-2024-32965
+
 ## localweb2000-mock
 - localweb2000/localweb2000-multiple-vulns
 
@@ -16423,10 +16460,22 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - movabletype/CVE-2026-96408
 - sonicwall-sma1000/CVE-2026-102255
 
+## lot5001-2024-mock
+- froxlor/CVE-2024-34070
+- openhab/CVE-2024-42467
+- wordpress-registrations-for-the-events-calendar/CVE-2024-7982
+
 ## lot5003-mock
 - adobe-connect/CVE-2024-54034
 - vtiger-crm/CVE-2024-44779
 - wordpress-coreactivity/CVE-2024-0852
+
+## lot5025-wp-xss-mock
+- wordpress-crypto-airdrop/CVE-2024-23509
+- wordpress-mighty-addons/CVE-2024-24846
+- wordpress-pdf-poster/CVE-2024-23508
+- wordpress-woo-product-feed-pro/CVE-2024-24800
+- wordpress-wp-editor/CVE-2024-24700
 
 ## lot514-mock
 - archon/CVE-2026-111322
@@ -20971,6 +21020,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## phoenix-storybook-mock
 - phoenix-storybook/CVE-2026-8467
 
+## phoniebox-3798-mock
+- phoniebox/CVE-2024-3798
+
 ## phoniebox-mock
 - phoniebox/CVE-2025-63951
 
@@ -24880,6 +24932,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## tensei-mock
 - tensei/CVE-2026-129552
+
+## teplobot-wp-mock
+- wordpress-teplobot/CVE-2024-9627
 
 ## terramaster-13329-mock
 - terramaster/terramaster-tos-logtable-rce
@@ -28839,6 +28894,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-wcpa-pro-mock
 - wordpress-woo-custom-product-addons-pro/CVE-2026-4001
 
+## wordpress-wcpt-ajax-mock
+- wordpress-wc-product-table-lite/CVE-2024-10899
+- wordpress-wc-product-table-lite/CVE-2024-13472
+
 ## wordpress-whois-5194-mock
 - wordpress/CVE-2011-5194
 
@@ -29844,6 +29903,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-cleanskin/CVE-2026-42723
 - wordpress-dk/CVE-2026-42706
 - wordpress-tonda-membership/CVE-2026-62022
+
+## wp-lot5005-mock
+- wordpress-fs-product-inquiry/CVE-2024-4856
+- wordpress-plum-spin-wheel/CVE-2024-38744
+- wordpress-wp-emember/CVE-2024-4749
+- wordpress-zynith-seo/CVE-2024-32562
 
 ## wp-lot502-mock
 - wordpress-asia-garden-theme/CVE-2026-62125
@@ -30852,6 +30917,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## zbtlink-infosrvd-mock
 - zbtlink/CVE-2026-74232
 - zbtlink/CVE-2026-74233
+
+## zd-flv-wp-mock
+- wordpress-zd-youtube-flv/CVE-2024-2663
 
 ## zebra-printserver-default-credentials-mock
 - zebra-printserver/zebra-printserver-default-credentials
