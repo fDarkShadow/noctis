@@ -2,7 +2,7 @@
 # Mock of five WordPress plugins with cross-site scripting flaws: Tainacan (CVE-2024-34794), FV Player
 # (CVE-2024-35631), Event Tickets with Ticket Scanner (CVE-2024-35652), Elementor Pro (CVE-2024-35656) and WPvivid
 # Backup for MainWP (CVE-2024-35664). MOCK_PRODUCT picks one. MOCK_MODE: vuln, patched, other (another plugin's
-# readme), escaped (affected release, scanner page escapes), noreadme (affected release, readme hidden), echo (page
+# readme), escaped (affected release, scanner page escapes), echo (page
 # printing the raw query), asset (no readme, version only on the front page), libs (only bundled libraries there).
 import html
 import os
@@ -72,7 +72,7 @@ class Handler(BaseHTTPRequestHandler):
         if not url.path.startswith(PREFIX + "/"):
             return self._send(404, "Not found")
         path = url.path[len(PREFIX):]
-        if path == f"/wp-content/plugins/{PRODUCT}/readme.txt" and MODE not in ("noreadme", "asset", "libs"):
+        if path == f"/wp-content/plugins/{PRODUCT}/readme.txt" and MODE not in ("asset", "libs"):
             return self._send(200, readme(), "text/plain")
         if PRODUCT == "elementor-pro" and path == "/" and MODE in ("asset", "libs"):
             return self._send(200, front_page())
