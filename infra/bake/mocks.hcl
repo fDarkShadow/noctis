@@ -482,6 +482,7 @@ group "default" {
     "bazarr-swagger-mock",
     "bblog-mock",
     "bbpnotify-counterpoint-mock",
+    "bbpress-ebook-404solution-mock",
     "bc-security-empire-mock",
     "beanshell-http-mock",
     "beanshell-server-mock",
@@ -6248,6 +6249,7 @@ group "default" {
     "wordpress-lot5141-mock",
     "wordpress-lot5142-mock",
     "wordpress-lot5185-mock",
+    "wordpress-lot5204-mock",
     "wordpress-lot57-mock",
     "wordpress-lot609-mock",
     "wordpress-lot634-mock",
@@ -6800,6 +6802,7 @@ group "default" {
     "wp-w3tc-5032-mock",
     "wp-w3tc-9282-mock",
     "wp-w3tc-9501-mock",
+    "wp-weak-xss-5200-mock",
     "wp-webengage-4574-mock",
     "wp-woof-news-jau-mock",
     "wp-wpbookit-7852-mock",
@@ -11378,6 +11381,15 @@ target "bbpnotify-counterpoint-mock" {
   context    = "../docker/bbpnotify-counterpoint-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/bbpnotify-counterpoint-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "bbpress-ebook-404solution-mock" {
+  name       = "bbpress-ebook-404solution-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/bbpress-ebook-404solution-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/bbpress-ebook-404solution-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -62976,6 +62988,15 @@ target "wordpress-lot5185-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-lot5204-mock" {
+  name       = "wordpress-lot5204-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-lot5204-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-lot5204-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-lot57-mock" {
   name       = "wordpress-lot57-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -67941,6 +67962,15 @@ target "wp-w3tc-9501-mock" {
   context    = "../docker/wp-w3tc-9501-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-w3tc-9501-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-weak-xss-5200-mock" {
+  name       = "wp-weak-xss-5200-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-weak-xss-5200-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-weak-xss-5200-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
