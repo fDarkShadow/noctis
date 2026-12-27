@@ -38,6 +38,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## 68kb-show-mock
 - 68kb/68kb-show-php-file-read
 
+## 71cms-mock
+- 71cms/CVE-2024-25187
+
 ## 9router-56681-mock
 - 9router/CVE-2026-56681
 
@@ -16144,6 +16147,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## loadmaster-mock
 - loadmaster/CVE-2024-1212
 
+## lobe-chat-mock
+- lobe-chat/CVE-2024-32965
+
 ## localweb2000-mock
 - localweb2000/localweb2000-multiple-vulns
 
@@ -24874,6 +24880,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## tensei-mock
 - tensei/CVE-2026-129552
 
+## teplobot-wp-mock
+- wordpress-teplobot/CVE-2024-9627
+
 ## terramaster-13329-mock
 - terramaster/terramaster-tos-logtable-rce
 
@@ -30851,6 +30860,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## zbtlink-infosrvd-mock
 - zbtlink/CVE-2026-74232
 - zbtlink/CVE-2026-74233
+
+## zd-flv-wp-mock
+- wordpress-zd-youtube-flv/CVE-2024-2663
 
 ## zebra-printserver-default-credentials-mock
 - zebra-printserver/zebra-printserver-default-credentials

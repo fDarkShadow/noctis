@@ -13,6 +13,7 @@ group "default" {
     "4images-mock",
     "53aihub-mock",
     "68kb-show-mock",
+    "71cms-mock",
     "9router-56681-mock",
     "9router-59800-mock",
     "9router-62328-mock",
@@ -2883,6 +2884,7 @@ group "default" {
     "lmfdb-mock",
     "lmtp-detect-mock",
     "loadmaster-mock",
+    "lobe-chat-mock",
     "localweb2000-mock",
     "log1-cms-mock",
     "log4shell-45046-mock",
@@ -5187,6 +5189,7 @@ group "default" {
     "tenda-getimage-mock",
     "tenda-w15e-config-mock",
     "tensei-mock",
+    "teplobot-wp-mock",
     "terramaster-13329-mock",
     "terramaster-15568-mock",
     "terramaster-18385-mock",
@@ -6808,6 +6811,7 @@ group "default" {
     "zavio-ip-camera-mock",
     "zavio-mock",
     "zbtlink-infosrvd-mock",
+    "zd-flv-wp-mock",
     "zebra-printserver-default-credentials-mock",
     "zebra-printserver-telnet-mock",
     "zeeways-cms-createpdf-file-read-mock",
@@ -6997,6 +7001,15 @@ target "68kb-show-mock" {
   context    = "../docker/68kb-show-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/68kb-show-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "71cms-mock" {
+  name       = "71cms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/71cms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/71cms-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -32676,6 +32689,15 @@ target "loadmaster-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "lobe-chat-mock" {
+  name       = "lobe-chat-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lobe-chat-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lobe-chat-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "localweb2000-mock" {
   name       = "localweb2000-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -53263,6 +53285,15 @@ target "tensei-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "teplobot-wp-mock" {
+  name       = "teplobot-wp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/teplobot-wp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/teplobot-wp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "terramaster-13329-mock" {
   name       = "terramaster-13329-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -67824,6 +67855,15 @@ target "zbtlink-infosrvd-mock" {
   context    = "../docker/zbtlink-infosrvd-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/zbtlink-infosrvd-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "zd-flv-wp-mock" {
+  name       = "zd-flv-wp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/zd-flv-wp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/zd-flv-wp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
