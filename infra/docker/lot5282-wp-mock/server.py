@@ -16,9 +16,9 @@ PREFIX = os.environ.get("PREFIX", "")
 
 # slug, readme title, vulnerable release, fixed release
 PLUGINS = {
-    "wcml": ("woocommerce-multilingual", "WPML Multilingual & Multicurrency for WooCommerce", "5.3.7", "5.3.8"),
+    "wcml": ("woocommerce-multilingual", "WooCommerce Multilingual & Multicurrency with WPML", "5.3.7", "5.3.8"),
     "wpfhelper": ("wpcodefactory-helper", "WPFactory Helper", "1.7.0", "1.7.1"),
-    "koko": ("koko-analytics", "Koko Analytics - Privacy-Friendly WordPress Analytics", "1.3.12", "1.3.13"),
+    "koko": ("koko-analytics", "Koko Analytics", "1.3.12", "1.3.13"),
     "wpsbc": ("wp-simple-booking-calendar", "WP Simple Booking Calendar", "2.0.10", "2.0.11"),
     "testmail": ("wp-test-email", "WP Test Email", "1.1.7", "1.1.8"),
 }
