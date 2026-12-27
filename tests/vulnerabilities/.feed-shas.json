@@ -1,4 +1,6 @@
 {
+  "iptime-a2004/CVE-2024-54764.yaml": "0cd3dbf96c7243735ecff2e3e00f1b4afee0d397e429d01d0117b6c943f6a0de",
+  "iptime-a2004/CVE-2024-54763.yaml": "5ebd7fc40671f19cabee0d47c0dec49a365f3317c25ef21d5d342f4177bafced",
   "wordpress-woocommerce-pdf-vouchers/CVE-2024-56265.yaml": "93e478b9f230901f1bef61148144647934dd0c445232b59f043d5ac036098dfa",
   "wordpress-woo-social-login/CVE-2024-37502.yaml": "1de27cc8963e07dead1c824f392a5f63421443abef1cc476b515f80f3fdc9f37",
   "wordpress-mangboard/CVE-2024-56296.yaml": "ecf6b5d99f97bb5ec15e70c58a5d7a8d16b2fa7e29db6b75db7b6dcae3e610c3",
@@ -43,6 +45,7 @@
   "pepperl-fuchs-icdm-rx/CVE-2024-38502.yaml": "229cded871f2eddc7f014b2444d482ec3919b72396996cddf35e52e1e21d17c1",
   "wordpress-ab-categories-search-widget/CVE-2024-49240.yaml": "7f99bc8b3861e33d9553eecbae516c5e7e397787b3a82f700169c7cf20160f79",
   "wordpress-ad-inserter/CVE-2024-49248.yaml": "ffa65ac6192876e9b759db0b8e85c926b7ae77b1aa3cbab8b020550dab2d85f9",
+  "wordpress-aio-contact/CVE-2024-54218.yaml": "17705414636bb57e2f6375383e5ac84da85a04ab6e97395a0554dee4529f7dda",
   "wordpress-aio-contact/CVE-2024-54219.yaml": "294f490b1a59e742720c79c94f86527ed20954cf7cd6305986698f3a68320eae",
   "wordpress-awesome-shortcodes/CVE-2024-54209.yaml": "3cf85107b11e2540a5fea8fa8926665abfe008fea82e4d76191d530374c32fad",
   "wordpress-block-controller/CVE-2024-54208.yaml": "b330a03bda8efd6a136d626b6c35726b456f0876a3536a3e9e8548f7d470cd57",
@@ -8199,6 +8202,7 @@
   "wordpress-iphone-webclip-manager/CVE-2024-53735.yaml": "c7f7389b00bacbaa52f4e5f1dc03f56387810315832aaa95cb56f35eb7e3556b",
   "nagios-log-server/nagios-log-server-session-forgery.yaml": "8f432a805ae3c9e634ee553d54c96c51c949ad97c13617be433d74c727d16b84",
   "nagios-looking-glass/nagios-looking-glass-s3-download-config-disclosure.yaml": "792cf4ca1863a95ca8fe03aecf0429244f8ed36a8bc88018e86a7ff124aa4f13",
+  "nagios-xi/CVE-2024-54961.yaml": "70761ddadbc6f7e325a1cb991abdccba24050436180447e1886b31532fc4af41",
   "nagios-xi/CVE-2013-6875.yaml": "37feb309fbc8a9e88e049f2f6b0e30c6f64685ac824eba3ced5c74c0722348ad",
   "nagios-xi/CVE-2018-10735.yaml": "09edc57de4977d5e43a9c1ac8cc898b70d031fee5ee3bce698d0a0244f1f8011",
   "nagios-xi/CVE-2024-13994.yaml": "7f619780669c499cbe44af3c748ac800e6bfe68ec2712935ab4f42b95bc2ebb2",
