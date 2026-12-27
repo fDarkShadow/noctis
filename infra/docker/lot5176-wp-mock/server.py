@@ -26,7 +26,10 @@ def versions():
         "360-product-rotation": readme("360 Product Rotation", "1.5.8" if VULN else "1.5.9"),
         "drm-protected-video-streaming": readme(
             "S3Player - WooCommerce & Elementor Integration", "4.2.1" if VULN else "4.2.2"),
-        "otter-blocks": readme("Otter Blocks &#8211; Gutenberg Blocks", "2.6.3" if VULN else "2.6.4"),
+        "otter-blocks": (
+            "=== Otter Blocks &#8211; Gutenberg Blocks ===\nStable tag: trunk\n\n== Changelog ==\n\n"
+            "##### [Version %s](https://example.invalid/compare) (2024-02-01)\n* Fixes\n\n"
+            "##### [Version 2.6.2](https://example.invalid/compare) (2024-01-01)\n* Fixes\n" % ("2.6.3" if VULN else "2.6.4")),
     }
 
 
