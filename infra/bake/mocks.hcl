@@ -3439,6 +3439,7 @@ group "default" {
     "myeasybackup-mock",
     "myevent-mock",
     "mymsg-mock",
+    "mynet-wpcs-tochat-atarim-mock",
     "mynews-49818-mock",
     "myphpnuke-mock",
     "myre-agent-sqli-mock",
@@ -37804,6 +37805,15 @@ target "mymsg-mock" {
   context    = "../docker/mymsg-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mymsg-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mynet-wpcs-tochat-atarim-mock" {
+  name       = "mynet-wpcs-tochat-atarim-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mynet-wpcs-tochat-atarim-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mynet-wpcs-tochat-atarim-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
