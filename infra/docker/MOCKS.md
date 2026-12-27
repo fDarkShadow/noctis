@@ -22266,6 +22266,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## realty-web-base-mock
 - realty-web-base/CVE-2009-1658
 
+## realtyna-profilegrid-2024-mock
+- wordpress-crm-perks-forms/CVE-2024-30498
+- wordpress-profilegrid/CVE-2024-30490
+- wordpress-realtyna-wpl/CVE-2024-32128
+- wordpress-wp-automatic/CVE-2024-27954
+- wordpress-wp-travel-engine/CVE-2024-30502
+
 ## rebuild-mock
 - rebuild/CVE-2025-50900
 

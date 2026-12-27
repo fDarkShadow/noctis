@@ -4430,6 +4430,7 @@ group "default" {
     "readymade-unilevel-mock",
     "realestate7-mock",
     "realty-web-base-mock",
+    "realtyna-profilegrid-2024-mock",
     "rebuild-mock",
     "redatam-detect-mock",
     "redatam-rpwebutilities-traversal-mock",
@@ -46451,6 +46452,15 @@ target "realty-web-base-mock" {
   context    = "../docker/realty-web-base-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/realty-web-base-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "realtyna-profilegrid-2024-mock" {
+  name       = "realtyna-profilegrid-2024-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/realtyna-profilegrid-2024-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/realtyna-profilegrid-2024-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
