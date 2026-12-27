@@ -2,7 +2,7 @@
 """WordPress pages for the lot 5150 tests (PRODUCT picks one).
 
 PRODUCT: utsc, jobify, anps, bcn or other. BEHAVIOR: assets, assets-fixed, libs (no readme, plugin assets on the home
-page); for bcn also no-route (the REST routes answer 404), refused (routes need a login) and catchall (every path
+page); for bcn also rest-blocked (the REST API is blocked by the server), inactive (readme present, no route), refused (routes need a login) and catchall (every path
 answers the booking list).
 """
 import os
@@ -69,14 +69,16 @@ class Handler(BaseHTTPRequestHandler):
         if PRODUCT == "bcn" and BEHAVIOR == "catchall":
             return self._send(200, BOOKINGS, "application/json")
         if route:
+            if PRODUCT == "bcn" and BEHAVIOR == "rest-blocked":
+                return self._send(403, "Forbidden", "text/html")
             if PRODUCT == "bcn" and VULN and BEHAVIOR == "" and route == "/wpcb/bookings":
                 return self._send(200, BOOKINGS, "application/json")
             if PRODUCT == "bcn" and BEHAVIOR == "refused":
                 return self._send(401, '{"code":"rest_forbidden"}', "application/json")
-            if PRODUCT == "bcn" and not VULN and route == "/wpcb/bookings":
+            if PRODUCT == "bcn" and not VULN and BEHAVIOR != "inactive" and route == "/wpcb/bookings":
                 return self._send(401, '{"code":"rest_forbidden"}', "application/json")
             return self._send(404, NO_ROUTE, "application/json")
-        if doc and url.path == doc[0] and BEHAVIOR in ("", "no-route", "refused"):
+        if doc and url.path == doc[0] and BEHAVIOR in ("", "rest-blocked", "inactive", "refused"):
             return self._send(200, doc[1] % doc[2 if VULN else 3])
         if url.path == "/":
             return self._send(200, home(), "text/html")
