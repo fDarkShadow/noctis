@@ -1,9 +1,9 @@
 {
-  "wordpress-simple-page-access-restriction/CVE-2024-11295.yaml": "ebffa4602c9cc6189085b9c14223a1d69d0c9376c78e8f3cb39b554cf7a8a8ca",
+  "wordpress-simple-page-access-restriction/CVE-2024-11295.yaml": "3135303595668985f989a3e5b0a1281ea93d67f4605f72286274c819e8041eb9",
   "wordpress-memberful/CVE-2024-11294.yaml": "3ac409bd73474f05c748ed9822b289345ae3437fbd8c8b538eccafbf8505a51c",
-  "wordpress-wp-private-content-plus/CVE-2024-11292.yaml": "2dfdf8bba870363a54c03f837e9f1e413d9622a97626d47dd8a1d42f1c87fd5d",
+  "wordpress-wp-private-content-plus/CVE-2024-11292.yaml": "3df08d19792fab5c08ec017aae9d9759010e4fe5d247381d6da6cc3d8b8a2093",
   "wordpress-paid-member-subscriptions/CVE-2024-11291.yaml": "ca65a16b176d59d0cd49173edb8a636b24bf20316f433f47c1782ba824121bd8",
-  "wordpress-paid-member-subscriptions/CVE-2024-1389.yaml": "29351ff8dd7a7632d9bc2d29348b3ecc1f41e4b56107112d8b1df8d5c65f54c7",
+  "wordpress-paid-member-subscriptions/CVE-2024-1389.yaml": "2f40a95493ac0a096742d8c1e81d4aab4e6d8d19dfc9bf4ff3fa1dcec673febb",
   "archer/CVE-2024-26309.yaml": "9f3a4fd002da951fd1db48cc50d4ac474a3b9efd0f5239c537c8e0e2093173bd",
   "netapp-storagegrid/CVE-2024-21984.yaml": "6360635cb80ab1ee6cc078b2c12b64e0e8edebc073cafb0af6fc082ced745369",
   "phpgurukul-covid19-tms/CVE-2024-55268.yaml": "285315fd1ee8fcd50a45aea0e27f31fec74027edae541b89535dcc89e5d77240",
