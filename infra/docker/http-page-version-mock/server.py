@@ -5,6 +5,8 @@ HPV_PAGES is a JSON object {"/path": {"body": "...", "status": 200, "ct": "text/
 Every listed path answers GET (and POST) with that page, every other path answers 404. A key with a query string
 ("/?rest_route=/x") answers that exact request first; otherwise the query string is ignored.
 A key ending in "*" answers every path with that prefix that no exact key lists (for feeds that request a random path).
+HEAD and OPTIONS answer only keys written "HEAD /path" or "OPTIONS /path" (same rules, no body for HEAD). A method with
+no such key in HPV_PAGES keeps answering 501.
 The same server runs in vuln and patched mode: the announced version is chosen by the inventory, not by the image.
 """
 import json
@@ -46,6 +48,32 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         self.do_GET()
+
+    def _method_only(self):
+        verb = self.command + " "
+        keys = {k[len(verb):]: v for k, v in PAGES.items() if k.startswith(verb)}
+        if not keys:
+            self.send_error(501)
+            return
+        page = keys.get(self.path) or keys.get(urlsplit(self.path).path)
+        if page is None:
+            prefixes = [k for k in keys if k.endswith("*") and self.path.startswith(k[:-1])]
+            page = keys[max(prefixes, key=len)] if prefixes else {"status": 404, "body": "Not found", "ct": "text/plain"}
+        body = page.get("body", "").encode()
+        self.send_response(int(page.get("status", 200)))
+        self.send_header("Content-Type", page.get("ct", "text/html"))
+        for k, v in page.get("headers", {}).items():
+            self.send_header(k, v)
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        if self.command != "HEAD":
+            self.wfile.write(body)
+
+    def do_HEAD(self):
+        self._method_only()
+
+    def do_OPTIONS(self):
+        self._method_only()
 
 
 if __name__ == "__main__":
