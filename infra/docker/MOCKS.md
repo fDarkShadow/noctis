@@ -4183,6 +4183,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - team-rosters/CVE-2024-52439
 - wdes-responsive-mobile-menu/CVE-2024-52414
 
+## cve2024-lot5226-mock
+- team-rosters/CVE-2024-12320
+- turbosmtp/CVE-2024-12323
+- unilevel-mlm-plan/CVE-2024-12324
+- waymark/CVE-2024-12325
+
 ## cve2025-lot2033-mock
 - wordpress-academist/CVE-2025-1671
 - wordpress-alloggio/CVE-2025-1638
@@ -25635,6 +25641,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## system-dashboard-mock
 - wordpress-system-dashboard/CVE-2024-11107
+- wordpress-system-dashboard/CVE-2024-12299
 
 ## szechenyi-39429-mock
 - wordpress-szechenyi-2020-logo/CVE-2025-39429
