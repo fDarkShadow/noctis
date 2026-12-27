@@ -8,7 +8,7 @@ from mocklib import serve
 VULN_MODE = os.environ.get("SD_MODE", "patched") == "vuln"
 OTHER = os.environ.get("SD_MODE") == "other"
 PREFIX = os.environ.get("SD_PREFIX", "")
-VERSION = "2.8.14" if VULN_MODE else "2.8.15"
+VERSION = os.environ.get("SD_VERSION") or ("2.8.14" if VULN_MODE else "2.8.15")
 README = PREFIX + "/wp-content/plugins/system-dashboard/README.md"
 
 
