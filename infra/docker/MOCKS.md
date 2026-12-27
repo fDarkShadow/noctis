@@ -6085,6 +6085,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## feedbin-mock
 - feedbin/CVE-2026-65319
 
+## feedify-lot5140-mock
+- wordpress-feedify/CVE-2024-13874
+- wordpress-s3bubble-media-streaming/CVE-2024-13862
+- wordpress-stylish-google-sheet-reader/CVE-2024-13863
+- wordpress-timer-countdown/CVE-2024-13864
+- wordpress-wp-login-control/CVE-2024-13836
+
 ## femitter-ftp-mock
 - femitter-ftp/femitter-ftp-retr-traversal
 
