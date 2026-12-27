@@ -1,6 +1,4 @@
 {
-  "italtel-embrace/CVE-2024-31844.yaml": "998610f3f8515af93a5ce734df9c9488eff094c6315d53970bc3a259f48f51c0",
-  "wordpress-popup4phone/CVE-2024-3231.yaml": "b3ea0c58e7164c78d68bfed067d24f0e9daed18aa1612b20c1a71ce2a723996c",
   "ivanti-ics/CVE-2024-13830.yaml": "69f96df19cd9a8daf32c21cad1477bbe46f552156de6ef034c5f41bc9e8a0be6",
   "wordpress-360-product-rotation/CVE-2024-13823.yaml": "6b21938133a6400ef8688b7d77ab0a821f5c4cd6c248c2266432912a36145560",
   "wordpress-magenet-article-monetization/CVE-2024-1379.yaml": "2c0d7bebc63661645e1ac1f867f2d392e47bccbf0634e3500cfa54d65171742e",
@@ -4834,6 +4832,8 @@
   "ispy/ispy-detect.yaml": "d85b9edda408138b964be7134412bdba883776b49a9cde485918e62e951a2b3d",
   "issabel/CVE-2026-89026.yaml": "2f018c52d629baeada1e5567f92c07df68b8312e6e454e9838760557cef45fab",
   "italtel-embrace/CVE-2024-31841.yaml": "1a72ad70db4a26d3c363d95595bfee3fa4952febce27742130a901eb7a5f4a30",
+  "italtel-embrace/CVE-2024-31844.yaml": "998610f3f8515af93a5ce734df9c9488eff094c6315d53970bc3a259f48f51c0",
+  "wordpress-popup4phone/CVE-2024-3231.yaml": "b3ea0c58e7164c78d68bfed067d24f0e9daed18aa1612b20c1a71ce2a723996c",
   "itop/CVE-2026-34741.yaml": "9d531d39b6b9d3b8646f9bf5e4323e505fabf8f24c97e5fa3d4f79fedbf5f053",
   "itranswarp/CVE-2025-28041.yaml": "0ea5cfd9e922d63ea10609f602a75f580eb6079fe2d0bd8a25c36056a1c087be",
   "wordpress-all-in-one-redirection/CVE-2024-30506.yaml": "28e60e2947bdb434afc711577a9f41b42408916f9c916c38942833137ec2c0f2",
