@@ -5987,7 +5987,7 @@
   "kerio-mailserver/CVE-2008-5769.yaml": "90efc5fcaa7acf700623939eb33137fe56acf104a7d097979ca17b8c2fd48204",
   "kerio-mailserver/CVE-2009-2636.yaml": "50c1aecd8c9656ebf9f047fd3ab53030b67f67d62d2acd74021dc8e5b63d8189",
   "kestra/CVE-2026-49869.yaml": "37386f5a7716714d7f2e149d77cfcda8db5433378454c4cb8877a1bec5b4fc76",
-  "kestra/CVE-2026-73246.yaml": "11a16dc30f1732b84f4606bb01b8ce2ae0e893bbcd12fb458b276b06a379b71c",
+  "kestra/CVE-2026-73246.yaml": "dbbfd9406d496ed2e34bf0deea0d52c7311afa030636cdfee574ff4e88fb5a1e",
   "keycloak/keycloak-http-detect.yaml": "7ee929d3dbbcf7f536a150cb45c22bbe9c8b4f4736af7f5ae79d2d0b5a447959",
   "keylime/CVE-2026-1709.yaml": "7292d9e0bf62a91db33167681d3e49589a142b43fdbab181e8fa866ccb88ee7d",
   "kf-webserver/kf-webserver-percent00-directory-listing.yaml": "bc7984206246a09a68e878ef410a415faa38d4ceb417bdc5460385de4d040a84",
