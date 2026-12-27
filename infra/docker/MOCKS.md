@@ -14859,6 +14859,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## italtel-embrace-mock
 - italtel-embrace/CVE-2024-31841
 
+## italystrap-chuhpl-readme-mock
+- wordpress-advanced-control-manager/CVE-2024-54233
+- wordpress-board-document-manager-from-chuhpl/CVE-2024-54238
+- wordpress-ni-crm-lead/CVE-2024-54237
+- wordpress-ni-woocommerce-product-editor/CVE-2024-54236
+- wordpress-shiptimize-for-woocommerce/CVE-2024-54235
+
 ## itop-exec-mock
 - itop/CVE-2026-34741
 
@@ -27520,13 +27527,6 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-awesome-shortcodes/CVE-2024-54209
 - wordpress-block-controller/CVE-2024-54208
 - wordpress-ni-woocommerce-order-export/CVE-2024-54231
-
-## wordpress-2024-lot5117-mock
-- wordpress-advanced-control-manager/CVE-2024-54233
-- wordpress-board-document-manager-from-chuhpl/CVE-2024-54238
-- wordpress-ni-crm-lead/CVE-2024-54237
-- wordpress-ni-woocommerce-product-editor/CVE-2024-54236
-- wordpress-shiptimize-for-woocommerce/CVE-2024-54235
 
 ## wordpress-2025-lot2113-mock
 - e-xact-hosted-payment/CVE-2025-14829
