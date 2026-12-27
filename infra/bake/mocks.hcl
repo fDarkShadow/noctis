@@ -2698,6 +2698,7 @@ group "default" {
     "king-addons-mock",
     "kirki-mock",
     "kivicare-mock",
+    "kivo-rehub-lot4164-mock",
     "kiwi-syslog-mock",
     "kiwifs-mock",
     "kiwix-1032-mock",
@@ -2796,6 +2797,7 @@ group "default" {
     "lexmark-mve-mock",
     "lexmark-printer-detect-mock",
     "lexmark-snf-13771-mock",
+    "lfi-opml-wp-mock",
     "lg-smart-ip-default-credentials-mock",
     "librechat-realchar-uvp-mock",
     "librecrawl-mock",
@@ -6478,6 +6480,8 @@ group "default" {
     "wp-lot4160-mock",
     "wp-lot4175-readme-mock",
     "wp-lot4178-mock",
+    "wp-lot4183-mock",
+    "wp-lot4185-mock",
     "wp-lot4187-2024-mock",
     "wp-lot464-mock",
     "wp-lot499-mock",
@@ -30997,6 +31001,15 @@ target "kivicare-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "kivo-rehub-lot4164-mock" {
+  name       = "kivo-rehub-lot4164-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/kivo-rehub-lot4164-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/kivo-rehub-lot4164-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "kiwi-syslog-mock" {
   name       = "kiwi-syslog-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -31865,6 +31878,15 @@ target "lexmark-snf-13771-mock" {
   context    = "../docker/lexmark-snf-13771-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/lexmark-snf-13771-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "lfi-opml-wp-mock" {
+  name       = "lfi-opml-wp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lfi-opml-wp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lfi-opml-wp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -64833,6 +64855,24 @@ target "wp-lot4178-mock" {
   context    = "../docker/wp-lot4178-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-lot4178-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-lot4183-mock" {
+  name       = "wp-lot4183-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-lot4183-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-lot4183-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-lot4185-mock" {
+  name       = "wp-lot4185-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-lot4185-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-lot4185-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
