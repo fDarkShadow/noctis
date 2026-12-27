@@ -25416,6 +25416,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## stronghold-swish-mock
 - stronghold/stronghold-swish-search-sourcedir-disclosure
 
+## strongshop-mock
+- strongshop/CVE-2024-37619
+
 ## struts-0094-mock
 - struts/CVE-2014-0094
 
@@ -32264,6 +32267,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## xinference-mock
 - xinference/CVE-2026-85668
+
+## xinhu-rockoa-mock
+- xinhu-rockoa/CVE-2024-37622
+- xinhu-rockoa/CVE-2024-37623
+- xinhu-rockoa/CVE-2024-37624
 
 ## xinterio-youtube-showcase-mock
 - wordpress-indutri-theme/CVE-2025-58214
