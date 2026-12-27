@@ -18801,5 +18801,10 @@
   "wordpress-wp-estore/CVE-2024-6074.yaml": "eb23f8f0b6e65be59420dbe9d5082147a22ddd2796bb45942a584c45faa3e4ad",
   "wordpress-ultimate-auction/CVE-2024-6591.yaml": "a28c24dab4723fc6106638e30ff33c0f6ed5db8cea7120cab5ded9d3bb72332c",
   "wordpress-arforms-form-builder/CVE-2024-13785.yaml": "5ac9d62ab876e0e20af7357074dba772cb0c87ebcc5499b9af3aacbe8fadea3e",
-  "wordpress-civi-theme/CVE-2024-13772.yaml": "62856848cca4cb860fb79d6e452787f795b7553ee0a91bb6db73e341c7405b93"
+  "wordpress-civi-theme/CVE-2024-13772.yaml": "62856848cca4cb860fb79d6e452787f795b7553ee0a91bb6db73e341c7405b93",
+  "wordpress-animategl/CVE-2024-12620.yaml": "71cf643377d757b7a698486edadd527d10b95cc8553b780578b57249102f58e8",
+  "wordpress-moving-users/CVE-2024-12637.yaml": "a1fbee66eaab60c15c6122ae18420dcc7e26104d77837df3babd7173bd1795f3",
+  "wordpress-rsvp/CVE-2024-12711.yaml": "3fea6ae1362e53ac8b302ab56e826f65a472d4d0d34da5385da7252b66271184",
+  "wordpress-school-management/CVE-2024-12610.yaml": "9cdb7e9be0239fb76ca5ee6c39d47921b1239adee92d0b82932ebcbb5615220c",
+  "wordpress-tickera/CVE-2024-12578.yaml": "e356d2c4eb46d84c67493220338d8edd3ffd03ec37501733593b53632940f155"
 }
