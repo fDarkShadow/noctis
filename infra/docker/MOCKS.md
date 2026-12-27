@@ -13875,6 +13875,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## husky-116401-mock
 - wordpress-woocommerce-products-filter/CVE-2026-116401
 
+## hustle-cas-nimble-mock
+- wordpress-cas-theme/CVE-2024-4399
+- wordpress-hustle/CVE-2024-0368
+- wordpress-nimble-portfolio/CVE-2024-5021
+
 ## hybris-mock
 - hybris/CVE-2014-8871
 

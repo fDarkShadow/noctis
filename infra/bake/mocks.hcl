@@ -2179,6 +2179,7 @@ group "default" {
     "humax-hg100r-mock",
     "hummingbird-log-mock",
     "husky-116401-mock",
+    "hustle-cas-nimble-mock",
     "hybridauth-edoc-clipbucket-kaseya-mock",
     "hybris-mock",
     "hydrabooking-68027-mock",
@@ -26381,6 +26382,15 @@ target "husky-116401-mock" {
   context    = "../docker/husky-116401-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/husky-116401-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "hustle-cas-nimble-mock" {
+  name       = "hustle-cas-nimble-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hustle-cas-nimble-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hustle-cas-nimble-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
