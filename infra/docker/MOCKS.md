@@ -686,6 +686,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - anka-build-cloud/CVE-2024-41163
 - anka-build-cloud/CVE-2024-41922
 
+## anki-mock
+- anki/CVE-2024-32484
+
 ## annuaire-0899-mock
 - annuaire/CVE-2012-0899
 
@@ -1669,6 +1672,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - ws-ftp-server/CVE-2004-1885
 - ws-ftp-server/CVE-2008-5692
 - ws-ftp-server/CVE-2008-5693
+- ws-ftp-server/CVE-2024-1474
 - ws-ftp-server/CVE-2026-84295
 - wu-ftpd/CVE-2000-0573
 - wu-ftpd/CVE-2003-1327
@@ -6335,6 +6339,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - fortimanager/CVE-2026-126170
 - fortimanager/CVE-2026-149136
 - fortimanager/CVE-2026-149137
+- fortios/CVE-2024-26006
 - fortios/CVE-2024-26009
 - fortios/CVE-2024-46668
 - rockwell-stratix/CVE-2025-7350
@@ -8746,6 +8751,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - moinmoin/moinmoin-1-9-3-multiple
 - moodle/CVE-2009-1171
 - moodle/moodle-1-9-8-multiple
+- nautobot/CVE-2024-32979
 - nerves-hub/CVE-2026-119446
 - ofbiz/CVE-2025-54466
 - opencti/CVE-2020-37041
@@ -8763,6 +8769,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - qanything/CVE-2026-85671
 - ruijie/CVE-2020-37015
 - sap-netweaver/CVE-2026-89103
+- sharp-mx/CVE-2024-47801
 - sickbeard/CVE-2020-37027
 - siyuan/CVE-2026-126266
 - smf/CVE-2008-6741
