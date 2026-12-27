@@ -3694,6 +3694,7 @@ group "default" {
     "octopi-detect-mock",
     "octosts-scart-popupkit-autoamazon-targa-mock",
     "odbc-tools-mock",
+    "odp-ajax-mock",
     "ofbiz-0432-mock",
     "ofbiz-32113-mock",
     "ofbiz-45195-mock",
@@ -40060,6 +40061,15 @@ target "odbc-tools-mock" {
   context    = "../docker/odbc-tools-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/odbc-tools-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "odp-ajax-mock" {
+  name       = "odp-ajax-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/odp-ajax-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/odp-ajax-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

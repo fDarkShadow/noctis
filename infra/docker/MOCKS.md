@@ -12850,6 +12850,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-kbx-pro/CVE-2025-60232
 - wordpress-kintpv-connect/CVE-2024-56233
 - wordpress-kognetiks-chatbot/CVE-2024-32700
+- wordpress-ksher-payment/CVE-2024-56001
 - wordpress-kute-boutique-theme/CVE-2026-62099
 - wordpress-kuteshop-theme/CVE-2026-62115
 - wordpress-landing-page-builder/CVE-2024-34752
@@ -13426,6 +13427,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-tinysalt-theme/CVE-2025-49454
 - wordpress-tipsy-theme/CVE-2025-69173
 - wordpress-todo-custom-field/CVE-2024-49642
+- wordpress-torod/CVE-2024-55995
 - wordpress-translatepress-multilingual/CVE-2021-24610
 - wordpress-translatepress-multilingual/CVE-2022-3141
 - wordpress-traveler-theme/CVE-2024-11912
@@ -13634,6 +13636,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-content-copy-protector/CVE-2021-24188
 - wordpress-wp-content-copy-protector/CVE-2022-23983
 - wordpress-wp-content-copy-protector/CVE-2023-36678
+- wordpress-wp-crm-system/CVE-2024-55991
 - wordpress-wp-data-access/CVE-2024-12428
 - wordpress-wp-data-access/CVE-2026-42665
 - wordpress-wp-data-access/CVE-2026-81293
@@ -20417,6 +20420,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## odbc-tools-mock
 - odbc-tools/odbc-tools-test-cgi-exposure
+
+## odp-ajax-mock
+- wordpress-order-delivery-pickup-location/CVE-2024-55997
 
 ## ofbiz-0432-mock
 - ofbiz/CVE-2010-0432
