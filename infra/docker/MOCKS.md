@@ -12170,6 +12170,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-backuply/CVE-2024-0697
 - wordpress-barber-shop-theme/CVE-2025-60230
 - wordpress-barcode-scanner/CVE-2024-27998
+- wordpress-barcode-scanner/CVE-2024-32589
+- wordpress-barcode-scanner/CVE-2024-33567
+- wordpress-barcode-scanner/CVE-2026-62118
 - wordpress-bbpress/CVE-2020-13487
 - wordpress-bbpress/CVE-2020-13693
 - wordpress-better-find-and-replace/CVE-2024-39636
