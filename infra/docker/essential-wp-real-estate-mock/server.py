@@ -6,6 +6,8 @@ ESSENTIAL_MODE   vuln     1.1.3: the deletion action runs for anonymous visitors
                  refused  1.1.3 readme, the action is refused (403, "-1")
                  inactive 1.1.3 readme, no handler runs ("0", status 400)
                  fatal    1.1.3 readme, admin-ajax.php fails with a PHP error
+                 blocked  1.1.3 readme, every POST is forbidden
+                 untraced 1.1.3 readme, the home page does not load the plugin
                  catchall another plugin's readme, every POST answers an empty 200
                  other    another plugin's readme
 ESSENTIAL_PREFIX optional directory WordPress lives under, e.g. /blog
@@ -51,6 +53,8 @@ class Handler(BaseHTTPRequestHandler):
         url = urlsplit(self.path)
         if MODE == "catchall" and url.path == README:
             return self._send(200, "=== Another Plugin ===\nStable tag: 0.1\n", "text/plain")
+        if url.path == PREFIX + "/" and MODE not in ("untraced", "other", "catchall"):
+            return self._send(200, '<link rel="stylesheet" href="/wp-content/plugins/essential-wp-real-estate/assets/css/main.css">')
         if not self._readme(url.path):
             self._send(404, "Not found")
 
@@ -61,6 +65,8 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(200, "")
         if urlsplit(self.path).path != AJAX or MODE == "other":
             return self._send(404, "Not found")
+        if MODE == "blocked":
+            return self._send(403, "Forbidden")
         if MODE == "fatal":
             return self._send(500, "There has been a critical error on this website.")
         if form.get("action") != ["cl_delete_listing_func"] or MODE == "inactive":
