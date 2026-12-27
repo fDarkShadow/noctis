@@ -77,6 +77,7 @@ group "default" {
     "adforest-mock",
     "adguard-h2c-mock",
     "adh-web-server-variable-cgi-mock",
+    "adif-log-search-mock",
     "admentor-mock",
     "admidio-82655-mock",
     "admidio-htaccess-mock",
@@ -7641,6 +7642,15 @@ target "adh-web-server-variable-cgi-mock" {
   context    = "../docker/adh-web-server-variable-cgi-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/adh-web-server-variable-cgi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "adif-log-search-mock" {
+  name       = "adif-log-search-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/adif-log-search-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/adif-log-search-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
