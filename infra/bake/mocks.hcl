@@ -1677,6 +1677,7 @@ group "default" {
     "filecatalyst-workflow-mock",
     "filecodebox-mock",
     "filecopa-ftp-mock",
+    "filedelete-lot4170-mock",
     "filemaker-pro-auth-mock",
     "filemaker-tcp-detect-mock",
     "filerise-mock",
@@ -4431,6 +4432,7 @@ group "default" {
     "readymade-unilevel-mock",
     "realestate7-mock",
     "realty-web-base-mock",
+    "realtyna-profilegrid-2024-mock",
     "rebuild-mock",
     "redatam-detect-mock",
     "redatam-rpwebutilities-traversal-mock",
@@ -6454,6 +6456,7 @@ group "default" {
     "wp-lot4128-mock",
     "wp-lot4142-mock",
     "wp-lot4144-mock",
+    "wp-lot4158-mock",
     "wp-lot416-mock",
     "wp-lot464-mock",
     "wp-lot499-mock",
@@ -21837,6 +21840,15 @@ target "filecopa-ftp-mock" {
   context    = "../docker/filecopa-ftp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/filecopa-ftp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "filedelete-lot4170-mock" {
+  name       = "filedelete-lot4170-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/filedelete-lot4170-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/filedelete-lot4170-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -46463,6 +46475,15 @@ target "realty-web-base-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "realtyna-profilegrid-2024-mock" {
+  name       = "realtyna-profilegrid-2024-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/realtyna-profilegrid-2024-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/realtyna-profilegrid-2024-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "rebuild-mock" {
   name       = "rebuild-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -64592,6 +64613,15 @@ target "wp-lot4144-mock" {
   context    = "../docker/wp-lot4144-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-lot4144-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-lot4158-mock" {
+  name       = "wp-lot4158-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-lot4158-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-lot4158-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
