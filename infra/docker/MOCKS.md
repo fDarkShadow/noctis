@@ -2592,6 +2592,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## celerbb-mock
 - celerbb/CVE-2009-0711
 
+## celk-saude-mock
+- celk-saude/CVE-2024-48761
+
 ## centreon-awie-15026-mock
 - centreon/CVE-2025-15026
 
@@ -15505,6 +15508,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## kerio-control-34070-mock
 - kerio-control/CVE-2025-34070
 
+## kerio-control-52875-mock
+- kerio-control/CVE-2024-52875
+
 ## kerio-control-detect-mock
 - kerio-control/kerio-control-detect
 
@@ -20974,6 +20980,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## phoenix-storybook-mock
 - phoenix-storybook/CVE-2026-8467
+
+## phoniebox-3798-mock
+- phoniebox/CVE-2024-3798
 
 ## phoniebox-mock
 - phoniebox/CVE-2025-63951
