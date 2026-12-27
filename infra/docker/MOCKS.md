@@ -31595,6 +31595,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-contact-form-plugin/CVE-2024-2200
 - wordpress-luckywp-table-of-contents/CVE-2024-2119
 
+## wp-lot5290-mock
+- wordpress-bulk-noindex-nofollow/CVE-2024-8803
+- wordpress-easy-pricing-tables/CVE-2024-8871
+- wordpress-mailchimp-for-wp/CVE-2024-8850
+- wordpress-optin-cat/CVE-2024-8870
+- wordpress-store-hours-for-woocommerce/CVE-2024-8872
+
 ## wp-lot532-mock
 - wordpress-emojination-theme/CVE-2026-62014
 - wordpress-gamezone-theme/CVE-2026-62015
