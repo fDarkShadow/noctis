@@ -8286,6 +8286,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - glassfish/CVE-2016-3608
 - glassfish/CVE-2016-5477
 - glassfish/CVE-2016-5519
+- glpi/CVE-2024-45609
+- glpi/CVE-2024-45610
 - grafana/CVE-2018-1000816
 - grafana/CVE-2018-12099
 - grafana/CVE-2018-15727
@@ -9009,6 +9011,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-better-author-bio/CVE-2024-49229
 - wordpress-blockons/CVE-2025-14360
 - wordpress-blockons/blockons-protected-post-disclosure
+- wordpress-blogpoet-theme/CVE-2024-43998
 - wordpress-booking-activities/CVE-2026-97248
 - wordpress-bookingpress-pro/CVE-2026-68566
 - wordpress-bookingpress-pro/CVE-2026-6960
@@ -9339,6 +9342,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-tax-rate-upload/CVE-2024-32546
 - wordpress-tax-service-hdm/CVE-2024-54261
 - wordpress-team-showcase/CVE-2024-44002
+- wordpress-templately/CVE-2024-47308
 - wordpress-tf-woo-product-grid/CVE-2025-59007
 - wordpress-thanh-toan-qr/CVE-2024-8914
 - wordpress-the-wound/CVE-2025-2558
@@ -9396,6 +9400,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-auctions/CVE-2024-51615
 - wordpress-wp-cardealer/CVE-2025-13764
 - wordpress-wp-compress/CVE-2024-47384
+- wordpress-wp-datepicker/CVE-2024-47321
 - wordpress-wp-email-debug/CVE-2025-5486
 - wordpress-wp-erp/CVE-2024-47640
 - wordpress-wp-fast-total-search/CVE-2024-39663
