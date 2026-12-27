@@ -3,7 +3,7 @@
   "kerio-control/CVE-2024-52875.yaml": "b0294c6ef0923f07769adf06b328aea8da9a3a5e73abecf502a81c6282a94b99",
   "phoniebox/CVE-2024-3798.yaml": "0f2e616e3da38881d87b3cb5bcdee78a203eeba3e105e6ad2aeff007d4f907f5",
   "wordpress-brizy/CVE-2024-2087.yaml": "ac3ab0622346c00eb79d971c8171db676c36c224345a04d6fa163674b1ffb0d0",
-  "wordpress-calculated-fields-form/CVE-2024-2020.yaml": "8fa2f4bc9514005e159254c58cb07c49a8835b501932fdf01756b944ebe9c0e6",
+  "wordpress-calculated-fields-form/CVE-2024-2020.yaml": "5236af556452f36128a71170ef2d6c09246d2748b2d4fcc81380c56669bbf4db",
   "wordpress-coreactivity/CVE-2024-0852.yaml": "2b49891d7967b3fe956d1360752f5267edc85cb4f85f866c63ad575e4e9116d6",
   "adobe-connect/CVE-2024-54034.yaml": "b6e8fb542eca13b805001b95695158f1cd54a8fb1d2511bb7e9365f45ab49c80",
   "vtiger-crm/CVE-2024-44779.yaml": "4f5b181007e564d04b26a7e891b82b0feb6b57b11b6998d89cd2d33fa9b1175e",
