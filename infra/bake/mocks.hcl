@@ -2707,6 +2707,7 @@ group "default" {
     "kiwifs-mock",
     "kiwix-1032-mock",
     "kkfileview-mock",
+    "klaviyo-havoc-lot4190-mock",
     "kloxo-mock",
     "knowledge-builder-mock",
     "knowns-mock",
@@ -31089,6 +31090,15 @@ target "kkfileview-mock" {
   context    = "../docker/kkfileview-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/kkfileview-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "klaviyo-havoc-lot4190-mock" {
+  name       = "klaviyo-havoc-lot4190-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/klaviyo-havoc-lot4190-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/klaviyo-havoc-lot4190-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

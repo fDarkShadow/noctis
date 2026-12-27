@@ -15556,6 +15556,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## kkfileview-mock
 - kkfileview/CVE-2026-95140
 
+## klaviyo-havoc-lot4190-mock
+- havoc/CVE-2024-41570
+- havoc/CVE-2024-41570-active
+- wordpress-booking-ultra-pro/CVE-2024-38717
+- wordpress-sitepact-klaviyo-cf7/CVE-2024-25928
+- wordpress/CVE-2024-34444
+
 ## kloxo-mock
 - kloxo/CVE-2014-125123
 
