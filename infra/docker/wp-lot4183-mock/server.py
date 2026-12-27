@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # Shared WordPress mock for the lot 4183 plugin tests. WPL_PRODUCT picks the plugin, WPL_MODE vuln|patched the release,
-# WPL_HANDLER (default "") changes the live behaviour: nocourse, fixed, blocked, inactive, catchall.
+# WPL_HANDLER (default "") changes the live behaviour: nocourse, fixed, blocked, inactive, catchall, redirect;
+# WPL_VERSION overrides the announced release.
 import os
 import re
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -22,7 +23,7 @@ PRODUCTS = {
 }
 SLUG, TITLE, VULN_VERSION, FIXED_VERSION = PRODUCTS[PRODUCT]
 TITLE = os.environ.get("WPL_TITLE", TITLE)
-VERSION = VULN_VERSION if VULN else FIXED_VERSION
+VERSION = os.environ.get("WPL_VERSION") or (VULN_VERSION if VULN else FIXED_VERSION)
 
 
 def readme():
@@ -78,6 +79,8 @@ class Handler(BaseHTTPRequestHandler):
 
     def stripe(self, action):
         crash = "<p>There has been a critical error on this website.</p>"
+        if HANDLER == "redirect":
+            return self._send(301, "", headers=[("Location", "https://example.invalid" + self.path)])
         if HANDLER == "catchall":
             return self._send(500, crash)
         if HANDLER == "blocked" and action.startswith("cpsw_"):
