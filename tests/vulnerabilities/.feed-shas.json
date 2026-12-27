@@ -1,4 +1,9 @@
 {
+  "glpi/CVE-2024-43417.yaml": "358ec55c3c86d43345fad085482f59fd176eea15245fbe8e5dfb7dd471671e93",
+  "glpi/CVE-2024-43418.yaml": "238f09b612cac5d47ad06141ac9b0c42751d23e184eed0668f713b8c213d7ef2",
+  "wordpress-wp-jobsearch/CVE-2024-43929.yaml": "0d9ca672213e7337500ea5360eaea9de7e90f7bc8806689fcf13122d1d5d0a69",
+  "wordpress-zynith-seo/CVE-2024-43939.yaml": "9a931cd3eb63f213a06829b982bb6d94d2117c644eff83407404527db175a6bd",
+  "zoneminder/CVE-2024-43361.yaml": "948d5fa8f036fcb5d3d4081a9bcaa7535ba27b0256b26a98319c3f9b51b3d9dc",
   "ivanti-ics/CVE-2024-13830.yaml": "69f96df19cd9a8daf32c21cad1477bbe46f552156de6ef034c5f41bc9e8a0be6",
   "wordpress-360-product-rotation/CVE-2024-13823.yaml": "6b21938133a6400ef8688b7d77ab0a821f5c4cd6c248c2266432912a36145560",
   "wordpress-magenet-article-monetization/CVE-2024-1379.yaml": "2c0d7bebc63661645e1ac1f867f2d392e47bccbf0634e3500cfa54d65171742e",
