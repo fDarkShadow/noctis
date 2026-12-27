@@ -12260,6 +12260,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-capability-manager-enhanced/CVE-2021-25032
 - wordpress-capability-manager-enhanced/CVE-2022-3366
 - wordpress-cars4rent-theme/CVE-2025-49434
+- wordpress-cf7-antispam/CVE-2024-27961
 - wordpress-cfdb-form-notifier/CVE-2026-125310
 - wordpress-chatbot-chatgpt/CVE-2026-32579
 - wordpress-chatterbug-forms/CVE-2026-130010
@@ -12396,6 +12397,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-email-subscribers/CVE-2023-5414
 - wordpress-email-subscribers/CVE-2024-4295
 - wordpress-email-subscribers/CVE-2024-6172
+- wordpress-email-subscription-popup/CVE-2024-27960
 - wordpress-embedpress/CVE-2024-43328
 - wordpress-emojination-theme/CVE-2026-62014
 - wordpress-enable-media-replace/CVE-2022-2554
@@ -12528,6 +12530,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-give/CVE-2023-25450
 - wordpress-give/CVE-2023-32513
 - wordpress-give/CVE-2023-51415
+- wordpress-give/CVE-2024-27987
 - wordpress-give/CVE-2024-5932
 - wordpress-give/CVE-2024-8353
 - wordpress-godam/CVE-2026-14282
@@ -12629,6 +12632,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-lifterlms/CVE-2019-15896
 - wordpress-lifterlms/CVE-2020-6008
 - wordpress-limit-login-attempts-reloaded/CVE-2023-5525
+- wordpress-link-whisper/CVE-2024-27992
 - wordpress-listingpro/CVE-2024-38795
 - wordpress-listingpro/CVE-2024-39619
 - wordpress-listingpro/CVE-2024-39622
@@ -13383,6 +13387,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-members/CVE-2019-15660
 - wordpress-wp-members/CVE-2024-1852
 - wordpress-wp-meta-seo/CVE-2023-0876
+- wordpress-wp-mpdf/CVE-2024-27962
 - wordpress-wp-nested-pages/CVE-2023-49195
 - wordpress-wp-noexternallinks/CVE-2017-15863
 - wordpress-wp-optimize/CVE-2023-1119
@@ -30041,6 +30046,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-portugal-ctt-tracking/CVE-2024-24878
 - wordpress-pt-sign-ups/CVE-2024-24848
 - wordpress-wonder-slider-lite/CVE-2024-24877
+
+## wp-lot5031-xss-mock
+- wordpress-cf7-antispam/CVE-2024-27961
+- wordpress-wp-mpdf/CVE-2024-27962
 
 ## wp-lot532-mock
 - wordpress-emojination-theme/CVE-2026-62014
