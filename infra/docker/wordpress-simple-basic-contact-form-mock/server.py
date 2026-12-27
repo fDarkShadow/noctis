@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-# Simple Basic Contact Form. Modes: vuln, patched, noform (vulnerable release, form on no page), other.
+# Simple Basic Contact Form. Modes: vuln, patched, noform (vulnerable release, form on no page),
+# escaped (vulnerable release number, but the field is escaped), other.
 import html
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -24,7 +25,7 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(data)
 
     def _form(self, email):
-        if MODE == "patched":
+        if MODE in ("patched", "escaped"):
             email = html.escape(email)
         return ('<html><body><form method="post"><input class="scf_error" name="scf_email" id="scf_email" '
                 'type="text" value="%s" placeholder="Your Email" /><input type="hidden" name="scf-key" '
@@ -48,7 +49,9 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         length = int(self.headers.get("Content-Length") or 0)
         post = parse_qs(self.rfile.read(length).decode("utf-8", "replace"))
-        self._handle(post.get("scf_email", [""])[0])
+        # The form is only redrawn with the submitted value when scf-key is sent; WordPress adds slashes.
+        email = post.get("scf_email", [""])[0] if post.get("scf-key") else ""
+        self._handle(email.replace('"', '\\"'))
 
 
 if __name__ == "__main__":
