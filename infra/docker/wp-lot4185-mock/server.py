@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """WPSPX, WPOptin, SSV MailChimp and Ahime Image Printer. LOT4185_MODE:
 vuln, patched (fixed or absent code), other (another product's readmes),
-version (WPSPX include proof unavailable), catchall (same answer to everything)."""
+version (WPSPX include proof unavailable), catchall (same answer to everything),
+oldname (WPOptin 1.0.0 readme title)."""
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from urllib.parse import parse_qs, urlsplit
@@ -18,7 +19,10 @@ def readme(path):
     other = MODE == "other"
     plugins = {
         "/wp-content/plugins/wpspx/readme.txt": ("WPSPX", "1.0.3" if fixed else "1.0.2"),
-        "/wp-content/plugins/wpoptin/README.txt": ("Top Bar - PopUps - by WPOptin", "2.0.2" if fixed else "2.0.1"),
+        "/wp-content/plugins/wpoptin/README.txt": (
+            "WP Optin - Subscribers, Lead Gneration, Sales and Promotions" if MODE == "oldname"
+            else "Top Bar - PopUps - by WPOptin",
+            "2.0.2" if fixed else "1.0.0" if MODE == "oldname" else "2.0.1"),
     }
     if path in plugins:
         name, version = plugins[path]
