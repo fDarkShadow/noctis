@@ -9229,6 +9229,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-simple-retail-menus/CVE-2025-69387
 - wordpress-simple-user-registration/CVE-2024-53810
 - wordpress-simple-user-registration/CVE-2025-4334
+- wordpress-slicewp/CVE-2024-47388
 - wordpress-smartseo-theme/CVE-2025-49401
 - wordpress-social-polls-by-opinionstage/CVE-2025-53328
 - wordpress-sofass/CVE-2025-24760
@@ -9309,6 +9310,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-workreap-theme/CVE-2025-4973
 - wordpress-wp-auctions/CVE-2024-51615
 - wordpress-wp-cardealer/CVE-2025-13764
+- wordpress-wp-compress/CVE-2024-47384
 - wordpress-wp-email-debug/CVE-2025-5486
 - wordpress-wp-fast-total-search/CVE-2024-39663
 - wordpress-wp-file-upload/CVE-2024-11635
@@ -9348,6 +9350,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-yith-woocommerce-subscription/CVE-2026-132205
 - wordpress-zita/CVE-2024-54369
 - wp-extended/CVE-2024-37259
+- wp-extended/CVE-2024-47386
 - wp-extended/CVE-2024-8117
 - wp-extended/CVE-2024-8119
 - wso2/CVE-2025-10611
@@ -16789,6 +16792,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-down-as-pdf/CVE-2024-31090
 - wordpress-pagemash/CVE-2024-31087
 - wordpress-post-plugin-library/CVE-2024-31085
+
+## lot5086-wp-xss-mock
+- wordpress-nex-forms/CVE-2024-47389
+- wordpress-wp-compress/CVE-2024-12047
 
 ## lot514-mock
 - archon/CVE-2026-111322
