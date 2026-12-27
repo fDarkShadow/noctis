@@ -3935,6 +3935,7 @@ group "default" {
     "orientdb-default-creds-mock",
     "orion-4493-mock",
     "oriondb-xss-mock",
+    "orthanc-error-xss-mock",
     "ortro-mock",
     "osc-tvt-pacsone-flir-mock",
     "osclass-52336-mock",
@@ -5155,6 +5156,7 @@ group "default" {
     "sunway-forcecontrol-mock",
     "supermicro-ipmi-psblock-mock",
     "superset-mock",
+    "superwebmailer-nusoap-mock",
     "support-log-export-wp-mock",
     "supportcenter-plus-homepage-xss-mock",
     "surgeftp-admin-mock",
@@ -42296,6 +42298,15 @@ target "oriondb-xss-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "orthanc-error-xss-mock" {
+  name       = "orthanc-error-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/orthanc-error-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/orthanc-error-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "ortro-mock" {
   name       = "ortro-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -53186,6 +53197,15 @@ target "superset-mock" {
   context    = "../docker/superset-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/superset-mock:${variant}"]
+}
+
+target "superwebmailer-nusoap-mock" {
+  name       = "superwebmailer-nusoap-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/superwebmailer-nusoap-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/superwebmailer-nusoap-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "support-log-export-wp-mock" {
