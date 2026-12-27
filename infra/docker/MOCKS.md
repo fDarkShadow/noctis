@@ -8880,6 +8880,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - spip/CVE-2023-52322
 - spip/CVE-2024-23659
 - sprecon-e/CVE-2025-41744
+- sunshine-photo-cart/CVE-2024-30221
+- sunshine-photo-cart/CVE-2024-43971
 - support-board/CVE-2025-4828
 - support-board/CVE-2025-4855
 - support-board/CVE-2025-54031
@@ -8988,6 +8990,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-easy-pixels/CVE-2024-5479
 - wordpress-easy-set-favicon/CVE-2024-33645
 - wordpress-easyeat-theme/CVE-2025-53433
+- wordpress-easyjobs/CVE-2024-43997
 - wordpress-ebook-store/CVE-2025-7437
 - wordpress-echo-rss/CVE-2024-9265
 - wordpress-echo-rss/CVE-2025-4391
@@ -9209,6 +9212,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-super-backup/CVE-2024-56067
 - wordpress-super-backup/CVE-2024-9290
 - wordpress-super-socializer/CVE-2024-9946
+- wordpress-super-store-finder/CVE-2024-43975
 - wordpress-super-store-finder/CVE-2024-43976
 - wordpress-super-store-finder/CVE-2024-43978
 - wordpress-super-store-finder/CVE-2025-52720
@@ -9216,6 +9220,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-taskbot/CVE-2026-39753
 - wordpress-tax-rate-upload/CVE-2024-32546
 - wordpress-tax-service-hdm/CVE-2024-54261
+- wordpress-team-showcase/CVE-2024-44002
 - wordpress-tf-woo-product-grid/CVE-2025-59007
 - wordpress-thanh-toan-qr/CVE-2024-8914
 - wordpress-the-wound/CVE-2025-2558
