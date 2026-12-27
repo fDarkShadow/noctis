@@ -24072,6 +24072,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ssh-terrapin-mock
 - ssh-terrapin/CVE-2023-48795
 
+## ssv-postmash-readme-mock
+- wordpress-compute-links/CVE-2024-43261
+- wordpress-postmash/CVE-2024-25927
+- wordpress-ssv-events/CVE-2024-49286
+- wordpress-ultimate-membership-pro/CVE-2024-43240
+- wordpress-vmax-project-manager/CVE-2024-44014
+
 ## st-joe-erp-mock
 - st-joe-erp/CVE-2024-13979
 

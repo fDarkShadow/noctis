@@ -4972,6 +4972,7 @@ group "default" {
     "ssh-kexinit-mock",
     "ssh-mock",
     "ssh-terrapin-mock",
+    "ssv-postmash-readme-mock",
     "st-joe-erp-mock",
     "star57-cgi-mock",
     "statd-mock",
@@ -51282,6 +51283,15 @@ target "ssh-terrapin-mock" {
   context    = "../docker/ssh-terrapin-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ssh-terrapin-mock:${variant}"]
+}
+
+target "ssv-postmash-readme-mock" {
+  name       = "ssv-postmash-readme-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ssv-postmash-readme-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ssv-postmash-readme-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "st-joe-erp-mock" {
