@@ -22935,6 +22935,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## propertyhive-applicant-export-mock
 - wordpress-propertyhive/CVE-2025-66088
 
+## prophoenix-ordat-gppremium-hfcm-mock
+- ordat-foss-online/CVE-2024-34335
+- prophoenix-law-rms/CVE-2024-34321
+- prophoenix-law-rms/CVE-2024-34326
+- wordpress-gp-premium/CVE-2024-3469
+- wordpress-header-footer-code-manager-pro/CVE-2024-3473
+
 ## proquiz-mock
 - proquiz/proquiz-admin-login-sqli
 

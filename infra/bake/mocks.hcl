@@ -4418,6 +4418,7 @@ group "default" {
     "prometheus-mock",
     "promotic-mock",
     "propertyhive-applicant-export-mock",
+    "prophoenix-ordat-gppremium-hfcm-mock",
     "proquiz-mock",
     "prosolution-wp-client-19053-mock",
     "prosolution-wp-client-mock",
@@ -46611,6 +46612,15 @@ target "propertyhive-applicant-export-mock" {
   context    = "../docker/propertyhive-applicant-export-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/propertyhive-applicant-export-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "prophoenix-ordat-gppremium-hfcm-mock" {
+  name       = "prophoenix-ordat-gppremium-hfcm-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/prophoenix-ordat-gppremium-hfcm-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/prophoenix-ordat-gppremium-hfcm-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
