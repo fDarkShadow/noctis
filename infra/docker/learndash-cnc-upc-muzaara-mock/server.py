@@ -3,7 +3,8 @@
 
 PRODUCT: ld (LearnDash REST quiz list), cnc (Content No Cache AJAX action), upc (Popup MailChimp readme),
 muz (Muzaara phpinfo script). MODE: vuln, patched, other (another product), catchall (every request gets the
-vulnerable-looking reply), blocked (cnc only: admin-ajax.php answers 403). PREFIX: WordPress sub-directory.
+vulnerable-looking reply), blocked (cnc only: admin-ajax.php answers 403),
+rootok (cnc only: the web root answers OK to every POST, the vulnerable WordPress is under PREFIX). PREFIX: WordPress sub-directory.
 """
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -75,6 +76,8 @@ class Handler(BaseHTTPRequestHandler):
         form = parse_qs(self.rfile.read(int(self.headers.get("Content-Length", 0))).decode("latin-1"))
         if MODE == "catchall":
             return self._send(200, "")
+        if MODE == "rootok" and urlsplit(self.path).path == "/wp-admin/admin-ajax.php":
+            return self._send(200, "OK")
         if PRODUCT != "cnc" or MODE == "other" or urlsplit(self.path).path != PREFIX + "/wp-admin/admin-ajax.php":
             return self._missing()
         if MODE == "blocked":
