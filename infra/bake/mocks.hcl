@@ -6176,6 +6176,7 @@ group "default" {
     "wordpress-software-issue-manager-mock",
     "wordpress-spider-calendar-xss-mock",
     "wordpress-spirit-wcdp-mock",
+    "wordpress-sqli-timing-mock",
     "wordpress-ss-downloads-emailform-xss-mock",
     "wordpress-stageshow-mock",
     "wordpress-store-locator-plus-mock",
@@ -62092,6 +62093,15 @@ target "wordpress-spirit-wcdp-mock" {
   context    = "../docker/wordpress-spirit-wcdp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-spirit-wcdp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-sqli-timing-mock" {
+  name       = "wordpress-sqli-timing-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-sqli-timing-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-sqli-timing-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
