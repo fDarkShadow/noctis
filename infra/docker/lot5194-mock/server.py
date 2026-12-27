@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Lot 5194 mocks. PRODUCT: amp0587 | amp11254 | wpdt | wpca | cog. LOT5194_MODE: vuln | patched.
-MOCK_MODE: other (not the product, echoes the request) | readme (version only: the probed file does not answer)."""
+MOCK_MODE: other (not the product, echoes the request) | readme (version only: the probed file does not answer) | matched (AMP 1.0.95: the frame keeps only
+the matched part of the parameter)."""
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from urllib.parse import parse_qs, unquote_plus, urlsplit
@@ -36,8 +37,10 @@ def get(path):
     base = "/wp-content/plugins/%s/" % slug
     if path == base + "readme.txt":
         return 200, "text/plain", "\ufeff=== %s ===\nContributors: x\nStable tag: %s\n" % (title, old if VULN else new)
+    if MODE == "matched" and path == base + "readme.txt":
+        return 200, "text/plain", "=== %s ===\nStable tag: 1.0.95\n" % title
     if PRODUCT in SINK and MODE != "readme" and path == base + "includes/disqus.html":
-        line = SINK[PRODUCT][0 if VULN else 1]
+        line = "s.src = matches;" if MODE == "matched" else SINK[PRODUCT][0 if VULN else 1]
         return 200, "text/html", ('<div id="disqus_thread"></div>\n<script>\n'
                                   'var disqus_name = QueryString.disqus_name;\n'
                                   's = d.createElement(\'script\');\n            %s\n</script>\n' % line)
