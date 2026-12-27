@@ -5448,6 +5448,7 @@ group "default" {
     "twonky-7171-mock",
     "twonky-console-mock",
     "twonky-mock",
+    "tyche-ce21-readme-mock",
     "tycon-tpdin-mock",
     "typemill-71518-mock",
     "typo3-default-admin-mock",
@@ -55745,6 +55746,15 @@ target "twonky-mock" {
   context    = "../docker/twonky-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/twonky-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "tyche-ce21-readme-mock" {
+  name       = "tyche-ce21-readme-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tyche-ce21-readme-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tyche-ce21-readme-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

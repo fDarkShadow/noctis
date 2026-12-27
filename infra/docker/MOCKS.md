@@ -26157,6 +26157,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## twonky-mock
 - twonky/CVE-2025-13315
 
+## tyche-ce21-readme-mock
+- wordpress-arconix-faq/CVE-2024-38783
+- wordpress-arconix-shortcodes/CVE-2024-38769
+- wordpress-ce21-suite/CVE-2024-10294
+- wordpress-order-delivery-date-wp-ecommerce/CVE-2024-0678
+- wordpress-product-delivery-date-for-woocommerce-lite/CVE-2024-9345
+
 ## tycon-tpdin-mock
 - tycon-tpdin-sc48-20/CVE-2026-149932
 
