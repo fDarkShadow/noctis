@@ -32653,6 +32653,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-bizcalendar-web/CVE-2024-1780
 - wordpress-blue-triad-ezanalytics/CVE-2024-1782
 
+## xss-lot5302-mock
+- wordpress-2d-tag-cloud/CVE-2024-9670
+- wordpress-kama-spamblock/CVE-2024-9647
+- wordpress-locatoraid/CVE-2024-9652
+- wordpress-menu-ordering-reservations/CVE-2024-9653
+- wordpress-seriously-simple-podcasting/CVE-2024-9667
+
 ## xss-readme-lot5114-mock
 - wordpress-fence-url/CVE-2024-53733
 - wordpress-iphone-webclip-manager/CVE-2024-53735
