@@ -2242,6 +2242,7 @@ group "default" {
     "ifm-o3d-mock",
     "igallery-xss-mock",
     "igd-drive-mock",
+    "igd-users-mock",
     "igel-os-mock",
     "ignition-comment-blog-lfi-mock",
     "ignition-mock",
@@ -2691,6 +2692,7 @@ group "default" {
     "kibana-mock",
     "kilerrat-mock",
     "kiln-wp-lot4122-mock",
+    "kiln-wp-lot4173-mock",
     "kiloview-encoder-mock",
     "kimai-mock",
     "king-addons-mock",
@@ -4632,6 +4634,7 @@ group "default" {
     "school-erp-mock",
     "school-management-system-mock",
     "scm-files-mock",
+    "scottcart-mock",
     "screen-sft-dab-mock",
     "screen-sftdab-userlist-mock",
     "screenconnect-mock",
@@ -26916,6 +26919,15 @@ target "igd-drive-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "igd-users-mock" {
+  name       = "igd-users-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/igd-users-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/igd-users-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "igel-os-mock" {
   name       = "igel-os-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -30925,6 +30937,15 @@ target "kiln-wp-lot4122-mock" {
   context    = "../docker/kiln-wp-lot4122-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/kiln-wp-lot4122-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "kiln-wp-lot4173-mock" {
+  name       = "kiln-wp-lot4173-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/kiln-wp-lot4173-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/kiln-wp-lot4173-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -48268,6 +48289,15 @@ target "scm-files-mock" {
   context    = "../docker/scm-files-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/scm-files-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "scottcart-mock" {
+  name       = "scottcart-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/scottcart-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/scottcart-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
