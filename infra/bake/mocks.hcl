@@ -5256,6 +5256,7 @@ group "default" {
     "tenda-getimage-mock",
     "tenda-w15e-config-mock",
     "tensei-mock",
+    "tenweb-contacts-version-5181-mock",
     "teplobot-wp-mock",
     "terramaster-13329-mock",
     "terramaster-15568-mock",
@@ -54038,6 +54039,15 @@ target "tensei-mock" {
   context    = "../docker/tensei-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/tensei-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "tenweb-contacts-version-5181-mock" {
+  name       = "tenweb-contacts-version-5181-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tenweb-contacts-version-5181-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tenweb-contacts-version-5181-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

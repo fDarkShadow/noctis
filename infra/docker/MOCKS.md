@@ -25596,6 +25596,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## tensei-mock
 - tensei/CVE-2026-129552
 
+## tenweb-contacts-version-5181-mock
+- wordpress-10web-social-post-feed/CVE-2024-9607
+- wordpress-form-maker/CVE-2024-10265
+- wordpress-form-maker/CVE-2024-2112
+- wordpress-spidercontacts/CVE-2024-6272
+
 ## teplobot-wp-mock
 - wordpress-teplobot/CVE-2024-9627
 
