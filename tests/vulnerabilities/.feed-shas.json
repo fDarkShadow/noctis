@@ -7,7 +7,7 @@
   "wordpress-analytics-cat/CVE-2024-12072.yaml": "29d47782d6f63116dfbcde998f2c085ab40e7610fcd0c4a76e82987b2cf63346",
   "wordpress-ars-affiliate-page/CVE-2024-12098.yaml": "2461c520e2913ab82db7724723fa1cfade6629ee095f5a1839507bacd602656f",
   "wordpress-bitcoin-lightning-publisher/CVE-2024-12100.yaml": "76b6fd2b5f480930883307d4666efc089172622bd3a263ad2c03faf8e3594caf",
-  "wordpress-booking-calendar-wpdevart/CVE-2024-12077.yaml": "6be1a91f9f7847787090ae9de661e2080aa325de4ccaf7e9434b51754bf2f21b",
+  "wordpress-booking-calendar-wpdevart/CVE-2024-12077.yaml": "2b50da8b99228ac1ec9c1341a428db0e7f03ac56eba9b780bd940373fe6f3010",
   "wordpress-exhibit-to-wp-gallery/CVE-2024-12096.yaml": "792ec2a4c9378d6402785d1015bf7ed4037fa897f75472b2e2f6ccb207629a52",
   "wordpress-flaming-forms/CVE-2024-7691.yaml": "ab67bb94af64c0df6d05875f134c4e6ed82513da52ca61f703602d054a4cf6f4",
   "wordpress-flaming-forms/CVE-2024-7692.yaml": "5805ee6b4cf71d2ccacee0a4d3f2e38f1975ea71879ef3fb2cbd9b387c8fbb78",
