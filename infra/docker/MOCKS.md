@@ -16142,6 +16142,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## kashipara-billing-mock
 - kashipara-billing-software/CVE-2023-49641
 
+## kashipara-smsa-mock
+- kashipara-school-management-system/CVE-2024-41240
+- kashipara-school-management-system/CVE-2024-41241
+- kashipara-school-management-system/CVE-2024-41242
+
 ## katelyn-riode-minimog-anchor-mock
 - wordpress-anchor-smooth-scroll/CVE-2025-60072
 - wordpress-giardino-theme/CVE-2025-60067
@@ -29822,6 +29827,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-simple-backup-mock
 - wordpress-simple-backup/CVE-2016-20076
+
+## wordpress-simple-basic-contact-form-mock
+- wordpress-simple-basic-contact-form/CVE-2024-4150
 
 ## wordpress-simple-membership-97337-mock
 - wordpress-simple-membership/CVE-2026-97337
