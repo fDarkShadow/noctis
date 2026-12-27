@@ -2403,6 +2403,7 @@ group "default" {
     "issabel-mock",
     "istrobe-help-mock",
     "italtel-embrace-mock",
+    "italystrap-chuhpl-readme-mock",
     "itop-exec-mock",
     "ivanti-avalanche-4105-mock",
     "ivanti-csa-44529-mock",
@@ -6119,6 +6120,7 @@ group "default" {
     "wordpress-hb-audio-gallery-mock",
     "wordpress-hd-webplayer-mock",
     "wordpress-helloprint-mock",
+    "wordpress-help-scout-mock",
     "wordpress-hiecor-mock",
     "wordpress-hippoo-mock",
     "wordpress-iframe-admin-pages-mock",
@@ -6255,6 +6257,7 @@ group "default" {
     "wordpress-product-sales-reporting-mock",
     "wordpress-product-website-showcase-mock",
     "wordpress-project-notebooks-mock",
+    "wordpress-propertyshift-mock",
     "wordpress-purity-of-soul-mock",
     "wordpress-qode-themes-poi-mock",
     "wordpress-qrcdr-mock",
@@ -6617,6 +6620,7 @@ group "default" {
     "wp-lot5074-mock",
     "wp-lot5093-mock",
     "wp-lot5098-mock",
+    "wp-lot5129-mock",
     "wp-lot532-mock",
     "wp-lot536-2026-mock",
     "wp-lot557-2026-mock",
@@ -28499,6 +28503,15 @@ target "italtel-embrace-mock" {
   context    = "../docker/italtel-embrace-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/italtel-embrace-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "italystrap-chuhpl-readme-mock" {
+  name       = "italystrap-chuhpl-readme-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/italystrap-chuhpl-readme-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/italystrap-chuhpl-readme-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -61747,6 +61760,15 @@ target "wordpress-helloprint-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-help-scout-mock" {
+  name       = "wordpress-help-scout-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-help-scout-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-help-scout-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-hiecor-mock" {
   name       = "wordpress-hiecor-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -62968,6 +62990,15 @@ target "wordpress-project-notebooks-mock" {
   context    = "../docker/wordpress-project-notebooks-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-project-notebooks-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-propertyshift-mock" {
+  name       = "wordpress-propertyshift-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-propertyshift-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-propertyshift-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -66226,6 +66257,15 @@ target "wp-lot5098-mock" {
   context    = "../docker/wp-lot5098-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-lot5098-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-lot5129-mock" {
+  name       = "wp-lot5129-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-lot5129-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-lot5129-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
