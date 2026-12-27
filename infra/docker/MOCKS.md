@@ -32147,6 +32147,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-woocommerce-checkout-cielo/CVE-2024-1718
 - wordpress-word-replacer-ultra/CVE-2024-1733
 
+## wp-lot5356-mock
+- wordpress-defender-security/CVE-2024-25595
+- wordpress-frontend-file-manager/CVE-2024-25903
+- wordpress-peepso/CVE-2024-25923
+- wordpress-peprodev-ultimate-invoice/CVE-2024-25933
+- wordpress-wp-editor/CVE-2024-25591
+
 ## wp-lot536-2026-mock
 - wordpress-wedevs-project-manager/CVE-2026-116512
 
