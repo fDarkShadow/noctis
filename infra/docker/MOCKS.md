@@ -12239,6 +12239,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-addon-elements-for-elementor-page-builder/CVE-2024-0834
 - wordpress-addons-for-elementor/CVE-2021-24260
 - wordpress-addons-for-elementor/CVE-2022-3862
+- wordpress-admin-amplify/CVE-2024-51691
 - wordpress-admin-site-enhancements-pro/CVE-2026-57625
 - wordpress-adpush/CVE-2024-38672
 - wordpress-adrotate/CVE-2022-26366
@@ -12563,6 +12564,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-export-all-urls/CVE-2022-29452
 - wordpress-export-all-urls/CVE-2023-3118
 - wordpress-extra-privacy-for-elementor/CVE-2024-49654
+- wordpress-fabrica-synced-pattern-instances/CVE-2024-51695
 - wordpress-facebook-for-woocommerce/CVE-2019-15840
 - wordpress-facebook-for-woocommerce/CVE-2019-15841
 - wordpress-falang/CVE-2025-58619
@@ -13146,6 +13148,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-sassy-social-share/CVE-2021-39321
 - wordpress-sassy-social-share/CVE-2022-4451
 - wordpress-school-management/CVE-2024-9659
+- wordpress-search-order-by-sku/CVE-2024-51693
 - wordpress-searchiq/CVE-2024-31259
 - wordpress-seo-backlink-monitor/CVE-2024-29907
 - wordpress-seo-by-rank-math/CVE-2019-14786
@@ -27907,6 +27910,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-betterlinks-mock
 - wordpress-betterlinks/CVE-2023-45104
 
+## wordpress-bing-search-api-mock
+- wordpress-bing-search-api/CVE-2024-51692
+
 ## wordpress-bit-form-mock
 - wordpress-bit-form/CVE-2025-6679
 
@@ -28305,6 +28311,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-gdpr-cookie-consent-api-mock
 - wordpress-gdpr-cookie-consent/CVE-2025-11754
+
+## wordpress-geotagged-media-mock
+- wordpress-geotagged-media/CVE-2024-51694
 
 ## wordpress-gf-multi-uploader-5581-mock
 - wordpress-gf-multi-uploader/CVE-2026-5581
