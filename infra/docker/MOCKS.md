@@ -29753,6 +29753,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-smart-grid-gallery-mock
 - wordpress-smart-grid-gallery/CVE-2026-135643
 
+## wordpress-smartemailing-canvasflow-mock
+- infility-global/CVE-2024-12290
+- wordpress-canvasflow/CVE-2024-12275
+- wordpress-ebook-store/CVE-2024-12262
+- wordpress-sema-api/CVE-2024-12285
+- wordpress-smartemailing/CVE-2024-12261
+
 ## wordpress-smdp-affiliate-mock
 - wordpress-smdp-affiliate-platform/CVE-2024-49645
 
