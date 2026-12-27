@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # Mock of the WordPress plugins of CVE-2024-10152 (Simple Certain Time to Show Content), -10483 (Simple:Press),
-# -12321 (WC Affiliate), -12400 (TourMaster) and -12633 (JoomSport). MOCK_PRODUCT picks one.
+# -12321 (WC Affiliate), -12400 and -11356 (TourMaster) and -12633 (JoomSport). MOCK_PRODUCT picks one.
 # MOCK_MODE: vuln, patched, other (another product's readme), and for Simple:Press: noreadme (members list only),
 # nomembers (readme only), escaped (affected readme, quote escaped), echo (a page printing
 # the query raw, plugin absent).
@@ -26,7 +26,8 @@ PRODUCTS = {
     "sp": ("simplepress", "Simple:Press", "6.10.10", "6.10.11"),
 }
 SLUG, NAME, VULN_VERSION, FIXED_VERSION = PRODUCTS[PRODUCT]
-VERSION = FIXED_VERSION if PATCHED_IMAGE else VULN_VERSION
+# MOCK_VERSION overrides the announced version (a second CVE of the same plugin).
+VERSION = os.environ.get("MOCK_VERSION") or (FIXED_VERSION if PATCHED_IMAGE else VULN_VERSION)
 README = f"/wp-content/plugins/{SLUG}/readme.txt"
 
 
