@@ -6042,6 +6042,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## filecopa-ftp-mock
 - filecopa/filecopa-ftp-dir-traversal
 
+## filedelete-lot4170-mock
+- wordpress-analyse-uploads/CVE-2024-49253
+- wordpress-contact-page-with-google-map/CVE-2024-52447
+- wordpress-free-download-manager/CVE-2024-49315
+- wordpress-globe-gateway-e4/CVE-2024-52371
+
 ## filemaker-pro-auth-mock
 - filemaker/filemaker-pro-auth-password-disclosure
 
@@ -28546,6 +28552,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-woo-product-design-mock
 - wordpress-woo-product-design/CVE-2024-50482
+- wordpress-woo-product-design/CVE-2024-50509
 
 ## wordpress-woo-social-login-mock
 - wordpress-woo-social-login/CVE-2024-10114
