@@ -4047,10 +4047,6 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-constant-contact-forms-by-mailmunch/CVE-2024-9614
 - wordpress-increase-upload-file-size-limit/CVE-2024-9611
 
-## cve-2024-lot5359-mock
-- wordpress-boldgrid-easy-seo/CVE-2024-2950
-- wordpress-element-pack/CVE-2024-2966
-
 ## cve-2025-lot2001-mock
 - samba/CVE-2025-10230
 - whodb/CVE-2025-24786
@@ -5529,6 +5525,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## easy-quotes-26943-mock
 - wordpress-easy-quotes/CVE-2025-26943
+
+## easy-seo-element-pack-mock
+- wordpress-boldgrid-easy-seo/CVE-2024-2950
+- wordpress-element-pack/CVE-2024-2966
 
 ## easyappointments-108758-mock
 - easyappointments/CVE-2026-108758
