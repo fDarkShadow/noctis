@@ -5205,6 +5205,7 @@ group "default" {
     "thecartpress-register-mock",
     "theia-mock",
     "themegoods-theme-poi-mock",
+    "themehorse-pdfinvoices-mock",
     "themerex-lfi-lot616-mock",
     "themify-product-filter-mock",
     "theserver-mock",
@@ -6491,6 +6492,7 @@ group "default" {
     "wp-lot4178-mock",
     "wp-lot4183-mock",
     "wp-lot4185-mock",
+    "wp-lot4188-mock",
     "wp-lot464-mock",
     "wp-lot499-mock",
     "wp-lot502-mock",
@@ -53410,6 +53412,15 @@ target "themegoods-theme-poi-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "themehorse-pdfinvoices-mock" {
+  name       = "themehorse-pdfinvoices-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/themehorse-pdfinvoices-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/themehorse-pdfinvoices-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "themerex-lfi-lot616-mock" {
   name       = "themerex-lfi-lot616-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -64963,6 +64974,15 @@ target "wp-lot4185-mock" {
   context    = "../docker/wp-lot4185-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-lot4185-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-lot4188-mock" {
+  name       = "wp-lot4188-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-lot4188-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-lot4188-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
