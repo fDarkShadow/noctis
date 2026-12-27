@@ -6483,6 +6483,7 @@
   "CVE-2024-12162": {"primary":[],"secondary":[6.1]},
   "CVE-2024-12165": {"primary":[],"secondary":[6.1]},
   "CVE-2024-12166": {"primary":[],"secondary":[6.1]},
+  "CVE-2024-54264": {"primary":[],"secondary":[7.1]},
   "CVE-2024-12209": {"primary":[],"secondary":[9.8]},
   "CVE-2024-12213": {"primary":[],"secondary":[9.8]},
   "CVE-2024-12356": {"primary":[9.8],"secondary":[9.8]},
