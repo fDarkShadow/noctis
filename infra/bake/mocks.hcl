@@ -4601,6 +4601,7 @@ group "default" {
     "rowboat-mock",
     "roxen-counter-mock",
     "roxy-wi-mock",
+    "royal-formmeta-mock",
     "royal-upload-mock",
     "rpcbind-dump-detect-mock",
     "rpi-cam-control-mock",
@@ -48169,6 +48170,15 @@ target "roxy-wi-mock" {
   context    = "../docker/roxy-wi-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/roxy-wi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "royal-formmeta-mock" {
+  name       = "royal-formmeta-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/royal-formmeta-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/royal-formmeta-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
