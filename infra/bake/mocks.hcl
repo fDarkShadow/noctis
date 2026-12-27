@@ -2288,6 +2288,7 @@ group "default" {
     "idurar-mock",
     "ifm-filemanager-mock",
     "ifm-o3d-mock",
+    "ifsc-code-finder-mock",
     "igallery-xss-mock",
     "igd-drive-mock",
     "igd-users-mock",
@@ -2429,6 +2430,7 @@ group "default" {
     "italtel-embrace-mock",
     "italystrap-chuhpl-readme-mock",
     "itop-exec-mock",
+    "itop-login-mock",
     "ivanti-avalanche-4105-mock",
     "ivanti-csa-44529-mock",
     "ivanti-csa-mock",
@@ -2526,6 +2528,7 @@ group "default" {
     "jobscheduler-mock",
     "jobwp-2010-mock",
     "jojo-cms-mock",
+    "jonnys-liquor-mock",
     "jooan-mock",
     "joodb-2026-mock",
     "joomla-0005-mock",
@@ -7041,6 +7044,7 @@ group "default" {
     "zend-application-ini-mock",
     "zendto-mock",
     "zenith-tracker-mock",
+    "zenml-mock",
     "zenphoto-mock",
     "zentao-mock",
     "zenworks-mobile-1081-mock",
@@ -27583,6 +27587,15 @@ target "ifm-o3d-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "ifsc-code-finder-mock" {
+  name       = "ifsc-code-finder-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ifsc-code-finder-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ifsc-code-finder-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "igallery-xss-mock" {
   name       = "igallery-xss-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -28841,6 +28854,15 @@ target "itop-exec-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "itop-login-mock" {
+  name       = "itop-login-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/itop-login-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/itop-login-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "ivanti-avalanche-4105-mock" {
   name       = "ivanti-avalanche-4105-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -29701,6 +29723,15 @@ target "jojo-cms-mock" {
   context    = "../docker/jojo-cms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/jojo-cms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "jonnys-liquor-mock" {
+  name       = "jonnys-liquor-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/jonnys-liquor-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/jonnys-liquor-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -70139,6 +70170,15 @@ target "zenith-tracker-mock" {
   context    = "../docker/zenith-tracker-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/zenith-tracker-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "zenml-mock" {
+  name       = "zenml-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/zenml-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/zenml-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

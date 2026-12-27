@@ -14779,6 +14779,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ifm-o3d-mock
 - ifm-o3d/CVE-2026-121613
 
+## ifsc-code-finder-mock
+- ifsc-code-finder/CVE-2024-51180
+- ifsc-code-finder/CVE-2024-51181
+
 ## igallery-xss-mock
 - i-gallery/igallery-d-parameter-xss
 
@@ -15220,6 +15224,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## itop-exec-mock
 - itop/CVE-2026-34741
 
+## itop-login-mock
+- itop/CVE-2024-52000
+
 ## ivanti-avalanche-4105-mock
 - ivanti-avalanche/CVE-2024-38653
 - ivanti-avalanche/CVE-2024-47008
@@ -15543,6 +15550,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## jojo-cms-mock
 - jojo-cms/CVE-2013-3082
+
+## jonnys-liquor-mock
+- jonnys-liquor/CVE-2024-50969
 
 ## jooan-mock
 - jooan/CVE-2026-111281
@@ -32547,6 +32557,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## zenith-tracker-mock
 - zenith-satellite-tracker/CVE-2025-56563
+
+## zenml-mock
+- zenml/CVE-2024-5062
 
 ## zenphoto-mock
 - zenphoto/CVE-2012-0993
