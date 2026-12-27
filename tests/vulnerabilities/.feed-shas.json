@@ -1,7 +1,12 @@
 {
   "wordpress-ahime-image-printer/CVE-2024-49245.yaml": "f762e0614b1b3867fb8a789714e5b084170a2d91cfc612015c0c3d56256222cf",
-  "wordpress-partners/CVE-2024-56059.yaml": "0a403f7155ddacbb127b069fe88a4e5bd40b22cacb1cf6e0ff6c94140c74a7b1",
+  "wordpress-cryptocurrency-widgets-for-elementor/CVE-2024-53739.yaml": "6d3a1abb67061685221e24b22e74db25761bb51f1da939e62e941ccc3b7b3f3c",
+  "wordpress-kali-forms/CVE-2024-22305.yaml": "3fd293ac7b994d17f95483a56ca83b2243b9c959688fb948aa6dcf4cd3f85742",
+  "wordpress-layouts-for-elementor/CVE-2024-30533.yaml": "ab36a07dbf816db3afaf23f15273b32d388b8a52a2042a47d2177cb4577e1148",
+  "wordpress-salesking/CVE-2024-22154.yaml": "896bede87f89f0491dec8f4ff6e16df6caa797e170a12f7e290a720b903a1d8b",
   "wordpress-ssv-mailchimp/CVE-2024-49285.yaml": "1d659734ebc6e6b603caf49d250ba974319aa7ba5efb129a64c610ea1cce8e45",
+  "wordpress-total-upkeep/CVE-2024-24869.yaml": "96b39812075e20b35008034e3966fa0c54c897c526dd6bc4006a493ab27424b0",
+  "wordpress-partners/CVE-2024-56059.yaml": "0a403f7155ddacbb127b069fe88a4e5bd40b22cacb1cf6e0ff6c94140c74a7b1",
   "wordpress-vrpconnector/CVE-2024-56058.yaml": "a39e0b26d10e832c2875208f6154584bec0164351f90b757f2e83546403e9376",
   "wordpress-wplms/CVE-2024-56044.yaml": "219f97710c082e5a5b43cced67b40ae7a6f4bc49debb10069345b11709f842f0",
   "wordpress-wplms/CVE-2024-56043.yaml": "eb5f2ed210fa07eb77dc6a84881413a1d11c73f2e75e45ade7f25eb4f13cb22e",
