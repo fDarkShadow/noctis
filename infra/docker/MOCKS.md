@@ -9272,6 +9272,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-full-stripe-free/CVE-2026-62073
 - wordpress-wp-job-board-pro/CVE-2024-12213
 - wordpress-wp-jobsearch/CVE-2025-62025
+- wordpress-wp-lister-for-amazon/CVE-2024-37261
 - wordpress-wp-marketing-automations/CVE-2026-119163
 - wordpress-wp-membership/CVE-2024-10547
 - wordpress-wp-membership/CVE-2025-69193
@@ -9302,6 +9303,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-yith-request-a-quote/CVE-2026-84238
 - wordpress-yith-woocommerce-subscription/CVE-2026-132205
 - wordpress-zita/CVE-2024-54369
+- wp-extended/CVE-2024-37259
+- wp-extended/CVE-2024-8117
+- wp-extended/CVE-2024-8119
 - wso2/CVE-2025-10611
 - yeswiki/CVE-2026-104445
 - yoshop/CVE-2025-56161
@@ -29125,6 +29129,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-userplus-9518-mock
 - wordpress-userplus/CVE-2024-9518
+
+## wordpress-vcita-37262-mock
+- wordpress-vcita/CVE-2024-37262
 
 ## wordpress-verbalize-wp-mock
 - wordpress-verbalize-wp/CVE-2024-49668
