@@ -2,7 +2,7 @@
 """WordPress + SEO SIMPLE PACK mock for CVE-2024-2795.
 
 SSP_MODE: vuln (3.2.1, locked page quotes its body) | noprotected (3.2.1, no locked post)
-          | readme (3.2.1 readme only) | patched (3.3.0) | other (another SEO plugin)
+          | readme (3.2.1 readme only) | theme (3.2.1, only the theme describes the locked page) | patched (3.3.0) | other (another SEO plugin)
 """
 import json
 import os
@@ -44,9 +44,9 @@ class Handler(BaseHTTPRequestHandler):
                 items.append({"link": "http://wp.test/?p=4", "content": {"protected": True}})
             return self.send(200, json.dumps(items), "application/json")
         if self.path == "/?p=4":
-            desc = "" if MODE == "patched" else "Secret \U0001f512 words"
+            desc = "" if MODE in ("patched", "theme") else "Secret \U0001f512 words"
             return self.send(200, "<html>%s<form class=\"post-password-form\"></form></html>"
-                             % head(desc))
+                             % (head(desc) + ('<meta name="description" content="theme">' if MODE == "theme" else "")))
         return self.send(404, "Not found")
 
 
