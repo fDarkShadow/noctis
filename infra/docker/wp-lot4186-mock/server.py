@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """WordPress with one of: Mags, NewsCard, Meta News, Clean Retina (themes) or PDF-Rechnungsverwaltung (plugin).
 
-PRODUCT picks the product, MOCK_MODE=vuln|patched. BEHAVIOR: "" | "catchall" (every included page prints an OPML
-document) | "other" (another theme whose name only starts alike) | "nologin" (wrong accounts only).
+PRODUCT picks the product, MOCK_MODE=vuln|patched. BEHAVIOR: "" | "catchall" (every included page shows the proof
+markers) | "other" (another theme whose name only starts alike) | "nologin" (wrong accounts only).
 """
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -14,12 +14,12 @@ PRODUCT = os.environ.get("PRODUCT", "mags")
 VULN = os.environ.get("MOCK_MODE", "patched") == "vuln"
 BEHAVIOR = os.environ.get("BEHAVIOR", "")
 
-# slug -> (name, last vulnerable, fixed, details page, levels up to the web root)
+# slug -> (name, last vulnerable, fixed, details page)
 THEMES = {
-    "mags": ("Mags", "1.1.6", "1.1.7", "mags-details", 6),
-    "newscard": ("NewsCard", "1.3", "1.4", "newscard-details", 6),
-    "meta-news": ("Meta News", "1.1.7", "1.1.8", "meta-news-details", 6),
-    "clean-retina": ("Clean Retina", "3.0.6", "3.0.7", "clean-retina-details", 7),
+    "mags": ("Mags", "1.1.6", "1.1.7", "mags-details"),
+    "newscard": ("NewsCard", "1.3", "1.4", "newscard-details"),
+    "meta-news": ("Meta News", "1.1.7", "1.1.8", "meta-news-details"),
+    "clean-retina": ("Clean Retina", "3.0.6", "3.0.7", "clean-retina-details"),
 }
 PLUGIN = "pdf-rechnungsverwaltung"
 OPML = '<?xml version="1.0"?>\n<opml version="1.0">\n<head><title>Links for Lab</title></head>\n</opml>\n'
@@ -43,9 +43,15 @@ class Handler(BaseHTTPRequestHandler):
     def _logged_in(self):
         return "wordpress_logged_in_abc=noctis" in self.headers.get("Cookie", "")
 
-    def _include(self, value, levels):
-        """Body printed by require_once <dir>/<value>.php."""
-        if BEHAVIOR == "catchall" or (VULN and value == "../" * levels + "wp-links-opml"):
+    def _section(self, value):
+        """Theme "About" page: require_once sections/<value>.php, patched releases fall back to getting_started."""
+        if BEHAVIOR == "catchall" or (VULN and value == "../sections/support"):
+            return '<i class="dashicons dashicons-sos"></i>'
+        return "<p>section</p>"
+
+    def _include(self, value):
+        """Plugin page: include views/<value>.php."""
+        if BEHAVIOR == "catchall" or (VULN and value == "../../../../wp-links-opml"):
             return OPML
         return "<p>section</p>"
 
@@ -55,16 +61,16 @@ class Handler(BaseHTTPRequestHandler):
         if url.path == "/wp-login.php":
             return self._send(200, '<form id="loginform"><input type="submit" id="wp-submit"></form>')
         if PRODUCT in THEMES:
-            name, last, fixed, page, levels = THEMES[PRODUCT]
+            name, last, fixed, page = THEMES[PRODUCT]
             if url.path == f"/wp-content/themes/{PRODUCT}/style.css":
                 if BEHAVIOR == "other":
                     name += " Pro"
-                return self._send(200, f"/*\nTheme Name: {name}\nVersion: {last if VULN else fixed}\n*/\n", "text/css")
+                return self._send(200, f"/*\nTheme Name: {name}\nVersion: {os.environ.get("THEME_VERSION") or (last if VULN else fixed)}\n*/\n", "text/css")
             if url.path == "/wp-admin/themes.php" and query.get("page") == [page]:
                 if not self._logged_in():
                     return self._send(302, headers=[("Location", "/wp-login.php")])
                 section = query.get("section", ["getting_started"])[0]
-                return self._send(200, f'<div class="theme-info-wrapper">{self._include(section, levels)}</div>')
+                return self._send(200, f'<div class="theme-info-wrapper">{self._section(section)}</div>')
         elif PRODUCT == PLUGIN:
             if url.path == f"/wp-content/plugins/{PLUGIN}/readme.txt":
                 # served only by web servers that ignore the plugin's .htaccess
@@ -76,7 +82,7 @@ class Handler(BaseHTTPRequestHandler):
                 action = query.get("action", ["index"])[0]
                 page = '<h2>Rechnungen</h2><a href="/pdf_invoices?action=create">neu</a>'
                 if action != "index":
-                    page = self._include(action, 4)
+                    page = self._include(action)
                 return self._send(404, page)
         return self._send(404, "Not found")
 
