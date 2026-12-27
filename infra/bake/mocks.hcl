@@ -6110,6 +6110,7 @@ group "default" {
     "wordpress-garagesale-4532-mock",
     "wordpress-gd-star-rating-mock",
     "wordpress-gdpr-cookie-consent-api-mock",
+    "wordpress-geoflickr-mock",
     "wordpress-geotagged-media-mock",
     "wordpress-gf-multi-uploader-5581-mock",
     "wordpress-ghost-mock",
@@ -61670,6 +61671,15 @@ target "wordpress-gdpr-cookie-consent-api-mock" {
   context    = "../docker/wordpress-gdpr-cookie-consent-api-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-gdpr-cookie-consent-api-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-geoflickr-mock" {
+  name       = "wordpress-geoflickr-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-geoflickr-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-geoflickr-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
