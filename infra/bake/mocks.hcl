@@ -4561,6 +4561,7 @@ group "default" {
     "redis-mock",
     "redis-wannamine-mock",
     "redsea-ehr-mock",
+    "redsys-grafreak-mock",
     "redv-signage-mock",
     "redvector-136168-mock",
     "refbase-mock",
@@ -5112,6 +5113,7 @@ group "default" {
     "stop-user-enumeration-mock",
     "storecalc-traversal-mock",
     "storeengine-mock",
+    "storeloc-kudos-newsletter-mock",
     "strapi-2026-mock",
     "streamit-plugin-mock",
     "streamit-theme-mock",
@@ -6079,6 +6081,7 @@ group "default" {
     "wordpress-buddystream-sharebox-content-xss-mock",
     "wordpress-caf-rsssl-social-mock",
     "wordpress-canto-mock",
+    "wordpress-car-demon-mock",
     "wordpress-car-park-booking-mock",
     "wordpress-cargo-events-2026-mock",
     "wordpress-ce21-aihub-felan-mock",
@@ -6125,6 +6128,7 @@ group "default" {
     "wordpress-cve-2024-lot5151-mock",
     "wordpress-cve-2024-lot5198-mock",
     "wordpress-cve-2024-lot5222-mock",
+    "wordpress-cve-2024-lot5240-mock",
     "wordpress-cve-2024-revi-jtexpress-mock",
     "wordpress-dash-mock",
     "wordpress-debug-tool-mock",
@@ -47897,6 +47901,15 @@ target "redsea-ehr-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "redsys-grafreak-mock" {
+  name       = "redsys-grafreak-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/redsys-grafreak-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/redsys-grafreak-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "redv-signage-mock" {
   name       = "redv-signage-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -52812,6 +52825,15 @@ target "storeengine-mock" {
   context    = "../docker/storeengine-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/storeengine-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "storeloc-kudos-newsletter-mock" {
+  name       = "storeloc-kudos-newsletter-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/storeloc-kudos-newsletter-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/storeloc-kudos-newsletter-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -61485,6 +61507,15 @@ target "wordpress-canto-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-car-demon-mock" {
+  name       = "wordpress-car-demon-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-car-demon-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-car-demon-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-car-park-booking-mock" {
   name       = "wordpress-car-park-booking-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -61896,6 +61927,15 @@ target "wordpress-cve-2024-lot5222-mock" {
   context    = "../docker/wordpress-cve-2024-lot5222-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-cve-2024-lot5222-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-cve-2024-lot5240-mock" {
+  name       = "wordpress-cve-2024-lot5240-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-cve-2024-lot5240-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-cve-2024-lot5240-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
