@@ -12557,6 +12557,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-calendar/CVE-2018-18872
 - wordpress-calendarista/CVE-2024-27993
 - wordpress-calendarista/CVE-2024-30534
+- wordpress-campaign-monitor-wp/CVE-2024-11326
 - wordpress-capability-manager-enhanced/CVE-2021-25032
 - wordpress-capability-manager-enhanced/CVE-2022-3366
 - wordpress-cars4rent-theme/CVE-2025-49434
@@ -12574,10 +12575,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-clever-radio-player/CVE-2025-3103
 - wordpress-clever-radio-player/CVE-2025-31635
 - wordpress-click-to-chat-for-whatsapp/CVE-2022-4480
+- wordpress-clickwhale/CVE-2024-11327
 - wordpress-clink-gateway/CVE-2026-66431
 - wordpress-cloak-affiliate-links/CVE-2024-1308
 - wordpress-clockinator-lite/CVE-2026-124815
 - wordpress-clothing69-theme/CVE-2026-65571
+- wordpress-cluevo-lms/CVE-2024-11328
 - wordpress-cmp-coming-soon-maintenance/CVE-2022-0188
 - wordpress-cmp-coming-soon-maintenance/CVE-2023-2159
 - wordpress-cocart/CVE-2026-59536
@@ -12587,6 +12590,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-code-snippets/CVE-2022-25617
 - wordpress-colibri-page-builder/CVE-2023-2188
 - wordpress-colibri-page-builder/CVE-2023-50833
+- wordpress-comfino-payment-gateway/CVE-2024-11329
 - wordpress-coming-soon/CVE-2024-1072
 - wordpress-companion-auto-update/CVE-2018-20972
 - wordpress-companion-auto-update/CVE-2018-20973
@@ -12630,6 +12634,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-crm-memberships/CVE-2025-13313
 - wordpress-custom-api-for-wp/CVE-2025-54048
 - wordpress-custom-css-pro/CVE-2019-5984
+- wordpress-custom-css/CVE-2024-11330
 - wordpress-custom-facebook-feed/CVE-2021-24508
 - wordpress-custom-facebook-feed/CVE-2021-24918
 - wordpress-custom-facebook-feed/CVE-2021-25065

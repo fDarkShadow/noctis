@@ -18294,5 +18294,10 @@
   "wordpress-woocommerce-catalog-enquiry/CVE-2024-25929.yaml": "2ca46eb6329e68935ef60f6e6f0cb3f52e5020eee2bd343cc0e9079dc630cd44",
   "wordpress-woodmart/CVE-2024-12333.yaml": "81dafc48e208bdc2972238fb42b409fb192f30f10653a9be61836192ac0ed1d2",
   "cisco-asa/CVE-2024-20382.yaml": "d8bd7f72fd8061c90480689f84b0ed6727c5d0f9ed23f9263f8a15b7adbd3bbb",
-  "cisco-ata/CVE-2024-20460.yaml": "8f6333ade4031a3355792c9d67720de1417a6eb843480a4c2cb577f39f7fb050"
+  "cisco-ata/CVE-2024-20460.yaml": "8f6333ade4031a3355792c9d67720de1417a6eb843480a4c2cb577f39f7fb050",
+  "wordpress-campaign-monitor-wp/CVE-2024-11326.yaml": "992837729f233234a06827e4a441afc07f54c2c6cf64cd43dd8593c265ee746c",
+  "wordpress-clickwhale/CVE-2024-11327.yaml": "f6524063ef1495a2dc7a014251612dbc3bbfbf0643b19c4a056529b5feeb61ea",
+  "wordpress-cluevo-lms/CVE-2024-11328.yaml": "4a4567e9513b717b33747addc08e30df77c8594fb5f41d7540a04035ad001fe2",
+  "wordpress-comfino-payment-gateway/CVE-2024-11329.yaml": "07194feca879594266abe9ee876f26b4f4858eb316d1380f593b41198ce0eaa9",
+  "wordpress-custom-css/CVE-2024-11330.yaml": "2eadf0922ed7a36b4cfe0726e9a61a5164fbbe1d92b0da44478fe40cc5531333"
 }
