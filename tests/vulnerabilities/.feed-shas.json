@@ -1,4 +1,9 @@
 {
+  "wordpress-ajax-rating-custom-login/CVE-2024-49246.yaml": "c270b029a8c029b8bdca7590a6414d33136f8c496a57e23d8d71aa69a2ddf375",
+  "wordpress-email-verification-woocommerce/CVE-2024-49305.yaml": "13271b05512a10982c7e3a2a010cfa3bcd54a9657c31ccffa0c6e6693d9a5296",
+  "wordpress-wp-sessions-time/CVE-2024-49681.yaml": "a286796ac7867a64f7ce4fbd43dbd99148db9e4ef2029867a51151b64eb13bb4",
+  "wordpress-woo-quote-calculator/CVE-2024-50479.yaml": "ea122d0b1339d486852d66076b8866e034ab4d8f0305fac0024ae35119d40a8a",
+  "wordpress-rsvp-me/CVE-2024-50491.yaml": "e8192a16b085df0410a40949c427a5950b5e8e59bdfb9e784c85eed61d03a64a",
   "1024cms/1024cms-force-download-lfi.yaml": "4065529c6dce8cac77817c8bd8bade1f0fa792d3f9b0d4a2e245b6da1640b707",
   "11in1/CVE-2012-0996.yaml": "9b968f770d7df1cf162d10eb5ebb91cb6a155987175d614041461b7ea86f77c9",
   "12planet-chat/CVE-2004-0678.yaml": "4f62f6f94804f47f0c27e6ca986aa8ee8c8e493bbc45a075601590d85e54fe86",
