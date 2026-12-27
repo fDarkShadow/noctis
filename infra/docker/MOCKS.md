@@ -12169,6 +12169,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-backup-backup/CVE-2024-10932
 - wordpress-backuply/CVE-2024-0697
 - wordpress-barber-shop-theme/CVE-2025-60230
+- wordpress-barcode-scanner/CVE-2024-27998
 - wordpress-bbpress/CVE-2020-13487
 - wordpress-bbpress/CVE-2020-13693
 - wordpress-better-find-and-replace/CVE-2024-39636
@@ -12219,6 +12220,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-calculated-fields-form/CVE-2020-7228
 - wordpress-calculated-fields-form/CVE-2024-2020
 - wordpress-calendar/CVE-2018-18872
+- wordpress-calendarista/CVE-2024-27993
 - wordpress-capability-manager-enhanced/CVE-2021-25032
 - wordpress-capability-manager-enhanced/CVE-2022-3366
 - wordpress-cars4rent-theme/CVE-2025-49434
@@ -12397,6 +12399,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-facebook-for-woocommerce/CVE-2019-15841
 - wordpress-falang/CVE-2025-58619
 - wordpress-favicon-by-realfavicongenerator/CVE-2022-0471
+- wordpress-favicon-rotator/CVE-2024-28001
 - wordpress-fediverse-embeds/CVE-2024-52476
 - wordpress-file-upload/CVE-2026-17044
 - wordpress-file-uploader-for-woocommerce/CVE-2025-13329
@@ -12871,6 +12874,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-premmerce-wishlist/CVE-2026-97268
 - wordpress-premmerce-wishlist/CVE-2026-97273
 - wordpress-pressmart-theme/CVE-2024-13797
+- wordpress-preview-emails/CVE-2024-27999
 - wordpress-pricing-table-by-supsystic/CVE-2020-37243
 - wordpress-pricing-table-by-supsystic/CVE-2020-9392
 - wordpress-pricing-table-by-supsystic/CVE-2020-9393
@@ -13478,6 +13482,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-yikes-inc-easy-mailchimp-extender/CVE-2023-2518
 - wordpress-yikes-inc-easy-mailchimp-extender/CVE-2024-25095
 - wordpress-yith-woocommerce-ajax-search/CVE-2024-4455
+- wordpress-yith-woocommerce-product-add-ons/CVE-2024-27994
 - wordpress-yop-poll/CVE-2019-9914
 - wordpress-youtube-embed-plus/CVE-2017-1000224
 - wordpress-youzify/CVE-2024-2864

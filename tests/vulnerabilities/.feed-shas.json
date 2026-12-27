@@ -1,4 +1,9 @@
 {
+  "wordpress-barcode-scanner/CVE-2024-27998.yaml": "d7b52ec412a2e3b13fb86d38a8bee52595a0ae0050a90ba77915b959622911d6",
+  "wordpress-calendarista/CVE-2024-27993.yaml": "b58de75eeabdd34409143eaae2780475a6f3e9668f30eca6ca353b2fc7f5f09d",
+  "wordpress-favicon-rotator/CVE-2024-28001.yaml": "12ec8ce8c75715532540ce94b8ee5ccf9187ef9008c4f2e85b829d597448ff05",
+  "wordpress-preview-emails/CVE-2024-27999.yaml": "a7a95c09ad078a06a3102c65ae6c0ed1e94b336b380e27eb96147a60284bbd97",
+  "wordpress-yith-woocommerce-product-add-ons/CVE-2024-27994.yaml": "39f09d6abe313a1ae848c050deb277d70dde407f467d5ac187f225bac7874cbf",
   "celk-saude/CVE-2024-48761.yaml": "cced1a23844d527b38c18350669bcc34d120a43745711635da42c5a0b2502775",
   "kerio-control/CVE-2024-52875.yaml": "b0294c6ef0923f07769adf06b328aea8da9a3a5e73abecf502a81c6282a94b99",
   "phoniebox/CVE-2024-3798.yaml": "0f2e616e3da38881d87b3cb5bcdee78a203eeba3e105e6ad2aeff007d4f907f5",
