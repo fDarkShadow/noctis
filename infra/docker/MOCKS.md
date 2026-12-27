@@ -12848,6 +12848,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-kadence-woocommerce-email-designer/CVE-2023-47186
 - wordpress-kadence-woocommerce-email-designer/CVE-2026-28005
 - wordpress-kbx-pro/CVE-2025-60232
+- wordpress-kintpv-connect/CVE-2024-56233
 - wordpress-kognetiks-chatbot/CVE-2024-32700
 - wordpress-kute-boutique-theme/CVE-2026-62099
 - wordpress-kuteshop-theme/CVE-2026-62115
@@ -13246,6 +13247,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-royal-elementor-addons/CVE-2022-4711
 - wordpress-royal-elementor-addons/CVE-2022-47175
 - wordpress-royal-elementor-addons/CVE-2023-3709
+- wordpress-royal-elementor-addons/CVE-2024-32786
+- wordpress-royal-elementor-addons/CVE-2024-56226
 - wordpress-rt18-extensions/CVE-2025-32288
 - wordpress-s2member/CVE-2024-12562
 - wordpress-s2member/CVE-2024-31237
@@ -13541,6 +13544,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-widget-google-reviews/CVE-2022-45369
 - wordpress-widget-logic/CVE-2019-12826
 - wordpress-wise-chat/CVE-2019-6780
+- wordpress-wish-list-for-woocommerce/CVE-2024-56228
 - wordpress-wishlist-member/CVE-2026-12949
 - wordpress-wolmart-theme/CVE-2024-13793
 - wordpress-wonderm00ns-simple-facebook-open-graph-tags/CVE-2018-0579
@@ -16968,6 +16972,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-posts-date-ranges/CVE-2024-54387
 - wordpress-taggator/CVE-2024-54390
 - wordpress-visual-recent-posts/CVE-2024-54403
+
+## lot5137-wp-mock
+- wordpress-dyn-business-panel/CVE-2024-13056
+- wordpress-justrows-free/CVE-2024-13330
+- wordpress-legull/CVE-2024-13352
+- wordpress-solidres/CVE-2024-13329
+- wordpress-wp-triggers-lite/CVE-2024-13094
 
 ## lot514-mock
 - archon/CVE-2026-111322
@@ -23345,6 +23356,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - roxy-wi/CVE-2026-33432
 - roxy-wi/CVE-2026-45567
 
+## royal-formmeta-mock
+- wordpress-royal-elementor-addons/CVE-2024-0516
+
 ## royal-upload-mock
 - wordpress-royal-elementor-addons/CVE-2024-1567
 
@@ -26122,6 +26136,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## twonky-mock
 - twonky/CVE-2025-13315
+
+## tyche-ce21-readme-mock
+- wordpress-arconix-faq/CVE-2024-38783
+- wordpress-arconix-shortcodes/CVE-2024-38769
+- wordpress-ce21-suite/CVE-2024-10294
+- wordpress-order-delivery-date-wp-ecommerce/CVE-2024-0678
+- wordpress-product-delivery-date-for-woocommerce-lite/CVE-2024-9345
 
 ## tycon-tpdin-mock
 - tycon-tpdin-sc48-20/CVE-2026-149932
@@ -30774,8 +30795,6 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-lot5074-mock
 - wordpress-adwork-media-ez-content-locker/CVE-2024-56025
-- wordpress-arconix-faq/CVE-2024-38783
-- wordpress-arconix-shortcodes/CVE-2024-38769
 - wordpress-bu-section-editing/CVE-2024-56018
 - wordpress-buooy-sticky-header/CVE-2024-51699
 - wordpress-content-syndication-toolkit-reader/CVE-2024-51696
@@ -30794,10 +30813,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-naver-analytics/CVE-2024-51700
 - wordpress-newsletters-lite/CVE-2024-43279
 - wordpress-orbisius-child-theme-creator/CVE-2024-43276
-- wordpress-order-delivery-date-wp-ecommerce/CVE-2024-0678
 - wordpress-post-timeline/CVE-2024-13571
 - wordpress-preloader-sws/CVE-2024-56022
-- wordpress-product-delivery-date-for-woocommerce-lite/CVE-2024-9345
 - wordpress-simple-proxy/CVE-2024-56026
 - wordpress-tube-video-ads-lite/CVE-2024-13625
 - wordpress-upload-scanner/CVE-2024-56035
@@ -30823,8 +30840,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-ultimate-classified-listings/CVE-2024-6529
 - wordpress-wp-emember/CVE-2024-5715
 
-## wp-lot5146-mock
-- wordpress-ce21-suite/CVE-2024-10294
+## wp-lot5150-mock
+- wordpress-anps-theme-plugin/CVE-2024-13812
+- wordpress-booking-calendar-and-notification/CVE-2024-13746
+- wordpress-jobify/CVE-2024-13698
+- wordpress-ut-shortcodes/CVE-2024-13557
 
 ## wp-lot532-mock
 - wordpress-emojination-theme/CVE-2026-62014
