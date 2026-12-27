@@ -712,6 +712,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## anima-gallery-mock
 - anima-gallery/CVE-2015-4415
 
+## animated-al-list-mock
+- wordpress-animated-al-list/CVE-2024-5728
+
 ## anka-build-cloud-mock
 - anka-build-cloud/CVE-2024-41163
 - anka-build-cloud/CVE-2024-41922
@@ -2533,6 +2536,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## calibre-73249-mock
 - calibre/CVE-2026-73249
+
+## calibre-browse-xss-mock
+- calibre/CVE-2024-7008
 
 ## calibre-cdbcmd-mock
 - calibre/CVE-2024-6782
@@ -7247,6 +7253,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## golo-civi-altair-pms-mock
 - wordpress-altair-theme/CVE-2024-12922
 - wordpress-civi-theme/CVE-2024-13771
+- wordpress-civi-theme/CVE-2024-13772
 - wordpress-civi-theme/CVE-2024-13773
 - wordpress-golo-theme/CVE-2024-12876
 - wordpress-paid-member-subscriptions/CVE-2024-12919
@@ -17560,6 +17567,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-share-button/CVE-2024-9219
 - wordpress-sku-for-woocommerce/CVE-2024-9212
 
+## lot5312-wp-mock
+- wordpress-brave-popup-builder/CVE-2024-30453
+- wordpress-evergreen-content-poster/CVE-2024-32824
+- wordpress-radio-player/CVE-2024-33592
+- wordpress-spiffy-calendar/CVE-2024-30427
+- wordpress-users-customers-import-export-for-wp-woocommerce/CVE-2024-32835
+
 ## lot558-2026-mock
 - dagu/CVE-2026-126752
 - dialoqbase/CVE-2026-63189
@@ -18272,6 +18286,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## memcached-tcp-mock
 - general/memcached-tcp-exposed
 
+## memos-29028-mock
+- memos/CVE-2024-29028
+
 ## memos-29029-mock
 - memos/CVE-2024-29029
 
@@ -18737,6 +18754,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## moodle-1978-mock
 - moodle/CVE-2004-1978
+
+## moodle-h5p-template-mock
+- moodle/CVE-2024-43439
 
 ## moodle-mock
 - moodle/CVE-2009-4297
@@ -20734,6 +20754,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## nodesforum-mock
 - nodesforum/CVE-2010-1351
 
+## noindex-mc4wp-wp-2024-mock
+- wordpress-bulk-noindex-nofollow/CVE-2024-8803
+- wordpress-easy-pricing-tables/CVE-2024-8871
+- wordpress-mailchimp-for-wp/CVE-2024-8850
+- wordpress-optin-cat/CVE-2024-8870
+- wordpress-store-hours-for-woocommerce/CVE-2024-8872
+
 ## nominas-mock
 - nominas/CVE-2018-25194
 
@@ -22466,6 +22493,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## phpip-management-mock
 - phpip-management/CVE-2008-0538
+
+## phpipam-install-xss-mock
+- phpipam/CVE-2024-55093
 
 ## phpix-mock
 - phpix/CVE-2000-0919
@@ -24820,6 +24850,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## simple-invoices-4932-mock
 - simple-invoices/CVE-2012-4932
+
+## simple-job-board-ajax-mock
+- wordpress-simple-job-board/CVE-2024-0593
 
 ## simple-job-script-mock
 - simple-job-script/CVE-2019-25498
@@ -30523,6 +30556,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-udraw/CVE-2026-128857
 - wordpress-udraw/CVE-2026-128857-upload
 
+## wordpress-ultimate-auction-mock
+- wordpress-ultimate-auction/CVE-2024-6591
+
 ## wordpress-ultimate-auction-pro-mock
 - wordpress-ultimate-auction-pro/CVE-2025-4204
 
@@ -30828,6 +30864,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-arforms-biagiotti-mock
 - wordpress-arforms-form-builder/CVE-2024-13784
+- wordpress-arforms-form-builder/CVE-2024-13785
 - wordpress-biagiotti-membership/CVE-2024-12287
 
 ## wp-aspose-mock
@@ -30849,6 +30886,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-blog-designer-pack-31082-mock
 - wordpress-blog-designer-pack/CVE-2025-31082
+
+## wp-blossom-spa-mock
+- wordpress-blossom-spa-theme/CVE-2024-2107
 
 ## wp-bradesco-5916-mock
 - wordpress/CVE-2013-5916
@@ -31831,6 +31871,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-ninja-forms/CVE-2024-0685
 - wordpress-woo-manage-fraud-orders/CVE-2024-9937
 - wordpress-wp-photo-album-plus/CVE-2024-9951
+
+## wp-lot5308-mock
+- wordpress-buddyforms/CVE-2024-30198
+- wordpress-relevanssi/CVE-2024-3214
+- wordpress-user-rights-access-manager/CVE-2024-31122
 
 ## wp-lot5309-mock
 - wordpress-code-insert-manager/CVE-2024-32547
