@@ -1,4 +1,8 @@
 {
+  "wordpress-wp-accessibility-helper/CVE-2024-37926.yaml": "ed0f7d4ceb16118c73e116f87e61dfcf069e9a21c1c4e84a30637056ee83ccfb",
+  "wordpress-wp2speed/CVE-2024-37924.yaml": "4fb9ee885b9c06c76b7676e37380cdaabf9323e2802c2714acc046f2ebb48a9b",
+  "wordpress-chained-quiz/CVE-2024-37921.yaml": "83760ea41efbedd0261aed2d14d90b8b16c4868d011934859c11001b4462dfd6",
+  "wordpress-filebird-document-library/CVE-2024-37504.yaml": "c4219f8468379bf348d94c7f86f6a83be4b6ce7c8605ee20436c29c9b7d534c3",
   "juniper-junos/CVE-2024-21619.yaml": "58ba6b8cede8f6f928b91652c03aa80749a0dfbc550a5f549c512b216d873c2b",
   "levelone-wbr-6012/CVE-2024-33603.yaml": "e00ce09a6abe730575a97d2951abadba941043b3e60b8f88a19bc698c565b6ae",
   "levelone-wbr-6012/CVE-2024-33626.yaml": "d043c1d5ad50c4508b3300b8ff75934250707ba4b8661604262fb6251049f16c",
@@ -6431,7 +6435,7 @@
   "kiwi-syslog/kiwi-syslog-login-user-enumeration.yaml": "5bdc9166e84d46131ff542a5fd340cb299010ffcf092ba02d9a5e718cbfd7837",
   "wordpress-woocommerce-currency-switcher/CVE-2024-3734.yaml": "076cda5561eaf3f4e88fd4bf1d40d5599ce4160845d4e310938e1486425af96a",
   "wordpress-the-post-grid/CVE-2024-37481.yaml": "caffc3fc4dfe463ed3d25f9ba111ff3854014cc75d2b1f4ae7ff8ceed880ce81",
-  "wordpress-charitable/CVE-2024-37510.yaml": "5051cec9a7737d036b51461e5e2208c7d10258c03ab4fd7b0a1e9128caada279",
+  "wordpress-charitable/CVE-2024-37510.yaml": "5d862b0d6067981a6a34f60deb6876f2912ad47e3a2610ffcb596a350b33be41",
   "wordpress-cf-geoplugin/CVE-2024-7381.yaml": "b8214d475b95a2eb3533a5e84a8b4a76957df88b77b255082c0d05875ae7510d",
   "kiwifs/CVE-2026-149209.yaml": "184318244782ba86c6b002567b33dfed7958c1bb76e46a5249d1ec4a86404a31",
   "kiwix/CVE-2015-1032.yaml": "aa7e60850bd128b7450d2bcb19de232a93c433374c452a31d6a70c0a60b07867",
