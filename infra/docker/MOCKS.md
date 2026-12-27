@@ -8283,6 +8283,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - foreman/CVE-2016-6319
 - foreman/CVE-2016-6320
 - foreman/CVE-2016-8639
+- formtools/CVE-2024-22637
 - frontaccounting/frontaccounting-before-2-3rc3-xss
 - gallery/CVE-2005-2734
 - gallery/CVE-2006-0330
@@ -8503,6 +8504,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - hp-smh/CVE-2017-12544
 - hp-smh/CVE-2017-12545
 - hp-smh/hp-smh-6-2-multiple
+- hpe-edgeconnect-orchestrator/CVE-2024-22444
 - hpe-edgeconnect-orchestrator/CVE-2026-63455
 - hpe-edgeconnect-orchestrator/CVE-2026-63456
 - hpe-edgeconnect-sdwan/CVE-2025-37124
@@ -12709,6 +12711,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-consulting-elementor-widgets/CVE-2024-37089
 - wordpress-contact-form-7-simple-recaptcha/CVE-2022-2187
 - wordpress-contact-form-7/CVE-2020-35489
+- wordpress-contact-form-7/CVE-2024-2242
 - wordpress-contact-form-7/CVE-2026-114432
 - wordpress-contact-form-builder/CVE-2019-11557
 - wordpress-contact-form-cfdb7/CVE-2021-36885
@@ -27609,6 +27612,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## webcalendar-2247-mock
 - webcalendar/CVE-2006-2247
+
+## webcalendar-22635-mock
+- webcalendar/CVE-2024-22635
 
 ## webcalendar-viewentry-mock
 - webcalendar/view-entry-id-sqli
