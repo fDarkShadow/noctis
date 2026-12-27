@@ -12349,6 +12349,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-apppresser/CVE-2026-121852
 - wordpress-ar-for-woocommerce/CVE-2026-14352
 - wordpress-ar-for-wordpress/CVE-2026-14327
+- wordpress-arca-payment-gateway/CVE-2024-53759
 - wordpress-as-password-field/CVE-2025-14996
 - wordpress-asgaros-forum/CVE-2024-22284
 - wordpress-astra-sites/CVE-2021-42360
@@ -12959,6 +12960,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-motive-commerce-search/CVE-2026-42664
 - wordpress-multi-step-form/CVE-2018-14430
 - wordpress-multi-step-form/CVE-2018-14846
+- wordpress-multilevel-referral/CVE-2024-53742
 - wordpress-multiloca/CVE-2025-9054
 - wordpress-multisite-content-copier/CVE-2024-38673
 - wordpress-mw-wp-form/CVE-2026-4347
@@ -13098,6 +13100,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-photo-gallery/CVE-2023-1427
 - wordpress-picu/CVE-2026-104406
 - wordpress-pie-forms/CVE-2025-12528
+- wordpress-pie-register-premium/CVE-2024-53821
 - wordpress-pie-register-premium/CVE-2024-53822
 - wordpress-pie-register-premium/CVE-2026-84999
 - wordpress-pie-register-social-site/CVE-2024-11293
@@ -13408,6 +13411,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-ultimate-addons-for-gutenberg/CVE-2023-49833
 - wordpress-ultimate-faqs/CVE-2019-15643
 - wordpress-ultimate-form-builder-lite/CVE-2017-15919
+- wordpress-ultimate-gift-card/CVE-2024-53740
 - wordpress-ultimate-maps-by-supsystic/CVE-2020-37242
 - wordpress-ultimate-member/CVE-2015-8354
 - wordpress-ultimate-member/CVE-2018-0585
@@ -13650,6 +13654,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-file-manager/CVE-2024-1538
 - wordpress-wp-gdpr-compliance/CVE-2018-19207
 - wordpress-wp-gdpr-compliance/CVE-2022-0147
+- wordpress-wp-geonames/CVE-2024-53812
 - wordpress-wp-google-maps/CVE-2019-14792
 - wordpress-wp-google-maps/CVE-2019-9912
 - wordpress-wp-google-maps/CVE-2021-24383
@@ -18266,6 +18271,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## multicms-lng-lfi-mock
 - multicms/multicms-lng-local-file-inclusion
+
+## multilevel-referral-53742-mock
+- wordpress-multilevel-referral/CVE-2024-53742
 
 ## multilingual-ecommerce-lfi-mock
 - multilingual-ecommerce/multilingual-ecommerce-lang-lfi
