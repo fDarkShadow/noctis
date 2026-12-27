@@ -12373,6 +12373,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-cmp-coming-soon-maintenance/CVE-2022-0188
 - wordpress-cmp-coming-soon-maintenance/CVE-2023-2159
 - wordpress-cocart/CVE-2026-59536
+- wordpress-code-generator/CVE-2024-49646
 - wordpress-code-snippets/CVE-2020-8417
 - wordpress-code-snippets/CVE-2021-25008
 - wordpress-code-snippets/CVE-2022-25617
@@ -12540,6 +12541,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-favicon-by-realfavicongenerator/CVE-2022-0471
 - wordpress-favicon-rotator/CVE-2024-28001
 - wordpress-fediverse-embeds/CVE-2024-52476
+- wordpress-fifthsegment-whitelist/CVE-2024-49643
 - wordpress-file-upload/CVE-2026-17044
 - wordpress-file-uploader-for-woocommerce/CVE-2025-13329
 - wordpress-fileorganizer/CVE-2023-3664
@@ -13143,6 +13145,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-simple-301-redirects/CVE-2021-24355
 - wordpress-simple-301-redirects/CVE-2021-24356
 - wordpress-simple-business-directory-pro/CVE-2025-31918
+- wordpress-simple-custom-admin/CVE-2024-49647
 - wordpress-simple-fields/CVE-2013-7476
 - wordpress-simple-file-list/CVE-2020-36847
 - wordpress-simple-html-sitemap/CVE-2024-32574
@@ -13170,6 +13173,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-smart-slider-3/CVE-2022-45843
 - wordpress-smart-slider-3/CVE-2023-0660
 - wordpress-smart-slider-3/CVE-2024-3027
+- wordpress-smdp-affiliate-platform/CVE-2024-49645
 - wordpress-sms-alert/CVE-2024-13553
 - wordpress-sms-alert/CVE-2025-47682
 - wordpress-sms-alert/CVE-2026-59540
@@ -13253,6 +13257,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-ti-woocommerce-wishlist/CVE-2026-124647
 - wordpress-tinysalt-theme/CVE-2025-49454
 - wordpress-tipsy-theme/CVE-2025-69173
+- wordpress-todo-custom-field/CVE-2024-49642
 - wordpress-translatepress-multilingual/CVE-2021-24610
 - wordpress-translatepress-multilingual/CVE-2022-3141
 - wordpress-traveler-theme/CVE-2024-11912
@@ -28957,6 +28962,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-smart-grid-gallery-mock
 - wordpress-smart-grid-gallery/CVE-2026-135643
+
+## wordpress-smdp-affiliate-mock
+- wordpress-smdp-affiliate-platform/CVE-2024-49645
 
 ## wordpress-social-discussions-mock
 - wordpress/wordpress-social-discussions-path-disclosure

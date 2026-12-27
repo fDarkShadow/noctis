@@ -6265,6 +6265,7 @@ group "default" {
     "wordpress-site-chat-on-telegram-mock",
     "wordpress-sitevault-log-mock",
     "wordpress-smart-grid-gallery-mock",
+    "wordpress-smdp-affiliate-mock",
     "wordpress-social-discussions-mock",
     "wordpress-software-issue-manager-mock",
     "wordpress-spider-calendar-xss-mock",
@@ -63023,6 +63024,15 @@ target "wordpress-smart-grid-gallery-mock" {
   context    = "../docker/wordpress-smart-grid-gallery-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-smart-grid-gallery-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-smdp-affiliate-mock" {
+  name       = "wordpress-smdp-affiliate-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-smdp-affiliate-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-smdp-affiliate-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
