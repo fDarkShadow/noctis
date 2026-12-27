@@ -27738,6 +27738,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-annonces-mock
 - wordpress-annonces/wordpress-annonces-uploadphoto-lfi
 
+## wordpress-arforms-32702-mock
+- wordpress-arforms/CVE-2024-32702
+
 ## wordpress-asset-manager-52326-mock
 - wordpress/asset-manager-upload-version
 
@@ -28255,8 +28258,14 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-kuantokusta-mock
 - wordpress-feed-kuantokusta-for-woocommerce/CVE-2026-39441
 
+## wordpress-language-switcher-for-transposh-32695-mock
+- wordpress-language-switcher-for-transposh/CVE-2024-32695
+
 ## wordpress-leadsnap-mock
 - wordpress-leadsnap/CVE-2026-90888
+
+## wordpress-learnpress-import-export-32588-mock
+- wordpress-learnpress-import-export/CVE-2024-32588
 
 ## wordpress-learnpress-mock
 - wordpress-learnpress/CVE-2024-8529
@@ -28803,6 +28812,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-readabler/CVE-2026-74015
 - wordpress-simple-file-list/CVE-2026-16616
 
+## wordpress-real3d-flipbook-32694-mock
+- wordpress-real3d-flipbook/CVE-2024-32694
+
 ## wordpress-realteo-mock
 - wordpress-realteo/CVE-2025-2232
 
@@ -29225,6 +29237,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-wp-church-donation-mock
 - wordpress-wp-church-donation/CVE-2024-13690
+
+## wordpress-wp-helper-lite-32595-mock
+- wordpress-wp-helper-lite/CVE-2024-32595
 
 ## wordpress-wp-job-portal-mock
 - wordpress-wp-job-portal/CVE-2026-4306
