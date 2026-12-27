@@ -6840,6 +6840,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## gitlist-mock
 - gitlist/CVE-2014-4511
 
+## giveaway-boost-mock
+- wordpress-giveaway-boost/CVE-2024-49332
+
 ## glances-mock
 - glances/CVE-2026-32596
 
@@ -14584,6 +14587,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## jehc-bpm-mock
 - jehc-bpm/CVE-2025-45854
 
+## jemployee-mock
+- wordpress-job-board-manager/CVE-2024-49322
+
 ## jena-fuseki-mock
 - apache-jena/CVE-2026-86155
 
@@ -17682,6 +17688,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## my-little-forum-email-xss-mock
 - my-little-forum/my-little-forum-email-xss
+
+## my-reading-library-mock
+- wordpress-my-reading-library/CVE-2024-49318
 
 ## myauth3-gateway-mock
 - myauth3/myauth3-gateway-pass-sqli
@@ -22448,6 +22457,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## responsive-theme-mock
 - wordpress-responsive-theme/CVE-2024-2848
+
+## rest-api-fns-49328-mock
+- wordpress-rest-api-fns/CVE-2024-49328
 
 ## rest-api-log-mock
 - wordpress-rest-api-log/CVE-2026-66443
@@ -29557,6 +29569,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-mstore-api/CVE-2026-13447
 - wordpress-mstore-api/CVE-2026-27543
 
+## wp-lot4160-mock
+- wordpress-appsplate/CVE-2024-54292
+- wordpress-fat-services-booking/CVE-2024-54221
+- wordpress-instant-appointment/CVE-2024-54361
+- wordpress-wp-limit-failed-login-attempts/CVE-2024-54234
+- wordpress-wpbookit/CVE-2024-54280
+
 ## wp-lot464-mock
 - eduadmin-booking/CVE-2026-62101
 - wordpress-headless-sso/CVE-2026-62108
@@ -29748,6 +29767,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-reflex-gallery-mock
 - wordpress-reflex-gallery/wordpress-reflex-gallery-fileuploader-exposure
+
+## wp-registration-49604-mock
+- wordpress-simple-user-registration/CVE-2024-49604
 
 ## wp-related-posts-exit-popup-mock
 - wordpress/related-posts-exit-popup-id-sqli
