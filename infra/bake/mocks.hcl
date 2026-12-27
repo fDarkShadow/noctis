@@ -6032,6 +6032,7 @@ group "default" {
     "wordpress-amq-20073-mock",
     "wordpress-annonces-mock",
     "wordpress-arforms-32702-mock",
+    "wordpress-ars-affiliate-page-mock",
     "wordpress-asset-manager-52326-mock",
     "wordpress-assistant-nextgen-mock",
     "wordpress-author-enum-mock",
@@ -61027,6 +61028,15 @@ target "wordpress-arforms-32702-mock" {
   context    = "../docker/wordpress-arforms-32702-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-arforms-32702-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-ars-affiliate-page-mock" {
+  name       = "wordpress-ars-affiliate-page-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-ars-affiliate-page-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-ars-affiliate-page-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
