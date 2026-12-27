@@ -20767,6 +20767,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## opengist-mock
 - opengist/CVE-2026-155359
 
+## openhab-wcpt-bitly-hello-mock
+- openhab/CVE-2024-42470
+- wordpress-hello-agency-theme/CVE-2024-43341
+- wordpress-wc-product-table-lite/CVE-2024-43128
+- wordpress-wp-bitly/CVE-2024-43209
+
 ## openimis-mock
 - openimis/CVE-2026-82489
 

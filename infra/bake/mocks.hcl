@@ -3793,6 +3793,7 @@ group "default" {
     "openfire-11688-mock",
     "openforum-mock",
     "opengist-mock",
+    "openhab-wcpt-bitly-hello-mock",
     "openimis-mock",
     "openinferno-oiblogs-mock",
     "openmage-custom-options-mock",
@@ -40960,6 +40961,15 @@ target "opengist-mock" {
   context    = "../docker/opengist-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/opengist-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "openhab-wcpt-bitly-hello-mock" {
+  name       = "openhab-wcpt-bitly-hello-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/openhab-wcpt-bitly-hello-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/openhab-wcpt-bitly-hello-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
