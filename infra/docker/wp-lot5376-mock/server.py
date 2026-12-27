@@ -5,6 +5,7 @@ MOCK_PRODUCT: ipano | moob | pgm | robo | seopress.
 LOT5376_MODE: vuln | patched.
 MOCK_MODE: (empty) | subdir (WordPress under /wordpress) | other (catch-all site that is not the plugin)
            | noprobe (only the readme answers as the plugin) | stale (patched code behind a vulnerable readme)
+           | noreadme (readme blocked, nonce check switched off) | throttled (first tour request answers 429)
 """
 import json
 import os
@@ -53,11 +54,13 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(404, "Not found")
         path = url.path[len(PREFIX):]
         slug, readme, title, old, new = PLUGINS[PRODUCT]
-        if path == f"/wp-content/plugins/{slug}/{readme}":
+        if path == f"/wp-content/plugins/{slug}/{readme}" and MODE != "noreadme":
             ver = old if VULN or MODE == "stale" else new
             return self._send(200, f"=== {title} ===\nStable tag: {ver}\n\n== Changelog ==\n\n= {ver} =\n* Fix\n", "text/plain")
         if MODE == "noprobe":
             return self._send(404, "Not found")
+        if MODE == "noreadme" and PRODUCT == "pgm" and self.command == "POST":
+            return self._send(200, '<div class="gm-no-posts-found">No posts found</div>')
         return getattr(self, "_" + PRODUCT)(path, url.query, parse_qs(url.query))
 
     def _robo(self, path, query, q):
@@ -83,6 +86,8 @@ class Handler(BaseHTTPRequestHandler):
         first = query.split("&")[0]
         if path == "/" and first.startswith(prefix):
             tour = first[len(prefix):]
+            if MODE == "throttled" and "mode" not in q:
+                return self._send(429, "Too Many Requests")
             if tour == "1" or (tour == "2" and VULN and q.get("mode") == ["preview"]):
                 return self._send(200, f'<link id="ipanorama-preview-css-css" /><div class="ipanorama ipnrm-{tour}" data-item-id="{tour}"></div>')
             return self._send(301, "")
