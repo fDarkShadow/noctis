@@ -5851,6 +5851,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## erxes-insurance-mock
 - erxes/CVE-2026-134826
 
+## erxes-readfile-mock
+- erxes/CVE-2024-57186
+
 ## escortservice-sqli-mock
 - escortservice/show-profile-sqli
 
@@ -12941,6 +12944,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-easy-wp-smtp/CVE-2022-45833
 - wordpress-ecoblue-theme/CVE-2026-22338
 - wordpress-ect-homepage-products/CVE-2024-13225
+- wordpress-edubin-theme/CVE-2024-39637
 - wordpress-edukart-pro/CVE-2025-13559
 - wordpress-eewee-admincustom/CVE-2024-51780
 - wordpress-elasticpress/CVE-2026-116518
@@ -13466,6 +13470,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-order-status-for-woocommerce/CVE-2024-11814
 - wordpress-orpheus-theme/CVE-2025-69171
 - wordpress-oshine-modules/CVE-2024-44044
+- wordpress-oshine-modules/CVE-2024-44055
 - wordpress-otp-login/CVE-2026-8760
 - wordpress-page-parts/CVE-2024-11360
 - wordpress-page-scroll-to-id/CVE-2022-4449
