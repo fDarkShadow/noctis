@@ -9254,6 +9254,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-crawlomatic/CVE-2025-4389
 - wordpress-creative-mail/CVE-2026-3985
 - wordpress-curcy/CVE-2024-13320
+- wordpress-custom-field-finder/CVE-2024-33641
 - wordpress-customer-area/CVE-2025-60201
 - wordpress-debounce-email-validator/CVE-2024-11463
 - wordpress-deliciosa-theme/CVE-2025-69121
@@ -9274,6 +9275,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-drop-uploader-cf7/CVE-2025-53283
 - wordpress-dsk/CVE-2025-24761
 - wordpress-dzs-videogallery/CVE-2025-47552
+- wordpress-e2pdf/CVE-2024-37415
 - wordpress-easy-code-snippets/CVE-2024-11464
 - wordpress-easy-load-more/CVE-2024-8728
 - wordpress-easy-pixels/CVE-2024-5479
@@ -9480,6 +9482,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-peepso/CVE-2024-11447
 - wordpress-pennews/CVE-2025-64223
 - wordpress-piotnet-addons-for-elementor-pro/CVE-2024-33633
+- wordpress-piotnet-addons-for-elementor-pro/CVE-2024-33634
 - wordpress-piotnet-addons-for-elementor-pro/CVE-2024-33635
 - wordpress-piotnet-addons-for-elementor-pro/CVE-2026-28192
 - wordpress-piotnet-addons-for-elementor-pro/CVE-2026-4885
@@ -9536,6 +9539,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-scw-seat-reservation/CVE-2025-58951
 - wordpress-seafood-company-theme/CVE-2025-69122
 - wordpress-search-analytics/CVE-2024-9209
+- wordpress-search-and-replace/CVE-2024-38759
 - wordpress-seil-theme/CVE-2025-53242
 - wordpress-sell-downloads/CVE-2025-68850
 - wordpress-selling-commander/CVE-2025-60243
