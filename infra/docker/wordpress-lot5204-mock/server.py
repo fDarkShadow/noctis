@@ -14,12 +14,13 @@ PLUGIN = os.environ.get("LOT_PLUGIN", "")
 PLUGINS = {
     "cminds": {
         "cm-pop-up-banners": ("CM Pop-Up - Create engaging popups", "1.7.5", "1.7.6"),
-        "enhanced-tooltipglossary": ("CM Tooltip Glossary", "4.3.11", "4.3.12"),
+        "cm-email-blacklist": ("CM E-Mail Registration Blacklist", "1.5.3", "1.6.6"),
+        "enhanced-tooltipglossary": ("CM Tooltip Glossary", "4.3.11", "4.5.9"),
     },
     "forumwp": {"forumwp": ("ForumWP \u2013 Forum & Discussion Board", "2.1.2", "2.1.3")},
     "wpdm": {"wpdm-premium-packages": ("Premium Packages - Sell Digital Products Securely", "5.9.3", "5.9.5")},
     "sassy": {"sassy-social-share": ("Social Sharing Plugin - Sassy Social Share", "3.3.69", "3.3.70")},
-    "wpib": {"woo-pdf-invoice-builder": ("PDF Builder for WooCommerce. Create invoices,packing slips and more", "1.2.136", "1.2.137")},
+    "wpib": {"woo-pdf-invoice-builder": ("WooCommerce PDF Invoice Builder, Create invoices, packing slips and more", "1.2.136", "1.2.137")},
 }
 
 
@@ -42,8 +43,9 @@ class Handler(BaseHTTPRequestHandler):
                 if MODE == "other":
                     title = "Another Plugin"
                 version = new if MODE == "patched" else old
-                self._send(200, "=== %s ===\nStable tag: %s\n\n== Changelog ==\n\n= %s =\n* Release\n"
-                           % (title, version, version), "text/plain")
+                head = "Name: %s" if slug == "cm-email-blacklist" else "=== %s ==="
+                self._send(200, head % title + "\nStable tag: %s\n\n== Changelog ==\n\n= %s =\n* Release\n"
+                           % (version, version), "text/plain")
                 return
         if MODE == "other":
             self._send(200, "<html><body>You asked for %s</body></html>" % self.path)
