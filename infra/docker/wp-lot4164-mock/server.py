@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # Mock for the CVE 2024 WordPress tests of lot 4164 (ARMember, ARForms, BetterDocs, Geo Controller, REHub).
-# MOCK_MODE is "<state>-<product>": vuln | patched | inactive | vernum (readme only) | echo (reflects the request).
+# MOCK_MODE is "<state>-<product>": vuln | patched | inactive | vernum (readme only) | old (BetterDocs 3.0.0) | echo (reflects the request).
 import base64
 import os
 import re
@@ -47,7 +47,7 @@ class Handler(BaseHTTPRequestHandler):
         if PRODUCT in README and STATE != "echo":
             where, text, old, new = README[PRODUCT]
             if path == where:
-                return self._send(200, text % (new if STATE == "patched" else old), "text/plain")
+                return self._send(200, text % (new if STATE == "patched" else "3.0.0" if STATE == "old" else old), "text/plain")
         if PRODUCT == "armember" and STATE in ("vuln", "patched", "echo") and path == "/login/":
             return self._send(200, FORM)
         if path == "/":
