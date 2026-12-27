@@ -188,6 +188,7 @@ group "default" {
     "allsky-savefile-mock",
     "allwebmenus-mock",
     "alpha-asl26555-mock",
+    "alpine-dlt-mock",
     "alstrasoft-askme-mock",
     "alt-n-webadmin-login-wdm-mock",
     "alt-n-webadmin-mock",
@@ -3144,6 +3145,7 @@ group "default" {
     "mailcow-41959-mock",
     "mailenable-0389-mock",
     "mailenable-http-detect-mock",
+    "mailerlite-2797-mock",
     "mailgust-mock",
     "mailhawk-anytrack-elfsight-wp-mock",
     "mailreader-mock",
@@ -4564,6 +4566,7 @@ group "default" {
     "quick-polls-mock",
     "quickphp-45626-mock",
     "quickphp-traversal-mock",
+    "quicksand-polls-2024-wp-mock",
     "quickshare-ftp-traversal-mock",
     "quickshare-mock",
     "quicksilver-forums-detect-mock",
@@ -4861,6 +4864,7 @@ group "default" {
     "seo-beginner-auto-post-mock",
     "seo-link-rotator-xss-mock",
     "seo-panel-4331-mock",
+    "seo-simple-pack-2795-mock",
     "seopress-lifeline-wiw-mock",
     "seowonintech-lfi-mock",
     "seowonintech-mock",
@@ -6371,7 +6375,9 @@ group "default" {
     "wordpress-lot5271-mock",
     "wordpress-lot5318-mock",
     "wordpress-lot5339-mock",
+    "wordpress-lot5342-mock",
     "wordpress-lot5343-mock",
+    "wordpress-lot5361-mock",
     "wordpress-lot57-mock",
     "wordpress-lot609-mock",
     "wordpress-lot634-mock",
@@ -6838,6 +6844,7 @@ group "default" {
     "wp-lot5323-mock",
     "wp-lot5326-mock",
     "wp-lot5348-mock",
+    "wp-lot5356-mock",
     "wp-lot536-2026-mock",
     "wp-lot557-2026-mock",
     "wp-lot585-2026-mock",
@@ -8917,6 +8924,15 @@ target "alpha-asl26555-mock" {
   context    = "../docker/alpha-asl26555-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/alpha-asl26555-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "alpine-dlt-mock" {
+  name       = "alpine-dlt-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/alpine-dlt-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/alpine-dlt-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -35373,6 +35389,15 @@ target "mailenable-http-detect-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "mailerlite-2797-mock" {
+  name       = "mailerlite-2797-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mailerlite-2797-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mailerlite-2797-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "mailgust-mock" {
   name       = "mailgust-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -48071,6 +48096,15 @@ target "quickphp-traversal-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "quicksand-polls-2024-wp-mock" {
+  name       = "quicksand-polls-2024-wp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/quicksand-polls-2024-wp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/quicksand-polls-2024-wp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "quickshare-ftp-traversal-mock" {
   name       = "quickshare-ftp-traversal-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -50713,6 +50747,15 @@ target "seo-panel-4331-mock" {
   context    = "../docker/seo-panel-4331-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/seo-panel-4331-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "seo-simple-pack-2795-mock" {
+  name       = "seo-simple-pack-2795-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/seo-simple-pack-2795-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/seo-simple-pack-2795-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -64252,12 +64295,30 @@ target "wordpress-lot5339-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-lot5342-mock" {
+  name       = "wordpress-lot5342-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-lot5342-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-lot5342-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-lot5343-mock" {
   name       = "wordpress-lot5343-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
   context    = "../docker/wordpress-lot5343-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-lot5343-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-lot5361-mock" {
+  name       = "wordpress-lot5361-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-lot5361-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-lot5361-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -68452,6 +68513,15 @@ target "wp-lot5348-mock" {
   context    = "../docker/wp-lot5348-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-lot5348-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-lot5356-mock" {
+  name       = "wp-lot5356-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-lot5356-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-lot5356-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
