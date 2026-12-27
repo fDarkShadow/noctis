@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Lot 5172 mocks. PRODUCT: linkz | rispacs | fpd. LOT5172_MODE: vuln | patched.
-MOCK_MODE: other (not the product) | old (InstaRISPACS 3.0.0, no reflection) | readme / assets (FPD version only)."""
+MOCK_MODE: other (not the product) | old (InstaRISPACS 3.0.0, no reflection) | readme / assets (FPD version only) | noplugin (FPD:
+a reflecting product page without the plugin)."""
 import html
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -50,6 +51,9 @@ def fpd(path, qs):
         key = qs.get("cart_item_key", [""])[0]
         if not VULN:
             key = html.escape(key)
+        if MODE == "noplugin":
+            # reflects like the vulnerable page but loads nothing from the plugin
+            asset = ""
         return 200, ('<html><head>%s</head><body><input type="hidden" name="fpd_remove_cart_item" value="%s">'
                      '</body></html>' % (asset, key))
     return 404, "Not found"
