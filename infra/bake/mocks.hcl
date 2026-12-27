@@ -6551,6 +6551,7 @@ group "default" {
     "wp-lot502-mock",
     "wp-lot5026-mock",
     "wp-lot5031-xss-mock",
+    "wp-lot5041-mock",
     "wp-lot5043-mock",
     "wp-lot532-mock",
     "wp-lot536-2026-mock",
@@ -65566,6 +65567,15 @@ target "wp-lot5031-xss-mock" {
   context    = "../docker/wp-lot5031-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-lot5031-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-lot5041-mock" {
+  name       = "wp-lot5041-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-lot5041-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-lot5041-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
