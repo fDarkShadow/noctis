@@ -16844,6 +16844,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - adiscon-loganalyzer/adiscon-loganalyzer-filter-xss
 
 ## logicaldoc-mock
+- logicaldoc/CVE-2024-12020
 - logicaldoc/CVE-2024-12245
 - logicaldoc/CVE-2024-54445
 - logicaldoc/CVE-2025-45869
@@ -17250,6 +17251,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-quran-text-multilanguage/CVE-2024-11973
 - wordpress-reactflow-session-replay-heatmap/CVE-2024-11975
 - wordpress-traveltour-theme/CVE-2024-11846
+
+## lot5224-wp-mock
+- wordpress-beaver-powerpack/CVE-2024-12239
+- wordpress-cardgate/CVE-2024-12257
+- wordpress-simple-video-management-system/CVE-2024-12256
+- wordpress-ultimate-endpoints-rest-api/CVE-2024-12260
+- wordpress-wp-service-payment-form-authorizenet/CVE-2024-12258
 
 ## lot558-2026-mock
 - dagu/CVE-2026-126752
@@ -26569,6 +26577,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## uicore-elements-mock
 - uicore-elements/CVE-2025-6253
 
+## ukrposhta-lexicata-liferay-mock
+- liferay/CVE-2024-11993
+- wordpress-lexicata/CVE-2024-12069
+- wordpress-woo-ukrposhta/CVE-2024-12049
+- wordpress-wp-media-optimizer-webp/CVE-2024-12060
+
 ## ulicms-admin-mock
 - ulicms/CVE-2023-53914
 
@@ -32128,6 +32142,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - gestsup/CVE-2026-100389
 - wordpress-woocommerce-request-a-quote/CVE-2026-18143
 - x-springboot/CVE-2026-97064
+
+## xss-lot5215-mock
+- wordpress-financial-stocks-crypto-market-data/CVE-2024-11690
+- wordpress-kvcore-idx/CVE-2024-11723
+- wordpress-my-auctions-allegro/CVE-2024-11707
+- wordpress-nextcart-woocommerce-migration/CVE-2024-11687
 
 ## xss-readme-lot5114-mock
 - wordpress-fence-url/CVE-2024-53733
