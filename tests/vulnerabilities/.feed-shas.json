@@ -12,7 +12,7 @@
   "wordpress-calendarista/CVE-2024-27993.yaml": "b58de75eeabdd34409143eaae2780475a6f3e9668f30eca6ca353b2fc7f5f09d",
   "wordpress-cf7-antispam/CVE-2024-27961.yaml": "c332500ad86ead0a8096f3d17969a62d7b2ac6ae46e9338d55b7e4f4020890f8",
   "wordpress-contest-gallery/CVE-2024-30428.yaml": "ca60054ed278367676eec87dc264b2073c6d93f103fd11f4399ba8ab7a75bc3b",
-  "wordpress-easy-social-share-buttons/CVE-2024-30196.yaml": "4c1b1b050d383afa16a6600de15fdebe52b0666dcbde42685b12d448300adef9",
+  "wordpress-easy-social-share-buttons/CVE-2024-30196.yaml": "18a119ee8c57a034f06abc56f4f86591009b9f7d294befc1aaa96695a2cfaa75",
   "wordpress-email-subscription-popup/CVE-2024-27960.yaml": "a54576365b00b73886369cc23214f1961dce10650e67a2591128609c305e8476",
   "wordpress-eventprime/CVE-2024-12024.yaml": "2d87ca8cf02587cbb5c6780c49e4d9be8502de88436f2e3d83492e7a7cfe2bbb",
   "wordpress-favicon-rotator/CVE-2024-28001.yaml": "12ec8ce8c75715532540ce94b8ee5ccf9187ef9008c4f2e85b829d597448ff05",

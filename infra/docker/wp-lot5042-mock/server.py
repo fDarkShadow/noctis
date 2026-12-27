@@ -8,7 +8,8 @@ from mocklib import serve
 VULN = os.environ.get("WP_LOT5042_MODE", "patched") == "vuln"
 PRODUCT = os.environ.get("MOCK_PRODUCT", "")
 # "other": another plugin's readme under the slug; "trunk": lagging stable tag, newer changelog entry;
-# "libs": only bundled libraries and the WordPress version on the home page (premium plugin)
+# premium plugin: "libs" only libraries on the home page; "wpver" WordPress version hidden, carried by an essb
+# asset; "readme" public readme; "stale" readme with an old stable tag; "post" assets on a linked page only
 SOURCE = os.environ.get("MOCK_SOURCE", "")
 
 PLUGINS = {
@@ -52,17 +53,24 @@ class Handler(BaseHTTPRequestHandler):
         self._send(200, f"=== {title} ===\nStable tag: {stable}\n{log}", "text/plain")
 
     def _essb(self, path):
-        if path != "/":
-            return self._send(404, "Not found")
         base = "/wp-content/plugins/easy-social-share-buttons3"
         version = "9.4" if VULN else "9.5"
-        links = [f"{base}/assets/js/essb-libs/swiper.min.js?ver=4.5.1", f"{base}/assets/css/essb-animate.css?ver=6.4.3"]
-        if SOURCE != "libs":
+        if path == f"{base}/readme.txt" and SOURCE in ("readme", "stale"):
+            stable = "9.0" if SOURCE == "stale" else version
+            body = f"=== Easy Social Share Buttons for WordPress ===\nStable tag: {stable}\n\n= {version} =\n* Release\n"
+            return self._send(200, body, "text/plain")
+        if path == "/" and SOURCE == "post":
+            return self._send(200, '<html><body><a href="/hello-world/">Hello</a></body></html>')
+        if path != ("/hello-world/" if SOURCE == "post" else "/"):
+            return self._send(404, "Not found")
+        links = [f"{base}/assets/js/essb-libs/swiper.min.js?ver=4.5.1"]
+        if SOURCE == "wpver":
+            links += [f"{base}/assets/css/essb-animate.css?ver=6.7.1"]
+        elif SOURCE not in ("libs", "readme", "stale"):
             links += [f"{base}/assets/css/easy-social-share-buttons.css?ver={version}",
                       f"{base}/lib/modules/share/essb-core.js?ver={version}"]
         tags = "".join(f'<script src="{u}"></script>\n' for u in links)
-        meta = '<meta name="generator" content="WordPress 6.4.3" />'
-        self._send(200, f"<html><head>{meta}{tags}</head><body>Blog</body></html>")
+        self._send(200, f"<html><head>{tags}</head><body>Blog</body></html>")
 
 
 if __name__ == "__main__":
