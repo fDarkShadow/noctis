@@ -6,7 +6,6 @@ in /wordpress, "inactive" leaves the plugin's AJAX actions unregistered, "noread
 """
 import json
 import os
-import time
 import urllib.request
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from urllib.parse import parse_qs
@@ -60,10 +59,6 @@ class Handler(BaseHTTPRequestHandler):
         action = form.get("action", "")
         if MODE in ("inactive", "other"):
             return self._send(400, "0")
-        if PRODUCT == "evergreen" and action == "is_share_status_save":
-            if not VULN:
-                return self._json(403, {"success": False, "data": {"message": "Invalid security token."}})
-            return self._json(200, {"success": True, "data": {"timestamp": int(time.time()), "ecp_post_id": form.get("id", "")}})
         if PRODUCT == "radio" and action == "radio_player_get_stream_data":
             if not VULN:
                 return self._json(200, {"success": False, "data": "Invalid nonce"})
