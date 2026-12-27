@@ -6861,6 +6861,7 @@ group "default" {
     "yii2-mock",
     "yii2-starter-kit-mock",
     "yishaadmin-mock",
+    "yith-addons-lot5085-mock",
     "yoco-logs-mock",
     "yonyou-ksoa-mock",
     "yonyou-nc-mock",
@@ -68378,6 +68379,15 @@ target "yishaadmin-mock" {
   context    = "../docker/yishaadmin-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/yishaadmin-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "yith-addons-lot5085-mock" {
+  name       = "yith-addons-lot5085-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/yith-addons-lot5085-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/yith-addons-lot5085-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
