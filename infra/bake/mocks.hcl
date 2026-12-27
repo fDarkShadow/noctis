@@ -1539,6 +1539,7 @@ group "default" {
     "elitecms-mock",
     "elog-mock",
     "elprolog-sensorview-xss-mock",
+    "email-keep-badgearoo-mock",
     "emby-traversal-mock",
     "emby-win-traversal-mock",
     "emc-cta-mock",
@@ -20869,6 +20870,15 @@ target "elprolog-sensorview-xss-mock" {
   context    = "../docker/elprolog-sensorview-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/elprolog-sensorview-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "email-keep-badgearoo-mock" {
+  name       = "email-keep-badgearoo-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/email-keep-badgearoo-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/email-keep-badgearoo-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
