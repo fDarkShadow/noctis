@@ -2,7 +2,7 @@
 # Mock of the WordPress plugins and theme of CVE-2024-54240 (ep), -54249 (ao), -54257 (ty, tydskrif theme),
 # -54264 (us) and -54265 (bs). MOCK_PRODUCT picks one. MOCK_MODE: vuln, patched, other (another product's
 # version file), and for the theme escaped (affected release, search words escaped), noreadme (search flaw
-# present, style.css blocked), for Barcode Scanner numeric (1.5.2, numeric Stable tag), echo (page printing the query raw, theme absent).
+# present, style.css blocked), for Shortcodes Creator oldtitle (1.9.7 under its earlier name), for Barcode Scanner numeric (1.5.2, numeric Stable tag), echo (page printing the query raw, theme absent).
 import html
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -76,6 +76,8 @@ class Handler(BaseHTTPRequestHandler):
         path = path[len(PREFIX):]
         if PRODUCT == "bs" and MODE == "numeric" and path == VERSION_FILE:
             return self._send(200, OLD_README, "text/plain")
+        if PRODUCT == "us" and MODE == "oldtitle" and path == VERSION_FILE:
+            return self._send(200, "=== Shortcodes Creator Ultimate ===\nStable tag: 4.3\n\n== Changelog ==\n\n= 1.9.7 =\n* Change\n", "text/plain")
         if path == VERSION_FILE and MODE not in ("noreadme", "echo"):
             body = {"other": OTHER_FILE, "patched": FIXED_FILE}.get(MODE, VULN_FILE)
             return self._send(200, body, "text/plain")
