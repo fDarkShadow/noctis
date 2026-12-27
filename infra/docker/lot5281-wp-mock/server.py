@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Mock for five WordPress plugin feeds. PRODUCT picks the plugin, LAB_MODE is vuln or patched.
 Variants: OTHER=1 (the slug serves another plugin's readme), NO_PROBE=1 (the reflection is unavailable:
-Booking Calendar asks for a nonce, amCharts preview is not served)."""
+Booking Calendar asks for a nonce, amCharts preview is not served), OLD=1 (early release readme: Simple
+Calendar under its former name, MM-Breaking News without its shortcode)."""
 import os
 import re
 from html import escape
@@ -27,9 +28,14 @@ PLUGINS = {
 
 def readme():
     slug, head, old, new = PLUGINS[PRODUCT]
+    if os.environ.get("OLD") == "1":
+        if PRODUCT == "simplecal":
+            head, old = "=== Google Calendar Events ===\n", "2.4.0"
+        if PRODUCT == "mmbn":
+            old = "0.5.3"
     if OTHER:
         head = "=== Some Other Plugin ===\nContributors: someone\n"
-    extra = "\nShow lists with [mm-breaking-news].\n" if PRODUCT == "mmbn" and not OTHER else ""
+    extra = "\nShow lists with [mm-breaking-news].\n" if PRODUCT == "mmbn" and not OTHER and os.environ.get("OLD") != "1" else ""
     return "/wp-content/plugins/" + slug + "/readme.txt", head + "Stable tag: " + (old if VULN else new) + "\n" + extra
 
 
