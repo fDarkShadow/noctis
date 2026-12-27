@@ -17931,6 +17931,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mediahouse-statistics-server-mock
 - mediahouse-statistics-server/CVE-2000-0776
 
+## mediatagger-opsi-fasttube-xss-mock
+- wordpress-fast-tube/CVE-2024-13218
+- wordpress-mediatagger/CVE-2024-13112
+- wordpress-opsi-israel-domestic-shipments/CVE-2024-13100
+- wordpress-projects-portfolio/CVE-2024-13114
+
 ## mediatrix-1612-mock
 - mediatrix/CVE-2014-1612
 
@@ -29044,6 +29050,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-iwantonebutton/wordpress-iwantonebutton-post-id-xss
 
 ## wordpress-javo-foodbakery-mock
+- wordpress-foodbakery/CVE-2024-13010
 - wordpress-foodbakery/CVE-2024-13011
 - wordpress-foodbakery/CVE-2025-0180
 - wordpress-foodbakery/CVE-2025-0181
