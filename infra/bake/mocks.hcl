@@ -1725,6 +1725,7 @@ group "default" {
     "firstclass-http-detect-mock",
     "fishcart-mock",
     "fitnesse-mock",
+    "fitnesse-xss-mock",
     "five-lfi-themes-2025-mock",
     "fiyo-cms-4032-mock",
     "fk-9186-mock",
@@ -2423,6 +2424,7 @@ group "default" {
     "ivanti-epmm-mock",
     "ivanti-ics-0282-mock",
     "ivanti-ics-104935-mock",
+    "ivanti-ics-13830-mock",
     "ivanti-ics-22024-mock",
     "ivanti-ics-mock",
     "ivanti-mock",
@@ -2994,6 +2996,7 @@ group "default" {
     "lot5158-wp-mock",
     "lot516-mock",
     "lot5172-mock",
+    "lot5176-wp-mock",
     "lot5197-mock",
     "lot558-2026-mock",
     "lot565-2026-mock",
@@ -5187,6 +5190,7 @@ group "default" {
     "sysaid-lshw-mock",
     "sysaid-mock",
     "syspass-mock",
+    "system-dashboard-mock",
     "szechenyi-39429-mock",
     "ta-cms-lang-lfi-mock",
     "tabbycat-mock",
@@ -5257,6 +5261,7 @@ group "default" {
     "tenda-getimage-mock",
     "tenda-w15e-config-mock",
     "tensei-mock",
+    "tenweb-contacts-version-5181-mock",
     "teplobot-wp-mock",
     "terramaster-13329-mock",
     "terramaster-15568-mock",
@@ -5332,6 +5337,7 @@ group "default" {
     "tinycontrol-lk3-mock",
     "tinycontrol-lk3-webui-mock",
     "tinyice-mock",
+    "tinymce-mock",
     "tinyproxy-mock",
     "tinyweb-mock",
     "tinywebgallery-admin-mock",
@@ -22480,6 +22486,15 @@ target "fitnesse-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "fitnesse-xss-mock" {
+  name       = "fitnesse-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/fitnesse-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/fitnesse-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "five-lfi-themes-2025-mock" {
   name       = "five-lfi-themes-2025-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -28727,6 +28742,15 @@ target "ivanti-ics-104935-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "ivanti-ics-13830-mock" {
+  name       = "ivanti-ics-13830-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ivanti-ics-13830-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ivanti-ics-13830-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "ivanti-ics-22024-mock" {
   name       = "ivanti-ics-22024-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -33827,6 +33851,15 @@ target "lot5172-mock" {
   context    = "../docker/lot5172-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/lot5172-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "lot5176-wp-mock" {
+  name       = "lot5176-wp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lot5176-wp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lot5176-wp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -53426,6 +53459,15 @@ target "syspass-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "system-dashboard-mock" {
+  name       = "system-dashboard-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/system-dashboard-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/system-dashboard-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "szechenyi-39429-mock" {
   name       = "szechenyi-39429-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -54048,6 +54090,15 @@ target "tensei-mock" {
   context    = "../docker/tensei-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/tensei-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "tenweb-contacts-version-5181-mock" {
+  name       = "tenweb-contacts-version-5181-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tenweb-contacts-version-5181-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tenweb-contacts-version-5181-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -54721,6 +54772,15 @@ target "tinyice-mock" {
   context    = "../docker/tinyice-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/tinyice-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "tinymce-mock" {
+  name       = "tinymce-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tinymce-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tinymce-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
