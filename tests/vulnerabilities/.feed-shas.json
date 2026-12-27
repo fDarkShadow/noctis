@@ -1,4 +1,8 @@
 {
+  "wordpress-anps-theme-plugin/CVE-2024-13812.yaml": "9350df468d3e75505ee0a944789f75ee1a855dbe8dd5131d4755d608abc23e6d",
+  "wordpress-booking-calendar-and-notification/CVE-2024-13746.yaml": "9064a06e2a65300e002dd195724df916d6631f500d2d89e990118c0a569f36a9",
+  "wordpress-jobify/CVE-2024-13698.yaml": "2949245040fe2a7cb52cde12dde5ce344eac7285bdf01a4dd3a023ffaf66223e",
+  "wordpress-ut-shortcodes/CVE-2024-13557.yaml": "c2be4a39288bb4d95f9ef463a0720d120cc458719868ae4353f1ca07ad7bcc88",
   "wordpress-woocommerce-pdf-vouchers/CVE-2024-56265.yaml": "93e478b9f230901f1bef61148144647934dd0c445232b59f043d5ac036098dfa",
   "wordpress-woo-social-login/CVE-2024-37502.yaml": "1de27cc8963e07dead1c824f392a5f63421443abef1cc476b515f80f3fdc9f37",
   "wordpress-mangboard/CVE-2024-56296.yaml": "ecf6b5d99f97bb5ec15e70c58a5d7a8d16b2fa7e29db6b75db7b6dcae3e610c3",
@@ -253,7 +257,7 @@
   "wordpress-ajax-rating-custom-login/CVE-2024-49246.yaml": "c270b029a8c029b8bdca7590a6414d33136f8c496a57e23d8d71aa69a2ddf375",
   "wordpress-echo-knowledge-base/CVE-2024-24842.yaml": "c8cc6415e6195cd0a8f0a8ef2d6df40f704b38d2c0c56111a673d1082ecb55f3",
   "wordpress-email-verification-woocommerce/CVE-2024-49305.yaml": "13271b05512a10982c7e3a2a010cfa3bcd54a9657c31ccffa0c6e6693d9a5296",
-  "wordpress-leadconnector/CVE-2024-34378.yaml": "9f787d18f6fd18ecd5e56a4422a41962336b073f96fa0c41cd475fc78a83b9b0",
+  "wordpress-leadconnector/CVE-2024-34378.yaml": "7df9bee0308366cd3915ca373e97caecfb3bc100201ad9ea9947e4aaff3c7271",
   "wordpress-moveto/CVE-2024-25911.yaml": "1eb64a22547bdaddd01ac8c943348c22f769e50bd58d6e00d94d9b71f1c34338",
   "wordpress-multivendorx/CVE-2024-24703.yaml": "7aed71ac667d17b0454533d99f0f85473feed700d13a08cc72433795509912fe",
   "wordpress-product-designer/CVE-2024-31277.yaml": "4847b178e422b6f270579137f67729486620ae83a23f383b88deeb914992d282",
