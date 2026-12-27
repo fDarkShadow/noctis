@@ -914,6 +914,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-flickr-gallery/CVE-2017-20207
 - wordpress-registrationmagic/CVE-2017-20208
 
+## apppresser-orderlimit-snap-mock
+- wordpress-apppresser/CVE-2024-32776
+- wordpress-cost-estimation/CVE-2024-32509
+- wordpress-order-limit/CVE-2024-32675
+- wordpress-social-snap/CVE-2024-32805
+- wordpress-user-registration/CVE-2024-3295
+
 ## apprain-mock
 - apprain/CVE-2011-5228
 - apprain/CVE-2012-1153
@@ -8282,6 +8289,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - glassfish/CVE-2016-3608
 - glassfish/CVE-2016-5477
 - glassfish/CVE-2016-5519
+- glpi/CVE-2024-45609
+- glpi/CVE-2024-45610
 - grafana/CVE-2018-1000816
 - grafana/CVE-2018-12099
 - grafana/CVE-2018-15727
@@ -8606,6 +8615,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - jira/CVE-2021-43947
 - jira/CVE-2022-36799
 - jira/CVE-2022-36801
+- jira/CVE-2024-21685
 - jira/CVE-2026-21590
 - jira/CVE-2026-21601
 - jira/jira-4-1-multiple
@@ -9004,6 +9014,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-better-author-bio/CVE-2024-49229
 - wordpress-blockons/CVE-2025-14360
 - wordpress-blockons/blockons-protected-post-disclosure
+- wordpress-blogpoet-theme/CVE-2024-43998
 - wordpress-booking-activities/CVE-2026-97248
 - wordpress-bookingpress-pro/CVE-2026-68566
 - wordpress-bookingpress-pro/CVE-2026-6960
@@ -9334,6 +9345,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-tax-rate-upload/CVE-2024-32546
 - wordpress-tax-service-hdm/CVE-2024-54261
 - wordpress-team-showcase/CVE-2024-44002
+- wordpress-templately/CVE-2024-47308
 - wordpress-tf-woo-product-grid/CVE-2025-59007
 - wordpress-thanh-toan-qr/CVE-2024-8914
 - wordpress-the-wound/CVE-2025-2558
@@ -9391,6 +9403,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-auctions/CVE-2024-51615
 - wordpress-wp-cardealer/CVE-2025-13764
 - wordpress-wp-compress/CVE-2024-47384
+- wordpress-wp-datepicker/CVE-2024-47321
 - wordpress-wp-email-debug/CVE-2025-5486
 - wordpress-wp-erp/CVE-2024-47640
 - wordpress-wp-fast-total-search/CVE-2024-39663
@@ -17549,6 +17562,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - mattermost/mattermost-detect
 
 ## maxaddons-wzone-xstore-xss-mock
+- wordpress-max-addons-pro-bricks/CVE-2024-32951
 - wordpress-max-addons-pro-bricks/CVE-2024-32952
 - wordpress-woozone/CVE-2024-33548
 - wordpress-wp-media-category-management/CVE-2024-32950
@@ -26154,6 +26168,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## twonky-mock
 - twonky/CVE-2025-13315
 
+## tyche-ce21-readme-mock
+- wordpress-arconix-faq/CVE-2024-38783
+- wordpress-arconix-shortcodes/CVE-2024-38769
+- wordpress-ce21-suite/CVE-2024-10294
+- wordpress-order-delivery-date-wp-ecommerce/CVE-2024-0678
+- wordpress-product-delivery-date-for-woocommerce-lite/CVE-2024-9345
+
 ## tycon-tpdin-mock
 - tycon-tpdin-sc48-20/CVE-2026-149932
 
@@ -27673,6 +27694,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-block-controller/CVE-2024-54208
 - wordpress-ni-woocommerce-order-export/CVE-2024-54231
 
+## wordpress-2024-lot5152-mock
+- wordpress-antihacker/CVE-2024-1860
+- wordpress-product-sort-and-display/CVE-2024-1807
+- wordpress-vk-all-in-one-expansion-unit/CVE-2024-2093
+- wordpress-wpvivid-backuprestore/CVE-2024-1982
+
 ## wordpress-2025-lot2113-mock
 - e-xact-hosted-payment/CVE-2025-14829
 - formgent/CVE-2025-10916
@@ -29060,6 +29087,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-midtrans-mock
 - wordpress-midtrans-woocommerce/CVE-2026-39758
+
+## wordpress-missing-authz-lot5156-mock
+- wordpress-bookingpress/CVE-2024-34799
+- wordpress-jw-player/CVE-2024-33931
+- wordpress-rometheme/CVE-2024-33919
+- wordpress-woocommerce-aweber/CVE-2024-33944
 
 ## wordpress-mobilechief-captcha-xss-mock
 - wordpress-mobilechief/wordpress-mobilechief-captcha-demo-xss
