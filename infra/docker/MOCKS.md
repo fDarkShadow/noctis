@@ -10297,6 +10297,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - hadoop/CVE-2018-8009
 - hexpm/CVE-2026-129514
 - hortusfox/CVE-2026-134034
+- i-educar/CVE-2024-45057
 - ibm-elm/CVE-2024-43184
 - ibm-elm/CVE-2025-36157
 - ibm-elm/CVE-2026-3660
@@ -10711,6 +10712,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - mistserver/CVE-2026-143980
 - modula/CVE-2026-107659
 - moneyprinterturbo/CVE-2025-7897
+- mozilo/CVE-2024-44872
 - n-central/CVE-2026-129275
 - n-central/CVE-2026-86218
 - netartmedia-php-scripts/netartmedia-scripts-login-sqli
@@ -10878,6 +10880,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - open-xchange/CVE-2021-26699
 - open-xchange/CVE-2021-37402
 - open-xchange/CVE-2021-37403
+- openc3-cosmos/CVE-2024-43795
 - opencast/CVE-2017-1000217
 - opencast/CVE-2017-1000221
 - opencast/CVE-2020-26234
@@ -14718,6 +14721,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## icehrm-login-key-xss-mock
 - icehrm/icehrm-login-key-xss
+
+## icehrm-next-xss-mock
+- icehrm/CVE-2024-46073
 
 ## icewarp-55507-mock
 - icewarp/webmail-pda-raw-phpinfo
