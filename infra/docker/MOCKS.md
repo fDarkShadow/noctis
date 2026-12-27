@@ -9840,6 +9840,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - cacti/CVE-2020-8813
 - camunda/CVE-2026-77226
 - capgo/CVE-2026-56322
+- car-demon/CVE-2024-13334
 - catdv/CVE-2026-156441
 - centreon/CVE-2026-129145
 - chartbrew/CVE-2026-40601
@@ -10251,6 +10252,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - flatpress/CVE-2024-33210
 - flatpress/CVE-2025-44108
 - free5gc/CVE-2026-42083
+- freemius-sdk/CVE-2024-13362
 - freshrss/CVE-2025-54875
 - fuint/CVE-2026-110128
 - geutebruck-gcam/CVE-2025-12463
@@ -10609,6 +10611,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - limesurvey/CVE-2024-42901
 - limesurvey/CVE-2024-42902
 - limesurvey/CVE-2024-42903
+- link-library/CVE-2024-13404
 - link-library/CVE-2024-24879
 - link-library/CVE-2024-29123
 - link-library/CVE-2024-35687
@@ -11957,6 +11960,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - qnap-qts/CVE-2026-24717
 - qnap-qts/CVE-2026-24719
 - qnap-qts/CVE-2026-41539
+- raptive-ads/CVE-2024-13363
 - rconfig/CVE-2019-16663
 - rconfig/CVE-2019-19207
 - rconfig/CVE-2019-19509
@@ -13471,6 +13475,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-salon-booking/CVE-2026-105070
 - wordpress-salon-booking/CVE-2026-66453
 - wordpress-same-but-different/CVE-2024-11363
+- wordpress-sandbox/CVE-2024-13366
 - wordpress-sassy-social-share/CVE-2021-39321
 - wordpress-sassy-social-share/CVE-2022-4451
 - wordpress-school-management/CVE-2024-9659
@@ -16731,6 +16736,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - linear-emerge/CVE-2024-9441
 
 ## link-library-xss-mock
+- link-library/CVE-2024-13404
 - link-library/CVE-2024-24879
 - link-library/CVE-2024-29123
 
@@ -25322,6 +25328,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## storeengine-mock
 - storeengine/CVE-2026-145179
 
+## storeloc-kudos-newsletter-mock
+- wordpress-gwebpro-store-locator/CVE-2024-11682
+- wordpress-kudos-donations/CVE-2024-11684
+- wordpress-kudos-donations/CVE-2024-11685
+- wordpress-manycontacts-bar/CVE-2024-11686
+- wordpress-newsletter-subscriptions/CVE-2024-11683
+
 ## strapi-2026-mock
 - strapi/CVE-2026-27886
 
@@ -28617,6 +28630,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-canto-mock
 - wordpress-canto/CVE-2024-4936
+
+## wordpress-car-demon-mock
+- car-demon/CVE-2024-13334
 
 ## wordpress-car-park-booking-mock
 - wordpress-car-park-booking/CVE-2017-20243

@@ -5112,6 +5112,7 @@ group "default" {
     "stop-user-enumeration-mock",
     "storecalc-traversal-mock",
     "storeengine-mock",
+    "storeloc-kudos-newsletter-mock",
     "strapi-2026-mock",
     "streamit-plugin-mock",
     "streamit-theme-mock",
@@ -6080,6 +6081,7 @@ group "default" {
     "wordpress-buddystream-sharebox-content-xss-mock",
     "wordpress-caf-rsssl-social-mock",
     "wordpress-canto-mock",
+    "wordpress-car-demon-mock",
     "wordpress-car-park-booking-mock",
     "wordpress-cargo-events-2026-mock",
     "wordpress-ce21-aihub-felan-mock",
@@ -52815,6 +52817,15 @@ target "storeengine-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "storeloc-kudos-newsletter-mock" {
+  name       = "storeloc-kudos-newsletter-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/storeloc-kudos-newsletter-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/storeloc-kudos-newsletter-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "strapi-2026-mock" {
   name       = "strapi-2026-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -61491,6 +61502,15 @@ target "wordpress-canto-mock" {
   context    = "../docker/wordpress-canto-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-canto-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-car-demon-mock" {
+  name       = "wordpress-car-demon-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-car-demon-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-car-demon-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
