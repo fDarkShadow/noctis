@@ -3,7 +3,7 @@
 
 GUTENIFY_MODE: vuln (readme 1.4.0, settings answered), patched (readme 1.9.7, 401),
 restoff (readme 1.4.0, REST API refused), other (another plugin's readme),
-catchall (every path answers the settings reply, readme included).
+catchall (readme 1.4.0, every other path answers the settings reply).
 """
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -39,7 +39,7 @@ class Handler(BaseHTTPRequestHandler):
         url = urlsplit(self.path)
         route = parse_qs(url.query).get("rest_route", [""])[0]
         if url.path == "/wp-content/plugins/gutenify/readme.txt":
-            return self._send(200, SETTINGS if MODE == "catchall" else README, "text/plain")
+            return self._send(200, README, "text/plain")
         if MODE == "catchall":
             return self._send(200, SETTINGS)
         if route == "/gutenify/v1/get_settings/" and MODE != "other":

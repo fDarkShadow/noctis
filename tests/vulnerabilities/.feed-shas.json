@@ -1,9 +1,9 @@
 {
   "wordpress-moreconvert-wishlist/CVE-2024-34813.yaml": "0422b57e8c0d4f6b10cfa2371a2399d1bac5ec5cbb72c0fcb7804d70e0f6077e",
-  "wordpress-moreconvert-wishlist/CVE-2024-34819.yaml": "8db349b1ba3b8e0aed6bcb3e35a1bcc6d1368e3bfc3b69a95cd9d171ac805a03",
-  "wordpress-contact-list/CVE-2024-34821.yaml": "8c88b4b96f05376a8bcb37fc84e9e8637671efc5e934c8f5123c2680ec0b421e",
-  "wordpress-wemail/CVE-2024-34822.yaml": "d7c31b6fd6f5e588d7183660726cc29be572907bdebf9dc09121b907b5167e9c",
-  "wordpress-gutenify/CVE-2024-35165.yaml": "8e643a92b129d5b9db1ae1db47275f2acfae19c82610d7f517590d40df57ec7b",
+  "wordpress-moreconvert-wishlist/CVE-2024-34819.yaml": "283596650cc6e4b30081e795afc1f66b3d37daca27c9023d0526e71638482914",
+  "wordpress-contact-list/CVE-2024-34821.yaml": "23f0aaa25f19d5065f0d11746f2a424741310534407b3ab2b5f0fe90d6425cff",
+  "wordpress-wemail/CVE-2024-34822.yaml": "193e6defe866e81b309c1d39209b32f17e929bd7212e0f4417464e3fa6d58100",
+  "wordpress-gutenify/CVE-2024-35165.yaml": "5af2fe1ed1388ae81cd78f1ce1394a84c6ac4d167fe5df9399aa40ff4e918b54",
   "juniper-junos/CVE-2024-21619.yaml": "58ba6b8cede8f6f928b91652c03aa80749a0dfbc550a5f549c512b216d873c2b",
   "levelone-wbr-6012/CVE-2024-33603.yaml": "e00ce09a6abe730575a97d2951abadba941043b3e60b8f88a19bc698c565b6ae",
   "levelone-wbr-6012/CVE-2024-33626.yaml": "d043c1d5ad50c4508b3300b8ff75934250707ba4b8661604262fb6251049f16c",
