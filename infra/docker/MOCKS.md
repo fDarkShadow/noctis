@@ -24904,6 +24904,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-grandtour-theme/CVE-2025-39485
 - wordpress-photography-theme/CVE-2025-47579
 
+## themehorse-pdfinvoices-mock
+- wordpress-clean-retina-theme/CVE-2024-50436
+- wordpress-mags-theme/CVE-2024-49701
+- wordpress-meta-news-theme/CVE-2024-50435
+- wordpress-newscard-theme/CVE-2024-50434
+- wordpress-pdf-rechnungsverwaltung/CVE-2024-49287
+
 ## themerex-lfi-lot616-mock
 - wordpress-choreo-theme/CVE-2025-69165
 - wordpress-eros-theme/CVE-2025-69167
@@ -26928,6 +26935,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-woostagram-connect/CVE-2024-49327
 - wordpress-woostagram-connect/CVE-2024-49327-upload
 - wordpress-wp-dropbox-dropins/CVE-2024-49607
+
+## wordpress-2024-lot4184-mock
+- wordpress-instant-chat/CVE-2024-44018
+- wordpress-mh-board/CVE-2024-44017
+- wordpress-podiant/CVE-2024-44016
+- wordpress-users-control/CVE-2024-44015
+- wordpress-vr-calendar/CVE-2024-44013
 
 ## wordpress-2025-lot2113-mock
 - e-xact-hosted-payment/CVE-2025-14829
