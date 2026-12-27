@@ -5850,6 +5850,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## essential-wp-real-estate-mock
 - wordpress-essential-wp-real-estate/CVE-2024-13318
 
+## estatik-dpd-wp-mock
+- wordpress-auto-amazon-links/CVE-2024-9349
+- wordpress-dpd-baltic/CVE-2024-9350
+- wordpress-estatik-mortgage-calculator/CVE-2024-9354
+- wordpress-popularis-extra/CVE-2024-9353
+- wordpress-yotpo/CVE-2024-9356
+
 ## esva-mock
 - esva/CVE-2012-10046
 

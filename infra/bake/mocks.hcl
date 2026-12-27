@@ -1596,6 +1596,7 @@ group "default" {
     "espocrm-mock",
     "essb-bear-contest-mock",
     "essential-wp-real-estate-mock",
+    "estatik-dpd-wp-mock",
     "esva-mock",
     "etcd-mock",
     "etemplates-lot4161-sqli-mock",
@@ -21459,6 +21460,15 @@ target "essential-wp-real-estate-mock" {
   context    = "../docker/essential-wp-real-estate-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/essential-wp-real-estate-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "estatik-dpd-wp-mock" {
+  name       = "estatik-dpd-wp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/estatik-dpd-wp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/estatik-dpd-wp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
