@@ -12568,6 +12568,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-cf7-antispam/CVE-2024-27961
 - wordpress-cf7-google-sheets-connector/CVE-2024-5654
 - wordpress-cfdb-form-notifier/CVE-2026-125310
+- wordpress-chalet-montagne-tools/CVE-2024-12586
 - wordpress-chartify/CVE-2024-47347
 - wordpress-chatbot-chatgpt/CVE-2026-32579
 - wordpress-chatterbug-forms/CVE-2026-130010
@@ -12614,6 +12615,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-contact-form-entries/CVE-2024-3715
 - wordpress-contact-form-extender-for-divi-builder/CVE-2026-40769
 - wordpress-contact-form-maker/CVE-2019-11591
+- wordpress-contact-form-master/CVE-2024-12587
 - wordpress-contact-manager/CVE-2025-1028
 - wordpress-contact-manager/CVE-2025-68853
 - wordpress-contest-gallery/CVE-2024-11103
@@ -13317,6 +13319,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-profile-builder/CVE-2024-0324
 - wordpress-profile-builder/CVE-2026-15826
 - wordpress-promo-theme/CVE-2026-22325
+- wordpress-propertyhive/CVE-2024-12585
 - wordpress-propertyhive/CVE-2024-29923
 - wordpress-propertyshift/CVE-2024-51762
 - wordpress-psw-login-registration/CVE-2025-4607
@@ -13759,6 +13762,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-armour/CVE-2024-29091
 - wordpress-wp-asset-clean-up/CVE-2021-24937
 - wordpress-wp-asset-clean-up/CVE-2021-24983
+- wordpress-wp-base-booking/CVE-2024-12469
 - wordpress-wp-booking-calendar/CVE-2024-1207
 - wordpress-wp-booking-system/CVE-2019-12239
 - wordpress-wp-bulk-delete/CVE-2024-47352
@@ -13876,6 +13880,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-slimstat/CVE-2023-4597
 - wordpress-wp-slimstat/CVE-2023-4598
 - wordpress-wp-smart-import/CVE-2022-40209
+- wordpress-wp-smart-import/CVE-2024-12701
 - wordpress-wp-smart-import/CVE-2025-47453
 - wordpress-wp-sms/CVE-2024-24881
 - wordpress-wp-smushit/CVE-2017-15079
