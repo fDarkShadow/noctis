@@ -11374,6 +11374,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - piwigo/CVE-2026-44642
 - planet-icg/CVE-2025-9971
 - planet-icg/CVE-2025-9972
+- podlove-publisher/CVE-2024-29915
 - prestashop/CVE-2018-19126
 - prestashop/CVE-2018-20717
 - prestashop/CVE-2020-11074
@@ -12528,6 +12529,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-funnel-builder/CVE-2025-26979
 - wordpress-funnel-builder/CVE-2026-42381
 - wordpress-fwdevp/CVE-2025-28955
+- wordpress-gallery-photo-gallery/CVE-2024-29919
 - wordpress-gamezone-theme/CVE-2026-62015
 - wordpress-gamic-theme/CVE-2026-62016
 - wordpress-gamipress/CVE-2026-59538
@@ -12964,6 +12966,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-profile-builder/CVE-2024-0324
 - wordpress-profile-builder/CVE-2026-15826
 - wordpress-promo-theme/CVE-2026-22325
+- wordpress-propertyhive/CVE-2024-29923
 - wordpress-psw-login-registration/CVE-2025-4607
 - wordpress-quick-event-manager/CVE-2023-23491
 - wordpress-quick-pagepost-redirect-plugin/CVE-2023-25063
@@ -13026,6 +13029,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-sassy-social-share/CVE-2022-4451
 - wordpress-school-management/CVE-2024-9659
 - wordpress-searchiq/CVE-2024-31259
+- wordpress-seo-backlink-monitor/CVE-2024-29907
 - wordpress-seo-by-rank-math/CVE-2019-14786
 - wordpress-seo-by-rank-math/CVE-2020-11514
 - wordpress-seo-by-rank-math/CVE-2020-11515
@@ -13136,6 +13140,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-suretriggers/CVE-2026-4935
 - wordpress-suretriggers/CVE-2026-49781
 - wordpress-survey-maker/CVE-2023-23490
+- wordpress-survey-maker/CVE-2024-29918
 - wordpress-svg-support/CVE-2021-24686
 - wordpress-svg-support/CVE-2022-1755
 - wordpress-svg-support/CVE-2022-4022
