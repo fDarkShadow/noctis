@@ -9475,6 +9475,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-media-downloader/CVE-2024-54322
 - wordpress-medinik-core/CVE-2025-69307
 - wordpress-member-access/CVE-2024-11290
+- wordpress-memberful/CVE-2024-11294
 - wordpress-membership-for-woocommerce/CVE-2025-54692
 - wordpress-meta-box-aio/CVE-2026-39761
 - wordpress-miniorange-firebase-otp/CVE-2024-9861
@@ -9521,6 +9522,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-orpheus-theme/CVE-2026-62008
 - wordpress-oxyextras/CVE-2024-29129
 - wordpress-page-restrict/CVE-2024-0682
+- wordpress-paid-member-subscriptions/CVE-2024-11291
+- wordpress-paid-member-subscriptions/CVE-2024-1389
 - wordpress-paid-member-subscriptions/CVE-2024-9222
 - wordpress-paid-member-subscriptions/CVE-2025-49870
 - wordpress-paid-member-subscriptions/CVE-2025-54017
@@ -9607,6 +9610,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-simple-al-slider/CVE-2024-5729
 - wordpress-simple-file-list/CVE-2025-54021
 - wordpress-simple-form/CVE-2026-118235
+- wordpress-simple-page-access-restriction/CVE-2024-11295
 - wordpress-simple-retail-menus/CVE-2025-69387
 - wordpress-simple-user-registration/CVE-2024-53810
 - wordpress-simple-user-registration/CVE-2025-4334
@@ -9736,6 +9740,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-parsidate/CVE-2024-11032
 - wordpress-wp-poll/CVE-2024-39655
 - wordpress-wp-polls/CVE-2024-13426
+- wordpress-wp-private-content-plus/CVE-2024-11292
 - wordpress-wp-project-manager/CVE-2024-10520
 - wordpress-wp-recaptcha-integration/CVE-2024-8739
 - wordpress-wp-rest-cache/CVE-2025-52716
