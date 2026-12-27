@@ -5687,6 +5687,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## everest-backup-10028-mock
 - wordpress-everest-backup/CVE-2024-10028
 
+## everest-forms-1812-mock
+- wordpress-everest-forms/CVE-2024-1812
+
 ## everest-forms-pro-5927-mock
 - wordpress-everest-forms-pro/CVE-2025-5927
 
@@ -12349,6 +12352,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-events-manager/CVE-2018-0576
 - wordpress-events-manager/CVE-2023-48326
 - wordpress-events-manager/CVE-2026-18050
+- wordpress-everest-forms/CVE-2024-1812
 - wordpress-ewww-image-optimizer/CVE-2023-40600
 - wordpress-exertio-framework/CVE-2024-13373
 - wordpress-exertio-theme/CVE-2025-54686
@@ -12397,6 +12401,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-forminator/CVE-2024-1794
 - wordpress-forminator/CVE-2024-29777
 - wordpress-forminator/CVE-2024-3053
+- wordpress-forminator/CVE-2024-7389
 - wordpress-forminator/CVE-2025-6463
 - wordpress-forminator/CVE-2025-6464
 - wordpress-forminator/CVE-2026-15748
@@ -13103,6 +13108,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-user-verification/CVE-2025-12374
 - wordpress-userfeedback-lite/CVE-2023-39308
 - wordpress-users-customers-import-export-for-wp-woocommerce/CVE-2020-12074
+- wordpress-userswp/CVE-2024-6477
 - wordpress-vavo-core/CVE-2026-28570
 - wordpress-vcita/CVE-2026-95513
 - wordpress-verdure-core/CVE-2026-66671
@@ -13167,6 +13173,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-woocommerce-pdf-invoices-packing-slips/CVE-2022-2092
 - wordpress-woocommerce-pdf-invoices-packing-slips/CVE-2022-2537
 - wordpress-woocommerce-pdf-invoices-packing-slips/CVE-2022-47148
+- wordpress-woocommerce-pdf-invoices-packing-slips/CVE-2024-3047
 - wordpress-woocommerce-photo-reviews/CVE-2024-8277
 - wordpress-woocommerce-point-of-sale/CVE-2024-11281
 - wordpress-woocommerce-pos/CVE-2026-52711
@@ -15285,6 +15292,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## jotty-mock
 - jotty/CVE-2026-42564
+
+## journyx-mock
+- journyx/CVE-2024-6893
 
 ## jpgraph-mock
 - jpgraph/CVE-2009-4422
