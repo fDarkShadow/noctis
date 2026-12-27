@@ -17472,21 +17472,19 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-inline-related-posts/CVE-2024-5626
 - wordpress-media-library-assistant/CVE-2024-5544
 
-<<<<<<< HEAD
-## lot5293-wp-mock
-- wordpress-currency-switcher-woocommerce/CVE-2024-9217
-- wordpress-magazine-blocks/CVE-2024-9218
-- wordpress-persian-woocommerce-sms/CVE-2024-9213
-- wordpress-share-button/CVE-2024-9219
-- wordpress-sku-for-woocommerce/CVE-2024-9212
-=======
 ## lot5282-wp-mock
 - wordpress-koko-analytics/CVE-2024-8662
 - wordpress-woocommerce-multilingual/CVE-2024-8629
 - wordpress-wp-simple-booking-calendar/CVE-2024-8663
 - wordpress-wp-test-email/CVE-2024-8664
 - wordpress-wpfactory-helper/CVE-2024-8656
->>>>>>> origin/main
+
+## lot5293-wp-mock
+- wordpress-currency-switcher-woocommerce/CVE-2024-9217
+- wordpress-magazine-blocks/CVE-2024-9218
+- wordpress-persian-woocommerce-sms/CVE-2024-9213
+- wordpress-share-button/CVE-2024-9219
+- wordpress-sku-for-woocommerce/CVE-2024-9212
 
 ## lot558-2026-mock
 - dagu/CVE-2026-126752
