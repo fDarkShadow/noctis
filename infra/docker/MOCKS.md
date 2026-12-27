@@ -9075,6 +9075,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-contact-form-to-any-api/CVE-2024-7617
 - wordpress-cookiehint-wp/CVE-2025-68870
 - wordpress-cookies-enabler/CVE-2024-54380
+- wordpress-copymatic/CVE-2024-35716
 - wordpress-copypress-theme/CVE-2025-69118
 - wordpress-copyscape-premium/CVE-2024-47644
 - wordpress-corbesier-theme/CVE-2025-69119
@@ -9179,6 +9180,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-hostmev2-theme/CVE-2025-68907
 - wordpress-hot-coffee-theme/CVE-2025-69108
 - wordpress-icdsoft-reseller-store/CVE-2024-54320
+- wordpress-if-so/CVE-2024-34820
 - wordpress-images-optimizer/CVE-2025-25163
 - wordpress-immotoolbox-connect/CVE-2024-54335
 - wordpress-in5-embed/CVE-2025-47642
@@ -9210,6 +9212,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-macro-admin-email-data-optin-calculator/CVE-2025-26730
 - wordpress-marcell/CVE-2026-62001
 - wordpress-massive-dynamic-theme/CVE-2025-26916
+- wordpress-master-addons/CVE-2024-35660
 - wordpress-master-addons/CVE-2024-5542
 - wordpress-masteriyo/CVE-2025-53209
 - wordpress-material-dashboard/CVE-2025-31097
@@ -9383,6 +9386,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-traveler-theme/CVE-2025-26898
 - wordpress-traveler-theme/CVE-2025-52714
 - wordpress-traveler-theme/CVE-2025-64373
+- wordpress-tutor-lms/CVE-2024-3553
 - wordpress-udesign-theme/CVE-2024-4077
 - wordpress-ultimate-addons-contact-form-7/CVE-2026-100386
 - wordpress-ultimate-addons-contact-form-7/CVE-2026-82901
@@ -17056,12 +17060,23 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - discuz/CVE-2024-30884
 - wordpress-mitm-bug-tracker/CVE-2024-49224
 
+## lot5158-wp-mock
+- wordpress-cf-geoplugin/CVE-2024-7381
+- wordpress-charitable/CVE-2024-37510
+- wordpress-the-post-grid/CVE-2024-37481
+- wordpress-woocommerce-currency-switcher/CVE-2024-3734
+
 ## lot516-mock
 - 99ai/CVE-2026-111706
 - apache-kylin/CVE-2026-68573
 - tektronix-mdo3/CVE-2026-111855
 - wordpress-learnpress/CVE-2026-104736
 - wordpress-user-registration/CVE-2026-92798
+
+## lot5172-mock
+- instarispacs/CVE-2024-2259
+- wordpress-fancy-product-designer/CVE-2024-0905
+- wordpress-linkz-ai/CVE-2024-9586
 
 ## lot558-2026-mock
 - dagu/CVE-2026-126752
