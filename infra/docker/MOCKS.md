@@ -8765,6 +8765,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - tomee/CVE-2026-111264
 - urbango-membership/CVE-2025-3278
 - userpro/CVE-2024-12822
+- userpro/CVE-2024-56214
 - userpro/CVE-2025-22311
 - vodafone-h500s/CVE-2022-4985
 - wordpress-aardvark-plugin/CVE-2025-69297
@@ -8868,6 +8869,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-eventin-pro/CVE-2025-52731
 - wordpress-eventon/CVE-2025-32614
 - wordpress-eventon/CVE-2026-9711
+- wordpress-eventprime/CVE-2024-24832
+- wordpress-eventprime/CVE-2024-31275
 - wordpress-events-made-easy/CVE-2026-152858
 - wordpress-exact-links/CVE-2025-28961
 - wordpress-exact-links/CVE-2025-28965
@@ -22865,6 +22868,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## scm-files-mock
 - general/scm-files-accessible-http
+
+## scottcart-mock
+- scottcart/CVE-2024-50492
 
 ## screen-sft-dab-mock
 - screen-sft-dab/CVE-2023-53968
