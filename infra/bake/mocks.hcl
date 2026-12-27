@@ -6367,6 +6367,7 @@ group "default" {
     "wordpress-videowall-xss-mock",
     "wordpress-vidshop-filemanager-mock",
     "wordpress-vidshop-products-mock",
+    "wordpress-vr-frases-quintet-mock",
     "wordpress-watchtowerhq-mock",
     "wordpress-wc-sudan-payment-gateway-mock",
     "wordpress-wcfm-marketplace-44009-mock",
@@ -63992,6 +63993,15 @@ target "wordpress-vidshop-products-mock" {
   context    = "../docker/wordpress-vidshop-products-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-vidshop-products-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-vr-frases-quintet-mock" {
+  name       = "wordpress-vr-frases-quintet-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-vr-frases-quintet-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-vr-frases-quintet-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
