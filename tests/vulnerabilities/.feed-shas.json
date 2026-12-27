@@ -4093,7 +4093,7 @@
   "wordpress-secure-copy-content-protection/CVE-2024-47306.yaml": "96f891e11278ae099f59efa06467bf12f938e191067c60ac2fc3f420bf8de02d",
   "wordpress-share-this-image/CVE-2024-47326.yaml": "b8e10742c640ae2ebea9e63d051edd9cdf91c979c49bce2f3b038f15d75a4dcf",
   "wordpress-wp-timeline/CVE-2024-47322.yaml": "e26440f3bfeb6a2d140a773cd08e8be64c31844233c10c083c00fd6ba0067f63",
-  "wordpress-ws-form/CVE-2024-47320.yaml": "92226df02eca6c9e5b02f09909ce983614e72fe2c3ca1518fb1443da35aec85a",
+  "wordpress-ws-form/CVE-2024-47320.yaml": "5f824a4c207cb31330c3c5e530283f5bcd7d75714ba5f3262017896012954d55",
   "hp-data-protector/CVE-2016-2004.yaml": "49f3e59cf3226798283c8d4e8c920d9e93b742dbcaf25d7c9e1ad8fe14268a77",
   "hp-data-protector/hp-data-protector-exec-bar-rce.yaml": "d185905289471256125db51f11b8f95d1d43c86bd0b88cbe9da99c409821caf4",
   "hp-ilo/hp-ilo-http-detect.yaml": "b6adc0f2a485d52dbe79cc47b58074dc0b1b4d736b0a23ca04a010d9de4e1556",

@@ -2,7 +2,9 @@
 """Version mock for five WordPress plugin XSS tests.
 
 PRODUCT: the plugin served. MODE: vuln (last affected release), patched (first fixed one),
-other (a readme of another plugin), libs (wp-timelines only: bundled library assets).
+other (a readme of another plugin), libs (wp-timelines only: bundled library assets),
+asset (wp-timelines only, no readme: the plugin's own stylesheet carries the version),
+oldtitle (ws-form only: the title older releases used).
 """
 import os
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -35,13 +37,17 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         name, readme, vuln, fixed = PRODUCTS[PRODUCT]
         version = fixed if MODE == "patched" else vuln
-        if MODE == "libs":
+        if MODE in ("libs", "asset"):
             if self.path == "/":
                 asset = "/wp-content/plugins/wp-timelines/js/swiper/swiper.min.js?ver=3.4.2"
+                if MODE == "asset":
+                    asset = "/wp-content/plugins/wp-timelines/css/style.css?ver=3.6.7"
                 return self._send(200, '<html><script src="%s"></script></html>' % asset, "text/html")
         elif self.path == "/wp-content/plugins/%s/%s" % (PRODUCT, readme):
             if MODE == "other":
                 name = "Another Plugin"
+            elif MODE == "oldtitle":
+                name, version = "WS Form - Drag & Drop Contact Form Builder", "1.8.11"
             return self._send(200, "=== %s ===\nStable tag: %s\n" % (name, version))
         self._send(404, "Not found")
 
