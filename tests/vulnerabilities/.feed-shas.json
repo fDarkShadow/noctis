@@ -1,4 +1,8 @@
 {
+  "wordpress-blockbooster-theme/CVE-2024-43979.yaml": "215316b0257b5bf373f6f8078c50f238b022e141cbcbafa14370f742057188ad",
+  "wordpress-fotawp-theme/CVE-2024-43980.yaml": "8124a05d2117b1c517fe6766ff7149c3df9a3f67804e2ce630d56960206371db",
+  "wordpress-memberpress/CVE-2024-43956.yaml": "31a5fc1d678257f7f3e5e3324cbb477ef9936f2aa29a164845fbee0cfa0f9c58",
+  "wordpress-revivenews-theme/CVE-2024-43974.yaml": "01f344d0c86e788ef727bff6b653a348a5007558b6da9b4f50365e27b7cf6921",
   "wordpress-woocommerce-pdf-vouchers/CVE-2024-56265.yaml": "93e478b9f230901f1bef61148144647934dd0c445232b59f043d5ac036098dfa",
   "wordpress-woo-social-login/CVE-2024-37502.yaml": "1de27cc8963e07dead1c824f392a5f63421443abef1cc476b515f80f3fdc9f37",
   "wordpress-mangboard/CVE-2024-56296.yaml": "ecf6b5d99f97bb5ec15e70c58a5d7a8d16b2fa7e29db6b75db7b6dcae3e610c3",
@@ -2910,6 +2914,7 @@
   "wordpress-yith-woocommerce-ajax-search/CVE-2024-4455.yaml": "592ef145e9cad710c17d9621d0d8cf3135d48cc238446b15f09583449b166337",
   "wordpress-zilom-theme/CVE-2024-43334.yaml": "573a907b6b3ef6fc40a8e5a3bcaf550aad2ca287b92eb1561dec6fefdc70e51e",
   "wordpress-zoho-crm-lead-magnet/CVE-2024-38696.yaml": "fb839f840913f871b9b2afede064e340f3366286a251367db62b5c77e11ef640",
+  "wordpress-zynith-seo/CVE-2024-43940.yaml": "228d1128dfd0c0bdfb222f6bc3966915894f970779403ed5f069254a8c085923",
   "wordpress/CVE-2024-4439.yaml": "34e010cd87cb47bb314c3244981a6343f3e4fc9e337d2311214675b494f44bb5",
   "e107/CVE-2005-3521.yaml": "9e33dceab5fdd130efc5210a77a336cf278afdf21244c46a51ddedb3e63ffee6",
   "e107/CVE-2008-4785.yaml": "5d39514bc6beec72b3ef8f51cd00924a02d2f9dbd3006ebfe7ea7c54a7cc2a8d",
