@@ -1496,6 +1496,7 @@ group "default" {
     "easy-file-sharing-mock",
     "easy-paypal-events-tickets-mock",
     "easy-quotes-26943-mock",
+    "easy-seo-element-pack-mock",
     "easyappointments-108758-mock",
     "easycafe-mock",
     "easycart-directorist-socializer-wp-mock",
@@ -20644,6 +20645,15 @@ target "easy-quotes-26943-mock" {
   context    = "../docker/easy-quotes-26943-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/easy-quotes-26943-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "easy-seo-element-pack-mock" {
+  name       = "easy-seo-element-pack-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/easy-seo-element-pack-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/easy-seo-element-pack-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
