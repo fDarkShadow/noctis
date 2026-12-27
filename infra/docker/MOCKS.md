@@ -12980,6 +12980,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-gamezone-theme/CVE-2026-62015
 - wordpress-gamic-theme/CVE-2026-62016
 - wordpress-gamipress/CVE-2026-59538
+- wordpress-gantry/CVE-2024-9382
 - wordpress-gdpr-cookie-compliance/CVE-2023-4013
 - wordpress-gdpr-cookie-consent/CVE-2024-4869
 - wordpress-gdpr-cookie-consent/CVE-2026-75865
@@ -13365,6 +13366,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-paid-memberships-pro/CVE-2022-4830
 - wordpress-paid-memberships-pro/CVE-2023-0631
 - wordpress-paid-memberships-pro/CVE-2023-23488
+- wordpress-parcel-pro/CVE-2024-9383
 - wordpress-password-protected/CVE-2023-32580
 - wordpress-passwordfree/CVE-2026-86704
 - wordpress-payu-india/CVE-2024-12264
@@ -13718,6 +13720,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-theatre/CVE-2024-11371
 - wordpress-thegov-core/CVE-2026-34893
 - wordpress-themify-builder/CVE-2024-13319
+- wordpress-themify-builder/CVE-2024-9385
 - wordpress-throws-spam-away/CVE-2026-81763
 - wordpress-ti-woocommerce-wishlist/CVE-2022-0412
 - wordpress-ti-woocommerce-wishlist/CVE-2024-43917
@@ -13844,6 +13847,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-whizzy/CVE-2024-30543
 - wordpress-whmpress/CVE-2024-43246
 - wordpress-wholesale-for-woocommerce/CVE-2024-31297
+- wordpress-wholesale-pricing-woocommerce/CVE-2024-9384
 - wordpress-widget-google-reviews/CVE-2022-45369
 - wordpress-widget-logic/CVE-2019-12826
 - wordpress-wise-chat/CVE-2019-6780
@@ -24532,6 +24536,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## shibboleth-sp-mock
 - shibboleth-sp/CVE-2025-9943
+
+## shiftcontroller-mock
+- wordpress-shiftcontroller/CVE-2024-9435
 
 ## shinobi-82448-mock
 - shinobi/CVE-2026-82448
