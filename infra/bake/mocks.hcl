@@ -1722,6 +1722,7 @@ group "default" {
     "firestats-xss-mock",
     "firstclass-http-detect-mock",
     "fishcart-mock",
+    "fitnesse-28128-mock",
     "fitnesse-mock",
     "five-lfi-themes-2025-mock",
     "fiyo-cms-4032-mock",
@@ -3192,6 +3193,7 @@ group "default" {
     "memberfindme-mock",
     "memcached-mock",
     "memcached-tcp-mock",
+    "memos-29029-mock",
     "memos-mock",
     "memphis-mdocs-traversal-mock",
     "memphis-mock",
@@ -22440,6 +22442,15 @@ target "fishcart-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "fitnesse-28128-mock" {
+  name       = "fitnesse-28128-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/fitnesse-28128-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/fitnesse-28128-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "fitnesse-mock" {
   name       = "fitnesse-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -35593,6 +35604,15 @@ target "memcached-tcp-mock" {
   context    = "../docker/memcached-tcp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/memcached-tcp-mock:${variant}"]
+}
+
+target "memos-29029-mock" {
+  name       = "memos-29029-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/memos-29029-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/memos-29029-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "memos-mock" {
