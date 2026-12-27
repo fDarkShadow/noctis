@@ -17332,6 +17332,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-ultimate-endpoints-rest-api/CVE-2024-12260
 - wordpress-wp-service-payment-form-authorizenet/CVE-2024-12258
 
+## lot5273-wp-mock
+- wordpress-formula-theme/CVE-2024-5613
+- wordpress-inline-related-posts/CVE-2024-5626
+- wordpress-media-library-assistant/CVE-2024-5544
+
 ## lot558-2026-mock
 - dagu/CVE-2026-126752
 - dialoqbase/CVE-2026-63189
@@ -22201,6 +22206,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## phpgroupware-mock
 - phpgroupware/CVE-2009-4414
 - phpgroupware/phpgroupware-sqli-lfi
+
+## phpgurukul-covid19-tms-mock
+- phpgurukul-covid19-tms/CVE-2024-55268
 
 ## phpgurukul-news-portal-mock
 - phpgurukul-news-portal/CVE-2026-128664
