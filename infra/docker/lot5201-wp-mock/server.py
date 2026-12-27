@@ -48,7 +48,8 @@ class Handler(BaseHTTPRequestHandler):
         version = fixed if MODE == "patched" else last
         # Gallery Manager ships "Stable tag: trunk": only the changelog gives the version.
         tag = "trunk" if PRODUCT == "fancy-gallery" else version
-        self._send(200, "=== %s ===\nStable tag: %s\n\n== Changelog ==\n\n= %s =\n* Release\n" % (title, tag, version))
+        heading = "Donation Form & Fundraising Campaigns v" + version if PRODUCT == "charitable" else version
+        self._send(200, "=== %s ===\nStable tag: %s\n\n== Changelog ==\n\n= %s =\n* Release\n" % (title, tag, heading))
 
 
 if __name__ == "__main__":
