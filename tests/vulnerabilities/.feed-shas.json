@@ -6,7 +6,7 @@
   "airc-mynet/CVE-2024-25814.yaml": "972e87e78a6df0e553eb5d322a9428e668999caedcb58ebf30216cad599366a2",
   "wordpress-auto-amazon-links/CVE-2024-9349.yaml": "5ed1767cc3e0db6e6b1e9bcf5a46749fa9ab103e207b1585b9a7939acef616e3",
   "wordpress-download-manager/CVE-2024-11768.yaml": "390e8aaf730870027c9e7484f919ae17cd24e5ff5756678cad8fa02a47272801",
-  "wordpress-download-manager/CVE-2024-32131.yaml": "03924c1cea846b7a37fd9e1e8720f9d25a164874e967e4b4caf7488b9953e4a6",
+  "wordpress-download-manager/CVE-2024-32131.yaml": "7830747f472f87134e3fd5e6b0149d3eae3f75a374b5f538678a90d64d10d0f6",
   "wordpress-dpd-baltic/CVE-2024-9350.yaml": "adffa4cd0b9de78e3c4269e2295d21c65c489aa3f8c6a2614d47af954485dab0",
   "wordpress-estatik-mortgage-calculator/CVE-2024-9354.yaml": "530ad97369de21efa3981e129de517e0d75c456ecb711b2dcb9a1a1f96602ed4",
   "wordpress-popularis-extra/CVE-2024-9353.yaml": "984102307900f5e874e2c1165dd32277b88c2ed0884fb6644e546279771608d3",

@@ -4,6 +4,7 @@
 DM_MODE      vuln (3.2.82, reply carries "op") or patched (3.2.83, no "op")
 DM_LOCKED    "0": no package has a password, every probe answers "Invalid request!"
 DM_VERSION   overrides the Stable tag of the readme
+DM_MESSAGE   overrides the wrong-password text (the plugin translates it)
 """
 import json
 import os
@@ -15,6 +16,7 @@ from mocklib import serve
 VULN = os.environ.get("DM_MODE", "patched") == "vuln"
 LOCKED = os.environ.get("DM_LOCKED", "1") == "1"
 VERSION = os.environ.get("DM_VERSION", "3.2.82" if VULN else "3.2.83")
+MESSAGE = os.environ.get("DM_MESSAGE", "Wrong Password!")
 RSS = """<?xml version="1.0"?><rss version="2.0"><channel><title>lab</title>
 <item><title>Open package</title><guid isPermaLink="false">http://lab.invalid/?post_type=wpdmpro&#038;p=4</guid></item>
 <item><title>Locked package</title><guid isPermaLink="false">http://lab.invalid/?p=5</guid></item>
@@ -51,7 +53,7 @@ class Handler(BaseHTTPRequestHandler):
         if not (LOCKED and form.get("__wpdm_ID") == ["5"] and form.get("password")):
             reply = {"success": False, "message": "Invalid request!"}
         else:
-            reply = {"success": False, "message": "Wrong Password! &nbsp; <span>Try Again </span>"}
+            reply = {"success": False, "message": f"{MESSAGE} &nbsp; <span><i class='fas fa-redo'></i> </span>"}
             if VULN:
                 reply["op"] = "NoctisLabPassword"
         self._send(200, json.dumps(reply, separators=(",", ":")), "application/json")
