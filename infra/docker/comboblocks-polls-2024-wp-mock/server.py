@@ -44,7 +44,15 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(200, f"<html><body>Welcome\nStable tag: {OLD}\n</body></html>", "text/html")
         if path == f"{DIR}/wp-content/plugins/{SLUG}/{README}":
             title = "Some Other Plugin" if MODE == "other" else TITLE
-            return self._send(200, f"\ufeff=== {title} ===\nStable tag: {OLD if VULN else NEW}\n", "text/plain")
+            version = OLD if VULN else NEW
+            if MODE == "trunk":
+                # CP Polls releases up to 1.0.72: no version number in the header.
+                last = "1.0.72" if VULN else NEW
+                log = "== Changelog ==\n= 1.0.1 =\n* a\n= 1.0.9 =\n* b\n" + f"= {last} =\n* c\n"
+                return self._send(200, f"=== {title} ===\nStable tag: trunk\n{log}", "text/plain")
+            if MODE == "oldtitle":
+                title = "Woocommerce Products Slider"
+            return self._send(200, f"\ufeff=== {title} ===\nStable tag: {version}\n", "text/plain")
         return self._send(404, "Not found", "text/plain")
 
     def do_POST(self):
