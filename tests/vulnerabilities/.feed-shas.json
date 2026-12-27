@@ -1,8 +1,8 @@
 {
   "wordpress-access-category-password/CVE-2024-32535.yaml": "d6d75ae8651d043c85e6041bf4afbc7df20bca400f3df6e834027889008aa774",
-  "wordpress-gucherry-blog-theme/CVE-2024-32531.yaml": "a24afa22d4b71e382f87c573e140d3869c1c22bd3e6023e50f5a99cfeb2beebc",
-  "wordpress-lh-add-media-from-url/CVE-2024-32533.yaml": "a50202d5402395850542c2df18b4cb56eaf159e78be9f076bdd00943390d7936",
-  "wordpress-wp-cufon/CVE-2024-32541.yaml": "3b2c873638ad2ee29193a4c49f5af3e9707237826fcc3b0bd356517eed7b802b",
+  "wordpress-gucherry-blog-theme/CVE-2024-32531.yaml": "54521e82028c64c11e2aec74bac1144e69f3793d7ce0989bb36cd0f91cfe27ce",
+  "wordpress-lh-add-media-from-url/CVE-2024-32533.yaml": "41764fc8f6039c0b1bd0085585a2ffa4cc0e4dac661a7f2764da1ef4611c1f5c",
+  "wordpress-wp-cufon/CVE-2024-32541.yaml": "f880cdc60aa9d6ef2c0d057595bed76d8bc5f507c5b23a5bf1cb245eb93c8b12",
   "wordpress-wp-dynamic-keywords-injector/CVE-2024-32528.yaml": "2c6bc5ef04127a43592a4456d4353ac5c9a799549ce31a188436d765e8798d8b",
   "confluence/CVE-2024-21690.yaml": "02b55b1a4ac5b04ec9c00332e63c337917b73f6a43d9b02301f8d327ea483530",
   "keycloak-connector/CVE-2024-53843.yaml": "2ede46af88088900fd58d254f69ff103530cf7bca40dc1e8faed7a2cbcdce78b",
