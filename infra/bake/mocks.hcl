@@ -6149,6 +6149,7 @@ group "default" {
     "wordpress-kivicare-11728-mock",
     "wordpress-kuantokusta-mock",
     "wordpress-language-switcher-for-transposh-32695-mock",
+    "wordpress-ldd-mock",
     "wordpress-leadsnap-mock",
     "wordpress-learnpress-import-export-32588-mock",
     "wordpress-learnpress-mock",
@@ -6202,6 +6203,7 @@ group "default" {
     "wordpress-lot5090-mock",
     "wordpress-lot5110-mock",
     "wordpress-lot5111-mock",
+    "wordpress-lot5119-mock",
     "wordpress-lot5124-mock",
     "wordpress-lot57-mock",
     "wordpress-lot609-mock",
@@ -62030,6 +62032,15 @@ target "wordpress-language-switcher-for-transposh-32695-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-ldd-mock" {
+  name       = "wordpress-ldd-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-ldd-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-ldd-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-leadsnap-mock" {
   name       = "wordpress-leadsnap-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -62504,6 +62515,15 @@ target "wordpress-lot5111-mock" {
   context    = "../docker/wordpress-lot5111-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-lot5111-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-lot5119-mock" {
+  name       = "wordpress-lot5119-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-lot5119-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-lot5119-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
