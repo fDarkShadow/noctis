@@ -2222,6 +2222,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## blob-blog-mock
 - blob-blog/CVE-2009-3594
 
+## blog2social-ibtana-staging-mock
+- wordpress-blog2social/CVE-2024-3678
+- wordpress-ibtana/CVE-2024-37123
+- wordpress-premium-seo-pack/CVE-2024-3679
+- wordpress-uncanny-automator-pro/CVE-2024-37119
+- wordpress-wp-staging/CVE-2024-3682
+
 ## blogcms-mock
 - blogcms/xss-confirm-tpl
 
@@ -17848,13 +17855,6 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-pepro-ultimate-invoice/CVE-2024-32518
 - wordpress-print-invoices-packing-slip-labels-for-woocommerce/CVE-2024-3216
 - wordpress-woo-product-feed-pro/CVE-2024-32513
-
-## lot5385-wp-mock
-- wordpress-blog2social/CVE-2024-3678
-- wordpress-ibtana/CVE-2024-37123
-- wordpress-premium-seo-pack/CVE-2024-3679
-- wordpress-uncanny-automator-pro/CVE-2024-37119
-- wordpress-wp-staging/CVE-2024-3682
 
 ## lot5387-wp-mock
 - wordpress-elementskit-lite/CVE-2024-37255
