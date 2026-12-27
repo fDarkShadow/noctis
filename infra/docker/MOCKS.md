@@ -3261,6 +3261,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## client-database-management-mock
 - client-database-management-system/CVE-2025-46191
 
+## clipart-mock
+- wordpress-clipart/CVE-2024-12726
+
 ## clipbucket-2102-mock
 - clipbucket/CVE-2015-2102
 
@@ -5771,6 +5774,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-woo-bulk-editor/CVE-2024-30200
 - wordpress-wp-lister-for-amazon/CVE-2024-30199
 - wordpress-wp-smart-import/CVE-2024-30201
+
+## essential-wp-real-estate-mock
+- wordpress-essential-wp-real-estate/CVE-2024-13318
 
 ## esva-mock
 - esva/CVE-2012-10046
@@ -12456,6 +12462,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-advanced-database-cleaner/CVE-2023-49764
 - wordpress-advanced-schedule-posts/CVE-2024-0249
 - wordpress-advanced-woo-search/CVE-2020-12070
+- wordpress-affiliateimportereb/CVE-2024-12732
 - wordpress-affiliates-manager/CVE-2019-15868
 - wordpress-affiliates-manager/CVE-2021-24844
 - wordpress-affiliates-manager/CVE-2021-25078
@@ -12471,6 +12478,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-aiwu/CVE-2026-65507
 - wordpress-ajax-content-filter/CVE-2024-51717
 - wordpress-ajax-search-lite/CVE-2026-16258
+- wordpress-aklamator-infeed/CVE-2024-12731
 - wordpress-ali2woo-lite/CVE-2024-37211
 - wordpress-alisha-williams-theme/CVE-2026-65572
 - wordpress-all-404-pages-redirect-to-homepage/CVE-2024-24889
@@ -12613,6 +12621,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-checkout-files-upload/CVE-2026-123122
 - wordpress-church-admin/CVE-2024-30505
 - wordpress-cibeles-ai/CVE-2025-13595
+- wordpress-clasify-classified-listing/CVE-2024-12725
 - wordpress-classter-theme/CVE-2025-54001
 - wordpress-clever-radio-player/CVE-2025-3103
 - wordpress-clever-radio-player/CVE-2025-31635
