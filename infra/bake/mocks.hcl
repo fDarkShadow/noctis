@@ -4972,6 +4972,7 @@ group "default" {
     "ssh-kexinit-mock",
     "ssh-mock",
     "ssh-terrapin-mock",
+    "ssv-postmash-readme-mock",
     "st-joe-erp-mock",
     "star57-cgi-mock",
     "statd-mock",
@@ -5803,6 +5804,7 @@ group "default" {
     "wordpress-1233-mock",
     "wordpress-1409-mock",
     "wordpress-2024-lot4119-mock",
+    "wordpress-2024-lot4125-mock",
     "wordpress-2025-lot2113-mock",
     "wordpress-2025-lot2136-mock",
     "wordpress-2025-lot2138-mock",
@@ -6683,6 +6685,7 @@ group "default" {
     "xot-detect-mock",
     "xplode-search-xss-mock",
     "xpolog-center-detect-mock",
+    "xpresslane-wawp-mock",
     "xrms-mock",
     "xspringboot-gestsup-rqq-mock",
     "xstore-3326-mock",
@@ -51282,6 +51285,15 @@ target "ssh-terrapin-mock" {
   tags       = ["noctis/ssh-terrapin-mock:${variant}"]
 }
 
+target "ssv-postmash-readme-mock" {
+  name       = "ssv-postmash-readme-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ssv-postmash-readme-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ssv-postmash-readme-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "st-joe-erp-mock" {
   name       = "st-joe-erp-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -58725,6 +58737,15 @@ target "wordpress-2024-lot4119-mock" {
   context    = "../docker/wordpress-2024-lot4119-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-2024-lot4119-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-2024-lot4125-mock" {
+  name       = "wordpress-2024-lot4125-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-2024-lot4125-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-2024-lot4125-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -66641,6 +66662,15 @@ target "xpolog-center-detect-mock" {
   context    = "../docker/xpolog-center-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/xpolog-center-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "xpresslane-wawp-mock" {
+  name       = "xpresslane-wawp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/xpresslane-wawp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/xpresslane-wawp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
