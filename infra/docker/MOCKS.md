@@ -17126,13 +17126,6 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-customer-area/CVE-2024-0665
 - wordpress-wpdatatables/CVE-2024-0591
 
-## lot5201-wp-mock
-- advanced-form-integration/CVE-2024-10877
-- wordpress-charitable/CVE-2024-10876
-- wordpress-fancy-gallery/CVE-2024-10875
-- wordpress-guardgiant/CVE-2024-10869
-- wordpress-razorpay-payment-button/CVE-2024-10851
-
 ## lot558-2026-mock
 - dagu/CVE-2026-126752
 - dialoqbase/CVE-2026-63189
@@ -28238,6 +28231,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-adirectory-mock
 - wordpress-adirectory/CVE-2024-50420
 - wordpress-adirectory/CVE-2024-50420-upload
+
+## wordpress-admin-link-xss-mock
+- advanced-form-integration/CVE-2024-10877
+- wordpress-charitable/CVE-2024-10876
+- wordpress-fancy-gallery/CVE-2024-10875
+- wordpress-guardgiant/CVE-2024-10869
+- wordpress-razorpay-payment-button/CVE-2024-10851
 
 ## wordpress-ads-pro-mock
 - wordpress-ads-pro/CVE-2025-4380
