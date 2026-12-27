@@ -16,7 +16,7 @@
   "wordpress-import-eventbrite-events/CVE-2024-12422.yaml": "c806fe33d469c7ea1c94f655c143c6d56dac2f6f4b5863e66e38ea916ce4a95d",
   "wordpress-order-status-for-woocommerce/CVE-2024-11814.yaml": "a83480ade8f607fcec0abb86f52baf89630bbd6429c5b83676bab78c519e3ae1",
   "wordpress-paygreen-payment-gateway/CVE-2024-11810.yaml": "4727475d9eb6ccc568fe67a8fc780974b9c1a4218b6b28f46761393727f73434",
-  "wordpress-permalink-manager/CVE-2024-2738.yaml": "a33c3c1b0d57a011b5990a89090cd6ad5753625d953ba6a56ccd2d8c20589c8f",
+  "wordpress-permalink-manager/CVE-2024-2738.yaml": "a26fcc9f6039dc19308f19a5dddb00927b1256e1404e8eb9a291d6066b0f7ea5",
   "wordpress-persian-woocommerce-sms/CVE-2024-10046.yaml": "5e50e8b05f93b8104aa8f300cad2a066ddf148664dad0c916c45cc82ebf59fe3",
   "wordpress-post-sync/CVE-2024-13634.yaml": "74c65bcbcab1b483f357e6e79a33cb7e844127e9270ffa46735587f04b25048b",
   "wordpress-posturinn/CVE-2024-11815.yaml": "c27ec7c49bcec067ac3afd35181ac04519c90645411d5eccec77882288400682",
