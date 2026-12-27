@@ -10193,6 +10193,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - github-enterprise/CVE-2026-17556
 - github-enterprise/CVE-2026-9312
 - gitlab/CVE-2026-97229
+- glpi/CVE-2024-43417
+- glpi/CVE-2024-43418
 - gogs/CVE-2018-18925
 - gogs/CVE-2018-20303
 - gogs/CVE-2019-14544
@@ -13806,6 +13808,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-job-portal/CVE-2025-48273
 - wordpress-wp-jobsearch/CVE-2024-11917
 - wordpress-wp-jobsearch/CVE-2024-11925
+- wordpress-wp-jobsearch/CVE-2024-43929
 - wordpress-wp-jobsearch/CVE-2024-43931
 - wordpress-wp-jobsearch/CVE-2024-47636
 - wordpress-wp-jobsearch/CVE-2024-8615
@@ -14351,6 +14354,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - zabbix/CVE-2011-5027
 - zarinpal-woocommerce/CVE-2026-2592
 - zimbra/CVE-2026-73570
+- zoneminder/CVE-2024-43361
 
 ## httpcombiner-mock
 - httpcombiner/httpcombiner-web-config-disclosure
@@ -31028,6 +31032,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-plum-spin-wheel/CVE-2024-38744
 - wordpress-wp-emember/CVE-2024-4749
 - wordpress-zynith-seo/CVE-2024-32562
+- wordpress-zynith-seo/CVE-2024-43939
 
 ## wp-lot5010-mock
 - wordpress-aryo-activity-log/CVE-2024-10788
