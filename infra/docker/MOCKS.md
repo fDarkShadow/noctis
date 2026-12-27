@@ -12325,6 +12325,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-booster/CVE-2024-13342
 - wordpress-booster/CVE-2024-13708
 - wordpress-box-now-delivery-croatia/CVE-2026-65504
+- wordpress-bp-greeting-message/CVE-2024-49650
 - wordpress-bp-profile-search/CVE-2026-6436
 - wordpress-breeze/CVE-2022-29444
 - wordpress-breeze/CVE-2026-3844
@@ -12433,6 +12434,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-doccure-core/CVE-2025-8900
 - wordpress-doccure-core/CVE-2025-9113
 - wordpress-doctreat/CVE-2026-39770
+- wordpress-documentpress/CVE-2024-49656
 - wordpress-download-monitor/CVE-2021-23174
 - wordpress-download-monitor/CVE-2021-24786
 - wordpress-download-monitor/CVE-2021-31567
@@ -12528,6 +12530,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-export-all-urls/CVE-2022-0914
 - wordpress-export-all-urls/CVE-2022-29452
 - wordpress-export-all-urls/CVE-2023-3118
+- wordpress-extra-privacy-for-elementor/CVE-2024-49654
 - wordpress-facebook-for-woocommerce/CVE-2019-15840
 - wordpress-facebook-for-woocommerce/CVE-2019-15841
 - wordpress-falang/CVE-2025-58619
@@ -13218,6 +13221,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-suretriggers/CVE-2026-49781
 - wordpress-survey-maker/CVE-2023-23490
 - wordpress-survey-maker/CVE-2024-29918
+- wordpress-svg-captcha/CVE-2024-49648
 - wordpress-svg-support/CVE-2021-24686
 - wordpress-svg-support/CVE-2022-1755
 - wordpress-svg-support/CVE-2022-4022
@@ -13376,6 +13380,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-woocommerce-gateway-stripe/CVE-2023-34000
 - wordpress-woocommerce-lottery/CVE-2026-18884
 - wordpress-woocommerce-lottery/CVE-2026-32580
+- wordpress-woocommerce-maintenance-mode/CVE-2024-49651
 - wordpress-woocommerce-openpos/CVE-2024-37932
 - wordpress-woocommerce-openpos/CVE-2024-37933
 - wordpress-woocommerce-openpos/CVE-2024-37935
