@@ -9493,6 +9493,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-seil-theme/CVE-2025-53242
 - wordpress-sell-downloads/CVE-2025-68850
 - wordpress-selling-commander/CVE-2025-60243
+- wordpress-send-email-only-on-reply-to-my-comment/CVE-2024-6223
 - wordpress-sender-net-automated-emails/CVE-2024-43126
 - wordpress-seraphinite-post-docx/CVE-2024-38728
 - wordpress-seriously-simple-podcasting/CVE-2024-25599
@@ -9609,6 +9610,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-estore/CVE-2024-6072
 - wordpress-wp-estore/CVE-2024-6073
 - wordpress-wp-estore/CVE-2024-6074
+- wordpress-wp-estore/CVE-2024-6076
 - wordpress-wp-fast-total-search/CVE-2024-39663
 - wordpress-wp-file-upload/CVE-2024-11635
 - wordpress-wp-file-upload/CVE-2024-7301
@@ -17494,6 +17496,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-simple-booking-calendar/CVE-2024-8663
 - wordpress-wp-test-email/CVE-2024-8664
 - wordpress-wpfactory-helper/CVE-2024-8656
+
+## lot5293-wp-mock
+- wordpress-currency-switcher-woocommerce/CVE-2024-9217
+- wordpress-magazine-blocks/CVE-2024-9218
+- wordpress-persian-woocommerce-sms/CVE-2024-9213
+- wordpress-share-button/CVE-2024-9219
+- wordpress-sku-for-woocommerce/CVE-2024-9212
 
 ## lot558-2026-mock
 - dagu/CVE-2026-126752
