@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
-"""Link Library search form mock (CVE-2024-24879, CVE-2024-29123, CVE-2024-13404).
+"""Link Library search form mock (CVE-2024-24879, CVE-2024-29123, CVE-2024-13404, CVE-2024-2325).
 
 /links/ renders the [link-library-search] form. link_price and searchll are echoed into it with a
 backslash before quotes (WordPress slashing); vuln mode leaves them unescaped, patched mode turns
 the quotes into entities. With LL_DEBUG=1 a POSTed searchll is dumped into an HTML comment
-(library debug mode), raw in vuln mode and entity-escaped in patched mode. LL_VERSION is the version the readme announces.
+(library debug mode), raw in vuln mode and entity-escaped in patched mode.
+/filters/ renders the [link-library-filters] box: vuln mode writes searchll unquoted into its script,
+patched mode keeps it inside the string literal. LL_VERSION is the version the readme announces.
 """
 import html
 import os
@@ -44,7 +46,7 @@ class Handler(BaseHTTPRequestHandler):
         if url.path == "/wp-content/plugins/link-library/readme.txt":
             self._send(200, f"=== Link Library ===\nStable tag: {VERSION}\n\n== Changelog ==\n\n= {VERSION} =\n* Release.\n", "text/plain")
         elif url.path == "/":
-            self._send(200, '<html><body><a href="/links/">Links</a></body></html>')
+            self._send(200, '<html><body><a href="/links/">Links</a> <a href="/filters/">Filters</a></body></html>')
         elif url.path == "/links/":
             text = echo(query.get("searchll", [""])[0]) or "Search..."
             price = echo(query.get("link_price", [""])[0])
@@ -52,6 +54,16 @@ class Handler(BaseHTTPRequestHandler):
             self._send(200, '<html><body><form method="get" id="llsearch">\n<div>\n'
                        f"<input type='text' onfocus=\"this.value=''\" value='{text}' name='searchll' id='searchll' />{hidden}"
                        "<input type='submit' id='searchbutton' value='Search' /></div>\n</form></body></html>")
+        elif url.path == "/filters/":
+            value = query.get("searchll", [""])[0].replace("<", "").replace(">", "")
+            value = value.replace("\\", "\\\\").replace("'", "\\'").replace('"', '\\"')
+            tail = ""
+            if value:
+                tail = f" + '&searchll='{value}'" if VULN else f" + '&searchll={value}'"
+            self._send(200, '<html><body><div class="linklibrary-filters"><fieldset><legend>Filters</legend>\n'
+                       "<script type=\"text/javascript\">jQuery('.link_price').click( function() {\n"
+                       f"\twindow.location.href = '//' + location.host + location.pathname + '?'{tail};\n"
+                       "});\n</script></fieldset></div></body></html>")
         else:
             self._send(404, "Not found")
 
