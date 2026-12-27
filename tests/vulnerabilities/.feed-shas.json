@@ -1,8 +1,8 @@
 {
-  "wordpress-export-import-menus/CVE-2024-10866.yaml": "d436c63473bda21e6300c6eaf366148eff8b09426235dc1bf71ca5a3a9b27e66",
-  "wordpress-password-protected-woo-store/CVE-2024-1088.yaml": "ac275317686b419b17b2fd6f0c704dc405c20a7565501b6a0b20a79c3053026d",
+  "wordpress-export-import-menus/CVE-2024-10866.yaml": "158f39a65517e71ef8ee33cd57d715b63f96ea2cefd087dcf70f976916528416",
+  "wordpress-password-protected-woo-store/CVE-2024-1088.yaml": "082bfefa217f81401e6f15e8b9e97bec5270c172b773fb2c674968d70bad79ba",
   "wordpress-change-memory-limit/CVE-2024-1093.yaml": "e25da47b54dd6670be3845624c7d06b0f7a766216615be3a46dd6365d5587e8a",
-  "wordpress-related-post/CVE-2024-10937.yaml": "01f99e6a3970faee055cf65513951364049022cdf4d3499e182af31791b91611",
+  "wordpress-related-post/CVE-2024-10937.yaml": "8b8cd0190c28e9f08991b40a5978278b78addb66561bf63f492323691f9c930d",
   "phpgurukul-covid19-tms/CVE-2024-55268.yaml": "285315fd1ee8fcd50a45aea0e27f31fec74027edae541b89535dcc89e5d77240",
   "airc-mynet/CVE-2024-25812.yaml": "68966a2e0320186ca2ebf43d4c61548cfab3690304e41edb0eadb2befc422735",
   "airc-mynet/CVE-2024-25814.yaml": "972e87e78a6df0e553eb5d322a9428e668999caedcb58ebf30216cad599366a2",
