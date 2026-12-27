@@ -4286,6 +4286,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - unilevel-mlm-plan/CVE-2024-12324
 - waymark/CVE-2024-12325
 
+## cve2024-lot5337-mock
+- wordpress-drag-and-drop-multiple-file-upload-contact-form-7/CVE-2024-12267
+- wordpress-drag-and-drop-multiple-file-upload-contact-form-7/CVE-2024-3717
+- wordpress-jupiterx-core/CVE-2024-12316
+- wordpress-last-viewed-posts/CVE-2024-12294
+- wordpress-simpleshop/CVE-2024-1229
+
 ## cve2025-lot2033-mock
 - wordpress-academist/CVE-2025-1671
 - wordpress-alloggio/CVE-2025-1638
@@ -30014,6 +30021,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-rsvp/CVE-2024-12711
 - wordpress-school-management/CVE-2024-12610
 - wordpress-tickera/CVE-2024-12578
+
+## wordpress-lot5343-mock
+- wordpress-enfold-theme/CVE-2024-13693
+- wordpress-page-duplicator/CVE-2024-1368
+- wordpress-pie-register/CVE-2024-13818
+- wordpress-relevanssi/CVE-2024-1380
+- wp-extended/CVE-2024-13554
 
 ## wordpress-lot57-mock
 - wordpress-contact-form-extender-for-divi-builder/CVE-2026-40769
