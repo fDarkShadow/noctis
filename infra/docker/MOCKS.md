@@ -28647,6 +28647,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-woo-product-design-mock
 - wordpress-woo-product-design/CVE-2024-50482
+- wordpress-woo-product-design/CVE-2024-50508
 - wordpress-woo-product-design/CVE-2024-50509
 
 ## wordpress-woo-social-login-mock
@@ -29584,6 +29585,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-instant-appointment/CVE-2024-54361
 - wordpress-wp-limit-failed-login-attempts/CVE-2024-54234
 - wordpress-wpbookit/CVE-2024-54280
+
+## wp-lot4187-2024-mock
+- wordpress-ai-auto-tool/CVE-2024-52383
+- wordpress-bootscraper/CVE-2024-52449
+- wordpress-digipass/CVE-2024-52378
+- wordpress-opal-woo-custom-product-variation/CVE-2024-52444
 
 ## wp-lot464-mock
 - eduadmin-booking/CVE-2026-62101
