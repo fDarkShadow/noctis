@@ -1,0 +1,10 @@
+---
+- name: "formfacade-editor-reflected-xss — wordpress-formfacade"
+  hosts: formfacade_editor_reflected_xss
+  gather_facts: false
+  vars:
+    cve_id: "CVE-2024-54301"
+    expected_cves: ["CVE-2024-54301", "CVE-2024-9613"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wordpress-formfacade/formfacade-editor-reflected-xss.yaml"
+  roles:
+    - common_docker
