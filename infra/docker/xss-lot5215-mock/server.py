@@ -4,7 +4,7 @@
 MOCK_PRODUCT: nextcart, stocks, auctions, kvcore.
 MOCK_MODE: vuln, patched (fixed or newer release), other (another product's files). MOCK_DIR: install sub-directory.
 MOCK_KIND: asset (stocks: version on the home page only); for kvcore: noshortcode (no page runs a plugin
-shortcode), reflect (newer version number but the raw canonical link), echo (the value comes back outside it).
+shortcode), plain (the shortcode page is not the first one probed), reflect (newer version number but the raw canonical link), echo (the value comes back outside it).
 """
 import html
 import json
@@ -70,15 +70,16 @@ class Handler(BaseHTTPRequestHandler):
         pairs = parse_qsl(url.query)
         slug = "another-plugin" if MODE == "other" else "kvcore-idx"
         host = "%s://%s" % ("https" if hasattr(self.connection, "cipher") else "http", self.headers.get("Host"))
+        page = "/homes/" if KIND == "plain" else "/listings-sitemap/"
         head = "<link href='%s%s/public/css/kvcoreidx.css?ver=%s' rel='stylesheet'>" % (PLUGINS, slug, KV_VERSION)
         if url.path == PLUGINS + "kvcore-idx/README.txt" and MODE != "other":
             self._send(200, readme("kvCORE IDX", "trunk", "= 1.5.0.0 =\n* Initial release\n"))
         elif url.path == DIR + "/wp-json/wp/v2/pages":
-            links = [{"link": host + DIR + p} for p in ("/about/", "/listings-sitemap/")]
+            links = [{"link": host + DIR + p} for p in ("/about/", page)]
             self._send(200, json.dumps(links, separators=(",", ":")).replace("/", "\\/"), "application/json")
-        elif url.path in (DIR + "/", DIR + "/about/", DIR + "/listings-sitemap/"):
+        elif url.path in (DIR + "/", DIR + "/about/", DIR + page):
             body = "<p>page</p>"
-            if url.path.endswith("/listings-sitemap/") and pairs and KIND != "noshortcode":
+            if url.path == DIR + page and pairs and KIND != "noshortcode":
                 raw = MODE != "patched" or KIND == "reflect"
                 # WordPress adds slashes to request values before the plugin reads them
                 esc = (lambda v: v.replace('"', '\\"')) if raw else html.escape
