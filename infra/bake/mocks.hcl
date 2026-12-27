@@ -3511,6 +3511,7 @@ group "default" {
     "netgear-wnr1000-mock",
     "netgear-wnr1000v3-password-mock",
     "netgear-wnr2000-detect-mock",
+    "netgsm-xss-mock",
     "netiq-access-manager-mock",
     "netiq-pum-mock",
     "netiq-sentinel-detect-mock",
@@ -38346,6 +38347,15 @@ target "netgear-wnr2000-detect-mock" {
   context    = "../docker/netgear-wnr2000-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/netgear-wnr2000-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "netgsm-xss-mock" {
+  name       = "netgsm-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/netgsm-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/netgsm-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
