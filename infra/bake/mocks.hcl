@@ -2730,6 +2730,7 @@ group "default" {
     "kaseya-install-page-mock",
     "kaseya-vsa-2863-mock",
     "kashipara-billing-mock",
+    "kashipara-smsa-mock",
     "katelyn-riode-minimog-anchor-mock",
     "kavita-mock",
     "kayako-mock",
@@ -6407,6 +6408,7 @@ group "default" {
     "wordpress-shuffle-theme-mock",
     "wordpress-silverorchid-xss-mock",
     "wordpress-simple-backup-mock",
+    "wordpress-simple-basic-contact-form-mock",
     "wordpress-simple-membership-97337-mock",
     "wordpress-simple-payment-mock",
     "wordpress-simplified-mock",
@@ -31577,6 +31579,15 @@ target "kashipara-billing-mock" {
   context    = "../docker/kashipara-billing-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/kashipara-billing-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "kashipara-smsa-mock" {
+  name       = "kashipara-smsa-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/kashipara-smsa-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/kashipara-smsa-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -64485,6 +64496,15 @@ target "wordpress-simple-backup-mock" {
   context    = "../docker/wordpress-simple-backup-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-simple-backup-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-simple-basic-contact-form-mock" {
+  name       = "wordpress-simple-basic-contact-form-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-simple-basic-contact-form-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-simple-basic-contact-form-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
