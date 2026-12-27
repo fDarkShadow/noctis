@@ -76,7 +76,7 @@ class Handler(BaseHTTPRequestHandler):
                 # A shop page that redirects elsewhere than the home page, whatever the mode.
                 items.append(self._page("/?page_id=7", "<div>Checkout form</div>"))
                 if MODE != "public":
-                    items.append(self._page("/?page_id=10", "<p>Members only text</p>"))
+                    items.append(self._page("/?page_id=10", "<p>Members only text \U0001F389\f</p>"))
             return self._send(200, json.dumps(items).replace("/", "\\/"), "application/json")
         if query.get("page_id") == "7":
             return self._send(302, headers={"Location": f"{PREFIX}/?page_id=6"})
