@@ -6701,6 +6701,7 @@ group "default" {
     "wp-is-human-mock",
     "wp-job-listings-mock",
     "wp-job-portal-7950-mock",
+    "wp-job-portal-acl-2024-mock",
     "wp-jobboard-36525-mock",
     "wp-jobsearch-54186-mock",
     "wp-joomla-lot276-mock",
@@ -67191,6 +67192,15 @@ target "wp-job-portal-7950-mock" {
   context    = "../docker/wp-job-portal-7950-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-job-portal-7950-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-job-portal-acl-2024-mock" {
+  name       = "wp-job-portal-acl-2024-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-job-portal-acl-2024-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-job-portal-acl-2024-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
