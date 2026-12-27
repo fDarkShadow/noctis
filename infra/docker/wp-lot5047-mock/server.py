@@ -42,6 +42,12 @@ class Handler(BaseHTTPRequestHandler):
         ver = vuln_ver if VULN else fixed_ver
         if MODE == "other":
             title = "Another Plugin"
+        if MODE == "old":
+            # releases published under an earlier readme title, or without a changelog file
+            old = {"seo": "SEO Title Tag", "kanban": "Kanban for WordPress", "openid": "WP-OpenID",
+                   "cf7nl": "Contact Form 7 & Constant Contact"}[PRODUCT]
+            ver = {"seo": "3.4.1", "kanban": "2.3.1", "openid": "2.2.0", "cf7nl": "1.1"}[PRODUCT]
+            return f"=== {old} ===\nStable tag: {ver}\n" if path == base + "readme.txt" else None
         if PRODUCT == "seo":
             if path == base + "readme.txt":
                 return f"=== {title} ===\nStable tag: trunk\n"
@@ -71,13 +77,14 @@ class Handler(BaseHTTPRequestHandler):
         if content is not None:
             return self._send(200, content)
         query = parse_qs(url.query)
-        if MODE not in ("other", "version"):
+        if MODE not in ("other", "version", "old"):
             if PRODUCT == "kanban" and (path == "/kanban/login" or (path == "/" and query.get("kanban") == ["login"])):
                 # WordPress adds slashes to request values, then the template decodes them again
                 value = unquote(query.get("redirect", [""])[0].replace("\\", "\\\\").replace('"', '\\"'))
                 if not VULN:
                     value = html.escape(value)
-                return self._page("<title>Kanban for WordPress</title>"
+                return self._page("<title>Kanban pour Wordpress</title>"
+                                  '<link href="/wp-content/plugins/kanban/bootstrap/css/bootstrap.min.css">'
                                   f'<input type="hidden" name="redirect" value="{value}">')
             if PRODUCT == "openid" and path == "/" and query.get("openid") == ["server"]:
                 mode = query.get("openid.mode", [""])[0]
