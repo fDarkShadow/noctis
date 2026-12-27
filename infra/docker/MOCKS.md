@@ -1493,6 +1493,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## axxon-one-mock
 - axxon-one/CVE-2026-121022
 
+## ays-newsletter-api-wp-mock
+- wordpress-newsletter-api/CVE-2024-5674
+- wordpress-poll-maker/CVE-2024-3601
+- wordpress-quiz-maker/CVE-2024-1079
+
 ## aztek-forum-2725-mock
 - aztek-forum/CVE-2004-2725
 
@@ -6364,6 +6369,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - flowise/CVE-2025-71334
 - flowise/CVE-2025-71336
 
+## flowise-xss-mock
+- flowise/CVE-2024-36423
+- flowise/CVE-2024-37145
+- flowise/CVE-2024-37146
+
 ## flowmon-mock
 - flowmon/CVE-2024-2389
 
@@ -8179,6 +8189,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - ekuiper/CVE-2025-54379
 - elca-star-transmitter/CVE-2025-63209
 - esri-portal-arcgis/CVE-2024-25691
+- esri-portal-arcgis/CVE-2024-38038
 - esri-portal-arcgis/CVE-2024-38040
 - esri-portal-arcgis/CVE-2025-4967
 - flowise/CVE-2024-36421
@@ -12525,6 +12536,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-capability-manager-enhanced/CVE-2022-3366
 - wordpress-cars4rent-theme/CVE-2025-49434
 - wordpress-cf7-antispam/CVE-2024-27961
+- wordpress-cf7-google-sheets-connector/CVE-2024-5654
 - wordpress-cfdb-form-notifier/CVE-2026-125310
 - wordpress-chartify/CVE-2024-47347
 - wordpress-chatbot-chatgpt/CVE-2026-32579
@@ -13203,6 +13215,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-pods/CVE-2021-24338
 - wordpress-pods/CVE-2021-24339
 - wordpress-poll-maker/CVE-2024-3600
+- wordpress-poll-maker/CVE-2024-56295
 - wordpress-polldaddy/CVE-2023-51488
 - wordpress-popup-builder/CVE-2019-14695
 - wordpress-popup-builder/CVE-2020-9006
@@ -15030,6 +15043,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## italtel-embrace-mock
 - italtel-embrace/CVE-2024-31841
+- italtel-embrace/CVE-2024-31844
 
 ## italystrap-chuhpl-readme-mock
 - wordpress-advanced-control-manager/CVE-2024-54233
@@ -17101,6 +17115,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-magenet-article-monetization/CVE-2024-1379
 - wordpress-otter-blocks/CVE-2024-1691
 - wordpress-s3player/CVE-2024-13865
+
+## lot5194-mock
+- wordpress-accelerated-mobile-pages/CVE-2024-0587
+- wordpress-accelerated-mobile-pages/CVE-2024-11254
+- wordpress-cost-of-goods-for-woocommerce/CVE-2024-0821
+- wordpress-customer-area/CVE-2024-0665
+- wordpress-wpdatatables/CVE-2024-0591
 
 ## lot558-2026-mock
 - dagu/CVE-2026-126752
@@ -24541,6 +24562,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - adtran-smartos/CVE-2026-132152
 
 ## smartsearchwp-mock
+- wordpress-smartsearchwp/CVE-2024-6843
 - wordpress-smartsearchwp/CVE-2024-6847
 
 ## smartshop-25341-mock
@@ -29357,6 +29379,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-popup-by-supsystic-73381-mock
 - wordpress-popup-by-supsystic/CVE-2026-73381
+
+## wordpress-popup4phone-mock
+- wordpress-popup4phone/CVE-2024-3231
 
 ## wordpress-premium-2026-mock
 - wordpress-betterdocs-pro/CVE-2026-4348
