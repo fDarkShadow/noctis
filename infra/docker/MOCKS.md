@@ -32153,6 +32153,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-lot5365-mock
 - wordpress-contact-form-to-email/CVE-2024-31302
 - wordpress-email-subscribers/CVE-2024-31352
+- wordpress-email-subscribers/CVE-2024-31352-queue
 - wordpress-restrict-content/CVE-2024-31432
 - wordpress-slideshow-gallery/CVE-2024-31353
 - wordpress-user-spam-remover/CVE-2024-31298
