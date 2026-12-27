@@ -3545,6 +3545,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## context-forge-sandbox-mock
 - mcp-context-forge/CVE-2026-53710
 
+## convert-spiderfaq-webinarpress-mock
+- wordpress-convert-post-types/CVE-2024-31112
+- wordpress-elex-dynamic-pricing/CVE-2024-31255
+- wordpress-spider-faq/CVE-2024-31123
+- wordpress-themify-ptb/CVE-2024-31365
+- wordpress-webinarpress/CVE-2024-31256
+
 ## convertforms-65758-mock
 - joomla-convert-forms/CVE-2026-65758
 
@@ -27891,13 +27898,6 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-extensions-for-cf7/CVE-2024-29102
 - wordpress-tablesome/CVE-2024-29110
 - wordpress-woothumbs/CVE-2024-29116
-
-## wordpress-cve-2024-lot5048-mock
-- wordpress-convert-post-types/CVE-2024-31112
-- wordpress-elex-dynamic-pricing/CVE-2024-31255
-- wordpress-spider-faq/CVE-2024-31123
-- wordpress-themify-ptb/CVE-2024-31365
-- wordpress-webinarpress/CVE-2024-31256
 
 ## wordpress-cve-2024-lot5049-mock
 - wordpress-cost-estimation/CVE-2024-32510

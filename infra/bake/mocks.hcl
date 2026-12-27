@@ -952,6 +952,7 @@ group "default" {
     "contenido-9433-mock",
     "contentkeeper-mock",
     "context-forge-sandbox-mock",
+    "convert-spiderfaq-webinarpress-mock",
     "convertforms-65758-mock",
     "convhelper-pbpro-mock",
     "convoy-52562-mock",
@@ -6028,7 +6029,6 @@ group "default" {
     "wordpress-cve-2024-lot4147-mock",
     "wordpress-cve-2024-lot4167-mock",
     "wordpress-cve-2024-lot5034-mock",
-    "wordpress-cve-2024-lot5048-mock",
     "wordpress-cve-2024-lot5049-mock",
     "wordpress-cve-2024-lot5050-mock",
     "wordpress-dash-mock",
@@ -15453,6 +15453,15 @@ target "context-forge-sandbox-mock" {
   context    = "../docker/context-forge-sandbox-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/context-forge-sandbox-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "convert-spiderfaq-webinarpress-mock" {
+  name       = "convert-spiderfaq-webinarpress-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/convert-spiderfaq-webinarpress-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/convert-spiderfaq-webinarpress-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -60863,15 +60872,6 @@ target "wordpress-cve-2024-lot5034-mock" {
   context    = "../docker/wordpress-cve-2024-lot5034-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-cve-2024-lot5034-mock:${variant}"]
-  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
-}
-
-target "wordpress-cve-2024-lot5048-mock" {
-  name       = "wordpress-cve-2024-lot5048-mock-${variant}"
-  matrix     = { variant = ["vuln", "patched"] }
-  context    = "../docker/wordpress-cve-2024-lot5048-mock"
-  dockerfile = "Dockerfile.${variant}"
-  tags       = ["noctis/wordpress-cve-2024-lot5048-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
