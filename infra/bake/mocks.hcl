@@ -128,6 +128,7 @@ group "default" {
     "aio-sandbox-mock",
     "aiocp-mock",
     "aiopmsd-mock",
+    "airc-mynet-xss-mock",
     "aircontrol-mock",
     "airflow-13927-mock",
     "airflow-45784-mock",
@@ -756,6 +757,7 @@ group "default" {
     "chromic-pdf-mock",
     "chronoframe-mock",
     "chuanhuchatgpt-mock",
+    "churchcrm-25895-mock",
     "churchcrm-39339-mock",
     "chyrp-2743-mock",
     "chyrp-2744-mock",
@@ -1059,6 +1061,7 @@ group "default" {
     "cve-2024-lot4028-mock",
     "cve-2024-lot4131-mock",
     "cve-2024-lot4162-mock",
+    "cve-2024-lot5265-xss-mock",
     "cve-2025-lot2001-mock",
     "cve-2025-lot2066-mock",
     "cve-2025-lot2080-mock",
@@ -2064,6 +2067,7 @@ group "default" {
     "hastymail-4541-mock",
     "hastymail-4542-mock",
     "havalite-upload-mock",
+    "hawki-25976-mock",
     "haxcms-mock",
     "hcl-domino-detect-mock",
     "headlessx-redis-mock",
@@ -3172,6 +3176,7 @@ group "default" {
     "material-dashboard-mock",
     "mathopd-1050-mock",
     "matt-wright-guestbook-mock",
+    "mattermost-2445-mock",
     "mattermost-detect-mock",
     "maxaddons-wzone-xstore-xss-mock",
     "maxsite-70554-mock",
@@ -4431,6 +4436,7 @@ group "default" {
     "prometheus-mock",
     "promotic-mock",
     "propertyhive-applicant-export-mock",
+    "prophoenix-ordat-gppremium-hfcm-mock",
     "proquiz-mock",
     "prosolution-wp-client-19053-mock",
     "prosolution-wp-client-mock",
@@ -4609,6 +4615,7 @@ group "default" {
     "rest-api-to-miniprogram-8484-mock",
     "rest-api-to-miniprogram-mock",
     "restaurant-ms-mock",
+    "restaurant-reservation-system-mock",
     "restaurant-seafile-2026-mock",
     "restrict-content-mock",
     "restropress-wp-mock",
@@ -5128,6 +5135,7 @@ group "default" {
     "streamit-theme-mock",
     "stronghold-mock",
     "stronghold-swish-mock",
+    "strongshop-mock",
     "struts-0094-mock",
     "struts-0838-mock",
     "struts-1007-mock",
@@ -6948,6 +6956,7 @@ group "default" {
     "xikestor-25070-mock",
     "xinference-61539-mock",
     "xinference-mock",
+    "xinhu-rockoa-mock",
     "xinterio-youtube-showcase-mock",
     "xiongmai-dvr-mock",
     "xm-easy-ftp-35239-mock",
@@ -8260,6 +8269,15 @@ target "aiopmsd-mock" {
   context    = "../docker/aiopmsd-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/aiopmsd-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "airc-mynet-xss-mock" {
+  name       = "airc-mynet-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/airc-mynet-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/airc-mynet-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -13884,6 +13902,15 @@ target "chuanhuchatgpt-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "churchcrm-25895-mock" {
+  name       = "churchcrm-25895-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/churchcrm-25895-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/churchcrm-25895-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "churchcrm-39339-mock" {
   name       = "churchcrm-39339-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -16596,6 +16623,15 @@ target "cve-2024-lot4162-mock" {
   context    = "../docker/cve-2024-lot4162-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cve-2024-lot4162-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cve-2024-lot5265-xss-mock" {
+  name       = "cve-2024-lot5265-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cve-2024-lot5265-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cve-2024-lot5265-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -25589,6 +25625,15 @@ target "havalite-upload-mock" {
   context    = "../docker/havalite-upload-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/havalite-upload-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "hawki-25976-mock" {
+  name       = "hawki-25976-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hawki-25976-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hawki-25976-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -35503,6 +35548,15 @@ target "matt-wright-guestbook-mock" {
   context    = "../docker/matt-wright-guestbook-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/matt-wright-guestbook-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mattermost-2445-mock" {
+  name       = "mattermost-2445-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mattermost-2445-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mattermost-2445-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -46760,6 +46814,15 @@ target "propertyhive-applicant-export-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "prophoenix-ordat-gppremium-hfcm-mock" {
+  name       = "prophoenix-ordat-gppremium-hfcm-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/prophoenix-ordat-gppremium-hfcm-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/prophoenix-ordat-gppremium-hfcm-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "proquiz-mock" {
   name       = "proquiz-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -48346,6 +48409,15 @@ target "restaurant-ms-mock" {
   context    = "../docker/restaurant-ms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/restaurant-ms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "restaurant-reservation-system-mock" {
+  name       = "restaurant-reservation-system-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/restaurant-reservation-system-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/restaurant-reservation-system-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -52977,6 +53049,15 @@ target "stronghold-swish-mock" {
   context    = "../docker/stronghold-swish-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/stronghold-swish-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "strongshop-mock" {
+  name       = "strongshop-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/strongshop-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/strongshop-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -69322,6 +69403,15 @@ target "xinference-mock" {
   context    = "../docker/xinference-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/xinference-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "xinhu-rockoa-mock" {
+  name       = "xinhu-rockoa-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/xinhu-rockoa-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/xinhu-rockoa-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
