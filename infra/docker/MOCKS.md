@@ -25604,6 +25604,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## vbseo-mock
 - vbseo/CVE-2012-5223
 
+## vbsso-forumwp-mock
+- wordpress-coschool/CVE-2024-54296
+- wordpress-forumwp/CVE-2024-54367
+- wordpress-listapp-mobile-manager/CVE-2024-54295
+- wordpress-nssuser-register/CVE-2024-54363
+- wordpress-vbsso-lite/CVE-2024-54297
+
 ## vbulletin-16759-mock
 - vbulletin/CVE-2019-16759
 

@@ -5453,6 +5453,7 @@ group "default" {
     "vault-ldap-nullbind-mock",
     "vbexperience-sortorder-xss-mock",
     "vbseo-mock",
+    "vbsso-forumwp-mock",
     "vbulletin-16759-mock",
     "vbulletin-1824-mock",
     "vbulletin-6129-mock",
@@ -55586,6 +55587,15 @@ target "vbseo-mock" {
   context    = "../docker/vbseo-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/vbseo-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "vbsso-forumwp-mock" {
+  name       = "vbsso-forumwp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vbsso-forumwp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vbsso-forumwp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
