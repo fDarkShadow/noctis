@@ -1568,6 +1568,7 @@ group "default" {
     "events-manager-6970-mock",
     "eventum-forgot-password-xss-mock",
     "eventum-login-xss-mock",
+    "everest-backup-10028-mock",
     "everest-forms-pro-5927-mock",
     "everest-frontend-listing-mock",
     "everfocus-lfi-mock",
@@ -2176,6 +2177,7 @@ group "default" {
     "humax-hg100r-mock",
     "hummingbird-log-mock",
     "husky-116401-mock",
+    "hustle-cas-nimble-mock",
     "hybridauth-edoc-clipbucket-kaseya-mock",
     "hybris-mock",
     "hydrabooking-68027-mock",
@@ -2209,6 +2211,7 @@ group "default" {
     "ibm-symphony-mock",
     "ibm-tem-6113-mock",
     "ibm-verify-access-mock",
+    "ibm-verify-privilege-mock",
     "ibm-wcm-0714-mock",
     "ibm-wcm-6735-mock",
     "iboutique-mock",
@@ -5295,6 +5298,7 @@ group "default" {
     "totalcalendar-mock",
     "totaljs-mock",
     "totemomail-mock",
+    "totolink-ex200-mock",
     "totolink-n300rt-mock",
     "totolink-shttpd-mock",
     "totolink-t6-mock",
@@ -6485,7 +6489,7 @@ group "default" {
     "wp-lot4178-mock",
     "wp-lot4183-mock",
     "wp-lot4185-mock",
-    "wp-lot4191-mock",
+    "wp-lot4188-mock",
     "wp-lot464-mock",
     "wp-lot499-mock",
     "wp-lot502-mock",
@@ -20896,6 +20900,15 @@ target "eventum-login-xss-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "everest-backup-10028-mock" {
+  name       = "everest-backup-10028-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/everest-backup-10028-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/everest-backup-10028-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "everest-forms-pro-5927-mock" {
   name       = "everest-forms-pro-5927-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -26340,6 +26353,15 @@ target "husky-116401-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "hustle-cas-nimble-mock" {
+  name       = "hustle-cas-nimble-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hustle-cas-nimble-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hustle-cas-nimble-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "hybridauth-edoc-clipbucket-kaseya-mock" {
   name       = "hybridauth-edoc-clipbucket-kaseya-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -26632,6 +26654,15 @@ target "ibm-verify-access-mock" {
   context    = "../docker/ibm-verify-access-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ibm-verify-access-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ibm-verify-privilege-mock" {
+  name       = "ibm-verify-privilege-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ibm-verify-privilege-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ibm-verify-privilege-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -54212,6 +54243,15 @@ target "totemomail-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "totolink-ex200-mock" {
+  name       = "totolink-ex200-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/totolink-ex200-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/totolink-ex200-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "totolink-n300rt-mock" {
   name       = "totolink-n300rt-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -64907,12 +64947,12 @@ target "wp-lot4185-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
-target "wp-lot4191-mock" {
-  name       = "wp-lot4191-mock-${variant}"
+target "wp-lot4188-mock" {
+  name       = "wp-lot4188-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
-  context    = "../docker/wp-lot4191-mock"
+  context    = "../docker/wp-lot4188-mock"
   dockerfile = "Dockerfile.${variant}"
-  tags       = ["noctis/wp-lot4191-mock:${variant}"]
+  tags       = ["noctis/wp-lot4188-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
