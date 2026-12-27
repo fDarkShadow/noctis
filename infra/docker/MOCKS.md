@@ -29663,6 +29663,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-popup4phone-mock
 - wordpress-popup4phone/CVE-2024-3231
 
+## wordpress-poststage-mock
+- wordpress-calendapp/CVE-2024-13669
+- wordpress-post-sync/CVE-2024-13634
+- wordpress-r3w-instafeed/CVE-2024-13678
+- wordpress-stageshow/CVE-2024-13705
+- wordpress-wp-image-uploader/CVE-2024-13706
+
 ## wordpress-premium-2026-mock
 - wordpress-betterdocs-pro/CVE-2026-4348
 - wordpress-betterdocs-pro/CVE-2026-7515
