@@ -545,6 +545,10 @@ variable that was never stored (its step failed — a `condition:` can't guard t
 item) iterate nothing; any other non-array value or error aborts the test; more than 10,000
 items are truncated with a warning (the builder gets a 5M-operation Rhai budget to get there).
 
+A `script` step has 1M Rhai operations and 10 s, `over_expr:` 5M, a `condition:` 100,000. A
+script past either limit aborts the test with a `test error` warning naming the feed and step.
+Scripts run synchronously on the scan's worker threads: keep loops linear.
+
 ## Test infrastructure (infra/)
 
 ### Adding a new vulnerability
