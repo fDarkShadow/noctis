@@ -3726,6 +3726,7 @@ group "default" {
     "nodesforum-mock",
     "noindex-mc4wp-wp-2024-mock",
     "nominas-mock",
+    "noptin-newspack-mock",
     "nordex-nc2-5408-mock",
     "norman-security-suite-detect-mock",
     "nortel-annex-telnet-mock",
@@ -6396,6 +6397,7 @@ group "default" {
     "wordpress-lot5343-mock",
     "wordpress-lot5349-mock",
     "wordpress-lot5361-mock",
+    "wordpress-lot5377-mock",
     "wordpress-lot57-mock",
     "wordpress-lot609-mock",
     "wordpress-lot634-mock",
@@ -40603,6 +40605,15 @@ target "nominas-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "noptin-newspack-mock" {
+  name       = "noptin-newspack-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/noptin-newspack-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/noptin-newspack-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "nordex-nc2-5408-mock" {
   name       = "nordex-nc2-5408-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -64502,6 +64513,15 @@ target "wordpress-lot5361-mock" {
   context    = "../docker/wordpress-lot5361-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-lot5361-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-lot5377-mock" {
+  name       = "wordpress-lot5377-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-lot5377-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-lot5377-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
