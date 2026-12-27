@@ -1,7 +1,11 @@
 {
   "wordpress-cryptocurrency-widgets-for-elementor/CVE-2024-53739.yaml": "6d3a1abb67061685221e24b22e74db25761bb51f1da939e62e941ccc3b7b3f3c",
+  "wordpress-ghost/CVE-2024-34559.yaml": "5ca32d154a4ec022a389c32a071216e3ed048edb1f14b862e308c479f7532d7b",
+  "wordpress-import-users-from-csv-with-meta/CVE-2024-38787.yaml": "4721acfcbaa6fc93e44bd2a0e8f52fce733635b1821db647669df7a1f68e445c",
+  "wordpress-justified-image-grid/CVE-2024-43989.yaml": "ab202901f80402e9a2bdc889e66a677f3c2e340dd5fe9dd9e650d9b8e7e35c24",
   "wordpress-kali-forms/CVE-2024-22305.yaml": "3fd293ac7b994d17f95483a56ca83b2243b9c959688fb948aa6dcf4cd3f85742",
   "wordpress-layouts-for-elementor/CVE-2024-30533.yaml": "ab36a07dbf816db3afaf23f15273b32d388b8a52a2042a47d2177cb4577e1148",
+  "wordpress-live-support-tickets/CVE-2024-49235.yaml": "9017a85351aa159c912b2dce65c23f3a18dfd785024770ed08f4d782a2e5d345",
   "wordpress-salesking/CVE-2024-22154.yaml": "896bede87f89f0491dec8f4ff6e16df6caa797e170a12f7e290a720b903a1d8b",
   "wordpress-total-upkeep/CVE-2024-24869.yaml": "96b39812075e20b35008034e3966fa0c54c897c526dd6bc4006a493ab27424b0",
   "wordpress-partners/CVE-2024-56059.yaml": "0a403f7155ddacbb127b069fe88a4e5bd40b22cacb1cf6e0ff6c94140c74a7b1",
