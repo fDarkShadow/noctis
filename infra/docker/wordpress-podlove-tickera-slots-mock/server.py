@@ -73,7 +73,9 @@ class Handler(BaseHTTPRequestHandler):
                 return self._home([])
             return self._send(200, "[]" if VULN else "Authentication required", "text/html")
         if path == "/":
-            return self._home([])
+            return self._home(["wp-time-slots-booking-form/js/public.js"] if CASE == "noreadme" else [])
+        if CASE == "noreadme":
+            return self._send(404, "Not found")
         if path == PLUGINS + "wp-time-slots-booking-form/README.txt":
             return self._send(200, f"=== WP Time Slots Booking Form ===\nStable tag: {'1.2.11' if VULN else '1.2.12'}\n\n== Description ==\n")
         return self._send(404, "Not found")
@@ -92,10 +94,16 @@ class Handler(BaseHTTPRequestHandler):
     def _dropshipping(self, path, query):
         version = "5.0.4" if VULN else "6.0.1"
         base = PLUGINS + "woocommerce-dropshipping/"
+        if CASE == "stale":
+            # Readme left behind by the release, changelog up to date.
+            if path == base + "readme.txt":
+                return self._send(200, "=== WooCommerce Dropshipping ===\nStable tag: 4.0.0\n")
+            if path == base + "changelog.txt":
+                return self._send(200, f"*** WooCommerce Dropshipping Changelog ***\n\n2024-01-10 - version {version}\n")
         if CASE == "changelog":
             if path == base + "changelog.txt":
                 return self._send(200, f"*** WooCommerce Dropshipping Changelog ***\n\n2024-01-10 - version {version}\n* Update.\n\n2023-05-02 - version 4.9.0\n* Fix.\n")
-        elif path == base + "readme.txt":
+        elif not CASE and path == base + "readme.txt":
             return self._send(200, f"=== WooCommerce Dropshipping ===\nStable tag: {version}\n\n== Description ==\n")
         return self._send(404, "Not found")
 
