@@ -17502,6 +17502,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - mattermost/mattermost-detect
 
 ## maxaddons-wzone-xstore-xss-mock
+- wordpress-max-addons-pro-bricks/CVE-2024-32951
 - wordpress-max-addons-pro-bricks/CVE-2024-32952
 - wordpress-woozone/CVE-2024-33548
 - wordpress-wp-media-category-management/CVE-2024-32950
@@ -28994,6 +28995,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-midtrans-mock
 - wordpress-midtrans-woocommerce/CVE-2026-39758
+
+## wordpress-missing-authz-lot5156-mock
+- wordpress-bookingpress/CVE-2024-34799
+- wordpress-jw-player/CVE-2024-33931
+- wordpress-rometheme/CVE-2024-33919
+- wordpress-woocommerce-aweber/CVE-2024-33944
 
 ## wordpress-mobilechief-captcha-xss-mock
 - wordpress-mobilechief/wordpress-mobilechief-captcha-demo-xss
