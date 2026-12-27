@@ -1,8 +1,13 @@
 {
   "alpine-halo9/CVE-2024-23962.yaml": "5ad546fe90a91c0ea411c10d00f09af76104d7c45455d5b5c07f43aed0ac66f9",
   "folio/CVE-2024-23685.yaml": "4ff1171822d1e0642094eb49d3e7d98cc0caf94bc4010bd0c51c2567d6111056",
+  "wordpress-assistant/CVE-2024-33538.yaml": "61fcb77854295eeddc9d718b972b3b967b093cc45f3d652bbf47811329d8b049",
+  "wordpress-easy-custom-auto-excerpt/CVE-2024-3312.yaml": "e06a6599ee5a4bff4c3c7a1db72d7bfe0a03c2830296cc98c3955291e9198b3e",
   "wordpress-pilotpress/CVE-2024-23524.yaml": "bb65fa5ac55d4bb7df71afafadb301ec39b01aa74c748beff2657474acff7c0e",
   "wordpress-post-thumbnail-editor/CVE-2024-24845.yaml": "3bd0b3609d204e06ec59ea6a17a11539b8f3a6bba7f7312b55481858822ec4ee",
+  "wordpress-smartcrawl-seo/CVE-2024-3287.yaml": "76ef8d351bbb7b2093899848a31f3dfd2b81b8dae6a4bdd91df0211eb6863722",
+  "wordpress-user-meta/CVE-2024-33575.yaml": "2a4bf3fcb545d74f37b57be26356fbb32a3b392881d0cf2681a3f84083cdcb43",
+  "wordpress-woozone/CVE-2024-33545.yaml": "77e4f0fa7c0468fb2d906356805f3cc6bffb5351d0add1dade9ce50b291767c1",
   "wordpress-wp-dummy-content-generator/CVE-2024-24805.yaml": "c3e7c8cae3f75c317da0be779f02c98bcb848fb1be40945e2cf40e07caac1d47",
   "wordpress-wp-maintenance/CVE-2024-1472.yaml": "38b42612670f791fa433e591493d8cb00d310ec8f63567421d87460c259989ea",
   "wordpress-maintenance-page/CVE-2024-1462.yaml": "4fa10cf1198a91f6a5e6ba8c7c5f961f98abfc67cc7cdd01fd936191a7b7d659",
