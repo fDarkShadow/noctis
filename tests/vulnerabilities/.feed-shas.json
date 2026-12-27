@@ -14,7 +14,7 @@
   "wordpress-seo-help/CVE-2024-12156.yaml": "98c53f7cdad2e6f2d6e9be9c1cf8631bdc32b0f18444cdeeeb8065d0fffe6e99",
   "wordpress-seraphinite-discount/CVE-2024-12160.yaml": "3993a7522f803cb509dcbf7c65de10277d0229a958238180a4cf0a360ec3e585",
   "wordpress-smartemailing/CVE-2024-12261.yaml": "d146eab8b170eeabe9598f363718bc21789d80dc6f2991e6c6fac38d78b5e2bc",
-  "wordpress-stageshow/CVE-2024-13705.yaml": "ef98c56fac250677858be4b89ae5a8cf6153960e56509f5557564e67bf203e1c",
+  "wordpress-stageshow/CVE-2024-13705.yaml": "2e218fd207000ea6b9b135c1e4ef97a06f7ea85c4eed9f2d6799267b8ffe4d7d",
   "wordpress-um-gallery/CVE-2024-12162.yaml": "0cd1baa9741155de3a14f0881f6cd82fc946b0ee9432594b1881cc67a9d762dd",
   "wordpress-wp-event-manager/CVE-2024-0976.yaml": "57583cbd8cda871a9a524d24163835dc3b1204dbe4695c1de8dc52b48ed47c51",
   "wordpress-wp-image-uploader/CVE-2024-13706.yaml": "b47b1751e5ef97642a80a5d4faffdaf72da9c3a24fc9ae69c2742363f6331b06",
