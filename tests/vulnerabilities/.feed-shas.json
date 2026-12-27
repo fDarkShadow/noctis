@@ -1,4 +1,9 @@
 {
+  "wordpress-friends/CVE-2024-12028.yaml": "b2640c85395484134da2298049a496784f9e0894259ef71a61e405e76fd69867",
+  "wordpress-directorist/CVE-2024-12041.yaml": "1f6e019f9e9934463ff0f142479ab4b52c510bcae386128b7087118dbaac07f7",
+  "wordpress-evergreen-content-poster/CVE-2024-12071.yaml": "c9664ba4e271115ca2091991099fe43fde5d9a7aeed564f4146b59bd9aedc6e7",
+  "wordpress-learndash/CVE-2024-1208.yaml": "c96b81a43a7e18e1a7009b2491fdf02fb014dfb70d55654e9bf27548ab648090",
+  "wordpress-learndash/CVE-2024-1209.yaml": "862a97686aa574dd00e47b5da228d367e41c0274aecfe31443621aa441fc3e80",
   "wordpress-marketking/CVE-2024-12413.yaml": "529c7c724b9f892465de4f6fb8933d435d9e74de355be98c78049cbf96c37f32",
   "wordpress-multi-step-form/CVE-2024-12427.yaml": "beefc69985af14751c069546ffd3f955468648f6b8965814ea1a0bfdb0843d95",
   "wordpress-clickdesigns/CVE-2024-12559.yaml": "45430bc5eeea6526e2a6755a583cef71a0efbcfa3f69e501299474d4cd5939f1",
