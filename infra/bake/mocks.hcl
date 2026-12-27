@@ -558,6 +558,7 @@ group "default" {
     "blindblog-mock",
     "blis-care2x-seeyon-mock",
     "blob-blog-mock",
+    "blog2social-ibtana-staging-mock",
     "blogcms-mock",
     "blogengine-mock",
     "bloggeruniverse-mock",
@@ -12270,6 +12271,15 @@ target "blob-blog-mock" {
   context    = "../docker/blob-blog-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/blob-blog-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "blog2social-ibtana-staging-mock" {
+  name       = "blog2social-ibtana-staging-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/blog2social-ibtana-staging-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/blog2social-ibtana-staging-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
