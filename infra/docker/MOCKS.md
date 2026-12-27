@@ -12213,6 +12213,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-count-per-day/CVE-2015-5533
 - wordpress-court-reservation/CVE-2026-1250
 - wordpress-court-reservation/CVE-2026-127001
+- wordpress-cowidgets-elementor-addons/CVE-2024-37419
 - wordpress-cozystay-theme/CVE-2025-49507
 - wordpress-cozystay-theme/CVE-2025-49508
 - wordpress-creatify-theme/CVE-2025-60236
@@ -12945,6 +12946,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-soledad-theme/CVE-2025-64188
 - wordpress-soledad-theme/CVE-2025-8105
 - wordpress-soledad-theme/CVE-2026-121684
+- wordpress-sp-client-document-manager/CVE-2024-37224
 - wordpress-spare-theme/CVE-2025-31919
 - wordpress-speedycache/CVE-2023-49746
 - wordpress-spike-theme/CVE-2025-69168
@@ -13121,6 +13123,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-woocommerce-lottery/CVE-2026-32580
 - wordpress-woocommerce-openpos/CVE-2024-37932
 - wordpress-woocommerce-openpos/CVE-2024-37933
+- wordpress-woocommerce-openpos/CVE-2024-37935
 - wordpress-woocommerce-payments/CVE-2023-35915
 - wordpress-woocommerce-payments/CVE-2023-35916
 - wordpress-woocommerce-payments/CVE-2023-49828
@@ -15500,6 +15503,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## kivicare-mock
 - kivicare/CVE-2026-2991
+
+## kivo-rehub-lot4164-mock
+- armember/CVE-2024-30223
+- wordpress-arforms-form-builder/CVE-2024-31270
+- wordpress-betterdocs/CVE-2024-30226
+- wordpress-cf-geoplugin/CVE-2024-30227
+- wordpress-rehub/CVE-2024-31231
 
 ## kiwi-syslog-mock
 - kiwi-syslog/kiwi-syslog-login-user-enumeration
@@ -19368,6 +19378,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-newsletters-lite/CVE-2026-12583
 - wordpress-newsletters-lite/CVE-2026-3018
 
+## newspack-blocks-mock
+- wordpress-newspack-blocks/CVE-2024-37115
+
 ## newsportal-post-xss-mock
 - newsportal/newsportal-post-newsgroups-xss
 
@@ -21613,6 +21626,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## plume-cms-mock
 - plume-cms/CVE-2006-0725
+
+## pmpro-twocheckout-mock
+- wordpress-paid-memberships-pro/CVE-2024-37277
 
 ## pms-10261-mock
 - wordpress-paid-member-subscriptions/CVE-2024-10261
@@ -29655,6 +29671,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-newsletter-subscription/CVE-2024-44012
 - wordpress-wp-ticket-ultra/CVE-2024-44011
 - wordpress-wptravelly/CVE-2024-43212
+
+## wp-lot4185-mock
+- wordpress-ahime-image-printer/CVE-2024-49245
+- wordpress-ssv-mailchimp/CVE-2024-49285
+- wordpress-wpoptin/CVE-2024-47645
+- wordpress-wpspx/CVE-2024-44034
 
 ## wp-lot464-mock
 - eduadmin-booking/CVE-2026-62101
