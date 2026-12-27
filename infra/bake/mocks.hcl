@@ -5332,6 +5332,7 @@ group "default" {
     "tomcat-release-notes-detect-mock",
     "tooljet-137963-mock",
     "tooljet-health-mock",
+    "toolkit-payplus-ideapush-woffice-xss-mock",
     "topic-calendar-0872-mock",
     "tornado-cms-mock",
     "torrenttrader-mock",
@@ -54636,6 +54637,15 @@ target "tooljet-health-mock" {
   context    = "../docker/tooljet-health-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/tooljet-health-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "toolkit-payplus-ideapush-woffice-xss-mock" {
+  name       = "toolkit-payplus-ideapush-woffice-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/toolkit-payplus-ideapush-woffice-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/toolkit-payplus-ideapush-woffice-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
