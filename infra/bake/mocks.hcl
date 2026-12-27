@@ -5600,6 +5600,7 @@ group "default" {
     "vnc-mock",
     "vnc-security-types-mock",
     "vnc-server-detect-mock",
+    "vod-infomaniak-mock",
     "vodafone-h500s-mock",
     "voipnow-mock",
     "voltronic-mock",
@@ -57023,6 +57024,15 @@ target "vnc-server-detect-mock" {
   context    = "../docker/vnc-server-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/vnc-server-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "vod-infomaniak-mock" {
+  name       = "vod-infomaniak-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vod-infomaniak-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vod-infomaniak-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
