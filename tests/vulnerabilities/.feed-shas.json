@@ -1,9 +1,9 @@
 {
-  "wordpress-ai-responsive-gallery-album/CVE-2024-52467.yaml": "2b67f871cfcee90e62d53de8065e26c400612a8bcc54af9304ec36ea5456a2e1",
-  "wordpress-amr-shortcodes/CVE-2024-52464.yaml": "1b56d719e007aa763840a0f31c273cdb319909a31d0bece5cf540a930a9fe6e9",
+  "wordpress-ai-responsive-gallery-album/CVE-2024-52467.yaml": "7c9defa9b8d01ba05e38084339f595399468cd9bdee549f3dc58160ee54624fa",
+  "wordpress-amr-shortcodes/CVE-2024-52464.yaml": "010432ce88777b5c4f6588c9ca7aacc60af5e10b9cc4716032ea7726295cb0ab",
   "wordpress-explara-events/CVE-2024-52466.yaml": "100fd80a1e9794cd371b0b443c0af31253d4406db439cf4b6bbc133281c6bb71",
   "wordpress-leadboxer/CVE-2024-52468.yaml": "baf84cab87e4945e65a00e65856a68f28c226c78fa59d15460b803cbbeb9d62a",
-  "wordpress-lgpd-framework/CVE-2024-52465.yaml": "9c7e1a2c94a9fd6fb6568d816cfac0cad90e7106bdb1d400fc1020e8ffdee5f3",
+  "wordpress-lgpd-framework/CVE-2024-52465.yaml": "0ce166672d6aab986f71557ba1d756d9768e2266ccc35d94b00e16b8992a222f",
   "wordpress-mg-post-contributors/CVE-2024-51701.yaml": "01213a92986a898fe5697f7d7429dda2c81899722e3ed9b92116738f0f76024b",
   "wordpress-truenorth-srcset/CVE-2024-51702.yaml": "d5e75f432bebacb11cc5e10d9767d7b33d4d050b52267fc390daa004aa5e80e1",
   "wordpress-wp-basics/CVE-2024-51703.yaml": "aa68459a11d5f325bc29f2025700897959c7a3941480e627260f5e64749a4e87",
