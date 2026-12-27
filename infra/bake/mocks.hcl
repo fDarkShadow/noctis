@@ -424,6 +424,7 @@ group "default" {
     "avtech-verifycode-mock",
     "awcm-1668-mock",
     "awcm-mock",
+    "awesome-support-30539-mock",
     "awiki-index-page-lfi-mock",
     "awkblog-mock",
     "awstats-awredir-xss-mock",
@@ -3680,6 +3681,7 @@ group "default" {
     "newsportal-post-xss-mock",
     "nextcloud-mcp-mock",
     "nextcloudpi-mock",
+    "nextgen-gallery-3097-mock",
     "nextgen-gallery-filetree-mock",
     "nextgen-smooth-gallery-xss-mock",
     "nextjs-mock",
@@ -11035,6 +11037,15 @@ target "awcm-mock" {
   context    = "../docker/awcm-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/awcm-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "awesome-support-30539-mock" {
+  name       = "awesome-support-30539-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/awesome-support-30539-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/awesome-support-30539-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -40167,6 +40178,15 @@ target "nextcloudpi-mock" {
   context    = "../docker/nextcloudpi-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/nextcloudpi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "nextgen-gallery-3097-mock" {
+  name       = "nextgen-gallery-3097-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/nextgen-gallery-3097-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/nextgen-gallery-3097-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
