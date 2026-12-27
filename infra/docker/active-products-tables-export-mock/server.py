@@ -2,7 +2,8 @@
 """Active Products Tables for WooCommerce export (CVE-2024-32691).
 
 MOCK_MODE: vuln (1.0.6.2) | patched (1.0.6.3, export answers "0") | blocked (1.0.6.2 readme, admin-ajax
-refused) | other (no plugin) | catchall (the export text on every request). MOCK_DIR: install sub-directory.
+refused) | other (no plugin) |
+inactive (1.0.6.2 readme left by a deactivated plugin) | catchall (the export text on every request). MOCK_DIR: install sub-directory.
 """
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -44,10 +45,10 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(404, "Not found")
         if MODE == "blocked":
             return self._send(403, "Forbidden")
-        if MODE == "other" or form.get("action") != ["woot_get_smth"]:
+        if MODE in ("other", "inactive") or form.get("action") != ["woot_get_smth"]:
             return self._send(400, "0")
         if form.get("what") != ["export"]:
-            return self._send(200, "")
+            return self._send(200, '<div class="woot-content-in-popup"></div>')
         self._send(200, "0" if MODE == "patched" else EXPORT)
 
 
