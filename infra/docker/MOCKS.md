@@ -6221,6 +6221,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## foosun-dotnetcms-mock
 - foosun-dotnetcms/CVE-2015-20128
 
+## foreman-7012-mock
+- foreman/CVE-2024-7012
+
 ## forgerock-openam-mock
 - forgerock-openam/CVE-2021-35464
 
@@ -20164,6 +20167,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## opsview-agent-mock
 - opsview-agent/CVE-2023-28354
 
+## opti-marketing-6928-mock
+- wordpress-opti-marketing/CVE-2024-6928
+
 ## option-cloudgate-detect-mock
 - option-cloudgate/option-cloudgate-detect
 
@@ -25177,6 +25183,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## truebooker-61950-mock
 - wordpress-truebooker/CVE-2026-61950
 
+## truebooker-6924-mock
+- wordpress-truebooker/CVE-2024-6924
+
 ## trust-payments-28942-mock
 - wordpress-trust-payments/CVE-2025-28942
 
@@ -25746,6 +25755,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## vikunja-mock
 - vikunja/CVE-2026-91973
+
+## viral-signup-6926-mock
+- wordpress-viral-signup/CVE-2024-6926
 
 ## viralad-mock
 - wordpress-arielbrailovsky-viralad/CVE-2025-2106
@@ -29427,6 +29439,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-maanstore-api/CVE-2024-50487
 - wordpress-meetup/CVE-2024-50483
 - wordpress-swoop-password-free-authentication/CVE-2024-50478
+
+## wp-lot4144-mock
+- wordpress-advanced-personalization/CVE-2024-52411
+- wordpress-airin-blog-theme/CVE-2024-52413
+- wordpress-ajax-random-posts/CVE-2024-52409
+- wordpress-referrer-detector/CVE-2024-52410
+- wordpress-xin-theme/CVE-2024-52412
 
 ## wp-lot416-mock
 - wordpress-headless-sso/CVE-2026-28149
