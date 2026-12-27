@@ -3,7 +3,8 @@
 Posts, Jupiter X Core). Replies copy the ones read on the real plugins (Jupiter X Core: readme/asset only).
 
 LOT5337_MODE: vuln or patched. LOT5337_PRODUCT: cf7del, cf7list, simpleshop, lvp, jupiterx.
-LOT5337_VARIANT: other, noreadme, readme (no active surface), echo, catchall, nginx.
+LOT5337_VARIANT: other, noreadme, readme (no active surface), echo, catchall, nginx,
+json (later releases answer the refusal in JSON).
 """
 import os
 import re
@@ -95,6 +96,9 @@ class Handler(BaseHTTPRequestHandler):
             self._send(200, '{"success":true,"data":"%s"}' % NONCE, "application/json")
         elif form.get("action") == "dnd_codedropz_upload_delete" and form.get("security") == NONCE:
             # No file of that name exists, on either build.
+            if VARIANT == "json":
+                self._send(200, '{"success":false,"data":"Error: Unauthorized Request!"}', "application/json")
+                return
             self._send(200, "It's not a valid upload directory" if VULN else "Error: Unauthorized Request!")
         else:
             self._send(400, "0")
