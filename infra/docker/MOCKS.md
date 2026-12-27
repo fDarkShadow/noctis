@@ -3075,6 +3075,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - cisco-sdwan/CVE-2026-20127
 - cisco-sdwan/CVE-2026-20182
 
+## cisco-sip-phone-mock
+- cisco-ip-phone/CVE-2024-20445
+
 ## cisco-small-business-router-detect-mock
 - cisco-rv/cisco-small-business-router-detect
 
@@ -3433,6 +3436,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## codeastro-attendance-mock
 - codeastro-attendance/CVE-2026-37749
+
+## codeastro-house-rental-mock
+- codeastro-house-rental/CVE-2024-2076
 
 ## codeastro-membership-mock
 - codeastro-membership/CVE-2025-70148
@@ -29358,6 +29364,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-ecab-taxi-mock
 - wordpress-ecab-taxi-booking-manager/CVE-2025-8898
+
+## wordpress-eleforms-mock
+- wordpress-eleforms/CVE-2024-2043
 
 ## wordpress-emd-widget-mock
 - wordpress-employee-spotlight/CVE-2025-53583

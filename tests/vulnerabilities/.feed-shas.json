@@ -18846,5 +18846,8 @@
   "wordpress-woo-product-table/CVE-2024-10813.yaml": "cafb82bb3a8ace28cf15bd4bf3dd178c8f767f21cb2d28cb20bf1f2b5ed93424",
   "wordpress-ultimate-auction/CVE-2024-6591.yaml": "a28c24dab4723fc6106638e30ff33c0f6ed5db8cea7120cab5ded9d3bb72332c",
   "wordpress-arforms-form-builder/CVE-2024-13785.yaml": "5ac9d62ab876e0e20af7357074dba772cb0c87ebcc5499b9af3aacbe8fadea3e",
-  "wordpress-civi-theme/CVE-2024-13772.yaml": "62856848cca4cb860fb79d6e452787f795b7553ee0a91bb6db73e341c7405b93"
+  "wordpress-civi-theme/CVE-2024-13772.yaml": "62856848cca4cb860fb79d6e452787f795b7553ee0a91bb6db73e341c7405b93",
+  "wordpress-eleforms/CVE-2024-2043.yaml": "16feba4e2ba4b23e6cfcb5c54d0cc1e384cd538ac4bda8627794f17cbeb1c8a7",
+  "cisco-ip-phone/CVE-2024-20445.yaml": "d64da5ae32e69e856b320b389e2942ca8daffc0a9f0e76c0e68a67bc1ca06029",
+  "codeastro-house-rental/CVE-2024-2076.yaml": "92eb42a0ef0e1d5e67906dd6425f8b906dc6bdbf71e25eb719865ef8ee724a65"
 }
