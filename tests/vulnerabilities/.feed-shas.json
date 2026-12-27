@@ -1,7 +1,7 @@
 {
   "alpine-halo9/CVE-2024-23962.yaml": "5ad546fe90a91c0ea411c10d00f09af76104d7c45455d5b5c07f43aed0ac66f9",
   "folio/CVE-2024-23685.yaml": "4ff1171822d1e0642094eb49d3e7d98cc0caf94bc4010bd0c51c2567d6111056",
-  "wordpress-essential-grid/CVE-2024-3235.yaml": "201d8efe6fb02036e0d5cfc2ba4ed5e4f314d9ca2cfdd6212e808cca7eb1f70a",
+  "wordpress-essential-grid/CVE-2024-3235.yaml": "d00d142aea0dcebe0deb3b7727461be18286d4c1d016139cd61b51a735a9ae99",
   "wordpress-pepro-ultimate-invoice/CVE-2024-32518.yaml": "3ad1bcd97e64b155b18be01e2216c9d15427f4e895fa4ab9ce15e82101259ef6",
   "wordpress-pilotpress/CVE-2024-23524.yaml": "bb65fa5ac55d4bb7df71afafadb301ec39b01aa74c748beff2657474acff7c0e",
   "wordpress-post-thumbnail-editor/CVE-2024-24845.yaml": "3bd0b3609d204e06ec59ea6a17a11539b8f3a6bba7f7312b55481858822ec4ee",
@@ -2722,7 +2722,7 @@
   "wordpress-mighty-addons/CVE-2024-24846.yaml": "d66686b01eb57dcb952110aae70ecc8d140c6f062ed7dc90eedd5f84429eff9d",
   "wordpress-pdf-poster/CVE-2024-23508.yaml": "11da2d76000714b9246aa00d4489f25c7fcd4b0586688d52e16ed4b2c625bfba",
   "wordpress-woo-product-feed-pro/CVE-2024-24800.yaml": "c8632af11683e7dd4bac9f31834ffcff74f0ddf2042b4af150cb6c53c5c4bd43",
-  "wordpress-woo-product-feed-pro/CVE-2024-32513.yaml": "017506ae6c9dab936e984f8d6f3552be240bb288ffde01359e92134f18e66645",
+  "wordpress-woo-product-feed-pro/CVE-2024-32513.yaml": "3329f2fd44ed9f4920719b9b4dee4023a601320e5eb9739521bccd4746764a88",
   "wordpress-wp-editor/CVE-2024-24700.yaml": "68e6c65c7a7c919b19ef88239d40e28bb696862d5c926056fb6e672365ffb5b4",
   "wordpress-wp-timeline/CVE-2024-47323.yaml": "8b4f2e948dd84d9dba5368897fbf0a586dd2d7af3691777775481d6e5ecf66e6",
   "wordpress-xv-random-quotes/CVE-2024-13574.yaml": "36fa8ae961468b2887fdb3672b23a4e5e0e22ff93ccfdfe7493ed3730afda5ea",
