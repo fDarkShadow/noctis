@@ -9004,10 +9004,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-cf7-multi-step/CVE-2024-47331
 - wordpress-cf7-styler/CVE-2025-54028
 - wordpress-cf7-zoho/CVE-2025-49330
+- wordpress-check-pincode-for-woocommerce/CVE-2024-54333
 - wordpress-childhope-theme/CVE-2025-53434
 - wordpress-clanora-theme/CVE-2025-48106
 - wordpress-classiera-theme/CVE-2025-52722
 - wordpress-clearblue-ovulation-calculator/CVE-2025-60196
+- wordpress-clevernode-related-content/CVE-2024-54329
 - wordpress-click-pledge-connect/CVE-2025-28983
 - wordpress-click-pledge-connect/CVE-2025-32550
 - wordpress-cm-download-manager/CVE-2025-30910
@@ -9117,8 +9119,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-hot-coffee-theme/CVE-2025-69108
 - wordpress-icdsoft-reseller-store/CVE-2024-54320
 - wordpress-images-optimizer/CVE-2025-25163
+- wordpress-immotoolbox-connect/CVE-2024-54335
 - wordpress-in5-embed/CVE-2025-47642
 - wordpress-ingenioso-theme/CVE-2025-69117
+- wordpress-invoice-payment-for-woocommerce/CVE-2024-54328
 - wordpress-ioncube-tester-plus/CVE-2025-69411
 - wordpress-jcarousel/CVE-2024-54437
 - wordpress-jet-search/CVE-2025-49931
@@ -9318,6 +9322,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-ultimate-addons-contact-form-7/CVE-2026-82901
 - wordpress-ultimate-reviews/CVE-2024-25597
 - wordpress-uni-cpo/CVE-2025-10412
+- wordpress-universam/CVE-2024-54327
 - wordpress-universam/CVE-2025-60238
 - wordpress-urna-theme/CVE-2025-54689
 - wordpress-userfeedback-lite/CVE-2024-5902
