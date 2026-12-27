@@ -6226,6 +6226,7 @@ group "default" {
     "wordpress-masterstudy-lms-mock",
     "wordpress-material-dashboard-6079-mock",
     "wordpress-midtrans-mock",
+    "wordpress-missing-authz-lot5156-mock",
     "wordpress-mobilechief-captcha-xss-mock",
     "wordpress-motors-6806-mock",
     "wordpress-multi-purpose-mail-form-mock",
@@ -62733,6 +62734,15 @@ target "wordpress-midtrans-mock" {
   context    = "../docker/wordpress-midtrans-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-midtrans-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-missing-authz-lot5156-mock" {
+  name       = "wordpress-missing-authz-lot5156-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-missing-authz-lot5156-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-missing-authz-lot5156-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
