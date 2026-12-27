@@ -2,7 +2,8 @@
 # Mock of five WordPress plugins with cross-site scripting flaws found by their version: YITH Custom Login
 # (CVE-2024-8665), YITH WooCommerce Product Add-Ons (CVE-2024-35680), GTM Server Side (CVE-2024-8712), Kodex Posts likes
 # (CVE-2024-8713) and SliceWP (CVE-2024-8714). MOCK_PRODUCT picks one. MOCK_MODE: vuln, patched, other (another
-# plugin's readme), catchall (every path answers the same page). Kodex has no fixed release: its "patched" 2.5.1 is
+# plugin's readme), catchall (every path answers the same page), oldlayout (old releases: the readme under its other
+# file name, and for GTM the older description). Kodex has no fixed release: its "patched" 2.5.1 is
 # made up to exercise the upper bound.
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -29,7 +30,9 @@ def readme():
     if MODE == "other":
         return "=== Some Other Plugin ===\nStable tag: 1.0\n\n== Changelog ==\n\n= 1.0 =\n* First release\n"
     if PRODUCT == "gtm":  # the real README.txt is headed "Plugin Name"
-        head = "=== Plugin Name ===\nStable tag: " + VERSION + "\n\nThe GTM Server Side plugin by stape.io.\n"
+        head = "=== Plugin Name ===\nContributors: gtmserver,bukashk0zzz\nStable tag: " + VERSION + "\n"
+        if MODE != "oldlayout":
+            head += "\nThe GTM Server Side plugin by stape.io.\n"
     else:
         head = "=== " + TITLE + " ===\nStable tag: " + VERSION + "\n"
     return head + "\n== Changelog ==\n\n= " + VERSION + " =\n* Changes\n"
@@ -52,7 +55,10 @@ class Handler(BaseHTTPRequestHandler):
         page = "<!DOCTYPE html><html><head><title>Home</title></head><body><p>Home</p></body></html>"
         if MODE == "catchall":
             return self._send(200, page)
-        if path == PREFIX + "/wp-content/plugins/" + SLUG + "/" + README:
+        name = README
+        if MODE == "oldlayout":
+            name = "README.txt" if README == "readme.txt" else README
+        if path == PREFIX + "/wp-content/plugins/" + SLUG + "/" + name:
             return self._send(200, readme(), "text/plain")
         if path == PREFIX + "/":
             return self._send(200, page)
