@@ -53,7 +53,7 @@ class Handler(BaseHTTPRequestHandler):
         if path == readme:
             return self._send(200, f"=== {title} ===\nStable tag: {version}\n\n== Changelog ==\n\n= {version} =\n* Fixes\n", "text/plain")
         if PRODUCT == "wl":
-            return self.wishlist(path, query, fixed)
+            return self.wishlist(path, query, fixed or MODE == "older")
         return self._send(404, "Not found")
 
     def wishlist(self, path, query, fixed):
