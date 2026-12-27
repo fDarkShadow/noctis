@@ -237,7 +237,7 @@
   "wordpress-sender-net-automated-emails/CVE-2024-43126.yaml": "4105a14e19c2766330bca81c8346fd22a0ea4c1a4cb4086633c2c7191b87289d",
   "elaine/CVE-2024-42831.yaml": "a4eee3baf8f5fa51e953b52771afd938173d1687dfd9de23e7e2548384ece7bf",
   "wordpress-custom-banners/CVE-2024-8799.yaml": "7ed73bc6c68be579ecaf6f37a6bb01248b34f30f986348ea68389dc70b5ff7a0",
-  "wordpress-rabbit-loader/CVE-2024-8800.yaml": "ad085e53e6e13ea37c182df21fa5d9cafe77d582bafa5806d2b7ef6582161670",
+  "wordpress-rabbit-loader/CVE-2024-8800.yaml": "f2958c13d0cb3a1f0b97ce9cfe910043d8575962bb2b2391baacfca708c401a2",
   "wordpress-store-exporter/CVE-2024-8793.yaml": "c4de01dff62d4a97d61fcf4c5f71fda2a9c8bb1ab9fcf5fc65e984313f6ae637",
   "wordpress-wp-booking-system/CVE-2024-8797.yaml": "3cbb06bb9925567734d3f453f639df15f986616e7c4d7ac6edae30c62ca4bfc2",
   "kashipara-hotel-management/CVE-2024-42769.yaml": "d609595b2bdb337cb46718a37e14031a6302cbb6aa659fcc9c0f85c3de86b8db",

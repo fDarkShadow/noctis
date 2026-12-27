@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 # Mock of the WordPress plugin readmes of CVE-2024-8793 (Store Exporter), -8797 (WP Booking System),
 # -8799 (Custom Banners) and -8800 (RabbitLoader). MOCK_PRODUCT picks one.
-# MOCK_MODE: vuln, patched, other (another product's readme under the same path).
+# MOCK_MODE: vuln, patched, other (another product's readme under the same path), oldtitle (affected release
+# under the readme title early releases used: RabbitLoader was "Rabbit Loader").
 # Custom Banners has no fixed release: its "patched" version is made up.
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -21,7 +22,9 @@ PRODUCTS = {
     "rl": ("rabbit-loader", "RabbitLoader – Website Speed Optimization", "2.21.0", "2.21.1"),
 }
 SLUG, TITLE, VULN_VERSION, FIXED_VERSION = PRODUCTS[PRODUCT]
-VERSION = VULN_VERSION if MODE == "vuln" else FIXED_VERSION
+VERSION = VULN_VERSION if MODE in ("vuln", "oldtitle") else FIXED_VERSION
+if MODE == "oldtitle":
+    TITLE, VERSION = "Rabbit Loader", "2.11.0"
 README = f"{PREFIX}/wp-content/plugins/{SLUG}/readme.txt"
 
 
