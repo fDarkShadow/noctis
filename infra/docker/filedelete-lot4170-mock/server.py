@@ -27,6 +27,13 @@ CONTACT = ("An error occured when attempting to delete your social media icon fr
            "If this issue persists, please contact the plugin author.")
 
 
+def harmless(f, param):
+    """Only the file-free probes are accepted, so a feed naming a real path fails its test."""
+    if param == "idlist":
+        return f.get(param) == ""
+    return f.get(param, "").lstrip("/").startswith("noctis-")
+
+
 class Handler(BaseHTTPRequestHandler):
     def log_message(self, *args):
         pass
@@ -70,13 +77,13 @@ class Handler(BaseHTTPRequestHandler):
                   "contact-page-with-google-map": ("remove_social_icon.php", "file_path")}
         if PRODUCT in ajax and path == "/wp-admin/admin-ajax.php":
             action, param = ajax[PRODUCT]
-            if VULN and f.get("action") == action and param in f:
+            if VULN and f.get("action") == action and harmless(f, param):
                 return self._send(200, self._reply(f))
             return self._send(400, "0")
         if PRODUCT in direct and VULN:
             script, param = direct[PRODUCT]
             if path == "/wp-content/plugins/%s/%s" % (PRODUCT, script):
-                return self._send(200, self._reply(f) if f.get(param) else "")
+                return self._send(200, self._reply(f) if f.get(param) and harmless(f, param) else "")
         self._send(404, "Not found")
 
 

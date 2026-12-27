@@ -2933,7 +2933,7 @@
   "wordpress-analyse-uploads/CVE-2024-49253.yaml": "dccf0223aeb72901c28e1ff929ae32a62a1bd6ea90418fd10c0586c5e240c05b",
   "wordpress-contact-page-with-google-map/CVE-2024-52447.yaml": "c3f7b35257a3d6ddb9183aa898898c8b2a382ee72a4065c929a8d6c9360a986c",
   "wordpress-free-download-manager/CVE-2024-49315.yaml": "75536c5f72a21a54c5d1f5c2199f366ad9f1afaf351b020d63bbab3677350abc",
-  "wordpress-globe-gateway-e4/CVE-2024-52371.yaml": "cd2e6502e9847c2b0953bb326e50b23e7a247a15ace7a56ea597739dfea6d5b9",
+  "wordpress-globe-gateway-e4/CVE-2024-52371.yaml": "b087eaf6473f4e96438e9db907463269170d5527fd0540945476d068db8b442e",
   "wordpress-woo-product-design/CVE-2024-50509.yaml": "ac3942d4adce5992ed467e5ac628cccf599ff7485e1b5677c079ad29ef0b6b0e",
   "flatpress/CVE-2020-35241.yaml": "4490fdfed4b9912b827744c11404acf30fb86c13e4e77fd6ba667de9613d710a",
   "flatpress/CVE-2021-41432.yaml": "d54fab1f818e670936e11db496df90921b0ceed87667085f6692621df5dd3b10",
