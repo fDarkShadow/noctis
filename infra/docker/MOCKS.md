@@ -27360,6 +27360,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-sovratec-case-management/CVE-2024-49324
 - wordpress-sovratec-case-management/CVE-2024-49324-upload
 
+## wordpress-cve-2024-lot4147-mock
+- wordpress-eyewear-prescription-form/CVE-2024-54239
+- wordpress-firebase-otp-authentication/CVE-2024-54294
+- wordpress-mail-picker/CVE-2024-54273
+
 ## wordpress-dash-mock
 - wordpress-dash/CVE-2025-31049
 
