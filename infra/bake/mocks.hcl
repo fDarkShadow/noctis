@@ -2270,6 +2270,7 @@ group "default" {
     "icecms-square-mock",
     "icecoder-mock",
     "icehrm-login-key-xss-mock",
+    "icehrm-next-xss-mock",
     "icewarp-55507-mock",
     "icewarp-detect-mock",
     "icewarp-webmail-mock",
@@ -6968,6 +6969,7 @@ group "default" {
     "xrms-mock",
     "xspringboot-gestsup-rqq-mock",
     "xss-lot5215-mock",
+    "xss-lot5248-mock",
     "xss-readme-lot5114-mock",
     "xstore-3326-mock",
     "xstore-33552-mock",
@@ -27428,6 +27430,15 @@ target "icehrm-login-key-xss-mock" {
   context    = "../docker/icehrm-login-key-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/icehrm-login-key-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "icehrm-next-xss-mock" {
+  name       = "icehrm-next-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/icehrm-next-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/icehrm-next-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -69493,6 +69504,15 @@ target "xss-lot5215-mock" {
   context    = "../docker/xss-lot5215-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/xss-lot5215-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "xss-lot5248-mock" {
+  name       = "xss-lot5248-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/xss-lot5248-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/xss-lot5248-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
