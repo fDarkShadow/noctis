@@ -14010,6 +14010,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## igd-drive-mock
 - wordpress-integrate-google-drive/CVE-2025-12139
 
+## igd-users-mock
+- wordpress-integrate-google-drive/CVE-2024-32949
+
 ## igel-os-mock
 - igel-os/CVE-2025-34082
 
@@ -27668,9 +27671,6 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-iframe-admin-pages-mock
 - wordpress-iframe-admin-pages/iframe-admin-pages-url-xss
-
-## wordpress-igd-users-mock
-- wordpress-integrate-google-drive/CVE-2024-32949
 
 ## wordpress-image-export-download-traversal-mock
 - wordpress-image-export/wordpress-image-export-download-traversal

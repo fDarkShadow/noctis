@@ -2240,6 +2240,7 @@ group "default" {
     "ifm-o3d-mock",
     "igallery-xss-mock",
     "igd-drive-mock",
+    "igd-users-mock",
     "igel-os-mock",
     "ignition-comment-blog-lfi-mock",
     "ignition-mock",
@@ -6027,7 +6028,6 @@ group "default" {
     "wordpress-hiecor-mock",
     "wordpress-hippoo-mock",
     "wordpress-iframe-admin-pages-mock",
-    "wordpress-igd-users-mock",
     "wordpress-image-export-download-traversal-mock",
     "wordpress-imithemes-listing-mock",
     "wordpress-in5-embed-upload-mock",
@@ -26892,6 +26892,15 @@ target "igd-drive-mock" {
   context    = "../docker/igd-drive-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/igd-drive-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "igd-users-mock" {
+  name       = "igd-users-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/igd-users-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/igd-users-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -60765,15 +60774,6 @@ target "wordpress-iframe-admin-pages-mock" {
   context    = "../docker/wordpress-iframe-admin-pages-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-iframe-admin-pages-mock:${variant}"]
-  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
-}
-
-target "wordpress-igd-users-mock" {
-  name       = "wordpress-igd-users-mock-${variant}"
-  matrix     = { variant = ["vuln", "patched"] }
-  context    = "../docker/wordpress-igd-users-mock"
-  dockerfile = "Dockerfile.${variant}"
-  tags       = ["noctis/wordpress-igd-users-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
