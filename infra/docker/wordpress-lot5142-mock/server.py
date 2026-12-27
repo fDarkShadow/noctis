@@ -43,7 +43,14 @@ class Handler(BaseHTTPRequestHandler):
         query = parse_qs(url.query)
         if PRODUCT == "echo":
             return self._send(200, "<p>You asked for " + unquote(url.query) + "</p>")
-        readme = READMES.get(PRODUCT)
+        if PRODUCT == "ecustomers" and url.path == "/wp-admin/admin-post.php" and "wpecustomersdebug" in query:
+            value = query["wpecustomersdebug"][0]
+            if not VULN:
+                value = html.escape(value)
+            return self._send(200, '<h1>$_GET</h1><pre>array(2) {\n  ["page"]=>\n  string(12) "wpecustomers"\n'
+                              + '  ["wpecustomersdebug"]=>\n  string(' + str(len(value)) + ') "' + value + '"\n}\n</pre>')
+        # "ecustomers-readme": the plugin files are there but it is not active (no dump).
+        readme = READMES.get("ecustomers" if PRODUCT == "ecustomers-readme" else PRODUCT)
         if readme and url.path == "/wp-content/plugins/" + readme[0]:
             version = readme[2] if VULN else readme[3]
             return self._send(200, readme[1] + "Stable tag: " + version + "\n", "text/plain")
