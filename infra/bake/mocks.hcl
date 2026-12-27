@@ -2959,6 +2959,7 @@ group "default" {
     "lot5025-wp-xss-mock",
     "lot5030-wp-xss-mock",
     "lot5035-wp-xss-mock",
+    "lot5045-wp-mock",
     "lot514-mock",
     "lot516-mock",
     "lot558-2026-mock",
@@ -6024,6 +6025,7 @@ group "default" {
     "wordpress-cve-2024-lot4147-mock",
     "wordpress-cve-2024-lot4167-mock",
     "wordpress-cve-2024-lot5034-mock",
+    "wordpress-cve-2024-lot5049-mock",
     "wordpress-dash-mock",
     "wordpress-debug-tool-mock",
     "wordpress-debugger-troubleshooter-mock",
@@ -33394,6 +33396,15 @@ target "lot5035-wp-xss-mock" {
   context    = "../docker/lot5035-wp-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/lot5035-wp-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "lot5045-wp-mock" {
+  name       = "lot5045-wp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lot5045-wp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lot5045-wp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -60816,6 +60827,15 @@ target "wordpress-cve-2024-lot5034-mock" {
   context    = "../docker/wordpress-cve-2024-lot5034-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-cve-2024-lot5034-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-cve-2024-lot5049-mock" {
+  name       = "wordpress-cve-2024-lot5049-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-cve-2024-lot5049-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-cve-2024-lot5049-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
