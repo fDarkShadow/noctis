@@ -3252,6 +3252,8 @@
   "CVE-2017-17827": {"primary":[8.8],"secondary":[]},
   "CVE-2017-18123": {"primary":[8.6],"secondary":[]},
   "CVE-2017-18264": {"primary":[9.8],"secondary":[]},
+  "CVE-2024-41572": {"primary":[6.1],"secondary":[6.1]},
+  "CVE-2024-41591": {"primary":[6.1],"secondary":[6.1]},
   "CVE-2017-18356": {"primary":[8.8],"secondary":[]},
   "CVE-2017-18365": {"primary":[9.8],"secondary":[]},
   "CVE-2017-18510": {"primary":[8.8],"secondary":[]},

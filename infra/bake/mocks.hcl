@@ -1417,6 +1417,7 @@ group "default" {
     "download-counter-mock",
     "download-manager-2098-mock",
     "dragonfly-mock",
+    "draytek-41591-mock",
     "draytek-50994-mock",
     "draytek-8515-mock",
     "draytek-vigor-http-detect-mock",
@@ -3051,6 +3052,7 @@ group "default" {
     "lutron-telnet-mock",
     "luxcal-dloader-mock",
     "luxcal-sqli-mock",
+    "lwt-mock",
     "lyrion-mock",
     "lyris-5188-mock",
     "maccms-mock",
@@ -19743,6 +19745,15 @@ target "dragonfly-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "draytek-41591-mock" {
+  name       = "draytek-41591-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/draytek-41591-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/draytek-41591-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "draytek-50994-mock" {
   name       = "draytek-50994-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -34355,6 +34366,15 @@ target "luxcal-sqli-mock" {
   context    = "../docker/luxcal-sqli-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/luxcal-sqli-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "lwt-mock" {
+  name       = "lwt-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lwt-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lwt-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

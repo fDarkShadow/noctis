@@ -6080,6 +6080,8 @@
   "wordpress-wc-product-table-lite/CVE-2024-43128.yaml": "1d3f976402541237926ac5500db3126e69c409c7a98a23cfa7335f85a18c0d42",
   "wordpress-wp-bitly/CVE-2024-43209.yaml": "a07699558b82a6b4222cd84d2176e91a68dab3b97e96e83d0932800ffbea1de9",
   "wordpress-hello-agency-theme/CVE-2024-43341.yaml": "c7b92ef77cb1f72e8cdcd3094cf93e89fbc9730969f41214732ef32e85d4da36",
+  "draytek/CVE-2024-41591.yaml": "637478647795f11d69ea277284bcaa9a103aadd3ec2542aa360b559de5824c86",
+  "learning-with-texts/CVE-2024-41572.yaml": "7715004b1b652728bf7abef11f5305cfe3659e92ee78679df1ee95ea6c5a980a",
   "lighttpd/CVE-2010-0295.yaml": "ff9620d5e3e9011cfe9992f038a429bbba60f88f8716fe5018b46dd0793997cf",
   "lighttpd/CVE-2015-3200.yaml": "08af84550650e40ada3a1577bc7621418e6010f9cc753cdb275892cb933f97f2",
   "lighttpd/lighttpd-1-4-20-multiple.yaml": "38b23c81d803211bae201845bf1437a6fed27c3ec36b612e2df6a08a5e2842bb",
