@@ -4368,6 +4368,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## datacube3-mock
 - datacube3/CVE-2024-25833
+- datacube3/CVE-2024-34852
 
 ## datacycle-32820-mock
 - datacycle/CVE-2026-32820
@@ -13265,6 +13266,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-pricing-table-by-supsystic/CVE-2020-9392
 - wordpress-pricing-table-by-supsystic/CVE-2020-9393
 - wordpress-pricing-table-by-supsystic/CVE-2020-9394
+- wordpress-print-invoices-packing-slip-labels-for-woocommerce/CVE-2024-0957
 - wordpress-print-invoices-packing-slip-labels-for-woocommerce/CVE-2026-49056
 - wordpress-print-my-blog/CVE-2019-11565
 - wordpress-product-input-fields-for-woocommerce/CVE-2024-13359
@@ -14427,6 +14429,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## iball-baton-mock
 - iball/iball-baton-password-cgi-auth-bypass
 
+## ibarn-mock
+- ibarn/CVE-2024-38469
+
 ## ibill-pm-mock
 - ibill/CVE-2001-0839
 
@@ -14500,6 +14505,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - ibm-tivoli-endpoint-manager/CVE-2014-6113
 
 ## ibm-verify-access-mock
+- ibm-verify-access/CVE-2024-40700
 - ibm-verify-access/CVE-2025-36354
 - ibm-verify-access/ibm-verify-access-deserialization-rce
 
@@ -18005,6 +18011,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - microsoft-ssrs/CVE-2020-0618
 
 ## microweber-mock
+- microweber/CVE-2024-40101
 - microweber/CVE-2026-65694
 
 ## midi-synth-mock
@@ -21022,6 +21029,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## opentext-filr-mock
 - opentext-filr/CVE-2026-3266
+
+## openui-mock
+- openui/CVE-2024-10649
 
 ## openurgence-vaccin-mock
 - openurgence-vaccin/CVE-2010-1466
@@ -29196,6 +29206,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-schedule/CVE-2024-13891
 - wordpress-studiocart/CVE-2024-14015
 - wordpress-wp-e-customers/CVE-2024-13885
+
+## wordpress-lot5185-mock
+- wordpress-flaming-forms/CVE-2024-7691
+- wordpress-flaming-forms/CVE-2024-7692
+- wordpress-pray-for-me/CVE-2024-3966
 
 ## wordpress-lot57-mock
 - wordpress-contact-form-extender-for-divi-builder/CVE-2026-40769
