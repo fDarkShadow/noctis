@@ -32,7 +32,7 @@ def readme():
         return "=== Some Other Plugin ===\nStable tag: 1.0\n\n== Changelog ==\n\n= 1.0 =\n* First release\n"
     if PRODUCT == "wechat":
         # The real file announces 4.2.1 as its stable tag whatever the release is.
-        return f"=== {TITLE} 微信公众订阅号插件 ===\nStable tag: 4.2.1\n\n== Changelog ==\n\n2016年5月3日 更新到 {VERSION}\n\n1. Changes\n"
+        return f"=== {TITLE} 微信公众订阅号插件 ===\nStable tag: 4.2.1\n\n== Changelog ==\n\n2016年5月3日 更新到 {VERSION}\n\n1. Changes\n\n2015年4月1日 更新到 1.60\n\n2015年3月1日 更新到 1.58\n"
     return f"=== {TITLE} ===\nStable tag: {VERSION}\n\n== Changelog ==\n\n= {VERSION} =\n* Changes\n"
 
 
