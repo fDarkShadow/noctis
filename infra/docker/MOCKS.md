@@ -16783,6 +16783,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## leaguemanager-mock
 - leaguemanager/CVE-2013-1852
 
+## learndash-cnc-upc-muzaara-mock
+- wordpress-content-no-cache/CVE-2024-12103
+- wordpress-learndash/CVE-2024-1210
+- wordpress-muzaara-google-ads-report/CVE-2024-12159
+- wordpress-ultimate-popup-creator/CVE-2024-12158
+
 ## learnpress-ajax-nonce-mock
 - wordpress-learnpress/CVE-2025-66054
 
