@@ -154,7 +154,7 @@
                 {
                   "oob": {
                     "enabled": true,
-                    "host": noctis_bridge_gateway,
+                    "host": noctis_oob_host | default(noctis_bridge_gateway),
                     "port": noctis_oob_callback_port | int
                   }
                 } if noctis_use_oob else {}
