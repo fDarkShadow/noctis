@@ -3,7 +3,7 @@
 
 MOCK_PRODUCT: totalsales | cielo | shark | replacer | twittercards.
 MOCK_VARIANT: other (plugin absent), catchall (every request gets the same positive-looking answer),
-waf (shark: admin-ajax refused), home (twittercards: no readme, version only in the home page).
+waf (shark: admin-ajax refused), inactive (files left, hooks not loaded), home (twittercards: no readme, version only in the home page).
 """
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -72,7 +72,7 @@ class Handler(BaseHTTPRequestHandler):
         action = form.get("action", [""])[0]
         if VARIANT == "waf":
             return self._send(403, "Forbidden")
-        if present and VULN:
+        if present and VULN and VARIANT != "inactive":
             if PRODUCT == "totalsales" and action == "get_orders_archive":
                 return self._send(200, NOTICE, "application/json")
             if PRODUCT == "replacer" and action == "word_replacer_ultra_action":

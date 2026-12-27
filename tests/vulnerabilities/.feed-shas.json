@@ -12030,7 +12030,7 @@
   "shareaza/CVE-2008-7164.yaml": "00087c5cf41b76c985627b0a599ee24b69ac98a2e9730cc39c12c51ded4c7f66",
   "sharefile/CVE-2026-2699.yaml": "2f60ba49cb9842acdb6b87737daffc7f511ae74c9ef3bbc59c82f445a2a8b047",
   "sharepoint/CVE-2010-0817.yaml": "3c812c5b4ef19debad200182fb3eceffb34d6ade57b9241e9275cde6063ab085",
-  "sharkdropship/CVE-2024-1732.yaml": "b18eab0245d5152b50b19c1801e12b862cfbe8d348973bddb648d146cfc95564",
+  "sharkdropship/CVE-2024-1732.yaml": "30832d68aaae6ea8c4dcd84428dc4674209468926ba3da0160ee165c3e4593c2",
   "sharp-mx/mx-m850-default-password.yaml": "6d81a6dbce7ec8c1c2688a623605e4f5fdc5cd51d7b393012a4a58fbd5f11c19",
   "sharp-mx/sharp-printer-http-detect.yaml": "c4ade200ff99f41ccd5efc81dbd19fcf3d8a4e25da2a2af3033cec4a16bf22ec",
   "shellshock/CVE-2014-6271.yaml": "c3e43962cfa6262e4d16a0a1008470dd431f20c9d80d2f1ce560e4a5e58cc7d2",
