@@ -25880,6 +25880,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## strapi-2026-mock
 - strapi/CVE-2026-27886
 
+## stream-club-forms-mock
+- wordpress-romethemeform/CVE-2024-32727
+- wordpress-streamweasels-twitch-integration/CVE-2024-32716
+- wordpress-vision/CVE-2024-32779
+- wordpress-wp-club-manager/CVE-2024-32719
+
 ## streamit-plugin-mock
 - wordpress-streamit/CVE-2026-126119
 
