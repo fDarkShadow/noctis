@@ -2,7 +2,8 @@
 """WordPress mock for lot 5323: Hustle, InfiniteWP Client, Hash Elements, Product Table, Popup Box.
 
 PRODUCT selects the plugin (or "other" / "catchall"). WP_MODE is vuln or patched. STATE=inactive serves
-the readme of a deactivated plugin (no AJAX action); STATE=blocked refuses admin-ajax.php and PHP files.
+the readme of a deactivated plugin (no AJAX action); STATE=blocked refuses admin-ajax.php, PHP files
+and table pages; STATE=restricted refuses the REST API, the product table being on /shop/.
 """
 import json
 import os
@@ -59,11 +60,16 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(200, CHART % (GPL if read else "null"))
         if PRODUCT == "wpt":
             if query.get("rest_route") == ["/wp/v2/pages"]:
+                if STATE in ("restricted", "blocked"):
+                    return self._send(401, "{}", "application/json")
                 page = {"link": "http://shop.example/our-table/",
                         "content": {"rendered": '<div class="wpt_product_table_wrapper"></div>'}}
                 return self._send(200, json.dumps([page], separators=(",", ":")).replace("/", "\\/"),
                                   "application/json")
-            if url.path == "/our-table/":
+            if STATE == "blocked":
+                return self._send(403, "Forbidden")
+            table = "/shop/" if STATE == "restricted" else "/our-table/"
+            if url.path == table:
                 body = '<div class="wpt_product_table_wrapper"></div>'
                 if VULN and query.get("var_dump_table") == ["sAiFul-CoDeAsTrOlOGy"]:
                     body = "<pre>object(WOO_PRODUCT_TABLE\\Inc\\Shortcode)#1 (1) {}</pre>" + body

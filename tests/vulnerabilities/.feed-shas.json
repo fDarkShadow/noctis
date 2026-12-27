@@ -18741,9 +18741,9 @@
   "wordpress-wp-estore/CVE-2024-6072.yaml": "1182a6574f983f40f4e05f091a6f29a50f2f24719f38f4b9484263fa53f4e044",
   "wordpress-wp-estore/CVE-2024-6073.yaml": "17654b15116b5fb3c3adfd1c1537bd595eddb2065a1781d43b44845ab771a4c4",
   "wordpress-wp-estore/CVE-2024-6074.yaml": "eb23f8f0b6e65be59420dbe9d5082147a22ddd2796bb45942a584c45faa3e4ad",
-  "wordpress-ays-popup-box/CVE-2024-10861.yaml": "9b462f6cdee0b5ed74db8a226ea16694bb864b99841bac4cb97514e3157e0d19",
-  "wordpress-hash-elements/CVE-2024-10802.yaml": "1d0d0a68e044c7c2fb18316b7c324676ed8b66f3cfbdc9a6dafffb99054900b9",
-  "wordpress-hustle/CVE-2024-10580.yaml": "ec30aebb18f13684c82a1207b978794a9f8bfb5199bd090133c5c5b8a9365fb8",
-  "wordpress-iwp-client/CVE-2024-10585.yaml": "c0038243174dd641dfc55adf3e2c1eae36b1f2ec934fc2ff379002e72426ddd2",
-  "wordpress-woo-product-table/CVE-2024-10813.yaml": "cc320a74a00156e8b76b290ebde38bddf1a79f46b594237128b3f5751e837d32"
+  "wordpress-ays-popup-box/CVE-2024-10861.yaml": "861f14f5d33e8fb1cad69c18c54354cb636ecfd09277a46c98b02eaf3fd17b01",
+  "wordpress-hash-elements/CVE-2024-10802.yaml": "b0f5f3d367fb230f3b3951f3b4b02b9fb99a3904f1059c2e1ae4d8596db4235b",
+  "wordpress-hustle/CVE-2024-10580.yaml": "d9aaa41cf66329cf139425e6624ff75417ab62eca5b89af02af6d6207de17b76",
+  "wordpress-iwp-client/CVE-2024-10585.yaml": "8215a974023b2741d8c5911a744e75a03bb193be02f8085ede2c1c3ba23702ec",
+  "wordpress-woo-product-table/CVE-2024-10813.yaml": "cafb82bb3a8ace28cf15bd4bf3dd178c8f767f21cb2d28cb20bf1f2b5ed93424"
 }
