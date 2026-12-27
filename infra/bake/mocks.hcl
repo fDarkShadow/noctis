@@ -1725,6 +1725,7 @@ group "default" {
     "firstclass-http-detect-mock",
     "fishcart-mock",
     "fitnesse-mock",
+    "fitnesse-xss-mock",
     "five-lfi-themes-2025-mock",
     "fiyo-cms-4032-mock",
     "fk-9186-mock",
@@ -1744,6 +1745,7 @@ group "default" {
     "flir-camera-mock",
     "flir-stream-mock",
     "floci-mock",
+    "flowise-36422-mock",
     "flowise-8181-mock",
     "flowise-8943-mock",
     "flowise-lot638-mock",
@@ -4062,6 +4064,7 @@ group "default" {
     "phoenix-storybook-mock",
     "phoniebox-3798-mock",
     "phoniebox-mock",
+    "phormer-mock",
     "phorum-4561-mock",
     "photopost-mock",
     "photosmash-action-xss-mock",
@@ -5335,6 +5338,7 @@ group "default" {
     "tinycontrol-lk3-mock",
     "tinycontrol-lk3-webui-mock",
     "tinyice-mock",
+    "tinymce-mock",
     "tinyproxy-mock",
     "tinyweb-mock",
     "tinywebgallery-admin-mock",
@@ -22484,6 +22488,15 @@ target "fitnesse-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "fitnesse-xss-mock" {
+  name       = "fitnesse-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/fitnesse-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/fitnesse-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "five-lfi-themes-2025-mock" {
   name       = "five-lfi-themes-2025-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -22652,6 +22665,15 @@ target "floci-mock" {
   context    = "../docker/floci-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/floci-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "flowise-36422-mock" {
+  name       = "flowise-36422-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/flowise-36422-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/flowise-36422-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -43389,6 +43411,15 @@ target "phoniebox-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "phormer-mock" {
+  name       = "phormer-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phormer-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phormer-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "phorum-4561-mock" {
   name       = "phorum-4561-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -54752,6 +54783,15 @@ target "tinyice-mock" {
   context    = "../docker/tinyice-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/tinyice-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "tinymce-mock" {
+  name       = "tinymce-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tinymce-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tinymce-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
