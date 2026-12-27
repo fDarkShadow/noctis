@@ -5943,6 +5943,7 @@ group "default" {
     "wordpress-cpi-upload-mock",
     "wordpress-cptda-mock",
     "wordpress-crawlrate-yolink-mock",
+    "wordpress-crew-hrm-mock",
     "wordpress-cron-22622-mock",
     "wordpress-crypto-tool-mock",
     "wordpress-custom-api-generator-mock",
@@ -59978,6 +59979,15 @@ target "wordpress-crawlrate-yolink-mock" {
   context    = "../docker/wordpress-crawlrate-yolink-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-crawlrate-yolink-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-crew-hrm-mock" {
+  name       = "wordpress-crew-hrm-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-crew-hrm-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-crew-hrm-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
