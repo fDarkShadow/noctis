@@ -3,7 +3,7 @@
 
 The vulnerable build prints the `call` parameter unescaped in the widget result title, with the backslashes
 WordPress adds to quotes. MOCK_MODE: subdir (site under /blog), nowidget (plugin active, widget not placed),
-inactive (plugin files present, not loaded), other (another product), echo (unrelated page echoing the input).
+bundled (stylesheets merged by a cache plugin), other (another product), echo (unrelated page echoing the input).
 """
 import html
 import os
@@ -32,11 +32,13 @@ class Handler(BaseHTTPRequestHandler):
     def _home(self, call):
         head = '<link rel="stylesheet" href="/wp-content/themes/t/style.css">'
         widget = ""
-        if MODE not in ("inactive", "other"):
+        if MODE not in ("bundled", "other"):
             head += f'<link rel="stylesheet" href="{PLUGIN}/logbook.css?ver=6.6">'
+        if MODE == "bundled":
+            head += '<link rel="stylesheet" href="/wp-content/cache/autoptimize/css/all.css">'
         if call and MODE == "echo":
             widget = f"<p>You searched: {call}</p>"
-        elif call and MODE not in ("inactive", "other", "nowidget"):
+        elif call and MODE not in ("other", "nowidget"):
             slashed = call.replace("\\", "\\\\").replace('"', '\\"').replace("'", "\\'")
             shown = slashed if VULN else html.escape(slashed)
             widget = f'<div id="logbook_poplight" title="No QSO\'s with {shown}">Sorry, nothing found</div>'
