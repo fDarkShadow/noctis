@@ -3075,6 +3075,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - cisco-sdwan/CVE-2026-20127
 - cisco-sdwan/CVE-2026-20182
 
+## cisco-sip-phone-mock
+- cisco-ip-phone/CVE-2024-20445
+
 ## cisco-small-business-router-detect-mock
 - cisco-rv/cisco-small-business-router-detect
 
@@ -3433,6 +3436,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## codeastro-attendance-mock
 - codeastro-attendance/CVE-2026-37749
+
+## codeastro-house-rental-mock
+- codeastro-house-rental/CVE-2024-2076
 
 ## codeastro-membership-mock
 - codeastro-membership/CVE-2025-70148
@@ -4285,6 +4291,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - turbosmtp/CVE-2024-12323
 - unilevel-mlm-plan/CVE-2024-12324
 - waymark/CVE-2024-12325
+
+## cve2024-lot5337-mock
+- wordpress-drag-and-drop-multiple-file-upload-contact-form-7/CVE-2024-12267
+- wordpress-drag-and-drop-multiple-file-upload-contact-form-7/CVE-2024-3717
+- wordpress-jupiterx-core/CVE-2024-12316
+- wordpress-last-viewed-posts/CVE-2024-12294
+- wordpress-simpleshop/CVE-2024-1229
 
 ## cve2025-lot2033-mock
 - wordpress-academist/CVE-2025-1671
@@ -17655,6 +17668,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-learndash/CVE-2024-1208
 - wordpress-learndash/CVE-2024-1209
 
+## lot5341-wp-mock
+- raptive-ads/CVE-2024-13364
+- uber-grid/CVE-2024-13231
+- wordpress-qqworld-auto-save-images/CVE-2024-1324
+- wordpress-reales-wp/CVE-2024-13307
+- wordpress-scratch-win/CVE-2024-13316
+
 ## lot558-2026-mock
 - dagu/CVE-2026-126752
 - dialoqbase/CVE-2026-63189
@@ -18366,6 +18386,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## memberfindme-mock
 - wordpress-memberfindme/CVE-2026-112355
+
+## members-swpm-arc-podlove-wp-mock
+- podlove-publisher/CVE-2024-1109
+- wordpress-anonymous-restricted-content/CVE-2024-11089
+- wordpress-control-block-patterns/CVE-2024-1095
+- wordpress-members/CVE-2024-11008
+- wordpress-simple-membership/CVE-2024-11088
 
 ## memcached-mock
 - general/memcached-udp-exposed
@@ -29396,6 +29423,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-ecab-taxi-mock
 - wordpress-ecab-taxi-booking-manager/CVE-2025-8898
 
+## wordpress-eleforms-mock
+- wordpress-eleforms/CVE-2024-2043
+
 ## wordpress-emd-widget-mock
 - wordpress-employee-spotlight/CVE-2025-53583
 - wordpress-wp-ticket/CVE-2025-53584
@@ -30016,6 +30046,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-rsvp/CVE-2024-12711
 - wordpress-school-management/CVE-2024-12610
 - wordpress-tickera/CVE-2024-12578
+
+## wordpress-lot5343-mock
+- wordpress-enfold-theme/CVE-2024-13693
+- wordpress-page-duplicator/CVE-2024-1368
+- wordpress-pie-register/CVE-2024-13818
+- wordpress-relevanssi/CVE-2024-1380
+- wp-extended/CVE-2024-13554
 
 ## wordpress-lot57-mock
 - wordpress-contact-form-extender-for-divi-builder/CVE-2026-40769
@@ -31069,6 +31106,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-contactme-4518-mock
 - wordpress/CVE-2014-4518
 
+## wp-content-restriction-mock
+- armember/CVE-2024-0969
+- wordpress-access-control-plugin/CVE-2024-0975
+- wordpress-buddypress-members-only/CVE-2024-0972
+- wordpress-my-private-site/CVE-2024-0978
+- wordpress-simple-page-access-restriction/CVE-2024-0965
+
 ## wp-contus-video-gallery-mock
 - wordpress/CVE-2015-2065
 
@@ -32034,6 +32078,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-eventer/CVE-2024-11133
 - wordpress-restrict-content/CVE-2024-11090
 - wordpress-simple-restrict/CVE-2024-11106
+
+## wp-lot5348-mock
+- sharkdropship/CVE-2024-1732
+- wordpress-jm-twitter-cards/CVE-2024-1769
+- wordpress-woo-total-sales/CVE-2024-1688
+- wordpress-woocommerce-checkout-cielo/CVE-2024-1718
+- wordpress-word-replacer-ultra/CVE-2024-1733
 
 ## wp-lot536-2026-mock
 - wordpress-wedevs-project-manager/CVE-2026-116512
