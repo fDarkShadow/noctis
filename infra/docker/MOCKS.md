@@ -3960,6 +3960,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-rich-web-share-button/CVE-2024-55982
 - wordpress-wplms/CVE-2024-56042
 
+## cve-2024-lot5254-mock
+- openrasp/CVE-2024-29183
+- supercali/CVE-2024-27627
+- totemomail/CVE-2024-28063
+- wordpress-socialdriver-framework/CVE-2024-2870
+
 ## cve-2024-lot5265-xss-mock
 - ckeditor/CVE-2024-43407
 - elaine/CVE-2024-42831
