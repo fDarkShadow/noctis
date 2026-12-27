@@ -187,6 +187,7 @@ group "default" {
     "allsky-savefile-mock",
     "allwebmenus-mock",
     "alpha-asl26555-mock",
+    "alpine-dlt-mock",
     "alstrasoft-askme-mock",
     "alt-n-webadmin-login-wdm-mock",
     "alt-n-webadmin-mock",
@@ -8908,6 +8909,15 @@ target "alpha-asl26555-mock" {
   context    = "../docker/alpha-asl26555-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/alpha-asl26555-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "alpine-dlt-mock" {
+  name       = "alpine-dlt-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/alpine-dlt-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/alpine-dlt-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
