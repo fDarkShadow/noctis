@@ -2242,6 +2242,7 @@ group "default" {
     "ifm-o3d-mock",
     "igallery-xss-mock",
     "igd-drive-mock",
+    "igd-users-mock",
     "igel-os-mock",
     "ignition-comment-blog-lfi-mock",
     "ignition-mock",
@@ -26914,6 +26915,15 @@ target "igd-drive-mock" {
   context    = "../docker/igd-drive-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/igd-drive-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "igd-users-mock" {
+  name       = "igd-users-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/igd-users-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/igd-users-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
