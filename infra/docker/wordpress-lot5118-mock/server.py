@@ -2,7 +2,7 @@
 # Mock of the WordPress plugins and theme of CVE-2024-54240 (ep), -54249 (ao), -54257 (ty, tydskrif theme),
 # -54264 (us) and -54265 (bs). MOCK_PRODUCT picks one. MOCK_MODE: vuln, patched, other (another product's
 # version file), and for the theme escaped (affected release, search words escaped), noreadme (search flaw
-# present, style.css blocked), echo (page printing the query raw, theme absent).
+# present, style.css blocked), for Barcode Scanner numeric (1.5.2, numeric Stable tag), echo (page printing the query raw, theme absent).
 import html
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -32,12 +32,16 @@ PRODUCTS = {
            '=== Shortcodes Blocks Creator Ultimate ===\nStable tag: 4.3\n\n== Changelog ==\n\n= 2.2.0 =\n* Change\n\n= 2.1 =\n* Change\n',
            '=== Shortcodes Blocks Creator Ultimate ===\nStable tag: 4.3\n\n== Changelog ==\n\n= 2.2.1 =\n* Change\n\n= 2.1 =\n* Change\n',
            '=== Some Other Plugin ===\nStable tag: 4.3\n\n== Changelog ==\n\n= 2.2.0 =\n* Change\n\n= 2.1 =\n* Change\n'),
-    "bs": ('plugins', 'barcode-scanner-lite-pos-to-manage-products-inventory-and-orders',
-           '=== Simple Inventory Management - just scan barcode to manage products and orders ===\nStable tag: 1.6.6\n\n== Changelog ==\n\n= 1.6.6 =\n* Change\n',
-           '=== Simple Inventory Management - just scan barcode to manage products and orders ===\nStable tag: 1.6.7\n\n== Changelog ==\n\n= 1.6.7 =\n* Change\n',
-           '=== Some Other Plugin ===\nStable tag: 1.6.6\n\n== Changelog ==\n\n= 1.6.6 =\n* Change\n'),
+    "bs": ("plugins", "barcode-scanner-lite-pos-to-manage-products-inventory-and-orders",
+           '=== Barcode Scanner and Inventory manager. POS (Point of Sale) - scan barcodes & create orders with barcode reader. ===\nStable tag: trunk\n\n== Changelog ==\n\n= 1.1.4 =\n* Change\n',
+           '=== Barcode Scanner and Inventory manager. POS (Point of Sale) - scan barcodes & create orders with barcode reader. ===\nStable tag: trunk\n\n== Changelog ==\n\n= 1.1.4 =\n* Change\n',
+           '=== Some Other Plugin ===\nStable tag: trunk\n\n== Changelog ==\n\n= 1.1.4 =\n* Change\n'),
 }
 KIND, SLUG, VULN_FILE, FIXED_FILE, OTHER_FILE = PRODUCTS[PRODUCT]
+# Barcode Scanner releases 1.6.x say "Stable tag: trunk"; only their script file names carry the release.
+BS_ASSETS = {"vuln": "index-business-1.6.6-1732283303379.js", "patched": "index-business-1.6.7-1733320838652.js",
+             "other": "index-business-1.6.6-1732283303379.js"}
+OLD_README = '=== Simple Inventory Management - just scan barcode to manage products and orders. For WooCommerce ===\nStable tag: 1.5.2\n\n== Changelog ==\n\n= 1.1.4 =\n* Change\n'
 VERSION_FILE = f"/wp-content/{KIND}/{SLUG}/" + ("style.css" if KIND == "themes" else "readme.txt")
 
 
@@ -70,9 +74,13 @@ class Handler(BaseHTTPRequestHandler):
         if not path.startswith(PREFIX + "/"):
             return self._send(404, "Not found")
         path = path[len(PREFIX):]
+        if PRODUCT == "bs" and MODE == "numeric" and path == VERSION_FILE:
+            return self._send(200, OLD_README, "text/plain")
         if path == VERSION_FILE and MODE not in ("noreadme", "echo"):
             body = {"other": OTHER_FILE, "patched": FIXED_FILE}.get(MODE, VULN_FILE)
             return self._send(200, body, "text/plain")
+        if PRODUCT == "bs" and path == f"/wp-content/plugins/{SLUG}/assets/js/{BS_ASSETS.get(MODE)}":
+            return self._send(200, 'jQuery("#barcode-scanner-preloader").remove();', "application/javascript")
         query = parse_qs(url.query)
         if path == "/" and "s" in query and KIND == "themes":
             return self._send(200, search_page(query["s"][0]))
