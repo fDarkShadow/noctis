@@ -12409,6 +12409,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-fluent-boards/CVE-2025-39551
 - wordpress-fluent-booking-pro/CVE-2026-105072
 - wordpress-fluent-community/CVE-2025-39550
+- wordpress-fluent-forms/CVE-2024-10646
 - wordpress-fluent-smtp/CVE-2021-24528
 - wordpress-fluent-smtp/CVE-2023-0219
 - wordpress-fluent-smtp/CVE-2024-9511
@@ -13083,6 +13084,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-translatepress-multilingual/CVE-2021-24610
 - wordpress-translatepress-multilingual/CVE-2022-3141
 - wordpress-traveler-theme/CVE-2024-11912
+- wordpress-tripetto/CVE-2024-10260
 - wordpress-tutor-pro/CVE-2026-0953
 - wordpress-tutor-pro/CVE-2026-22332
 - wordpress-two-factor-authentication/CVE-2018-20231
@@ -13176,6 +13178,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-webp-express/CVE-2019-15330
 - wordpress-webp-express/CVE-2019-15837
 - wordpress-weforms/CVE-2024-0386
+- wordpress-welaunch-gdpr/CVE-2024-10388
 - wordpress-white-label-cms/CVE-2022-0422
 - wordpress-white-label-cms/CVE-2022-4302
 - wordpress-wholesale-for-woocommerce/CVE-2024-31297
@@ -15954,6 +15957,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - realchar/CVE-2024-10051
 - wordpress-all-in-one-wp-migration/CVE-2024-10942
 - wordpress-fwduvp/CVE-2024-10804
+- wordpress-quiz-maker-pro/CVE-2024-10574
 - wordpress-quiz-maker-pro/CVE-2024-10628
 
 ## librecrawl-mock
@@ -30374,6 +30378,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wpad-mock
 - wpad/wpad-dat-exposed
+
+## wpadverts-10108-mock
+- wpadverts/CVE-2024-10108
 
 ## wpadverts-11801-mock
 - wpadverts/CVE-2026-11801
