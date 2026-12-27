@@ -6538,6 +6538,7 @@ group "default" {
     "wp-gde-mock",
     "wp-geo-mashup-4062-mock",
     "wp-google-maps-10692-mock",
+    "wp-hash-form-9417-mock",
     "wp-hash-form-mock",
     "wp-helpdesk-uploads-mock",
     "wp-hfzoomphone-mock",
@@ -65557,6 +65558,15 @@ target "wp-google-maps-10692-mock" {
   context    = "../docker/wp-google-maps-10692-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-google-maps-10692-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-hash-form-9417-mock" {
+  name       = "wp-hash-form-9417-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-hash-form-9417-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-hash-form-9417-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
