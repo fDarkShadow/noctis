@@ -13,6 +13,7 @@ group "default" {
     "4images-mock",
     "53aihub-mock",
     "68kb-show-mock",
+    "71cms-mock",
     "9router-56681-mock",
     "9router-59800-mock",
     "9router-62328-mock",
@@ -208,6 +209,7 @@ group "default" {
     "angular-base64-upload-mock",
     "anima-gallery-mock",
     "anka-build-cloud-mock",
+    "anki-mock",
     "annuaire-0899-mock",
     "anodyne-simm-mock",
     "ansibleforms-mock",
@@ -678,6 +680,7 @@ group "default" {
     "cctiddly-mock",
     "cdp-storage-lot573-mock",
     "celerbb-mock",
+    "celk-saude-mock",
     "centreon-awie-15026-mock",
     "centreon-awie-15029-mock",
     "centreon-awie-mock",
@@ -2687,6 +2690,7 @@ group "default" {
     "kerberos-detect-mock",
     "kerberos-tcp-detect-mock",
     "kerio-control-34070-mock",
+    "kerio-control-52875-mock",
     "kerio-control-detect-mock",
     "kerio-control-dologin-xss-mock",
     "kerio-control-gfiagent-mock",
@@ -2883,6 +2887,7 @@ group "default" {
     "lmfdb-mock",
     "lmtp-detect-mock",
     "loadmaster-mock",
+    "lobe-chat-mock",
     "localweb2000-mock",
     "log1-cms-mock",
     "log4shell-45046-mock",
@@ -3998,6 +4003,7 @@ group "default" {
     "phd-help-desk-mock",
     "phlymail-lite-mock",
     "phoenix-storybook-mock",
+    "phoniebox-3798-mock",
     "phoniebox-mock",
     "phorum-4561-mock",
     "photopost-mock",
@@ -5188,6 +5194,7 @@ group "default" {
     "tenda-getimage-mock",
     "tenda-w15e-config-mock",
     "tensei-mock",
+    "teplobot-wp-mock",
     "terramaster-13329-mock",
     "terramaster-15568-mock",
     "terramaster-18385-mock",
@@ -6808,6 +6815,7 @@ group "default" {
     "zavio-ip-camera-mock",
     "zavio-mock",
     "zbtlink-infosrvd-mock",
+    "zd-flv-wp-mock",
     "zebra-printserver-default-credentials-mock",
     "zebra-printserver-telnet-mock",
     "zeeways-cms-createpdf-file-read-mock",
@@ -6997,6 +7005,15 @@ target "68kb-show-mock" {
   context    = "../docker/68kb-show-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/68kb-show-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "71cms-mock" {
+  name       = "71cms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/71cms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/71cms-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -8743,6 +8760,15 @@ target "anka-build-cloud-mock" {
   context    = "../docker/anka-build-cloud-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/anka-build-cloud-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "anki-mock" {
+  name       = "anki-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/anki-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/anki-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -12951,6 +12977,15 @@ target "celerbb-mock" {
   context    = "../docker/celerbb-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/celerbb-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "celk-saude-mock" {
+  name       = "celk-saude-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/celk-saude-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/celk-saude-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -30927,6 +30962,15 @@ target "kerio-control-34070-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "kerio-control-52875-mock" {
+  name       = "kerio-control-52875-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/kerio-control-52875-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/kerio-control-52875-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "kerio-control-detect-mock" {
   name       = "kerio-control-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -32673,6 +32717,15 @@ target "loadmaster-mock" {
   context    = "../docker/loadmaster-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/loadmaster-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "lobe-chat-mock" {
+  name       = "lobe-chat-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lobe-chat-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lobe-chat-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -42647,6 +42700,15 @@ target "phoenix-storybook-mock" {
   context    = "../docker/phoenix-storybook-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phoenix-storybook-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phoniebox-3798-mock" {
+  name       = "phoniebox-3798-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phoniebox-3798-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phoniebox-3798-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -53269,6 +53331,15 @@ target "tensei-mock" {
   context    = "../docker/tensei-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/tensei-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "teplobot-wp-mock" {
+  name       = "teplobot-wp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/teplobot-wp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/teplobot-wp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -67824,6 +67895,15 @@ target "zbtlink-infosrvd-mock" {
   context    = "../docker/zbtlink-infosrvd-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/zbtlink-infosrvd-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "zd-flv-wp-mock" {
+  name       = "zd-flv-wp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/zd-flv-wp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/zd-flv-wp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
