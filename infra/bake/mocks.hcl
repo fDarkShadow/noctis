@@ -3771,6 +3771,7 @@ group "default" {
     "oneview-mock",
     "online-exam-mock",
     "online-grades-mock",
+    "online-pizza-delivery-mock",
     "onlyoffice-wp-mock",
     "op5-monitor-mock",
     "opac-kpwinsql-detect-mock",
@@ -4177,6 +4178,7 @@ group "default" {
     "phpip-management-detect-mock",
     "phpip-management-mock",
     "phpix-mock",
+    "phpjabbers-cinema-booking-mock",
     "phpkf-mock",
     "phpkick-mock",
     "phpldapadmin-0834-mock",
@@ -40849,6 +40851,15 @@ target "online-grades-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "online-pizza-delivery-mock" {
+  name       = "online-pizza-delivery-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/online-pizza-delivery-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/online-pizza-delivery-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "onlyoffice-wp-mock" {
   name       = "onlyoffice-wp-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -44484,6 +44495,15 @@ target "phpix-mock" {
   context    = "../docker/phpix-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phpix-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phpjabbers-cinema-booking-mock" {
+  name       = "phpjabbers-cinema-booking-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpjabbers-cinema-booking-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpjabbers-cinema-booking-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
