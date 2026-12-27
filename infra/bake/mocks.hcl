@@ -6935,6 +6935,7 @@ group "default" {
     "wpl-yaycurrency-cubewp-mock",
     "wpma-coupons-mock",
     "wpn-xm-xss-mock",
+    "wporder-exposure-mock",
     "wppa-6379-mock",
     "wpquiz-mock",
     "wpreadme-lot5288-mock",
@@ -69269,6 +69270,15 @@ target "wpn-xm-xss-mock" {
   context    = "../docker/wpn-xm-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wpn-xm-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wporder-exposure-mock" {
+  name       = "wporder-exposure-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wporder-exposure-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wporder-exposure-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
