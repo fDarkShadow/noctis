@@ -24241,6 +24241,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## stigmem-mock
 - stigmem/CVE-2026-76243
 
+## stockholm-34551-mock
+- wordpress-stockholm/CVE-2024-34551
+
 ## stoneware-4352-mock
 - stoneware/CVE-2012-4352
 
@@ -30520,6 +30523,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## xstore-33552-mock
 - wordpress-xstore/CVE-2024-33552
+
+## xstore-4165-mock
+- wordpress-xstore/CVE-2024-33553
+- wordpress-xstore/CVE-2024-33556
+- wordpress-xstore/CVE-2024-33560
+- wordpress-xstore/CVE-2024-33561
 
 ## xstore-price-sqli-mock
 - wordpress-xstore/xstore-price-filter-sqli
