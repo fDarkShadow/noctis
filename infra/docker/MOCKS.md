@@ -30200,6 +30200,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-nexter-blocks/CVE-2024-30435
 - wordpress-post-grid/CVE-2024-30441
 
+## wp-lot5052-mock
+- wordpress-404-auto-redirect/CVE-2024-32559
+- wordpress-directorypress/CVE-2024-32567
+- wordpress-ecommerce-product-catalog/CVE-2024-32558
+- wordpress-vikbooking/CVE-2024-32563
+- wordpress-wp-2fa/CVE-2024-32568
+
 ## wp-lot532-mock
 - wordpress-emojination-theme/CVE-2026-62014
 - wordpress-gamezone-theme/CVE-2026-62015
