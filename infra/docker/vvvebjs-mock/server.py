@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """VvvebJs save.php oEmbed proxy (CVE-2024-29272). VVVEBJS_MODE: vuln, patched, echo (returns the source for any
 file name), actions (releases 1.7 to 1.7.2), legacy (1.3 to 1.6), noeditor (the legacy error without the
-editor page), other (no VvvebJs). VVVEBJS_BASE moves the install under a sub-directory."""
+editor page), other (no VvvebJs). Any other `action` is echoed by the error message (CVE-2024-29271): raw in vuln,
+actions and noeditor (no editor page there), tags stripped in patched and echo. VVVEBJS_BASE moves the install under a sub-directory."""
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from urllib.parse import parse_qs, urlsplit
@@ -39,9 +40,16 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         url = urlsplit(self.path)
-        if url.path == BASE + "/editor.html" and MODE in ("actions", "legacy"):
+        if url.path == BASE + "/editor.html" and MODE not in ("noeditor", "other"):
             return self._send(200, "<html><head><title>VvvebJs</title></head></html>")
         query = parse_qs(url.query)
+        action = query.get("action", [""])[0]
+        if MODE != "other" and url.path == BASE + "/save.php" and action not in ("", "oembedProxy"):
+            if MODE == "legacy":
+                return self._send(500, "Error saving file  /var/www/html/")
+            if MODE in ("patched", "echo"):
+                action = action.split("<")[0]
+            return self._send(500, f"Invalid action '{action}'!")
         if MODE == "other" or url.path != BASE + "/save.php" or query.get("action") != ["oembedProxy"]:
             return self._send(404, "Not found")
         name = query.get("url", [""])[0]
