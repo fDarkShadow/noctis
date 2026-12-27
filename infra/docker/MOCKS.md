@@ -9029,6 +9029,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-demo-my-wordpress/CVE-2024-31290
 - wordpress-denticare-theme/CVE-2025-54723
 - wordpress-depot-theme/CVE-2025-54003
+- wordpress-device-detector/CVE-2024-56010
 - wordpress-divi-ajax-filter/CVE-2026-11613
 - wordpress-divi-membership/CVE-2026-19660
 - wordpress-diza-theme/CVE-2025-52729
@@ -9068,6 +9069,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-eventprime/CVE-2024-24832
 - wordpress-eventprime/CVE-2024-31275
 - wordpress-events-made-easy/CVE-2026-152858
+- wordpress-evernote-sync/CVE-2024-54422
 - wordpress-exact-links/CVE-2025-28961
 - wordpress-exact-links/CVE-2025-28965
 - wordpress-export-woocommerce/CVE-2024-43127
@@ -9116,6 +9118,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-in5-embed/CVE-2025-47642
 - wordpress-ingenioso-theme/CVE-2025-69117
 - wordpress-ioncube-tester-plus/CVE-2025-69411
+- wordpress-jcarousel/CVE-2024-54437
 - wordpress-jet-search/CVE-2025-49931
 - wordpress-jp-students-result-premium/CVE-2025-31916
 - wordpress-jquery-archive-list-widget/CVE-2025-54726
@@ -9129,6 +9132,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-leaky-paywall/CVE-2024-33594
 - wordpress-learnpress-import-export/CVE-2025-60200
 - wordpress-lighthouse-theme/CVE-2025-58902
+- wordpress-like-on-vkontakte/CVE-2024-54424
 - wordpress-line-agency-theme/CVE-2025-69175
 - wordpress-listinghub/CVE-2025-69191
 - wordpress-listingpro/CVE-2025-64377
@@ -9181,6 +9185,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-noo-jobmonster-theme/CVE-2025-5397
 - wordpress-noo-jobmonster-theme/CVE-2025-54738
 - wordpress-nuts-theme/CVE-2026-62006
+- wordpress-olivia-theme/CVE-2024-56014
 - wordpress-one-login/CVE-2025-23974
 - wordpress-orpheus-theme/CVE-2026-62008
 - wordpress-oxyextras/CVE-2024-29129
