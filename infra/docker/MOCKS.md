@@ -16395,6 +16395,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - movabletype/CVE-2026-96408
 - sonicwall-sma1000/CVE-2026-102255
 
+## lot5020-versions-mock
+- wordpress-booking-calendar-wpdevart/CVE-2024-9504
+- wordpress-marin-theme/CVE-2024-10303
+- wordpress-sendpulse-web-push/CVE-2024-9184
+- wordpress-wp-slimstat/CVE-2024-9548
+
 ## lot514-mock
 - archon/CVE-2026-111322
 - openhealth/CVE-2026-111312
