@@ -6221,6 +6221,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## foosun-dotnetcms-mock
 - foosun-dotnetcms/CVE-2015-20128
 
+## foreman-7012-mock
+- foreman/CVE-2024-7012
+
 ## forgerock-openam-mock
 - forgerock-openam/CVE-2021-35464
 
@@ -20163,6 +20166,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## opsview-agent-mock
 - opsview-agent/CVE-2023-28354
 
+## opti-marketing-6928-mock
+- wordpress-opti-marketing/CVE-2024-6928
+
 ## option-cloudgate-detect-mock
 - option-cloudgate/option-cloudgate-detect
 
@@ -25176,6 +25182,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## truebooker-61950-mock
 - wordpress-truebooker/CVE-2026-61950
 
+## truebooker-6924-mock
+- wordpress-truebooker/CVE-2024-6924
+
 ## trust-payments-28942-mock
 - wordpress-trust-payments/CVE-2025-28942
 
@@ -25597,6 +25606,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## vbseo-mock
 - vbseo/CVE-2012-5223
 
+## vbsso-forumwp-mock
+- wordpress-coschool/CVE-2024-54296
+- wordpress-forumwp/CVE-2024-54367
+- wordpress-listapp-mobile-manager/CVE-2024-54295
+- wordpress-nssuser-register/CVE-2024-54363
+- wordpress-vbsso-lite/CVE-2024-54297
+
 ## vbulletin-16759-mock
 - vbulletin/CVE-2019-16759
 
@@ -25745,6 +25761,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## vikunja-mock
 - vikunja/CVE-2026-91973
+
+## viral-signup-6926-mock
+- wordpress-viral-signup/CVE-2024-6926
 
 ## viralad-mock
 - wordpress-arielbrailovsky-viralad/CVE-2025-2106
