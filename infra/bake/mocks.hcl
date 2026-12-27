@@ -977,6 +977,7 @@ group "default" {
     "contao-cookiebar-mock",
     "contec-smart-home-mock",
     "contenido-9433-mock",
+    "content-control-order-tip-finale-af-otter-wp-mock",
     "contentkeeper-mock",
     "context-forge-sandbox-mock",
     "convert-spiderfaq-webinarpress-mock",
@@ -6346,6 +6347,7 @@ group "default" {
     "wordpress-lot5241-mock",
     "wordpress-lot5261-mock",
     "wordpress-lot5271-mock",
+    "wordpress-lot5318-mock",
     "wordpress-lot57-mock",
     "wordpress-lot609-mock",
     "wordpress-lot634-mock",
@@ -15940,6 +15942,15 @@ target "contenido-9433-mock" {
   context    = "../docker/contenido-9433-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/contenido-9433-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "content-control-order-tip-finale-af-otter-wp-mock" {
+  name       = "content-control-order-tip-finale-af-otter-wp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/content-control-order-tip-finale-af-otter-wp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/content-control-order-tip-finale-af-otter-wp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -63986,6 +63997,15 @@ target "wordpress-lot5271-mock" {
   context    = "../docker/wordpress-lot5271-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-lot5271-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-lot5318-mock" {
+  name       = "wordpress-lot5318-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-lot5318-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-lot5318-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
