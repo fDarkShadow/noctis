@@ -914,6 +914,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-flickr-gallery/CVE-2017-20207
 - wordpress-registrationmagic/CVE-2017-20208
 
+## apppresser-orderlimit-snap-mock
+- wordpress-apppresser/CVE-2024-32776
+- wordpress-cost-estimation/CVE-2024-32509
+- wordpress-order-limit/CVE-2024-32675
+- wordpress-social-snap/CVE-2024-32805
+- wordpress-user-registration/CVE-2024-3295
+
 ## apprain-mock
 - apprain/CVE-2011-5228
 - apprain/CVE-2012-1153

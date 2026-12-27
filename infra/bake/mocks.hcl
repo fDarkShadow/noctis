@@ -277,6 +277,7 @@ group "default" {
     "apple-tv-airplay-detect-mock",
     "apple-tv-detect-mock",
     "appointments-flickr-regmagic-mock",
+    "apppresser-orderlimit-snap-mock",
     "apprain-mock",
     "appserv-appservlang-mock",
     "apptha-mac-gallery-mock",
@@ -9487,6 +9488,15 @@ target "appointments-flickr-regmagic-mock" {
   context    = "../docker/appointments-flickr-regmagic-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/appointments-flickr-regmagic-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "apppresser-orderlimit-snap-mock" {
+  name       = "apppresser-orderlimit-snap-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/apppresser-orderlimit-snap-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/apppresser-orderlimit-snap-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
