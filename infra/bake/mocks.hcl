@@ -1854,6 +1854,7 @@ group "default" {
     "ftpd-glob-mock",
     "ftplocate-flsearch-xss-mock",
     "ftpxq-mock",
+    "fudforum-mock",
     "fujifilm-printer-http-detect-mock",
     "fujitsu-kvm-default-credentials-mock",
     "fullcliente-vform-mock",
@@ -2050,6 +2051,7 @@ group "default" {
     "hacker-defender-mock",
     "hacs-mock",
     "hadoop-yarn-mock",
+    "hadsky-mock",
     "ham3d-4302-mock",
     "hape-pkh-mock",
     "happy-helpdesk-67977-mock",
@@ -4513,6 +4515,7 @@ group "default" {
     "radio-player-wp-mock",
     "radius-detect-mock",
     "radmin-detect-mock",
+    "rageframe-mock",
     "ragflow-mock",
     "raidenftpd-get-traversal-mock",
     "raidenftpd-mock",
@@ -23680,6 +23683,15 @@ target "ftpxq-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "fudforum-mock" {
+  name       = "fudforum-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/fudforum-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/fudforum-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "fujifilm-printer-http-detect-mock" {
   name       = "fujifilm-printer-http-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -25437,6 +25449,15 @@ target "hadoop-yarn-mock" {
   context    = "../docker/hadoop-yarn-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/hadoop-yarn-mock:${variant}"]
+}
+
+target "hadsky-mock" {
+  name       = "hadsky-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hadsky-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hadsky-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "ham3d-4302-mock" {
@@ -47462,6 +47483,15 @@ target "radmin-detect-mock" {
   context    = "../docker/radmin-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/radmin-detect-mock:${variant}"]
+}
+
+target "rageframe-mock" {
+  name       = "rageframe-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/rageframe-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/rageframe-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "ragflow-mock" {
