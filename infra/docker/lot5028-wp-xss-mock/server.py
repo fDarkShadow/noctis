@@ -52,6 +52,10 @@ LIBS = (
 )
 
 
+# Same asset page on the fixed release.
+FIXED_ASSETS = ASSETS.replace("ver=5.0.4", "ver=5.0.5")
+
+
 class Handler(BaseHTTPRequestHandler):
     def log_message(self, *args):
         pass
@@ -68,7 +72,7 @@ class Handler(BaseHTTPRequestHandler):
         path = urlsplit(self.path).path
         doc = FILES.get(PRODUCT)
         if BEHAVIOR and path == "/":
-            self._send(200, ASSETS if BEHAVIOR == "assets" else LIBS, "text/html")
+            self._send(200, {"assets": ASSETS, "assets-fixed": FIXED_ASSETS}.get(BEHAVIOR, LIBS), "text/html")
         elif not BEHAVIOR and doc and path == doc["path"]:
             self._send(200, doc[VARIANT])
         elif path == "/":
