@@ -28104,6 +28104,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-cufon/CVE-2024-32541
 - wordpress-wp-dynamic-keywords-injector/CVE-2024-32528
 
+## wordpress-cve-2024-lot5092-mock
+- wordpress-akismet-htaccess-writer/CVE-2024-49316
+- wordpress-all-in-one-slider/CVE-2024-49323
+- wordpress-encyclopedia/CVE-2024-49320
+- wordpress-google-map-locations/CVE-2024-49606
+- wordpress-jlayer-parallax-slider/CVE-2024-49334
+
 ## wordpress-dash-mock
 - wordpress-dash/CVE-2025-31049
 
