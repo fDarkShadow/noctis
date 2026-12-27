@@ -1804,6 +1804,7 @@ group "default" {
     "flowise-xss-mock",
     "flowmon-mock",
     "fluent-async-ssrf-mock",
+    "fluent-support-lot5401-mock",
     "fluentform-settings-mock",
     "flussonic-traversal-lfi-mock",
     "flynax-flr-mock",
@@ -23425,6 +23426,15 @@ target "fluent-async-ssrf-mock" {
   context    = "../docker/fluent-async-ssrf-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/fluent-async-ssrf-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "fluent-support-lot5401-mock" {
+  name       = "fluent-support-lot5401-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/fluent-support-lot5401-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/fluent-support-lot5401-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

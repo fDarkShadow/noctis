@@ -6600,6 +6600,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## fluent-async-ssrf-mock
 - wordpress-ninja-tables/CVE-2025-2940
 
+## fluent-support-lot5401-mock
+- wordpress-fluent-support/CVE-2024-47302
+- wordpress-popup-maker/CVE-2024-47358
+- wordpress-ulisting/CVE-2024-47344
+- wordpress-wheel-of-life/CVE-2024-47311
+
 ## fluentform-settings-mock
 - wordpress-fluent-forms/CVE-2024-2782
 
