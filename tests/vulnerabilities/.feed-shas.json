@@ -1,4 +1,9 @@
 {
+  "wordpress-masteriyo/CVE-2024-43158.yaml": "d3bd9f949542e0ab93c7ef303b113274f941459aac0c238e2fe6941921928c48",
+  "wordpress-checkout-plugins-stripe/CVE-2024-43315.yaml": "a883a8cf4289b9e3d7102f4103f1942e9915dddb9ceac34e2b91caa7aa211af0",
+  "wordpress-wptravelly/CVE-2024-43212.yaml": "316a82c663ed81c4e3bae9b7dd4960a104b7cb3f4ef4fce3e0d9a12c0d99a77a",
+  "wordpress-wp-ticket-ultra/CVE-2024-44011.yaml": "1641826b2aea7b9a0f047aca3bf419c83e779f9ec98eeda76f672014a71c1884",
+  "wordpress-wp-newsletter-subscription/CVE-2024-44012.yaml": "bc3d056a52a8c9cb8b179bef711706872c1d56212b886ad29ddc82ae09a6503d",
   "wordpress-ajax-rating-custom-login/CVE-2024-49246.yaml": "c270b029a8c029b8bdca7590a6414d33136f8c496a57e23d8d71aa69a2ddf375",
   "wordpress-email-verification-woocommerce/CVE-2024-49305.yaml": "13271b05512a10982c7e3a2a010cfa3bcd54a9657c31ccffa0c6e6693d9a5296",
   "wordpress-leadconnector/CVE-2024-34378.yaml": "9f787d18f6fd18ecd5e56a4422a41962336b073f96fa0c41cd475fc78a83b9b0",
