@@ -1984,6 +1984,7 @@ group "default" {
     "greenstone-users-gdb-mock",
     "greeny-fitline-harper-theme-mock",
     "greymatter-2816-mock",
+    "grids-mdtf-spreadr-mock",
     "grmlt-wp01-mock",
     "grocerymart-mock",
     "groupoffice-mock",
@@ -24622,6 +24623,15 @@ target "greymatter-2816-mock" {
   context    = "../docker/greymatter-2816-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/greymatter-2816-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "grids-mdtf-spreadr-mock" {
+  name       = "grids-mdtf-spreadr-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/grids-mdtf-spreadr-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/grids-mdtf-spreadr-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

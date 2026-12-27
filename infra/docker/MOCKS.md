@@ -7114,6 +7114,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## greymatter-2816-mock
 - greymatter/CVE-2005-2816
 
+## grids-mdtf-spreadr-mock
+- wordpress-filter-grids/CVE-2024-39664
+- wordpress-mdtf/CVE-2024-50450
+- wordpress-spreadr/CVE-2024-56008
+
 ## grmlt-wp01-mock
 - wordpress-greek-multi-tool/CVE-2025-30797
 - wordpress-wp01/CVE-2025-30567
@@ -8875,6 +8880,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-cm-download-manager/CVE-2025-30910
 - wordpress-cnvrse/CVE-2025-69394
 - wordpress-cookiehint-wp/CVE-2025-68870
+- wordpress-cookies-enabler/CVE-2024-54380
 - wordpress-copypress-theme/CVE-2025-69118
 - wordpress-corbesier-theme/CVE-2025-69119
 - wordpress-couponxxl-theme/CVE-2025-60220
@@ -9100,6 +9106,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-storekeeper/CVE-2025-47687
 - wordpress-story-chief/CVE-2025-7441
 - wordpress-strategery-migrations/CVE-2024-35745
+- wordpress-super-backup/CVE-2024-56067
 - wordpress-super-backup/CVE-2024-9290
 - wordpress-super-socializer/CVE-2024-9946
 - wordpress-super-store-finder/CVE-2024-43976
