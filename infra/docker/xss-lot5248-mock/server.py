@@ -12,10 +12,13 @@ PREFIX = os.environ.get("MOCK_PREFIX", "")
 HOME_ONLY = os.environ.get("MOCK_HOME_ONLY") == "1"  # no readme, version on the home page assets
 OTHER = os.environ.get("MOCK_OTHER") == "1"          # another product at the same paths
 ECHO = os.environ.get("MOCK_ECHO") == "1"            # echoes the decoded address of any request
+VERSION = os.environ.get("MOCK_VERSION")             # overrides the announced version
+TITLE = os.environ.get("MOCK_TITLE")                 # overrides the readme title
+TRUNK = os.environ.get("MOCK_TRUNK") == "1"          # "Stable tag: trunk" with a changelog
 
 READMES = {
     "ameliabooking": ("Booking for Appointments and Events Calendar - Amelia", "1.0.98", "1.0.99"),
-    "bizcalendar-web": ("BizCalendar Web", "1.1.0.25", "1.1.0.26"),
+    "bizcalendar-web": ("BizCalendar Web", "1.1.0.24", "1.1.0.26"),
     "blue-triad-ezanalytics": ("Blue Triad EZAnalytics", "1.0", "1.1"),
 }
 AMELIA = READMES["ameliabooking"][1 if VULN else 2]
@@ -44,7 +47,9 @@ class Handler(BaseHTTPRequestHandler):
             if path == f"/wp-content/plugins/{slug}/readme.txt" and not HOME_ONLY:
                 if OTHER:
                     title = "Another Plugin"
-                return self._send(200, f"=== {title} ===\nStable tag: {vuln if VULN else fixed}\n", "text/plain")
+                version = VERSION or (vuln if VULN else fixed)
+                tag = f"trunk\n\n== Changelog ==\n= {version} =\n* Fixes\n= 1.0 =" if TRUNK else version
+                return self._send(200, f"=== {TITLE or title} ===\nStable tag: {tag}\n", "text/plain")
         if path == "/" and HOME_ONLY:
             return self._send(200, "<html><head>"
                               f"<script src='/wp-content/plugins/ameliabooking/public/js/frontend/amelia-booking.js?ver={AMELIA}'></script>"
