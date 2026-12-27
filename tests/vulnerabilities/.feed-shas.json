@@ -1,7 +1,7 @@
 {
   "wordpress-beaver-builder/CVE-2024-43926.yaml": "e709f0e44d670edfba6ef160422d04d62a395d4e82381423cc3b3c24d4ad79a4",
   "wordpress-magic-post-thumbnail/CVE-2024-43921.yaml": "6094352c630467120b2036681a68abcabcdab731bb1dc30d6da661df982b4c1a",
-  "wordpress-purity-of-soul-theme/CVE-2024-43348.yaml": "6721c4252229b605f33ea19ab0700ec92e1d66fd6e90eff5b8a3c8d19615dcd4",
+  "wordpress-purity-of-soul-theme/CVE-2024-43348.yaml": "dd61d6e793611bc8508aa8e2aa0a22694ad38520de7f79d80aec52b307b294f4",
   "wordpress-wp-2fa/CVE-2024-32568.yaml": "2ae6b7770b659dedd1a7fab16b5995b41037711d9b733624eebeaba47bf9fd34",
   "wordpress-directorypress/CVE-2024-32567.yaml": "4826aa8a31d1b52b2da1dc8267e5121e93cbef6b5ca1900ca2ecf2cc6be9a45c",
   "wordpress-vikbooking/CVE-2024-32563.yaml": "843e8c76ca1199e42dad5b5c8d2a26ab19f8986ff416d60c1f374e87ec3d14c3",
@@ -15,7 +15,7 @@
   "wordpress-mj-update-history/CVE-2024-32543.yaml": "87871d9bef071904767f56dfa3e3b786d76c70d781145ee3916d8307261b0365",
   "wordpress-netgsm/CVE-2024-32544.yaml": "21a819672088157167667496bb0f46fd52937d9dc7fdb65354bfb5d5c99a224b",
   "wordpress-tax-rate-upload/CVE-2024-32546.yaml": "876845e00f8a92b3bf045b4e70187c536ac09f1ee2faef66f31b317b27cf8dd2",
-  "wordpress-wp-armour-extended/CVE-2024-43948.yaml": "4ecd66ee732915d4660dc26068d906b28aed13a35d7df7cbd5530594bb23d2ee",
+  "wordpress-wp-armour-extended/CVE-2024-43948.yaml": "68f323b9a1a60188679738b513340688d841ee2d9bdb5beee1768f9148b3ef5a",
   "wordpress-wp-cufon/CVE-2024-32541.yaml": "f880cdc60aa9d6ef2c0d057595bed76d8bc5f507c5b23a5bf1cb245eb93c8b12",
   "wordpress-wp-dynamic-keywords-injector/CVE-2024-32528.yaml": "2c6bc5ef04127a43592a4456d4353ac5c9a799549ce31a188436d765e8798d8b",
   "wordpress-shorten-url/CVE-2024-32138.yaml": "f643a72a0134a3d77802f496c4e40f0261a865ad64a56ea110243546c2bb258e",
