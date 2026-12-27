@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-# F-logic DataCube3 web interface (CVE-2024-25833).
+# F-logic DataCube3 web interface (CVE-2024-25833, CVE-2024-34852).
+# /admin/transceiver_schedule.php: vuln serves the upload form (DATACUBE_VARIANT noform: a page without it,
+# catchall: every path answers 200 without it), patched sends the caller back to the login page.
 # DATACUBE_MODE: vuln runs the query of /admin/exec.php, patched sends the caller back to the login page.
 # DATACUBE_VARIANT: other = another device whose page runs the same query (must not be reported);
 # echo = a DataCube login page whose exec.php only reflects the statement.
@@ -33,6 +35,13 @@ class Handler(BaseHTTPRequestHandler):
         url = urlsplit(self.path)
         if url.path == "/":
             return self.reply(200, f"<html><head><title>{NAME}</title></head><body><h1>{NAME}</h1><form></form></body></html>")
+        if VARIANT == "catchall":
+            return self.reply(200, f"<html><title>{NAME}</title></html>")
+        if url.path == "/admin/transceiver_schedule.php":
+            if MODE != "vuln":
+                return self.reply(302, "", [("Location", "/")])
+            form = "" if VARIANT == "noform" else '<input type="file" name="upload_file">'
+            return self.reply(200, f'<form method="post" enctype="multipart/form-data">{form}</form>')
         if url.path != "/admin/exec.php":
             return self.reply(404, "Not found")
         if MODE != "vuln":
