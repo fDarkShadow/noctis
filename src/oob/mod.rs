@@ -1,4 +1,4 @@
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet, VecDeque};
 use std::net::SocketAddr;
 use std::sync::Arc;
 
@@ -11,6 +11,16 @@ use tokio::net::{TcpListener, TcpStream};
 use tokio::sync::{mpsc, Mutex, Notify};
 
 pub mod ldap;
+
+/// Issued tokens remembered for the routes that only answer to them.
+const MAX_ISSUED: usize = 65_536;
+
+/// Tokens handed to tests, oldest dropped past [`MAX_ISSUED`].
+#[derive(Default)]
+struct Issued {
+    set: HashSet<String>,
+    order: VecDeque<String>,
+}
 
 /// How long a new connection may stay silent before it is handed to HTTP.
 const SNIFF_TIMEOUT: std::time::Duration = std::time::Duration::from_secs(5);
@@ -30,6 +40,7 @@ pub struct OobServer {
     pub port: u16,
     callbacks: Arc<Mutex<HashMap<String, Value>>>,
     notifiers: Arc<Mutex<HashMap<String, Arc<Notify>>>>,
+    issued: std::sync::Mutex<Issued>,
 }
 
 impl OobServer {
@@ -39,7 +50,26 @@ impl OobServer {
             port,
             callbacks: Arc::new(Mutex::new(HashMap::new())),
             notifiers: Arc::new(Mutex::new(HashMap::new())),
+            issued: Default::default(),
         })
+    }
+
+    /// Remember a token given to a test, so `/printers/<token>` accepts it.
+    pub fn issue(&self, token: &str) {
+        let mut issued = self.issued.lock().unwrap_or_else(|e| e.into_inner());
+        if issued.set.insert(token.to_string()) {
+            issued.order.push_back(token.to_string());
+            if issued.order.len() > MAX_ISSUED {
+                if let Some(old) = issued.order.pop_front() {
+                    issued.set.remove(&old);
+                }
+            }
+        }
+    }
+
+    fn was_issued(&self, token: &str) -> bool {
+        let issued = self.issued.lock().unwrap_or_else(|e| e.into_inner());
+        issued.set.contains(token)
     }
 
     /// Start listening in the background. Returns immediately.
@@ -88,6 +118,9 @@ impl OobServer {
         let app = Router::new()
             .route("/{token}", any(handle_callback))
             .route("/{token}/", any(handle_callback))
+            // IPP clients such as cups-browsed only accept a printer URI under
+            // /printers/ or /classes/.
+            .route("/printers/{token}", any(handle_printer_callback))
             .with_state(shared);
 
         let http_listener = HttpConnections { rx, local_addr };
@@ -205,6 +238,21 @@ impl axum::serve::Listener for HttpConnections {
 
 // ── Axum handler ──────────────────────────────────────────────────────────
 
+/// `/printers/<token>`: same record as `/<token>`, for issued tokens only.
+async fn handle_printer_callback(
+    path: Path<String>,
+    query: Query<HashMap<String, String>>,
+    state: State<Arc<OobServer>>,
+    method: axum::http::Method,
+    headers: axum::http::HeaderMap,
+    body: axum::body::Bytes,
+) -> StatusCode {
+    if !state.0.was_issued(&path.0) {
+        return StatusCode::NOT_FOUND;
+    }
+    handle_callback(path, query, state, method, headers, body).await
+}
+
 async fn handle_callback(
     Path(token): Path<String>,
     Query(params): Query<HashMap<String, String>>,
@@ -310,6 +358,29 @@ mod tests {
             .expect("HTTP callback recorded");
         assert_eq!(got["protocol"], "http");
         assert_eq!(got["query"]["x"], "1");
+    }
+
+    async fn post_status(addr: SocketAddr, path: &str) -> String {
+        let mut c = TcpStream::connect(addr).await.unwrap();
+        let req = format!(
+            "POST {path} HTTP/1.1\r\nHost: a\r\nContent-Length: 0\r\nConnection: close\r\n\r\n"
+        );
+        c.write_all(req.as_bytes()).await.unwrap();
+        let mut resp = Vec::new();
+        c.read_to_end(&mut resp).await.unwrap();
+        String::from_utf8_lossy(&resp).into_owned()
+    }
+
+    #[tokio::test]
+    async fn printer_path_records_issued_tokens_only() {
+        let (srv, addr) = start_local().await;
+        srv.issue("ipp-tok-1");
+        let ok = post_status(addr, "/printers/ipp-tok-1").await;
+        assert!(ok.starts_with("HTTP/1.1 200"));
+        assert!(wait(&srv, "ipp-tok-1").await.is_some());
+        let unknown = post_status(addr, "/printers/other").await;
+        assert!(unknown.starts_with("HTTP/1.1 404"));
+        assert!(!srv.callbacks.lock().await.contains_key("other"));
     }
 
     #[tokio::test]
