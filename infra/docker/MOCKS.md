@@ -8815,6 +8815,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - magento/CVE-2021-28583
 - magento/CVE-2021-28584
 - magento/CVE-2021-28585
+- magento/CVE-2024-45123
 - magento/CVE-2025-24406
 - magento/magento-1-9-1-0-multiple
 - mantisbt/CVE-2009-20001
@@ -14510,6 +14511,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - ibm-tivoli-endpoint-manager/CVE-2014-6113
 
 ## ibm-verify-access-mock
+- ibm-verify-access/CVE-2024-40700
 - ibm-verify-access/CVE-2025-36354
 - ibm-verify-access/ibm-verify-access-deserialization-rce
 
@@ -17006,11 +17008,15 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-registrations-for-the-events-calendar/CVE-2024-7982
 
 ## lot5003-mock
+- adobe-connect/CVE-2024-49550
 - adobe-connect/CVE-2024-54034
 - adobe-connect/CVE-2024-54042
 - adobe-connect/CVE-2024-54043
 - adobe-connect/CVE-2024-54044
 - adobe-connect/CVE-2024-54045
+- adobe-connect/CVE-2024-54046
+- adobe-connect/CVE-2024-54047
+- adobe-connect/CVE-2024-54048
 - vtiger-crm/CVE-2024-44779
 - wordpress-coreactivity/CVE-2024-0852
 
@@ -18010,6 +18016,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - microsoft-ssrs/CVE-2020-0618
 
 ## microweber-mock
+- microweber/CVE-2024-40101
 - microweber/CVE-2026-65694
 
 ## midi-synth-mock
@@ -29202,6 +29209,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-schedule/CVE-2024-13891
 - wordpress-studiocart/CVE-2024-14015
 - wordpress-wp-e-customers/CVE-2024-13885
+
+## wordpress-lot5185-mock
+- wordpress-flaming-forms/CVE-2024-7691
+- wordpress-flaming-forms/CVE-2024-7692
+- wordpress-pray-for-me/CVE-2024-3966
 
 ## wordpress-lot57-mock
 - wordpress-contact-form-extender-for-divi-builder/CVE-2026-40769
