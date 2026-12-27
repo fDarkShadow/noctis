@@ -4555,6 +4555,7 @@ group "default" {
     "quick-polls-mock",
     "quickphp-45626-mock",
     "quickphp-traversal-mock",
+    "quicksand-polls-2024-wp-mock",
     "quickshare-ftp-traversal-mock",
     "quickshare-mock",
     "quicksilver-forums-detect-mock",
@@ -47968,6 +47969,15 @@ target "quickphp-traversal-mock" {
   context    = "../docker/quickphp-traversal-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/quickphp-traversal-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "quicksand-polls-2024-wp-mock" {
+  name       = "quicksand-polls-2024-wp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/quicksand-polls-2024-wp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/quicksand-polls-2024-wp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

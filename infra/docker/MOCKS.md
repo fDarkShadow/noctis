@@ -23633,6 +23633,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## quickphp-traversal-mock
 - quickphp/quickphp-directory-traversal
 
+## quicksand-polls-2024-wp-mock
+- wordpress-cp-polls/CVE-2024-24874
+- wordpress-mobile-menu/CVE-2024-2508
+- wordpress-popup-builder/CVE-2024-2541
+- wordpress-quicksand-jquery-post-filter/CVE-2024-24850
+- wordpress-wp-stats-manager/CVE-2024-24867
+
 ## quickshare-ftp-traversal-mock
 - quickshare/quickshare-ftp-retr-directory-traversal
 
