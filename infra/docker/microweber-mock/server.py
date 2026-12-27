@@ -10,6 +10,13 @@ VULN_MODE = MODE == "vuln"
 # "direct": web server rewrites /userfiles/ to the front controller; "index": only the index.php form reaches it
 ROUTE = os.environ.get("MICROWEBER_ROUTE", "direct")
 
+# /search (CVE-2024-40101). MICROWEBER_TEMPLATE: "big" copies the keywords into a module tag, "default" does not.
+# Vulnerable mode keeps the injected attribute, patched mode drops it.
+TEMPLATE = os.environ.get("MICROWEBER_TEMPLATE", "big")
+RELEASE = "2.0.15" if VULN_MODE else "2.0.16"
+HEAD = ('<meta name="generator" content="Microweber" />'
+        f'<script src="/apijs_combined?mwv={RELEASE}"></script>')
+
 PASSWD = "root:x:0:0:root:/root:/bin/bash\nwww-data:x:33:33:www-data:/var/www:/usr/sbin/nologin\n"
 
 
@@ -29,6 +36,17 @@ class Handler(BaseHTTPRequestHandler):
         url = urlsplit(self.path)
         if MODE == "catchall":
             return self._send(200, "mw.settings = {};\n" + PASSWD, "text/plain")
+        if url.path == "/":
+            return self._send(200, HEAD)
+        if url.path == "/search":
+            term = parse_qs(url.query).get("keywords", [""])[0]
+            if TEMPLATE != "big":
+                return self._send(200, HEAD + '<div class="mw-search"></div>')
+            attrs = term if VULN_MODE else term.split('"')[0] + '"'
+            if VULN_MODE:
+                attrs += '"'
+            return self._send(200, HEAD + "<div class=' module module-posts ' id='module-posts' limit=\"18\"   "
+                              f'keyword="{attrs}   data-type="posts"  >')
         base = url.path[len("/index.php"):] if url.path.startswith("/index.php/") else url.path
         if base == "/apijs_settings" and (ROUTE == "direct" or url.path != base):
             return self._send(200, "mw.settings = {};", "application/javascript")
