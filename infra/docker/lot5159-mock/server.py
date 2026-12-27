@@ -3,6 +3,7 @@
 
 MOCK_MODE: vuln | patched | other (site without the product) | catchall (echoes every request)
            | blocked (WPCS: AJAX refused, readme only) | slow (MyNET: every page is slow)
+           | tarpit (MyNET: any stacked SELECT is held 6 s, whatever its argument)
 MOCK_PREFIX mounts WordPress under a sub-directory.
 """
 import html
@@ -79,6 +80,8 @@ class Handler(BaseHTTPRequestHandler):
         found = re.search(r";SELECT PG_SLEEP\((\d+)\)", value)
         if MODE == "vuln" and found:
             time.sleep(min(int(found.group(1)), 10))
+        if MODE == "tarpit" and ";SELECT" in value:
+            time.sleep(6)
         return self._send(200, "<html><body><form name='registar'></form></body></html>")
 
     do_GET = _route
