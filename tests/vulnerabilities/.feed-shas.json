@@ -1,8 +1,13 @@
 {
+  "wordpress-bulk-me-now/CVE-2024-12638.yaml": "dbc0af8976f112a225dfa439088e3596f92bbf7e1a819f53b1d90e6155f458a3",
   "wordpress-comments-on-feed/CVE-2024-54406.yaml": "ef043e973a437913b44d1eb1b40d10877ad702bbddc73c7ef8588e6771241ee1",
+  "wordpress-competition-form/CVE-2024-12749.yaml": "32682e1e76d465241879974d5e39be570ef8ce89c8f4e569f3dd3d572e9118ce",
   "wordpress-content-syndication-toolkit-reader/CVE-2024-51696.yaml": "23b7768ab5010e439b421e5c94ac4b2cf00e2e7022e448911236efdc8015f0ab",
+  "wordpress-dental-optimizer-patient-generator-app/CVE-2024-13052.yaml": "7cc48fea42b4bd432cc59bdfbb80f120b302822e58987492b9dc5fbf57f75e93",
   "wordpress-doofinder/CVE-2024-51697.yaml": "7588a9eea26f0b65999aabcae3002ae061fdffa06c73868cd36e941b5858514e",
+  "wordpress-dyn-business-panel/CVE-2024-13055.yaml": "74c01debe7e2a0a73719d24cc8f9ba448877d1cfe336e3021fa4db15a5c896f5",
   "wordpress-increase-sociability/CVE-2024-54395.yaml": "44ddda1d62f7bcd553651e9a63e3650cb51a06fdd730e56587c27d553557c3a3",
+  "wordpress-lazy-blocks/CVE-2024-12878.yaml": "bccdbbbd41d301d22ef7721dfb5dc6e5e598ef93c236209a7bb713c89cd1c422",
   "wordpress-master-bar/CVE-2024-51698.yaml": "eda11ab55dc765477d2bdb2978cd00ae6edfe60b446294bb63be577b83363bc0",
   "wordpress-buooy-sticky-header/CVE-2024-51699.yaml": "25d7cf72f5fc32c1831abd72d460e18a1d8b10107ef85d34de79d65b1602d43e",
   "wordpress-naver-analytics/CVE-2024-51700.yaml": "568061758dff5a36ccbccf6750d977aef78d6f2f7d0eca4c2eb74c56c42d77b0",
