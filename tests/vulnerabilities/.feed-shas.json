@@ -1,6 +1,9 @@
 {
   "bazarr/CVE-2026-160416.yaml": "80eeb537d4f9e0afb8241899bf55942189287c7fb5d2de671b60db90c07cdf0d",
   "confluence/CVE-2024-21690.yaml": "02b55b1a4ac5b04ec9c00332e63c337917b73f6a43d9b02301f8d327ea483530",
+  "joomla-bwpostman/CVE-2026-156699.yaml": "e9dc1f10b5d1f8e8046f30db54fc0db980120fe444aabe47cd5cf6b6a34855fd",
+  "joomla-easydiscuss/CVE-2026-155584.yaml": "eefba92d1cdc2d99976ed0d8e3eb24bb91b66aaa81d05121e30bef6313991c77",
+  "joomla-easydiscuss/CVE-2026-156692.yaml": "4838e36b5dc1954405edd7625ce927f7c15299373bb9cb9478a4a4c436eef40d",
   "keycloak-connector/CVE-2024-53843.yaml": "2ede46af88088900fd58d254f69ff103530cf7bca40dc1e8faed7a2cbcdce78b",
   "kotori/CVE-2026-160222.yaml": "64e5566e80a8b022fa2ab90971a14db8e6ef62ddb4e45d133d24f405f7d4e9b9",
   "laravel/CVE-2024-13918.yaml": "dea1fb19727d888a4a7fc358fa97e3c674f466c42864fe85fc0feedbf3073e97",

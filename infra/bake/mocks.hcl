@@ -625,6 +625,7 @@ group "default" {
     "busybox-telnet-mock",
     "busybox-tftpd-mock",
     "butterfly-organizer-mock",
+    "bwpostman-mock",
     "byob-mock",
     "bytebase-mock",
     "c2s-dvr-mock",
@@ -1449,6 +1450,7 @@ group "default" {
     "easy-quotes-26943-mock",
     "easyappointments-108758-mock",
     "easycafe-mock",
+    "easydiscuss-mock",
     "easyform-entry-report-mock",
     "easyio-bacnet-injection-mock",
     "easyio-signin-mock",
@@ -12518,6 +12520,15 @@ target "butterfly-organizer-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "bwpostman-mock" {
+  name       = "bwpostman-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/bwpostman-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/bwpostman-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "byob-mock" {
   name       = "byob-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -19888,6 +19899,15 @@ target "easycafe-mock" {
   context    = "../docker/easycafe-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/easycafe-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "easydiscuss-mock" {
+  name       = "easydiscuss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/easydiscuss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/easydiscuss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
