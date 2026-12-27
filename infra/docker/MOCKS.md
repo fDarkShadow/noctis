@@ -15471,6 +15471,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wishlist-member/CVE-2024-37112
 - wordpress-z-downloads/CVE-2024-34555
 
+## kiln-wp-lot4173-mock
+- wordpress-banner-system/CVE-2024-54359
+- wordpress-mailster/CVE-2024-32523
+- wordpress-sendgrid-mailer/CVE-2024-43965
+- wordpress-wishlist-member/CVE-2024-37106
+- wordpress-woffice-core/CVE-2024-37470
+
 ## kiloview-encoder-mock
 - kiloview-encoder/CVE-2026-1453
 

@@ -2691,6 +2691,7 @@ group "default" {
     "kibana-mock",
     "kilerrat-mock",
     "kiln-wp-lot4122-mock",
+    "kiln-wp-lot4173-mock",
     "kiloview-encoder-mock",
     "kimai-mock",
     "king-addons-mock",
@@ -30925,6 +30926,15 @@ target "kiln-wp-lot4122-mock" {
   context    = "../docker/kiln-wp-lot4122-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/kiln-wp-lot4122-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "kiln-wp-lot4173-mock" {
+  name       = "kiln-wp-lot4173-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/kiln-wp-lot4173-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/kiln-wp-lot4173-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
