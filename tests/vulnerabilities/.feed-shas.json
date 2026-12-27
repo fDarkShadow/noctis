@@ -1,6 +1,10 @@
 {
   "ibm-verify-access/CVE-2024-40700.yaml": "71b25fcbcac046a940a4c73ce0208e6184146800e64ff20e7e4f619abef7df05",
   "microweber/CVE-2024-40101.yaml": "c609330f138470db659efd709adc1b48149d2c98c80d5a4bab79cf1afbd7b673",
+  "wordpress-contest-code-checker/CVE-2024-11456.yaml": "e669ad313619ae892f2a7a984c5161b65d246dfaf057174802e028691ffda16f",
+  "wordpress-country-blocker/CVE-2024-11459.yaml": "50cbea11224fe0c7a81004e1fcc2cfdbab1b1c46f2b885ead9581deadf50561c",
+  "wordpress-faq-builder-ays/CVE-2024-11458.yaml": "4c57f7574fd8057f1fca57818395cf88a5f47f92233b5a3de3954078eb382557",
+  "wordpress-feedpress-generator/CVE-2024-11457.yaml": "645864c126f3ce1d6ce22202f259250ec57bca7da874b5f2398735ffc14dcfe7",
   "wordpress-flaming-forms/CVE-2024-7691.yaml": "ab67bb94af64c0df6d05875f134c4e6ed82513da52ca61f703602d054a4cf6f4",
   "wordpress-flaming-forms/CVE-2024-7692.yaml": "5805ee6b4cf71d2ccacee0a4d3f2e38f1975ea71879ef3fb2cbd9b387c8fbb78",
   "wordpress-newsletter-popup/CVE-2024-3641.yaml": "d723f777dd9ca611ebf290ae24b62cba1ec05241186733dff15452a3186bbc53",
@@ -10,6 +14,7 @@
   "wordpress-360-product-rotation/CVE-2024-13823.yaml": "6b21938133a6400ef8688b7d77ab0a821f5c4cd6c248c2266432912a36145560",
   "wordpress-magenet-article-monetization/CVE-2024-1379.yaml": "2c0d7bebc63661645e1ac1f867f2d392e47bccbf0634e3500cfa54d65171742e",
   "wordpress-otter-blocks/CVE-2024-1691.yaml": "e08dfc3b134a23d5d3bd594408ede6a2e79c2cc70db8c046fde9754f3d4217c5",
+  "wordpress-peepso/CVE-2024-11447.yaml": "6fdf22c1d2692d275621b98fb6604aea59997e4c7c89663b9255bf46496b8ec2",
   "wordpress-pray-for-me/CVE-2024-3966.yaml": "35360b50bba4d63e9d20b2a342e64c8ba7919a38aa661d6837455e1127104918",
   "wordpress-s3player/CVE-2024-13865.yaml": "4282fb9e20e16f408d083e467865a00012ac80e8bf3037bf88a94e65ea47a076",
   "instarispacs/CVE-2024-2259.yaml": "1220648ea71d167813acf454f9fa005de821a8a8046ac79a5ff859919d4b3a6c",

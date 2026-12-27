@@ -9096,12 +9096,14 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-contact-form-7-paypal-add-on/CVE-2024-29130
 - wordpress-contact-form-7-paypal-add-on/CVE-2024-48021
 - wordpress-contact-form-to-any-api/CVE-2024-7617
+- wordpress-contest-code-checker/CVE-2024-11456
 - wordpress-cookiehint-wp/CVE-2025-68870
 - wordpress-cookies-enabler/CVE-2024-54380
 - wordpress-copymatic/CVE-2024-35716
 - wordpress-copypress-theme/CVE-2025-69118
 - wordpress-copyscape-premium/CVE-2024-47644
 - wordpress-corbesier-theme/CVE-2025-69119
+- wordpress-country-blocker/CVE-2024-11459
 - wordpress-couponxxl-theme/CVE-2025-60220
 - wordpress-crawlomatic/CVE-2025-4389
 - wordpress-creative-mail/CVE-2026-3985
@@ -9162,10 +9164,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-export-woocommerce/CVE-2024-43127
 - wordpress-faith-hope-theme/CVE-2025-52768
 - wordpress-fami-sales-popup/CVE-2025-25141
+- wordpress-faq-builder-ays/CVE-2024-11458
 - wordpress-farmagrico-theme/CVE-2025-52745
 - wordpress-favorites/CVE-2025-60202
 - wordpress-fcunited-theme/CVE-2026-66565
 - wordpress-featured-posts-custom-groups/CVE-2024-48032
+- wordpress-feedpress-generator/CVE-2024-11457
 - wordpress-finag-theme/CVE-2025-60237
 - wordpress-flex-store-users/CVE-2025-13619
 - wordpress-food-drop-theme/CVE-2025-69125
@@ -9293,6 +9297,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-pdf-for-woocommerce/CVE-2026-109220
 - wordpress-pedalo-connector/CVE-2024-9822
 - wordpress-pedalo-connector/CVE-2024-9822-active
+- wordpress-peepso/CVE-2024-11447
 - wordpress-pennews/CVE-2025-64223
 - wordpress-piotnet-addons-for-elementor-pro/CVE-2024-33633
 - wordpress-piotnet-addons-for-elementor-pro/CVE-2024-33635
