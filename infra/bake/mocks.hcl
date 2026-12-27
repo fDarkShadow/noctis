@@ -1558,6 +1558,7 @@ group "default" {
     "esesix-thintune-mock",
     "esmira-mock",
     "espocrm-mock",
+    "essb-bear-contest-mock",
     "esva-mock",
     "etcd-mock",
     "etemplates-lot4161-sqli-mock",
@@ -20875,6 +20876,15 @@ target "espocrm-mock" {
   context    = "../docker/espocrm-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/espocrm-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "essb-bear-contest-mock" {
+  name       = "essb-bear-contest-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/essb-bear-contest-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/essb-bear-contest-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
