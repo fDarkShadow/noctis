@@ -5081,6 +5081,7 @@ group "default" {
     "sourcebans-xajax-mock",
     "sourcecodester-payroll-mock",
     "sourcefire-report-cgi-lfi-mock",
+    "sowa-opac-mock",
     "sp-client-document-manager-mock",
     "sp-property-avideo-2026-mock",
     "spamass-milter-mock",
@@ -6414,6 +6415,7 @@ group "default" {
     "wordpress-shared-files-mock",
     "wordpress-show-me-the-cookies-mock",
     "wordpress-shuffle-theme-mock",
+    "wordpress-sign-up-sheets-6020-mock",
     "wordpress-silverorchid-xss-mock",
     "wordpress-simple-backup-mock",
     "wordpress-simple-basic-contact-form-mock",
@@ -52601,6 +52603,15 @@ target "sourcefire-report-cgi-lfi-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "sowa-opac-mock" {
+  name       = "sowa-opac-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sowa-opac-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sowa-opac-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "sp-client-document-manager-mock" {
   name       = "sp-client-document-manager-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -64558,6 +64569,15 @@ target "wordpress-shuffle-theme-mock" {
   context    = "../docker/wordpress-shuffle-theme-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-shuffle-theme-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-sign-up-sheets-6020-mock" {
+  name       = "wordpress-sign-up-sheets-6020-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-sign-up-sheets-6020-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-sign-up-sheets-6020-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

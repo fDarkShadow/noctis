@@ -18634,5 +18634,10 @@
   "online-shopping-system-advanced/CVE-2024-3579.yaml": "8759286c200d44e5a5ad17961f4e4419a424315068f26aa3a5b2bd9e9d83f332",
   "wordpress-customer-reviews-woocommerce/CVE-2024-3731.yaml": "3f0037d82db848e9e15f03920a319f26e92e5e633b9fc467da29dbc53e1a9fcf",
   "wordpress-interactive-world-maps/CVE-2024-3681.yaml": "5fa02c354b9b6a6f93779447d1d416aec7ff285aff0b5c456aa854095b788452",
-  "wordpress-media-library-folders/CVE-2024-3615.yaml": "068d912ba76bbceafe8d55609ffe815beda89c39ada6862a79787a2cbd5e5cc2"
+  "wordpress-media-library-folders/CVE-2024-3615.yaml": "068d912ba76bbceafe8d55609ffe815beda89c39ada6862a79787a2cbd5e5cc2",
+  "sowa-opac/CVE-2024-6050.yaml": "b3774b1cf4be8df51ca00fde8a603553439b3c7063cd4fd0b3d381290e8e2afc",
+  "wordpress-sign-up-sheets/CVE-2024-6020.yaml": "1461df13e0dafc18e28a8fbf8e55a14dbca32b1e85936591a2c97a081c099a68",
+  "wordpress-wp-estore/CVE-2024-6072.yaml": "1182a6574f983f40f4e05f091a6f29a50f2f24719f38f4b9484263fa53f4e044",
+  "wordpress-wp-estore/CVE-2024-6073.yaml": "17654b15116b5fb3c3adfd1c1537bd595eddb2065a1781d43b44845ab771a4c4",
+  "wordpress-wp-estore/CVE-2024-6074.yaml": "eb23f8f0b6e65be59420dbe9d5082147a22ddd2796bb45942a584c45faa3e4ad"
 }
