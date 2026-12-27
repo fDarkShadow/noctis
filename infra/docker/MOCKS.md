@@ -32095,6 +32095,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wpquiz-mock
 - wpquiz/CVE-2010-3608
 
+## wpreadme-lot5288-mock
+- wordpress-auto-featured-image-from-title/CVE-2024-8786
+- wordpress-clover-online-orders/CVE-2024-8787
+- wordpress-eu-vat-for-woocommerce/CVE-2024-8788
+- wordpress-social-share-with-floating-bar/CVE-2024-8790
+- wordpress-subscribe-to-comments/CVE-2024-8792
+
 ## wpshop-ajaxupload-mock
 - wordpress-wpshop/CVE-2015-10135
 
