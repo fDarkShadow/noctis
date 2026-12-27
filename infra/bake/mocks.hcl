@@ -476,6 +476,7 @@ group "default" {
     "bazarr-backup-mock",
     "bazarr-swagger-mock",
     "bblog-mock",
+    "bbpnotify-counterpoint-mock",
     "bc-security-empire-mock",
     "beanshell-http-mock",
     "beanshell-server-mock",
@@ -11202,6 +11203,15 @@ target "bblog-mock" {
   context    = "../docker/bblog-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/bblog-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "bbpnotify-counterpoint-mock" {
+  name       = "bbpnotify-counterpoint-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/bbpnotify-counterpoint-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/bbpnotify-counterpoint-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
