@@ -1,4 +1,9 @@
 {
+  "wordpress-drag-and-drop-multiple-file-upload-contact-form-7/CVE-2024-12267.yaml": "e0f6910186300a2c1e200bbf3a854cd46d4fcf367230b8452630a509553e50b1",
+  "wordpress-drag-and-drop-multiple-file-upload-contact-form-7/CVE-2024-3717.yaml": "bae30284aff20cafacd33b2d0fe9c54544d9cbe1e5bb8645a634316d47ad52e2",
+  "wordpress-jupiterx-core/CVE-2024-12316.yaml": "afc26cedbbc4ec5abf547ce6c5df0c49005e5bf1906258d7003e45fe66d96ab0",
+  "wordpress-last-viewed-posts/CVE-2024-12294.yaml": "60943d62e401178a91b05d6b4d5f0ff85be0b36b2cfee55090f1823a92077d5e",
+  "wordpress-simpleshop/CVE-2024-1229.yaml": "05b96868d1163495bfd5be38bd5152d1400f559ee4f9f3d0ef99f2454d41ec73",
   "wordpress-friends/CVE-2024-12028.yaml": "b2640c85395484134da2298049a496784f9e0894259ef71a61e405e76fd69867",
   "wordpress-directorist/CVE-2024-12041.yaml": "1f6e019f9e9934463ff0f142479ab4b52c510bcae386128b7087118dbaac07f7",
   "wordpress-evergreen-content-poster/CVE-2024-12071.yaml": "c9664ba4e271115ca2091991099fe43fde5d9a7aeed564f4146b59bd9aedc6e7",
