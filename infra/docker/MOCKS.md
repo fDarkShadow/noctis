@@ -26191,6 +26191,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## vivotek-mock
 - vivotek/CVE-2013-1594
 
+## vkposter-brooklyn-gdrts-wp-mock
+- wordpress-brooklyn-theme/CVE-2024-24927
+- wordpress-gd-rating-system/CVE-2024-25093
+- wordpress-honeypot-wp-comment/CVE-2024-24933
+- wordpress-ut-shortcodes/CVE-2024-37097
+- wordpress-vk-poster-group/CVE-2024-24932
+
 ## vlc-9743-mock
 - vlc/CVE-2014-9743
 

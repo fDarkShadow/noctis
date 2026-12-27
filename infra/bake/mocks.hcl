@@ -5568,6 +5568,7 @@ group "default" {
     "vitec-flamingo-mock",
     "vivotek-ip7137-mock",
     "vivotek-mock",
+    "vkposter-brooklyn-gdrts-wp-mock",
     "vlc-9743-mock",
     "vlife-jwt-mock",
     "vmax-web-viewer-mock",
@@ -56710,6 +56711,15 @@ target "vivotek-mock" {
   context    = "../docker/vivotek-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/vivotek-mock:${variant}"]
+}
+
+target "vkposter-brooklyn-gdrts-wp-mock" {
+  name       = "vkposter-brooklyn-gdrts-wp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vkposter-brooklyn-gdrts-wp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vkposter-brooklyn-gdrts-wp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "vlc-9743-mock" {
