@@ -3587,6 +3587,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## confluence-status-list-mo-xss-mock
 - confluence/confluence-status-list-mo-xss
 
+## consul-10086-mock
+- consul/CVE-2024-10086
+
 ## consul-mock
 - general/consul-no-acl
 
@@ -17194,6 +17197,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-cost-of-goods-for-woocommerce/CVE-2024-0821
 - wordpress-customer-area/CVE-2024-0665
 - wordpress-wpdatatables/CVE-2024-0591
+
+## lot5196-wp-mock
+- wordpress-post-status-notifier/CVE-2024-10048
+- wordpress-woo-edit-templates/CVE-2024-10049
 
 ## lot5197-mock
 - wordpress-all-in-one-wp-security-and-firewall/CVE-2024-1037
