@@ -30167,6 +30167,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-nexter-blocks/CVE-2024-30435
 - wordpress-post-grid/CVE-2024-30441
 
+## wp-lot5070-mock
+- wordpress-contest-gallery/CVE-2024-39631
+- wordpress-copysafe-web-protection/CVE-2024-38781
+- wordpress-custom-404-pro/CVE-2024-39646
+- wordpress-message-filter-for-contact-form-7/CVE-2024-39647
+
 ## wp-lot532-mock
 - wordpress-emojination-theme/CVE-2026-62014
 - wordpress-gamezone-theme/CVE-2026-62015
@@ -30706,6 +30712,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-woocommerce-collections/CVE-2024-43132
 - wordpress-woocommerce-pdf-vouchers/CVE-2024-39650
 - wordpress-woocommerce-pdf-vouchers/CVE-2024-39651
+- wordpress-woocommerce-pdf-vouchers/CVE-2024-39652
 - wordpress-woocommerce-pdf-vouchers/CVE-2024-54383
 
 ## wrenam-mock

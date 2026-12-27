@@ -1,7 +1,12 @@
 {
   "wordpress-access-category-password/CVE-2024-32535.yaml": "d6d75ae8651d043c85e6041bf4afbc7df20bca400f3df6e834027889008aa774",
+  "wordpress-contest-gallery/CVE-2024-39631.yaml": "583c84355e21a2aa40e95e6b1da63e6bafc0a477a2884fd4987527173bb461d1",
+  "wordpress-copysafe-web-protection/CVE-2024-38781.yaml": "07f0a770d63ff5c0d6e65393a1098971dd3b25eae313208fd7692f008ed30f91",
+  "wordpress-custom-404-pro/CVE-2024-39646.yaml": "38240bb272ef123a7e37d4b530243909a32ec3f6b10f8f2d56a7a1a366c285f8",
   "wordpress-gucherry-blog-theme/CVE-2024-32531.yaml": "54521e82028c64c11e2aec74bac1144e69f3793d7ce0989bb36cd0f91cfe27ce",
   "wordpress-lh-add-media-from-url/CVE-2024-32533.yaml": "41764fc8f6039c0b1bd0085585a2ffa4cc0e4dac661a7f2764da1ef4611c1f5c",
+  "wordpress-message-filter-for-contact-form-7/CVE-2024-39647.yaml": "f458538b68f8af7fdc10dc06bb8826b1cdf1c025af07590e69baa64cec17d0ae",
+  "wordpress-woocommerce-pdf-vouchers/CVE-2024-39652.yaml": "e0f92ea6b8119974905f25b66e0e6a7b278fd21741bded49024535e716f2d828",
   "wordpress-wp-cufon/CVE-2024-32541.yaml": "f880cdc60aa9d6ef2c0d057595bed76d8bc5f507c5b23a5bf1cb245eb93c8b12",
   "wordpress-wp-dynamic-keywords-injector/CVE-2024-32528.yaml": "2c6bc5ef04127a43592a4456d4353ac5c9a799549ce31a188436d765e8798d8b",
   "wordpress-shorten-url/CVE-2024-32138.yaml": "f643a72a0134a3d77802f496c4e40f0261a865ad64a56ea110243546c2bb258e",
