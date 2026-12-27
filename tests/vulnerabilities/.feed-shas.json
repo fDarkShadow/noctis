@@ -7,7 +7,7 @@
   "pepperl-fuchs-icdm-rx/CVE-2024-38502.yaml": "229cded871f2eddc7f014b2444d482ec3919b72396996cddf35e52e1e21d17c1",
   "wordpress-ab-categories-search-widget/CVE-2024-49240.yaml": "7f99bc8b3861e33d9553eecbae516c5e7e397787b3a82f700169c7cf20160f79",
   "wordpress-ad-inserter/CVE-2024-49248.yaml": "ffa65ac6192876e9b759db0b8e85c926b7ae77b1aa3cbab8b020550dab2d85f9",
-  "wordpress-aio-contact/CVE-2024-54219.yaml": "2d4e02ed63715676789a7ee7c360beb299617aa91974c1867a114bcd57e85856",
+  "wordpress-aio-contact/CVE-2024-54219.yaml": "294f490b1a59e742720c79c94f86527ed20954cf7cd6305986698f3a68320eae",
   "wordpress-awesome-shortcodes/CVE-2024-54209.yaml": "3cf85107b11e2540a5fea8fa8926665abfe008fea82e4d76191d530374c32fad",
   "wordpress-block-controller/CVE-2024-54208.yaml": "b330a03bda8efd6a136d626b6c35726b456f0876a3536a3e9e8548f7d470cd57",
   "wordpress-bp-greeting-message/CVE-2024-49650.yaml": "3860b8e6dfb7030f32f9a456b6ec8e1b009bf052b288e3d581c86f737eb4c393",
