@@ -691,6 +691,7 @@ group "default" {
     "ceragon-fibeair-mock",
     "cetil-logon-xss-mock",
     "cf-auth-proxy-mock",
+    "cforms-wolf-wpzoom-mock",
     "cgi-irc-0050-mock",
     "cgiemail-cgicso-xss-mock",
     "cgiemail-mock",
@@ -949,6 +950,7 @@ group "default" {
     "contentkeeper-mock",
     "context-forge-sandbox-mock",
     "convertforms-65758-mock",
+    "convhelper-pbpro-mock",
     "convoy-52562-mock",
     "cookie-object-mock",
     "copilot-mock",
@@ -2947,7 +2949,6 @@ group "default" {
     "lot5001-2024-mock",
     "lot5003-mock",
     "lot5025-wp-xss-mock",
-    "lot5028-wp-xss-mock",
     "lot514-mock",
     "lot516-mock",
     "lot558-2026-mock",
@@ -5561,6 +5562,7 @@ group "default" {
     "vitec-flamingo-mock",
     "vivotek-ip7137-mock",
     "vivotek-mock",
+    "vkposter-brooklyn-gdrts-wp-mock",
     "vlc-9743-mock",
     "vlife-jwt-mock",
     "vmax-web-viewer-mock",
@@ -6648,6 +6650,7 @@ group "default" {
     "wp-zingiri-initinc-mock",
     "wpabstracts-48338-mock",
     "wpad-mock",
+    "wpadverts-10108-mock",
     "wpadverts-11801-mock",
     "wpbookingly-mock",
     "wpcasa-wp-mock",
@@ -13086,6 +13089,15 @@ target "cf-auth-proxy-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "cforms-wolf-wpzoom-mock" {
+  name       = "cforms-wolf-wpzoom-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cforms-wolf-wpzoom-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cforms-wolf-wpzoom-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "cgi-irc-0050-mock" {
   name       = "cgi-irc-0050-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -15389,6 +15401,15 @@ target "convertforms-65758-mock" {
   context    = "../docker/convertforms-65758-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/convertforms-65758-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "convhelper-pbpro-mock" {
+  name       = "convhelper-pbpro-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/convhelper-pbpro-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/convhelper-pbpro-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -33260,15 +33281,6 @@ target "lot5025-wp-xss-mock" {
   context    = "../docker/lot5025-wp-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/lot5025-wp-xss-mock:${variant}"]
-  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
-}
-
-target "lot5028-wp-xss-mock" {
-  name       = "lot5028-wp-xss-mock-${variant}"
-  matrix     = { variant = ["vuln", "patched"] }
-  context    = "../docker/lot5028-wp-xss-mock"
-  dockerfile = "Dockerfile.${variant}"
-  tags       = ["noctis/lot5028-wp-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -56635,6 +56647,15 @@ target "vivotek-mock" {
   tags       = ["noctis/vivotek-mock:${variant}"]
 }
 
+target "vkposter-brooklyn-gdrts-wp-mock" {
+  name       = "vkposter-brooklyn-gdrts-wp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vkposter-brooklyn-gdrts-wp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vkposter-brooklyn-gdrts-wp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "vlc-9743-mock" {
   name       = "vlc-9743-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -66406,6 +66427,15 @@ target "wpad-mock" {
   context    = "../docker/wpad-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wpad-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wpadverts-10108-mock" {
+  name       = "wpadverts-10108-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wpadverts-10108-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wpadverts-10108-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
