@@ -975,6 +975,7 @@ group "default" {
     "contao-cookiebar-mock",
     "contec-smart-home-mock",
     "contenido-9433-mock",
+    "content-control-order-tip-finale-af-otter-wp-mock",
     "contentkeeper-mock",
     "context-forge-sandbox-mock",
     "convert-spiderfaq-webinarpress-mock",
@@ -15904,6 +15905,15 @@ target "contenido-9433-mock" {
   context    = "../docker/contenido-9433-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/contenido-9433-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "content-control-order-tip-finale-af-otter-wp-mock" {
+  name       = "content-control-order-tip-finale-af-otter-wp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/content-control-order-tip-finale-af-otter-wp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/content-control-order-tip-finale-af-otter-wp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
