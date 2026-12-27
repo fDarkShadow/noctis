@@ -15014,6 +15014,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ivanti-ics-104935-mock
 - ivanti-ics/CVE-2026-104935
 
+## ivanti-ics-13830-mock
+- ivanti-ics/CVE-2024-13830
+
 ## ivanti-ics-22024-mock
 - ivanti-ics/CVE-2024-22024
 
@@ -17015,6 +17018,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - tektronix-mdo3/CVE-2026-111855
 - wordpress-learnpress/CVE-2026-104736
 - wordpress-user-registration/CVE-2026-92798
+
+## lot5176-wp-mock
+- wordpress-360-product-rotation/CVE-2024-13823
+- wordpress-magenet-article-monetization/CVE-2024-1379
+- wordpress-otter-blocks/CVE-2024-1691
+- wordpress-s3player/CVE-2024-13865
 
 ## lot558-2026-mock
 - dagu/CVE-2026-126752

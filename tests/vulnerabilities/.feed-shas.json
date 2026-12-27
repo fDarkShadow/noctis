@@ -1,4 +1,9 @@
 {
+  "ivanti-ics/CVE-2024-13830.yaml": "69f96df19cd9a8daf32c21cad1477bbe46f552156de6ef034c5f41bc9e8a0be6",
+  "wordpress-360-product-rotation/CVE-2024-13823.yaml": "6b21938133a6400ef8688b7d77ab0a821f5c4cd6c248c2266432912a36145560",
+  "wordpress-magenet-article-monetization/CVE-2024-1379.yaml": "2c0d7bebc63661645e1ac1f867f2d392e47bccbf0634e3500cfa54d65171742e",
+  "wordpress-otter-blocks/CVE-2024-1691.yaml": "22f9be5e2478f0ce3db0115f46d7eef34ee880345af3ce717ff5e5fc92c4cedd",
+  "wordpress-s3player/CVE-2024-13865.yaml": "4282fb9e20e16f408d083e467865a00012ac80e8bf3037bf88a94e65ea47a076",
   "jira/CVE-2024-21685.yaml": "ef2d6774ffe9904f3da659948d5a2e219ceb66bc4bd18f8dfde79a1eee41f6eb",
   "wordpress-anps-theme-plugin/CVE-2024-13812.yaml": "9350df468d3e75505ee0a944789f75ee1a855dbe8dd5131d4755d608abc23e6d",
   "wordpress-antihacker/CVE-2024-1860.yaml": "0b4eb4e235a5e6ab9b9eafaa989d0081cfd0566edd8bd0875d3ffd5b250311df",
