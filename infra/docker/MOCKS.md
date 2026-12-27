@@ -7114,6 +7114,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## greymatter-2816-mock
 - greymatter/CVE-2005-2816
 
+## grids-mdtf-spreadr-mock
+- wordpress-filter-grids/CVE-2024-39664
+- wordpress-mdtf/CVE-2024-50450
+- wordpress-spreadr/CVE-2024-56008
+
 ## grmlt-wp01-mock
 - wordpress-greek-multi-tool/CVE-2025-30797
 - wordpress-wp01/CVE-2025-30567
@@ -29730,11 +29735,6 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-woolook/CVE-2024-54375
 - wordpress-wp-mailster/CVE-2024-53805
 - wordpress-wp-nerd-toolkit/CVE-2024-54279
-
-## wp-lot4189-mock
-- wordpress-filter-grids/CVE-2024-39664
-- wordpress-mdtf/CVE-2024-50450
-- wordpress-spreadr/CVE-2024-56008
 
 ## wp-lot464-mock
 - eduadmin-booking/CVE-2026-62101
