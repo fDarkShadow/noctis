@@ -9236,6 +9236,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-hot-coffee-theme/CVE-2025-69108
 - wordpress-icdsoft-reseller-store/CVE-2024-54320
 - wordpress-if-so/CVE-2024-34820
+- wordpress-image-source-control/CVE-2024-13515
 - wordpress-images-optimizer/CVE-2025-25163
 - wordpress-immotoolbox-connect/CVE-2024-54335
 - wordpress-in5-embed/CVE-2025-47642
@@ -9254,6 +9255,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-kleo-theme/CVE-2024-56209
 - wordpress-kognetiks-chatbot/CVE-2024-10684
 - wordpress-kossy-theme/CVE-2025-52807
+- wordpress-kubio/CVE-2024-13516
 - wordpress-kundgenerator/CVE-2024-54319
 - wordpress-laboom-theme/CVE-2025-31632
 - wordpress-leaky-paywall/CVE-2024-33594
@@ -9412,6 +9414,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-storekeeper/CVE-2025-47687
 - wordpress-story-chief/CVE-2025-7441
 - wordpress-strategery-migrations/CVE-2024-35745
+- wordpress-stray-quotes/CVE-2024-13570
 - wordpress-super-backup/CVE-2024-56067
 - wordpress-super-backup/CVE-2024-56069
 - wordpress-super-backup/CVE-2024-9290
@@ -9531,6 +9534,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-yahman-add-ons/CVE-2026-75799
 - wordpress-yith-request-a-quote/CVE-2026-84238
 - wordpress-yith-woocommerce-subscription/CVE-2026-132205
+- wordpress-zarinpal-paid-downloads/CVE-2024-13543
 - wordpress-zita/CVE-2024-54369
 - wp-extended/CVE-2024-37259
 - wp-extended/CVE-2024-47386

@@ -1,4 +1,8 @@
 {
+  "wordpress-image-source-control/CVE-2024-13515.yaml": "c8280bc38d8a1838b347fbe9f93c31c976b6e9f8e7507d56050ef31b31004b04",
+  "wordpress-kubio/CVE-2024-13516.yaml": "46fa212ad60981a56ffeb1293ed449cbaaacffa945201509116f075c187c8dca",
+  "wordpress-zarinpal-paid-downloads/CVE-2024-13543.yaml": "788c7585beae13a49e2097eeba77ca03b9f4c316aa7afc01053d268519fb8219",
+  "wordpress-stray-quotes/CVE-2024-13570.yaml": "a7f65c92fc426036dbfa3f8fc0bb9b88a4028bfdbb4d0dc0a7895c8b85c68ca3",
   "glassfish/CVE-2024-10029.yaml": "84424bfc46f1aa567a280da7d2f6208bc6c6f4bffaa81aba1117fe5e9d105df5",
   "glpi/CVE-2024-43417.yaml": "358ec55c3c86d43345fad085482f59fd176eea15245fbe8e5dfb7dd471671e93",
   "glpi/CVE-2024-43418.yaml": "22f0e75946ebc1d42317165f535760b6ecb88797a062cf8a48a360e66eef1c43",
