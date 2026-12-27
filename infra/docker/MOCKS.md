@@ -17054,6 +17054,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - discuz/CVE-2024-30884
 - wordpress-mitm-bug-tracker/CVE-2024-49224
 
+## lot5158-wp-mock
+- wordpress-cf-geoplugin/CVE-2024-7381
+- wordpress-charitable/CVE-2024-37510
+- wordpress-the-post-grid/CVE-2024-37481
+- wordpress-woocommerce-currency-switcher/CVE-2024-3734
+
 ## lot516-mock
 - 99ai/CVE-2026-111706
 - apache-kylin/CVE-2026-68573
