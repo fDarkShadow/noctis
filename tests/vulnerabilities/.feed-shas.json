@@ -1,4 +1,9 @@
 {
+  "wordpress-soledad-theme/CVE-2024-31368.yaml": "5d4febabc74557553fa15b185eaa748f98b61f277c94be5da3459293e7f923bb",
+  "wordpress-embedpress/CVE-2024-31284.yaml": "4a1ddca4424eaab27361be84a2515d4895db31205f06eb90d334e5b9313fcf03",
+  "wordpress-whizzy/CVE-2024-30543.yaml": "4eba922c1c8e6e58bdc3add7bc7650904e3aeed319949eece2037963a84ecd4a",
+  "wordpress-calendarista/CVE-2024-30534.yaml": "c58e53bbedb300072d53fe0fb87b674ef71838288b625553e7a6d2a727999d96",
+  "wordpress-church-admin/CVE-2024-30505.yaml": "7389e3b76904730dad2dd37be25487fe54b796fda87bfaae6e25f86772aad88f",
   "jira/CVE-2024-21685.yaml": "ef2d6774ffe9904f3da659948d5a2e219ceb66bc4bd18f8dfde79a1eee41f6eb",
   "wordpress-anps-theme-plugin/CVE-2024-13812.yaml": "9350df468d3e75505ee0a944789f75ee1a855dbe8dd5131d4755d608abc23e6d",
   "wordpress-antihacker/CVE-2024-1860.yaml": "0b4eb4e235a5e6ab9b9eafaa989d0081cfd0566edd8bd0875d3ffd5b250311df",
