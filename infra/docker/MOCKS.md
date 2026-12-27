@@ -6279,9 +6279,6 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## fishcart-mock
 - fishcart/CVE-2005-1487
 
-## fitnesse-28128-mock
-- fitnesse/CVE-2024-28128
-
 ## fitnesse-mock
 - fitnesse/CVE-2014-1216
 
@@ -10134,6 +10131,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - facilemanager/CVE-2026-159443
 - faction/CVE-2025-66022
 - fastgpt/CVE-2026-42302
+- fitnesse/CVE-2024-28128
 - flagr/CVE-2026-130860
 - flatpress/CVE-2020-35241
 - flatpress/CVE-2021-41432

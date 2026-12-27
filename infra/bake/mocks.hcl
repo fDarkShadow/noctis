@@ -1724,7 +1724,6 @@ group "default" {
     "firestats-xss-mock",
     "firstclass-http-detect-mock",
     "fishcart-mock",
-    "fitnesse-28128-mock",
     "fitnesse-mock",
     "five-lfi-themes-2025-mock",
     "fiyo-cms-4032-mock",
@@ -22466,15 +22465,6 @@ target "fishcart-mock" {
   context    = "../docker/fishcart-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/fishcart-mock:${variant}"]
-  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
-}
-
-target "fitnesse-28128-mock" {
-  name       = "fitnesse-28128-mock-${variant}"
-  matrix     = { variant = ["vuln", "patched"] }
-  context    = "../docker/fitnesse-28128-mock"
-  dockerfile = "Dockerfile.${variant}"
-  tags       = ["noctis/fitnesse-28128-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
