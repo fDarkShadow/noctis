@@ -3,7 +3,7 @@
   "glpi/CVE-2024-43417.yaml": "358ec55c3c86d43345fad085482f59fd176eea15245fbe8e5dfb7dd471671e93",
   "glpi/CVE-2024-43418.yaml": "22f0e75946ebc1d42317165f535760b6ecb88797a062cf8a48a360e66eef1c43",
   "wordpress-aa-calculator/CVE-2024-0848.yaml": "97c23a8edebc81ffac67ddb3137551160c0bf042c45035cbbd3372e6ebd7f305",
-  "wordpress-advance-post-prefix/CVE-2024-12734.yaml": "525130178628ea4ae69d8fc1d0d8a73b267392d0d19ee94644ef0f091d8ed784",
+  "wordpress-advance-post-prefix/CVE-2024-12734.yaml": "7d7b80c5573089cef33e2644d3e9d0468bf3eae96f376b78a3184598684c4a44",
   "wordpress-affiliateimportereb/CVE-2024-12733.yaml": "04d59eec984049c1ad65c41663e2c062f1308a040e64d03105b544eb8b82718d",
   "wordpress-cf7-mollie/CVE-2024-12165.yaml": "ef37118c1d6b93c157e36c7d620d281cdb2bf30770bb75c83b223949f3b4bd14",
   "wordpress-custom-field-manager/CVE-2024-12873.yaml": "9c100bdd972255b9983adae7431ac0fe4d328b7282ba33afcb1f3163f92f652b",
