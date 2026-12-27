@@ -13202,6 +13202,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-flatastic-theme/CVE-2026-66672
 - wordpress-flexible-wishlist/CVE-2024-13696
 - wordpress-flickrocket/CVE-2024-12438
+- wordpress-floating-buttons-for-woocommerce/CVE-2024-52395
 - wordpress-flozen-theme/CVE-2025-49071
 - wordpress-fluent-affiliate/CVE-2026-39789
 - wordpress-fluent-boards/CVE-2025-39551
@@ -13384,6 +13385,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-jigoshop-store-toolkit/CVE-2024-51712
 - wordpress-job-board-light/CVE-2024-43243
 - wordpress-jobboardwp/CVE-2024-10880
+- wordpress-jobify/CVE-2024-52480
 - wordpress-js-support-ticket/CVE-2024-31273
 - wordpress-js-support-ticket/CVE-2026-2511
 - wordpress-js-support-ticket/CVE-2026-48886
@@ -13695,6 +13697,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-picu/CVE-2026-104406
 - wordpress-pie-forms/CVE-2024-11436
 - wordpress-pie-forms/CVE-2025-12528
+- wordpress-pie-register-premium/CVE-2024-52391
 - wordpress-pie-register-premium/CVE-2024-53821
 - wordpress-pie-register-premium/CVE-2024-53822
 - wordpress-pie-register-premium/CVE-2026-84999
