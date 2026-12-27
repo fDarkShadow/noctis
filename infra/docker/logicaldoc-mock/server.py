@@ -59,6 +59,8 @@ class Handler(BaseHTTPRequestHandler):
             return self.sharefile()
         if urlsplit(self.path).path == prefix + "/services/rest/system/getInfo" and VARIANT == "rest":
             return self._send(200, '{"productName":"LogicalDOC Community","product":"LogicalDOC","release":"%s"}' % VERSION, "application/json")
+        if urlsplit(self.path).path == prefix + "/services/rest/system/getInfo" and VARIANT == "enterprise":
+            return self._send(200, '{"productName":"LogicalDOC Enterprise trial","product":"LogicalDOC","release":"%s"}' % VERSION, "application/json")
         if self.path != prefix + "/androidstatus.jsp" or VARIANT == "rest":
             return self._send(404, "Not found")
         self._send(200, '\n\n{"installed":true,"maintenance":false,"version":"%s","versionstring":"%s","productname":"%s","product":"%s"}\n'
