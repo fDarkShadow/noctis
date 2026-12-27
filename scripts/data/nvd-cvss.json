@@ -4846,6 +4846,8 @@
   "CVE-2020-35489": {"primary":[10.0],"secondary":[]},
   "CVE-2020-35606": {"primary":[8.8],"secondary":[]},
   "CVE-2020-35610": {"primary":[7.5],"secondary":[]},
+  "CVE-2024-20382": {"primary":[6.1],"secondary":[6.1]},
+  "CVE-2024-20460": {"primary":[6.1],"secondary":[6.1]},
   "CVE-2020-35611": {"primary":[7.5],"secondary":[]},
   "CVE-2020-35612": {"primary":[7.5],"secondary":[]},
   "CVE-2020-35613": {"primary":[9.8],"secondary":[]},

@@ -9777,7 +9777,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - checkmk/CVE-2023-6251
 - churchcrm/CVE-2026-39337
 - churchcrm/CVE-2026-42288
+- cisco-asa/CVE-2024-20382
 - cisco-asa/CVE-2025-20363
+- cisco-ata/CVE-2024-20460
 - cleantalk-anti-spam/CVE-2026-1490
 - cloud-controller/CVE-2026-59387
 - cms-made-simple/CVE-2016-7904
@@ -22781,6 +22783,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## pyload-captcha-mock
 - pyload/CVE-2025-53890
 
+## pysite-kbdesk-clover-mock
+- wordpress-clover-online-orders/CVE-2024-7032
+- wordpress-kb-support/CVE-2024-8632
+- wordpress-pixelyoursite/CVE-2024-7870
+
 ## python-http-detect-mock
 - python/python-http-detect
 
@@ -24890,6 +24897,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-affiliate-super-assistent/CVE-2024-8478
 - wordpress-simple-spoiler/CVE-2024-8479
 - wordpress-social-auto-poster/CVE-2024-6750
+- wordpress-social-auto-poster/CVE-2024-6755
 - wordpress-woocommerce-currency-switcher/CVE-2024-8271
 - wordpress-woocommerce-pdf-vouchers/CVE-2024-7027
 
