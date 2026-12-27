@@ -2771,6 +2771,7 @@ group "default" {
     "kiwix-1032-mock",
     "kkfileview-mock",
     "klaviyo-havoc-lot4190-mock",
+    "klik-socialmediawebsite-mock",
     "kloxo-mock",
     "knowledge-builder-mock",
     "knowns-mock",
@@ -31930,6 +31931,15 @@ target "klaviyo-havoc-lot4190-mock" {
   context    = "../docker/klaviyo-havoc-lot4190-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/klaviyo-havoc-lot4190-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "klik-socialmediawebsite-mock" {
+  name       = "klik-socialmediawebsite-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/klik-socialmediawebsite-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/klik-socialmediawebsite-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

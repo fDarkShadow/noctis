@@ -10182,6 +10182,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - dolibarr/CVE-2019-17577
 - dolibarr/CVE-2019-17578
 - dolibarr/CVE-2019-19206
+- dotclear/CVE-2024-27626
 - draytek/CVE-2026-113390
 - draytek/CVE-2026-113391
 - draytek/CVE-2026-113392
@@ -13344,6 +13345,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-payu-india/CVE-2024-12264
 - wordpress-pdf-invoicing-for-woocommerce/CVE-2024-11361
 - wordpress-peachpay-for-woocommerce/CVE-2024-11362
+- wordpress-permalink-manager/CVE-2024-2738
 - wordpress-permalink-manager/CVE-2024-29092
 - wordpress-permalink-manager/CVE-2024-37257
 - wordpress-personalize-woocommerce-cart-page/CVE-2019-5979
@@ -16367,6 +16369,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-booking-ultra-pro/CVE-2024-38717
 - wordpress-sitepact-klaviyo-cf7/CVE-2024-25928
 - wordpress/CVE-2024-34444
+
+## klik-socialmediawebsite-mock
+- klik-socialmediawebsite/CVE-2024-26472
+- klik-socialmediawebsite/CVE-2024-26473
 
 ## kloxo-mock
 - kloxo/CVE-2014-125123
