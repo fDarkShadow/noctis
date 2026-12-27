@@ -1,7 +1,7 @@
 {
   "wordpress-calendarista/CVE-2024-30534.yaml": "c58e53bbedb300072d53fe0fb87b674ef71838288b625553e7a6d2a727999d96",
-  "wordpress-church-admin/CVE-2024-30505.yaml": "d0ce5b37ab4db042bc918fc683e83c99870f71bf35f1dc641a937e90c04ce412",
-  "wordpress-embedpress/CVE-2024-31284.yaml": "dfa64e0b1da3c1f81e938a81386cb01aedaea339ecf9522d294fdc99d649a69e",
+  "wordpress-church-admin/CVE-2024-30505.yaml": "7389e3b76904730dad2dd37be25487fe54b796fda87bfaae6e25f86772aad88f",
+  "wordpress-embedpress/CVE-2024-31284.yaml": "4a1ddca4424eaab27361be84a2515d4895db31205f06eb90d334e5b9313fcf03",
   "wordpress-soledad-theme/CVE-2024-31368.yaml": "5d4febabc74557553fa15b185eaa748f98b61f277c94be5da3459293e7f923bb",
   "wordpress-whizzy/CVE-2024-30543.yaml": "4eba922c1c8e6e58bdc3add7bc7650904e3aeed319949eece2037963a84ecd4a",
   "wordpress-woocommerce-pdf-vouchers/CVE-2024-56265.yaml": "93e478b9f230901f1bef61148144647934dd0c445232b59f043d5ac036098dfa",
