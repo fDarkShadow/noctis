@@ -6041,6 +6041,7 @@ group "default" {
     "wordpress-amq-20073-mock",
     "wordpress-annonces-mock",
     "wordpress-arforms-32702-mock",
+    "wordpress-ars-affiliate-page-mock",
     "wordpress-asset-manager-52326-mock",
     "wordpress-assistant-nextgen-mock",
     "wordpress-author-enum-mock",
@@ -6114,6 +6115,7 @@ group "default" {
     "wordpress-cve-2024-lot5103-mock",
     "wordpress-cve-2024-lot5151-mock",
     "wordpress-cve-2024-lot5198-mock",
+    "wordpress-cve-2024-lot5222-mock",
     "wordpress-cve-2024-revi-jtexpress-mock",
     "wordpress-dash-mock",
     "wordpress-debug-tool-mock",
@@ -61123,6 +61125,15 @@ target "wordpress-arforms-32702-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-ars-affiliate-page-mock" {
+  name       = "wordpress-ars-affiliate-page-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-ars-affiliate-page-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-ars-affiliate-page-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-asset-manager-52326-mock" {
   name       = "wordpress-asset-manager-52326-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -61777,6 +61788,15 @@ target "wordpress-cve-2024-lot5198-mock" {
   context    = "../docker/wordpress-cve-2024-lot5198-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-cve-2024-lot5198-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-cve-2024-lot5222-mock" {
+  name       = "wordpress-cve-2024-lot5222-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-cve-2024-lot5222-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-cve-2024-lot5222-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
