@@ -1,4 +1,10 @@
 {
+  "wordpress-jobify/CVE-2024-52481.yaml": "4f5b25569c7c2507700f6129133de470c8d948d7e10408ba9bda88cdd46459fd",
+  "wordpress-jobify/CVE-2024-52481-active.yaml": "565b955c3406ff876003ae2db2127ca8ce09fac4deb41911b9c5c5fd60acdb33",
+  "wordpress-wp-mailster/CVE-2024-53805.yaml": "0600c189b0b4b470778ab17172beb405b3a4ae068d8819f68c958e5900d3b353",
+  "wordpress-wp-nerd-toolkit/CVE-2024-54279.yaml": "d0e28aad0efc44c24d90c6162c44df1d608603d8abb8392d1b2782ff678999e5",
+  "wordpress-sogrid/CVE-2024-54374.yaml": "c43054c69962d1be51b6e7a6962f0ad83b3c7e84c7c48166501c2cda3dc3968c",
+  "wordpress-woolook/CVE-2024-54375.yaml": "104fe8f6640892d8f3fd80a0c16fa4fc087140a301671eb60b57b862e08f7a12",
   "wordpress-masteriyo/CVE-2024-43158.yaml": "d3bd9f949542e0ab93c7ef303b113274f941459aac0c238e2fe6941921928c48",
   "wordpress-checkout-plugins-stripe/CVE-2024-43315.yaml": "0dfdf8b00c98be44901b6052cd23b090d498f16c17c8923935aebb2dbc25aeb2",
   "wordpress-wptravelly/CVE-2024-43212.yaml": "316a82c663ed81c4e3bae9b7dd4960a104b7cb3f4ef4fce3e0d9a12c0d99a77a",
