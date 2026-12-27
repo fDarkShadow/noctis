@@ -17425,5 +17425,5 @@
   "wordpress-pretty-link/CVE-2024-29770.yaml": "b8116a4a1ba33367494190237155721faabfe30007e57f519cefb78397cb2935",
   "wordpress-wp-directory-kit/CVE-2024-29774.yaml": "27905882d36741555339c9e888861c558b93de2f754b4242a7b36f3d6f7a77b0",
   "wordpress-squirrly-seo/CVE-2024-29790.yaml": "5ed011deefc020fe417ab1eba49adf878783b1e3faeeb1e7421661750ec52781",
-  "wordpress-bulk-noindex-nofollow/CVE-2024-29791.yaml": "138eb2c119def06af32658ceb4e4d6aeb860c7bb614f8d5371427e2d9c26c24b"
+  "wordpress-bulk-noindex-nofollow/CVE-2024-29791.yaml": "365d09fd7c0fb8d3200f2f386cb84d329b27fba7dbe9c996d45672f7cd76f3ab"
 }
