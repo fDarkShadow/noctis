@@ -27707,6 +27707,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wpbot/CVE-2024-22309
 - wowstore/CVE-2024-23512
 
+## wordpress-cve-2024-lot5034-mock
+- wordpress-cf7-database/CVE-2024-29103
+- wordpress-contact-forms-cimatti/CVE-2024-29117
+- wordpress-extensions-for-cf7/CVE-2024-29102
+- wordpress-tablesome/CVE-2024-29110
+- wordpress-woothumbs/CVE-2024-29116
+
 ## wordpress-dash-mock
 - wordpress-dash/CVE-2025-31049
 
