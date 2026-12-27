@@ -63,7 +63,7 @@ class Handler(BaseHTTPRequestHandler):
             if query.get("rest_route") == "/wp/v2/posts":
                 return self._send(200, '[{"id":7,"comment_status":"open"}]', "application/json")
             if query.get("p") == "7":
-                script = "" if INACTIVE else "<script id=\"kama_spamblock\">input.name = 'ksbn_code';</script>"
+                script = "<p>The hidden field is named ksbn_code.</p>" if INACTIVE else "<script id=\"kama_spamblock\">input.name = 'ksbn_code';</script>"
                 return self._send(200, "<html><body><form><input type='hidden' name='comment_post_ID' value='7' />"
                                   "</form>" + script + "</body></html>")
         self._send(404, "Not found")
