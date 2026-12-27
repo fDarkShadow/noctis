@@ -4,7 +4,8 @@
 Serves the plugin readme and the public wcpt_ajax action, filtering the table attributes the way each release does:
 <= 3.8.6 not at all, 3.8.7 keeps only harmless characters, 3.8.8 to 3.9.4 drop "[] " and "< " only, >= 3.9.5 drops
 every bracket and angle bracket. WCPT_VERSION overrides the release of the mode. WCPT_AJAX=blocked answers 403 (a WAF),
-WCPT_AJAX=echo echoes the decoded query on a page that is not the plugin's.
+WCPT_AJAX=nowc renders nothing for the shortcode
+(WooCommerce inactive), WCPT_README=hidden hides the readme, WCPT_AJAX=echo echoes the decoded query on a page that is not the plugin's.
 """
 import json
 import os
@@ -17,6 +18,7 @@ from mocklib import serve
 VULN = os.environ.get("WCPT_MODE", "patched") == "vuln"
 VERSION = os.environ.get("WCPT_VERSION") or ("3.8.6" if VULN else "3.9.5")
 AJAX = os.environ.get("WCPT_AJAX", "")
+HIDDEN = os.environ.get("WCPT_README", "") == "hidden"
 README = ("=== WooCommerce Product Table Lite ===\nContributors: wcproducttable\nStable tag: trunk\n"
           "\n== Changelog ==\n\n= " + VERSION + " =\nFixed\n* Maintenance release.\n\n= 1.0.0 =\n* Initial release.\n")
 
@@ -47,7 +49,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         url = urlsplit(self.path)
         query = {k: v[0] for k, v in parse_qs(url.query).items()}
-        if url.path == "/wp-content/plugins/wc-product-table-lite/readme.txt":
+        if url.path == "/wp-content/plugins/wc-product-table-lite/readme.txt" and not HIDDEN:
             return self._send(200, README, "text/plain")
         if url.path != "/wp-admin/admin-ajax.php" or query.get("action") != "wcpt_ajax" or not query.get("id"):
             return self._send(400 if url.path == "/wp-admin/admin-ajax.php" else 404, "0")
@@ -64,6 +66,8 @@ class Handler(BaseHTTPRequestHandler):
         except (ValueError, AttributeError):
             pass
         text = '[product_table id="%d" %s ]' % (int(query["id"]), sanitize(attrs))
+        if AJAX == "nowc":
+            return self._send(200, text.split("]", 1)[1])
         # WordPress ends the shortcode at the first closing bracket; the rest stays as it is.
         self._send(200, '<div class="wcpt-notice">No product table settings were found for this id.</div>'
                    + text.split("]", 1)[1])
