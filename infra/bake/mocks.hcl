@@ -76,6 +76,7 @@ group "default" {
     "adcon-a840-telnet-mock",
     "adfo-4104-mock",
     "adforest-mock",
+    "adfoxly-shopbuilder-debuglog-mock",
     "adguard-h2c-mock",
     "adh-web-server-variable-cgi-mock",
     "adif-log-search-mock",
@@ -7935,6 +7936,15 @@ target "adforest-mock" {
   context    = "../docker/adforest-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/adforest-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "adfoxly-shopbuilder-debuglog-mock" {
+  name       = "adfoxly-shopbuilder-debuglog-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/adfoxly-shopbuilder-debuglog-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/adfoxly-shopbuilder-debuglog-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
