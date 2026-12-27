@@ -27939,6 +27939,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wholesalex/CVE-2024-30224
 - wordpress-wp-migrate/CVE-2024-30225
 
+## whoogle-mock
+- whoogle-search/CVE-2024-22417
+
 ## wiccle-member-search-xss-mock
 - wiccle-web-builder/wiccle-member-search-xss
 
@@ -31503,6 +31506,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-website-toolbox-forums/CVE-2024-12338
 - wordpress-wedesin-html-sitemap/CVE-2024-12339
 - wordpress-woo-binary-mlm/CVE-2024-12384
+
+## wp-lot5249-mock
+- wordpress-christmas-greetings/CVE-2024-2116
+- wordpress-contact-form-plugin/CVE-2024-2198
+- wordpress-contact-form-plugin/CVE-2024-2200
+- wordpress-luckywp-table-of-contents/CVE-2024-2119
 
 ## wp-lot532-mock
 - wordpress-emojination-theme/CVE-2026-62014
