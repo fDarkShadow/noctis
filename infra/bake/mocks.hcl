@@ -5088,6 +5088,7 @@ group "default" {
     "sockso-mock",
     "softbb-mock",
     "softbiz-classifieds-mock",
+    "softlab-fundengine-wp-mock",
     "softnas-cloud-detect-mock",
     "softperfect-bandwidth-manager-54182-mock",
     "sogo-127111-mock",
@@ -52776,6 +52777,15 @@ target "softbiz-classifieds-mock" {
   context    = "../docker/softbiz-classifieds-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/softbiz-classifieds-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "softlab-fundengine-wp-mock" {
+  name       = "softlab-fundengine-wp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/softlab-fundengine-wp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/softlab-fundengine-wp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

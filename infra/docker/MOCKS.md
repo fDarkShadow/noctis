@@ -25567,6 +25567,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## softbiz-classifieds-mock
 - softbiz-classifieds/CVE-2008-6325
 
+## softlab-fundengine-wp-mock
+- wordpress-contact-form-widget/CVE-2024-34754
+- wordpress-fundengine/CVE-2024-34758
+- wordpress-integrate-google-drive/CVE-2024-35670
+- wordpress-radio-player/CVE-2024-34753
+- wordpress-upload-fields-for-wpforms/CVE-2024-35661
+
 ## softnas-cloud-detect-mock
 - softnas/softnas-cloud-detect
 
