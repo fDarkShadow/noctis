@@ -14023,6 +14023,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## hydrabooking-68027-mock
 - wordpress-hydra-booking/CVE-2025-68027
 
+## hype-slider-aior-mailster-xss-mock
+- wordpress-all-in-one-redirection/CVE-2024-30506
+- wordpress-booking-activities/CVE-2024-30449
+- wordpress-header-image-slider/CVE-2024-30547
+- wordpress-mailster/CVE-2024-30503
+- wordpress-tumult-hype-animations/CVE-2024-30461
+
 ## hyperip-detect-mock
 - netex-hyperip/hyperip-detect
 

@@ -2194,6 +2194,7 @@ group "default" {
     "hybridauth-edoc-clipbucket-kaseya-mock",
     "hybris-mock",
     "hydrabooking-68027-mock",
+    "hype-slider-aior-mailster-xss-mock",
     "hyperip-detect-mock",
     "iax2-poke-detect-mock",
     "iball-baton-default-mock",
@@ -26568,6 +26569,15 @@ target "hydrabooking-68027-mock" {
   context    = "../docker/hydrabooking-68027-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/hydrabooking-68027-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "hype-slider-aior-mailster-xss-mock" {
+  name       = "hype-slider-aior-mailster-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hype-slider-aior-mailster-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hype-slider-aior-mailster-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
