@@ -13229,6 +13229,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-option-tree/CVE-2019-15321
 - wordpress-optional-email/CVE-2025-15018
 - wordpress-order-delivery-date-for-woocommerce/CVE-2026-42386
+- wordpress-order-status-for-woocommerce/CVE-2024-11814
 - wordpress-orpheus-theme/CVE-2025-69171
 - wordpress-oshine-modules/CVE-2024-44044
 - wordpress-otp-login/CVE-2026-8760
@@ -13326,6 +13327,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-post-smtp/CVE-2023-7027
 - wordpress-post-views-counter/CVE-2021-24613
 - wordpress-post-views-stats/CVE-2024-22289
+- wordpress-posturinn/CVE-2024-11815
 - wordpress-powerpress/CVE-2026-104387
 - wordpress-ppv-live-webcams/CVE-2025-22663
 - wordpress-premium-addons-for-elementor/CVE-2021-24257
@@ -31308,6 +31310,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-lot5187-mock
 - wordpress-fs-product-inquiry/CVE-2024-4857
 - wordpress-widget-bundle/CVE-2024-4616
+
+## wp-lot5217-mock
+- wordpress-paygreen-payment-gateway/CVE-2024-11810
+- wordpress-primer-mydata/CVE-2024-11809
 
 ## wp-lot5227-mock
 - wordpress-wc-affiliate/CVE-2024-12334
