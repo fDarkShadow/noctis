@@ -1,7 +1,7 @@
 {
   "wordpress-connect-cf7-constant-contact/CVE-2024-54343.yaml": "94589a3e7d1bdd84269d29b36a1ea203b4616a75427760551141ad6cfe47811b",
-  "wordpress-geoflickr/CVE-2024-54339.yaml": "b7e62ccdecec0c1d0c1f06c2b2f2002c4c3047945c172221ca581535b61dd4c0",
-  "wordpress-labelgrid-tools/CVE-2024-54341.yaml": "a1b59cea5e506c3007c4a6129f51776b934d22d3140b3abb3c3f07a98bba5c01",
+  "wordpress-geoflickr/CVE-2024-54339.yaml": "9d48a5d63533746bae38718fbe5313f4608027b661b78c41d3e06ef3e3474c45",
+  "wordpress-labelgrid-tools/CVE-2024-54341.yaml": "80e57c61eb82942a0dd1f33918397e43d87b8d51986f0f4e607279b4b44ce9ae",
   "wordpress-mg-post-contributors/CVE-2024-51701.yaml": "01213a92986a898fe5697f7d7429dda2c81899722e3ed9b92116738f0f76024b",
   "wordpress-simple-presenter/CVE-2024-54340.yaml": "42031f5e03f11145021bb92d938709457ee137713f0fce44bfdcc29869d5ddce",
   "wordpress-staggs/CVE-2024-54342.yaml": "fb2a910a41a131b46e5a96d4813bb8d5746f84b5ddf641108e3ac0b024bf0feb",
