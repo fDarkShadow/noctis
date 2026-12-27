@@ -1,8 +1,13 @@
 {
   "alpine-halo9/CVE-2024-23962.yaml": "5ad546fe90a91c0ea411c10d00f09af76104d7c45455d5b5c07f43aed0ac66f9",
   "folio/CVE-2024-23685.yaml": "4ff1171822d1e0642094eb49d3e7d98cc0caf94bc4010bd0c51c2567d6111056",
+  "levelone-wbr-6012/CVE-2024-33603.yaml": "8ce4bde137e7f09c908979d8432045f27590f275616fe0aed6552266ca172e64",
+  "levelone-wbr-6012/CVE-2024-33626.yaml": "acb7fe1515f263a498f895456264903d56ae33a181b50f1a2da2bc8de264fc2e",
+  "wordpress-photo-gallery/CVE-2024-33586.yaml": "33d9f92bf1f54da62481291adbec72a403714cff733e4ceaab1f2ab6597a0aac",
   "wordpress-pilotpress/CVE-2024-23524.yaml": "bb65fa5ac55d4bb7df71afafadb301ec39b01aa74c748beff2657474acff7c0e",
   "wordpress-post-thumbnail-editor/CVE-2024-24845.yaml": "3bd0b3609d204e06ec59ea6a17a11539b8f3a6bba7f7312b55481858822ec4ee",
+  "wordpress-restaurant-reservations/CVE-2024-33596.yaml": "00d6397a225397b3ea9ddfdb9271383650708621cf3b21a41882300c3bfc4653",
+  "wordpress-secure-copy-content-protection/CVE-2024-33587.yaml": "bbe82318a0392c0540ee4c62842c418fabf3a493983502ff5e8bd27f525e34a2",
   "wordpress-wp-dummy-content-generator/CVE-2024-24805.yaml": "c3e7c8cae3f75c317da0be779f02c98bcb848fb1be40945e2cf40e07caac1d47",
   "wordpress-wp-maintenance/CVE-2024-1472.yaml": "38b42612670f791fa433e591493d8cb00d310ec8f63567421d87460c259989ea",
   "wordpress-maintenance-page/CVE-2024-1462.yaml": "4fa10cf1198a91f6a5e6ba8c7c5f961f98abfc67cc7cdd01fd936191a7b7d659",

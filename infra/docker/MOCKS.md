@@ -8857,6 +8857,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - joomla/joomla-3-6-5-multiple
 - kibana/CVE-2015-4093
 - kibana/CVE-2015-8131
+- levelone-wbr-6012/CVE-2024-33603
+- levelone-wbr-6012/CVE-2024-33626
 - logsign/CVE-2024-5716
 - logsign/CVE-2024-5718
 - logsign/CVE-2024-5721
@@ -9555,6 +9557,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-pedalo-connector/CVE-2024-9822-active
 - wordpress-peepso/CVE-2024-11447
 - wordpress-pennews/CVE-2025-64223
+- wordpress-photo-gallery/CVE-2024-33586
 - wordpress-piotnet-addons-for-elementor-pro/CVE-2024-33633
 - wordpress-piotnet-addons-for-elementor-pro/CVE-2024-33634
 - wordpress-piotnet-addons-for-elementor-pro/CVE-2024-33635
@@ -9595,6 +9598,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-rehub-framework/CVE-2025-14358
 - wordpress-rehub/CVE-2025-7366
 - wordpress-relais-2fa/CVE-2024-10245
+- wordpress-restaurant-reservations/CVE-2024-33596
 - wordpress-restaurant-reservations/CVE-2025-68044
 - wordpress-restaurantconnect-reswidget/CVE-2024-48023
 - wordpress-restrict-user-access/CVE-2024-0687
@@ -9615,6 +9619,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-seafood-company-theme/CVE-2025-69122
 - wordpress-search-analytics/CVE-2024-9209
 - wordpress-search-and-replace/CVE-2024-38759
+- wordpress-secure-copy-content-protection/CVE-2024-33587
 - wordpress-seil-theme/CVE-2025-53242
 - wordpress-sell-downloads/CVE-2025-68850
 - wordpress-selling-commander/CVE-2025-60243
