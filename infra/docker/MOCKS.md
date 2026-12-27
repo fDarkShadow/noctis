@@ -9010,6 +9010,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-neon-channel-customizer/CVE-2025-54679
 - wordpress-nest-addons/CVE-2025-54720
 - wordpress-nestbyte-core/CVE-2025-69308
+- wordpress-netgsm/CVE-2024-35672
 - wordpress-new-user-approve/CVE-2025-69063
 - wordpress-newsmatic-theme/CVE-2026-110184
 - wordpress-nextend-social-login-pro/CVE-2024-9893
@@ -9098,6 +9099,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-store-toolkit/CVE-2025-60204
 - wordpress-storekeeper/CVE-2025-47687
 - wordpress-story-chief/CVE-2025-7441
+- wordpress-strategery-migrations/CVE-2024-35745
 - wordpress-super-backup/CVE-2024-9290
 - wordpress-super-socializer/CVE-2024-9946
 - wordpress-super-store-finder/CVE-2024-43976
@@ -9134,6 +9136,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wbw-product-table/CVE-2024-13234
 - wordpress-wc-pagaleve/CVE-2025-48287
 - wordpress-windsor-theme/CVE-2026-66563
+- wordpress-wishlist-member/CVE-2024-37110
+- wordpress-wishlist-member/CVE-2024-37111
 - wordpress-wishlist-member/CVE-2024-37113
 - wordpress-woo-vehicle-parts-finder/CVE-2025-49380
 - wordpress-woocommerce-abandoned-cart-pro/CVE-2026-66682
@@ -15544,6 +15548,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## kkfileview-mock
 - kkfileview/CVE-2026-95140
+
+## klaviyo-havoc-lot4190-mock
+- havoc/CVE-2024-41570
+- havoc/CVE-2024-41570-active
+- wordpress-booking-ultra-pro/CVE-2024-38717
+- wordpress-sitepact-klaviyo-cf7/CVE-2024-25928
+- wordpress/CVE-2024-34444
 
 ## kloxo-mock
 - kloxo/CVE-2014-125123
@@ -24895,6 +24906,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-grandtour-theme/CVE-2025-39485
 - wordpress-photography-theme/CVE-2025-47579
 
+## themehorse-pdfinvoices-mock
+- wordpress-clean-retina-theme/CVE-2024-50436
+- wordpress-mags-theme/CVE-2024-49701
+- wordpress-meta-news-theme/CVE-2024-50435
+- wordpress-newscard-theme/CVE-2024-50434
+- wordpress-pdf-rechnungsverwaltung/CVE-2024-49287
+
 ## themerex-lfi-lot616-mock
 - wordpress-choreo-theme/CVE-2025-69165
 - wordpress-eros-theme/CVE-2025-69167
@@ -27583,13 +27601,6 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wpbot/CVE-2024-22309
 - wowstore/CVE-2024-23512
 
-## wordpress-cve-2024-lot4190-mock
-- havoc/CVE-2024-41570
-- havoc/CVE-2024-41570-active
-- wordpress-booking-ultra-pro/CVE-2024-38717
-- wordpress-sitepact-klaviyo-cf7/CVE-2024-25928
-- wordpress/CVE-2024-34444
-
 ## wordpress-dash-mock
 - wordpress-dash/CVE-2025-31049
 
@@ -29723,6 +29734,14 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-ssv-mailchimp/CVE-2024-49285
 - wordpress-wpoptin/CVE-2024-47645
 - wordpress-wpspx/CVE-2024-44034
+
+## wp-lot4188-mock
+- wordpress-jobify/CVE-2024-52481
+- wordpress-jobify/CVE-2024-52481-active
+- wordpress-sogrid/CVE-2024-54374
+- wordpress-woolook/CVE-2024-54375
+- wordpress-wp-mailster/CVE-2024-53805
+- wordpress-wp-nerd-toolkit/CVE-2024-54279
 
 ## wp-lot464-mock
 - eduadmin-booking/CVE-2026-62101

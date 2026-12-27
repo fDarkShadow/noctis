@@ -2706,6 +2706,7 @@ group "default" {
     "kiwifs-mock",
     "kiwix-1032-mock",
     "kkfileview-mock",
+    "klaviyo-havoc-lot4190-mock",
     "kloxo-mock",
     "knowledge-builder-mock",
     "knowns-mock",
@@ -5202,6 +5203,7 @@ group "default" {
     "thecartpress-register-mock",
     "theia-mock",
     "themegoods-theme-poi-mock",
+    "themehorse-pdfinvoices-mock",
     "themerex-lfi-lot616-mock",
     "themify-product-filter-mock",
     "theserver-mock",
@@ -5986,7 +5988,6 @@ group "default" {
     "wordpress-cve-2024-lot4124-mock",
     "wordpress-cve-2024-lot4147-mock",
     "wordpress-cve-2024-lot4167-mock",
-    "wordpress-cve-2024-lot4190-mock",
     "wordpress-dash-mock",
     "wordpress-debug-tool-mock",
     "wordpress-debugger-troubleshooter-mock",
@@ -6489,6 +6490,7 @@ group "default" {
     "wp-lot4178-mock",
     "wp-lot4183-mock",
     "wp-lot4185-mock",
+    "wp-lot4188-mock",
     "wp-lot464-mock",
     "wp-lot499-mock",
     "wp-lot502-mock",
@@ -31080,6 +31082,15 @@ target "kkfileview-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "klaviyo-havoc-lot4190-mock" {
+  name       = "klaviyo-havoc-lot4190-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/klaviyo-havoc-lot4190-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/klaviyo-havoc-lot4190-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "kloxo-mock" {
   name       = "kloxo-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -53381,6 +53392,15 @@ target "themegoods-theme-poi-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "themehorse-pdfinvoices-mock" {
+  name       = "themehorse-pdfinvoices-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/themehorse-pdfinvoices-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/themehorse-pdfinvoices-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "themerex-lfi-lot616-mock" {
   name       = "themerex-lfi-lot616-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -60419,15 +60439,6 @@ target "wordpress-cve-2024-lot4167-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
-target "wordpress-cve-2024-lot4190-mock" {
-  name       = "wordpress-cve-2024-lot4190-mock-${variant}"
-  matrix     = { variant = ["vuln", "patched"] }
-  context    = "../docker/wordpress-cve-2024-lot4190-mock"
-  dockerfile = "Dockerfile.${variant}"
-  tags       = ["noctis/wordpress-cve-2024-lot4190-mock:${variant}"]
-  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
-}
-
 target "wordpress-dash-mock" {
   name       = "wordpress-dash-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -64943,6 +64954,15 @@ target "wp-lot4185-mock" {
   context    = "../docker/wp-lot4185-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-lot4185-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-lot4188-mock" {
+  name       = "wp-lot4188-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-lot4188-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-lot4188-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
