@@ -8838,7 +8838,7 @@
   "openmeetings/CVE-2026-112162.yaml": "98c3b63a0ca944dc91647d8e4ecafc98c323edcf8c8ba798b330512f361d4aa2",
   "wordpress-nex-forms/CVE-2024-47389.yaml": "44bb78872e0dc2e5e0b31195ca38a9cfd9ba6ccc646303837b73268a6e8d0a10",
   "wordpress-slicewp/CVE-2024-47388.yaml": "3291c54ec6fba4c0bb6415f0814c180d9a72891a467690dd9c3b11de77ada343",
-  "wordpress-wp-compress/CVE-2024-12047.yaml": "47079147e5f21cce32f3231d5aee50040f3ad54f3a88d531c51cb99cdff5c31f",
+  "wordpress-wp-compress/CVE-2024-12047.yaml": "58f514fa373b886479487537565a80d905dbfd27d4833684081e62bfec29bd80",
   "wordpress-wp-compress/CVE-2024-47384.yaml": "488f6c31e11e4bbef9108938e7fecebef21dcf076119c57bf2e7831f6b9ed26c",
   "wp-extended/CVE-2024-47386.yaml": "9568d2078a04d33ef005f5fc4cbbea2b51809fe4908c27315b909bd0799ca12d",
   "openmeetings/openmeetings-services-detect.yaml": "ec547fffca26dd5ca109037566355586dcacd7f2587a005868fe46acccf2a943",
