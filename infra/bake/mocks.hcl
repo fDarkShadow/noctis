@@ -1558,6 +1558,7 @@ group "default" {
     "esesix-thintune-mock",
     "esmira-mock",
     "espocrm-mock",
+    "essb-bear-contest-mock",
     "esva-mock",
     "etcd-mock",
     "etemplates-lot4161-sqli-mock",
@@ -2963,6 +2964,7 @@ group "default" {
     "lot5030-wp-xss-mock",
     "lot5035-wp-xss-mock",
     "lot5045-wp-mock",
+    "lot5046-wp-xss-mock",
     "lot514-mock",
     "lot516-mock",
     "lot558-2026-mock",
@@ -3511,6 +3513,7 @@ group "default" {
     "netgear-wnr1000-mock",
     "netgear-wnr1000v3-password-mock",
     "netgear-wnr2000-detect-mock",
+    "netgsm-xss-mock",
     "netiq-access-manager-mock",
     "netiq-pum-mock",
     "netiq-sentinel-detect-mock",
@@ -20879,6 +20882,15 @@ target "espocrm-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "essb-bear-contest-mock" {
+  name       = "essb-bear-contest-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/essb-bear-contest-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/essb-bear-contest-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "esva-mock" {
   name       = "esva-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -33444,6 +33456,15 @@ target "lot5045-wp-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "lot5046-wp-xss-mock" {
+  name       = "lot5046-wp-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lot5046-wp-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lot5046-wp-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "lot514-mock" {
   name       = "lot514-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -38346,6 +38367,15 @@ target "netgear-wnr2000-detect-mock" {
   context    = "../docker/netgear-wnr2000-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/netgear-wnr2000-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "netgsm-xss-mock" {
+  name       = "netgsm-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/netgsm-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/netgsm-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
