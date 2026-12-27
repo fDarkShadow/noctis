@@ -17183,6 +17183,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - adobe-connect/CVE-2024-54046
 - adobe-connect/CVE-2024-54047
 - adobe-connect/CVE-2024-54048
+- adobe-connect/CVE-2024-54049
 - vtiger-crm/CVE-2024-44779
 - wordpress-coreactivity/CVE-2024-0852
 
@@ -31478,6 +31479,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-website-toolbox-forums/CVE-2024-12338
 - wordpress-wedesin-html-sitemap/CVE-2024-12339
 - wordpress-woo-binary-mlm/CVE-2024-12384
+
+## wp-lot5272-mock
+- wordpress-the-plus-addons-elementor/CVE-2024-5344
 
 ## wp-lot532-mock
 - wordpress-emojination-theme/CVE-2026-62014
