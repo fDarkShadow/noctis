@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-# F-logic DataCube3 web interface (CVE-2024-25833).
+# F-logic DataCube3 web interface (CVE-2024-25833, CVE-2024-34852).
+# /admin/transceiver_schedule.php: vuln answers 302 to login.php followed by the whole page, as in the advisory
+# captures (DATACUBE_VARIANT noform: a page without the upload field, direct: 200, catchall: every path answers 200),
+# patched redirects with an empty body.
 # DATACUBE_MODE: vuln runs the query of /admin/exec.php, patched sends the caller back to the login page.
 # DATACUBE_VARIANT: other = another device whose page runs the same query (must not be reported);
 # echo = a DataCube login page whose exec.php only reflects the statement.
@@ -33,6 +36,16 @@ class Handler(BaseHTTPRequestHandler):
         url = urlsplit(self.path)
         if url.path == "/":
             return self.reply(200, f"<html><head><title>{NAME}</title></head><body><h1>{NAME}</h1><form></form></body></html>")
+        if VARIANT == "catchall":
+            return self.reply(200, f"<html><title>{NAME}</title></html>")
+        if url.path == "/admin/transceiver_schedule.php":
+            if MODE != "vuln":
+                return self.reply(302, "", [("Location", "login.php")])
+            form = "" if VARIANT == "noform" else '<input type="file" name="upload_file">'
+            page = f'<!DOCTYPE html><html><body><form method="post" enctype="multipart/form-data">{form}</form>' + "<!-- schedule -->" * 200 + "</body></html>"
+            if VARIANT == "direct":
+                return self.reply(200, page)
+            return self.reply(302, page, [("Location", "login.php")])
         if url.path != "/admin/exec.php":
             return self.reply(404, "Not found")
         if MODE != "vuln":
