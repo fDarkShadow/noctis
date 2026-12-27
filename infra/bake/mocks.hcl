@@ -299,6 +299,7 @@ group "default" {
     "arcadedb-mock",
     "arcane-mock",
     "arcgis-server-mock",
+    "archer-mock",
     "archibus-mock",
     "arcserve-udp-34520-mock",
     "areca-raid-default-credentials-mock",
@@ -1596,6 +1597,7 @@ group "default" {
     "espocrm-mock",
     "essb-bear-contest-mock",
     "essential-wp-real-estate-mock",
+    "estatik-dpd-wp-mock",
     "esva-mock",
     "etcd-mock",
     "etemplates-lot4161-sqli-mock",
@@ -3557,6 +3559,7 @@ group "default" {
     "netalertx-48766-mock",
     "netalertx-mock",
     "netapp-ontap-detect-mock",
+    "netapp-storagegrid-mock",
     "netart-car-portal-login-mock",
     "netart-car-portal-mock",
     "netart-lot679-mock",
@@ -9851,6 +9854,15 @@ target "arcgis-server-mock" {
   context    = "../docker/arcgis-server-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/arcgis-server-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "archer-mock" {
+  name       = "archer-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/archer-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/archer-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -21459,6 +21471,15 @@ target "essential-wp-real-estate-mock" {
   context    = "../docker/essential-wp-real-estate-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/essential-wp-real-estate-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "estatik-dpd-wp-mock" {
+  name       = "estatik-dpd-wp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/estatik-dpd-wp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/estatik-dpd-wp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -39004,6 +39025,15 @@ target "netapp-ontap-detect-mock" {
   context    = "../docker/netapp-ontap-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/netapp-ontap-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "netapp-storagegrid-mock" {
+  name       = "netapp-storagegrid-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/netapp-storagegrid-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/netapp-storagegrid-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
