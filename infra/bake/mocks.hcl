@@ -6070,6 +6070,7 @@ group "default" {
     "wordpress-buddystream-sharebox-content-xss-mock",
     "wordpress-caf-rsssl-social-mock",
     "wordpress-canto-mock",
+    "wordpress-car-demon-mock",
     "wordpress-car-park-booking-mock",
     "wordpress-cargo-events-2026-mock",
     "wordpress-ce21-aihub-felan-mock",
@@ -61383,6 +61384,15 @@ target "wordpress-canto-mock" {
   context    = "../docker/wordpress-canto-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-canto-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-car-demon-mock" {
+  name       = "wordpress-car-demon-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-car-demon-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-car-demon-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
