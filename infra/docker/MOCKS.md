@@ -15780,6 +15780,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - juniper-screenos/CVE-2015-7754
 
 ## junos-snmp-version-mock
+- juniper-junos/CVE-2024-39537
 - juniper-junos/CVE-2024-39565
 - juniper-junos/CVE-2026-101955
 - juniper-junos/CVE-2026-101983
@@ -16960,6 +16961,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-elex-helpdesk/CVE-2026-103768
 - wordpress-funnel-builder/CVE-2026-107746
 - wordpress-klarna-payments/CVE-2026-110590
+
+## lot5159-mock
+- airc-mynet/CVE-2024-39037
+- wordpress-atarim-visual-collaboration/CVE-2024-38771
+- wordpress-currency-switcher/CVE-2024-38700
+- wordpress-tochat-be/CVE-2024-37563
 
 ## lot516-mock
 - 99ai/CVE-2026-111706

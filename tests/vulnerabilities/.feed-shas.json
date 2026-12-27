@@ -17988,5 +17988,10 @@
   "wordpress-easy-language-switcher/CVE-2024-56029.yaml": "daaa6a7def754dd39897d1da63564c30e25628d746c03900a0838577f33a14e0",
   "wordpress-leads-crm/CVE-2024-56027.yaml": "6d7f4a662de06ab192e31042c83956771bbe73f50a317aa2070095114f5dd475",
   "wordpress-lemonade-sna-pinterest/CVE-2024-56028.yaml": "6f41a4fd69960ec9247fb94b6cbb20dfb4d3287ced0d96400d7a6b14b77b6b9c",
-  "wordpress-simple-proxy/CVE-2024-56026.yaml": "56c235ea2e90d17bbcc63253a6739b52dfa9197a5fa245160eeef5575faa221c"
+  "wordpress-simple-proxy/CVE-2024-56026.yaml": "56c235ea2e90d17bbcc63253a6739b52dfa9197a5fa245160eeef5575faa221c",
+  "wordpress-tochat-be/CVE-2024-37563.yaml": "70f311f76b0c8f04ace506c708c1abedf709de8f724369f65123542c6e5815e1",
+  "wordpress-currency-switcher/CVE-2024-38700.yaml": "3383a17f40ec46d61a941b9479f27fa3b57d13fb3749ecf6fd9b87cde6f816b2",
+  "wordpress-atarim-visual-collaboration/CVE-2024-38771.yaml": "de8de7a6c858a7694a4cdfd97d5e3118fb6c348f1b0eaed56770302a182a2581",
+  "airc-mynet/CVE-2024-39037.yaml": "184c3e651d6ab12af9cb592a6b5401222f8a1ecd970423b1f2dafd9c91310d40",
+  "juniper-junos/CVE-2024-39537.yaml": "815c9c84bd903c69e354845c3f65cf393d9d6ec8df1601f74236c41c52d01509"
 }
