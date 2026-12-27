@@ -1153,6 +1153,7 @@ group "default" {
     "datacycle-32820-mock",
     "dataease-mock",
     "datagear-mock",
+    "datagerry-lot5166-mock",
     "datalife-1412-mock",
     "datalog-mock",
     "datalogics-mock",
@@ -3439,6 +3440,7 @@ group "default" {
     "myeasybackup-mock",
     "myevent-mock",
     "mymsg-mock",
+    "mynet-wpcs-tochat-atarim-mock",
     "mynews-49818-mock",
     "myphpnuke-mock",
     "myre-agent-sqli-mock",
@@ -3700,6 +3702,7 @@ group "default" {
     "octopi-detect-mock",
     "octosts-scart-popupkit-autoamazon-targa-mock",
     "odbc-tools-mock",
+    "odp-ajax-mock",
     "ofbiz-0432-mock",
     "ofbiz-32113-mock",
     "ofbiz-45195-mock",
@@ -17356,6 +17359,15 @@ target "datagear-mock" {
   context    = "../docker/datagear-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/datagear-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "datagerry-lot5166-mock" {
+  name       = "datagerry-lot5166-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/datagerry-lot5166-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/datagerry-lot5166-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -37808,6 +37820,15 @@ target "mymsg-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "mynet-wpcs-tochat-atarim-mock" {
+  name       = "mynet-wpcs-tochat-atarim-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mynet-wpcs-tochat-atarim-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mynet-wpcs-tochat-atarim-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "mynews-49818-mock" {
   name       = "mynews-49818-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -40132,6 +40153,15 @@ target "odbc-tools-mock" {
   context    = "../docker/odbc-tools-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/odbc-tools-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "odp-ajax-mock" {
+  name       = "odp-ajax-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/odp-ajax-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/odp-ajax-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
