@@ -6329,6 +6329,7 @@ group "default" {
     "wordpress-pma-mod-mock",
     "wordpress-pods-115511-mock",
     "wordpress-pods-ajax-mock",
+    "wordpress-pollin-totalcontest-mock",
     "wordpress-popup-by-supsystic-73381-mock",
     "wordpress-popup4phone-mock",
     "wordpress-poststage-mock",
@@ -63741,6 +63742,15 @@ target "wordpress-pods-ajax-mock" {
   context    = "../docker/wordpress-pods-ajax-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-pods-ajax-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-pollin-totalcontest-mock" {
+  name       = "wordpress-pollin-totalcontest-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-pollin-totalcontest-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-pollin-totalcontest-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

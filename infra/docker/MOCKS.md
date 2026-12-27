@@ -29719,6 +29719,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-pods-ajax-mock
 - wordpress-pods/CVE-2026-19598
 
+## wordpress-pollin-totalcontest-mock
+- wordpress-easy-paypal-donation/CVE-2024-13728
+- wordpress-newsletters-lite/CVE-2024-13739
+- wordpress-pollin/CVE-2024-13711
+- wordpress-totalcontest-lite/CVE-2024-13822
+
 ## wordpress-popup-by-supsystic-73381-mock
 - wordpress-popup-by-supsystic/CVE-2026-73381
 
