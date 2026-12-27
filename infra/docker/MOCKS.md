@@ -22692,6 +22692,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-ere-recently-viewed/CVE-2024-24797
 - wordpress-moveto/CVE-2024-25910
 - wordpress-moveto/CVE-2024-25912
+- wordpress-salesking/CVE-2024-22154
 - wordpress-salesking/CVE-2024-22157
 
 ## salon-booking-mock
@@ -29482,6 +29483,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-miniorange-oauth-client/CVE-2026-28008
 - wordpress-mstore-api/CVE-2026-13447
 - wordpress-mstore-api/CVE-2026-27543
+
+## wp-lot4175-readme-mock
+- wordpress-cryptocurrency-widgets-for-elementor/CVE-2024-53739
+- wordpress-kali-forms/CVE-2024-22305
+- wordpress-layouts-for-elementor/CVE-2024-30533
+- wordpress-total-upkeep/CVE-2024-24869
 
 ## wp-lot464-mock
 - eduadmin-booking/CVE-2026-62101
