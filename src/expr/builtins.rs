@@ -12,6 +12,7 @@
 
 use std::cell::RefCell;
 use std::collections::HashMap;
+use std::rc::Rc;
 
 use regex::{Regex, RegexBuilder};
 use rhai::{Array, Dynamic, Engine, Map};
@@ -20,12 +21,13 @@ use rhai::{Array, Dynamic, Engine, Map};
 const REGEX_CACHE_SIZE: usize = 64;
 
 thread_local! {
-    static REGEX_CACHE: RefCell<HashMap<(String, bool), Regex>> = RefCell::default();
+    static REGEX_CACHE: RefCell<HashMap<(String, bool), Rc<Regex>>> = RefCell::default();
 }
 
 /// Compile `pattern`, or take it from the cache: a script calls the same pattern once
 /// per line of a reply, and compiling costs far more than matching.
-fn compile(pattern: &str, icase: bool) -> Option<Regex> {
+/// The same `Regex` is shared, not cloned: a clone starts with empty match caches.
+fn compile(pattern: &str, icase: bool) -> Option<Rc<Regex>> {
     REGEX_CACHE.with_borrow_mut(|cache| {
         let key = (pattern.to_string(), icase);
         if let Some(re) = cache.get(&key) {
@@ -34,7 +36,8 @@ fn compile(pattern: &str, icase: bool) -> Option<Regex> {
         let re = RegexBuilder::new(pattern)
             .case_insensitive(icase)
             .build()
-            .ok()?;
+            .ok()
+            .map(Rc::new)?;
         if cache.len() >= REGEX_CACHE_SIZE {
             cache.clear();
         }
@@ -314,6 +317,8 @@ mod tests {
     fn regex_cache_keeps_case_flags_apart_and_stays_bounded() {
         assert!(compile("abc", false).is_some_and(|re| !re.is_match("ABC")));
         assert!(compile("abc", true).is_some_and(|re| re.is_match("ABC")));
+        let first = compile("abc", false).unwrap();
+        assert!(Rc::ptr_eq(&first, &compile("abc", false).unwrap()));
         for i in 0..REGEX_CACHE_SIZE * 2 {
             assert!(compile(&format!("p{i}"), false).is_some());
         }
