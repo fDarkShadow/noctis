@@ -13455,6 +13455,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-learnpress/CVE-2022-47615
 - wordpress-learnpress/CVE-2026-4365
 - wordpress-leyka/CVE-2024-35683
+- wordpress-leyka/CVE-2024-49252
 - wordpress-lh-add-media-from-url/CVE-2024-7090
 - wordpress-library-bookshelves/CVE-2024-52453
 - wordpress-library-viewer/CVE-2026-127049
@@ -13887,6 +13888,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-sandbox/CVE-2024-13366
 - wordpress-sassy-social-share/CVE-2021-39321
 - wordpress-sassy-social-share/CVE-2022-4451
+- wordpress-schema-and-structured-data-for-wp/CVE-2024-49683
 - wordpress-school-management/CVE-2024-9659
 - wordpress-search-order-by-sku/CVE-2024-51693
 - wordpress-searchiq/CVE-2024-31259
@@ -14397,6 +14399,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-security-audit-log/CVE-2023-2286
 - wordpress-wp-security-hardening/CVE-2021-24372
 - wordpress-wp-security-hardening/CVE-2021-24373
+- wordpress-wp-sendfox/CVE-2024-49284
 - wordpress-wp-seopress/CVE-2021-34641
 - wordpress-wp-show-posts/CVE-2022-4459
 - wordpress-wp-sitemap-page/CVE-2021-24715
@@ -30455,6 +30458,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-my-auctions-12850-mock
 - wordpress-my-auctions-allegro/CVE-2025-12850
+
+## wordpress-my-wp-brand-mock
+- wordpress-my-wp-brand/CVE-2024-49694
 
 ## wordpress-narnoo-commerce-manager-mock
 - wordpress-narnoo-commerce-manager/CVE-2024-51708
