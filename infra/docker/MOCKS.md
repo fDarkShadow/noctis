@@ -7447,6 +7447,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## habari-mock
 - habari/habari-mult-vuln-2010
 
+## habitica-mock
+- habitica/CVE-2024-53272
+
 ## hacker-defender-mock
 - hacker-defender/hacker-defender-backdoor
 
@@ -29706,6 +29709,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-pet-manager/CVE-2024-3917
 - wordpress-tagdiv-composer/CVE-2024-3886
 - wordpress-tainacan/CVE-2024-3867
+
+## wordpress-lot5271-mock
+- wordpress-tagdiv-composer/CVE-2024-5212
+- wordpress-wp-affiliate-platform/CVE-2024-5281
+- wordpress-wp-affiliate-platform/CVE-2024-5282
+- wordpress-wp-affiliate-platform/CVE-2024-5283
 
 ## wordpress-lot57-mock
 - wordpress-contact-form-extender-for-divi-builder/CVE-2026-40769
