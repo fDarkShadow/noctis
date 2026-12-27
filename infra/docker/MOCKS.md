@@ -12298,6 +12298,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-bricks-theme/CVE-2026-118803
 - wordpress-bricks-theme/CVE-2026-118804
 - wordpress-bricks-theme/CVE-2026-119325
+- wordpress-brickscore/CVE-2024-43950
 - wordpress-brizy/CVE-2024-2087
 - wordpress-broken-link-checker/CVE-2015-5057
 - wordpress-broken-link-checker/CVE-2019-16521
@@ -12644,6 +12645,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-instant-appointment/CVE-2026-15282
 - wordpress-instawp-connect/CVE-2026-114428
 - wordpress-integrio-core/CVE-2026-34894
+- wordpress-intothedark-theme/CVE-2024-43958
 - wordpress-intuitive-custom-post-order/CVE-2022-4385
 - wordpress-intuitive-custom-post-order/CVE-2022-4386
 - wordpress-intuitive-custom-post-order/CVE-2023-1016
@@ -13156,8 +13158,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-super-store-finder/CVE-2024-13440
 - wordpress-super-store-finder/CVE-2025-47571
 - wordpress-super-testimonial/CVE-2024-13704
+- wordpress-super-testimonial/CVE-2024-43959
 - wordpress-support-ticket/CVE-2025-49422
 - wordpress-supportcandy/CVE-2019-11223
+- wordpress-surecart/CVE-2024-43970
 - wordpress-suremail/CVE-2025-13516
 - wordpress-suretriggers/CVE-2023-49749
 - wordpress-suretriggers/CVE-2024-5485
@@ -13588,6 +13592,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wpvivid-backuprestore/CVE-2023-5121
 - wordpress-wpvivid-backuprestore/CVE-2023-5576
 - wordpress-xserver-migrator/CVE-2026-102387
+- wordpress-yellow-pencil-visual-theme-customizer/CVE-2024-43963
 - wordpress-yet-another-related-posts-plugin/CVE-2022-45374
 - wordpress-yet-another-related-posts-plugin/CVE-2023-0579
 - wordpress-yet-another-related-posts-plugin/CVE-2023-2433
