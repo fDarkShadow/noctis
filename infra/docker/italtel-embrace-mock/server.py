@@ -30,6 +30,8 @@ class Handler(BaseHTTPRequestHandler):
             loc = "/node1/supervoip/login.html"
             if MODE == "abs":
                 loc = "http://%s/supervoip/login.html" % self.headers.get("Host")
+            elif MODE == "other":
+                loc = "/app/login.html"
             self._send(302, "", extra={"Location": loc})
         else:
             self._send(404, "Not found")
@@ -39,9 +41,9 @@ class Handler(BaseHTTPRequestHandler):
         passwd = '{"status":200,"message":["root:x:0:0:root:/root:/bin/bash","daemon:x:1:1:daemon:/usr/sbin:/usr/sbin/nologin"]}'
         node = "" if MODE == "abs" else "/node1"
         # CVE-2024-31844: an unparsable login body. vuln/abs show the parser stack trace, patched a plain error.
-        # anyjson: a server that returns the trace on every path (must not be reported).
-        if self.path.endswith("/api/v1/auth/login") and (MODE == "anyjson" or self.path.startswith(node + "/supervoip/")):
-            if MODE in ("vuln", "abs", "anyjson"):
+        # other: another application showing the same trace, landing page without /supervoip/ (must not be reported).
+        if self.path.endswith("/api/v1/auth/login") and (MODE == "other" or self.path.startswith(node + "/supervoip/")):
+            if MODE in ("vuln", "abs", "other"):
                 self._send(400, TRACE)
             else:
                 self._send(400, '{"status":400,"message":"bad request"}', "application/json; charset=utf-8")
