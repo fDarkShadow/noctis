@@ -10257,6 +10257,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - ibm-elm/CVE-2026-3660
 - idoit/CVE-2019-25581
 - infility-global/CVE-2024-12723
+- infility-global/CVE-2025-15268
+- infility-global/CVE-2025-68865
 - interinfo-dreammaker/CVE-2024-11978
 - interinfo-dreammaker/CVE-2024-11979
 - iobroker-lovelace/CVE-2026-130841
