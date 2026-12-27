@@ -5993,6 +5993,7 @@ group "default" {
     "wordpress-bccf-20068-mock",
     "wordpress-beeteam368-extensions-mock",
     "wordpress-betterlinks-mock",
+    "wordpress-bing-search-api-mock",
     "wordpress-bit-form-mock",
     "wordpress-blog-floating-button-mock",
     "wordpress-bonuspressx-xss-mock",
@@ -6052,6 +6053,7 @@ group "default" {
     "wordpress-cve-2024-lot5049-mock",
     "wordpress-cve-2024-lot5050-mock",
     "wordpress-cve-2024-lot5092-mock",
+    "wordpress-cve-2024-lot5103-mock",
     "wordpress-dash-mock",
     "wordpress-debug-tool-mock",
     "wordpress-debugger-troubleshooter-mock",
@@ -6098,6 +6100,7 @@ group "default" {
     "wordpress-garagesale-4532-mock",
     "wordpress-gd-star-rating-mock",
     "wordpress-gdpr-cookie-consent-api-mock",
+    "wordpress-geotagged-media-mock",
     "wordpress-gf-multi-uploader-5581-mock",
     "wordpress-ghost-mock",
     "wordpress-gi-media-mock",
@@ -60592,6 +60595,15 @@ target "wordpress-betterlinks-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-bing-search-api-mock" {
+  name       = "wordpress-bing-search-api-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-bing-search-api-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-bing-search-api-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-bit-form-mock" {
   name       = "wordpress-bit-form-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -61123,6 +61135,15 @@ target "wordpress-cve-2024-lot5092-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-cve-2024-lot5103-mock" {
+  name       = "wordpress-cve-2024-lot5103-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-cve-2024-lot5103-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-cve-2024-lot5103-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-dash-mock" {
   name       = "wordpress-dash-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -61534,6 +61555,15 @@ target "wordpress-gdpr-cookie-consent-api-mock" {
   context    = "../docker/wordpress-gdpr-cookie-consent-api-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-gdpr-cookie-consent-api-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-geotagged-media-mock" {
+  name       = "wordpress-geotagged-media-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-geotagged-media-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-geotagged-media-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
