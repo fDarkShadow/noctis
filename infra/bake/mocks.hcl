@@ -3828,6 +3828,7 @@ group "default" {
     "opmanager-7864-mock",
     "opmanager-7868-mock",
     "opmanager-mock",
+    "opor-filmix-spiffy-wp-mock",
     "opsview-agent-mock",
     "opti-marketing-6928-mock",
     "option-cloudgate-detect-mock",
@@ -41188,6 +41189,15 @@ target "opmanager-mock" {
   context    = "../docker/opmanager-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/opmanager-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "opor-filmix-spiffy-wp-mock" {
+  name       = "opor-filmix-spiffy-wp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/opor-filmix-spiffy-wp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/opor-filmix-spiffy-wp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

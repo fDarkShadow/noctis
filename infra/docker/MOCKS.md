@@ -20612,6 +20612,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## opmanager-mock
 - manageengine/CVE-2015-7765
 
+## opor-filmix-spiffy-wp-mock
+- wordpress-eu-vat-for-woocommerce/CVE-2024-44061
+- wordpress-filmix-theme/CVE-2024-44060
+- wordpress-likebtn-like-button/CVE-2024-44064
+- wordpress-opor-ayam-theme/CVE-2024-44053
+- wordpress-spiffy-calendar/CVE-2024-45458
+
 ## opsview-agent-mock
 - opsview-agent/CVE-2023-28354
 
