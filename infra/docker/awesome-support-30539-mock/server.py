@@ -2,7 +2,7 @@
 """Mock of WordPress with Awesome Support (CVE-2024-30539).
 
 AS_MODE: vuln (6.1.7), patched (6.1.8, editor refused), noajax (6.1.7, admin-ajax blocked),
-hardened (6.1.7 readme, editor refused), other (another plugin). AS_PREFIX: install directory.
+hardened (6.1.7 readme, editor refused), inactive (6.1.7 files, plugin deactivated), other (another plugin). AS_PREFIX: install directory.
 """
 import json
 import os
@@ -37,6 +37,8 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         form = parse_qs(self.rfile.read(int(self.headers.get("Content-Length", 0))).decode())
         if self.path != PREFIX + "/wp-admin/admin-ajax.php" or form.get("action") != ["wp_editor_ajax"]:
+            self._send(400, "0")
+        elif MODE == "inactive":
             self._send(400, "0")
         elif MODE == "noajax":
             self._send(403, "Forbidden")

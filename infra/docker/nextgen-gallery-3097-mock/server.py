@@ -2,7 +2,8 @@
 """Mock of WordPress with NextGEN Gallery (CVE-2024-3097).
 
 NGG_MODE: vuln (3.59), patched (3.59.1, route refused), plain (3.59 without /wp-json),
-norest (3.59, REST disabled), hardened (3.59 readme, route refused), other (another plugin).
+norest (3.59, REST disabled), hardened (3.59 readme, route refused),
+inactive (3.59 files, plugin deactivated), other (another plugin).
 """
 import json
 import os
@@ -35,7 +36,10 @@ class Handler(BaseHTTPRequestHandler):
             return
         pretty = url.path == "/wp-json" + ROUTE and MODE != "plain"
         query = url.path == "/" and parse_qs(url.query).get("rest_route") == [ROUTE]
-        if not (pretty or query) or MODE in ("norest", "other"):
+        if (pretty or query) and MODE == "inactive":
+            self._send(404, json.dumps({"code": "rest_no_route", "message": "No route was found",
+                       "data": {"status": 404}}, separators=(",", ":")), "application/json")
+        elif not (pretty or query) or MODE in ("norest", "other"):
             self._send(404, "Not found")
         elif MODE in ("patched", "hardened"):
             self._send(401, json.dumps({"code": "rest_forbidden", "message": "Sorry, you are not allowed to do that.",
