@@ -3514,6 +3514,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## convoy-52562-mock
 - convoy/CVE-2025-52562
 
+## cookie-object-mock
+- wordpress-partners/CVE-2024-56059
+- wordpress-vibebp/CVE-2024-56040
+- wordpress-vrpconnector/CVE-2024-56058
+- wordpress-wplms/CVE-2024-56043
+- wordpress-wplms/CVE-2024-56044
+
 ## copilot-mock
 - copilot/CVE-2026-42869
 

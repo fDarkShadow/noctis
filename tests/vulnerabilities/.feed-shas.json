@@ -1,4 +1,9 @@
 {
+  "wordpress-partners/CVE-2024-56059.yaml": "0a403f7155ddacbb127b069fe88a4e5bd40b22cacb1cf6e0ff6c94140c74a7b1",
+  "wordpress-vrpconnector/CVE-2024-56058.yaml": "a39e0b26d10e832c2875208f6154584bec0164351f90b757f2e83546403e9376",
+  "wordpress-wplms/CVE-2024-56044.yaml": "219f97710c082e5a5b43cced67b40ae7a6f4bc49debb10069345b11709f842f0",
+  "wordpress-wplms/CVE-2024-56043.yaml": "eb5f2ed210fa07eb77dc6a84881413a1d11c73f2e75e45ade7f25eb4f13cb22e",
+  "wordpress-vibebp/CVE-2024-56040.yaml": "6c0cd3c02e793ec3d9c7aeb1b941fceaa21e49ec5a8fe79d3eafe50807b15b23",
   "wordpress-ajax-rating-custom-login/CVE-2024-49246.yaml": "c270b029a8c029b8bdca7590a6414d33136f8c496a57e23d8d71aa69a2ddf375",
   "wordpress-echo-knowledge-base/CVE-2024-24842.yaml": "c8cc6415e6195cd0a8f0a8ef2d6df40f704b38d2c0c56111a673d1082ecb55f3",
   "wordpress-email-verification-woocommerce/CVE-2024-49305.yaml": "13271b05512a10982c7e3a2a010cfa3bcd54a9657c31ccffa0c6e6693d9a5296",
