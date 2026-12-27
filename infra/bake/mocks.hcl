@@ -586,6 +586,7 @@ group "default" {
     "booklore-media-mock",
     "bookreview-mock",
     "boonex-dolphin-detect-mock",
+    "booster-extension-mock",
     "bootstrap-ultimate-lfi-mock",
     "botsharp-mock",
     "bps-crp-tabby-uvp-mock",
@@ -5199,6 +5200,7 @@ group "default" {
     "storeengine-mock",
     "storeloc-kudos-newsletter-mock",
     "strapi-2026-mock",
+    "stream-club-forms-mock",
     "streamit-plugin-mock",
     "streamit-theme-mock",
     "stronghold-mock",
@@ -12491,6 +12493,15 @@ target "boonex-dolphin-detect-mock" {
   context    = "../docker/boonex-dolphin-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/boonex-dolphin-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "booster-extension-mock" {
+  name       = "booster-extension-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/booster-extension-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/booster-extension-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -53746,6 +53757,15 @@ target "strapi-2026-mock" {
   context    = "../docker/strapi-2026-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/strapi-2026-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "stream-club-forms-mock" {
+  name       = "stream-club-forms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/stream-club-forms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/stream-club-forms-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
