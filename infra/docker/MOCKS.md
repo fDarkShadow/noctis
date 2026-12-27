@@ -2323,6 +2323,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## bscw-mock
 - bscw/CVE-2014-2301
 
+## bsearch-cff-mdtf-xss-mock
+- wordpress-better-search/CVE-2024-29142
+- wordpress-booster/CVE-2024-29760
+- wordpress-calculated-fields-form/CVE-2024-29759
+- wordpress-co-marquage-service-public/CVE-2024-29758
+- wordpress-mdtf/CVE-2024-29763
+
 ## buddypress-signup-mock
 - wordpress-buddypress/CVE-2025-62022
 
