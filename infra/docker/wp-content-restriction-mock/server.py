@@ -29,8 +29,9 @@ SLUG = os.environ.get("MOCK_PLUGIN", "simple-page-access-restriction")
 MODE = os.environ.get("MOCK_MODE", "patched")
 NAME, AFFECTED, FIXED, NEWER = PLUGINS[SLUG]
 VERSION = {"vuln": AFFECTED, "old": AFFECTED, "newer": NEWER}.get(MODE, FIXED)
-# ARMember leaves restricted entries out of REST collections and redirects with ?restricted=
+# ARMember and WordPress Access Control leave restricted entries out of REST collections
 ARMEMBER = SLUG == "armember-membership"
+UNLISTED = SLUG in ("armember-membership", "wordpress-access-control")
 SECRET = 4
 
 
@@ -76,7 +77,7 @@ class Handler(BaseHTTPRequestHandler):
             if MODE == "old":
                 return self._send(401, '{"code":"rest_disabled","message":"Only authenticated users."}')
             if route == "/wp/v2/pages":
-                items = [public] if ARMEMBER or not leak else [secret, public]
+                items = [public] if UNLISTED or not leak else [secret, public]
                 return self._send(200, json.dumps(items))
             if route == "/wp/v2/posts":
                 return self._send(200, "[]")
