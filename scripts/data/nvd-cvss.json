@@ -1,10 +1,4 @@
 {
-  "CVE-2024-11809": {"primary":[],"secondary":[6.1]},
-  "CVE-2024-11810": {"primary":[],"secondary":[6.1]},
-  "CVE-2024-11811": {"primary":[],"secondary":[6.1]},
-  "CVE-2024-11814": {"primary":[],"secondary":[6.1]},
-  "CVE-2024-11815": {"primary":[],"secondary":[6.1]},
-  "CVE-2024-13874": {"primary":[],"secondary":[7.1]},
   "CVE-2024-11418": {"primary":[],"secondary":[6.1]},
   "CVE-2024-11434": {"primary":[],"secondary":[6.1]},
   "CVE-2024-11435": {"primary":[],"secondary":[6.1]},
@@ -3547,6 +3541,12 @@
   "CVE-2017-9841": {"primary":[9.8],"secondary":[9.8]},
   "CVE-2017-9934": {"primary":[6.1],"secondary":[]},
   "CVE-2017-9965": {"primary":[5.8],"secondary":[]},
+  "CVE-2024-11809": {"primary":[],"secondary":[6.1]},
+  "CVE-2024-11810": {"primary":[],"secondary":[6.1]},
+  "CVE-2024-11811": {"primary":[],"secondary":[6.1]},
+  "CVE-2024-11814": {"primary":[],"secondary":[6.1]},
+  "CVE-2024-11815": {"primary":[],"secondary":[6.1]},
+  "CVE-2024-13874": {"primary":[],"secondary":[7.1]},
   "CVE-2018-0171": {"primary":[9.8],"secondary":[7.5]},
   "CVE-2018-0296": {"primary":[7.5],"secondary":[7.5]},
   "CVE-2018-0526": {"primary":[4.3],"secondary":[]},
@@ -6408,15 +6408,15 @@
   "CVE-2024-0683": {"primary":[7.5],"secondary":[7.3]},
   "CVE-2024-0697": {"primary":[4.9],"secondary":[6.5]},
   "CVE-2024-0834": {"primary":[5.4],"secondary":[6.4]},
-  "CVE-2024-2053": {
+  "CVE-2024-2053": {,
     "primary": [],
-    "secondary": [
+    "secondary": [,
       7.5
     ]
   },
-  "CVE-2024-2098": {
+  "CVE-2024-2098": {,
     "primary": [],
-    "secondary": [
+    "secondary": [,
       7.5
     ]
   },
@@ -6433,17 +6433,17 @@
   "CVE-2024-9613": {"primary":[6.1],"secondary":[6.1]},
   "CVE-2024-9627": {"primary":[7.3],"secondary":[8.6]},
   "CVE-2024-9935": {"primary":[],"secondary":[7.5]},
-  "CVE-2024-21872": {
+  "CVE-2024-21872": {,
     "primary": [],
-    "secondary": [
+    "secondary": [,
       7.5
     ]
   },
-  "CVE-2024-22050": {
-    "primary": [
+  "CVE-2024-22050": {,
+    "primary": [,
       7.5
     ],
-    "secondary": [
+    "secondary": [,
       7.5
     ]
   },
