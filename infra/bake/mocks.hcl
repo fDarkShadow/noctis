@@ -1841,6 +1841,7 @@ group "default" {
     "gate-one-detect-mock",
     "gate-one-mock",
     "gate-pass-management-mock",
+    "gatekit-alloptions-mock",
     "gbforms-alone-bears-mock",
     "gcards-mock",
     "gdl-download-mock",
@@ -23296,6 +23297,15 @@ target "gate-pass-management-mock" {
   context    = "../docker/gate-pass-management-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/gate-pass-management-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "gatekit-alloptions-mock" {
+  name       = "gatekit-alloptions-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/gatekit-alloptions-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/gatekit-alloptions-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
