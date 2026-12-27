@@ -12241,6 +12241,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-advanced-access-manager/CVE-2020-35934
 - wordpress-advanced-access-manager/CVE-2020-35935
 - wordpress-advanced-cf7-db/CVE-2019-13571
+- wordpress-advanced-control-manager/CVE-2024-54233
 - wordpress-advanced-custom-fields/CVE-2018-20986
 - wordpress-advanced-custom-fields/CVE-2022-2594
 - wordpress-advanced-custom-fields/CVE-2022-40696
@@ -12338,6 +12339,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-blog2social/CVE-2021-24956
 - wordpress-blog2social/CVE-2022-3246
 - wordpress-blog2social/CVE-2022-3247
+- wordpress-board-document-manager-from-chuhpl/CVE-2024-54238
 - wordpress-bold-page-builder/CVE-2019-15821
 - wordpress-bold-page-builder/CVE-2021-24579
 - wordpress-bold-page-builder/CVE-2022-2089
@@ -12905,6 +12907,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-nextgen-gallery/CVE-2023-48328
 - wordpress-nextmove-lite/CVE-2025-68048
 - wordpress-ngg-smart-image-search/CVE-2026-73185
+- wordpress-ni-crm-lead/CVE-2024-54237
+- wordpress-ni-woocommerce-product-editor/CVE-2024-54236
 - wordpress-ni-woocommerce-product-enquiry/CVE-2025-31580
 - wordpress-ninja-forms-uploads/CVE-2024-1596
 - wordpress-ninja-forms/CVE-2018-19287
@@ -13158,6 +13162,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-shapepress-dsgvo/CVE-2019-15777
 - wordpress-shield-security/CVE-2024-22163
 - wordpress-shiprocket/CVE-2025-68051
+- wordpress-shiptimize-for-woocommerce/CVE-2024-54235
 - wordpress-shortcodes-finder/CVE-2024-21750
 - wordpress-shortcodes-ultimate/CVE-2021-24525
 - wordpress-shortcodes-ultimate/CVE-2022-38086
@@ -27448,6 +27453,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-saragna-social-stream/CVE-2024-51711
 - wordpress-twitter-real-time-search-scrolling/CVE-2024-51716
 - wordpress-user-password-reset/CVE-2024-51714
+
+## wordpress-2024-lot5117-mock
+- wordpress-advanced-control-manager/CVE-2024-54233
+- wordpress-board-document-manager-from-chuhpl/CVE-2024-54238
+- wordpress-ni-crm-lead/CVE-2024-54237
+- wordpress-ni-woocommerce-product-editor/CVE-2024-54236
+- wordpress-shiptimize-for-woocommerce/CVE-2024-54235
 
 ## wordpress-2025-lot2113-mock
 - e-xact-hosted-payment/CVE-2025-14829
