@@ -3426,6 +3426,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## coloradoftp-mock
 - coloradoftp/CVE-2025-34110
 
+## comboblocks-polls-2024-wp-mock
+- wordpress-cp-polls/CVE-2024-47297
+- wordpress-cubewp-forms/CVE-2024-47300
+- wordpress-post-grid/CVE-2024-13796
+- wordpress-post-grid/CVE-2024-13798
+- wordpress-woocommerce-products-slider/CVE-2024-45459
+
 ## comersus-0301-mock
 - comersus/CVE-2005-0301
 
