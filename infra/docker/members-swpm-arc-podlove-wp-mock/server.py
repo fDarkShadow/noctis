@@ -6,6 +6,8 @@ MOCK_CASE     (empty)  readme, assets and the behaviour of the image's mode
               version  readme of the affected release, nothing restricted or exposed
               noreadme behaviour of the image's mode, readme and assets hidden
               asset    no readme, the front page asset gives the version (swpm, arc, cbp, podlove)
+              current  newest affected release (members: search only, REST closed)
+              quote    another product whose search page quotes the Members error sentence
               other    another product: none of the five plugins
 """
 import os
@@ -19,9 +21,10 @@ VULN = os.environ.get("WP_MODE", "patched") == "vuln"
 PRODUCT = os.environ.get("MOCK_PRODUCT", "members")
 CASE = os.environ.get("MOCK_CASE", "")
 
+# Members has no fixed release for the site search yet: 3.4.0 stands for a later one.
 # slug, readme file, readme title, affected release, fixed release, asset
 PLUGINS = {
-    "members": ("members", "readme.txt", "Members - Membership & User Role Editor Plugin", "3.2.10", "3.2.11", ""),
+    "members": ("members", "readme.txt", "Members - Membership & User Role Editor Plugin", "3.2.10", "3.4.0", ""),
     "swpm": ("simple-membership", "readme.txt", "Simple Membership", "4.5.5", "4.5.6",
              "css/swpm.common.css"),
     "arc": ("anonymous-restricted-content", "README.txt", "Anonymous Restricted Content", "1.6.5", "1.6.6",
@@ -32,8 +35,10 @@ PLUGINS = {
                 "4.0.12", "css/admin-font.css"),
 }
 SLUG, README, TITLE, AFFECTED, FIXED, ASSET = PLUGINS[PRODUCT]
-VERSION = AFFECTED if VULN or CASE == "version" else FIXED
-EXPOSED = VULN and CASE not in ("version", "other")
+# "current": the newest affected release, where only part of the leak is left
+CURRENT = {"members": "3.3.7", "swpm": "4.9.5"}
+VERSION = CURRENT[PRODUCT] if CASE == "current" else AFFECTED if VULN or CASE == "version" else FIXED
+EXPOSED = VULN and CASE not in ("version", "other", "quote")
 
 NOTICES = {
     "members": '<div class=\\"members-access-error\\">Sorry, but you do not have permission to view this content.<\\/div>',
@@ -43,7 +48,8 @@ NOTICES = {
 
 def post_list(path):
     public = '{"id":1,"title":{"rendered":"Hello world!"},"content":{"rendered":"<p>Welcome<\\/p>"}}'
-    if not EXPOSED or "pages" in path:
+    # Members 3.2.11 and later keep restricted posts out of the REST API
+    if not EXPOSED or "pages" in path or (PRODUCT == "members" and CASE == "current"):
         return "[%s]" % public
     if PRODUCT == "arc":
         return '[%s,"This content was restricted from anonymous access."]' % public
@@ -70,11 +76,16 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         url = urlsplit(self.path)
-        query = parse_qs(url.query)
+        query = parse_qs(url.query, keep_blank_values=True)
         base = "/wp-content/plugins/%s/" % SLUG
-        visible = CASE not in ("other", "noreadme", "asset")
+        visible = CASE not in ("other", "quote", "noreadme", "asset")
         if url.path == base + README and visible:
             return self._send(200, "=== %s ===\nStable tag: %s\n" % (TITLE, VERSION), "text/plain")
+        if url.path == "/" and "s" in query:
+            notice = ""
+            if PRODUCT == "members" and (EXPOSED or CASE == "quote"):
+                notice = "<p>Sorry, but you do not have permission to view this content.</p>"
+            return self._send(200, '<html><body class="search search-results">%s</body></html>' % notice)
         if url.path == "/" and "rest_route" not in query:
             link = ""
             if ASSET and CASE not in ("other", "noreadme"):
