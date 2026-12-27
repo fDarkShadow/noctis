@@ -3,7 +3,7 @@
 
 LIFTERLMS_MODE: vuln (8.0.6, voucher code injectable), patched (8.0.7), closed (8.0.6, registration closed),
 catchall (fixed version whose form reply carries both voucher messages), other (not this product),
-oldtitle (5.5.0 readme under the former "LMS by LifterLMS" title, no registration form).
+oldtitle (5.5.0 readme under the former "LMS by LifterLMS" title, never injectable).
 """
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
