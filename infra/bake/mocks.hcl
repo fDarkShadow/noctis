@@ -385,6 +385,7 @@ group "default" {
     "autobangumi-mock",
     "autogpt-mock",
     "automad-mock",
+    "automation360-mock",
     "autonomic-controls-detect-mock",
     "av-arcade-mock",
     "avada-115346-mock",
@@ -10471,6 +10472,15 @@ target "automad-mock" {
   context    = "../docker/automad-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/automad-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "automation360-mock" {
+  name       = "automation360-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/automation360-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/automation360-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
