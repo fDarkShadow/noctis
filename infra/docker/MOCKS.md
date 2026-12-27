@@ -25250,6 +25250,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## storeengine-mock
 - storeengine/CVE-2026-145179
 
+## storeloc-kudos-newsletter-mock
+- wordpress-gwebpro-store-locator/CVE-2024-11682
+- wordpress-kudos-donations/CVE-2024-11684
+- wordpress-kudos-donations/CVE-2024-11685
+- wordpress-manycontacts-bar/CVE-2024-11686
+- wordpress-newsletter-subscriptions/CVE-2024-11683
+
 ## strapi-2026-mock
 - strapi/CVE-2026-27886
 

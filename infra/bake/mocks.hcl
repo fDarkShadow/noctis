@@ -5106,6 +5106,7 @@ group "default" {
     "stop-user-enumeration-mock",
     "storecalc-traversal-mock",
     "storeengine-mock",
+    "storeloc-kudos-newsletter-mock",
     "strapi-2026-mock",
     "streamit-plugin-mock",
     "streamit-theme-mock",
@@ -52742,6 +52743,15 @@ target "storeengine-mock" {
   context    = "../docker/storeengine-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/storeengine-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "storeloc-kudos-newsletter-mock" {
+  name       = "storeloc-kudos-newsletter-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/storeloc-kudos-newsletter-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/storeloc-kudos-newsletter-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
