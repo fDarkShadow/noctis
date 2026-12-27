@@ -385,6 +385,7 @@ group "default" {
     "autobangumi-mock",
     "autogpt-mock",
     "automad-mock",
+    "automation360-mock",
     "autonomic-controls-detect-mock",
     "av-arcade-mock",
     "avada-115346-mock",
@@ -3793,6 +3794,7 @@ group "default" {
     "openfire-11688-mock",
     "openforum-mock",
     "opengist-mock",
+    "openhab-wcpt-bitly-hello-mock",
     "openimis-mock",
     "openinferno-oiblogs-mock",
     "openmage-custom-options-mock",
@@ -6215,6 +6217,7 @@ group "default" {
     "wordpress-lot5111-mock",
     "wordpress-lot5119-mock",
     "wordpress-lot5124-mock",
+    "wordpress-lot5141-mock",
     "wordpress-lot5142-mock",
     "wordpress-lot57-mock",
     "wordpress-lot609-mock",
@@ -6519,6 +6522,7 @@ group "default" {
     "wp-flexolio-thumb-xss-mock",
     "wp-forms-connector-mock",
     "wp-forum-server-1047-mock",
+    "wp-fotawp-mock",
     "wp-frontend-dashboard-4104-mock",
     "wp-frontend-dashboard-mock",
     "wp-frontend-file-delete-mock",
@@ -10470,6 +10474,15 @@ target "automad-mock" {
   context    = "../docker/automad-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/automad-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "automation360-mock" {
+  name       = "automation360-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/automation360-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/automation360-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -40963,6 +40976,15 @@ target "opengist-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "openhab-wcpt-bitly-hello-mock" {
+  name       = "openhab-wcpt-bitly-hello-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/openhab-wcpt-bitly-hello-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/openhab-wcpt-bitly-hello-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "openimis-mock" {
   name       = "openimis-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -62642,6 +62664,15 @@ target "wordpress-lot5124-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-lot5141-mock" {
+  name       = "wordpress-lot5141-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-lot5141-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-lot5141-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-lot5142-mock" {
   name       = "wordpress-lot5142-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -65375,6 +65406,15 @@ target "wp-forum-server-1047-mock" {
   context    = "../docker/wp-forum-server-1047-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-forum-server-1047-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-fotawp-mock" {
+  name       = "wp-fotawp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-fotawp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-fotawp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
