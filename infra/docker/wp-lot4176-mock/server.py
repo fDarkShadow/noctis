@@ -15,13 +15,15 @@ PASSWD = "root:x:0:0:root:/root:/bin/bash\ndaemon:x:1:1:daemon:/usr/sbin:/usr/sb
 ALP = "/wp-content/plugins/advanced-local-pickup-for-woocommerce/readme.txt"
 STARS = "/wp-content/plugins/5-stars-rating-funnel/readme.txt"
 SONAAR = "/wp-content/plugins/mp3-music-player-by-sonaar/"
-OLD = MODE in ("vuln", "readme-only", "catchall")
+OLD = MODE in ("vuln", "readme-only", "catchall", "pre45")
 
 READMES = {
-    ALP: "=== Advanced Local Pickup for WooCommerce ===\nStable tag: %s\n" % ("1.6.2" if OLD else "1.6.3"),
+    # like the real readme, "Stable tag" does not follow the release
+    ALP: "=== Advanced Local Pickup for WooCommerce ===\nStable tag: 4.0.1\n\n== Changelog ==\n\n= %s =\n* Fix\n"
+    % ("1.6.2" if OLD else "1.6.3"),
     STARS: "== 5 star review funnel for Google Reviews | RRatingg ==\nStable tag: %s\n" % ("1.2.67" if OLD else "1.3.02"),
     SONAAR + "README.txt": "=== MP3 Audio Player for Music, Radio & Podcast by Sonaar ===\nStable tag: %s\n"
-    % ("4.10.1" if OLD else "5.0"),
+    % ("4.4" if MODE == "pre45" else "4.10.1" if OLD else "5.0"),
 }
 
 
