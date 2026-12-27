@@ -2633,6 +2633,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cartweaver-adminhelp-lfi-mock
 - cartweaver/cartweaver-adminhelp-lfi
 
+## casdoor-mock
+- casdoor/CVE-2024-41658
+
 ## case-theme-user-mock
 - wordpress-case-theme-user/CVE-2025-5821
 
@@ -26472,6 +26475,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## traccar-override-mock
 - traccar/CVE-2025-61666
 
+## tracks-mock
+- tracks/CVE-2024-41805
+
 ## traefik-119572-mock
 - traefik/CVE-2026-119572
 
@@ -26643,6 +26649,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## twiki-mock
 - twiki/CVE-2012-6329
 - twiki/CVE-2014-7236
+
+## twisted-mock
+- twisted/CVE-2024-41810
 
 ## twitter-clone-25364-mock
 - twitter-clone/CVE-2018-25364
@@ -32907,6 +32916,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## zyxel-42057-mock
 - zyxel/CVE-2024-42057
+- zyxel/CVE-2024-42061
 
 ## zyxel-4473-mock
 - zyxel/zyxel-nas-favicon-auth-bypass
