@@ -4,7 +4,8 @@ Registrations for the Events Calendar readme (CVE-2024-7982).
 
 LOT_PRODUCT: openhab | froxlor | rtec
 LOT_MODE: vuln | patched | other (not the product) | echo (same page for every URL) |
-          oob (openHAB on another internal port: only the callback proves it)
+          oob (openHAB on another internal port: only the callback proves it) |
+          old (vulnerable older release: Froxlor 2.0, readme titled "for The Events Calendar")
 """
 import json
 import os
@@ -16,7 +17,7 @@ from mocklib import serve
 
 PRODUCT = os.environ.get("LOT_PRODUCT", "openhab")
 MODE = os.environ.get("LOT_MODE", "patched")
-VULN = MODE in ("vuln", "oob")
+VULN = MODE in ("vuln", "oob", "old")
 
 
 def rest_root():
@@ -68,16 +69,19 @@ class Handler(BaseHTTPRequestHandler):
     def froxlor(self, url):
         if url.path != "/index.php":
             return self._send(404, "")
-        script = "app-9f7884c2.js" if VULN else "app-67d6acee.js"
-        self._send(200, '<html><head><script src="templates/Froxlor/build/assets/%s" type="module"></script>'
+        script = "build/assets/app-9f7884c2.js" if VULN else "build/assets/app-67d6acee.js"
+        if MODE == "old":
+            script = "assets/js/main.js?id=2ac5495294e39b0c6e23d4f068a88263"
+        self._send(200, '<html><head><script src="templates/Froxlor/%s" type="module"></script>'
                         '<title>Froxlor</title></head><body><img src="templates/Froxlor/assets/img/logo.png" '
                         'alt="Froxlor Server Management Panel"/></body></html>' % script)
 
     def rtec(self, url):
         if url.path != "/wp-content/plugins/registrations-for-the-events-calendar/readme.txt":
             return self._send(404, "")
-        self._send(200, "=== Registrations for the Events Calendar - Event Registration Plugin ===\n"
-                        "Stable tag: %s\n" % ("2.12.3" if VULN else "2.12.4"), "text/plain")
+        self._send(200, "=== Registrations for %s Events Calendar - Event Registration Plugin ===\n"
+                        "Stable tag: %s\n" % ("The" if MODE == "old" else "the",
+                                              "2.7.1" if MODE == "old" else "2.12.3" if VULN else "2.12.4"), "text/plain")
 
 
 if __name__ == "__main__":
