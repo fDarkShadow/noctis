@@ -17385,5 +17385,10 @@
   "wordpress-super-testimonial/CVE-2024-13704.yaml": "c4f7cc86d0813a97e79a67f3bef3e64ec888cfc8ddf18a6821511d6ee4d64d39",
   "wordpress-booster/CVE-2024-13708.yaml": "41e3052eaf8680155e19a5c9c411d94cd65645e877bfd01377036cabfffa8149",
   "wordpress-ninja-forms-uploads/CVE-2024-1596.yaml": "b0b50864aa4aa31094ed6dab245ae5fbf25caf81b3a97908af6484347ae21b0f",
-  "wordpress-customily/CVE-2024-1774.yaml": "ed1c11dfff603b95d0bf43c5a68c3df062c6ad9e09a80d411fee77c7c8158c07"
+  "wordpress-customily/CVE-2024-1774.yaml": "ed1c11dfff603b95d0bf43c5a68c3df062c6ad9e09a80d411fee77c7c8158c07",
+  "wordpress-doneren-met-mollie/CVE-2024-29767.yaml": "8322cc2329d6433b5d0db2d1491caf7e0d3719587ba9110492d3828b6e13adc6",
+  "wordpress-pretty-link/CVE-2024-29770.yaml": "b8116a4a1ba33367494190237155721faabfe30007e57f519cefb78397cb2935",
+  "wordpress-wp-directory-kit/CVE-2024-29774.yaml": "27905882d36741555339c9e888861c558b93de2f754b4242a7b36f3d6f7a77b0",
+  "wordpress-squirrly-seo/CVE-2024-29790.yaml": "5ed011deefc020fe417ab1eba49adf878783b1e3faeeb1e7421661750ec52781",
+  "wordpress-bulk-noindex-nofollow/CVE-2024-29791.yaml": "138eb2c119def06af32658ceb4e4d6aeb860c7bb614f8d5371427e2d9c26c24b"
 }
