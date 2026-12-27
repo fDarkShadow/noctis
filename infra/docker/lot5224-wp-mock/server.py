@@ -46,8 +46,14 @@ class Handler(BaseHTTPRequestHandler):
         if VARIANT == "other":
             title = "Another Plugin"
         tag = "trunk" if trunk else version
+        head = ""
+        if VULN and PRODUCT == "endpoints" and VARIANT != "other":
+            # releases up to 2.2.2 ship the readme template; their changelog stops at 2.2.1
+            title, tag, version, head = "Plugin Name", "4.3", "2.2.1", "Contributors: dipankarpal212\n"
+        if VULN and VARIANT == "placeholder":
+            tag = "4.3"  # WP Service Payment Form 1.0.0 to 2.6.0
         log = f"= {version} - June 24, 2024 =\n* Changes\n\n= 1.0.0 =\n* First release\n"
-        return self._send(200, f"=== {title} ===\nStable tag: {tag}\n\n== Changelog ==\n\n{log}", "text/plain")
+        return self._send(200, f"=== {title} ===\n{head}Stable tag: {tag}\n\n== Changelog ==\n\n{log}", "text/plain")
 
 
 if __name__ == "__main__":
