@@ -13078,6 +13078,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-email-subscribers/CVE-2024-4295
 - wordpress-email-subscribers/CVE-2024-6172
 - wordpress-email-subscription-popup/CVE-2024-27960
+- wordpress-embedpress/CVE-2024-31274
 - wordpress-embedpress/CVE-2024-31284
 - wordpress-embedpress/CVE-2024-43328
 - wordpress-emojination-theme/CVE-2026-62014
@@ -13318,6 +13319,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-jigoshop-store-toolkit/CVE-2024-51712
 - wordpress-job-board-light/CVE-2024-43243
 - wordpress-jobboardwp/CVE-2024-10880
+- wordpress-js-support-ticket/CVE-2024-31273
 - wordpress-js-support-ticket/CVE-2026-2511
 - wordpress-js-support-ticket/CVE-2026-48886
 - wordpress-kadence-starter-templates/CVE-2022-3679
@@ -29568,6 +29570,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-everest-forms-pro-mock
 - wordpress-everest-forms-pro/CVE-2026-3300
 
+## wordpress-export-woocommerce-mock
+- wordpress-export-woocommerce/CVE-2024-31276
+
 ## wordpress-express-checkout-mock
 - wordpress-wp-express-checkout/CVE-2026-96818
 
@@ -29749,6 +29754,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-kivicare-11728-mock
 - kivicare/CVE-2024-11728
+
+## wordpress-kiwi-social-share-mock
+- wordpress-kiwi-social-share/CVE-2024-3228
 
 ## wordpress-kuantokusta-mock
 - wordpress-feed-kuantokusta-for-woocommerce/CVE-2026-39441
@@ -30617,6 +30625,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-story-chief-mock
 - wordpress-story-chief/CVE-2025-7441
+
+## wordpress-subscribe-to-comments-reloaded-mock
+- wordpress-subscribe-to-comments-reloaded/CVE-2024-31249
 
 ## wordpress-support-ticket-system-mock
 - wordpress-support-ticket-system/CVE-2025-60235
