@@ -6,6 +6,7 @@
 # Replies copy what a real WordPress 6.6 gives with each plugin release.
 import html
 import os
+import re
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from urllib.parse import parse_qs, urlsplit
 from mocklib import serve
@@ -86,7 +87,7 @@ class Handler(BaseHTTPRequestHandler):
         if PRODUCT == "pipes" and q.get("pipes") == ["cron"] and q.get("task") == ["cronjob"] and "x1" in q:
             x1 = q["x1"][0]
             if not self._open():
-                x1 = html.escape(x1.split("<")[0] + x1.split(">", 1)[-1] if "<" in x1 else x1)
+                x1 = re.sub(r"<[^>]*>", "", x1)  # sanitize_text_field strips tags
             return self._send(200, '\ufeff<meta http-equiv="content-type" content="text/html; charset=%s"/>Access denied.' % slashed(x1))
         self._send(404, "Not found")
 
