@@ -1,6 +1,11 @@
 {
   "pepperl-fuchs-icdm-rx/CVE-2024-38502.yaml": "229cded871f2eddc7f014b2444d482ec3919b72396996cddf35e52e1e21d17c1",
   "wordpress-codoc/CVE-2024-37961.yaml": "5ce0dc5c122dc3d889be8b8ca4241d30467789f8b1526ddf2659eaabbab46492",
+  "wordpress-dont-break-the-code/CVE-2024-51779.yaml": "b3d6e5092572826468b7ca2bfdadc3162d7af3e4df9cf4770ed48b52af2a1725",
+  "wordpress-eewee-admincustom/CVE-2024-51780.yaml": "7aa6db44c84112ebffbb6b0886010e57acf670334090add56709b4e48bb95ced",
+  "wordpress-firework-videos/CVE-2024-51781.yaml": "2574fff741315c1affe7d395aa03de61646779964b6401ff8a13934a9483bd18",
+  "wordpress-forms-3rdparty-post-again/CVE-2024-51783.yaml": "b0a7253bb6084e25f2cf4cbd5cc08706a48c2fde7fbd5528062edfdcae6a5a50",
+  "wordpress-loginplus/CVE-2024-51782.yaml": "f9bd4330b258a025e7af67a419ff41066a2e482f174fdbbd94e56812dc18aa8a",
   "wordpress-mbe-eship/CVE-2024-37953.yaml": "8be8473fb8e6544a33cd7de39658cc23d2ee42cf594244ea0e1808293476cb20",
   "wordpress-moloni/CVE-2024-38694.yaml": "0981ebb16272461b0edee0327b6d1c2ba3086589772b67b2943095acea522068",
   "wordpress-multisite-content-copier/CVE-2024-38673.yaml": "fbf017447ecfbd9c0d9b80bacb5fc976fa14a7fbdaf46267f22fe095678a8e2f",
