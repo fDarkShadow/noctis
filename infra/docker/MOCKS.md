@@ -22248,6 +22248,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## radar-terminal-mock
 - radar/CVE-2026-82026
 
+## radio-player-wp-mock
+- wordpress-radio-player/CVE-2024-54385
+
 ## radius-detect-mock
 - general/radius-detect
 

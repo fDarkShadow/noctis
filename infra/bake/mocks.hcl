@@ -4409,6 +4409,7 @@ group "default" {
     "rabbitwiki-title-xss-mock",
     "racktables-mock",
     "radar-terminal-mock",
+    "radio-player-wp-mock",
     "radius-detect-mock",
     "radmin-detect-mock",
     "ragflow-mock",
@@ -46293,6 +46294,15 @@ target "radar-terminal-mock" {
   context    = "../docker/radar-terminal-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/radar-terminal-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "radio-player-wp-mock" {
+  name       = "radio-player-wp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/radio-player-wp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/radio-player-wp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
