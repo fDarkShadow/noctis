@@ -6364,6 +6364,7 @@ group "default" {
     "wp-2026-lot466-mock",
     "wp-2026-lot625-mock",
     "wp-2click-xing-url-xss-mock",
+    "wp-5082-versions-mock",
     "wp-adivaha-mock",
     "wp-adrotate-mock",
     "wp-aimogen-pro-mock",
@@ -63897,6 +63898,15 @@ target "wp-2click-xing-url-xss-mock" {
   context    = "../docker/wp-2click-xing-url-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-2click-xing-url-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-5082-versions-mock" {
+  name       = "wp-5082-versions-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-5082-versions-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-5082-versions-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
