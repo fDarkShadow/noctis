@@ -528,6 +528,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## akips-login-mock
 - akips/akips-login-username-command-injection
 
+## akuvox-mock
+- akuvox/CVE-2024-58336
+
 ## alcasar-hostheader-mock
 - alcasar/host-header-command-injection
 
@@ -12540,6 +12543,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - taipy/CVE-2026-48544
 - team-password-manager/CVE-2026-84699
 - teamcity/CVE-2024-31137
+- teamcity/CVE-2024-56349
 - teamcity/CVE-2026-63077
 - teampass/CVE-2015-7562
 - teampass/CVE-2015-7563
@@ -29750,6 +29754,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-fundpress/CVE-2025-24601
 - wordpress-save-as-pdf-by-pdfcrowd/CVE-2025-24671
 
+## wordpress-funnelforms-free-mock
+- wordpress-funnelforms-free/CVE-2024-5857
+
 ## wordpress-fw-upload-mock
 - wordpress-fw-food-menu/CVE-2025-49447
 - wordpress-fw-gallery/CVE-2025-49414
@@ -32415,6 +32422,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-filebird-document-library/CVE-2024-37504
 - wordpress-wp-accessibility-helper/CVE-2024-37926
 - wordpress-wp2speed/CVE-2024-37924
+- wordpress-wp2speed/CVE-2024-5810
 
 ## wp-lot557-2026-mock
 - lms/CVE-2026-129961
@@ -33475,6 +33483,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - your-online-shop/CVE-2014-6618
 
 ## youtrack-mock
+- youtrack/CVE-2024-54155
 - youtrack/CVE-2026-86478
 
 ## yt-dlp-web-ui-mock
