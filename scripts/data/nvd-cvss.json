@@ -9927,5 +9927,6 @@
   "CVE-2024-11330": {"primary":[],"secondary":[6.1]},
   "CVE-2024-3579": {"primary":[],"secondary":[6.1]},
   "CVE-2024-3615": {"primary":[],"secondary":[6.1]},
-  "CVE-2024-3681": {"primary":[],"secondary":[6.1]}
+  "CVE-2024-3681": {"primary":[],"secondary":[6.1]},
+  "CVE-2024-3731": {"primary":[],"secondary":[6.1]}
 }

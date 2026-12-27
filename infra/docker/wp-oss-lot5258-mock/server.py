@@ -57,7 +57,7 @@ class Handler(BaseHTTPRequestHandler):
                 title, version = "Some Other Plugin", "1.0"
             return self._send(200, f"=== {title} ===\nStable tag: {version}\n\nDescription.\n", "text/plain")
         if url.path == "/" and VARIANT in ("assets", "libs"):
-            asset = (f"/wp-content/plugins/{slug}/js/jquery.tooltipster.min.js?ver=2.1" if VARIANT == "libs"
+            asset = (f"/wp-content/plugins/{slug}/js/spectrum.js?ver=2.0.3" if VARIANT == "libs"
                      else f"/wp-content/plugins/{slug}/map.css?ver={version}")
             return self._send(200, f'<html><head><link href="{asset}"></head></html>')
         return self._send(404, "Not found")
