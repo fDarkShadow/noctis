@@ -196,6 +196,7 @@ group "default" {
     "amcrest-mock",
     "ampache-login-xss-mock",
     "amqp-mock",
+    "amr-lgpd-explara-leadboxer-mock",
     "amsi-download-mock",
     "an-guestbook-mock",
     "an-image-gallery-mock",
@@ -4348,6 +4349,7 @@ group "default" {
     "presto-pagemanager-mock",
     "presto-player-mock",
     "pretty-link-mock",
+    "pricealert-lyrics-atlas-mock",
     "prime-cms-mock",
     "primefaces-1000486-mock",
     "print-invoice-56060-mock",
@@ -6059,7 +6061,6 @@ group "default" {
     "wordpress-cve-2024-lot5050-mock",
     "wordpress-cve-2024-lot5092-mock",
     "wordpress-cve-2024-lot5103-mock",
-    "wordpress-cve-2024-lot5112-mock",
     "wordpress-cve-2024-revi-jtexpress-mock",
     "wordpress-dash-mock",
     "wordpress-debug-tool-mock",
@@ -6192,6 +6193,7 @@ group "default" {
     "wordpress-lot497-mock",
     "wordpress-lot5058-mock",
     "wordpress-lot5090-mock",
+    "wordpress-lot5110-mock",
     "wordpress-lot5111-mock",
     "wordpress-lot5124-mock",
     "wordpress-lot57-mock",
@@ -8749,6 +8751,15 @@ target "amqp-mock" {
   context    = "../docker/amqp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/amqp-mock:${variant}"]
+}
+
+target "amr-lgpd-explara-leadboxer-mock" {
+  name       = "amr-lgpd-explara-leadboxer-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/amr-lgpd-explara-leadboxer-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/amr-lgpd-explara-leadboxer-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "amsi-download-mock" {
@@ -45896,6 +45907,15 @@ target "pretty-link-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "pricealert-lyrics-atlas-mock" {
+  name       = "pricealert-lyrics-atlas-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pricealert-lyrics-atlas-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pricealert-lyrics-atlas-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "prime-cms-mock" {
   name       = "prime-cms-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -61206,15 +61226,6 @@ target "wordpress-cve-2024-lot5103-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
-target "wordpress-cve-2024-lot5112-mock" {
-  name       = "wordpress-cve-2024-lot5112-mock-${variant}"
-  matrix     = { variant = ["vuln", "patched"] }
-  context    = "../docker/wordpress-cve-2024-lot5112-mock"
-  dockerfile = "Dockerfile.${variant}"
-  tags       = ["noctis/wordpress-cve-2024-lot5112-mock:${variant}"]
-  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
-}
-
 target "wordpress-cve-2024-revi-jtexpress-mock" {
   name       = "wordpress-cve-2024-revi-jtexpress-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -62400,6 +62411,15 @@ target "wordpress-lot5090-mock" {
   context    = "../docker/wordpress-lot5090-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-lot5090-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-lot5110-mock" {
+  name       = "wordpress-lot5110-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-lot5110-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-lot5110-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

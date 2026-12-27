@@ -627,6 +627,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## amqp-mock
 - general/amqp-service
 
+## amr-lgpd-explara-leadboxer-mock
+- wordpress-ai-responsive-gallery-album/CVE-2024-52467
+- wordpress-amr-shortcodes/CVE-2024-52464
+- wordpress-explara-events/CVE-2024-52466
+- wordpress-leadboxer/CVE-2024-52468
+- wordpress-lgpd-framework/CVE-2024-52465
+
 ## amsi-download-mock
 - amsi/amsi-download-file-read
 
@@ -22408,6 +22415,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## pretty-link-mock
 - wordpress-pretty-link/pretty-link-pretty-bar-xss
 
+## pricealert-lyrics-atlas-mock
+- wordpress-dynamic-url-seo/CVE-2024-52470
+- wordpress-extensions-for-elementor/CVE-2024-52471
+- wordpress-html5-lyrics-karaoke-player/CVE-2024-52473
+- wordpress-price-alert-woocommerce/CVE-2024-52469
+- wordpress-weather-atlas/CVE-2024-52472
+
 ## prime-cms-mock
 - prime-cms/CVE-2026-129941
 
@@ -28233,13 +28247,6 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-js-impress/CVE-2024-51704
 - wordpress-wp-mmenu-lite/CVE-2024-51705
 
-## wordpress-cve-2024-lot5112-mock
-- wordpress-ai-responsive-gallery-album/CVE-2024-52467
-- wordpress-amr-shortcodes/CVE-2024-52464
-- wordpress-explara-events/CVE-2024-52466
-- wordpress-leadboxer/CVE-2024-52468
-- wordpress-lgpd-framework/CVE-2024-52465
-
 ## wordpress-cve-2024-revi-jtexpress-mock
 - wordpress-jt-express/CVE-2024-54305
 - wordpress-persian-woocommerce-sms/CVE-2024-54312
@@ -28821,6 +28828,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-clio-grow-form/CVE-2024-49276
 - wordpress-disconnected-theme/CVE-2024-49268
 - wordpress-my-flatonica-theme/CVE-2024-49269
+
+## wordpress-lot5110-mock
+- wordpress-awesome-studio/CVE-2024-52456
+- wordpress-goqmieruca/CVE-2024-52454
+- wordpress-goqsmile/CVE-2024-52455
+- wordpress-tm-islamic-helper/CVE-2024-52458
+- wordpress-youneeq-panel/CVE-2024-52457
 
 ## wordpress-lot5111-mock
 - wordpress-atarapay/CVE-2024-52460
