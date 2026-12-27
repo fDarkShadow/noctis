@@ -37,7 +37,8 @@ SLUG, VULN_README, FIXED_README = PRODUCTS[PRODUCT]
 README = FIXED_README if MODE == "patched" else VULN_README
 HOME = "<html><head></head><body>Blog</body></html>"
 if PRODUCT == "infility" and MODE != "absent":
-    HOME = HOME.replace("<head>", "<head><script src='/wp-content/plugins/infility-global/js/global.js?ver=2.9.8'></script>")
+    HOME = HOME.replace("<head>", "<head><link rel='stylesheet' href='/wp-content/plugins/infility-global/css/infility_global.css?ver=6.4.3'>"
+                        "<script src='/wp-content/plugins/infility-global/js/global.js?ver=2.9.8'></script>")
 
 
 class Handler(BaseHTTPRequestHandler):
