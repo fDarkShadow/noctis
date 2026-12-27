@@ -30361,6 +30361,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-adivaha-mock
 - wordpress-adivaha/CVE-2023-54359
 
+## wp-admin-screen-lot5238-mock
+- wordpress-giga-messenger-bots/CVE-2024-13328
+- wordpress-ibuildapp/CVE-2024-13326
+- wordpress-musicbox/CVE-2024-13327
+- wordpress-transfinanz/CVE-2024-13332
+- wordpress-wp-dream-carousel/CVE-2024-13331
+
 ## wp-adrotate-mock
 - wordpress/CVE-2014-1854
 
