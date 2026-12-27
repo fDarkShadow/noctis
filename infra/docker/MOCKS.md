@@ -2681,6 +2681,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-joomsport/CVE-2024-12633
 - wordpress-simple-certain-time-to-show-content/CVE-2024-10152
 - wordpress-simplepress/CVE-2024-10483
+- wordpress-tourmaster/CVE-2024-11356
 - wordpress-tourmaster/CVE-2024-12400
 - wordpress-wc-affiliate/CVE-2024-12321
 
@@ -15013,6 +15014,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - ivanti-ics/CVE-2024-22024
 
 ## ivanti-ics-mock
+- ivanti-ics/CVE-2024-11004
 - ivanti-ics/CVE-2025-22457
 
 ## ivanti-mock
@@ -25282,6 +25284,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## syspass-mock
 - syspass/CVE-2026-129110
+
+## system-dashboard-mock
+- wordpress-system-dashboard/CVE-2024-11107
 
 ## szechenyi-39429-mock
 - wordpress-szechenyi-2020-logo/CVE-2025-39429

@@ -26,7 +26,8 @@ PRODUCTS = {
     "sp": ("simplepress", "Simple:Press", "6.10.10", "6.10.11"),
 }
 SLUG, NAME, VULN_VERSION, FIXED_VERSION = PRODUCTS[PRODUCT]
-VERSION = FIXED_VERSION if PATCHED_IMAGE else VULN_VERSION
+# MOCK_VERSION overrides the announced version (a second CVE of the same plugin).
+VERSION = os.environ.get("MOCK_VERSION") or (FIXED_VERSION if PATCHED_IMAGE else VULN_VERSION)
 README = f"/wp-content/plugins/{SLUG}/readme.txt"
 
 
