@@ -12868,6 +12868,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-bricks-theme/CVE-2026-118804
 - wordpress-bricks-theme/CVE-2026-119325
 - wordpress-brickscore/CVE-2024-43950
+- wordpress-bricksforge/CVE-2024-31242
 - wordpress-brizy/CVE-2024-2087
 - wordpress-broadcast/CVE-2024-11379
 - wordpress-broken-link-checker/CVE-2015-5057
@@ -12949,6 +12950,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-contest-gallery/CVE-2026-3180
 - wordpress-contest-gallery/CVE-2026-40771
 - wordpress-contest-gallery/CVE-2026-8912
+- wordpress-convertkit/CVE-2024-31245
 - wordpress-cookie-notice/CVE-2023-24400
 - wordpress-cornerstone-archetyped/CVE-2024-32570
 - wordpress-cornerstone/CVE-2024-28002
@@ -13106,6 +13108,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-favicon-by-realfavicongenerator/CVE-2022-0471
 - wordpress-favicon-rotator/CVE-2024-28001
 - wordpress-fediverse-embeds/CVE-2024-52476
+- wordpress-fg-drupal-to-wp/CVE-2024-31247
 - wordpress-fifthsegment-whitelist/CVE-2024-49643
 - wordpress-file-upload/CVE-2026-17044
 - wordpress-file-uploader-for-woocommerce/CVE-2025-13329
@@ -13795,6 +13798,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-shortcodes-ultimate/CVE-2024-1808
 - wordpress-shortcodes-ultimate/CVE-2024-2583
 - wordpress-shortcodes-ultimate/CVE-2024-3550
+- wordpress-shortpixel-adaptive-images/CVE-2024-31230
 - wordpress-simen-theme/CVE-2025-29002
 - wordpress-simple-301-redirects/CVE-2021-24352
 - wordpress-simple-301-redirects/CVE-2021-24353
@@ -13932,6 +13936,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-themify-builder/CVE-2024-13319
 - wordpress-themify-builder/CVE-2024-9385
 - wordpress-throws-spam-away/CVE-2026-81763
+- wordpress-thumbs-rating/CVE-2024-31095
 - wordpress-ti-woocommerce-wishlist/CVE-2022-0412
 - wordpress-ti-woocommerce-wishlist/CVE-2024-43917
 - wordpress-ti-woocommerce-wishlist/CVE-2026-124647
