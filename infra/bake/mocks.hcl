@@ -1676,6 +1676,7 @@ group "default" {
     "filecatalyst-workflow-mock",
     "filecodebox-mock",
     "filecopa-ftp-mock",
+    "filedelete-lot4170-mock",
     "filemaker-pro-auth-mock",
     "filemaker-tcp-detect-mock",
     "filerise-mock",
@@ -21829,6 +21830,15 @@ target "filecopa-ftp-mock" {
   context    = "../docker/filecopa-ftp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/filecopa-ftp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "filedelete-lot4170-mock" {
+  name       = "filedelete-lot4170-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/filedelete-lot4170-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/filedelete-lot4170-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
