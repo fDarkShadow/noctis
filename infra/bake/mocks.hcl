@@ -2842,6 +2842,7 @@ group "default" {
     "limny-mock",
     "linear-emerge-7256-mock",
     "linear-emerge-9441-mock",
+    "link-library-xss-mock",
     "link-station-pro-login-mock",
     "linkid-mock",
     "linknat-vos-mock",
@@ -32310,6 +32311,15 @@ target "linear-emerge-9441-mock" {
   context    = "../docker/linear-emerge-9441-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/linear-emerge-9441-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "link-library-xss-mock" {
+  name       = "link-library-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/link-library-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/link-library-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
