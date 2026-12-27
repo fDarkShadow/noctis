@@ -29960,6 +29960,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wpvivid-1357-mock
 - wordpress-wpvivid-backuprestore/CVE-2026-1357
 
+## wpweb-plugins-mock
+- wordpress-woocommerce-collections/CVE-2024-43131
+- wordpress-woocommerce-collections/CVE-2024-43132
+- wordpress-woocommerce-pdf-vouchers/CVE-2024-39650
+- wordpress-woocommerce-pdf-vouchers/CVE-2024-39651
+- wordpress-woocommerce-pdf-vouchers/CVE-2024-54383
+
 ## wrenam-mock
 - wrenam/CVE-2026-142005
 
