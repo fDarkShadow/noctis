@@ -8,6 +8,7 @@ VCITA_MODE:
   blocked   readme of 4.4.6 present, REST API refused (403)
   echo      catch-all that reflects the request line and the body, without the plugin's debug dump
   subdir    like vuln, installed under /wordpress
+  silent    4.2.4: the route answers but prints nothing
 """
 import json
 import os
@@ -18,7 +19,7 @@ from mocklib import serve
 
 MODE = os.environ.get("VCITA_MODE", "patched")
 BASE = "/wordpress" if MODE == "subdir" else ""
-VERSION = "4.5" if MODE == "patched" else "4.4.6"
+VERSION = {"patched": "4.5", "silent": "4.2.4"}.get(MODE, "4.4.6")
 README = (
     "=== Online Booking & Scheduling Calendar for WordPress by vcita  ===\n"
     f"Stable tag: {VERSION}\n\n== Changelog ==\n= {VERSION} =\n* release\n"
@@ -50,7 +51,7 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(404, '{"code":"rest_no_route","data":{"status":404}}')
         if MODE == "blocked":
             return self._send(403, "Forbidden", "text/html")
-        if MODE == "patched" or self.command != "POST" or query.get("WPSHD_DEBUG") != ["true"]:
+        if MODE in ("patched", "silent") or self.command != "POST" or query.get("WPSHD_DEBUG") != ["true"]:
             return self._send(200, "")
         try:
             data = json.loads(body)
