@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-# zhimengzhe iBarn: html/pay.php (CVE-2024-38469), own.php share page (CVE-2024-38470), file list (CVE-2024-37625).
+# zhimengzhe iBarn: html/pay.php (CVE-2024-38469), own.php share page (CVE-2024-38470), file list (CVE-2024-37625)
+# and offer page (CVE-2024-26471), answered like the file list.
 # IBARN_MODE: vuln encodes < > & only (ENT_NOQUOTES), patched also encodes quotes.
 # IBARN_VARIANT: other = the same reflection on a page that is not iBarn; php8 = the page stops before the field.
 # IBARN_PREFIX: directory the application lives under.
