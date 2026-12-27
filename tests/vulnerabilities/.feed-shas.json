@@ -1,9 +1,9 @@
 {
   "wordpress-wp-2fa/CVE-2024-32568.yaml": "2ae6b7770b659dedd1a7fab16b5995b41037711d9b733624eebeaba47bf9fd34",
-  "wordpress-directorypress/CVE-2024-32567.yaml": "f69ab8583d3aeb2e9b2f5810f938f2000649f2b538316a4d6532a9907471dd1c",
+  "wordpress-directorypress/CVE-2024-32567.yaml": "29263b58acfca1792f2b73d1713fbffe9ffaa7475a9d9f22382eba34fdc78257",
   "wordpress-vikbooking/CVE-2024-32563.yaml": "843e8c76ca1199e42dad5b5c8d2a26ab19f8986ff416d60c1f374e87ec3d14c3",
   "wordpress-404-auto-redirect/CVE-2024-32559.yaml": "a938713134f9479352620f04a343881ae819ebc5ef4d00912a33f96cdbd5c70a",
-  "wordpress-ecommerce-product-catalog/CVE-2024-32558.yaml": "bb1e3ebb940773cbc7c5c1ec005e937d66c34f2367f65dcb7290820ceaa09f36",
+  "wordpress-ecommerce-product-catalog/CVE-2024-32558.yaml": "ebf3969fb641a9dcf6eef086217b08f8af490f1f40e5f4bc1b9acc79f216f7d7",
   "confluence/CVE-2024-21690.yaml": "02b55b1a4ac5b04ec9c00332e63c337917b73f6a43d9b02301f8d327ea483530",
   "keycloak-connector/CVE-2024-53843.yaml": "2ede46af88088900fd58d254f69ff103530cf7bca40dc1e8faed7a2cbcdce78b",
   "laravel/CVE-2024-13918.yaml": "dea1fb19727d888a4a7fc358fa97e3c674f466c42864fe85fc0feedbf3073e97",

@@ -23,8 +23,6 @@ PLUGINS = {
 }
 # product: (page path, search term finding it, field, extra markup)
 FORMS = {
-    "ecommerce": ("/order-form/", "cart_submit_form", "cart_name",
-                  '<div id="shopping-cart-submit-container"><input type="hidden" name="cart_type" value="order">'),
     "directorypress": ("/join/", "directorypress_registration", "fname",
                        '<div class="directorypress-default-registration-form">'),
 }
@@ -80,7 +78,7 @@ class Handler(BaseHTTPRequestHandler):
             if VARIANT == "escaped":
                 value = html.escape(value, quote=True)
             elif not VULN:
-                value = html.escape(value, quote=True) if PRODUCT == "ecommerce" else None
+                value = None
         return self._form(value)
 
 
