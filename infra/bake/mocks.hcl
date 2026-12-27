@@ -962,6 +962,7 @@ group "default" {
     "coppermine-3013-mock",
     "coppermine-4693-mock",
     "copymatic-wppa-mock",
+    "copysafe-c404-mock",
     "copyscape-sqli-mock",
     "core-ftp-mock",
     "core-php-admin-panel-70758-mock",
@@ -15563,6 +15564,15 @@ target "copymatic-wppa-mock" {
   context    = "../docker/copymatic-wppa-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/copymatic-wppa-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "copysafe-c404-mock" {
+  name       = "copysafe-c404-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/copysafe-c404-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/copysafe-c404-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

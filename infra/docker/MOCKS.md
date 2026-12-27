@@ -3589,6 +3589,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-copymatic/CVE-2024-31351
 - wordpress-wp-photo-album-plus/CVE-2024-31377
 
+## copysafe-c404-mock
+- wordpress-contest-gallery/CVE-2024-39631
+- wordpress-copysafe-web-protection/CVE-2024-38781
+- wordpress-custom-404-pro/CVE-2024-39646
+- wordpress-message-filter-for-contact-form-7/CVE-2024-39647
+
 ## copyscape-sqli-mock
 - copyscape/ancillary-id-sqli
 
@@ -30851,6 +30857,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-woocommerce-collections/CVE-2024-43132
 - wordpress-woocommerce-pdf-vouchers/CVE-2024-39650
 - wordpress-woocommerce-pdf-vouchers/CVE-2024-39651
+- wordpress-woocommerce-pdf-vouchers/CVE-2024-39652
 - wordpress-woocommerce-pdf-vouchers/CVE-2024-54383
 
 ## wrenam-mock
