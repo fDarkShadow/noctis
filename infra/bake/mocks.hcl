@@ -1485,6 +1485,7 @@ group "default" {
     "editeurscripts-mock",
     "editwrx-download-injection-mock",
     "edrys-mock",
+    "eduma-wphb-pipes-heateor-newsletters-wp-mock",
     "edusoho-mock",
     "edutrac-mock",
     "efi-fiery-detect-mock",
@@ -5332,6 +5333,7 @@ group "default" {
     "tomcat-release-notes-detect-mock",
     "tooljet-137963-mock",
     "tooljet-health-mock",
+    "toolkit-payplus-ideapush-woffice-xss-mock",
     "topic-calendar-0872-mock",
     "tornado-cms-mock",
     "torrenttrader-mock",
@@ -6228,6 +6230,7 @@ group "default" {
     "wordpress-product-sales-reporting-mock",
     "wordpress-product-website-showcase-mock",
     "wordpress-project-notebooks-mock",
+    "wordpress-purity-of-soul-mock",
     "wordpress-qode-themes-poi-mock",
     "wordpress-qrcdr-mock",
     "wordpress-radius-booking-mock",
@@ -20246,6 +20249,15 @@ target "edrys-mock" {
   context    = "../docker/edrys-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/edrys-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "eduma-wphb-pipes-heateor-newsletters-wp-mock" {
+  name       = "eduma-wphb-pipes-heateor-newsletters-wp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/eduma-wphb-pipes-heateor-newsletters-wp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/eduma-wphb-pipes-heateor-newsletters-wp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -54640,6 +54652,15 @@ target "tooljet-health-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "toolkit-payplus-ideapush-woffice-xss-mock" {
+  name       = "toolkit-payplus-ideapush-woffice-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/toolkit-payplus-ideapush-woffice-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/toolkit-payplus-ideapush-woffice-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "topic-calendar-0872-mock" {
   name       = "topic-calendar-0872-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -62685,6 +62706,15 @@ target "wordpress-project-notebooks-mock" {
   context    = "../docker/wordpress-project-notebooks-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-project-notebooks-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-purity-of-soul-mock" {
+  name       = "wordpress-purity-of-soul-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-purity-of-soul-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-purity-of-soul-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
