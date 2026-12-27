@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """CE21 Suite mock of lot 5146 (CVE-2024-10294).
 
+HVP_PATH   when set, only serve that page (HVP_BODY, HVP_CT) under HVP_PREFIX: the readme version hosts
+           of CVE-2024-0678, -9345, -38769 and -38783. The rest is for CE21 Suite.
 W_MODE     vuln (2.2.0: anonymous settings save reaches the database) or patched (2.3.8: action not registered)
 W_PREFIX   directory WordPress lives under (default "")
 W_VARIANT  "" default; "blocked" admin-ajax.php is refused to anonymous visitors; "inactive" only the
@@ -16,6 +18,7 @@ from mocklib import serve
 VULN = os.environ.get("W_MODE", "patched") == "vuln"
 PREFIX = os.environ.get("W_PREFIX", "")
 VARIANT = os.environ.get("W_VARIANT", "")
+PAGE = os.environ.get("HVP_PATH", "")
 README = "/wp-content/plugins/ce21-suite/README.txt"
 FAILED = '{"success":false,"message":"Something went wrong while saving the data!"}'
 
@@ -33,6 +36,10 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(data)
 
     def do_GET(self):
+        if PAGE:
+            if urlsplit(self.path).path == os.environ.get("HVP_PREFIX", "") + PAGE:
+                return self._send(200, os.environ.get("HVP_BODY", ""), os.environ.get("HVP_CT", "text/plain"))
+            return self._send(404, "Not found")
         if VARIANT == "echo":
             return self._send(200, "You asked for " + unquote(self.path))
         if urlsplit(self.path).path == PREFIX + README:
