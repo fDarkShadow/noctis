@@ -4768,6 +4768,7 @@ group "default" {
     "shopplus-mock",
     "shopzilla-search-xss-mock",
     "shortcode-anon-2457-mock",
+    "shortcodeid-mdtf-mock",
     "shttp-detect-mock",
     "sick-lector-mock",
     "sicunet-lfi-mock",
@@ -49564,6 +49565,15 @@ target "shortcode-anon-2457-mock" {
   context    = "../docker/shortcode-anon-2457-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/shortcode-anon-2457-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "shortcodeid-mdtf-mock" {
+  name       = "shortcodeid-mdtf-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/shortcodeid-mdtf-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/shortcodeid-mdtf-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
