@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Conversios - Google Analytics 4 (GA4) readme mock. MOCK_MODE: vuln (6.9.1), patched (7.0.0), other, old (earlier plugin name)."""
+"""Conversios - Google Analytics 4 (GA4) readme mock. MOCK_MODE: vuln (6.9.1), patched (7.0.0), other, old, track (earlier plugin names)."""
 import os
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
@@ -15,6 +15,8 @@ def readme():
         name = "Some Other Plugin"
     if MODE == "old":
         name, version = "Enhanced Ecommerce Google Analytics Plugin for WooCommerce", "4.0.0"
+    if MODE == "track":
+        name, version = "Track Google Analytics 4, Facebook Pixel & Conversions API via Google Tag Manager for WooCommerce", "6.5.0"
     return "=== %s ===\r\nContributors: mock\r\nStable tag: %s\r\n" % (name, version)
 
 
