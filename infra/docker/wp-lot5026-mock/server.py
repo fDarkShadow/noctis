@@ -10,7 +10,7 @@ from mocklib import serve
 VULN = os.environ.get("WP_LOT5026_MODE", "patched") == "vuln"
 PRODUCT = os.environ.get("MOCK_PRODUCT", "")
 # "assets": no readme, version only on the home page; "libs": only bundled libraries on the home page;
-# "noexample": the sample page is blocked
+# "noexample": the sample page is blocked; "escaped": the sample page escapes its input
 SOURCE = os.environ.get("MOCK_SOURCE", "")
 
 PLUGINS = {
