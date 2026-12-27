@@ -6029,6 +6029,7 @@ group "default" {
     "wordpress-cve-2024-lot4167-mock",
     "wordpress-cve-2024-lot5034-mock",
     "wordpress-cve-2024-lot5049-mock",
+    "wordpress-cve-2024-lot5050-mock",
     "wordpress-dash-mock",
     "wordpress-debug-tool-mock",
     "wordpress-debugger-troubleshooter-mock",
@@ -60870,6 +60871,15 @@ target "wordpress-cve-2024-lot5049-mock" {
   context    = "../docker/wordpress-cve-2024-lot5049-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-cve-2024-lot5049-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-cve-2024-lot5050-mock" {
+  name       = "wordpress-cve-2024-lot5050-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-cve-2024-lot5050-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-cve-2024-lot5050-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
