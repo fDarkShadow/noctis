@@ -1,6 +1,6 @@
 {
   "sunshine-photo-cart/CVE-2024-30194.yaml": "3992d5976a9447ffdd724f4115192658f5231c25eb0bb1e7bf84c2f700f9105e",
-  "wordpress-advanced-sermons/CVE-2024-29928.yaml": "58c52ba992d38867caa2502db81a333bf8f8ae49b540d8ce15a36b6d8f8a690d",
+  "wordpress-advanced-sermons/CVE-2024-29928.yaml": "b19e47003238cac6d804d426df21bf976abcff150895c984bff95155ca40357b",
   "wordpress-new-royalslider/CVE-2024-30195.yaml": "ef6ff7ee80efcd649b2009026abbce9b95150ea2f05f2a27e8904ddfb6629881",
   "wordpress-wp-google-maps/CVE-2024-29931.yaml": "f5de5e7e5448235e7149fee63c15c9afb119bbd1f247f98740499f0373a85973",
   "wordpress-wpdm-premium-packages/CVE-2024-29924.yaml": "5655cd9d0d3e0551dacb27635e5e9fb0dd996b924a5ddc6d36415a610167463d",
