@@ -18,7 +18,7 @@ PATCHED_IMAGE = os.environ.get("MOCK_IMAGE", "patched") == "patched"
 
 PRODUCTS = {
     # slug: (name, affected readme version, later version)
-    "goqmieruca": ("GoQMieruca", "1.0.4", "1.0.5"),
+    "goqmieruca": ("GoQMieruca", "1.0.6", "1.0.7"),
     "goqsmile": ("GoQSmile", "1.0.1", "1.0.2"),
     "awesome-studio": ("Awesome Studio", "2.4.4", "2.4.5"),
     "youneeq-panel": ("Youneeq Recommendations", "3.0.7", "3.0.8"),
