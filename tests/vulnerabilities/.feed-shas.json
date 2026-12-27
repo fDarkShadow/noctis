@@ -18915,5 +18915,8 @@
   "wordpress-moving-users/CVE-2024-12637.yaml": "a1fbee66eaab60c15c6122ae18420dcc7e26104d77837df3babd7173bd1795f3",
   "wordpress-rsvp/CVE-2024-12711.yaml": "ca55948c28fdfbf1cce574735d64e4c8a8890ff1d4fe038b3a235993e61aafe0",
   "wordpress-school-management/CVE-2024-12610.yaml": "9cdb7e9be0239fb76ca5ee6c39d47921b1239adee92d0b82932ebcbb5615220c",
-  "wordpress-tickera/CVE-2024-12578.yaml": "99cd4ff413c73c916d89a715927df98663f563883ce0ead0e2f4f02d88476914"
+  "wordpress-tickera/CVE-2024-12578.yaml": "99cd4ff413c73c916d89a715927df98663f563883ce0ead0e2f4f02d88476914",
+  "wordpress-eleforms/CVE-2024-2043.yaml": "6655796d9377c80986e91fde2a20cf86c75c78d6f121a9f5e5dd5e8815541cbf",
+  "cisco-ip-phone/CVE-2024-20445.yaml": "061c47910fc4c29075f90563a386c805a158b3204c4a446d81a90024d305a1c2",
+  "codeastro-house-rental/CVE-2024-2076.yaml": "c1c4543d47392bdddef62dedf4a61a501307630287beeae1445f2867a5e9f633"
 }
