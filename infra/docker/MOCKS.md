@@ -1949,6 +1949,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## bblog-mock
 - bblog/CVE-2004-1570
 
+## bbpnotify-counterpoint-mock
+- wordpress-arforms-form-builder/CVE-2024-37920
+- wordpress-bbpress-notify-nospam/CVE-2024-37485
+- wordpress-counterpoint-theme/CVE-2024-37559
+- wordpress-makecommerce/CVE-2024-37509
+- wordpress-wp-directory-kit/CVE-2024-37487
+
 ## bc-security-empire-mock
 - bc-security-empire/CVE-2024-6127
 
@@ -12174,6 +12181,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-acf-to-rest-api/CVE-2020-13700
 - wordpress-acpt/CVE-2026-25470
 - wordpress-acpt/CVE-2026-32566
+- wordpress-active-products-tables/CVE-2024-35730
 - wordpress-ad-inserter/CVE-2019-15323
 - wordpress-ad-inserter/CVE-2019-15324
 - wordpress-ad-inserter/CVE-2022-0288
@@ -12238,6 +12246,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-astra-sites/CVE-2023-41804
 - wordpress-atarim-visual-collaboration/CVE-2024-2793
 - wordpress-auto-affiliate-links/CVE-2026-7330
+- wordpress-auto-coupons/CVE-2024-35733
 - wordpress-automatorwp/CVE-2024-12626
 - wordpress-automatorwp/CVE-2026-126173
 - wordpress-autoparts-theme/CVE-2026-22331
@@ -13348,6 +13357,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-woocommerce-products-filter/CVE-2021-25085
 - wordpress-woocommerce-products-filter/CVE-2022-4489
 - wordpress-woocommerce-products-filter/CVE-2023-40010
+- wordpress-woocommerce-products-filter/CVE-2024-11400
 - wordpress-woocommerce-recover-abandoned-cart/CVE-2025-0956
 - wordpress-woocommerce-recover-abandoned-cart/CVE-2025-64222
 - wordpress-woocommerce/CVE-2015-2329
@@ -13520,6 +13530,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-super-cache/CVE-2021-24312
 - wordpress-wp-super-cache/CVE-2021-24329
 - wordpress-wp-time-capsule/CVE-2024-8856
+- wordpress-wp-time-slots-booking-form/CVE-2024-35734
 - wordpress-wp-travel-engine/CVE-2026-49770
 - wordpress-wp-ultimate-recipe/CVE-2019-15836
 - wordpress-wp-user-avatar/CVE-2021-24450
@@ -23656,6 +23667,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## shopzilla-search-xss-mock
 - shopzilla/shopzilla-search-xss
+
+## shortcodeid-mdtf-mock
+- wordpress-mdtf/CVE-2024-34434
 
 ## shttp-detect-mock
 - general/shttp-detect
