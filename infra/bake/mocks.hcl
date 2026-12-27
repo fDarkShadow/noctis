@@ -1008,6 +1008,7 @@ group "default" {
     "cruxcms-2717-mock",
     "cruxcms-template-lfi-mock",
     "cruxpa-mock",
+    "cryptocurrency-widgets-43304-mock",
     "cryptographp-lfi-mock",
     "cryptolog-mock",
     "cs-whois-lookup-mock",
@@ -15959,6 +15960,15 @@ target "cruxpa-mock" {
   context    = "../docker/cruxpa-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cruxpa-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cryptocurrency-widgets-43304-mock" {
+  name       = "cryptocurrency-widgets-43304-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cryptocurrency-widgets-43304-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cryptocurrency-widgets-43304-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

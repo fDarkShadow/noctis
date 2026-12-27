@@ -3731,6 +3731,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cruxpa-mock
 - cruxpa/CVE-2010-2718
 
+## cryptocurrency-widgets-43304-mock
+- wordpress-cryptocurrency-price-ticker/CVE-2024-43304
+
 ## cryptographp-lfi-mock
 - cryptographp/cryptographp-lfi
 
@@ -12789,6 +12792,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-mw-wp-form/CVE-2026-5436
 - wordpress-mxchat/CVE-2026-110662
 - wordpress-my-calendar/CVE-2019-15713
+- wordpress-mybooktable/CVE-2024-43255
 - wordpress-news-magazine-x-theme/CVE-2025-24766
 - wordpress-newsletter-subscription-form/CVE-2026-41555
 - wordpress-newsletter/CVE-2020-35933
@@ -12796,6 +12800,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-newsletter/CVE-2022-1889
 - wordpress-newsletter/CVE-2023-4772
 - wordpress-newsletters-lite/CVE-2024-32953
+- wordpress-newsletters-lite/CVE-2024-43279
 - wordpress-newstatpress/CVE-2015-9311
 - wordpress-newstatpress/CVE-2015-9312
 - wordpress-newstatpress/CVE-2015-9313
@@ -12869,6 +12874,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-option-tree/CVE-2019-15320
 - wordpress-option-tree/CVE-2019-15321
 - wordpress-optional-email/CVE-2025-15018
+- wordpress-orbisius-child-theme-creator/CVE-2024-43276
 - wordpress-order-delivery-date-for-woocommerce/CVE-2026-42386
 - wordpress-orpheus-theme/CVE-2025-69171
 - wordpress-otp-login/CVE-2026-8760
@@ -13289,6 +13295,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-welaunch-gdpr/CVE-2024-10388
 - wordpress-white-label-cms/CVE-2022-0422
 - wordpress-white-label-cms/CVE-2022-4302
+- wordpress-white-label-cms/CVE-2024-43303
 - wordpress-wholesale-for-woocommerce/CVE-2024-31297
 - wordpress-widget-google-reviews/CVE-2022-45369
 - wordpress-widget-logic/CVE-2019-12826
