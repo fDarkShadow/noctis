@@ -51,6 +51,7 @@ group "default" {
     "acti-camera-mock",
     "acti-devices-detect-mock",
     "activdesk-mock",
+    "active-products-tables-export-mock",
     "activehelper-livehelp-4513-mock",
     "activemq-0684-mock",
     "activemq-1587-mock",
@@ -458,6 +459,7 @@ group "default" {
     "ba-systems-mock",
     "babygekko-mock",
     "backup-migration-mock",
+    "backup-migration-progress-log-mock",
     "backupbuddy-mock",
     "backuppc-index-xss-mock",
     "backupsheep-mock",
@@ -7691,6 +7693,15 @@ target "activdesk-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "active-products-tables-export-mock" {
+  name       = "active-products-tables-export-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/active-products-tables-export-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/active-products-tables-export-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "activehelper-livehelp-4513-mock" {
   name       = "activehelper-livehelp-4513-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -11331,6 +11342,15 @@ target "backup-migration-mock" {
   context    = "../docker/backup-migration-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/backup-migration-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "backup-migration-progress-log-mock" {
+  name       = "backup-migration-progress-log-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/backup-migration-progress-log-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/backup-migration-progress-log-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

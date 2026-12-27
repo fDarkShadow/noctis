@@ -159,6 +159,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## activdesk-mock
 - activdesk/activdesk-search-xss
 
+## active-products-tables-export-mock
+- wordpress-active-products-tables/CVE-2024-32691
+
 ## activehelper-livehelp-4513-mock
 - wordpress/CVE-2014-4513
 
@@ -1548,6 +1551,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## backup-migration-mock
 - wordpress-backup-backup/CVE-2023-54346
+
+## backup-migration-progress-log-mock
+- wordpress-backup-backup/CVE-2024-32686
 
 ## backupbuddy-mock
 - backupbuddy/CVE-2013-2741
@@ -14273,6 +14279,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-time-slots-booking-form/CVE-2024-35734
 - wordpress-wp-travel-engine/CVE-2026-49770
 - wordpress-wp-ultimate-recipe/CVE-2019-15836
+- wordpress-wp-ultimate-review/CVE-2024-32683
+- wordpress-wp-ultimate-review/CVE-2024-32684
 - wordpress-wp-user-avatar/CVE-2021-24450
 - wordpress-wp-user-avatar/CVE-2021-24522
 - wordpress-wp-user-avatar/CVE-2021-24954
@@ -14367,6 +14375,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-yith-woocommerce-product-add-ons/CVE-2024-27994
 - wordpress-yop-poll/CVE-2019-9914
 - wordpress-youtube-embed-plus/CVE-2017-1000224
+- wordpress-youtube-showcase/CVE-2024-3268
 - wordpress-youzify/CVE-2024-2864
 - wordpress-zilom-theme/CVE-2024-43334
 - wordpress-zoho-crm-lead-magnet/CVE-2024-38696
