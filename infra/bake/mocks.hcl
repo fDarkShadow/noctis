@@ -4168,6 +4168,7 @@ group "default" {
     "phpgraphy-theme-xss-mock",
     "phpgroupware-2574-mock",
     "phpgroupware-mock",
+    "phpgurukul-lot5268-mock",
     "phpgurukul-news-portal-mock",
     "phpinfo-output-detect-mock",
     "phpip-management-detect-mock",
@@ -44395,6 +44396,15 @@ target "phpgroupware-mock" {
   context    = "../docker/phpgroupware-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phpgroupware-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phpgurukul-lot5268-mock" {
+  name       = "phpgurukul-lot5268-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpgurukul-lot5268-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpgurukul-lot5268-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
