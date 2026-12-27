@@ -440,6 +440,7 @@ group "default" {
     "axis2-web-services-detect-mock",
     "axis2-xsd-traversal-mock",
     "axxon-one-mock",
+    "ays-newsletter-api-wp-mock",
     "azon-dominator-mock",
     "aztek-forum-2725-mock",
     "b2epms-sqli-mock",
@@ -1725,6 +1726,7 @@ group "default" {
     "firstclass-http-detect-mock",
     "fishcart-mock",
     "fitnesse-mock",
+    "fitnesse-xss-mock",
     "five-lfi-themes-2025-mock",
     "fiyo-cms-4032-mock",
     "fk-9186-mock",
@@ -1744,9 +1746,11 @@ group "default" {
     "flir-camera-mock",
     "flir-stream-mock",
     "floci-mock",
+    "flowise-36422-mock",
     "flowise-8181-mock",
     "flowise-8943-mock",
     "flowise-lot638-mock",
+    "flowise-xss-mock",
     "flowmon-mock",
     "fluent-async-ssrf-mock",
     "fluentform-settings-mock",
@@ -2997,6 +3001,7 @@ group "default" {
     "lot5172-mock",
     "lot5176-wp-mock",
     "lot5190-web-mock",
+    "lot5194-mock",
     "lot558-2026-mock",
     "lot565-2026-mock",
     "lot570-mock",
@@ -4063,6 +4068,7 @@ group "default" {
     "phoenix-storybook-mock",
     "phoniebox-3798-mock",
     "phoniebox-mock",
+    "phormer-mock",
     "phorum-4561-mock",
     "photopost-mock",
     "photosmash-action-xss-mock",
@@ -5336,6 +5342,7 @@ group "default" {
     "tinycontrol-lk3-mock",
     "tinycontrol-lk3-webui-mock",
     "tinyice-mock",
+    "tinymce-mock",
     "tinyproxy-mock",
     "tinyweb-mock",
     "tinywebgallery-admin-mock",
@@ -6283,6 +6290,7 @@ group "default" {
     "wordpress-pods-115511-mock",
     "wordpress-pods-ajax-mock",
     "wordpress-popup-by-supsystic-73381-mock",
+    "wordpress-popup4phone-mock",
     "wordpress-premium-2026-mock",
     "wordpress-printcart-19803-mock",
     "wordpress-printcart-9725-mock",
@@ -10982,6 +10990,15 @@ target "axxon-one-mock" {
   context    = "../docker/axxon-one-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/axxon-one-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ays-newsletter-api-wp-mock" {
+  name       = "ays-newsletter-api-wp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ays-newsletter-api-wp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ays-newsletter-api-wp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -22484,6 +22501,15 @@ target "fitnesse-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "fitnesse-xss-mock" {
+  name       = "fitnesse-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/fitnesse-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/fitnesse-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "five-lfi-themes-2025-mock" {
   name       = "five-lfi-themes-2025-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -22655,6 +22681,15 @@ target "floci-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "flowise-36422-mock" {
+  name       = "flowise-36422-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/flowise-36422-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/flowise-36422-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "flowise-8181-mock" {
   name       = "flowise-8181-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -22679,6 +22714,15 @@ target "flowise-lot638-mock" {
   context    = "../docker/flowise-lot638-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/flowise-lot638-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "flowise-xss-mock" {
+  name       = "flowise-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/flowise-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/flowise-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -33861,6 +33905,15 @@ target "lot5190-web-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "lot5194-mock" {
+  name       = "lot5194-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lot5194-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lot5194-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "lot558-2026-mock" {
   name       = "lot558-2026-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -43395,6 +43448,15 @@ target "phoniebox-mock" {
   context    = "../docker/phoniebox-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phoniebox-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phormer-mock" {
+  name       = "phormer-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phormer-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phormer-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -54764,6 +54826,15 @@ target "tinyice-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "tinymce-mock" {
+  name       = "tinymce-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tinymce-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tinymce-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "tinyproxy-mock" {
   name       = "tinyproxy-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -63268,6 +63339,15 @@ target "wordpress-popup-by-supsystic-73381-mock" {
   context    = "../docker/wordpress-popup-by-supsystic-73381-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-popup-by-supsystic-73381-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-popup4phone-mock" {
+  name       = "wordpress-popup4phone-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-popup4phone-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-popup4phone-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
