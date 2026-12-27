@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # wandb/openui share endpoints (CVE-2024-10649), replies taken from the real server with an S3 test double.
 # OPENUI_MODE: vuln passes an anonymous read to the storage, patched asks for a login.
-# OPENUI_VARIANT: nostorage = no S3 credentials (500); other = another API that also answers NoSuchKey.
+# OPENUI_VARIANT: nostorage = no S3 credentials (500); denied = credentials without list right (403); other = another API that also answers NoSuchKey.
 import json
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -34,6 +34,8 @@ class Handler(BaseHTTPRequestHandler):
             return self.reply(401, {"error": {"code": "api_error", "message": "Login required to use OpenUI"}})
         if VARIANT == "nostorage":
             return self.reply(500, {"error": {"code": "internal_error", "message": "Internal Server Error: Unable to locate credentials"}})
+        if VARIANT == "denied":
+            return self.reply(403, {"error": {"code": "AccessDenied", "message": "Access Denied"}})
         self.reply(404, {"error": {"code": "NoSuchKey", "message": "The specified key does not exist."}})
 
 
