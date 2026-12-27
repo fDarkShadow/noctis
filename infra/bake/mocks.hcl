@@ -6198,6 +6198,7 @@ group "default" {
     "wordpress-lot5090-mock",
     "wordpress-lot5110-mock",
     "wordpress-lot5111-mock",
+    "wordpress-lot5119-mock",
     "wordpress-lot5124-mock",
     "wordpress-lot57-mock",
     "wordpress-lot609-mock",
@@ -6396,6 +6397,7 @@ group "default" {
     "wordpress-ws-form-13509-mock",
     "wordpress-wux-blog-editor-mock",
     "wordpress-xili-language-lang-xss-mock",
+    "wordpress-xss-lot5130-mock",
     "wordpress-yith-ajax-search-mock",
     "wordpress-yotuwp-mock",
     "wordpress-zella-theme-mock",
@@ -62465,6 +62467,15 @@ target "wordpress-lot5111-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-lot5119-mock" {
+  name       = "wordpress-lot5119-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-lot5119-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-lot5119-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-lot5124-mock" {
   name       = "wordpress-lot5124-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -64244,6 +64255,15 @@ target "wordpress-xili-language-lang-xss-mock" {
   context    = "../docker/wordpress-xili-language-lang-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-xili-language-lang-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-xss-lot5130-mock" {
+  name       = "wordpress-xss-lot5130-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-xss-lot5130-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-xss-lot5130-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
