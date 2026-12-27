@@ -242,6 +242,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## adh-web-server-variable-cgi-mock
 - adh-web-server/adh-web-server-variable-cgi-config-disclosure
 
+## adif-log-search-mock
+- wordpress-adif-log-search-widget/CVE-2024-49238
+
 ## admentor-mock
 - admentor/CVE-2002-0308
 
@@ -8928,6 +8931,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-abelle-theme/CVE-2025-69142
 - wordpress-ach-invoice-app/CVE-2025-22364
 - wordpress-action-network/CVE-2024-25921
+- wordpress-add-categories-post-footer/CVE-2024-49239
 - wordpress-addify-registration-fields/CVE-2025-60207
 - wordpress-addison-theme/CVE-2025-60216
 - wordpress-ads-pro/CVE-2024-13322
@@ -8953,6 +8957,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-automation-web-platform/CVE-2026-77264
 - wordpress-backupease/CVE-2026-97241
 - wordpress-belingogeo/CVE-2025-47603
+- wordpress-better-author-bio/CVE-2024-49229
 - wordpress-blockons/CVE-2025-14360
 - wordpress-blockons/blockons-protected-post-disclosure
 - wordpress-booking-activities/CVE-2026-97248
@@ -9050,6 +9055,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-farmagrico-theme/CVE-2025-52745
 - wordpress-favorites/CVE-2025-60202
 - wordpress-fcunited-theme/CVE-2026-66565
+- wordpress-featured-posts-custom-groups/CVE-2024-48032
 - wordpress-finag-theme/CVE-2025-60237
 - wordpress-flex-store-users/CVE-2025-13619
 - wordpress-food-drop-theme/CVE-2025-69125
@@ -9196,6 +9202,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-rehub/CVE-2025-7366
 - wordpress-relais-2fa/CVE-2024-10245
 - wordpress-restaurant-reservations/CVE-2025-68044
+- wordpress-restaurantconnect-reswidget/CVE-2024-48023
 - wordpress-restrict-user-access/CVE-2024-29138
 - wordpress-revy/CVE-2024-54214
 - wordpress-revy/CVE-2024-54215
