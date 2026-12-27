@@ -2397,6 +2397,7 @@ group "default" {
     "ipmux-2l-telnet-mock",
     "ipp-detect-mock",
     "iptanus-11613-mock",
+    "iptime-a2004-mock",
     "iq-invision-oidtable-mock",
     "irc-server-detect-mock",
     "irc-starttls-detect-mock",
@@ -28485,6 +28486,15 @@ target "iptanus-11613-mock" {
   context    = "../docker/iptanus-11613-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/iptanus-11613-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "iptime-a2004-mock" {
+  name       = "iptime-a2004-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/iptime-a2004-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/iptime-a2004-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

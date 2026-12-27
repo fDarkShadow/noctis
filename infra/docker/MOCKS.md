@@ -12377,6 +12377,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-ai-engine/CVE-2024-0378
 - wordpress-ai-engine/CVE-2026-15988
 - wordpress-ai-feeds/CVE-2025-13597
+- wordpress-aio-contact/CVE-2024-54218
 - wordpress-aio-contact/CVE-2024-54219
 - wordpress-air-supply-theme/CVE-2025-69110
 - wordpress-ait-csv-import-export/CVE-2020-36849
@@ -14956,6 +14957,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-file-upload/CVE-2026-17044
 - wordpress-wp-file-upload/CVE-2024-11613
 - wordpress-wp-file-upload/CVE-2026-134173
+
+## iptime-a2004-mock
+- iptime-a2004/CVE-2024-54763
+- iptime-a2004/CVE-2024-54764
 
 ## iq-invision-oidtable-mock
 - iq-invision/oidtable-command-injection
@@ -19711,6 +19716,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## nagios-xi-version-mock
 - nagios-xi/CVE-2024-13994
+- nagios-xi/CVE-2024-54961
 
 ## nakid-cms-mock
 - nakid-cms/CVE-2010-2358
@@ -27738,6 +27744,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-user-password-reset/CVE-2024-51714
 
 ## wordpress-2024-lot5116-mock
+- wordpress-aio-contact/CVE-2024-54218
 - wordpress-aio-contact/CVE-2024-54219
 - wordpress-awesome-shortcodes/CVE-2024-54209
 - wordpress-block-controller/CVE-2024-54208
