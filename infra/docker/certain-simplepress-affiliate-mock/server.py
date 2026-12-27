@@ -2,7 +2,7 @@
 # Mock of the WordPress plugins of CVE-2024-10152 (Simple Certain Time to Show Content), -10483 (Simple:Press),
 # -12321 (WC Affiliate), -12400 (TourMaster) and -12633 (JoomSport). MOCK_PRODUCT picks one.
 # MOCK_MODE: vuln, patched, other (another product's readme), and for Simple:Press: noreadme (members list only),
-# nomembers (readme only), escaped (affected readme, quote escaped, run on the patched image), echo (a page printing
+# nomembers (readme only), escaped (affected readme, quote escaped), echo (a page printing
 # the query raw, plugin absent).
 import html
 import os
