@@ -28150,6 +28150,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-js-impress/CVE-2024-51704
 - wordpress-wp-mmenu-lite/CVE-2024-51705
 
+## wordpress-cve-2024-revi-jtexpress-mock
+- wordpress-jt-express/CVE-2024-54305
+- wordpress-persian-woocommerce-sms/CVE-2024-54312
+- wordpress-revi-io/CVE-2024-54299
+- wordpress-simple-payment/CVE-2024-54303
+- wordpress-v-form/CVE-2024-54302
+
 ## wordpress-dash-mock
 - wordpress-dash/CVE-2025-31049
 
