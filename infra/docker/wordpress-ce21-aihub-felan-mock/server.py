@@ -18,7 +18,7 @@ def pages():
     out = {}
     if PRODUCT == "ce21":
         name = "Another Suite" if VARIANT == "other" else "CE21 Suite"
-        ver = "2.3.1" if VULN else "2.3.8"
+        ver = ("2.2.0" if VARIANT == "old" else "2.3.1") if VULN else "2.3.8"
         out["/wp-content/plugins/ce21-suite/README.txt"] = "=== %s ===\nStable tag:        %s\n" % (name, ver)
         if VARIANT == "log":
             # CVE-2025-11008: the sign-on log written by 2.3.1, left in the site root (made-up token)
