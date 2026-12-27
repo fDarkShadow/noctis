@@ -22672,6 +22672,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## phpgurukul-news-portal-mock
 - phpgurukul-news-portal/CVE-2026-128664
 
+## phpinfo-cookie-lot5384-mock
+- wordpress-gdpr-cookie-consent/CVE-2024-3599
+- wordpress-phpinfo-wp/CVE-2024-35776
+- wordpress-send-pdf-for-contact-form-7/CVE-2024-3585
+- wordpress-wp-child-theme-generator/CVE-2024-3610
+
 ## phpinfo-output-detect-mock
 - php/phpinfo-output-detect
 

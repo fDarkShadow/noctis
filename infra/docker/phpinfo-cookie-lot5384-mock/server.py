@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """WordPress plugin mock for lot 5384: phpinfo() WP, WP Cookie Consent, Send PDF for CF7, WP Child Theme Generator.
 
-LOT_PRODUCT picks the plugin, MOCK_MODE=vuln|patched its release, LOT_VARIANT=subdir|noproof|catchall|other.
+LOT_PRODUCT picks the plugin, MOCK_MODE=vuln|patched its release, LOT_VARIANT=subdir|noproof|catchall|noreadme|other.
 """
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -50,7 +50,7 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(404, "Not found")
         path = url.path[len(PREFIX):]
         base = f"/wp-content/plugins/{SLUG}/"
-        if path == base + README:
+        if path == base + README and VARIANT != "noreadme":
             tag = OLD if VULN else NEW
             return self._send(200, f"=== {TITLE} ===\nContributors: mock\nStable tag: {tag}\n")
         query = parse_qs(url.query)
