@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # WordPress mock for the lot 5100 plugin XSS tests.
-# MOCK_PRODUCT: plugin slug. MOCK_MODE: "" | other | echo | subdir | inactive.
+# MOCK_PRODUCT: plugin slug. MOCK_MODE: "" | other | echo | subdir | inactive | blocked (plugin PHP files not reachable).
 import html
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -63,7 +63,7 @@ class Handler(BaseHTTPRequestHandler):
             version = old if VULN else new
             readme = "=== %s ===\nStable tag: %s\n\n%s\n" % (title, version, text)
             return self._send(200, readme, "text/plain; charset=UTF-8")
-        if (PRODUCT == "wc-ja-ja-pagamentos-multicaixa-express" and MODE != "inactive"
+        if (PRODUCT == "wc-ja-ja-pagamentos-multicaixa-express" and MODE != "blocked"
                 and path == base + "mcxe-checkout.php"):
             token = parse_qs(url.query).get("token", [""])[0]
             if not VULN:
