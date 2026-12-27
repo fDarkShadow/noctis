@@ -476,6 +476,7 @@ group "default" {
     "bazarr-backup-mock",
     "bazarr-swagger-mock",
     "bblog-mock",
+    "bbpnotify-counterpoint-mock",
     "bc-security-empire-mock",
     "beanshell-http-mock",
     "beanshell-server-mock",
@@ -2677,6 +2678,7 @@ group "default" {
     "kaltura-mock",
     "kaltura-mwembed-mock",
     "kan-mock",
+    "kanban-openid-xss-mock",
     "kanboard-default-credentials-mock",
     "karapace-mock",
     "karmada-dashboard-mock",
@@ -4777,6 +4779,7 @@ group "default" {
     "shopplus-mock",
     "shopzilla-search-xss-mock",
     "shortcode-anon-2457-mock",
+    "shortcodeid-mdtf-mock",
     "shttp-detect-mock",
     "sick-lector-mock",
     "sicunet-lfi-mock",
@@ -6566,6 +6569,7 @@ group "default" {
     "wp-lot5041-mock",
     "wp-lot5043-mock",
     "wp-lot5052-mock",
+    "wp-lot5059-mock",
     "wp-lot532-mock",
     "wp-lot536-2026-mock",
     "wp-lot557-2026-mock",
@@ -11203,6 +11207,15 @@ target "bblog-mock" {
   context    = "../docker/bblog-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/bblog-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "bbpnotify-counterpoint-mock" {
+  name       = "bbpnotify-counterpoint-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/bbpnotify-counterpoint-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/bbpnotify-counterpoint-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -30901,6 +30914,15 @@ target "kan-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "kanban-openid-xss-mock" {
+  name       = "kanban-openid-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/kanban-openid-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/kanban-openid-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "kanboard-default-credentials-mock" {
   name       = "kanboard-default-credentials-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -49668,6 +49690,15 @@ target "shortcode-anon-2457-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "shortcodeid-mdtf-mock" {
+  name       = "shortcodeid-mdtf-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/shortcodeid-mdtf-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/shortcodeid-mdtf-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "shttp-detect-mock" {
   name       = "shttp-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -65715,6 +65746,15 @@ target "wp-lot5052-mock" {
   context    = "../docker/wp-lot5052-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-lot5052-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-lot5059-mock" {
+  name       = "wp-lot5059-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-lot5059-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-lot5059-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
