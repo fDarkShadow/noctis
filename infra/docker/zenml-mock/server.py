@@ -7,7 +7,8 @@ from mocklib import serve
 
 MODE = os.environ.get("ZENML_MODE", "patched")
 # vuln: ZenML 0.57.1, patched: 0.58.0 (shapes of the real zenml-server images); other: a different API at the same path.
-VERSION = {"vuln": "0.57.1", "patched": "0.58.0", "other": "0.57.1"}[MODE]
+VERSION = {"vuln": "0.57.1", "patched": "0.58.0", "other": "0.57.1", "old": "0.56.4", "legacy": "0.57.1"}[MODE]
+LEGACY = "true" if MODE == "legacy" else "false"
 
 class Handler(BaseHTTPRequestHandler):
     def log_message(self, *args): pass
@@ -26,7 +27,7 @@ class Handler(BaseHTTPRequestHandler):
                 self._send(200, '{"name":"inventory","version":"0.57.1"}', "application/json")
             else:
                 self._send(200, '{"id":"c7236df5-2f66-43da-9ec2-7304f61d6414","version":"%s","active":false,"debug":false,'
-                                '"deployment_type":"other","database_type":"sqlite","auth_scheme":"OAUTH2_PASSWORD_BEARER"}' % VERSION,
+                                '"deployment_type":"other","database_type":"sqlite","auth_scheme":"OAUTH2_PASSWORD_BEARER","use_legacy_dashboard":%s}' % (VERSION, LEGACY),
                            "application/json")
         else:
             self._send(404, "Not found")
