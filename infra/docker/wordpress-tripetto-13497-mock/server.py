@@ -8,7 +8,7 @@ MODE = os.environ.get("MOCK_MODE", "patched")
 DIR = os.environ.get("MOCK_DIR", "")
 VERSION = "8.0.10" if MODE == "patched" else "8.0.9"
 ROUTES = {
-    DIR + "/wp-content/plugins/tripetto/readme.txt": ("=== Tripetto - Form builder ===\nContributors: mock\nStable tag: " + VERSION + "\n",),
+    DIR + "/wp-content/plugins/tripetto/readme.txt": ("=== WordPress form builder plugin for contact forms, surveys and quizzes - Tripetto ===\nContributors: mock\nStable tag: " + VERSION + "\n",),
 }
 
 

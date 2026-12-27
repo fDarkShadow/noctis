@@ -15,6 +15,9 @@ if PRO == "lite":
 else:
     body = LIBS if PRO == "libs" else LIBS + TAG % (DIR, VERSION)
     ROUTES = {DIR + "/": ("<html><head>" + body + "</head></html>", "text/html")}
+    if PRO == "stale":
+        ROUTES[DIR + "/"] = ("<html><head>" + TAG % (DIR, "1.10.14") + "</head></html>", "text/html")
+        ROUTES[DIR + "/wp-content/plugins/ws-form/readme.txt"] = ("=== WS Form LITE ===\nStable tag: 1.9.0\n",)
 
 
 class Handler(BaseHTTPRequestHandler):
