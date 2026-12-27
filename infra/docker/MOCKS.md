@@ -16445,6 +16445,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - vtiger-crm/CVE-2024-44779
 - wordpress-coreactivity/CVE-2024-0852
 
+## lot5030-wp-xss-mock
+- wordpress-advanced-sermons/CVE-2024-27952
+- wordpress-payu-india/CVE-2024-27193
+- wordpress-postmash/CVE-2024-27196
+- wordpress-visualizer/CVE-2024-27958
+- wordpress-woosquare/CVE-2024-27959
+
 ## lot514-mock
 - archon/CVE-2026-111322
 - openhealth/CVE-2026-111312
