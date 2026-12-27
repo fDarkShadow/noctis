@@ -13064,6 +13064,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-data-tables-generator-by-supsystic/CVE-2020-12075
 - wordpress-data-tables-generator-by-supsystic/CVE-2020-12076
 - wordpress-debug-log-manager/CVE-2024-32582
+- wordpress-defender-security/CVE-2024-37444
 - wordpress-delete-comments-by-status/CVE-2025-25130
 - wordpress-delucks-seo/CVE-2024-30538
 - wordpress-demo-awesome/CVE-2024-37206
@@ -13158,6 +13159,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-essential-addons-for-elementor-lite/CVE-2022-0683
 - wordpress-essential-addons-for-elementor-lite/CVE-2023-32243
 - wordpress-essential-addons-for-elementor-lite/CVE-2024-2974
+- wordpress-essential-addons-for-elementor-lite/CVE-2024-3733
 - wordpress-essential-blocks/CVE-2023-2083
 - wordpress-essential-blocks/CVE-2023-2084
 - wordpress-essential-blocks/CVE-2023-2085
@@ -30310,6 +30312,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-shared-files/CVE-2024-34438
 - wordpress-wedocs/CVE-2024-34442
 - wordpress-wp-job-manager/CVE-2024-34549
+
+## wordpress-lot5388-mock
+- wordpress-featured-image-from-url/CVE-2024-37276
+- wordpress-patreon-connect/CVE-2024-37430
+- wordpress-progress-planner/CVE-2024-37411
 
 ## wordpress-lot57-mock
 - wordpress-contact-form-extender-for-divi-builder/CVE-2026-40769
