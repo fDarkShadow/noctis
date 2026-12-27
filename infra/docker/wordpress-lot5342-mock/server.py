@@ -4,6 +4,7 @@
 LOT_PRODUCT: sparkling | honeypot | bitform | nexforms | gift.
 LOT_MODE: vuln | patched | other (the same paths serve another product).
 LOT_PREFIX: folder WordPress is installed in.
+LOT_VERSION: release announced by the readme.
 LOT_LISTING: "1" makes the server list the upload folders.
 LOT_THEME_INACTIVE: "1" installs the theme without the home page loading it.
 LOT_AJAX (gift): absent (action not registered) | mute (empty reply) | catchall (every action answers alike).
@@ -18,7 +19,7 @@ PRODUCTS = {
     "honeypot": ("honeypot-for-wp-comment", "Honeypot for WP Comment", "2.2.3", "2.2.4"),
     "bitform": ("bit-form", "Contact Form by Bit Form: Multi Step Form builder", "2.17.5", "2.17.6"),
     "nexforms": ("nex-forms-express-wp-form-builder", "NEX-Forms - Ultimate Form Builder", "8.8.1", "8.8.2"),
-    "gift": ("gift-voucher", "Gift Cards (Gift Vouchers and Packages) (WooCommerce Supported)", "4.4.9", "4.5.0"),
+    "gift": ("gift-voucher", "Gift Cards (Gift Vouchers and Packages) (WooCommerce Supported)", "4.4.7", "4.5.0"),
 }
 PRODUCT = os.environ.get("LOT_PRODUCT", "")
 MODE = os.environ.get("LOT_MODE") or os.environ.get("LOT_DEFAULT", "patched")
@@ -52,13 +53,13 @@ class Handler(BaseHTTPRequestHandler):
         if PRODUCT == "sparkling":
             return self._theme(path)
         slug, title, last, fixed = PRODUCTS.get(PRODUCT, ("", "", "", ""))
-        if LISTING and path in ("/wp-content/uploads/", "/wp-content/uploads/bitforms/uploads/1/"):
+        if LISTING and path in ("/wp-content/uploads/", "/wp-content/uploads/bitforms/uploads/2/"):
             return self._index(PREFIX + path)
         if path != "/wp-content/plugins/" + slug + "/readme.txt":
             return self._send(404, "Not found")
         if MODE == "other":
             title = "Some Other Plugin"
-        version = fixed if MODE == "patched" else last
+        version = os.environ.get("LOT_VERSION") or (fixed if MODE == "patched" else last)
         self._send(200, "\ufeff=== " + title + " ===\nStable tag: " + version + "\n\n== Description ==\n")
 
     def _theme(self, path):
