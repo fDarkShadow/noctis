@@ -4491,6 +4491,7 @@ group "default" {
     "rhinos-mock",
     "riak-http-mock",
     "riak-pb-detect-mock",
+    "ricaricaweb-iploc-discgolf-mock",
     "ricoh-iwb-detect-mock",
     "ricoh-printer-detect-mock",
     "riello-netman-204-detect-mock",
@@ -5453,6 +5454,7 @@ group "default" {
     "vault-ldap-nullbind-mock",
     "vbexperience-sortorder-xss-mock",
     "vbseo-mock",
+    "vbsso-forumwp-mock",
     "vbulletin-16759-mock",
     "vbulletin-1824-mock",
     "vbulletin-6129-mock",
@@ -5801,6 +5803,7 @@ group "default" {
     "wordpress-1233-mock",
     "wordpress-1409-mock",
     "wordpress-2024-lot4119-mock",
+    "wordpress-2024-lot4125-mock",
     "wordpress-2025-lot2113-mock",
     "wordpress-2025-lot2136-mock",
     "wordpress-2025-lot2138-mock",
@@ -46989,6 +46992,15 @@ target "riak-pb-detect-mock" {
   tags       = ["noctis/riak-pb-detect-mock:${variant}"]
 }
 
+target "ricaricaweb-iploc-discgolf-mock" {
+  name       = "ricaricaweb-iploc-discgolf-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ricaricaweb-iploc-discgolf-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ricaricaweb-iploc-discgolf-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "ricoh-iwb-detect-mock" {
   name       = "ricoh-iwb-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -55590,6 +55602,15 @@ target "vbseo-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "vbsso-forumwp-mock" {
+  name       = "vbsso-forumwp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vbsso-forumwp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vbsso-forumwp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "vbulletin-16759-mock" {
   name       = "vbulletin-16759-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -58706,6 +58727,15 @@ target "wordpress-2024-lot4119-mock" {
   context    = "../docker/wordpress-2024-lot4119-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-2024-lot4119-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-2024-lot4125-mock" {
+  name       = "wordpress-2024-lot4125-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-2024-lot4125-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-2024-lot4125-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
