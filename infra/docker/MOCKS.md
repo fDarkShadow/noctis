@@ -12674,6 +12674,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-barcode-scanner/CVE-2026-62118
 - wordpress-bbpress/CVE-2020-13487
 - wordpress-bbpress/CVE-2020-13693
+- wordpress-beaver-builder/CVE-2024-1038
 - wordpress-beaver-builder/CVE-2024-43926
 - wordpress-beaver-powerpack/CVE-2024-43330
 - wordpress-better-find-and-replace/CVE-2024-39636
@@ -14714,6 +14715,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - iball/iball-baton-password-cgi-auth-bypass
 
 ## ibarn-mock
+- ibarn/CVE-2024-26471
 - ibarn/CVE-2024-37625
 - ibarn/CVE-2024-38469
 - ibarn/CVE-2024-38470
