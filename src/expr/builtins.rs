@@ -10,14 +10,40 @@
 //! case-insensitivity. Where a function has an optional `icase` argument, both
 //! arities are registered.
 
-use regex::RegexBuilder;
+use std::cell::RefCell;
+use std::collections::HashMap;
+use std::rc::Rc;
+
+use regex::{Regex, RegexBuilder};
 use rhai::{Array, Dynamic, Engine, Map};
 
-fn compile(pattern: &str, icase: bool) -> Option<regex::Regex> {
-    RegexBuilder::new(pattern)
-        .case_insensitive(icase)
-        .build()
-        .ok()
+/// Compiled patterns a thread keeps; the cache is emptied when it is full.
+const REGEX_CACHE_SIZE: usize = 64;
+
+thread_local! {
+    static REGEX_CACHE: RefCell<HashMap<(String, bool), Rc<Regex>>> = RefCell::default();
+}
+
+/// Compile `pattern`, or take it from the cache: a script calls the same pattern once
+/// per line of a reply, and compiling costs far more than matching.
+/// The same `Regex` is shared, not cloned: a clone starts with empty match caches.
+fn compile(pattern: &str, icase: bool) -> Option<Rc<Regex>> {
+    REGEX_CACHE.with_borrow_mut(|cache| {
+        let key = (pattern.to_string(), icase);
+        if let Some(re) = cache.get(&key) {
+            return Some(re.clone());
+        }
+        let re = RegexBuilder::new(pattern)
+            .case_insensitive(icase)
+            .build()
+            .ok()
+            .map(Rc::new)?;
+        if cache.len() >= REGEX_CACHE_SIZE {
+            cache.clear();
+        }
+        cache.insert(key, re.clone());
+        Some(re)
+    })
 }
 
 /// `eregmatch(pattern, string)` → `[full, group1, group2, …]`, or `[]` on no match /
@@ -285,6 +311,18 @@ mod tests {
     fn egrep_filters_lines() {
         let out: String = eval(r#"egrep("gid", "uid=0\ngid=0\nfoo")"#);
         assert_eq!(out, "gid=0");
+    }
+
+    #[test]
+    fn regex_cache_keeps_case_flags_apart_and_stays_bounded() {
+        assert!(compile("abc", false).is_some_and(|re| !re.is_match("ABC")));
+        assert!(compile("abc", true).is_some_and(|re| re.is_match("ABC")));
+        let first = compile("abc", false).unwrap();
+        assert!(Rc::ptr_eq(&first, &compile("abc", false).unwrap()));
+        for i in 0..REGEX_CACHE_SIZE * 2 {
+            assert!(compile(&format!("p{i}"), false).is_some());
+        }
+        assert!(REGEX_CACHE.with_borrow(|c| c.len()) <= REGEX_CACHE_SIZE);
     }
 
     #[test]
