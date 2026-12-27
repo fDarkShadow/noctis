@@ -6596,6 +6596,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## fujitsu-kvm-default-credentials-mock
 - fujitsu-kvm/default-credentials
 
+## fullcliente-vform-mock
+- wordpress-full-customer/CVE-2024-6447
+- wordpress-social-auto-poster/CVE-2024-6753
+- wordpress-the-events-calendar/CVE-2024-6931
+- wordpress-v-form/CVE-2024-6770
+- wordpress-wp-poll/CVE-2024-7134
+
 ## fumasoft-fumeng-mock
 - fumasoft-fumeng/CVE-2023-54400
 
