@@ -12713,7 +12713,6 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-duplicate-wp-page-post/CVE-2022-2152
 - wordpress-dyn-business-panel/CVE-2024-13055
 - wordpress-easy-appointments/CVE-2026-2262
-- wordpress-easy-broken-link-checker/CVE-2024-13868
 - wordpress-easy-fancybox/CVE-2019-16524
 - wordpress-easy-real-estate/CVE-2024-32555
 - wordpress-easy-wp-smtp/CVE-2020-35234
@@ -30051,6 +30050,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-ultimate-auction-pro-mock
 - wordpress-ultimate-auction-pro/CVE-2025-4204
+
+## wordpress-url-shortener-xss-mock
+- wordpress-easy-broken-link-checker/CVE-2024-13868
 
 ## wordpress-urna-cozystay-patiotime-photography-docket-mock
 - wordpress-cozystay-theme/CVE-2025-67988

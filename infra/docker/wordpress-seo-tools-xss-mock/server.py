@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """SEO Tools WordPress plugin (CVE-2024-13853). SEOTOOLS_MODE vuln|patched; SEOTOOLS_PHP: "mysql" (old extension, both messages),
-"errors" (default, only the warning of the RSS reader) or "quiet" (errors hidden, no mysql extension).
+"modern" (default, only the message of the RSS reader) or "blocked" (direct PHP access refused).
 """
 import html
 import os
@@ -10,7 +10,7 @@ from urllib.parse import parse_qs, urlsplit
 from mocklib import serve
 
 VULN = os.environ.get("SEOTOOLS_MODE", "patched") == "vuln"
-PHP = os.environ.get("SEOTOOLS_PHP", "errors")
+PHP = os.environ.get("SEOTOOLS_PHP", "modern")
 DIR = "/wp-content/plugins/seo-automatic-seo-tools/"
 
 
@@ -31,8 +31,8 @@ class Handler(BaseHTTPRequestHandler):
         if url.path == DIR + "readme.txt":
             self._send(200, "=== SEO Tools ===\nStable tag: %s\n" % ("4.0.7" if VULN else "4.0.8"), "text/plain")
         elif url.path == DIR + "feedcommander/rssread.php":
-            if PHP == "quiet":
-                self._send(500, "")
+            if PHP == "blocked":
+                self._send(403, "Forbidden")
                 return
             src = parse_qs(url.query).get("src", [""])[0]
             if not VULN:
