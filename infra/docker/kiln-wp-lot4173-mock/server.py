@@ -38,7 +38,7 @@ class Handler(BaseHTTPRequestHandler):
         version = old if VULN else new
         path = urlsplit(self.path).path
         if path == f"/wp-content/plugins/{folder}/{readme}":
-            if VARIANT in ("assets", "libs"):
+            if VARIANT in ("assets", "libs", "wpver"):
                 return self._send(404, "Not found")
             if VARIANT == "tester":
                 return self._send(200, "=== Mailster WordPress Newsletter Plugin ===\nStable tag: 2.0.3\n\n"
@@ -49,10 +49,13 @@ class Handler(BaseHTTPRequestHandler):
             src = f"{base}/select2.min.js?ver=3.5.4" if VARIANT == "libs" else f"{base}/{script}?ver={version}"
             if VARIANT == "tester":
                 src = "/wp-includes/js/jquery/jquery.js?ver=3.7.1"
-            return self._send(200, f'<html><script src="{src}"></script></html>')
+            core = f'<script src="/wp-includes/js/wp-embed.min.js?ver={version}"></script>' if VARIANT == "wpver" else ""
+            return self._send(200, f'<html><script src="{src}"></script>{core}</html>')
         if PRODUCT == "banner" and path == "/wp-admin/admin-ajax.php" and self.command == "POST":
             # the real 1.0.0 answers its public action with an empty 200 when no field is sent
-            if form.get("action") == ["form_banner_system"] and VARIANT != "blocked":
+            if VARIANT == "blocked":
+                return self._send(403, "Forbidden")
+            if form.get("action") == ["form_banner_system"] and VARIANT != "inactive":
                 return self._send(200, "") if VULN else self._send(403, "-1")
             return self._send(400, "0")
         return self._send(404, "Not found")
