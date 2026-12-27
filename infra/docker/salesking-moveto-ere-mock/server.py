@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # Mock for the SalesKing (CVE-2024-22157), ERE Recently Viewed (CVE-2024-24797) and MoveTo (CVE-2024-25910,
-# CVE-2024-25912, CVE-2024-25911) tests. LOT_PRODUCT picks the plugin, LOT_MODE the build, LOT_VARIANT an edge case:
+# CVE-2024-25912, CVE-2024-25911) and Product Catalog Enquiry (CVE-2024-25929) tests. LOT_PRODUCT picks the plugin, LOT_MODE the build, LOT_VARIANT an edge case:
 # asset (no readme, version on the assets), libs (only bundled libraries), wpver (assets carry the WordPress
 # version), other (a site without the plugin, answering another plugin's readme).
 import os
@@ -14,6 +14,8 @@ VARIANT = os.environ.get("LOT_VARIANT", "")
 
 # product -> (slug, readme text before the Stable tag, vulnerable, fixed, asset)
 PLUGINS = {
+    "catalog": ("woocommerce-catalog-enquiry", "=== Product Catalog Mode For WooCommerce ===\n", "5.0.5", "5.0.6",
+                "assets/frontend/js/frontend.js"),
     "salesking": ("salesking", "=== SalesKing ===\n", "1.6.15", "1.6.30", "assets/js/salesking-public.js"),
     "moveto": ("moveto", "=== MoveTo ===\n", "6.2", "6.3", "assets/js/moveto-front.js"),
     "ere": ("ere-recently-viewed",
