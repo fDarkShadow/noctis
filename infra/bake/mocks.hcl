@@ -1803,6 +1803,7 @@ group "default" {
     "flowise-xss-mock",
     "flowmon-mock",
     "fluent-async-ssrf-mock",
+    "fluent-support-lot5401-mock",
     "fluentform-settings-mock",
     "flussonic-traversal-lfi-mock",
     "flynax-flr-mock",
@@ -2082,6 +2083,7 @@ group "default" {
     "guppy-2853-mock",
     "guppy-3156-mock",
     "gutenberg-data-lot2413-mock",
+    "gutenify-mock",
     "gutenkit-mock",
     "gw-security-camera-default-mock",
     "gwpmergetags-49271-mock",
@@ -23416,6 +23418,15 @@ target "fluent-async-ssrf-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "fluent-support-lot5401-mock" {
+  name       = "fluent-support-lot5401-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/fluent-support-lot5401-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/fluent-support-lot5401-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "fluentform-settings-mock" {
   name       = "fluentform-settings-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -25912,6 +25923,15 @@ target "gutenberg-data-lot2413-mock" {
   context    = "../docker/gutenberg-data-lot2413-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/gutenberg-data-lot2413-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "gutenify-mock" {
+  name       = "gutenify-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/gutenify-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/gutenify-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
