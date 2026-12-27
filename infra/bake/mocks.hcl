@@ -3832,6 +3832,7 @@ group "default" {
     "opmanager-7864-mock",
     "opmanager-7868-mock",
     "opmanager-mock",
+    "opor-filmix-spiffy-wp-mock",
     "opsview-agent-mock",
     "opti-marketing-6928-mock",
     "option-cloudgate-detect-mock",
@@ -6230,6 +6231,7 @@ group "default" {
     "wordpress-product-sales-reporting-mock",
     "wordpress-product-website-showcase-mock",
     "wordpress-project-notebooks-mock",
+    "wordpress-purity-of-soul-mock",
     "wordpress-qode-themes-poi-mock",
     "wordpress-qrcdr-mock",
     "wordpress-radius-booking-mock",
@@ -6375,6 +6377,7 @@ group "default" {
     "wp-2026-lot466-mock",
     "wp-2026-lot625-mock",
     "wp-2click-xing-url-xss-mock",
+    "wp-5082-versions-mock",
     "wp-adivaha-mock",
     "wp-adrotate-mock",
     "wp-aimogen-pro-mock",
@@ -6861,6 +6864,7 @@ group "default" {
     "yii2-mock",
     "yii2-starter-kit-mock",
     "yishaadmin-mock",
+    "yith-addons-lot5085-mock",
     "yoco-logs-mock",
     "yonyou-ksoa-mock",
     "yonyou-nc-mock",
@@ -41242,6 +41246,15 @@ target "opmanager-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "opor-filmix-spiffy-wp-mock" {
+  name       = "opor-filmix-spiffy-wp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/opor-filmix-spiffy-wp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/opor-filmix-spiffy-wp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "opsview-agent-mock" {
   name       = "opsview-agent-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -62708,6 +62721,15 @@ target "wordpress-project-notebooks-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-purity-of-soul-mock" {
+  name       = "wordpress-purity-of-soul-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-purity-of-soul-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-purity-of-soul-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-qode-themes-poi-mock" {
   name       = "wordpress-qode-themes-poi-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -64010,6 +64032,15 @@ target "wp-2click-xing-url-xss-mock" {
   context    = "../docker/wp-2click-xing-url-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-2click-xing-url-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-5082-versions-mock" {
+  name       = "wp-5082-versions-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-5082-versions-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-5082-versions-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -68378,6 +68409,15 @@ target "yishaadmin-mock" {
   context    = "../docker/yishaadmin-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/yishaadmin-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "yith-addons-lot5085-mock" {
+  name       = "yith-addons-lot5085-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/yith-addons-lot5085-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/yith-addons-lot5085-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
