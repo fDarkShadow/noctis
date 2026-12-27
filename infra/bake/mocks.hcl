@@ -5055,6 +5055,7 @@ group "default" {
     "sunway-forcecontrol-mock",
     "supermicro-ipmi-psblock-mock",
     "superset-mock",
+    "support-log-export-wp-mock",
     "supportcenter-plus-homepage-xss-mock",
     "surgeftp-admin-mock",
     "surgeldap-mock",
@@ -52075,6 +52076,15 @@ target "superset-mock" {
   context    = "../docker/superset-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/superset-mock:${variant}"]
+}
+
+target "support-log-export-wp-mock" {
+  name       = "support-log-export-wp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/support-log-export-wp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/support-log-export-wp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "supportcenter-plus-homepage-xss-mock" {

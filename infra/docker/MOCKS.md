@@ -24434,6 +24434,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## superset-mock
 - superset/CVE-2023-27524
 
+## support-log-export-wp-mock
+- wordpress-ghost/CVE-2024-34559
+- wordpress-import-users-from-csv-with-meta/CVE-2024-38787
+- wordpress-justified-image-grid/CVE-2024-43989
+- wordpress-live-support-tickets/CVE-2024-49235
+
 ## supportcenter-plus-homepage-xss-mock
 - manageengine-supportcenter-plus/supportcenter-plus-homepage-xss
 
