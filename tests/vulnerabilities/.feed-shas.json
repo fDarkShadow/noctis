@@ -17729,7 +17729,12 @@
   "wordpress-whmpress/CVE-2024-43246.yaml": "68acc4f114116617cca5c730b32ac19d0c471a8cdee4054992c3a79faa8ae611",
   "wordpress-code-generator/CVE-2024-49646.yaml": "4748f058d05bac22372dbfd77dfccd200113f83fd8301a1b389d2ce03a614f52",
   "wordpress-fifthsegment-whitelist/CVE-2024-49643.yaml": "0a07b268963ec6d1cb10db3aee88ad393f723c79a8feaff942d4a2623f3b0529",
+  "wordpress-narnoo-commerce-manager/CVE-2024-51708.yaml": "47eafbe89212c0d02cf56cad4aec900e203310c403d5fcfffdde562b5ae2cbcc",
+  "wordpress-responsive-data-table/CVE-2024-51710.yaml": "5c16ff9fed9dabd807974e3f037a35567d704b4baf53514e791784cdef25e4be",
   "wordpress-simple-custom-admin/CVE-2024-49647.yaml": "5688dabf9a4171127f424aa33ddac480c270357959ef0e2a3504e9ba8718a44e",
   "wordpress-smdp-affiliate-platform/CVE-2024-49645.yaml": "e5eb6e4809c4e51efc39493917a15106141950316af5864780d4a3e2ad8f4ae1",
+  "wordpress-teleadmin/CVE-2024-51709.yaml": "32142a3dddace06e81ff28e552e592668fc4b170a0b4e17c286e650fc9b2413b",
   "wordpress-todo-custom-field/CVE-2024-49642.yaml": "8bfe128e5d3c3b4f158912e4f67e6010e2bbc4b7a805830aec07bc6ddb14f55b"
+  "wordpress-uw-freelancer/CVE-2024-51706.yaml": "15f587521a0d04b5a7bfdd2a756838d86d6e12abcc5b82e47e3fe0ce7a42035b",
+  "wordpress-wp-visual-adverts/CVE-2024-51707.yaml": "9add85aa97d95568bd01bc371814251deba1bc2bd74b5274d0e6620d3329223d",
 }
