@@ -9138,6 +9138,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-cliengo/CVE-2024-5992
 - wordpress-cm-download-manager/CVE-2025-30910
 - wordpress-cnvrse/CVE-2025-69394
+- wordpress-coming-soon-maintenance-mode/CVE-2024-1475
 - wordpress-configure-smtp/CVE-2024-27192
 - wordpress-contact-form-7-paypal-add-on/CVE-2024-10683
 - wordpress-contact-form-7-paypal-add-on/CVE-2024-29130
@@ -9196,6 +9197,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-enzio-theme/CVE-2025-31912
 - wordpress-especio-theme/CVE-2025-69124
 - wordpress-essential-widgets/CVE-2026-142685
+- wordpress-event-monster/event-monster-visitor-list-exposure
 - wordpress-eventin-pro/CVE-2025-52731
 - wordpress-eventon/CVE-2024-6180
 - wordpress-eventon/CVE-2025-32614
@@ -9229,6 +9231,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-form-block/CVE-2025-54693
 - wordpress-form-data-collector/CVE-2024-11461
 - wordpress-formidable/CVE-2024-11188
+- wordpress-formula-theme/CVE-2024-5638
 - wordpress-foxiz-theme/CVE-2024-37260
 - wordpress-front-end-only-users/CVE-2025-2005
 - wordpress-full-customer/CVE-2025-26757
@@ -9421,6 +9424,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-seriously-simple-podcasting/CVE-2024-25599
 - wordpress-shiftcv-theme/CVE-2026-66564
 - wordpress-sign-up-sheets/CVE-2025-49393
+- wordpress-simple-al-slider/CVE-2024-5729
 - wordpress-simple-file-list/CVE-2025-54021
 - wordpress-simple-form/CVE-2026-118235
 - wordpress-simple-retail-menus/CVE-2025-69387
