@@ -17320,5 +17320,10 @@
   "sonicwall-sma1000/CVE-2024-45317.yaml": "7a633959994684a29a4a9d3829e448da1ccb8940f281d371334ded78c2f04adc",
   "whatsupgold/CVE-2024-5010.yaml": "129779e9677a5c8d85b7c9a6d78594db8fb867559d9cb46a947396bf52339328",
   "wordpress-file-manager-advanced/CVE-2024-5598.yaml": "5c3b31a42bbdda2904e1b6c64b9c67bd3ee6251c06291f8f8984610f5c2ec905",
-  "wordpress-fileorganizer/CVE-2024-5599.yaml": "d1667a6c75231d5bab2561eeb3112c18f518cb0cf7807298e05c8f2bc2030731"
+  "wordpress-fileorganizer/CVE-2024-5599.yaml": "d1667a6c75231d5bab2561eeb3112c18f518cb0cf7807298e05c8f2bc2030731",
+  "wordpress-flexible-wishlist/CVE-2024-13696.yaml": "278d31824ed66fbe96dd94119c3830832296fe214f032b0fd19aa1b2d59165f4",
+  "wordpress-super-testimonial/CVE-2024-13704.yaml": "c4f7cc86d0813a97e79a67f3bef3e64ec888cfc8ddf18a6821511d6ee4d64d39",
+  "wordpress-booster/CVE-2024-13708.yaml": "41e3052eaf8680155e19a5c9c411d94cd65645e877bfd01377036cabfffa8149",
+  "wordpress-ninja-forms-uploads/CVE-2024-1596.yaml": "b0b50864aa4aa31094ed6dab245ae5fbf25caf81b3a97908af6484347ae21b0f",
+  "wordpress-customily/CVE-2024-1774.yaml": "ed1c11dfff603b95d0bf43c5a68c3df062c6ad9e09a80d411fee77c7c8158c07"
 }
