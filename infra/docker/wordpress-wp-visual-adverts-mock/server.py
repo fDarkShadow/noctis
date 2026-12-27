@@ -1,16 +1,12 @@
 #!/usr/bin/env python3
-import html
-import json
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
-from urllib.parse import parse_qs, urlsplit
 
 from mocklib import serve
 
 VULN = os.environ.get("MOCK_MODE", "patched") == "vuln"
-AJAX = os.environ.get("MOCK_AJAX", "on")
 PREFIX = os.environ.get("MOCK_PREFIX", "")
-README = '=== WP Visual Adverts ===\nContributors: x\nStable tag: 2.3.0\n\n== Description ==\nText.\n\n== Changelog ==\n= 2.3.0 =\n* change\n\n= 2.2.2 =\n* change\n\n= 2.2.1 =\n* change\n\n' if VULN else '=== WP Visual Adverts ===\nContributors: x\nStable tag: 2.4.0\n\n== Description ==\nText.\n\n== Changelog ==\n= 2.4.0 =\n* change\n\n= 2.3.0 =\n* change\n\n= 2.2.2 =\n* change\n\n= 2.2.1 =\n* change\n\n'
+README = '=== WP Visual Adverts ===\nContributors: x\nStable tag: trunk\n\n== Description ==\nText.\n\n== Changelog ==\n= 2.3.0 =\n* change\n\n= 2.2.2 =\n* change\n\n= 2.2.1 =\n* change\n\n' if VULN else '=== WP Visual Adverts ===\nContributors: x\nStable tag: trunk\n\n== Description ==\nText.\n\n== Changelog ==\n= 2.4.0 =\n* change\n\n= 2.3.0 =\n* change\n\n= 2.2.2 =\n* change\n\n= 2.2.1 =\n* change\n\n'
 
 
 class Handler(BaseHTTPRequestHandler):

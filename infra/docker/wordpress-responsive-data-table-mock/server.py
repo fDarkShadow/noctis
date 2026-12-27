@@ -1,14 +1,10 @@
 #!/usr/bin/env python3
-import html
-import json
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
-from urllib.parse import parse_qs, urlsplit
 
 from mocklib import serve
 
 VULN = os.environ.get("MOCK_MODE", "patched") == "vuln"
-AJAX = os.environ.get("MOCK_AJAX", "on")
 PREFIX = os.environ.get("MOCK_PREFIX", "")
 README = '=== Responsive Data Table ===\nContributors: x\nStable tag: 1.0.0\n\n== Description ==\nText.\n\n== Changelog ==\n= 1.3 =\n* change\n\n= 1.2 =\n* change\n\n= 1.0 =\n* change\n\n' if VULN else '=== Responsive Data Table ===\nContributors: x\nStable tag: 1.4\n\n== Description ==\nText.\n\n== Changelog ==\n= 1.4 =\n* change\n\n= 1.3 =\n* change\n\n= 1.2 =\n* change\n\n= 1.0 =\n* change\n\n'
 

@@ -1,14 +1,10 @@
 #!/usr/bin/env python3
-import html
-import json
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
-from urllib.parse import parse_qs, urlsplit
 
 from mocklib import serve
 
 VULN = os.environ.get("MOCK_MODE", "patched") == "vuln"
-AJAX = os.environ.get("MOCK_AJAX", "on")
 PREFIX = os.environ.get("MOCK_PREFIX", "")
 README = '=== TeleAdmin ===\nContributors: x\nStable tag: trunk\n\n== Description ==\nText.\n' if VULN else '=== TeleAdmin ===\nContributors: x\nStable tag: 1.1.0\n\n== Description ==\nText.\n'
 
