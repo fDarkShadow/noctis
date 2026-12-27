@@ -2733,6 +2733,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cf-auth-proxy-mock
 - cloud-foundry-log-cache/CVE-2026-40964
 
+## cf7-math-captcha-phlox-kbucket-mock
+- wordpress-contact-form-7-math-captcha/CVE-2024-6517
+- wordpress-kbucket/CVE-2024-6667
+- wordpress-phlox/CVE-2024-6339
+
 ## cforms-wolf-wpzoom-mock
 - wordpress-bulk-editor/CVE-2024-22159
 - wordpress-cforms2/CVE-2024-22149
@@ -32192,6 +32197,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-wpstickybar-mock
 - wordpress-wpstickybar/CVE-2024-5765
+- wordpress-wpstickybar/CVE-2024-6226
 
 ## wp-yeepdf-2026-mock
 - wordpress-pdf-for-contact-form-7/CVE-2026-145205
