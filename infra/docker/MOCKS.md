@@ -7346,6 +7346,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## history-log-by-click5-mock
 - wordpress-history-log-by-click5/CVE-2025-31531
 
+## hitpay-zephyr-lot4182-mock
+- wordpress-event-post/CVE-2024-38735
+- wordpress-hitpay-payment-gateway/CVE-2024-38747
+- wordpress-product-designer/CVE-2024-38726
+- wordpress-wallet-system-for-woocommerce/CVE-2024-38699
+- wordpress-zephyr-project-manager/CVE-2024-38761
+
 ## hive-saml-mock
 - apache-hive/CVE-2026-53561
 

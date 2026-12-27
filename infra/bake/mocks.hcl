@@ -2054,6 +2054,7 @@ group "default" {
     "hisilicon-encoder-mock",
     "hisilicon-telnet-mock",
     "history-log-by-click5-mock",
+    "hitpay-zephyr-lot4182-mock",
     "hive-saml-mock",
     "hlr-kel-arp-fpd-sslw-mock",
     "hms-jquery-upload-mock",
@@ -25239,6 +25240,15 @@ target "history-log-by-click5-mock" {
   context    = "../docker/history-log-by-click5-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/history-log-by-click5-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "hitpay-zephyr-lot4182-mock" {
+  name       = "hitpay-zephyr-lot4182-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hitpay-zephyr-lot4182-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hitpay-zephyr-lot4182-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
