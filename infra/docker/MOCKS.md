@@ -22084,6 +22084,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## plone-gpg-services-mock
 - plone/plone-formgen-gpg-services-command-injection
 
+## plugin-xss-lot5099-mock
+- wordpress-church-admin/CVE-2024-50438
+- wordpress-jigoshop-exporter/CVE-2024-50519
+- wordpress-namaste-lms/CVE-2024-50407
+- wordpress-wechat-subscribers-lite/CVE-2024-50522
+- wordpress-yith-woocommerce-product-add-ons/CVE-2024-50448
+
 ## plume-cms-mock
 - plume-cms/CVE-2006-0725
 
