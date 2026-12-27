@@ -29367,6 +29367,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-ezoic-mock
 - wordpress-ezoic/CVE-2026-32481
 
+## wordpress-fancywp-starter-templates-13924-mock
+- wordpress-fancywp-starter-templates/CVE-2024-13924
+
 ## wordpress-fbpromotions-4528-mock
 - wordpress/CVE-2014-4528
 
@@ -29994,6 +29997,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-material-dashboard-6079-mock
 - wordpress-material-dashboard/CVE-2026-6079
 
+## wordpress-melhor-envio-13820-mock
+- wordpress-melhor-envio/CVE-2024-13820
+
 ## wordpress-midtrans-mock
 - wordpress-midtrans-woocommerce/CVE-2026-39758
 
@@ -30056,6 +30062,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-office-locator/CVE-2025-32665
 - wordpress-wpgym/CVE-2025-32643
 
+## wordpress-onestore-sites-13905-mock
+- wordpress-onestore-sites/CVE-2024-13905
+
 ## wordpress-online-contact-widget-mock
 - wordpress-online-contact-widget/CVE-2026-32472
 
@@ -30114,6 +30123,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-platform-theme-mock
 - wordpress/CVE-2015-10143
+
+## wordpress-platformly-13904-mock
+- wordpress-platformly/CVE-2024-13904
 
 ## wordpress-plugins-587-mock
 - wordpress-quiz-maker-pro/CVE-2026-16795
@@ -30590,6 +30602,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-tripetto-13497-mock
 - wordpress-tripetto/CVE-2024-13497
+
+## wordpress-tripetto-13829-mock
+- wordpress-tripetto/CVE-2024-13829
 
 ## wordpress-twitter-feed-4825-mock
 - wordpress/CVE-2010-4825
