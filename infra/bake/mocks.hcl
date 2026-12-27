@@ -6198,6 +6198,7 @@ group "default" {
     "wordpress-performancestats-mock",
     "wordpress-personal-qr-message-mock",
     "wordpress-phastpress-mock",
+    "wordpress-photo-gallery-32583-mock",
     "wordpress-photocrati-100016-mock",
     "wordpress-photokit-mock",
     "wordpress-php-speedy-mock",
@@ -6305,6 +6306,7 @@ group "default" {
     "wordpress-urna-cozystay-patiotime-photography-docket-mock",
     "wordpress-user-files-mock",
     "wordpress-userplus-9518-mock",
+    "wordpress-vcita-37262-mock",
     "wordpress-verbalize-wp-mock",
     "wordpress-video-list-mock",
     "wordpress-videowall-xss-mock",
@@ -62403,6 +62405,15 @@ target "wordpress-phastpress-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-photo-gallery-32583-mock" {
+  name       = "wordpress-photo-gallery-32583-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-photo-gallery-32583-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-photo-gallery-32583-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-photocrati-100016-mock" {
   name       = "wordpress-photocrati-100016-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -63363,6 +63374,15 @@ target "wordpress-userplus-9518-mock" {
   context    = "../docker/wordpress-userplus-9518-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-userplus-9518-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-vcita-37262-mock" {
+  name       = "wordpress-vcita-37262-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-vcita-37262-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-vcita-37262-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
