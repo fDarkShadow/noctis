@@ -3269,6 +3269,7 @@ group "default" {
     "megapolis-8381-mock",
     "melsec-iqf-mock",
     "memberfindme-mock",
+    "members-swpm-arc-podlove-wp-mock",
     "memcached-mock",
     "memcached-tcp-mock",
     "memos-29028-mock",
@@ -36481,6 +36482,15 @@ target "memberfindme-mock" {
   context    = "../docker/memberfindme-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/memberfindme-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "members-swpm-arc-podlove-wp-mock" {
+  name       = "members-swpm-arc-podlove-wp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/members-swpm-arc-podlove-wp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/members-swpm-arc-podlove-wp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

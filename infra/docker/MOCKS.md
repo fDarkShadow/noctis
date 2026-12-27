@@ -18377,6 +18377,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## memberfindme-mock
 - wordpress-memberfindme/CVE-2026-112355
 
+## members-swpm-arc-podlove-wp-mock
+- podlove-publisher/CVE-2024-1109
+- wordpress-anonymous-restricted-content/CVE-2024-11089
+- wordpress-control-block-patterns/CVE-2024-1095
+- wordpress-members/CVE-2024-11008
+- wordpress-simple-membership/CVE-2024-11088
+
 ## memcached-mock
 - general/memcached-udp-exposed
 
