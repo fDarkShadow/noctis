@@ -16777,6 +16777,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## leaguemanager-mock
 - leaguemanager/CVE-2013-1852
 
+## learnpress-2024-mock
+- wordpress-learnpress/CVE-2024-11868
+- wordpress-learnpress/CVE-2024-5483
+- wordpress-learnpress/CVE-2024-6088
+
 ## learnpress-ajax-nonce-mock
 - wordpress-learnpress/CVE-2025-66054
 
@@ -32247,6 +32252,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-w3-total-cache-8724-mock
 - wordpress/CVE-2014-8724
 
+## wp-w3tc-12006-mock
+- wordpress-w3-total-cache/CVE-2024-12006
+
 ## wp-w3tc-5032-mock
 - wordpress-w3-total-cache/CVE-2026-5032
 
@@ -32359,6 +32367,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wpgateway-mock
 - wordpress-wpgateway/CVE-2022-3180
+
+## wphb-12370-mock
+- wordpress-wp-hotel-booking/CVE-2024-12370
 
 ## wpl-yaycurrency-cubewp-mock
 - wordpress-antideo-email-validator/CVE-2025-68017

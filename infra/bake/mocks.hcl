@@ -2873,6 +2873,7 @@ group "default" {
     "ldap-null-base-mock",
     "lead-capture-0932-mock",
     "leaguemanager-mock",
+    "learnpress-2024-mock",
     "learnpress-ajax-nonce-mock",
     "leemons-mock",
     "legacy-2021-rce-sqli-mock",
@@ -6904,6 +6905,7 @@ group "default" {
     "wp-viewheadline-sqli-mock",
     "wp-vwpresent-4570-mock",
     "wp-w3-total-cache-8724-mock",
+    "wp-w3tc-12006-mock",
     "wp-w3tc-5032-mock",
     "wp-w3tc-9282-mock",
     "wp-w3tc-9501-mock",
@@ -6935,6 +6937,7 @@ group "default" {
     "wpforo-49767-mock",
     "wpforo-revision-read-mock",
     "wpgateway-mock",
+    "wphb-12370-mock",
     "wpl-yaycurrency-cubewp-mock",
     "wpma-coupons-mock",
     "wpn-xm-xss-mock",
@@ -32889,6 +32892,15 @@ target "leaguemanager-mock" {
   context    = "../docker/leaguemanager-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/leaguemanager-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "learnpress-2024-mock" {
+  name       = "learnpress-2024-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/learnpress-2024-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/learnpress-2024-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -68997,6 +69009,15 @@ target "wp-w3-total-cache-8724-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wp-w3tc-12006-mock" {
+  name       = "wp-w3tc-12006-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-w3tc-12006-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-w3tc-12006-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wp-w3tc-5032-mock" {
   name       = "wp-w3tc-5032-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -69273,6 +69294,15 @@ target "wpgateway-mock" {
   context    = "../docker/wpgateway-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wpgateway-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wphb-12370-mock" {
+  name       = "wphb-12370-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wphb-12370-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wphb-12370-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
