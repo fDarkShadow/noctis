@@ -3383,6 +3383,7 @@ group "default" {
     "muji-tornados-prider-theme-mock",
     "multi-store-locator-26974-mock",
     "multicms-lng-lfi-mock",
+    "multilevel-referral-53742-mock",
     "multilingual-ecommerce-lfi-mock",
     "multimanager-wp-mock",
     "multiple-dvr-10676-mock",
@@ -37275,6 +37276,15 @@ target "multicms-lng-lfi-mock" {
   context    = "../docker/multicms-lng-lfi-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/multicms-lng-lfi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "multilevel-referral-53742-mock" {
+  name       = "multilevel-referral-53742-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/multilevel-referral-53742-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/multilevel-referral-53742-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
