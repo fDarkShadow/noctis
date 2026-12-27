@@ -28319,6 +28319,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-gdpr-cookie-consent-api-mock
 - wordpress-gdpr-cookie-consent/CVE-2025-11754
 
+## wordpress-geoflickr-mock
+- wordpress-connect-cf7-constant-contact/CVE-2024-54343
+- wordpress-geoflickr/CVE-2024-54339
+- wordpress-labelgrid-tools/CVE-2024-54341
+- wordpress-simple-presenter/CVE-2024-54340
+- wordpress-staggs/CVE-2024-54342
+
 ## wordpress-geotagged-media-mock
 - wordpress-geotagged-media/CVE-2024-51694
 
