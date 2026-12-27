@@ -3,7 +3,8 @@
 
 MOCK_PRODUCT: citadela | podlove | olive | shark | dashboard.
 MOCK_VARIANT: assets (no readme, version only on the front page), libs (front page lists only
-libraries and WordPress-versioned assets), other (plugin absent), catchall (every request succeeds).
+libraries and WordPress-versioned assets), mixed (as assets, plus an unlisted old library), nogen
+(as assets, WordPress version only visible on a core stylesheet), other (plugin absent), catchall (every request succeeds).
 """
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -43,7 +44,14 @@ class Handler(BaseHTTPRequestHandler):
         slug, _, vuln, fixed, asset = PLUGINS[PRODUCT]
         base = "/wp-content/plugins/%s/" % slug
         version = vuln if VULN else fixed
+        if VARIANT == "nogen" and PRODUCT == "citadela":
+            version = "5.9.0" if VULN else fixed
         head = '<meta name="generator" content="WordPress 5.9.3" />'
+        if VARIANT == "mixed":
+            # an unlisted library with a low number next to the plugin's own asset
+            head += "<script src='%sdesign/js/sticky.min.js?ver=5.0.0'></script>" % base
+        if VARIANT == "nogen":
+            head = "<link href='/wp-includes/css/dist/block-library/style.min.css?ver=5.8.2' />"
         if VARIANT == "libs":
             head += "<link href='%sassets/swiper/swiper.min.css?ver=4.4.6' />" % base
             head += "<script src='%splugin/public.js?ver=5.9.3'></script>" % base
@@ -56,12 +64,12 @@ class Handler(BaseHTTPRequestHandler):
         url = urlsplit(self.path)
         route = parse_qs(url.query).get("rest_route", [""])[0]
         if VARIANT == "catchall":
-            return self._send(200, "null", "application/json")
+            return self._send(200, "get_theme_manual_import_demo_styles", "application/json")
         if PRODUCT == "olive" and VARIANT != "other" and url.path == "/" and route == OLIVE:
             return self._send(200, '{"namespace":"olive-one-click-demo-import\\/v1","routes":{"%s":{}}}'
                               % (OLIVE + "/get_theme_manual_import_demo_styles").replace("/", "\\/"),
                               "application/json")
-        if PRODUCT in PLUGINS and VARIANT not in ("other", "assets", "libs"):
+        if PRODUCT in PLUGINS and VARIANT not in ("other", "assets", "libs", "mixed", "nogen"):
             slug, title, vuln, fixed, _ = PLUGINS[PRODUCT]
             if url.path == "/wp-content/plugins/%s/readme.txt" % slug:
                 return self._send(200, "=== %s ===\nStable tag: %s\n" % (title, vuln if VULN else fixed), "text/plain")
@@ -75,7 +83,7 @@ class Handler(BaseHTTPRequestHandler):
         length = int(self.headers.get("Content-Length") or 0)
         form = parse_qs(self.rfile.read(length).decode("latin-1"))
         if VARIANT == "catchall":
-            return self._send(200, "5" if "admin-ajax" in url.path else "null", "application/json")
+            return self._send(200, "5" if "admin-ajax" in url.path else "", "application/json")
         if PRODUCT == "olive" and VARIANT != "other" and url.path == "/" and route.startswith(OLIVE):
             if route != OLIVE + "/get_theme_manual_import_demo_styles":
                 return self._send(404, '{"code":"rest_no_route","data":{"status":404}}', "application/json")
