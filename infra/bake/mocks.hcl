@@ -3032,6 +3032,7 @@ group "default" {
     "lot5218-wp-mock",
     "lot5224-wp-mock",
     "lot5257-mock",
+    "lot5273-wp-mock",
     "lot558-2026-mock",
     "lot565-2026-mock",
     "lot570-mock",
@@ -4187,6 +4188,7 @@ group "default" {
     "phpgraphy-theme-xss-mock",
     "phpgroupware-2574-mock",
     "phpgroupware-mock",
+    "phpgurukul-covid19-tms-mock",
     "phpgurukul-lot5268-mock",
     "phpgurukul-news-portal-mock",
     "phpinfo-output-detect-mock",
@@ -34270,6 +34272,15 @@ target "lot5257-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "lot5273-wp-mock" {
+  name       = "lot5273-wp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lot5273-wp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lot5273-wp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "lot558-2026-mock" {
   name       = "lot558-2026-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -44604,6 +44615,15 @@ target "phpgroupware-mock" {
   context    = "../docker/phpgroupware-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phpgroupware-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phpgurukul-covid19-tms-mock" {
+  name       = "phpgurukul-covid19-tms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpgurukul-covid19-tms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpgurukul-covid19-tms-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
