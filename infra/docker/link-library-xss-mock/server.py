@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
-"""Link Library search form mock (CVE-2024-24879, CVE-2024-29123, CVE-2024-2325).
+"""Link Library search form mock (CVE-2024-24879, CVE-2024-29123, CVE-2024-13404, CVE-2024-2325).
 
 /links/ renders the [link-library-search] form. link_price and searchll are echoed into it with a
 backslash before quotes (WordPress slashing); vuln mode leaves them unescaped, patched mode turns
-the quotes into entities.
+the quotes into entities. With LL_DEBUG=1 a POSTed searchll is dumped into an HTML comment
+(library debug mode), raw in vuln mode and entity-escaped in patched mode.
 /filters/ renders the [link-library-filters] box: vuln mode writes searchll unquoted into its script,
 patched mode keeps it inside the string literal. LL_VERSION is the version the readme announces.
 """
+import html
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from urllib.parse import parse_qs, urlsplit
@@ -14,6 +16,7 @@ from urllib.parse import parse_qs, urlsplit
 from mocklib import serve
 
 VULN = os.environ.get("LINKLIB_MODE", "patched") == "vuln"
+DEBUG = os.environ.get("LL_DEBUG", "") == "1"
 VERSION = os.environ.get("LL_VERSION", "7.5.13" if VULN else "7.6.1")
 
 
@@ -63,6 +66,18 @@ class Handler(BaseHTTPRequestHandler):
                        "});\n</script></fieldset></div></body></html>")
         else:
             self._send(404, "Not found")
+
+    def do_POST(self):
+        length = int(self.headers.get("Content-Length") or 0)
+        value = parse_qs(self.rfile.read(length).decode()).get("searchll", [""])[0]
+        if urlsplit(self.path).path != "/links/":
+            return self._send(404, "Not found")
+        dump = ""
+        if DEBUG:
+            if not VULN:
+                value = html.escape(value)
+            dump = f"<!-- Link Query: Array\n(\n    [s] => {value}\n)\n-->"
+        self._send(200, f"<html><body>{dump}<p>Search results</p></body></html>")
 
 
 if __name__ == "__main__":
