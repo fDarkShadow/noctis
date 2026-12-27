@@ -1091,6 +1091,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - arubaos/CVE-2026-79858
 - arubaos/CVE-2026-79887
 - arubaos/CVE-2026-95787
+- cisco-rv/CVE-2024-20362
 - sonicwall-sonicos/CVE-2026-107154
 - sonicwall-sonicos/CVE-2026-107155
 
@@ -2684,6 +2685,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-joomsport/CVE-2024-12633
 - wordpress-simple-certain-time-to-show-content/CVE-2024-10152
 - wordpress-simplepress/CVE-2024-10483
+- wordpress-tourmaster/CVE-2024-11356
 - wordpress-tourmaster/CVE-2024-12400
 - wordpress-wc-affiliate/CVE-2024-12321
 
@@ -9776,6 +9778,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - checkmk/CVE-2023-6251
 - churchcrm/CVE-2026-39337
 - churchcrm/CVE-2026-42288
+- cisco-asa/CVE-2024-20341
 - cisco-asa/CVE-2024-20382
 - cisco-asa/CVE-2025-20363
 - cisco-ata/CVE-2024-20460
@@ -13401,6 +13404,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-so-widgets-bundle/CVE-2024-0961
 - wordpress-social-networks-auto-poster-facebook-twitter-g/CVE-2019-9911
 - wordpress-social-networks-auto-poster-facebook-twitter-g/CVE-2021-38356
+- wordpress-social-networks-auto-poster-facebook-twitter-g/CVE-2024-1762
 - wordpress-social-networks-auto-poster-facebook-twitter-g/CVE-2024-37275
 - wordpress-social-pug/CVE-2016-10736
 - wordpress-social-rocket/CVE-2020-5611
@@ -15059,10 +15063,14 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ivanti-ics-104935-mock
 - ivanti-ics/CVE-2026-104935
 
+## ivanti-ics-13830-mock
+- ivanti-ics/CVE-2024-13830
+
 ## ivanti-ics-22024-mock
 - ivanti-ics/CVE-2024-22024
 
 ## ivanti-ics-mock
+- ivanti-ics/CVE-2024-11004
 - ivanti-ics/CVE-2025-22457
 
 ## ivanti-mock
@@ -16967,6 +16975,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## lot5003-mock
 - adobe-connect/CVE-2024-54034
+- adobe-connect/CVE-2024-54042
+- adobe-connect/CVE-2024-54043
+- adobe-connect/CVE-2024-54044
+- adobe-connect/CVE-2024-54045
 - vtiger-crm/CVE-2024-44779
 - wordpress-coreactivity/CVE-2024-0852
 
@@ -17055,6 +17067,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - discuz/CVE-2024-30884
 - wordpress-mitm-bug-tracker/CVE-2024-49224
 
+## lot5158-wp-mock
+- wordpress-cf-geoplugin/CVE-2024-7381
+- wordpress-charitable/CVE-2024-37510
+- wordpress-the-post-grid/CVE-2024-37481
+- wordpress-woocommerce-currency-switcher/CVE-2024-3734
+
 ## lot516-mock
 - 99ai/CVE-2026-111706
 - apache-kylin/CVE-2026-68573
@@ -17066,6 +17084,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - instarispacs/CVE-2024-2259
 - wordpress-fancy-product-designer/CVE-2024-0905
 - wordpress-linkz-ai/CVE-2024-9586
+
+## lot5176-wp-mock
+- wordpress-360-product-rotation/CVE-2024-13823
+- wordpress-magenet-article-monetization/CVE-2024-1379
+- wordpress-otter-blocks/CVE-2024-1691
+- wordpress-s3player/CVE-2024-13865
 
 ## lot558-2026-mock
 - dagu/CVE-2026-126752
@@ -25362,6 +25386,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## syspass-mock
 - syspass/CVE-2026-129110
 
+## system-dashboard-mock
+- wordpress-system-dashboard/CVE-2024-11107
+
 ## szechenyi-39429-mock
 - wordpress-szechenyi-2020-logo/CVE-2025-39429
 
@@ -25587,6 +25614,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## tensei-mock
 - tensei/CVE-2026-129552
+
+## tenweb-contacts-version-5181-mock
+- wordpress-10web-social-post-feed/CVE-2024-9607
+- wordpress-form-maker/CVE-2024-10265
+- wordpress-form-maker/CVE-2024-2112
+- wordpress-spidercontacts/CVE-2024-6272
 
 ## teplobot-wp-mock
 - wordpress-teplobot/CVE-2024-9627
@@ -31442,6 +31475,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wpadverts-11801-mock
 - wpadverts/CVE-2026-11801
+
+## wpb-show-core-mock
+- wordpress-wpb-show-core/CVE-2024-1956
 
 ## wpbookingly-mock
 - wpbookingly/CVE-2025-32607

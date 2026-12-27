@@ -7,6 +7,10 @@ VULN_MODE = os.environ.get("IVANTI_ICS_MODE", "patched") == "vuln"
 # IVANTI_ICS_VERSION overrides productVersion (range boundary hosts).
 VERSION = os.environ.get("IVANTI_ICS_VERSION") or ("22.7R2.3" if VULN_MODE else "22.7R2.6")
 
+# IVANTI_ICS_PRODUCT: "ips" names Policy Secure, "other" is an unrelated page that also has a productVersion.
+PRODUCT = {"ips": "Ivanti Policy Secure", "other": "Some Appliance"}.get(
+    os.environ.get("IVANTI_ICS_PRODUCT", ""), "Ivanti Connect Secure")
+
 class Handler(BaseHTTPRequestHandler):
     def log_message(self, *args): pass
 
@@ -21,9 +25,9 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if self.path.startswith("/dana-na/auth/url_default/welcome.cgi"):
             body = (
-                f'<html><head><title>Ivanti Connect Secure</title></head><body>'
+                f'<html><head><title>{PRODUCT}</title></head><body>'
                 f'<script>var productVersion = "{VERSION}";</script>'
-                f'<h1>Ivanti Connect Secure</h1>'
+                f'<h1>{PRODUCT}</h1>'
                 f'</body></html>'
             )
             self._send(200, body)
