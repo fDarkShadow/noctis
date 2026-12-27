@@ -10380,7 +10380,7 @@
   "qmtp/qmtp-detect.yaml": "57a834ab4b4d0dff01e7e1c05e69df05dc1e3c1652f897d99517ce58e4c1c243",
   "wordpress-event-post/CVE-2024-38735.yaml": "d30ccd7c3788a151dcfb78251dd7370c7deca31325589ee5d8f34c4c9e6f2ef9",
   "wordpress-hitpay-payment-gateway/CVE-2024-38747.yaml": "888abd6b62fda5b7c4b44cfd4ae882f75ca55df7fc4526cdd4b1fd90f9e2086d",
-  "wordpress-hmd-theme/CVE-2024-54350.yaml": "dadf826cadb385a7bf695c61292c952b8ce295800576b6743fdbfa64ba2963e7",
+  "wordpress-hmd-theme/CVE-2024-54350.yaml": "5e8ba0527d7e1c04d17f3e80d1135172b5e28a882f997c4b8b2644ac25f06d55",
   "wordpress-product-designer/CVE-2024-38726.yaml": "4f6c949d80eafab73b679d8395a18c4185e438ef04376eaf5c5cb75819200a3d",
   "wordpress-wallet-system-for-woocommerce/CVE-2024-38699.yaml": "b8857e744ed48b48ac8578ed8ce2d9f2244ea1372536e35350bdfb96fb6c9ed0",
   "wordpress-zephyr-project-manager/CVE-2024-38761.yaml": "659e79e29ddea1b46c9391b26d6e6b435f875f53ab5bb7ddd220fae47d4ebff1",

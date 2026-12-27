@@ -2,7 +2,7 @@
 # Mock of the WordPress extensions of CVE-2024-54344 (WP Quick Shop), -54347 (FloristPress), -54350 (hmd theme),
 # -54358 (3D Avatar User Profile) and -54364 (Feedpress Generator). MOCK_PRODUCT picks one.
 # MOCK_MODE: vuln, patched, other (another product's version file), and for Feedpress Generator: noreadme (widget page
-# flaw, readme blocked), noendpoint (affected readme, widget page absent), escaped (affected release, value escaped),
+# flaw, readme blocked), noendpoint (affected readme, widget page absent), escaped (value escaped, run on the patched image),
 # echo (a page printing the query raw, product absent).
 import html
 import os
