@@ -215,6 +215,7 @@ group "default" {
     "andromeda-xss-mock",
     "angular-base64-upload-mock",
     "anima-gallery-mock",
+    "animated-al-list-mock",
     "anka-build-cloud-mock",
     "anki-mock",
     "annuaire-0899-mock",
@@ -656,6 +657,7 @@ group "default" {
     "calendarix-cal-login-xss-mock",
     "calendarix-mock",
     "calibre-73249-mock",
+    "calibre-browse-xss-mock",
     "calibre-cdbcmd-mock",
     "calibre-export-mock",
     "calibre-static-traversal-mock",
@@ -3403,6 +3405,7 @@ group "default" {
     "montonio-connection-mock",
     "moodle-1711-mock",
     "moodle-1978-mock",
+    "moodle-h5p-template-mock",
     "moodle-mock",
     "moodle-phpcoverage-home-xss-mock",
     "mooncake-106037-mock",
@@ -4209,6 +4212,7 @@ group "default" {
     "phpinfo-output-detect-mock",
     "phpip-management-detect-mock",
     "phpip-management-mock",
+    "phpipam-install-xss-mock",
     "phpix-mock",
     "phpjabbers-cinema-booking-mock",
     "phpkf-mock",
@@ -4930,6 +4934,7 @@ group "default" {
     "simple-form-ajax-mock",
     "simple-form-mock",
     "simple-invoices-4932-mock",
+    "simple-job-board-ajax-mock",
     "simple-job-script-mock",
     "simple-media-directory-wp-mock",
     "simple-payment-lfi-mock",
@@ -9096,6 +9101,15 @@ target "anima-gallery-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "animated-al-list-mock" {
+  name       = "animated-al-list-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/animated-al-list-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/animated-al-list-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "anka-build-cloud-mock" {
   name       = "anka-build-cloud-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -13042,6 +13056,15 @@ target "calibre-73249-mock" {
   context    = "../docker/calibre-73249-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/calibre-73249-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "calibre-browse-xss-mock" {
+  name       = "calibre-browse-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/calibre-browse-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/calibre-browse-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -37627,6 +37650,15 @@ target "moodle-1978-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "moodle-h5p-template-mock" {
+  name       = "moodle-h5p-template-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/moodle-h5p-template-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/moodle-h5p-template-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "moodle-mock" {
   name       = "moodle-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -44835,6 +44867,15 @@ target "phpip-management-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "phpipam-install-xss-mock" {
+  name       = "phpipam-install-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpipam-install-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpipam-install-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "phpix-mock" {
   name       = "phpix-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -51262,6 +51303,15 @@ target "simple-invoices-4932-mock" {
   context    = "../docker/simple-invoices-4932-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/simple-invoices-4932-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "simple-job-board-ajax-mock" {
+  name       = "simple-job-board-ajax-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/simple-job-board-ajax-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/simple-job-board-ajax-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
