@@ -3116,6 +3116,7 @@ group "default" {
     "mathopd-1050-mock",
     "matt-wright-guestbook-mock",
     "mattermost-detect-mock",
+    "maxaddons-wzone-xstore-xss-mock",
     "maxsite-70554-mock",
     "maxsite-87927-mock",
     "maxun-mock",
@@ -6555,7 +6556,6 @@ group "default" {
     "wp-lot5031-xss-mock",
     "wp-lot5041-mock",
     "wp-lot5043-mock",
-    "wp-lot5055-xss-mock",
     "wp-lot532-mock",
     "wp-lot536-2026-mock",
     "wp-lot557-2026-mock",
@@ -34817,6 +34817,15 @@ target "mattermost-detect-mock" {
   context    = "../docker/mattermost-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mattermost-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "maxaddons-wzone-xstore-xss-mock" {
+  name       = "maxaddons-wzone-xstore-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/maxaddons-wzone-xstore-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/maxaddons-wzone-xstore-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -65606,15 +65615,6 @@ target "wp-lot5043-mock" {
   context    = "../docker/wp-lot5043-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-lot5043-mock:${variant}"]
-  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
-}
-
-target "wp-lot5055-xss-mock" {
-  name       = "wp-lot5055-xss-mock-${variant}"
-  matrix     = { variant = ["vuln", "patched"] }
-  context    = "../docker/wp-lot5055-xss-mock"
-  dockerfile = "Dockerfile.${variant}"
-  tags       = ["noctis/wp-lot5055-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
