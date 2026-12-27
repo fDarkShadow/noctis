@@ -1,4 +1,9 @@
 {
+  "wordpress-wpvivid-backup-mainwp/CVE-2024-35664.yaml": "25107c85bc2c8ab960ccea882bffbe4dd9620b9db5a6f814d32fec86fc84cc0c",
+  "wordpress-elementor-pro/CVE-2024-35656.yaml": "7ae647dd24eeb22ffc63e27ad3447e8a3c06d63e642137a792092c386b2fa670",
+  "wordpress-event-tickets-with-ticket-scanner/CVE-2024-35652.yaml": "abeb8b599ad0eb88339653a612524f5d09594b9f4ad342c7e867c3289961c162",
+  "wordpress-fv-wordpress-flowplayer/CVE-2024-35631.yaml": "7dc4102963d4aa2c0400f10978b5395be773f7140c900713ae0b915f16333071",
+  "wordpress-tainacan/CVE-2024-34794.yaml": "b07606cc499c4357f95d74e62da86dfab3e0d50bdef69ae6291c964cd24dff21",
   "wordpress-access-category-password/CVE-2024-32535.yaml": "d6d75ae8651d043c85e6041bf4afbc7df20bca400f3df6e834027889008aa774",
   "wordpress-gucherry-blog-theme/CVE-2024-32531.yaml": "54521e82028c64c11e2aec74bac1144e69f3793d7ce0989bb36cd0f91cfe27ce",
   "wordpress-lh-add-media-from-url/CVE-2024-32533.yaml": "41764fc8f6039c0b1bd0085585a2ffa4cc0e4dac661a7f2764da1ef4611c1f5c",
