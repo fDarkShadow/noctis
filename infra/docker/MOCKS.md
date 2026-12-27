@@ -9320,6 +9320,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-goza-theme/CVE-2025-10134
 - wordpress-goza-theme/CVE-2025-10690
 - wordpress-gravity-forms-google-sheets/CVE-2025-60209
+- wordpress-gravityforms/CVE-2024-13378
 - wordpress-grip-theme/CVE-2025-26735
 - wordpress-gulri-slider/CVE-2024-56223
 - wordpress-hash-form/CVE-2024-5085
@@ -9449,6 +9450,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-privatecontent/CVE-2025-26966
 - wordpress-privatecontent/CVE-2025-47627
 - wordpress-profilepress-pro/CVE-2024-9947
+- wordpress-propertyhive/CVE-2024-27985
 - wordpress-propovoice/CVE-2024-43941
 - wordpress-propovoice/CVE-2024-4747
 - wordpress-propovoice/CVE-2025-8422
@@ -9565,6 +9567,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-universam/CVE-2025-60238
 - wordpress-urna-theme/CVE-2025-54689
 - wordpress-user-messages/CVE-2024-13222
+- wordpress-userfeedback-lite/CVE-2024-0903
 - wordpress-userfeedback-lite/CVE-2024-5902
 - wordpress-vavo-core/CVE-2026-28570
 - wordpress-vayu-blocks/CVE-2024-10124
@@ -9620,6 +9623,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-optimize-by-xtraffic/CVE-2025-28970
 - wordpress-wp-parsidate/CVE-2024-11032
 - wordpress-wp-poll/CVE-2024-39655
+- wordpress-wp-polls/CVE-2024-13426
 - wordpress-wp-project-manager/CVE-2024-10520
 - wordpress-wp-recaptcha-integration/CVE-2024-8739
 - wordpress-wp-rest-cache/CVE-2025-52716
@@ -26924,6 +26928,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-ultimate-store-kit/CVE-2025-39588
 
 ## ultimateai-mock
+- wordpress-ultimateai/CVE-2024-9104
 - wordpress-ultimateai/CVE-2024-9105
 
 ## ultra-protect-mock
