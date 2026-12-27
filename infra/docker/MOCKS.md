@@ -12601,6 +12601,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-gdpr-cookie-consent/CVE-2026-75865
 - wordpress-geo-controller/CVE-2026-78286
 - wordpress-geo-mashup/CVE-2026-4060
+- wordpress-geo-my-wp/CVE-2024-47327
 - wordpress-geo-my-wp/CVE-2026-52715
 - wordpress-geo-my-wp/CVE-2026-85200
 - wordpress-geodirectory/CVE-2026-136488
@@ -12761,6 +12762,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-loginpress/CVE-2019-15872
 - wordpress-loginpress/CVE-2022-0347
 - wordpress-loginpress/CVE-2022-41839
+- wordpress-loops-and-logic/CVE-2024-47333
 - wordpress-loops-and-logic/loops-logic-unauthenticated-data-read
 - wordpress-lumise/CVE-2026-15323
 - wordpress-lumise/CVE-2026-9713
@@ -12848,6 +12850,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-newsletter/CVE-2022-1889
 - wordpress-newsletter/CVE-2023-4772
 - wordpress-newsletters-lite/CVE-2024-32953
+- wordpress-newsletters-lite/CVE-2024-47346
 - wordpress-newstatpress/CVE-2015-9311
 - wordpress-newstatpress/CVE-2015-9312
 - wordpress-newstatpress/CVE-2015-9313
@@ -13448,6 +13451,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-db-backup/CVE-2022-0255
 - wordpress-wp-db-backup/CVE-2022-1577
 - wordpress-wp-db-backup/CVE-2026-4030
+- wordpress-wp-downloadmanager/CVE-2024-47341
 - wordpress-wp-dummy-content-generator/CVE-2024-32599
 - wordpress-wp-duplicate-page/CVE-2022-2093
 - wordpress-wp-duplicate/CVE-2026-123751
@@ -13507,6 +13511,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-jobsearch/CVE-2024-43931
 - wordpress-wp-jobsearch/CVE-2024-47636
 - wordpress-wp-jobsearch/CVE-2024-8615
+- wordpress-wp-mail-catcher/CVE-2024-47339
 - wordpress-wp-maintenance-mode/CVE-2018-20154
 - wordpress-wp-maintenance-mode/CVE-2018-20155
 - wordpress-wp-maintenance-mode/CVE-2018-20156
