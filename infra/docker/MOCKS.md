@@ -10178,6 +10178,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - hadoop/CVE-2018-8009
 - hexpm/CVE-2026-129514
 - hortusfox/CVE-2026-134034
+- ibm-elm/CVE-2024-43184
 - ibm-elm/CVE-2025-36157
 - ibm-elm/CVE-2026-3660
 - idoit/CVE-2019-25581
@@ -30939,6 +30940,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-hits-counter/CVE-2024-53725
 - wordpress-tidy-up/CVE-2024-56015
 - wordpress-ultimate-classified-listings/CVE-2024-6529
+- wordpress-wp-emember/CVE-2024-5079
 - wordpress-wp-emember/CVE-2024-5715
 
 ## wp-lot5150-mock
@@ -30952,6 +30954,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-back-in-stock-notifier-for-woocommerce/CVE-2024-4038
 - wordpress-simple-basic-contact-form/CVE-2024-4144
 - wordpress-woo-orders-tracking/CVE-2024-4039
+
+## wp-lot5187-mock
+- wordpress-fs-product-inquiry/CVE-2024-4857
+- wordpress-widget-bundle/CVE-2024-4616
 
 ## wp-lot532-mock
 - wordpress-emojination-theme/CVE-2026-62014
