@@ -1676,6 +1676,7 @@ group "default" {
     "feast-registry-mock",
     "fedify-mock",
     "feedbin-mock",
+    "feedify-lot5140-mock",
     "femitter-ftp-mock",
     "femitter-ftp-rootrel-mock",
     "femitter-http-dot-mock",
@@ -21995,6 +21996,15 @@ target "feedbin-mock" {
   context    = "../docker/feedbin-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/feedbin-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "feedify-lot5140-mock" {
+  name       = "feedify-lot5140-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/feedify-lot5140-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/feedify-lot5140-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
