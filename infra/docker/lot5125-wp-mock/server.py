@@ -11,7 +11,8 @@ VULN = os.environ.get("LOT5125_MODE", "patched") == "vuln"
 PRODUCT = os.environ.get("MOCK_PRODUCT", "")
 MODE = os.environ.get("MOCK_MODE", "")
 
-# slug -> (readme title, plugin name, affected release, later release), shaped like the wordpress.org packages
+# slug -> (readme title, plugin name, affected release, later release). The later releases (except TagGator 3.1.0)
+# are hypothetical: they only exercise the version comparison.
 PLUGINS = {
     "posts-date-ranges": ('=== Posts Date Ranges ===', 'Posts Date Ranges', "3.0", "3.1"),
     "taggator": ('=== Plugin Name ===', 'TagGator', "1.54", "3.1.0"),
@@ -28,19 +29,26 @@ CONTRIBUTORS = {
 }
 # page traces the plugin leaves when it is active
 PAGES = {
-    "increase-sociability": ("/", "<html><body><p>Blog</p>\n<!-- Increase Socialability %s - http://www.preblogging.com/increase-sociability/ -->\n </body></html>"),
-    "comments-on-feed": ("/?cof_list=1", "<html><body dir=''>\n<!-- Comments On Feed %s Developed By Reza Moallemi - http://www.moallemi.ir/blog -->\n<div id=\"comments\"></div></body></html>"),
+    "increase-sociability": ("/", "<html><body><p>Blog</p>\n<!-- Increase Socialability %s - http://www.preblogging.com/increase-sociability/ -->\n </body></html>", "1.3"),
+    "comments-on-feed": ("/?cof_list=1", "<html><body dir=''>\n<!-- Comments On Feed %s Developed By Reza Moallemi - http://www.moallemi.ir/blog -->\n<div id=\"comments\"></div></body></html>", "1.2"),
 }
 
 
 def readme(slug, version):
-    title, name, _, _ = PLUGINS[slug]
-    if slug == "taggator" and version != PLUGINS[slug][2]:
+    title, name, old, _ = PLUGINS[slug]
+    vuln = version == old
+    stable, changelog = version, "\n== Changelog ==\n\n= %s =\n* Release.\n" % version
+    if slug == "comments-on-feed":
+        stable = '"trunk"'  # quoted "trunk": the release is only in the changelog
+    if vuln and slug == "taggator":
+        stable, changelog = "1.5", ""  # the 1.54 readme says 1.5 and has no changelog
+    if vuln and slug == "increase-sociability":
+        stable, changelog = "1.3", ""
+    if not vuln and slug == "taggator":
         title = "=== TagGator ==="  # the rewritten release renamed its readme heading
-    # Comments On Feed ships a quoted "trunk" stable tag: the release is only in the changelog.
-    stable = '"trunk"' if slug == "comments-on-feed" else version
-    return "\ufeff%s\n%sStable tag: %s\n\n%s lets your feed visitors write comments.\n\n== Changelog ==\n\n= %s =\n* Release.\n" % (
-        title, CONTRIBUTORS[slug], stable, name, version)
+    text = "\ufeff%s\n%sStable tag: %s\n\n%s plugin; comments in the feed.\n%s" % (
+        title, CONTRIBUTORS[slug], stable, name, changelog)
+    return text.replace("\n", "\r\n")
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -70,10 +78,13 @@ class Handler(BaseHTTPRequestHandler):
             if MODE == "other":
                 return self._send(200, "=== Another Plugin ===\nStable tag: 0.1\n", "text/plain")
             return self._send(200, readme(PRODUCT, version), "text/plain; charset=UTF-8")
-        if PRODUCT in PAGES and MODE != "other":
-            page, html = PAGES[PRODUCT]
+        if PRODUCT in PAGES:
+            page, html, fixed = PAGES[PRODUCT]
             if path + ("?" + url.query if url.query else "") == page:
-                return self._send(200, html % version)
+                if MODE == "other":
+                    return self._send(200, "<html><body><!-- Another Plugin 0.1 - http://example.invalid/ --></body></html>")
+                # the affected package hard-codes the marker; no later release exists
+                return self._send(200, html % (fixed if VULN else new))
         self._send(404, "<html><body>Not found</body></html>")
 
 

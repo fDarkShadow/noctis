@@ -1,9 +1,9 @@
 {
-  "wordpress-comments-on-feed/CVE-2024-54406.yaml": "e816e4a5016b618488eba2dcca9951a0d54956c726e6361762aa365ffe384347",
-  "wordpress-increase-sociability/CVE-2024-54395.yaml": "ca17009d265bbc76d246f3c0d18ea9f950b781d77c1b3ade8bfe7c40b9ba65ca",
+  "wordpress-comments-on-feed/CVE-2024-54406.yaml": "ef043e973a437913b44d1eb1b40d10877ad702bbddc73c7ef8588e6771241ee1",
+  "wordpress-increase-sociability/CVE-2024-54395.yaml": "44ddda1d62f7bcd553651e9a63e3650cb51a06fdd730e56587c27d553557c3a3",
   "wordpress-mg-post-contributors/CVE-2024-51701.yaml": "01213a92986a898fe5697f7d7429dda2c81899722e3ed9b92116738f0f76024b",
   "wordpress-posts-date-ranges/CVE-2024-54387.yaml": "b934dafebe18ee05bac192ca81800146161f08954f24f58301e3497cdd19ce24",
-  "wordpress-taggator/CVE-2024-54390.yaml": "d571d9c42cf515d6716937d190231f5ebd0e3b023fe2f585502a5a058986a183",
+  "wordpress-taggator/CVE-2024-54390.yaml": "ba463e7c4929324489ba213af2e8faec0446c1de8dd36d77e3fa74d5ac790efa",
   "wordpress-truenorth-srcset/CVE-2024-51702.yaml": "d5e75f432bebacb11cc5e10d9767d7b33d4d050b52267fc390daa004aa5e80e1",
   "wordpress-visual-recent-posts/CVE-2024-54403.yaml": "8eb06a13276f9140fd883db2e88b4103e29b833e450074c3a4c95cbad8f2ab6a",
   "wordpress-wp-basics/CVE-2024-51703.yaml": "aa68459a11d5f325bc29f2025700897959c7a3941480e627260f5e64749a4e87",
