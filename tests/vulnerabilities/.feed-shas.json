@@ -113,7 +113,7 @@
   "wordpress-wc-gsheetconnector/CVE-2024-1562.yaml": "ad8805367a4fbbf5771870c908adf89466dc4a98f29f50b44c348cd27a5474e9",
   "wordpress-wp-club-manager/CVE-2024-1177.yaml": "19676dd55cde008c397d5972de7929f27e28060107ad98770074eb45a033015b",
   "wordpress-wp-ultimate-review/CVE-2024-21746.yaml": "3c334c14f6488c5b5f1174bae9ec8952524b8af43d2d2e8702d9a2d5fb2852ed",
-  "wordpress-wpupper-share-buttons/CVE-2024-4997.yaml": "5ff73da7db30c8648d679d7745a36b8f976c7996c1fbc3d638356e4eca8b8205",
+  "wordpress-wpupper-share-buttons/CVE-2024-4997.yaml": "a972be085aa3e4ae9f1ffac8df0b0b6e4466c3f8c5819117763133f11d8c7328",
   "wordpress-yotpo/CVE-2024-9356.yaml": "49e37507350b1288270b9fb8897c12b7a6eb41804054d57810ebf571b67f29d7",
   "casdoor/CVE-2024-41658.yaml": "6cead139a80c65809919706ce5bf785c41e5943d677f7f5309e9722ce55831b2",
   "churchcrm/CVE-2024-25895.yaml": "9820d6f0c6613947289a88afdabe1dade11ede7af34662110f688c4bec289d72",
