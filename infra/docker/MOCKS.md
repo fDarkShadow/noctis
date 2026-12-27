@@ -5684,6 +5684,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## eventum-login-xss-mock
 - eventum/eventum-login-email-xss
 
+## everest-backup-10028-mock
+- wordpress-everest-backup/CVE-2024-10028
+
 ## everest-forms-pro-5927-mock
 - wordpress-everest-forms-pro/CVE-2025-5927
 
@@ -13920,6 +13923,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ibm-verify-access-mock
 - ibm-verify-access/CVE-2025-36354
 - ibm-verify-access/ibm-verify-access-deserialization-rce
+
+## ibm-verify-privilege-mock
+- ibm-security-verify-privilege/CVE-2024-31887
 
 ## ibm-wcm-0714-mock
 - ibm-wcm/CVE-2010-0714
@@ -25132,6 +25138,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## totemomail-mock
 - totemomail/CVE-2024-28064
+
+## totolink-ex200-mock
+- totolink-ex200/CVE-2024-31816
+- totolink-ex200/CVE-2024-31817
 
 ## totolink-n300rt-mock
 - totolink-n300rt/CVE-2025-34319
