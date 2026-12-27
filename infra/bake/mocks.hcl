@@ -424,6 +424,7 @@ group "default" {
     "avtech-verifycode-mock",
     "awcm-1668-mock",
     "awcm-mock",
+    "awesome-support-30539-mock",
     "awiki-index-page-lfi-mock",
     "awkblog-mock",
     "awstats-awredir-xss-mock",
@@ -1284,6 +1285,7 @@ group "default" {
     "directory-manager-mock",
     "directory-php-mock",
     "directory-serve-mock",
+    "directus-mock",
     "dirphp-mock",
     "discard-service-tcp-mock",
     "discloser-mock",
@@ -3223,6 +3225,7 @@ group "default" {
     "matt-wright-guestbook-mock",
     "mattermost-2445-mock",
     "mattermost-detect-mock",
+    "mautic-mock",
     "maxaddons-wzone-xstore-xss-mock",
     "maxsite-70554-mock",
     "maxsite-87927-mock",
@@ -3678,6 +3681,7 @@ group "default" {
     "newsportal-post-xss-mock",
     "nextcloud-mcp-mock",
     "nextcloudpi-mock",
+    "nextgen-gallery-3097-mock",
     "nextgen-gallery-filetree-mock",
     "nextgen-smooth-gallery-xss-mock",
     "nextjs-mock",
@@ -6220,6 +6224,7 @@ group "default" {
     "wordpress-cve-2024-lot5222-mock",
     "wordpress-cve-2024-lot5240-mock",
     "wordpress-cve-2024-lot5336-mock",
+    "wordpress-cve-2024-lot5370-mock",
     "wordpress-cve-2024-revi-jtexpress-mock",
     "wordpress-dash-mock",
     "wordpress-debug-tool-mock",
@@ -6235,6 +6240,7 @@ group "default" {
     "wordpress-dyapress-mock",
     "wordpress-dzs-videogallery-source-xss-mock",
     "wordpress-dzs-videogallery-xss-mock",
+    "wordpress-easy-digital-downloads-2302-mock",
     "wordpress-easy-form-builder-mock",
     "wordpress-easy-post-submission-mock",
     "wordpress-ebook-download-mock",
@@ -6375,6 +6381,7 @@ group "default" {
     "wordpress-lot5339-mock",
     "wordpress-lot5342-mock",
     "wordpress-lot5343-mock",
+    "wordpress-lot5349-mock",
     "wordpress-lot5361-mock",
     "wordpress-lot57-mock",
     "wordpress-lot609-mock",
@@ -11032,6 +11039,15 @@ target "awcm-mock" {
   context    = "../docker/awcm-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/awcm-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "awesome-support-30539-mock" {
+  name       = "awesome-support-30539-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/awesome-support-30539-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/awesome-support-30539-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -18735,6 +18751,15 @@ target "directory-serve-mock" {
   context    = "../docker/directory-serve-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/directory-serve-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "directus-mock" {
+  name       = "directus-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/directus-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/directus-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -36088,6 +36113,15 @@ target "mattermost-detect-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "mautic-mock" {
+  name       = "mautic-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mautic-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mautic-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "maxaddons-wzone-xstore-xss-mock" {
   name       = "maxaddons-wzone-xstore-xss-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -40146,6 +40180,15 @@ target "nextcloudpi-mock" {
   context    = "../docker/nextcloudpi-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/nextcloudpi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "nextgen-gallery-3097-mock" {
+  name       = "nextgen-gallery-3097-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/nextgen-gallery-3097-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/nextgen-gallery-3097-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -62898,6 +62941,15 @@ target "wordpress-cve-2024-lot5336-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-cve-2024-lot5370-mock" {
+  name       = "wordpress-cve-2024-lot5370-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-cve-2024-lot5370-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-cve-2024-lot5370-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-cve-2024-revi-jtexpress-mock" {
   name       = "wordpress-cve-2024-revi-jtexpress-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -63030,6 +63082,15 @@ target "wordpress-dzs-videogallery-xss-mock" {
   context    = "../docker/wordpress-dzs-videogallery-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-dzs-videogallery-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-easy-digital-downloads-2302-mock" {
+  name       = "wordpress-easy-digital-downloads-2302-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-easy-digital-downloads-2302-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-easy-digital-downloads-2302-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -64290,6 +64351,15 @@ target "wordpress-lot5343-mock" {
   context    = "../docker/wordpress-lot5343-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-lot5343-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-lot5349-mock" {
+  name       = "wordpress-lot5349-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-lot5349-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-lot5349-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
