@@ -1,7 +1,7 @@
 {
   "wordpress-coreactivity/CVE-2024-0852.yaml": "2b49891d7967b3fe956d1360752f5267edc85cb4f85f866c63ad575e4e9116d6",
-  "adobe-connect/CVE-2024-54034.yaml": "d4efe821461718eaeb0a1ce0432b2107023a209f9fc261ef67c038b7aff3410e",
-  "vtiger-crm/CVE-2024-44779.yaml": "7816661a01224d5ca7756537e556111ff48a835b01d49a68a06285b554ffbecc",
+  "adobe-connect/CVE-2024-54034.yaml": "b6e8fb542eca13b805001b95695158f1cd54a8fb1d2511bb7e9365f45ab49c80",
+  "vtiger-crm/CVE-2024-44779.yaml": "4f5b181007e564d04b26a7e891b82b0feb6b57b11b6998d89cd2d33fa9b1175e",
   "wordpress-masteriyo/CVE-2024-43158.yaml": "d3bd9f949542e0ab93c7ef303b113274f941459aac0c238e2fe6941921928c48",
   "wordpress-checkout-plugins-stripe/CVE-2024-43315.yaml": "0dfdf8b00c98be44901b6052cd23b090d498f16c17c8923935aebb2dbc25aeb2",
   "wordpress-wptravelly/CVE-2024-43212.yaml": "316a82c663ed81c4e3bae9b7dd4960a104b7cb3f4ef4fce3e0d9a12c0d99a77a",
