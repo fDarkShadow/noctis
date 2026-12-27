@@ -1441,6 +1441,7 @@ group "default" {
     "douran-portal-mock",
     "download-counter-mock",
     "download-manager-2098-mock",
+    "download-manager-password-leak-mock",
     "dragonfly-mock",
     "draytek-41591-mock",
     "draytek-50994-mock",
@@ -20099,6 +20100,15 @@ target "download-manager-2098-mock" {
   context    = "../docker/download-manager-2098-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/download-manager-2098-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "download-manager-password-leak-mock" {
+  name       = "download-manager-password-leak-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/download-manager-password-leak-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/download-manager-password-leak-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
