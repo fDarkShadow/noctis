@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
-"""WordPress mock for lot 5261: MOCK_PRODUCT tainacan | tagdiv | pet, MOCK_MODE vuln | patched | other | escaped."""
+"""WordPress mock for lot 5261: MOCK_PRODUCT tainacan | tagdiv | pet, MOCK_MODE vuln | patched | other | escaped | noarchive."""
 import os
-from html import escape
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from urllib.parse import unquote, urlsplit
 
@@ -36,15 +35,17 @@ class Handler(BaseHTTPRequestHandler):
         css = f"/wp-content/themes/{theme}/style.css"
         if path == css:
             name = "Other Theme" if MODE == "other" else "Tainacan Interface"
-            version = "2.7.3" if MODE == "patched" else "2.7.1"
+            version = {"patched": "2.7.3", "escaped": "2.7.2"}.get(MODE, "2.7.1")
             return self._send(200, f"/*\nTheme Name: {name}\nVersion: {version}\n*/\n", "text/css")
-        if path != "/":
+        if path != "/" or MODE == "noarchive":
             return self._send(404, "Not found")
         address = unquote(query)
         if MODE in ("patched", "escaped"):
-            address = escape(address).replace("&amp;", "&#038;")
+            # esc_url drops quotes and angle brackets and writes & as &#038;
+            address = address.translate(str.maketrans("", "", '"<>')).replace("&", "&#038;")
+        amp = "&#038;" if MODE in ("patched", "escaped") else "&"
         self._send(200, f"""<html><head><link rel="stylesheet" href="{PREFIX}{css}"></head><body>
-<a class="dropdown-item" href="/?{address}&orderby=date">Creation date</a></body></html>""")
+<a class="dropdown-item" href="/?{address}{amp}orderby=date">Creation date</a></body></html>""")
 
     def tagdiv(self, path, query):
         plugin = "other-composer" if MODE == "other" else "td-composer"
@@ -59,9 +60,9 @@ class Handler(BaseHTTPRequestHandler):
         if path != "/wp-content/plugins/pet-manager/readme.txt":
             return self._send(404, "Not found")
         name = "Other Plugin" if MODE == "other" else "Pet Manager"
-        # No fixed release exists: the clean build stands for a later, hypothetical one.
-        version = "1.5" if MODE == "patched" else "1.4"
-        self._send(200, f"=== {name} ===\nStable tag: {version}\n", "text/plain")
+        # as published: 1.5 keeps "Stable tag: 1.4" and only its changelog names it
+        newest = "= 1.5 =\n" if MODE == "patched" else ""
+        self._send(200, f"=== {name} ===\nStable tag: 1.4\n\n== Changelog ==\n{newest}= 1.4 =\n= 1.3 =\n", "text/plain")
 
 
 if __name__ == "__main__":
