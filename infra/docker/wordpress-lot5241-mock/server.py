@@ -78,15 +78,19 @@ class Handler(BaseHTTPRequestHandler):
         if "rest_route" in query:
             host = self.headers.get("Host", "localhost")
             return self._send(200, '[{"link":"http:\\/\\/%s\\/stock\\/"}]' % host, "application/json")
-        if url.path == "/":
-            return self._send(200, '<html><body><a href="/stock/">Stock</a></body></html>')
+        # the plugin's assets are on every page of the site, listing or not
+        assets = "<style>.wpinventory_message{color:red}</style><script>var wpinventory = {};</script>"
+        if url.path == "/" or url.path.startswith("/page"):
+            links = "".join('<a href="/page%d/">p</a>' % i for i in range(6))
+            return self._send(200, '<html>%s<body>%s<a href="/stock/">Stock</a></body></html>' % (assets, links))
         if url.path != "/stock/":
             return self._send(404, "Not found")
         message = query.get("message", [""])[0]
         if not VULN or VARIANT == "other":
             message = html.escape(message)
         box = "wpinventory_message" if VARIANT != "other" else "shop-message"
-        return self._send(200, '<div class="%s">%s</div><p>No Inventory Items</p>' % (box, message))
+        return self._send(200, '%s<div class="%s">%s</div><p class="%s">No Inventory Items</p>'
+                          % (assets, box, message, "wpinventory_warning" if VARIANT != "other" else "empty"))
 
 
 if __name__ == "__main__":

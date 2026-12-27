@@ -17027,7 +17027,7 @@
   "wordpress-wp-hotel-booking/CVE-2024-3605.yaml": "eeab88e33ad5ac52c541642223f86ebc20630a73043dc8b906ec2a5715451776",
   "wordpress-wp-inject/CVE-2018-5284.yaml": "393686749e583ccabc2500e4ef9633f32ddf779fa40b01b877fd29c39a2548a9",
   "wordpress-wp-inject/CVE-2018-5285.yaml": "a372a6ce5aaa9c86a6a64599b93b8bd8d088b92effb2c45377433cfa35d7a014",
-  "wordpress-wp-inventory-manager/CVE-2024-13434.yaml": "68d198d611dcf51308ad0294a57488c23a741c5deff2109d5b81020d162fc4c1",
+  "wordpress-wp-inventory-manager/CVE-2024-13434.yaml": "1e1bf16682b3ffdd7c91601dbbbed4c6b838c6e559a753e282f425f28842b5dd",
   "wordpress-wp-job-board-pro/CVE-2024-12213.yaml": "18fefd62a7353b543722b67e21bac640ee436565a402bf0b43d90f7254c42e21",
   "wordpress-wp-job-portal/CVE-2024-11711.yaml": "64fb4f071cd256bc2ca50a0156e3f64cd27b303b4cd238075c3a7ebc30a95cba",
   "wordpress-wp-job-portal/CVE-2024-7950.yaml": "132b3af4206dd59960efd843dd6a65bc5bcf19ecd7fdfedb09ae41baf8797955",
