@@ -627,6 +627,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## amqp-mock
 - general/amqp-service
 
+## amr-lgpd-explara-leadboxer-mock
+- wordpress-ai-responsive-gallery-album/CVE-2024-52467
+- wordpress-amr-shortcodes/CVE-2024-52464
+- wordpress-explara-events/CVE-2024-52466
+- wordpress-leadboxer/CVE-2024-52468
+- wordpress-lgpd-framework/CVE-2024-52465
+
 ## amsi-download-mock
 - amsi/amsi-download-file-read
 

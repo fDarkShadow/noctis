@@ -196,6 +196,7 @@ group "default" {
     "amcrest-mock",
     "ampache-login-xss-mock",
     "amqp-mock",
+    "amr-lgpd-explara-leadboxer-mock",
     "amsi-download-mock",
     "an-guestbook-mock",
     "an-image-gallery-mock",
@@ -8759,6 +8760,15 @@ target "amqp-mock" {
   context    = "../docker/amqp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/amqp-mock:${variant}"]
+}
+
+target "amr-lgpd-explara-leadboxer-mock" {
+  name       = "amr-lgpd-explara-leadboxer-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/amr-lgpd-explara-leadboxer-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/amr-lgpd-explara-leadboxer-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "amsi-download-mock" {
