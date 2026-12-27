@@ -1745,9 +1745,11 @@ group "default" {
     "flir-camera-mock",
     "flir-stream-mock",
     "floci-mock",
+    "flowise-36422-mock",
     "flowise-8181-mock",
     "flowise-8943-mock",
     "flowise-lot638-mock",
+    "flowise-xss-mock",
     "flowmon-mock",
     "fluent-async-ssrf-mock",
     "fluentform-settings-mock",
@@ -2997,6 +2999,7 @@ group "default" {
     "lot516-mock",
     "lot5172-mock",
     "lot5176-wp-mock",
+    "lot5194-mock",
     "lot5197-mock",
     "lot558-2026-mock",
     "lot565-2026-mock",
@@ -4064,6 +4067,7 @@ group "default" {
     "phoenix-storybook-mock",
     "phoniebox-3798-mock",
     "phoniebox-mock",
+    "phormer-mock",
     "phorum-4561-mock",
     "photopost-mock",
     "photosmash-action-xss-mock",
@@ -6285,6 +6289,7 @@ group "default" {
     "wordpress-pods-115511-mock",
     "wordpress-pods-ajax-mock",
     "wordpress-popup-by-supsystic-73381-mock",
+    "wordpress-popup4phone-mock",
     "wordpress-premium-2026-mock",
     "wordpress-printcart-19803-mock",
     "wordpress-printcart-9725-mock",
@@ -22666,6 +22671,15 @@ target "floci-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "flowise-36422-mock" {
+  name       = "flowise-36422-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/flowise-36422-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/flowise-36422-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "flowise-8181-mock" {
   name       = "flowise-8181-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -22690,6 +22704,15 @@ target "flowise-lot638-mock" {
   context    = "../docker/flowise-lot638-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/flowise-lot638-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "flowise-xss-mock" {
+  name       = "flowise-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/flowise-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/flowise-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -33863,6 +33886,15 @@ target "lot5176-wp-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "lot5194-mock" {
+  name       = "lot5194-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lot5194-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lot5194-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "lot5197-mock" {
   name       = "lot5197-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -43406,6 +43438,15 @@ target "phoniebox-mock" {
   context    = "../docker/phoniebox-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phoniebox-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phormer-mock" {
+  name       = "phormer-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phormer-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phormer-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -63288,6 +63329,15 @@ target "wordpress-popup-by-supsystic-73381-mock" {
   context    = "../docker/wordpress-popup-by-supsystic-73381-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-popup-by-supsystic-73381-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-popup4phone-mock" {
+  name       = "wordpress-popup4phone-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-popup4phone-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-popup4phone-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
