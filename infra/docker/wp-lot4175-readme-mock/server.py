@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # Mock for the Cryptocurrency Widgets For Elementor (CVE-2024-53739), Kali Forms (CVE-2024-22305), Layouts for
 # Elementor (CVE-2024-30533) and Total Upkeep (CVE-2024-24869) tests. LOT_PRODUCT picks the plugin, LOT_MODE the
-# build, LOT_VARIANT an edge case: other (another plugin's readme), old (Total Upkeep 1.14.9), catchall (every
+# build, LOT_VARIANT an edge case: other (another plugin's readme), old (Total Upkeep 1.14.9), legacy (1.11.8, readme titled BoldGrid Backup), catchall (every
 # other path answers an empty 200), denied (the command-line script answers 403).
 import os
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -44,6 +44,8 @@ class Handler(BaseHTTPRequestHandler):
         version = vulnerable if VULN else fixed
         if VARIANT == "old":
             version = "1.14.9"
+        if VARIANT == "legacy":
+            title, version = "BoldGrid Backup", "1.11.8"
         base = f"/wp-content/plugins/{slug}/"
         if path == base + readme:
             if VARIANT == "other":
