@@ -22477,6 +22477,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## plain-http-on-tls-mock
 - general/plain-http-on-tls-port
 
+## planaday-lot5216-mock
+- wordpress-nps-computy/CVE-2024-11807
+- wordpress-pingmeter-uptime-monitoring/CVE-2024-11808
+- wordpress-pkt1-centro-de-envios/CVE-2024-11806
+- wordpress-planaday-api/CVE-2024-11804
+- wordpress-quick-license-manager/CVE-2024-11805
+
 ## plane-30244-mock
 - plane/CVE-2026-30244
 
