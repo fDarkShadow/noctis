@@ -23961,6 +23961,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - sonicwall-sma/CVE-2024-38475
 
 ## sonicwall-sma1000-mock
+- sonicwall-sma1000/CVE-2024-45317
 - sonicwall-sma1000/CVE-2025-2170
 - sonicwall-sma1000/CVE-2025-23006
 - sonicwall-sma1000/CVE-2025-40595
@@ -26722,6 +26723,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## whatsupgold-testcontroller-mock
 - whatsupgold/CVE-2024-4883
 - whatsupgold/CVE-2024-4884
+- whatsupgold/CVE-2024-5010
 
 ## whd-26399-mock
 - whd/CVE-2025-26399
@@ -27715,11 +27717,17 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-fiber-admin-mock
 - wordpress-fiber-admin/CVE-2026-121491
 
+## wordpress-file-manager-advanced-trash-mock
+- wordpress-file-manager-advanced/CVE-2024-5598
+
 ## wordpress-file-manager-pro-mock
 - wordpress-file-manager-pro/CVE-2024-8746
 
 ## wordpress-filedownload-mock
 - wordpress/wordpress-filedownload-path-traversal
+
+## wordpress-fileorganizer-trash-mock
+- wordpress-fileorganizer/CVE-2024-5599
 
 ## wordpress-flexible-chat-mock
 - wordpress-flexible-chat/CVE-2026-116861
