@@ -17797,6 +17797,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-print-invoices-packing-slip-labels-for-woocommerce/CVE-2024-3216
 - wordpress-woo-product-feed-pro/CVE-2024-32513
 
+## lot5387-wp-mock
+- wordpress-elementskit-lite/CVE-2024-37255
+- wordpress-elementskit-lite/CVE-2024-6455
+- wordpress-masterstudy-elementor-widgets/CVE-2024-37269
+- wordpress-metform/CVE-2024-4266
+- wordpress-trustedlogin-vendor/CVE-2024-37270
+
 ## lot558-2026-mock
 - dagu/CVE-2026-126752
 - dialoqbase/CVE-2026-63189
