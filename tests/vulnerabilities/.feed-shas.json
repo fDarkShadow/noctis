@@ -1,7 +1,6 @@
 {
   "archer/CVE-2024-26309.yaml": "9f3a4fd002da951fd1db48cc50d4ac474a3b9efd0f5239c537c8e0e2093173bd",
-  "archer/CVE-2024-49208.yaml": "61d4406626c670e75ef19eb2621a9ce311ace39a8c6c9b3ba4cf46eacf5afd94",
-  "netapp-storagegrid/CVE-2024-21984.yaml": "0c2413790656bb15851e715bcbe8219af2ac0d44fc1181a814d68cd8ed406c9f",
+  "netapp-storagegrid/CVE-2024-21984.yaml": "6360635cb80ab1ee6cc078b2c12b64e0e8edebc073cafb0af6fc082ced745369",
   "phpgurukul-covid19-tms/CVE-2024-55268.yaml": "285315fd1ee8fcd50a45aea0e27f31fec74027edae541b89535dcc89e5d77240",
   "airc-mynet/CVE-2024-25812.yaml": "68966a2e0320186ca2ebf43d4c61548cfab3690304e41edb0eadb2befc422735",
   "airc-mynet/CVE-2024-25814.yaml": "972e87e78a6df0e553eb5d322a9428e668999caedcb58ebf30216cad599366a2",

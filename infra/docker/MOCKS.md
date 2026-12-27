@@ -991,7 +991,6 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## archer-mock
 - archer/CVE-2024-26309
-- archer/CVE-2024-49208
 
 ## archibus-mock
 - archibus/CVE-2026-107187
