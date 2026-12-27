@@ -6209,6 +6209,7 @@ group "default" {
     "wordpress-levelfour-storefront-mock",
     "wordpress-lfi-2335-mock",
     "wordpress-library-management-system-mock",
+    "wordpress-listivo-theme-xss-mock",
     "wordpress-local-sync-mock",
     "wordpress-lot113-mock",
     "wordpress-lot133-mock",
@@ -6344,6 +6345,7 @@ group "default" {
     "wordpress-reveal-listing-mock",
     "wordpress-riaxe-mock",
     "wordpress-sagepay-4549-mock",
+    "wordpress-seo-tools-xss-mock",
     "wordpress-serped-net-mock",
     "wordpress-setup-config-mock",
     "wordpress-sf-booking-mock",
@@ -62643,6 +62645,15 @@ target "wordpress-library-management-system-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-listivo-theme-xss-mock" {
+  name       = "wordpress-listivo-theme-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-listivo-theme-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-listivo-theme-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-local-sync-mock" {
   name       = "wordpress-local-sync-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -63855,6 +63866,15 @@ target "wordpress-sagepay-4549-mock" {
   context    = "../docker/wordpress-sagepay-4549-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-sagepay-4549-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-seo-tools-xss-mock" {
+  name       = "wordpress-seo-tools-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-seo-tools-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-seo-tools-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

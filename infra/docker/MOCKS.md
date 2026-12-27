@@ -12713,6 +12713,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-duplicate-wp-page-post/CVE-2022-2152
 - wordpress-dyn-business-panel/CVE-2024-13055
 - wordpress-easy-appointments/CVE-2026-2262
+- wordpress-easy-broken-link-checker/CVE-2024-13868
 - wordpress-easy-fancybox/CVE-2019-16524
 - wordpress-easy-real-estate/CVE-2024-32555
 - wordpress-easy-wp-smtp/CVE-2020-35234
@@ -13090,6 +13091,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-mdtf/CVE-2026-54845
 - wordpress-media-from-ftp/CVE-2018-5310
 - wordpress-medicenter-theme/CVE-2025-54014
+- wordpress-memberpress/CVE-2024-1412
 - wordpress-memberpress/CVE-2024-43956
 - wordpress-membership-by-supsystic/CVE-2020-37244
 - wordpress-membership-for-woocommerce/CVE-2025-67909
@@ -19919,6 +19921,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - nagios-xi/nagios-xi-nagiosim-service-sqli
 
 ## nagios-xi-version-mock
+- nagios-xi/CVE-2024-13993
 - nagios-xi/CVE-2024-13994
 - nagios-xi/CVE-2024-54961
 
@@ -29064,6 +29067,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-library-management-system/CVE-2025-12707
 - wordpress-library-management-system/CVE-2026-12582
 
+## wordpress-listivo-theme-xss-mock
+- wordpress-listivo-theme/CVE-2024-13867
+
 ## wordpress-local-sync-mock
 - wordpress-wp-duplicate/CVE-2026-123751
 - wordpress-wp-duplicate/CVE-2026-14491
@@ -29709,6 +29715,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-sagepay-4549-mock
 - wordpress/CVE-2014-4549
+
+## wordpress-seo-tools-xss-mock
+- wordpress-seo-automatic-seo-tools/CVE-2024-13853
 
 ## wordpress-serped-net-mock
 - wordpress-serped-net/CVE-2025-28998
