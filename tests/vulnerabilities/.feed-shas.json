@@ -1,6 +1,6 @@
 {
-  "alpine-halo9/CVE-2024-23962.yaml": "d61ff4b9ba7a816e625a67625bb09e80757a85e6ea6bb163b1d9be6bd6ff8a9c",
-  "folio/CVE-2024-23685.yaml": "2a3323bd572e93f26a0662e8f3939c0d7bd48720f97399c89237e7cd7cd689f6",
+  "alpine-halo9/CVE-2024-23962.yaml": "5ad546fe90a91c0ea411c10d00f09af76104d7c45455d5b5c07f43aed0ac66f9",
+  "folio/CVE-2024-23685.yaml": "4ff1171822d1e0642094eb49d3e7d98cc0caf94bc4010bd0c51c2567d6111056",
   "wordpress-friends/CVE-2024-12028.yaml": "b2640c85395484134da2298049a496784f9e0894259ef71a61e405e76fd69867",
   "wordpress-directorist/CVE-2024-12041.yaml": "1f6e019f9e9934463ff0f142479ab4b52c510bcae386128b7087118dbaac07f7",
   "wordpress-evergreen-content-poster/CVE-2024-12071.yaml": "c9664ba4e271115ca2091991099fe43fde5d9a7aeed564f4146b59bd9aedc6e7",
@@ -9,7 +9,7 @@
   "wordpress-marketking/CVE-2024-12413.yaml": "529c7c724b9f892465de4f6fb8933d435d9e74de355be98c78049cbf96c37f32",
   "wordpress-multi-step-form/CVE-2024-12427.yaml": "beefc69985af14751c069546ffd3f955468648f6b8965814ea1a0bfdb0843d95",
   "wordpress-clickdesigns/CVE-2024-12559.yaml": "45430bc5eeea6526e2a6755a583cef71a0efbcfa3f69e501299474d4cd5939f1",
-  "wordpress-pilotpress/CVE-2024-23524.yaml": "b296798ba19c4fce86b0a458b401d7e69ee90f36a007ddf6cd8c7abaef7bdd48",
+  "wordpress-pilotpress/CVE-2024-23524.yaml": "bb65fa5ac55d4bb7df71afafadb301ec39b01aa74c748beff2657474acff7c0e",
   "wordpress-post-thumbnail-editor/CVE-2024-24845.yaml": "3bd0b3609d204e06ec59ea6a17a11539b8f3a6bba7f7312b55481858822ec4ee",
   "wordpress-suremembers/CVE-2024-12434.yaml": "31ad2d0cbfefb0a66e440e475d3c035736f5caf0dd27b3f1d3dad848736bebcb",
   "wordpress-poll-maker/CVE-2024-12575.yaml": "e469ec5ece843ee675cac3cd590b8fe726a02f26f59cffe097835e1aa885dd09",

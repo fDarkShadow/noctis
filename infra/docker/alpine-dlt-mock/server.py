@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """DLT daemon on TCP 3490. DLT_MODE: vuln answers control requests (little-endian daemon), vuln_be is big-endian
-with log traffic first, patched (authenticating proxy) accepts and stays silent, echo sends the request back."""
+with log traffic first, vuln_backlog sends 1 MiB of buffered logs first, patched (authenticating proxy) accepts and stays silent, echo sends the request back."""
 import os
 import socketserver
 import struct
@@ -20,13 +20,15 @@ class Handler(socketserver.BaseRequestHandler):
         big = MODE == "vuln_be"
         if big:
             self.request.sendall(message(b"x" * 400, 0x41, b"APP\x00", b"CTX\x00", True))
+        if MODE == "vuln_backlog":
+            self.request.sendall(message(b"x" * 1000, 0x41, b"APP\x00", b"CTX\x00", False) * 1024)
         while True:
             data = self.request.recv(4096)
             if not data:
                 return
             if MODE == "echo":
                 self.request.sendall(data)
-            elif MODE in ("vuln", "vuln_be") and data[-4:] == b"\x13\x00\x00\x00":
+            elif MODE in ("vuln", "vuln_be", "vuln_backlog") and data[-4:] == b"\x13\x00\x00\x00":
                 order = ">" if big else "<"
                 payload = struct.pack(order + "IBI", 0x13, 0, len(VERSION)) + VERSION
                 self.request.sendall(message(payload, 0x26, b"DA1\x00", b"DC1\x00", big))
