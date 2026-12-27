@@ -48,6 +48,9 @@ class Handler(BaseHTTPRequestHandler):
             return self._catchall()
         url = urlsplit(self.path)
         query = parse_qs(url.query)
+        if MODE == "echo":
+            # Not the plugin: repeats every query value unescaped.
+            return self._send(200, "".join(f"<p value=\"{v}\">'{v}'</p>" for vs in query.values() for v in vs))
         if url.path == f"{DIR}/wp-content/plugins/{SLUG}/readme.txt":
             title = "Some Other Plugin" if MODE == "other" else TITLE
             stable = "trunk" if APP == "mobile" else (OLD if VULN else NEW)
@@ -78,6 +81,8 @@ class Handler(BaseHTTPRequestHandler):
         form = parse_qs(self.rfile.read(length).decode())
         if MODE == "catchall":
             return self._catchall()
+        if MODE == "echo":
+            return self._send(200, "".join(f'<input class="wpd_home_id" value="{addslashes(v)}">' for vs in form.values() for v in vs))
         path = urlsplit(self.path).path
         if APP != "docs" or MODE in ("other", "readme_only") or path != f"{DIR}/docs/":
             return self._send(404, "Not found")
