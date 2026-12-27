@@ -3545,7 +3545,7 @@
   "gofound/CVE-2026-120444.yaml": "67bd0d48a957ca807cf17f401b9d8c42c519239eca5c0b28803563d167bf4f6f",
   "wordpress-advanced-advertising-system/CVE-2024-49624.yaml": "6ac922b3e07135121d300a87ded9a777741fa1d763c9182756047f6ccd995507",
   "wordpress-asgaros-forum/CVE-2024-22284.yaml": "0ea7c950ab1225f7bc80b715008a8233a1a463c0c1710d57393ee4d2c6283e23",
-  "wordpress-crew-hrm/CVE-2024-43252.yaml": "3adce7ffeaf1049406a739219ae70c6fb1ec11657d07453ec3911af1cadfd4b7",
+  "wordpress-crew-hrm/CVE-2024-43252.yaml": "cc1554ffbd97c8f057850cd0d820e5ee1ef02c9ed8b3de07ca139b041fd9aee9",
   "wordpress-listingpro/CVE-2024-39619.yaml": "30834a833cd84ce2a504b42f293fa179891f9c5cba6020402748d5a5df9c1559",
   "wordpress-s2member/CVE-2024-51815.yaml": "e0c7b56b82acb0fec28d3d59d73b6f8853abf4be7c55fd312972a7f6fe84ff49",
   "wordpress-shipyaari-shipping-managment/CVE-2024-49626.yaml": "b64337cded27040b20629a4cbab0e9b3eae2bc9ae352f5be359bb985e119d1f1",
