@@ -44,9 +44,12 @@ class Handler(BaseHTTPRequestHandler):
 
     def _asset(self, version):
         if VARIANT == "libs":
-            return f'<script src="/wp-content/plugins/{PLUGINS[PRODUCT][0]}/assets/lib/swiper/swiper.min.js?ver=1.0.1"></script>'
+            slug = "eventON" if PRODUCT == "eventon" else PLUGINS[PRODUCT][0]
+            return f'<script src="/wp-content/plugins/{slug}/assets/lib/swiper/swiper.min.js?ver=1.0.1"></script>'
         if PRODUCT == "peepso":
             return f'<link rel="stylesheet" href="/wp-content/plugins/peepso-core/templates/css/template.css?ver={version}" />'
+        if VARIANT == "lite_assets":
+            return f'<script src="/wp-content/plugins/eventon-lite/assets/js/eventon_script.js?ver={version}"></script>'
         return (f'<script src="/wp-includes/js/jquery/jquery.min.js?ver=3.7.1"></script>'
                 f'<script src="/wp-content/plugins/eventON/assets/js/eventon_script.js?ver={version}"></script>')
 
@@ -59,12 +62,13 @@ class Handler(BaseHTTPRequestHandler):
         query = parse_qs(url.query)
         if VARIANT == "echo":
             return self._send(200, f"<html><body><p>{''.join(v[0] for v in query.values())}</p></body></html>")
-        if url.path == f"/wp-content/plugins/{slug}/readme.txt" and VARIANT not in ("assets", "libs") and PRODUCT != "peepso":
+        if url.path == f"/wp-content/plugins/{slug}/readme.txt" and VARIANT not in ("assets", "lite_assets", "libs") and PRODUCT != "peepso":
             if VARIANT == "other":
                 title, version = "Some Other Plugin", "1.0"
             return self._send(200, f"=== {title} ===\nStable tag: {version}\n\nDescription.\n", "text/plain")
-        if PRODUCT == "eventon" and url.path == "/" and VARIANT in ("assets", "libs"):
-            return self._send(200, f"<html><head>{self._asset('4.5.4' if VULN else '4.5.5')}</head></html>")
+        if PRODUCT == "eventon" and url.path == "/" and VARIANT in ("assets", "lite_assets", "libs"):
+            shown = version if VARIANT == "lite_assets" else ("4.5.4" if VULN else "4.5.5")
+            return self._send(200, f"<html><head>{self._asset(shown)}</head></html>")
         if PRODUCT == "peepso" and url.path == "/members/":
             if VARIANT == "other":
                 return self._send(200, f'<html><body><input value="{slashed(query.get("query", [""])[0])}" name="s"></body></html>')
@@ -91,13 +95,16 @@ class Handler(BaseHTTPRequestHandler):
         form = parse_qs(self.rfile.read(int(self.headers.get("Content-Length") or 0)).decode("utf-8", "replace"))
         if VARIANT == "echo":
             return self._send(200, f"<html><body><p>{''.join(v[0] for v in form.values())}</p></body></html>")
-        if (PRODUCT != "eventon" or VARIANT in ("other", "assets", "libs", "version_only")
+        if (PRODUCT != "eventon" or VARIANT in ("other", "assets", "lite_assets", "libs", "version_only")
                 or urlsplit(self.path).path != "/wp-admin/admin-ajax.php"
                 or form.get("action") != ["eventon_select_virtual_moderator"]):
             return self._send(400, "0")
-        if not VULN:
-            return self._send(200, '{"status":"bad","content":"Nonce validation failed"}', "application/json")
-        eid = slashed(form.get("eid", [""])[0])
+        eid = form.get("eid", [""])[0]
+        if VULN:
+            eid = slashed(eid)
+        else:
+            # 2.2.8 casts the identifier to an integer before printing it.
+            eid = str(int(eid[:len(eid) - len(eid.lstrip("0123456789"))] or 0))
         content = ("<form class='evo_vir_select_mod'><input type=\"hidden\" name=\"eid\" "
                    f"value='{eid}'></form>")
         return self._send(200, json.dumps({"status": "good", "content": content}).replace("</", "<\\/"))
