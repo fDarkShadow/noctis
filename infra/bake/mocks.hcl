@@ -1549,6 +1549,7 @@ group "default" {
     "espocrm-mock",
     "esva-mock",
     "etcd-mock",
+    "etemplates-lot4161-sqli-mock",
     "ethpress-19125-mock",
     "eticket-mock",
     "etiko-cms-mock",
@@ -6079,7 +6080,6 @@ group "default" {
     "wordpress-lot393-mock",
     "wordpress-lot4005-mock",
     "wordpress-lot4129-upload-mock",
-    "wordpress-lot4161-sqli-mock",
     "wordpress-lot419-mock",
     "wordpress-lot433-mock",
     "wordpress-lot434-mock",
@@ -20694,6 +20694,15 @@ target "etcd-mock" {
   context    = "../docker/etcd-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/etcd-mock:${variant}"]
+}
+
+target "etemplates-lot4161-sqli-mock" {
+  name       = "etemplates-lot4161-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/etemplates-lot4161-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/etemplates-lot4161-sqli-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "ethpress-19125-mock" {
@@ -61221,15 +61230,6 @@ target "wordpress-lot4129-upload-mock" {
   context    = "../docker/wordpress-lot4129-upload-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-lot4129-upload-mock:${variant}"]
-  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
-}
-
-target "wordpress-lot4161-sqli-mock" {
-  name       = "wordpress-lot4161-sqli-mock-${variant}"
-  matrix     = { variant = ["vuln", "patched"] }
-  context    = "../docker/wordpress-lot4161-sqli-mock"
-  dockerfile = "Dockerfile.${variant}"
-  tags       = ["noctis/wordpress-lot4161-sqli-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
