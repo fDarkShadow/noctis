@@ -5334,6 +5334,7 @@ group "default" {
     "totolink-n300rt-mock",
     "totolink-shttpd-mock",
     "totolink-t6-mock",
+    "tourfic-search-mock",
     "towerblog-admin-bypass-mock",
     "tp-link-3949-mock",
     "tp-link-config-bin-disclosure-mock",
@@ -54619,6 +54620,15 @@ target "totolink-t6-mock" {
   context    = "../docker/totolink-t6-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/totolink-t6-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "tourfic-search-mock" {
+  name       = "tourfic-search-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tourfic-search-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tourfic-search-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
