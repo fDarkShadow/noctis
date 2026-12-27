@@ -2,7 +2,7 @@
 """Mitm Bug Tracker (CVE-2024-49224) and Discuz! X3.4 statistics page (CVE-2024-30884).
 
 LOT5143_MODE=vuln      plugin page reflects id (with WordPress slashes); visitors may read Discuz statistics
-LOT5143_MODE=patched   no plugin (404); the forum announces Discuz! X5.0
+LOT5143_MODE=patched   no plugin (404); the forum announces another version line, outside the CVE range
 LOT5143_MODE=escaped   plugin present but escapes id; X3.4 forum that escapes primarybegin
 LOT5143_MODE=noperm    X3.4 forum that refuses the statistics page to visitors
 """
