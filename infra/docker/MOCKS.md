@@ -12188,6 +12188,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-backuply/CVE-2024-0697
 - wordpress-barber-shop-theme/CVE-2025-60230
 - wordpress-barcode-scanner/CVE-2024-27998
+- wordpress-barcode-scanner/CVE-2024-32589
+- wordpress-barcode-scanner/CVE-2024-33567
+- wordpress-barcode-scanner/CVE-2026-62118
 - wordpress-bbpress/CVE-2020-13487
 - wordpress-bbpress/CVE-2020-13693
 - wordpress-better-find-and-replace/CVE-2024-39636
@@ -16523,6 +16526,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-pdf-poster/CVE-2024-23508
 - wordpress-woo-product-feed-pro/CVE-2024-24800
 - wordpress-wp-editor/CVE-2024-24700
+
+## lot5030-wp-xss-mock
+- wordpress-advanced-sermons/CVE-2024-27952
+- wordpress-payu-india/CVE-2024-27193
+- wordpress-postmash/CVE-2024-27196
+- wordpress-visualizer/CVE-2024-27958
+- wordpress-woosquare/CVE-2024-27959
 
 ## lot514-mock
 - archon/CVE-2026-111322
