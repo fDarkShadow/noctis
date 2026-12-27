@@ -45,10 +45,22 @@ class Handler(BaseHTTPRequestHandler):
         if MODE == "echo":
             return self._send(200, "<pre>" + self.requestline + "</pre>")
         path = urlparse(self.path).path
+        # RP_BASE: a second WordPress in a sub-directory holds the plugin, the one at the root does not
+        base = os.environ.get("RP_BASE", "")
+        if base:
+            if path == "/wp-admin/admin-ajax.php":
+                return self._send(400, "0")
+            path = path[len(base):] if path.startswith(base + "/") else ""
         if path == "/wp-content/plugins/radio-player/readme.txt" and MODE != "absent":
             version = os.environ.get("RP_VERSION", "2.0.91" if MODE == "vuln" else "2.0.92")
             return self._send(200, "=== Radio Player - Live Shoutcast, Icecast and Any Audio Stream Player ===\nStable tag: " + version + "\n", "text/plain")
         query = parse_qs(urlparse(self.path).query)
+        if path == "/wp-admin/admin-ajax.php" and MODE != "absent":
+            # CVE-2024-2906: RP_LIST is open (releases up to 2.0.73), denied, blocked or any (answers every action)
+            listing = os.environ.get("RP_LIST", "denied")
+            if listing == "any" or (listing == "open" and query.get("action") == ["rp_get_players"]):
+                return self._send(200, '{"success":true,"data":{"players":[],"total":0}}', "application/json")
+            return self._send(403, "Forbidden") if listing == "blocked" else self._send(400, "0")
         if path == "/" and not ({"radio_player", "radio-player"} & set(query)):
             return self._send(200, '<html><body><a href="/radio/">radio</a></body></html>')
         route = "radio_player" if os.environ.get("RP_API") == "single" else "radio-player"
