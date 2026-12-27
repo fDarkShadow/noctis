@@ -7,6 +7,7 @@ WP404_MODE
   silent     11.4.7, the 404 page does not print the address
   patched    11.4.8, the address is printed without angle brackets
   themeecho  11.4.8 site whose theme prints the address unescaped
+  dropprobe  11.4.7, the connection of the 404 request is closed without a reply
   other      another plugin under the same path, unescaped address
 """
 import os
@@ -39,6 +40,9 @@ class Handler(BaseHTTPRequestHandler):
         if url.path == PREFIX + "/wp-content/plugins/404page/readme.txt":
             return self._send(200, README, "text/plain")
         if url.path == PREFIX + "/" and "p=999999999" in url.query:
+            if MODE == "dropprobe":
+                self.close_connection = True
+                return
             shown = unquote(self.path).replace("&", "&#038;")
             if MODE == "silent":
                 shown = ""
