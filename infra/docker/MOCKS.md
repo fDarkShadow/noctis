@@ -5632,6 +5632,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## elprolog-sensorview-xss-mock
 - elprolog-monitor/elprolog-monitor-sensorview-xss
 
+## email-keep-badgearoo-mock
+- wordpress-badgearoo/CVE-2024-13828
+- wordpress-email-keep/CVE-2024-13825
+- wordpress-razorpay-subscription-button-elementor/CVE-2024-13827
+- wordpress-staff-directory-pro/CVE-2024-13839
+
 ## emby-traversal-mock
 - emby/emby-dir-traversal-linux
 
