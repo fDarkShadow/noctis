@@ -17676,6 +17676,6 @@
   "wordpress-code-generator/CVE-2024-49646.yaml": "4748f058d05bac22372dbfd77dfccd200113f83fd8301a1b389d2ce03a614f52",
   "wordpress-fifthsegment-whitelist/CVE-2024-49643.yaml": "0a07b268963ec6d1cb10db3aee88ad393f723c79a8feaff942d4a2623f3b0529",
   "wordpress-simple-custom-admin/CVE-2024-49647.yaml": "5688dabf9a4171127f424aa33ddac480c270357959ef0e2a3504e9ba8718a44e",
-  "wordpress-smdp-affiliate-platform/CVE-2024-49645.yaml": "94c95defd43c546016c7bef037ee76489de2b174d19ebec781df5ea421dba4cd",
+  "wordpress-smdp-affiliate-platform/CVE-2024-49645.yaml": "e5eb6e4809c4e51efc39493917a15106141950316af5864780d4a3e2ad8f4ae1",
   "wordpress-todo-custom-field/CVE-2024-49642.yaml": "8bfe128e5d3c3b4f158912e4f67e6010e2bbc4b7a805830aec07bc6ddb14f55b"
 }
