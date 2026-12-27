@@ -4285,6 +4285,7 @@ group "default" {
     "pixie-cms-mock",
     "pjl-printer-detect-mock",
     "plain-http-on-tls-mock",
+    "planaday-lot5216-mock",
     "plane-30244-mock",
     "planet-ip-camera-mock",
     "planet-uni-nms-mock",
@@ -45406,6 +45407,15 @@ target "plain-http-on-tls-mock" {
   context    = "../docker/plain-http-on-tls-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/plain-http-on-tls-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "planaday-lot5216-mock" {
+  name       = "planaday-lot5216-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/planaday-lot5216-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/planaday-lot5216-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
