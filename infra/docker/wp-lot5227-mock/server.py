@@ -2,7 +2,8 @@
 # Mock of the WordPress plugin readmes of CVE-2024-12334 (WC Affiliate), -12337 (Shipping via Planzer),
 # -12338 (Website Toolbox), -12339 (Digihood HTML Sitemap) and -12384 (Binary MLM). MOCK_PRODUCT picks one.
 # The title, Stable tag and changelog headings are those of the official packages; Digihood has no fixed
-# release, so its patched readme is an invented 3.1.2. MOCK_MODE "other" serves another product's readme.
+# release, so its patched readme is an invented 3.1.2. MOCK_MODE "other" serves another product's readme, "oldname" (Website Toolbox) the
+# affected 1.4 readme, under the name the plugin had then.
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from urllib.parse import urlsplit
@@ -41,6 +42,8 @@ def readme():
     title, version, log = FIXED if VARIANT == "patched" else VULN
     if MODE == "other":
         title, version, log = "Some Other Product", "0.1", ["0.1"]
+    if MODE == "oldname":
+        title, version, log = "Forums by Website Toolbox", "1.4", ["1.4"]
     changes = "".join(f"= {h} =\n* Changes\n\n" for h in log)
     return f"=== {title} ===\nStable tag: {version}\n\n== Changelog ==\n\n{changes}"
 
