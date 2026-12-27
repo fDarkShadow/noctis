@@ -5904,6 +5904,7 @@ group "default" {
     "whmcs-detect-mock",
     "whmcs-dl-mock",
     "wholesalex-lot4120-mock",
+    "whoogle-mock",
     "wiccle-member-search-xss-mock",
     "wiccle-web-builder-mock",
     "wideimage-5519-mock",
@@ -6726,6 +6727,7 @@ group "default" {
     "wp-lot5187-mock",
     "wp-lot5217-mock",
     "wp-lot5227-mock",
+    "wp-lot5249-mock",
     "wp-lot532-mock",
     "wp-lot536-2026-mock",
     "wp-lot557-2026-mock",
@@ -59927,6 +59929,15 @@ target "wholesalex-lot4120-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "whoogle-mock" {
+  name       = "whoogle-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/whoogle-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/whoogle-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wiccle-member-search-xss-mock" {
   name       = "wiccle-member-search-xss-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -67320,6 +67331,15 @@ target "wp-lot5227-mock" {
   context    = "../docker/wp-lot5227-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-lot5227-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-lot5249-mock" {
+  name       = "wp-lot5249-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-lot5249-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-lot5249-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
