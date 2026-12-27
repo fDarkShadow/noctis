@@ -18039,7 +18039,11 @@
   "wordpress-lemonade-sna-pinterest/CVE-2024-56028.yaml": "6f41a4fd69960ec9247fb94b6cbb20dfb4d3287ced0d96400d7a6b14b77b6b9c",
   "wordpress-simple-proxy/CVE-2024-56026.yaml": "56c235ea2e90d17bbcc63253a6739b52dfa9197a5fa245160eeef5575faa221c",
   "schneider-hdpm6000/CVE-2024-10498.yaml": "7b4f685776a47520dac1fe9706f3b7136b5c38773191b9ee5b6a8f65ae520bd3",
+  "vvvebjs/CVE-2024-29272.yaml": "447430147248d55e0e647538487849f3951f9346774984210632d8f8c45be96b",
   "wordpress-elex-dynamic-pricing/CVE-2024-12266.yaml": "5cea0bb665d996dc5867a3d466b2d32dc83eb976d92f0bf0c40c13f66d06a34f",
+  "wordpress-radio-player/CVE-2024-2906.yaml": "31822d6a0603a169b8348420368dfa3981ced0fd3ae3238f26d3f13b03bcb8d0",
+  "wordpress-salesking/CVE-2024-22156.yaml": "a0fd71c884c14a60d186da637cefc715df0a24ea32168cf56f8067b99f66d9d4",
   "wordpress-welaunch-gdpr/CVE-2024-11069.yaml": "c2c2b90e00bd49ddc04f707e790a74b5198c39db50050b8be215364b614863e2",
+  "wordpress-woocommerce-catalog-enquiry/CVE-2024-25929.yaml": "2ca46eb6329e68935ef60f6e6f0cb3f52e5020eee2bd343cc0e9079dc630cd44",
   "wordpress-woodmart/CVE-2024-12333.yaml": "81dafc48e208bdc2972238fb42b409fb192f30f10653a9be61836192ac0ed1d2"
 }

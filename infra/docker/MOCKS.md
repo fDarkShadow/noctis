@@ -22936,6 +22936,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - radar/CVE-2026-82026
 
 ## radio-player-wp-mock
+- wordpress-radio-player/CVE-2024-2906
 - wordpress-radio-player/CVE-2024-54385
 
 ## radius-detect-mock
@@ -23504,7 +23505,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-moveto/CVE-2024-25911
 - wordpress-moveto/CVE-2024-25912
 - wordpress-salesking/CVE-2024-22154
+- wordpress-salesking/CVE-2024-22156
 - wordpress-salesking/CVE-2024-22157
+- wordpress-woocommerce-catalog-enquiry/CVE-2024-25929
 
 ## salon-booking-mock
 - wordpress-salon-booking/CVE-2026-6320
@@ -26833,6 +26836,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## vvveb-41930-mock
 - vvveb/CVE-2026-41930
+
+## vvvebjs-mock
+- vvvebjs/CVE-2024-29272
 
 ## vwebserver-mock
 - vwebserver/asp-php-source-space-disclosure

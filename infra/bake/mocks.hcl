@@ -5659,6 +5659,7 @@ group "default" {
     "vvveb-126377-mock",
     "vvveb-39918-mock",
     "vvveb-41930-mock",
+    "vvvebjs-mock",
     "vwebserver-mock",
     "vxworks-wdb-mock",
     "w-agora-fm-file-traversal-mock",
@@ -57633,6 +57634,15 @@ target "vvveb-41930-mock" {
   context    = "../docker/vvveb-41930-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/vvveb-41930-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "vvvebjs-mock" {
+  name       = "vvvebjs-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vvvebjs-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vvvebjs-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
