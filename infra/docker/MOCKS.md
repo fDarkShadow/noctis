@@ -5407,6 +5407,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## edrys-mock
 - edrys/CVE-2026-155018
 
+## eduma-wphb-pipes-heateor-newsletters-wp-mock
+- wordpress-eduma-theme/CVE-2024-35697
+- wordpress-heateor-social-login/CVE-2024-35706
+- wordpress-newsletters-lite/CVE-2024-35718
+- wordpress-wp-hotel-booking/CVE-2024-30508
+- wordpress-wp-pipes/CVE-2024-12283
+
 ## edusoho-mock
 - edusoho/CVE-2023-7335
 
