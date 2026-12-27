@@ -5127,6 +5127,7 @@ group "default" {
     "streamit-theme-mock",
     "stronghold-mock",
     "stronghold-swish-mock",
+    "strongshop-mock",
     "struts-0094-mock",
     "struts-0838-mock",
     "struts-1007-mock",
@@ -6949,6 +6950,7 @@ group "default" {
     "xikestor-25070-mock",
     "xinference-61539-mock",
     "xinference-mock",
+    "xinhu-rockoa-mock",
     "xinterio-youtube-showcase-mock",
     "xiongmai-dvr-mock",
     "xm-easy-ftp-35239-mock",
@@ -52972,6 +52974,15 @@ target "stronghold-swish-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "strongshop-mock" {
+  name       = "strongshop-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/strongshop-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/strongshop-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "struts-0094-mock" {
   name       = "struts-0094-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -69332,6 +69343,15 @@ target "xinference-mock" {
   context    = "../docker/xinference-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/xinference-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "xinhu-rockoa-mock" {
+  name       = "xinhu-rockoa-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/xinhu-rockoa-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/xinhu-rockoa-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
