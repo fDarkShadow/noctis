@@ -1937,6 +1937,7 @@ group "default" {
     "glinet-39227-mock",
     "glpi-139990-mock",
     "glpi-26263-mock",
+    "glpi-41678-mock",
     "glpi-66417-mock",
     "glpi-inventory-mock",
     "glpi-lfi-mock",
@@ -6646,6 +6647,7 @@ group "default" {
     "wp-lot5129-mock",
     "wp-lot5144-mock",
     "wp-lot5150-mock",
+    "wp-lot5161-mock",
     "wp-lot532-mock",
     "wp-lot536-2026-mock",
     "wp-lot557-2026-mock",
@@ -24360,6 +24362,15 @@ target "glpi-26263-mock" {
   context    = "../docker/glpi-26263-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/glpi-26263-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "glpi-41678-mock" {
+  name       = "glpi-41678-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/glpi-41678-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/glpi-41678-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -66516,6 +66527,15 @@ target "wp-lot5150-mock" {
   context    = "../docker/wp-lot5150-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-lot5150-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-lot5161-mock" {
+  name       = "wp-lot5161-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-lot5161-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-lot5161-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
