@@ -32350,6 +32350,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wpn-xm-xss-mock
 - wpn-xm/wpn-xm-webinterface-page-xss
 
+## wporder-exposure-mock
+- wordpress-1-click-migration/CVE-2024-13609
+- wordpress-order-attachments-for-woocommerce/CVE-2024-13638
+- wordpress-order-export-and-more-for-woocommerce/CVE-2024-13623
+- wordpress-woo-refund-and-exchange-lite/CVE-2024-13641
+- wordpress-woocommerce-delivery-notes/CVE-2024-13640
+
 ## wppa-6379-mock
 - wordpress/CVE-2026-6379
 
