@@ -32,6 +32,7 @@ group "default" {
     "abandoned-contact-form-7-mock",
     "abantecart-limit-xss-mock",
     "abtp-portal-mock",
+    "academy-lms-35171-mock",
     "acastellon-auth-mock",
     "acc-tigris-telnet-mock",
     "accellion-fta-mock",
@@ -1748,6 +1749,7 @@ group "default" {
     "file-replication-pro-detect-mock",
     "file-replication-pro-lfi-mock",
     "fileaway-read-mock",
+    "filebird-35166-mock",
     "filebrowser-mock",
     "filecatalyst-workflow-mock",
     "filecodebox-mock",
@@ -1791,6 +1793,7 @@ group "default" {
     "flir-brickstream-mock",
     "flir-camera-mock",
     "flir-stream-mock",
+    "flo-forms-mock",
     "floci-mock",
     "flowise-36422-mock",
     "flowise-8181-mock",
@@ -2396,6 +2399,7 @@ group "default" {
     "innbox-mock",
     "innoedit-mock",
     "inout-easyrooms-mock",
+    "insert-post-ads-mock",
     "inserter-cgi-mock",
     "inspur-hcm-cloud-mock",
     "instantforum-9468-mock",
@@ -2801,6 +2805,7 @@ group "default" {
     "kimai-mock",
     "king-addons-mock",
     "kirki-mock",
+    "kivicare-35659-mock",
     "kivicare-mock",
     "kivo-rehub-lot4164-mock",
     "kiwi-syslog-mock",
@@ -7548,6 +7553,15 @@ target "abtp-portal-mock" {
   context    = "../docker/abtp-portal-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/abtp-portal-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "academy-lms-35171-mock" {
+  name       = "academy-lms-35171-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/academy-lms-35171-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/academy-lms-35171-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -22913,6 +22927,15 @@ target "fileaway-read-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "filebird-35166-mock" {
+  name       = "filebird-35166-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/filebird-35166-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/filebird-35166-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "filebrowser-mock" {
   name       = "filebrowser-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -23293,6 +23316,15 @@ target "flir-stream-mock" {
   context    = "../docker/flir-stream-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/flir-stream-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "flo-forms-mock" {
+  name       = "flo-forms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/flo-forms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/flo-forms-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -28709,6 +28741,15 @@ target "inout-easyrooms-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "insert-post-ads-mock" {
+  name       = "insert-post-ads-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/insert-post-ads-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/insert-post-ads-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "inserter-cgi-mock" {
   name       = "inserter-cgi-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -32330,6 +32371,15 @@ target "kirki-mock" {
   context    = "../docker/kirki-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/kirki-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "kivicare-35659-mock" {
+  name       = "kivicare-35659-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/kivicare-35659-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/kivicare-35659-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
