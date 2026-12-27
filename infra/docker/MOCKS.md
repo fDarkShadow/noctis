@@ -31262,6 +31262,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-woocommerce-request-a-quote/CVE-2026-18143
 - x-springboot/CVE-2026-97064
 
+## xss-readme-lot5114-mock
+- wordpress-fence-url/CVE-2024-53733
+- wordpress-iphone-webclip-manager/CVE-2024-53735
+- wordpress-leanpress/CVE-2024-52483
+- wordpress-ortto/CVE-2024-52482
+- wordpress-wc-recently-viewed-products/CVE-2024-52484
+
 ## xstore-3326-mock
 - wordpress-xstore/CVE-2026-3326
 

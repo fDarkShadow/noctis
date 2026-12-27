@@ -6830,6 +6830,7 @@ group "default" {
     "xpresslane-wawp-mock",
     "xrms-mock",
     "xspringboot-gestsup-rqq-mock",
+    "xss-readme-lot5114-mock",
     "xstore-3326-mock",
     "xstore-33552-mock",
     "xstore-4165-mock",
@@ -68113,6 +68114,15 @@ target "xspringboot-gestsup-rqq-mock" {
   context    = "../docker/xspringboot-gestsup-rqq-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/xspringboot-gestsup-rqq-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "xss-readme-lot5114-mock" {
+  name       = "xss-readme-lot5114-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/xss-readme-lot5114-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/xss-readme-lot5114-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
