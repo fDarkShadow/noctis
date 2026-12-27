@@ -17707,6 +17707,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-inline-related-posts/CVE-2024-5626
 - wordpress-media-library-assistant/CVE-2024-5544
 
+## lot5281-wp-mock
+- wordpress-amcharts-charts-and-maps/CVE-2024-8622
+- wordpress-mm-breaking-news/CVE-2024-8056
+- wordpress-pixel-cat/CVE-2024-8544
+- wordpress-simple-calendar/CVE-2024-8549
+- wordpress-wp-booking-calendar/CVE-2024-8274
+
 ## lot5282-wp-mock
 - wordpress-koko-analytics/CVE-2024-8662
 - wordpress-woocommerce-multilingual/CVE-2024-8629
