@@ -1568,6 +1568,7 @@ group "default" {
     "events-manager-6970-mock",
     "eventum-forgot-password-xss-mock",
     "eventum-login-xss-mock",
+    "everest-forms-1812-mock",
     "everest-forms-pro-5927-mock",
     "everest-frontend-listing-mock",
     "everfocus-lfi-mock",
@@ -2618,6 +2619,7 @@ group "default" {
     "joomsport-6929-mock",
     "joostina-search-xss-mock",
     "jotty-mock",
+    "journyx-mock",
     "jpgraph-mock",
     "jpom-mock",
     "jquery-detect-mock",
@@ -20884,6 +20886,15 @@ target "eventum-login-xss-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "everest-forms-1812-mock" {
+  name       = "everest-forms-1812-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/everest-forms-1812-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/everest-forms-1812-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "everest-forms-pro-5927-mock" {
   name       = "everest-forms-pro-5927-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -30276,6 +30287,15 @@ target "jotty-mock" {
   context    = "../docker/jotty-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/jotty-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "journyx-mock" {
+  name       = "journyx-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/journyx-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/journyx-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
