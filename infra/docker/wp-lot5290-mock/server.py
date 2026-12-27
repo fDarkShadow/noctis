@@ -11,7 +11,8 @@ from mocklib import serve
 VULN = os.environ.get("WP_LOT5290_MODE", "patched") == "vuln"
 PRODUCT = os.environ.get("MOCK_PRODUCT", "")
 # mc4wp only. "noform": readme but no form; "noreadme": form but no readme;
-# "themeecho": the theme echoes the URL raw outside the form
+# "themeecho": the theme echoes the URL raw outside the form; "block": editor block form
+# optincat / storehours: "oldtitle" serves an earlier readme title
 SOURCE = os.environ.get("MOCK_SOURCE", "")
 
 PLUGINS = {
@@ -21,6 +22,13 @@ PLUGINS = {
     "optincat": ("mailchimp-wp", "Forms for Mailchimp by Optin Cat - Grow Your MailChimp List", "2.5.7", "2.5.8"),
     "ept": ("easy-pricing-tables", "Pricing Tables WordPress Plugin - Easy Pricing Tables", "3.2.5", "3.2.6"),
     "storehours": ("order-hours-scheduler-for-woocommerce", "Store Hours for WooCommerce", "4.3.20", "4.3.22"),
+}
+
+
+# earlier readme titles of the same plugins, with a release published under them
+OLD = {
+    "optincat": ("MailChimp Forms by OptinCat", "1.5.8"),
+    "storehours": ("Store Hours Manager for WooCommerce", "4.2.46"),
 }
 
 
@@ -42,6 +50,8 @@ class Handler(BaseHTTPRequestHandler):
         slug, title, vuln, fixed = PLUGINS[PRODUCT]
         url = urlsplit(self.path)
         query = parse_qs(url.query)
+        if SOURCE == "oldtitle":
+            title, vuln = OLD[PRODUCT]
         if url.path == f"/wp-content/plugins/{slug}/readme.txt" and SOURCE != "noreadme":
             return self._send(200, f"\ufeff=== {title} ===\nContributors: author\n"
                                    f"Stable tag: {vuln if VULN else fixed}\n\nPlugin readme.\n", "text/plain")
@@ -50,7 +60,9 @@ class Handler(BaseHTTPRequestHandler):
         host = self.headers.get("Host", "localhost")
         if "rest_route" in query:
             links = []
-            if query["rest_route"][0] == "/wp/v2/pages" and SOURCE != "noform":
+            # "block": the form is placed with the editor block, only that search finds it
+            term = "mailchimp-for-wp/form" if SOURCE == "block" else "mc4wp_form"
+            if query["rest_route"][0] == "/wp/v2/pages" and query.get("search") == [term] and SOURCE != "noform":
                 links.append({"link": f"http://{host}/?page_id=5"})
             return self._send(200, json.dumps(links, separators=(",", ":")).replace("/", "\\/"), "application/json")
         page = "<html><body>Blog"
