@@ -1,4 +1,7 @@
 {
+  "wordpress-12-step-meeting-list/CVE-2024-35693.yaml": "09ce48013a665e9bb6e99ba6772e19b8058f498ec52c297b1b0468f241bfbb32",
+  "wordpress-brevo/CVE-2024-35668.yaml": "84a928c5d350baa3a643fae0eebfb97d4d958eb67a50d27a07812c55afdc6108",
+  "wordpress-give/CVE-2024-35679.yaml": "47e621df82df8a807d68c44337f664d60ca0b033278143d81d2f12ffaf214ebe",
   "wordpress-shorten-url/CVE-2024-32138.yaml": "f643a72a0134a3d77802f496c4e40f0261a865ad64a56ea110243546c2bb258e",
   "wordpress-job-postings/CVE-2024-32149.yaml": "2db0ae3bcc4f05d93a2d20e237ae6aa1f7c90ae44566da12a532de87bba46f91",
   "wordpress-google-analytics-events/CVE-2024-32145.yaml": "d1aa019c3898e3bae2e05a31098294a07514b14883eb0ab5001ed4c3eb90cf8a",
@@ -30,7 +33,9 @@
   "wordpress-rapid-cache/CVE-2024-12314.yaml": "9b2479fb7d73aaf70367905bedef901f7f46462f8ce17190d46c9bacf73710b8",
   "wordpress-registrationmagic/CVE-2024-29113.yaml": "2afb58cc61f69f600a470a0827b93a174dd7e165ad5781a68d24272ace7537e3",
   "wordpress-registrationmagic/CVE-2024-33947.yaml": "46a0ebd42d4660d6453d5c3e29bf36452813bfc49fda62a5a75d4d0fb4819a59",
+  "wordpress-wp-docs/CVE-2024-35696.yaml": "72bb745b670c1d2db660411d16f8cfd409a96a51c8bfba8a86a2a57ef668598c",
   "wordpress-wp-mpdf/CVE-2024-27962.yaml": "830f28dd3fde71ee99fedc5aa0e2b40d3924769294de6df1df0e03658d5850f4",
+  "wordpress-wpmobile-app/CVE-2024-35694.yaml": "8582eeba42511405536e071f80390445d3443bdcb166a23e3b26b2d68c166216",
   "wordpress-yith-woocommerce-product-add-ons/CVE-2024-27994.yaml": "39f09d6abe313a1ae848c050deb277d70dde407f467d5ac187f225bac7874cbf",
   "celk-saude/CVE-2024-48761.yaml": "cced1a23844d527b38c18350669bcc34d120a43745711635da42c5a0b2502775",
   "kerio-control/CVE-2024-52875.yaml": "b0294c6ef0923f07769adf06b328aea8da9a3a5e73abecf502a81c6282a94b99",
