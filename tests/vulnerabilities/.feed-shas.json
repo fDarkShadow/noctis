@@ -1,6 +1,6 @@
 {
   "71cms/CVE-2024-25187.yaml": "86f637d4ef619385a6f0ecc5f66fdf3175449cbd2cf4047ec452cc1124287c3f",
-  "lobe-chat/CVE-2024-32965.yaml": "09f94123a979aae61879e0e3e5c591dff56804128a5e0291d0a6be408c6eb9fa",
+  "lobe-chat/CVE-2024-32965.yaml": "fd51a4408cd2c2558fdb11a80c599ef1433d007065d523d67599030bd387e595",
   "wordpress-teplobot/CVE-2024-9627.yaml": "f54290077e409989d1cfa42fbf3b0285716bfeaba0fb74dc31f33bbd9cac250b",
   "wordpress-zd-youtube-flv/CVE-2024-2663.yaml": "d3826d37e0759dd642d532b0326217b4bf9adbf27cf1a99aeee4277fcfdc8d33",
   "wordpress-partners/CVE-2024-56059.yaml": "0a403f7155ddacbb127b069fe88a4e5bd40b22cacb1cf6e0ff6c94140c74a7b1",
