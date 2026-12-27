@@ -653,6 +653,7 @@ group "default" {
     "campaign-enterprise-mock",
     "campress-mock",
     "campsite-mock",
+    "campus-leenkme-ucat-wp-mock",
     "camunda-setup-mock",
     "candid-mock",
     "canon-11692-mock",
@@ -12834,6 +12835,15 @@ target "campsite-mock" {
   context    = "../docker/campsite-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/campsite-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "campus-leenkme-ucat-wp-mock" {
+  name       = "campus-leenkme-ucat-wp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/campus-leenkme-ucat-wp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/campus-leenkme-ucat-wp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

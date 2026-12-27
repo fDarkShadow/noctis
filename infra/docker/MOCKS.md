@@ -2508,6 +2508,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - campsite/CVE-2009-2183
 - campsite/CVE-2010-1867
 
+## campus-leenkme-ucat-wp-mock
+- wordpress-campus-explorer-widget/CVE-2024-49660
+- wordpress-chatplusjp/CVE-2024-49664
+- wordpress-leenkme/CVE-2024-49661
+- wordpress-simple-load-more/CVE-2024-49662
+- wordpress-ucat-next-story/CVE-2024-49663
+
 ## camunda-setup-mock
 - camunda/CVE-2026-77226
 
