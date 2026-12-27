@@ -4256,6 +4256,7 @@ group "default" {
     "phpgurukul-covid19-tms-mock",
     "phpgurukul-lot5268-mock",
     "phpgurukul-news-portal-mock",
+    "phpinfo-cookie-lot5384-mock",
     "phpinfo-output-detect-mock",
     "phpip-management-detect-mock",
     "phpip-management-mock",
@@ -45360,6 +45361,15 @@ target "phpgurukul-news-portal-mock" {
   context    = "../docker/phpgurukul-news-portal-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phpgurukul-news-portal-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phpinfo-cookie-lot5384-mock" {
+  name       = "phpinfo-cookie-lot5384-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpinfo-cookie-lot5384-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpinfo-cookie-lot5384-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
