@@ -1,5 +1,5 @@
 {
-  "wordpress-orbisius-child-theme-creator/CVE-2024-43276.yaml": "13a0d38f892716fbb5010edd020926faed7c441927892d66410dc45e5e4fc47c",
+  "wordpress-orbisius-child-theme-creator/CVE-2024-43276.yaml": "e3c48f4617176ad96c230b519ae1b729c6162cd63a1f1c5a697d1e515d8de451",
   "wordpress-mybooktable/CVE-2024-43255.yaml": "3fc107a2cd831d7468ecdd7d3f70803c32cfcd481853d13c54511edff4d60917",
   "wordpress-active-products-tables/CVE-2024-35730.yaml": "bf89af164842633ebad4eaded223839b3326d6b4a1967701a75d7b72b1ea66a7",
   "wordpress-auto-coupons/CVE-2024-35733.yaml": "f696659f0ca5831af660c9f552f9a5c640c2a43092f81f4ec9176a8c200bf705",
@@ -13253,7 +13253,7 @@
   "wordpress-crm-memberships/CVE-2025-13313.yaml": "7c374794b9ad77c09be571f0d47b75f9e8d36815fc445030589de119f0f41d9f",
   "wordpress-crypto-tool/CVE-2024-9988.yaml": "d25262f4280e56bcd33feb7fda1ed94e82a2779577cfb23b3c9bd8c922df4fb3",
   "wordpress-crypto-tool/CVE-2024-9989.yaml": "27d147fb494d41a4657ecb48a3734ef2a403c72dbcb7dfc2e051485fe6ca36bb",
-  "wordpress-cryptocurrency-price-ticker/CVE-2024-43304.yaml": "6ee6d876228accd59f8fe6323253769a4eaab2bae0261d6e8616ebf4c874f3e9",
+  "wordpress-cryptocurrency-price-ticker/CVE-2024-43304.yaml": "83838806ac44016a86b29a51018b522795db52807b4db6d4668bd4b59741738e",
   "wordpress-cryptocurrency-price-ticker/CVE-2024-0709.yaml": "5a742dd67d0bfbe3f6d44c290489336a6c5cf1310c06e96282cb94d5e8a3fc09",
   "wordpress-ctuser/CVE-2025-32298.yaml": "d50be7ddfccc9677f7a2207dc3a72d64e357bd9559b46f29d79a742457331db0",
   "wordpress-cubewp-framework/CVE-2025-68036.yaml": "d4282de82e4322eb6832990b946a4a4097e51c80cf3e35b718c9c346764335a6",

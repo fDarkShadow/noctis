@@ -5,7 +5,7 @@ CCW_MODE     vuln (2.8.0: draw returned as sent) or patched (2.8.1: draw cast to
 CCW_PREFIX   directory WordPress lives under (default "")
 CCW_VARIANT  "" widget on the home page; "subpage" widget on a page found through the REST API;
              "nowidget" no page shows the table; "echo" a catch-all echoing every request;
-             "other" another plugin's readme and no widget
+             "other" another plugin's readme and no widget; "redirect" the site root redirects to /site/
 """
 import json
 import os
@@ -18,8 +18,10 @@ VULN = os.environ.get("CCW_MODE", "patched") == "vuln"
 PREFIX = os.environ.get("CCW_PREFIX", "")
 VARIANT = os.environ.get("CCW_VARIANT", "")
 NONCE = "f8ec42be23"
-SCRIPT = ('<script>var ccpw_js_objects = {"ajax_url":"http:\\/\\/mock\\/wp-admin\\/admin-ajax.php",'
-          '"wp_nonce":"%s"};</script>' % NONCE)
+HOME = "/site" if VARIANT == "redirect" else PREFIX
+AJAX = "http://mock%s/wp-admin/admin-ajax.php" % HOME
+SCRIPT = ('<script>var ccpw_js_objects = {"ajax_url":"%s","wp_nonce":"%s"};</script>'
+          % (AJAX.replace("/", "\\/"), NONCE))
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -39,9 +41,14 @@ class Handler(BaseHTTPRequestHandler):
         query = parse_qs(url.query)
         if VARIANT == "echo":
             return self._send(200, "You asked for " + self.path)
-        if not url.path.startswith(PREFIX + "/"):
+        if VARIANT == "redirect" and url.path == "/":
+            self.send_response(301)
+            self.send_header("Location", "/site/")
+            self.send_header("Content-Length", "0")
+            return self.end_headers()
+        if not url.path.startswith(HOME + "/"):
             return self._send(404, "Not found")
-        path = url.path[len(PREFIX):]
+        path = url.path[len(HOME):]
         if path == "/wp-content/plugins/cryptocurrency-price-ticker-widget/readme.txt":
             if VARIANT == "other":
                 return self._send(200, "=== Another Plugin ===\nStable tag: 1.0\n", "text/plain")
@@ -55,7 +62,7 @@ class Handler(BaseHTTPRequestHandler):
                           "content": {"rendered": '<div id="ccpw-coinslist_wrapper"></div>'}}]
             return self._send(200, json.dumps(pages, separators=(",", ":")).replace("/", "\\/"), "application/json")
         if path == "/":
-            widget = VARIANT == "" or (VARIANT == "subpage" and query.get("page_id") == ["5"])
+            widget = VARIANT in ("", "redirect") or (VARIANT == "subpage" and query.get("page_id") == ["5"])
             return self._send(200, "<html><body>Prices" + (SCRIPT if widget else "") + "</body></html>")
         self._send(404, "Not found")
 
@@ -63,7 +70,7 @@ class Handler(BaseHTTPRequestHandler):
         raw = self.rfile.read(int(self.headers.get("Content-Length", 0))).decode("latin-1")
         if VARIANT == "echo":
             return self._send(200, "You sent " + raw)
-        if self.path != PREFIX + "/wp-admin/admin-ajax.php" or VARIANT == "other":
+        if self.path != HOME + "/wp-admin/admin-ajax.php" or VARIANT == "other":
             return self._send(404, "Not found")
         form = {k: v[0] for k, v in parse_qs(raw).items()}
         if form.get("action") != "ccpw_get_coins_list":
