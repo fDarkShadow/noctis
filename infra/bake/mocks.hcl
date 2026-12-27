@@ -652,6 +652,7 @@ group "default" {
     "campaign-enterprise-mock",
     "campress-mock",
     "campsite-mock",
+    "campus-leenkme-ucat-wp-mock",
     "camunda-setup-mock",
     "candid-mock",
     "canon-11692-mock",
@@ -2971,7 +2972,6 @@ group "default" {
     "lot5035-wp-xss-mock",
     "lot5045-wp-mock",
     "lot5046-wp-xss-mock",
-    "lot5097-wp-mock",
     "lot514-mock",
     "lot516-mock",
     "lot558-2026-mock",
@@ -12806,6 +12806,15 @@ target "campsite-mock" {
   context    = "../docker/campsite-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/campsite-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "campus-leenkme-ucat-wp-mock" {
+  name       = "campus-leenkme-ucat-wp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/campus-leenkme-ucat-wp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/campus-leenkme-ucat-wp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -33548,15 +33557,6 @@ target "lot5046-wp-xss-mock" {
   context    = "../docker/lot5046-wp-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/lot5046-wp-xss-mock:${variant}"]
-  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
-}
-
-target "lot5097-wp-mock" {
-  name       = "lot5097-wp-mock-${variant}"
-  matrix     = { variant = ["vuln", "patched"] }
-  context    = "../docker/lot5097-wp-mock"
-  dockerfile = "Dockerfile.${variant}"
-  tags       = ["noctis/lot5097-wp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
