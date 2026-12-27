@@ -13080,6 +13080,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-learnpress/CVE-2022-45820
 - wordpress-learnpress/CVE-2022-47615
 - wordpress-learnpress/CVE-2026-4365
+- wordpress-lh-add-media-from-url/CVE-2024-7090
 - wordpress-library-bookshelves/CVE-2024-52453
 - wordpress-library-viewer/CVE-2026-127049
 - wordpress-lifterlms/CVE-2019-15896
@@ -13257,6 +13258,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-ninja-forms/CVE-2023-38393
 - wordpress-ninja-forms/CVE-2023-4109
 - wordpress-ninja-forms/CVE-2023-5530
+- wordpress-ninja-forms/CVE-2024-7354
 - wordpress-ninja-forms/CVE-2025-9083
 - wordpress-ninja-forms/CVE-2026-1239
 - wordpress-ninja-forms/CVE-2026-2268
@@ -13514,6 +13516,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-sg-security/CVE-2023-0234
 - wordpress-shapepress-dsgvo/CVE-2019-15777
 - wordpress-shield-security/CVE-2024-22163
+- wordpress-shield-security/CVE-2024-7313
 - wordpress-shiprocket/CVE-2025-68051
 - wordpress-shiptimize-for-woocommerce/CVE-2024-54235
 - wordpress-shortcodes-finder/CVE-2024-21750
