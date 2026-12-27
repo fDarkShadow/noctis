@@ -1,5 +1,9 @@
 {
+  "juniper-junos/CVE-2024-21619.yaml": "58ba6b8cede8f6f928b91652c03aa80749a0dfbc550a5f549c512b216d873c2b",
+  "wordpress-booster-extension/CVE-2024-2109.yaml": "1f6eaa75f5f792483a2654e20ab4ea36c2452911e28d5dbce9126e748abb78d7",
   "wordpress-marketking/CVE-2024-12413.yaml": "529c7c724b9f892465de4f6fb8933d435d9e74de355be98c78049cbf96c37f32",
+  "wordpress-masterstudy-lms/CVE-2024-2106.yaml": "687e39e19891b831babd23ed4f0ff4846711471357bebb52657ef4a219f5c362",
+  "wordpress-motors/CVE-2024-5545.yaml": "01836308624c78f3a1a4869c0e9a6a96460608c7ae7ef49b8609365107dd1080",
   "wordpress-multi-step-form/CVE-2024-12427.yaml": "beefc69985af14751c069546ffd3f955468648f6b8965814ea1a0bfdb0843d95",
   "wordpress-clickdesigns/CVE-2024-12559.yaml": "45430bc5eeea6526e2a6755a583cef71a0efbcfa3f69e501299474d4cd5939f1",
   "wordpress-suremembers/CVE-2024-12434.yaml": "31ad2d0cbfefb0a66e440e475d3c035736f5caf0dd27b3f1d3dad848736bebcb",
@@ -21,6 +25,7 @@
   "wordpress-popularis-extra/CVE-2024-9353.yaml": "984102307900f5e874e2c1165dd32277b88c2ed0884fb6644e546279771608d3",
   "wordpress-sportspress/CVE-2024-1178.yaml": "947e0062c2b6c7e04a36f340b2d8c23800bc2a3dd0659ea940b8069f5d9fe5be",
   "wordpress-wp-club-manager/CVE-2024-1177.yaml": "19676dd55cde008c397d5972de7929f27e28060107ad98770074eb45a033015b",
+  "wordpress-wp-ultimate-review/CVE-2024-21746.yaml": "3c334c14f6488c5b5f1174bae9ec8952524b8af43d2d2e8702d9a2d5fb2852ed",
   "wordpress-yotpo/CVE-2024-9356.yaml": "49e37507350b1288270b9fb8897c12b7a6eb41804054d57810ebf571b67f29d7",
   "casdoor/CVE-2024-41658.yaml": "6cead139a80c65809919706ce5bf785c41e5943d677f7f5309e9722ce55831b2",
   "churchcrm/CVE-2024-25895.yaml": "9820d6f0c6613947289a88afdabe1dade11ede7af34662110f688c4bec289d72",
