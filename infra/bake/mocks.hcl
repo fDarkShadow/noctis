@@ -6306,12 +6306,14 @@ group "default" {
     "wordpress-user-files-mock",
     "wordpress-userplus-9518-mock",
     "wordpress-verbalize-wp-mock",
+    "wordpress-viala-theme-mock",
     "wordpress-video-list-mock",
     "wordpress-videowall-xss-mock",
     "wordpress-vidshop-filemanager-mock",
     "wordpress-vidshop-products-mock",
     "wordpress-watchtowerhq-mock",
     "wordpress-wc-sudan-payment-gateway-mock",
+    "wordpress-wcfm-marketplace-44009-mock",
     "wordpress-wcpa-pro-mock",
     "wordpress-wcpt-ajax-mock",
     "wordpress-whois-5194-mock",
@@ -63375,6 +63377,15 @@ target "wordpress-verbalize-wp-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-viala-theme-mock" {
+  name       = "wordpress-viala-theme-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-viala-theme-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-viala-theme-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-video-list-mock" {
   name       = "wordpress-video-list-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -63426,6 +63437,15 @@ target "wordpress-wc-sudan-payment-gateway-mock" {
   context    = "../docker/wordpress-wc-sudan-payment-gateway-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-wc-sudan-payment-gateway-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-wcfm-marketplace-44009-mock" {
+  name       = "wordpress-wcfm-marketplace-44009-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-wcfm-marketplace-44009-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-wcfm-marketplace-44009-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
