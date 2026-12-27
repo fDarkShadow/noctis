@@ -734,6 +734,7 @@ group "default" {
     "chamilo-45144-mock",
     "chamilo-cstudio-mock",
     "chamilo-mock",
+    "chamilo-openid-mock",
     "chamilo-pens-mock",
     "chamilo-tags-sqli-mock",
     "chanjet-crm-mock",
@@ -6875,6 +6876,7 @@ group "default" {
     "wp-lot5375-mock",
     "wp-lot5376-mock",
     "wp-lot5390-mock",
+    "wp-lot5405-mock",
     "wp-lot557-2026-mock",
     "wp-lot585-2026-mock",
     "wp-lot61-mock",
@@ -13843,6 +13845,15 @@ target "chamilo-mock" {
   context    = "../docker/chamilo-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/chamilo-mock:${variant}"]
+}
+
+target "chamilo-openid-mock" {
+  name       = "chamilo-openid-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/chamilo-openid-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/chamilo-openid-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "chamilo-pens-mock" {
@@ -68821,6 +68832,15 @@ target "wp-lot5390-mock" {
   context    = "../docker/wp-lot5390-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-lot5390-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-lot5405-mock" {
+  name       = "wp-lot5405-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-lot5405-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-lot5405-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

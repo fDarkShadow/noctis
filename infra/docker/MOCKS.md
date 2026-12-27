@@ -2810,6 +2810,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## chamilo-mock
 - chamilo/CVE-2023-34960
 
+## chamilo-openid-mock
+- chamilo/CVE-2024-50337
+
 ## chamilo-pens-mock
 - chamilo/CVE-2026-34160
 
@@ -32371,6 +32374,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-filebird-document-library/CVE-2024-37504
 - wordpress-wp-accessibility-helper/CVE-2024-37926
 - wordpress-wp2speed/CVE-2024-37924
+
+## wp-lot5405-mock
+- wordpress-breeze/CVE-2024-50422
+- wordpress-woocommerce-pdf-invoices-packing-slips/CVE-2024-50421
+- wordpress-wp-seopress/CVE-2024-50454
+- wordpress-wp-stripe-donation/CVE-2024-50459
 
 ## wp-lot557-2026-mock
 - lms/CVE-2026-129961
