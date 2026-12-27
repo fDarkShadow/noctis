@@ -3,7 +3,7 @@
 
 FITNESSE_MODE  vuln     title carries searchString / replacementString unescaped
                context  the same wiki mounted under /fitnesse
-               auth     editing needs a login: 401
+               auth     reading needs a login: 401
                escaped  a site that escapes both values
                other    an unrelated site that answers every path with a home page
 """
