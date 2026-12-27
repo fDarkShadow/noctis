@@ -568,6 +568,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## alienvault-ossim-tele-compress-mock
 - alienvault-ossim/ossim-tele-compress-traversal
 
+## alist-mock
+- alist/CVE-2024-47067
+
 ## allegro-rompager-6786-mock
 - allegro-rompager/CVE-2013-6786
 
@@ -3614,6 +3617,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## contao-4335-mock
 - contao/CVE-2011-4335
 
+## contao-cookiebar-mock
+- contao-cookiebar/CVE-2024-47069
+
 ## contec-smart-home-mock
 - contec-smart-home/CVE-2018-9162
 
@@ -5652,6 +5658,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## elitecms-mock
 - elitecms/CVE-2008-4046
+
+## ellevo-mock
+- ellevo/CVE-2024-46655
 
 ## elog-mock
 - elog/elog-config-file-disclosure
@@ -23974,6 +23983,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sage-dpw-mock
 - sage-dpw/CVE-2025-51532
 
+## sage-frp-1000-mock
+- sage-frp-1000/CVE-2024-48648
+
 ## sahana-accesscontroller-approot-lfi-mock
 - sahana/sahana-accesscontroller-approot-lfi
 
@@ -25569,6 +25581,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## suitecrm-export-mock
 - suitecrm/CVE-2022-50589
+
+## sulu-mock
+- sulu/CVE-2024-47617
 
 ## sun-cobalt-adaptive-firewall-exposed-mock
 - sun-cobalt/sun-cobalt-adaptive-firewall-exposed
