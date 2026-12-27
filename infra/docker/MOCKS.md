@@ -31816,6 +31816,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-pdf-thumbnail-generator/CVE-2024-8737
 - wordpress-seriously-simple-stats/CVE-2024-8738
 
+## wp-lot5304-mock
+- wordpress-bounce-handler-mailpoet/CVE-2024-9938
+- wordpress-frontend-admin/CVE-2024-11722
+- wordpress-ninja-forms/CVE-2024-0685
+- wordpress-woo-manage-fraud-orders/CVE-2024-9937
+- wordpress-wp-photo-album-plus/CVE-2024-9951
+
 ## wp-lot5309-mock
 - wordpress-code-insert-manager/CVE-2024-32547
 - wordpress-envialosimple/CVE-2024-32587
