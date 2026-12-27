@@ -17338,6 +17338,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-ultimate-endpoints-rest-api/CVE-2024-12260
 - wordpress-wp-service-payment-form-authorizenet/CVE-2024-12258
 
+## lot5257-mock
+- airc-mynet/CVE-2024-35322
+- wordpress-media-library-assistant/CVE-2024-3519
+- wordpress-shortcodes-ultimate/CVE-2024-3548
+- wordpress-unlimited-elements/CVE-2024-3547
+
 ## lot558-2026-mock
 - dagu/CVE-2026-126752
 - dialoqbase/CVE-2026-63189
@@ -32310,6 +32316,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-kvcore-idx/CVE-2024-11723
 - wordpress-my-auctions-allegro/CVE-2024-11707
 - wordpress-nextcart-woocommerce-migration/CVE-2024-11687
+
+## xss-lot5248-mock
+- wordpress-amelia/CVE-2024-1484
+- wordpress-archivist/CVE-2024-1810
+- wordpress-bizcalendar-web/CVE-2024-1780
+- wordpress-blue-triad-ezanalytics/CVE-2024-1782
 
 ## xss-readme-lot5114-mock
 - wordpress-fence-url/CVE-2024-53733
