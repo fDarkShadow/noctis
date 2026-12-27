@@ -4,7 +4,8 @@
 PRODUCT: ld (LearnDash REST quiz list), cnc (Content No Cache AJAX action), upc (Popup MailChimp readme),
 muz (Muzaara phpinfo script). MODE: vuln, patched, other (another product), catchall (every request gets the
 vulnerable-looking reply), blocked (cnc only: admin-ajax.php answers 403),
-rootok (cnc only: the web root answers OK to every POST, the vulnerable WordPress is under PREFIX). PREFIX: WordPress sub-directory.
+rootok (cnc only: the web root answers OK to every POST, the vulnerable WordPress is under PREFIX),
+statusonly (cnc only: 0.1.5, checks the post status but not the password). PREFIX: WordPress sub-directory.
 """
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -16,6 +17,7 @@ PRODUCT = os.environ.get("PRODUCT", "ld")
 MODE = os.environ.get("MODE", "patched")
 PREFIX = os.environ.get("PREFIX", "")
 FIXED = MODE == "patched"
+STATUS_CHECK = MODE in ("patched", "statusonly")
 
 QUIZ = ('[{"id":7,"type":"sfwd-quiz","link":"/quizzes/lab/","title":{"rendered":"Lab"},'
         '"quiz_materials":{"rendered":""}}]')
@@ -23,7 +25,7 @@ PHPINFO = ("================= PHP GENERAL INFORMATION\n<h1 class=\"p\">PHP Versi
            "================= PHP EXTENSION INFORMATION\nThe PHP Extension grpc is not installed\n")
 READMES = {
     "cnc": ("content-no-cache", "=== Content No Cache | Serve uncached partial content ===\nStable tag: %s\n",
-            "0.1.3", "0.1.1"),
+            "0.1.6", "0.1.1"),
     "upc": ("ultimate-popup-creator", "=== Popup - MailChimp, GetResponse and ActiveCampaign Intergrations ===\n"
             "Stable tag: %s\n", "3.2.7", "3.2.6"),
 }
@@ -69,7 +71,8 @@ class Handler(BaseHTTPRequestHandler):
         if url.path == "%s/wp-content/plugins/%s/readme.txt" % (PREFIX, slug):
             if MODE == "other":
                 readme = "=== Some Other Plugin ===\nStable tag: %s\n"
-            return self._send(200, readme % (fixed if FIXED else vulnerable), "text/plain")
+            version = "0.1.5" if MODE == "statusonly" else fixed if FIXED else vulnerable
+            return self._send(200, readme % version, "text/plain")
         self._missing()
 
     def do_POST(self):
@@ -84,7 +87,7 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(403, "<html>Forbidden</html>")
         if form.get("action") != ["eos_dyn_get_content"]:
             return self._send(400, "0")
-        self._send(200, "Private content" if FIXED else "")
+        self._send(200, "Private content" if STATUS_CHECK else "")
 
 
 if __name__ == "__main__":
