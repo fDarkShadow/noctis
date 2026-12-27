@@ -1073,6 +1073,7 @@ group "default" {
     "cuppa-cms-mock",
     "cups-1748-mock",
     "cups-2856-mock",
+    "cups-browsed-mock",
     "cups-mock",
     "current-students-mock",
     "custombanners-rabbitloader-wp-mock",
@@ -3952,6 +3953,7 @@ group "default" {
     "opensso-mock",
     "openstage-sip-default-credentials-mock",
     "opentaps-mock",
+    "opentelemetry-firehose-mock",
     "opentext-filr-mock",
     "openui-mock",
     "openurgence-vaccin-mock",
@@ -16883,6 +16885,15 @@ target "cups-2856-mock" {
   context    = "../docker/cups-2856-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cups-2856-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cups-browsed-mock" {
+  name       = "cups-browsed-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cups-browsed-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cups-browsed-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -42640,6 +42651,15 @@ target "opentaps-mock" {
   context    = "../docker/opentaps-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/opentaps-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "opentelemetry-firehose-mock" {
+  name       = "opentelemetry-firehose-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/opentelemetry-firehose-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/opentelemetry-firehose-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

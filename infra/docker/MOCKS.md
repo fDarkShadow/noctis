@@ -3977,6 +3977,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cups-2856-mock
 - cups/CVE-2014-2856
 
+## cups-browsed-mock
+- cups/CVE-2024-47176
+
 ## cups-mock
 - cups/cups-webui-xss
 
@@ -9248,6 +9251,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - sprecon-e/CVE-2025-41744
 - sunshine-photo-cart/CVE-2024-30221
 - sunshine-photo-cart/CVE-2024-43971
+- sunshine-photo-cart/CVE-2024-44038
 - support-board/CVE-2025-4828
 - support-board/CVE-2025-4855
 - support-board/CVE-2025-54031
@@ -9355,6 +9359,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-colorlib-coming-soon/CVE-2024-1473
 - wordpress-coming-soon-maintenance-mode/CVE-2024-1475
 - wordpress-configure-smtp/CVE-2024-27192
+- wordpress-contact-form-7-campaign-monitor-extension/CVE-2024-44019
 - wordpress-contact-form-7-paypal-add-on/CVE-2024-10683
 - wordpress-contact-form-7-paypal-add-on/CVE-2024-29130
 - wordpress-contact-form-7-paypal-add-on/CVE-2024-48021
@@ -9581,6 +9586,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-motors-theme/CVE-2025-4322
 - wordpress-motors/CVE-2024-5545
 - wordpress-move-addons/CVE-2024-30525
+- wordpress-ms-lms-starter-theme/CVE-2024-43990
 - wordpress-music-request-manager/CVE-2024-6018
 - wordpress-muzicon-theme/CVE-2026-62005
 - wordpress-mycurator/CVE-2024-29139
@@ -21837,6 +21843,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## opentaps-mock
 - opentaps/opentaps-default-credentials
+
+## opentelemetry-firehose-mock
+- opentelemetry-collector/CVE-2024-45043
 
 ## opentext-filr-mock
 - opentext-filr/CVE-2026-3266
