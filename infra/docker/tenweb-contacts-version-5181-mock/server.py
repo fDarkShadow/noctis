@@ -2,6 +2,7 @@
 """Plugin readmes read by the CVE-2024-10265, CVE-2024-2112, CVE-2024-6272 and CVE-2024-9607 version tests.
 
 MOCK_PRODUCT: "fm" (Form Maker), "sc" (SpiderContacts), "sf" (10Web Social Post Feed).
+MOCK_TITLE: an older readme title of the plugin.
 MOCK_MODE: "subdir" serves the plugin under /wordpress, "other" serves another product's readme at the same path.
 SpiderContacts and Social Post Feed have no fixed release: the patched image announces the next number.
 """
@@ -19,6 +20,7 @@ PRODUCTS = {
 }
 SLUG, TITLE, OLD, NEW = PRODUCTS[os.environ.get("MOCK_PRODUCT", "fm")]
 VERSION = OLD if VULN else NEW
+TITLE = os.environ.get("MOCK_TITLE", TITLE)
 if MODE == "other":
     TITLE, VERSION = "Another Plugin", "1.0"
 README = f"=== {TITLE} ===\nContributors: webdorado,10web\nStable tag: {VERSION}\n\n== Changelog ==\n\n= {VERSION} =\n* Fixed: release.\n"
