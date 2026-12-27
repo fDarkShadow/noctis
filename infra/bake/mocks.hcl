@@ -1590,6 +1590,7 @@ group "default" {
     "erlang-otp-ssh-mock",
     "erp-daily-ashx-mock",
     "erxes-insurance-mock",
+    "erxes-readfile-mock",
     "escortservice-sqli-mock",
     "esesix-thintune-mock",
     "esmira-mock",
@@ -21397,6 +21398,15 @@ target "erxes-insurance-mock" {
   context    = "../docker/erxes-insurance-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/erxes-insurance-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "erxes-readfile-mock" {
+  name       = "erxes-readfile-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/erxes-readfile-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/erxes-readfile-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
