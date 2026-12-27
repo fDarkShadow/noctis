@@ -89,6 +89,7 @@ group "default" {
     "adobe-coldfusion-detect-mock",
     "adpeeps-mock",
     "adtec-telnet-mock",
+    "advads-shipyaari-spendino-mock",
     "advanced-form-integration-mock",
     "advanced-guestbook-mock",
     "advanced-image-hosting-report-img-id-xss-mock",
@@ -5951,6 +5952,7 @@ group "default" {
     "wordpress-cve-2024-lot4039-mock",
     "wordpress-cve-2024-lot4074-mock",
     "wordpress-cve-2024-lot4124-mock",
+    "wordpress-cve-2024-lot4147-mock",
     "wordpress-dash-mock",
     "wordpress-debug-tool-mock",
     "wordpress-debugger-troubleshooter-mock",
@@ -6594,6 +6596,7 @@ group "default" {
     "wptouch-redirect-mock",
     "wptwhatsapp-39411-mock",
     "wpvivid-1357-mock",
+    "wpweb-plugins-mock",
     "wrenam-mock",
     "writesrv-mock",
     "wsal-54806-mock",
@@ -7609,6 +7612,15 @@ target "adtec-telnet-mock" {
   context    = "../docker/adtec-telnet-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/adtec-telnet-mock:${variant}"]
+}
+
+target "advads-shipyaari-spendino-mock" {
+  name       = "advads-shipyaari-spendino-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/advads-shipyaari-spendino-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/advads-shipyaari-spendino-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "advanced-form-integration-mock" {
@@ -60051,6 +60063,15 @@ target "wordpress-cve-2024-lot4124-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-cve-2024-lot4147-mock" {
+  name       = "wordpress-cve-2024-lot4147-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-cve-2024-lot4147-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-cve-2024-lot4147-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-dash-mock" {
   name       = "wordpress-dash-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -65835,6 +65856,15 @@ target "wpvivid-1357-mock" {
   context    = "../docker/wpvivid-1357-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wpvivid-1357-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wpweb-plugins-mock" {
+  name       = "wpweb-plugins-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wpweb-plugins-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wpweb-plugins-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
