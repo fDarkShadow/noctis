@@ -3011,6 +3011,7 @@ group "default" {
     "lot5196-wp-mock",
     "lot5197-mock",
     "lot5218-wp-mock",
+    "lot5224-wp-mock",
     "lot558-2026-mock",
     "lot565-2026-mock",
     "lot570-mock",
@@ -5511,6 +5512,7 @@ group "default" {
     "ueditor-mock",
     "uhttp-traversal-mock",
     "uicore-elements-mock",
+    "ukrposhta-lexicata-liferay-mock",
     "ulicms-admin-mock",
     "ulisting-church-sqli-mock",
     "ultimate-member-1702-mock",
@@ -6699,6 +6701,7 @@ group "default" {
     "wp-lot5150-mock",
     "wp-lot5161-mock",
     "wp-lot5187-mock",
+    "wp-lot5217-mock",
     "wp-lot5227-mock",
     "wp-lot532-mock",
     "wp-lot536-2026-mock",
@@ -6941,6 +6944,7 @@ group "default" {
     "xpresslane-wawp-mock",
     "xrms-mock",
     "xspringboot-gestsup-rqq-mock",
+    "xss-lot5215-mock",
     "xss-readme-lot5114-mock",
     "xstore-3326-mock",
     "xstore-33552-mock",
@@ -34024,6 +34028,15 @@ target "lot5218-wp-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "lot5224-wp-mock" {
+  name       = "lot5224-wp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lot5224-wp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lot5224-wp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "lot558-2026-mock" {
   name       = "lot558-2026-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -56375,6 +56388,15 @@ target "uicore-elements-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "ukrposhta-lexicata-liferay-mock" {
+  name       = "ukrposhta-lexicata-liferay-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ukrposhta-lexicata-liferay-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ukrposhta-lexicata-liferay-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "ulicms-admin-mock" {
   name       = "ulicms-admin-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -67052,6 +67074,15 @@ target "wp-lot5187-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wp-lot5217-mock" {
+  name       = "wp-lot5217-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-lot5217-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-lot5217-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wp-lot5227-mock" {
   name       = "wp-lot5227-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -69223,6 +69254,15 @@ target "xspringboot-gestsup-rqq-mock" {
   context    = "../docker/xspringboot-gestsup-rqq-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/xspringboot-gestsup-rqq-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "xss-lot5215-mock" {
+  name       = "xss-lot5215-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/xss-lot5215-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/xss-lot5215-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
