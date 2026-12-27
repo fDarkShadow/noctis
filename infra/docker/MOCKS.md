@@ -10452,6 +10452,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - github-enterprise/CVE-2026-17556
 - github-enterprise/CVE-2026-9312
 - gitlab/CVE-2026-97229
+- glpi/CVE-2024-27914
 - glpi/CVE-2024-43417
 - glpi/CVE-2024-43418
 - gogs/CVE-2018-18925
@@ -17952,6 +17953,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mailenable-http-detect-mock
 - mailenable/mailenable-http-detect
 
+## mailerlite-2797-mock
+- wordpress-official-mailerlite-sign-up-forms/CVE-2024-2797
+
 ## mailgust-mock
 - mailgust/CVE-2005-3063
 
@@ -24607,6 +24611,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## seo-panel-4331-mock
 - seo-panel/CVE-2010-4331
+
+## seo-simple-pack-2795-mock
+- wordpress-seo-simple-pack/CVE-2024-2795
 
 ## seopress-lifeline-wiw-mock
 - wordpress-lifeline-donation/CVE-2024-5432
