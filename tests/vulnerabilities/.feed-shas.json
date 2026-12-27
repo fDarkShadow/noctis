@@ -1,8 +1,8 @@
 {
-  "wordpress-wp-accessibility-helper/CVE-2024-37926.yaml": "5056d46a8f79b37f781c7b0f0adcf0b0ac88e3fa2a5e48638232c4672d935158",
-  "wordpress-wp2speed/CVE-2024-37924.yaml": "836bef13ce48987ea54254da9570c44c329e750a9d3d0f52e99e8f643bcb124b",
-  "wordpress-chained-quiz/CVE-2024-37921.yaml": "13236a38c391228f67b2e9c8bdef4302205a7cd4dd0e72b5a259e38f313722ed",
-  "wordpress-filebird-document-library/CVE-2024-37504.yaml": "bf64fe372b5a8e266c99b32f76f9ed4d8922c42438f47c5bbd009545fbb46759",
+  "wordpress-wp-accessibility-helper/CVE-2024-37926.yaml": "ed0f7d4ceb16118c73e116f87e61dfcf069e9a21c1c4e84a30637056ee83ccfb",
+  "wordpress-wp2speed/CVE-2024-37924.yaml": "4fb9ee885b9c06c76b7676e37380cdaabf9323e2802c2714acc046f2ebb48a9b",
+  "wordpress-chained-quiz/CVE-2024-37921.yaml": "83760ea41efbedd0261aed2d14d90b8b16c4868d011934859c11001b4462dfd6",
+  "wordpress-filebird-document-library/CVE-2024-37504.yaml": "c4219f8468379bf348d94c7f86f6a83be4b6ce7c8605ee20436c29c9b7d534c3",
   "juniper-junos/CVE-2024-21619.yaml": "58ba6b8cede8f6f928b91652c03aa80749a0dfbc550a5f549c512b216d873c2b",
   "wordpress-booster-extension/CVE-2024-2109.yaml": "1f6eaa75f5f792483a2654e20ab4ea36c2452911e28d5dbce9126e748abb78d7",
   "wordpress-masterstudy-lms/CVE-2024-2106.yaml": "687e39e19891b831babd23ed4f0ff4846711471357bebb52657ef4a219f5c362",
