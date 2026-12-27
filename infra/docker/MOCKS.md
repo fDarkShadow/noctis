@@ -16851,6 +16851,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-kodex-posts-likes/CVE-2024-43217
 - wordpress-multivendorx/CVE-2024-43213
 - wordpress-parcelpanel/CVE-2024-43163
+- wordpress-parcelpanel/CVE-2024-43163-active
 - wordpress-post-grid-master/CVE-2024-43156
 
 ## lot5086-wp-xss-mock
@@ -16863,6 +16864,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-saoshyant-element/CVE-2024-51646
 - wordpress-wc-ja-ja-pagamentos/CVE-2024-51624
 - wordpress-wp-slide-categorywise/CVE-2024-51690
+
+## lot5125-wp-mock
+- wordpress-comments-on-feed/CVE-2024-54406
+- wordpress-increase-sociability/CVE-2024-54395
+- wordpress-posts-date-ranges/CVE-2024-54387
+- wordpress-taggator/CVE-2024-54390
+- wordpress-visual-recent-posts/CVE-2024-54403
 
 ## lot5127-image-mapper-mock
 - wordpress-image-mapper/CVE-2024-56016
@@ -28810,6 +28818,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-post-by-email/CVE-2024-52463
 - wordpress-wpec-style-email/CVE-2024-52462
 
+## wordpress-lot5124-mock
+- wordpress-3d-avatar-user-profile/CVE-2024-54358
+- wordpress-feedpress-generator/CVE-2024-54364
+- wordpress-floristpress/CVE-2024-54347
+- wordpress-hmd-theme/CVE-2024-54350
+- wordpress-wp-quick-shop/CVE-2024-54344
+
 ## wordpress-lot57-mock
 - wordpress-contact-form-extender-for-divi-builder/CVE-2026-40769
 - wordpress-motive-commerce-search/CVE-2026-42664
@@ -30590,19 +30605,24 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wpmobile-app/CVE-2024-35694
 
 ## wp-lot5074-mock
+- wordpress-adwork-media-ez-content-locker/CVE-2024-56025
 - wordpress-bu-section-editing/CVE-2024-56018
 - wordpress-buooy-sticky-header/CVE-2024-51699
 - wordpress-content-syndication-toolkit-reader/CVE-2024-51696
 - wordpress-cryptocurrency-price-ticker/CVE-2024-43304
 - wordpress-custom-dashboard-widget/CVE-2024-56024
 - wordpress-doofinder/CVE-2024-51697
+- wordpress-easy-language-switcher/CVE-2024-56029
 - wordpress-ecommerce-quickpay/CVE-2024-56023
+- wordpress-leads-crm/CVE-2024-56027
+- wordpress-lemonade-sna-pinterest/CVE-2024-56028
 - wordpress-master-bar/CVE-2024-51698
 - wordpress-mybooktable/CVE-2024-43255
 - wordpress-naver-analytics/CVE-2024-51700
 - wordpress-newsletters-lite/CVE-2024-43279
 - wordpress-orbisius-child-theme-creator/CVE-2024-43276
 - wordpress-preloader-sws/CVE-2024-56022
+- wordpress-simple-proxy/CVE-2024-56026
 - wordpress-white-label-cms/CVE-2024-43303
 
 ## wp-lot5093-mock
