@@ -3143,6 +3143,7 @@ group "default" {
     "mailcow-41959-mock",
     "mailenable-0389-mock",
     "mailenable-http-detect-mock",
+    "mailerlite-2797-mock",
     "mailgust-mock",
     "mailhawk-anytrack-elfsight-wp-mock",
     "mailreader-mock",
@@ -4861,6 +4862,7 @@ group "default" {
     "seo-beginner-auto-post-mock",
     "seo-link-rotator-xss-mock",
     "seo-panel-4331-mock",
+    "seo-simple-pack-2795-mock",
     "seopress-lifeline-wiw-mock",
     "seowonintech-lfi-mock",
     "seowonintech-mock",
@@ -35366,6 +35368,15 @@ target "mailenable-http-detect-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "mailerlite-2797-mock" {
+  name       = "mailerlite-2797-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mailerlite-2797-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mailerlite-2797-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "mailgust-mock" {
   name       = "mailgust-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -50715,6 +50726,15 @@ target "seo-panel-4331-mock" {
   context    = "../docker/seo-panel-4331-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/seo-panel-4331-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "seo-simple-pack-2795-mock" {
+  name       = "seo-simple-pack-2795-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/seo-simple-pack-2795-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/seo-simple-pack-2795-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
