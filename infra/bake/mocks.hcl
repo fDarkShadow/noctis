@@ -2054,6 +2054,7 @@ group "default" {
     "hisilicon-encoder-mock",
     "hisilicon-telnet-mock",
     "history-log-by-click5-mock",
+    "hitpay-zephyr-lot4182-mock",
     "hive-saml-mock",
     "hlr-kel-arp-fpd-sslw-mock",
     "hms-jquery-upload-mock",
@@ -6479,7 +6480,6 @@ group "default" {
     "wp-lot4160-mock",
     "wp-lot4175-readme-mock",
     "wp-lot4178-mock",
-    "wp-lot4182-mock",
     "wp-lot4185-mock",
     "wp-lot464-mock",
     "wp-lot499-mock",
@@ -25238,6 +25238,15 @@ target "history-log-by-click5-mock" {
   context    = "../docker/history-log-by-click5-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/history-log-by-click5-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "hitpay-zephyr-lot4182-mock" {
+  name       = "hitpay-zephyr-lot4182-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hitpay-zephyr-lot4182-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hitpay-zephyr-lot4182-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -64844,15 +64853,6 @@ target "wp-lot4178-mock" {
   context    = "../docker/wp-lot4178-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-lot4178-mock:${variant}"]
-  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
-}
-
-target "wp-lot4182-mock" {
-  name       = "wp-lot4182-mock-${variant}"
-  matrix     = { variant = ["vuln", "patched"] }
-  context    = "../docker/wp-lot4182-mock"
-  dockerfile = "Dockerfile.${variant}"
-  tags       = ["noctis/wp-lot4182-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
