@@ -5774,6 +5774,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - electrolink/CVE-2024-21872
 - electrolink/CVE-2025-28228
 
+## eleforms-testimonial-funnelforms-wp-mock
+- wordpress-eleforms/CVE-2024-6626
+- wordpress-funnelforms-free/CVE-2024-7447
+- wordpress-testimonial-widget/CVE-2024-7390
+
 ## elemata-cms-sqli-mock
 - elemata/elemata-cms-id-sql-injection
 
@@ -13389,6 +13394,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-isee-products-extractor/CVE-2024-11331
 - wordpress-itactics-theme/CVE-2025-69176
 - wordpress-ithemelandco-woo-report/CVE-2024-38683
+- wordpress-ivory-search/CVE-2024-6835
 - wordpress-iwp-client/CVE-2020-8772
 - wordpress-jannah-theme/CVE-2025-64206
 - wordpress-jarvis-theme/CVE-2025-32292
@@ -13503,6 +13509,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-maxbuttons/CVE-2022-36346
 - wordpress-maxbuttons/CVE-2022-38703
 - wordpress-maxbuttons/CVE-2023-36503
+- wordpress-maxbuttons/CVE-2024-6499
 - wordpress-maximum-products-per-user/CVE-2024-9205
 - wordpress-maxinet-theme/CVE-2025-69114
 - wordpress-mbstore-theme/CVE-2025-28947

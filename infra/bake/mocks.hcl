@@ -1569,6 +1569,7 @@ group "default" {
     "electro-industries-12921-mock",
     "electro-industries-gaugetech-detect-mock",
     "electrolink-mock",
+    "eleforms-testimonial-funnelforms-wp-mock",
     "elemata-cms-sqli-mock",
     "elfinder-26960-mock",
     "elite-bulletin-board-mock",
@@ -21322,6 +21323,15 @@ target "electrolink-mock" {
   context    = "../docker/electrolink-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/electrolink-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "eleforms-testimonial-funnelforms-wp-mock" {
+  name       = "eleforms-testimonial-funnelforms-wp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/eleforms-testimonial-funnelforms-wp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/eleforms-testimonial-funnelforms-wp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
