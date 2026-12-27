@@ -9473,6 +9473,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-hot-coffee-theme/CVE-2025-69108
 - wordpress-icdsoft-reseller-store/CVE-2024-54320
 - wordpress-icegram/CVE-2024-39625
+- wordpress-icegram/CVE-2024-43272
 - wordpress-if-so/CVE-2024-34820
 - wordpress-image-source-control/CVE-2024-13515
 - wordpress-images-optimizer/CVE-2025-25163
