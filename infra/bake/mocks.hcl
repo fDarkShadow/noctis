@@ -4975,6 +4975,7 @@ group "default" {
     "status2k-mock",
     "sths-mock",
     "stigmem-mock",
+    "stockholm-34551-mock",
     "stoneware-4352-mock",
     "stop-user-enumeration-mock",
     "storecalc-traversal-mock",
@@ -6678,6 +6679,7 @@ group "default" {
     "xspringboot-gestsup-rqq-mock",
     "xstore-3326-mock",
     "xstore-33552-mock",
+    "xstore-4165-mock",
     "xstore-price-sqli-mock",
     "xtel-detect-mock",
     "xtreamerpro-traversal-mock",
@@ -51300,6 +51302,15 @@ target "stigmem-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "stockholm-34551-mock" {
+  name       = "stockholm-34551-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/stockholm-34551-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/stockholm-34551-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "stoneware-4352-mock" {
   name       = "stoneware-4352-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -66587,6 +66598,15 @@ target "xstore-33552-mock" {
   context    = "../docker/xstore-33552-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/xstore-33552-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "xstore-4165-mock" {
+  name       = "xstore-4165-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/xstore-4165-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/xstore-4165-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
