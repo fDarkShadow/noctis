@@ -3919,6 +3919,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## current-students-mock
 - current-students/CVE-2025-50870
 
+## custombanners-rabbitloader-wp-mock
+- wordpress-custom-banners/CVE-2024-8799
+- wordpress-rabbit-loader/CVE-2024-8800
+- wordpress-store-exporter/CVE-2024-8793
+- wordpress-wp-booking-system/CVE-2024-8797
+
 ## customer-support-system-mock
 - sourcecodester-customer-support-system/CVE-2025-70141
 
@@ -17471,6 +17477,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-formula-theme/CVE-2024-5613
 - wordpress-inline-related-posts/CVE-2024-5626
 - wordpress-media-library-assistant/CVE-2024-5544
+
+## lot5282-wp-mock
+- wordpress-koko-analytics/CVE-2024-8662
+- wordpress-woocommerce-multilingual/CVE-2024-8629
+- wordpress-wp-simple-booking-calendar/CVE-2024-8663
+- wordpress-wp-test-email/CVE-2024-8664
+- wordpress-wpfactory-helper/CVE-2024-8656
 
 ## lot558-2026-mock
 - dagu/CVE-2026-126752
@@ -31710,6 +31723,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-contact-form-plugin/CVE-2024-2198
 - wordpress-contact-form-plugin/CVE-2024-2200
 - wordpress-luckywp-table-of-contents/CVE-2024-2119
+
+## wp-lot5287-mock
+- wordpress-beam-me-up-scotty/CVE-2024-8741
+- wordpress-getresponse/CVE-2024-8740
+- wordpress-pdf-thumbnail-generator/CVE-2024-8737
+- wordpress-seriously-simple-stats/CVE-2024-8738
 
 ## wp-lot5297-mock
 - wordpress-auto-amazon-links/CVE-2024-9349
