@@ -21562,6 +21562,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## opcua-detect-mock
 - opc-ua/opcua-detect
 
+## opcua-https-mock
+- opc-ua-net-standard/CVE-2024-42513
+
 ## opcua-netstandard-mock
 - opc-ua-net-standard/CVE-2024-42512
 
@@ -21733,6 +21736,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-hello-agency-theme/CVE-2024-43341
 - wordpress-wc-product-table-lite/CVE-2024-43128
 - wordpress-wp-bitly/CVE-2024-43209
+
+## openhab-wlcms-typesquare-easycart-mock
+- openhab/CVE-2024-42468
+- wordpress-typesquare-webfonts/CVE-2024-43120
+- wordpress-white-label-cms/CVE-2024-4280
+- wordpress-wp-easycart/CVE-2024-4213
 
 ## openimis-mock
 - openimis/CVE-2026-82489
