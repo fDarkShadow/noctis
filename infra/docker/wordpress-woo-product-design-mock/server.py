@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Woocommerce Product Design mock (CVE-2024-50482).
+"""Woocommerce Product Design mock (CVE-2024-50482, CVE-2024-50508, CVE-2024-50509).
 
 WOO_PRODUCT_DESIGN_MODE: vuln or patched (upload refused). MOCK_PHP=off: stored files are served as text.
 MOCK_OTHER=1: the readme belongs to another plugin. No PHP is executed: a stored file that

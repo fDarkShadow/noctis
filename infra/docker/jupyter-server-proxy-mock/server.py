@@ -1,14 +1,19 @@
 #!/usr/bin/env python3
 """Jupyter Server with jupyter-server-proxy, for CVE-2024-28179. Answers copied from jupyter-server 2.21.3.
 Modes: vuln (proxy 4.1.0), patched (4.1.1), noauth (login disabled), noproxy (no extension),
-catchall (upgrades every path)."""
+catchall (upgrades every path).
+JSP_HOST_ERROR (CVE-2024-35225, GET /proxy/<markup>:<port>/): raw (< 3.2.4 / 4.2.0), escaped (fixed),
+echo (not Jupyter: repeats any path). Unset keeps the answers above. With a login the proxy redirects."""
 import base64
 import hashlib
+import html
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
+from urllib.parse import unquote
 from mocklib import serve
 
 MODE = os.environ.get("JSP_MODE", "patched")
+HOST_ERROR = os.environ.get("JSP_HOST_ERROR", "")
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -36,7 +41,24 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.close_connection = True
 
+    def _host_error(self):
+        if HOST_ERROR == "echo":
+            self._send(403, unquote(self.path), "text/html")
+            return True
+        host = unquote(self.path[len("/proxy/"):].split(":", 1)[0]) if self.path.startswith("/proxy/") else ""
+        if "<" not in host:
+            return False
+        if MODE != "noauth":
+            return False
+        text = "Host '%s' is not allowed. See https://jupyter-server-proxy.readthedocs.io/en/latest/arbitrary-ports-hosts.html for info." % host
+        if HOST_ERROR == "escaped":
+            text = '<!DOCTYPE HTML><title>Jupyter Server</title><pre class="traceback">%s</pre>' % html.escape(text)
+        self._send(403, text, "text/html; charset=UTF-8")
+        return True
+
     def do_GET(self):
+        if HOST_ERROR and self._host_error():
+            return
         upgrade = self.headers.get("Upgrade", "").lower() == "websocket"
         if upgrade and MODE == "catchall":
             self._switch()
