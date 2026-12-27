@@ -6950,6 +6950,7 @@ group "default" {
     "wpadverts-11801-mock",
     "wpb-show-core-mock",
     "wpbookingly-mock",
+    "wpcafe-mock",
     "wpcasa-wp-mock",
     "wpcom-member-mock",
     "wpdatatables-3820-mock",
@@ -69434,6 +69435,15 @@ target "wpbookingly-mock" {
   context    = "../docker/wpbookingly-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wpbookingly-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wpcafe-mock" {
+  name       = "wpcafe-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wpcafe-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wpcafe-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
