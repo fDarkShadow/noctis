@@ -279,6 +279,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## adtec-telnet-mock
 - adtec-signedje/CVE-2020-36915
 
+## advads-shipyaari-spendino-mock
+- wordpress-advanced-advertising-system/CVE-2024-49624
+- wordpress-shipyaari-shipping-managment/CVE-2024-49626
+- wordpress-signup-page/CVE-2024-50475
+- wordpress-sitebuilder-dynamic-components/CVE-2024-49625
+- wordpress-spendino/CVE-2024-50476
+
 ## advanced-form-integration-mock
 - advanced-form-integration/CVE-2026-104797
 

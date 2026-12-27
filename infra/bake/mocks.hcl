@@ -89,6 +89,7 @@ group "default" {
     "adobe-coldfusion-detect-mock",
     "adpeeps-mock",
     "adtec-telnet-mock",
+    "advads-shipyaari-spendino-mock",
     "advanced-form-integration-mock",
     "advanced-guestbook-mock",
     "advanced-image-hosting-report-img-id-xss-mock",
@@ -7608,6 +7609,15 @@ target "adtec-telnet-mock" {
   context    = "../docker/adtec-telnet-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/adtec-telnet-mock:${variant}"]
+}
+
+target "advads-shipyaari-spendino-mock" {
+  name       = "advads-shipyaari-spendino-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/advads-shipyaari-spendino-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/advads-shipyaari-spendino-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "advanced-form-integration-mock" {
