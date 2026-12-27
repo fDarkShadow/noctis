@@ -1,6 +1,11 @@
 {
+  "wordpress-booster/CVE-2024-12278.yaml": "ae2ebf960af93afe8c7acc20e3b40fdadb182f3806fff47025fc3eb01fd1ff62",
+  "wordpress-eventprime/CVE-2024-12024.yaml": "2d87ca8cf02587cbb5c6780c49e4d9be8502de88436f2e3d83492e7a7cfe2bbb",
   "wordpress-jobify/CVE-2024-52481.yaml": "4f5b25569c7c2507700f6129133de470c8d948d7e10408ba9bda88cdd46459fd",
   "wordpress-jobify/CVE-2024-52481-active.yaml": "565b955c3406ff876003ae2db2127ca8ce09fac4deb41911b9c5c5fd60acdb33",
+  "wordpress-rapid-cache/CVE-2024-12314.yaml": "9b2479fb7d73aaf70367905bedef901f7f46462f8ce17190d46c9bacf73710b8",
+  "wordpress-registrationmagic/CVE-2024-29113.yaml": "2afb58cc61f69f600a470a0827b93a174dd7e165ad5781a68d24272ace7537e3",
+  "wordpress-registrationmagic/CVE-2024-33947.yaml": "46a0ebd42d4660d6453d5c3e29bf36452813bfc49fda62a5a75d4d0fb4819a59",
   "wordpress-wp-mailster/CVE-2024-53805.yaml": "0600c189b0b4b470778ab17172beb405b3a4ae068d8819f68c958e5900d3b353",
   "wordpress-wp-nerd-toolkit/CVE-2024-54279.yaml": "d0e28aad0efc44c24d90c6162c44df1d608603d8abb8392d1b2782ff678999e5",
   "wordpress-sogrid/CVE-2024-54374.yaml": "c43054c69962d1be51b6e7a6962f0ad83b3c7e84c7c48166501c2cda3dc3968c",
