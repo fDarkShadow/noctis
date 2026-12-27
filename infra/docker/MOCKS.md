@@ -5356,6 +5356,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## download-manager-2098-mock
 - wordpress-download-manager/CVE-2024-2098
 
+## download-manager-password-leak-mock
+- wordpress-download-manager/CVE-2024-32131
+
 ## dragonfly-mock
 - dragonfly/CVE-2021-33564
 
@@ -12922,6 +12925,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-doctreat/CVE-2026-39770
 - wordpress-documentpress/CVE-2024-49656
 - wordpress-dont-break-the-code/CVE-2024-51779
+- wordpress-download-manager/CVE-2024-11768
 - wordpress-download-monitor/CVE-2021-23174
 - wordpress-download-monitor/CVE-2021-24786
 - wordpress-download-monitor/CVE-2021-31567
@@ -13793,6 +13797,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-spice-starter-sites/CVE-2024-44003
 - wordpress-spike-theme/CVE-2025-69168
 - wordpress-splash-connector/CVE-2024-11368
+- wordpress-sportspress/CVE-2024-1178
 - wordpress-sprout-invoices/CVE-2025-64227
 - wordpress-staff-training/CVE-2026-65541
 - wordpress-stm-megamenu/CVE-2024-35677
@@ -14075,6 +14080,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-cerber/CVE-2022-4417
 - wordpress-wp-cerber/CVE-2022-4712
 - wordpress-wp-cloud/CVE-2025-23819
+- wordpress-wp-club-manager/CVE-2024-1177
 - wordpress-wp-content-copy-protector/CVE-2021-24188
 - wordpress-wp-content-copy-protector/CVE-2022-23983
 - wordpress-wp-content-copy-protector/CVE-2023-36678
