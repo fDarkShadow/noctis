@@ -4414,6 +4414,7 @@ group "default" {
     "poprelayd-mock",
     "poptop-pptpd-mock",
     "popularposts-avalanche-mock",
+    "popup-anything-mock",
     "portabase-mock",
     "portainer-mock",
     "portainer-noauth-mock",
@@ -46733,6 +46734,15 @@ target "popularposts-avalanche-mock" {
   context    = "../docker/popularposts-avalanche-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/popularposts-avalanche-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "popup-anything-mock" {
+  name       = "popup-anything-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/popup-anything-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/popup-anything-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
