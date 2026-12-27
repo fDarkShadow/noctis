@@ -2398,6 +2398,7 @@ group "default" {
     "ipmux-2l-telnet-mock",
     "ipp-detect-mock",
     "iptanus-11613-mock",
+    "iptime-a2004-mock",
     "iq-invision-oidtable-mock",
     "irc-server-detect-mock",
     "irc-starttls-detect-mock",
@@ -4421,6 +4422,7 @@ group "default" {
     "pyftpd-mock",
     "pygeoapi-stac-mock",
     "pyload-captcha-mock",
+    "pysite-kbdesk-clover-mock",
     "python-http-detect-mock",
     "qa-heatmap-analytics-27544-mock",
     "qcadoo-mes-mock",
@@ -28499,6 +28501,15 @@ target "iptanus-11613-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "iptime-a2004-mock" {
+  name       = "iptime-a2004-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/iptime-a2004-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/iptime-a2004-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "iq-invision-oidtable-mock" {
   name       = "iq-invision-oidtable-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -46587,6 +46598,15 @@ target "pyload-captcha-mock" {
   context    = "../docker/pyload-captcha-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/pyload-captcha-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "pysite-kbdesk-clover-mock" {
+  name       = "pysite-kbdesk-clover-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pysite-kbdesk-clover-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pysite-kbdesk-clover-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
