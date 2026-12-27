@@ -17565,6 +17565,10 @@
   "wordpress-wpshop/CVE-2015-10135.yaml": "372ad81589c320ddf26c78526abdab6975edb805c552616b2420af0b0043298a",
   "wordpress-wpshop/CVE-2025-69383.yaml": "65c87d6501d57f25d418d490dbd2f4389a164d2967ef2eb5aa54b4491d40d349",
   "wordpress-wpstickybar/CVE-2024-5765.yaml": "af5855800745825d00fc30bbf83512e8df3651c063913cd6874a8a39e24fa29b",
+  "wordpress-wpstickybar/CVE-2024-6226.yaml": "854c7034214706d433ac69b1b2357201e55c9d3aaa60a8c63cc3d1375191714a",
+  "wordpress-contact-form-7-math-captcha/CVE-2024-6517.yaml": "6efa8cf5376829feccc3881744d10a01ae71a147a354ed5de78afe905d62e3d3",
+  "wordpress-phlox/CVE-2024-6339.yaml": "a52626ff943bf935d6f25d9f0050c07062df6468dfca155bf20af628d46dfaf3",
+  "wordpress-kbucket/CVE-2024-6667.yaml": "cf2ceb598e3e017adb284ced8a367ae6ae6f242eaa0d95e12456df6e537a1b87",
   "wordpress-wpstorecart/CVE-2026-84099.yaml": "f29eb51d1c55b9655a839fe6cc9faa6da6957b9e98f2561950c9eefd34da60c6",
   "wordpress-wpsubscription/CVE-2025-69347.yaml": "3d1119dd54fe98a1586fbacf2d28a617a574b6f93053fc7082baa19bfbadf550",
   "wordpress-wpt-whatsapp/CVE-2025-39411.yaml": "efc949257b33b114952534558330047e2d22f569d4631bce33fb262009fa1766",
@@ -18644,9 +18648,5 @@
   "wordpress-sign-up-sheets/CVE-2024-6020.yaml": "1461df13e0dafc18e28a8fbf8e55a14dbca32b1e85936591a2c97a081c099a68",
   "wordpress-wp-estore/CVE-2024-6072.yaml": "1182a6574f983f40f4e05f091a6f29a50f2f24719f38f4b9484263fa53f4e044",
   "wordpress-wp-estore/CVE-2024-6073.yaml": "17654b15116b5fb3c3adfd1c1537bd595eddb2065a1781d43b44845ab771a4c4",
-  "wordpress-wp-estore/CVE-2024-6074.yaml": "eb23f8f0b6e65be59420dbe9d5082147a22ddd2796bb45942a584c45faa3e4ad",
-  "wordpress-wpstickybar/CVE-2024-6226.yaml": "854c7034214706d433ac69b1b2357201e55c9d3aaa60a8c63cc3d1375191714a",
-  "wordpress-contact-form-7-math-captcha/CVE-2024-6517.yaml": "6efa8cf5376829feccc3881744d10a01ae71a147a354ed5de78afe905d62e3d3",
-  "wordpress-phlox/CVE-2024-6339.yaml": "a52626ff943bf935d6f25d9f0050c07062df6468dfca155bf20af628d46dfaf3",
-  "wordpress-kbucket/CVE-2024-6667.yaml": "cf2ceb598e3e017adb284ced8a367ae6ae6f242eaa0d95e12456df6e537a1b87"
+  "wordpress-wp-estore/CVE-2024-6074.yaml": "eb23f8f0b6e65be59420dbe9d5082147a22ddd2796bb45942a584c45faa3e4ad"
 }
