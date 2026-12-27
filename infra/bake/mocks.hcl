@@ -747,6 +747,7 @@ group "default" {
     "cherokee-3902-mock",
     "cherokee-40831-mock",
     "cherryframework-mock",
+    "chessgame-shizzle-mock",
     "chillycms-mock",
     "chipmunk-board-mock",
     "chipmunk-guestbook-mock",
@@ -5940,6 +5941,7 @@ group "default" {
     "wordpress-2024-lot5105-mock",
     "wordpress-2024-lot5116-mock",
     "wordpress-2024-lot5152-mock",
+    "wordpress-2024-lot5210-mock",
     "wordpress-2025-lot2113-mock",
     "wordpress-2025-lot2136-mock",
     "wordpress-2025-lot2138-mock",
@@ -6803,6 +6805,7 @@ group "default" {
     "wp-w3tc-5032-mock",
     "wp-w3tc-9282-mock",
     "wp-w3tc-9501-mock",
+    "wp-weak-xss-5200-mock",
     "wp-webengage-4574-mock",
     "wp-woof-news-jau-mock",
     "wp-wpbookit-7852-mock",
@@ -13752,6 +13755,15 @@ target "cherryframework-mock" {
   context    = "../docker/cherryframework-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cherryframework-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "chessgame-shizzle-mock" {
+  name       = "chessgame-shizzle-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/chessgame-shizzle-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/chessgame-shizzle-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -60207,6 +60219,15 @@ target "wordpress-2024-lot5152-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-2024-lot5210-mock" {
+  name       = "wordpress-2024-lot5210-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-2024-lot5210-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-2024-lot5210-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-2025-lot2113-mock" {
   name       = "wordpress-2025-lot2113-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -67971,6 +67992,15 @@ target "wp-w3tc-9501-mock" {
   context    = "../docker/wp-w3tc-9501-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-w3tc-9501-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-weak-xss-5200-mock" {
+  name       = "wp-weak-xss-5200-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-weak-xss-5200-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-weak-xss-5200-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
