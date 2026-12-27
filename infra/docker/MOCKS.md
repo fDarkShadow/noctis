@@ -20734,6 +20734,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## nodesforum-mock
 - nodesforum/CVE-2010-1351
 
+## noindex-mc4wp-wp-2024-mock
+- wordpress-bulk-noindex-nofollow/CVE-2024-8803
+- wordpress-easy-pricing-tables/CVE-2024-8871
+- wordpress-mailchimp-for-wp/CVE-2024-8850
+- wordpress-optin-cat/CVE-2024-8870
+- wordpress-store-hours-for-woocommerce/CVE-2024-8872
+
 ## nominas-mock
 - nominas/CVE-2018-25194
 

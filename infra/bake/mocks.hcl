@@ -3686,6 +3686,7 @@ group "default" {
     "nodebb-9286-mock",
     "nodepress-mock",
     "nodesforum-mock",
+    "noindex-mc4wp-wp-2024-mock",
     "nominas-mock",
     "nordex-nc2-5408-mock",
     "norman-security-suite-detect-mock",
@@ -40159,6 +40160,15 @@ target "nodesforum-mock" {
   context    = "../docker/nodesforum-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/nodesforum-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "noindex-mc4wp-wp-2024-mock" {
+  name       = "noindex-mc4wp-wp-2024-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/noindex-mc4wp-wp-2024-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/noindex-mc4wp-wp-2024-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
