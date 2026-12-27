@@ -10620,6 +10620,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - limesurvey/CVE-2024-42902
 - limesurvey/CVE-2024-42903
 - link-library/CVE-2024-13404
+- link-library/CVE-2024-2325
 - link-library/CVE-2024-24879
 - link-library/CVE-2024-29123
 - link-library/CVE-2024-35687
@@ -16749,6 +16750,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## link-library-xss-mock
 - link-library/CVE-2024-13404
+- link-library/CVE-2024-2325
 - link-library/CVE-2024-24879
 - link-library/CVE-2024-29123
 
@@ -21461,6 +21463,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## oriondb-xss-mock
 - oriondb/web-directory-category-xss
 
+## orthanc-error-xss-mock
+- orthanc/CVE-2024-22725
+
 ## ortro-mock
 - ortro/CVE-2009-4519
 
@@ -25499,6 +25504,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## superset-mock
 - superset/CVE-2023-27524
+
+## superwebmailer-nusoap-mock
+- superwebmailer/CVE-2024-24131
 
 ## support-log-export-wp-mock
 - wordpress-ghost/CVE-2024-34559
