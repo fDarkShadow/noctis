@@ -2,16 +2,12 @@
   "juniper-junos/CVE-2024-21619.yaml": "58ba6b8cede8f6f928b91652c03aa80749a0dfbc550a5f549c512b216d873c2b",
   "levelone-wbr-6012/CVE-2024-33603.yaml": "e00ce09a6abe730575a97d2951abadba941043b3e60b8f88a19bc698c565b6ae",
   "levelone-wbr-6012/CVE-2024-33626.yaml": "d043c1d5ad50c4508b3300b8ff75934250707ba4b8661604262fb6251049f16c",
-<<<<<<< HEAD
+  "wordpress-assistant/CVE-2024-33538.yaml": "61fcb77854295eeddc9d718b972b3b967b093cc45f3d652bbf47811329d8b049",
   "wordpress-ays-popup-box/CVE-2024-3897.yaml": "f65d33769c9f495947255585d285047bc839264b2f32269df16636ce15466c5e",
   "wordpress-booster-extension/CVE-2024-2109.yaml": "1f6eaa75f5f792483a2654e20ab4ea36c2452911e28d5dbce9126e748abb78d7",
   "wordpress-conveythis-translate/CVE-2024-38792.yaml": "07e30950f5fffd34cf52b12793f1d93611428eceb6b840285703d5d1197488ca",
   "wordpress-custom-query-blocks/CVE-2024-38794.yaml": "7277e9da5dd822593c907351bf994ec7c3699e7dbb13fb1502b155560c85a751",
-=======
-  "wordpress-assistant/CVE-2024-33538.yaml": "61fcb77854295eeddc9d718b972b3b967b093cc45f3d652bbf47811329d8b049",
-  "wordpress-booster-extension/CVE-2024-2109.yaml": "1f6eaa75f5f792483a2654e20ab4ea36c2452911e28d5dbce9126e748abb78d7",
   "wordpress-easy-custom-auto-excerpt/CVE-2024-3312.yaml": "e06a6599ee5a4bff4c3c7a1db72d7bfe0a03c2830296cc98c3955291e9198b3e",
->>>>>>> origin/main
   "wordpress-masterstudy-lms/CVE-2024-2106.yaml": "687e39e19891b831babd23ed4f0ff4846711471357bebb52657ef4a219f5c362",
   "wordpress-motors/CVE-2024-5545.yaml": "01836308624c78f3a1a4869c0e9a6a96460608c7ae7ef49b8609365107dd1080",
   "wordpress-move-addons/CVE-2024-30525.yaml": "ac4744e66843aae4337ca3b5943093ce1ea9bb841a97500f5f897c87d35c3b4e",
@@ -21,11 +17,8 @@
   "wordpress-pmpro-payfast/CVE-2024-30514.yaml": "acbd0df5d9e3e7190515f91ec36bc0c32839861c153df94c1d22bc7b5a07dedb",
   "wordpress-restaurant-reservations/CVE-2024-33596.yaml": "00d6397a225397b3ea9ddfdb9271383650708621cf3b21a41882300c3bfc4653",
   "wordpress-secure-copy-content-protection/CVE-2024-33587.yaml": "bbe82318a0392c0540ee4c62842c418fabf3a493983502ff5e8bd27f525e34a2",
-<<<<<<< HEAD
   "wordpress-send-users-email/CVE-2024-38760.yaml": "a44a781d340fb4b0ebe0f52d5b3e1911986fdb03a2ea6f6fc4805338e340c563",
-=======
   "wordpress-smartcrawl-seo/CVE-2024-3287.yaml": "76ef8d351bbb7b2093899848a31f3dfd2b81b8dae6a4bdd91df0211eb6863722",
->>>>>>> origin/main
   "wordpress-tainacan/CVE-2024-30529.yaml": "a4dc367a3dfb38f6382728b5b434f61b627d74da93d46d9fdcd3ede63201074b",
   "alpine-halo9/CVE-2024-23962.yaml": "5ad546fe90a91c0ea411c10d00f09af76104d7c45455d5b5c07f43aed0ac66f9",
   "folio/CVE-2024-23685.yaml": "4ff1171822d1e0642094eb49d3e7d98cc0caf94bc4010bd0c51c2567d6111056",
