@@ -7346,6 +7346,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## history-log-by-click5-mock
 - wordpress-history-log-by-click5/CVE-2025-31531
 
+## hitpay-zephyr-lot4182-mock
+- wordpress-event-post/CVE-2024-38735
+- wordpress-hitpay-payment-gateway/CVE-2024-38747
+- wordpress-product-designer/CVE-2024-38726
+- wordpress-wallet-system-for-woocommerce/CVE-2024-38699
+- wordpress-zephyr-project-manager/CVE-2024-38761
+
 ## hive-saml-mock
 - apache-hive/CVE-2026-53561
 
@@ -15824,6 +15831,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## lexmark-snf-13771-mock
 - lexmark-snf/CVE-2017-13771
+
+## lfi-opml-wp-mock
+- wordpress-abcapp-creator/CVE-2024-44023
+- wordpress-ads-booster-by-ads-pro/CVE-2024-52428
+- wordpress-advanced-online-ordering/CVE-2024-50497
+- wordpress-wp-timeline/CVE-2024-47323
+- wordpress-zij-kart/CVE-2024-52381
 
 ## lg-smart-ip-default-credentials-mock
 - lg-smart-ip/smart-ip-default-credentials
@@ -29664,6 +29678,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-email-customizer/CVE-2024-32781
 - wordpress-post-grid/CVE-2024-32816
 - wordpress-wp-travel-engine/CVE-2024-32798
+
+## wp-lot4183-mock
+- wordpress-checkout-plugins-stripe/CVE-2024-43315
+- wordpress-masteriyo/CVE-2024-43158
+- wordpress-wp-newsletter-subscription/CVE-2024-44012
+- wordpress-wp-ticket-ultra/CVE-2024-44011
+- wordpress-wptravelly/CVE-2024-43212
 
 ## wp-lot4185-mock
 - wordpress-ahime-image-printer/CVE-2024-49245
