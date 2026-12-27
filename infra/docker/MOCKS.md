@@ -9356,6 +9356,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-emberlyn-theme/CVE-2025-53431
 - wordpress-enable-accessibility/CVE-2024-9208
 - wordpress-energia-theme/CVE-2025-50002
+- wordpress-envolve-plugin/CVE-2024-11615
 - wordpress-envolve-plugin/CVE-2024-11617
 - wordpress-enzio-theme/CVE-2025-31912
 - wordpress-especio-theme/CVE-2025-69124
@@ -9494,6 +9495,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-medinik-core/CVE-2025-69307
 - wordpress-member-access/CVE-2024-11290
 - wordpress-memberful/CVE-2024-11294
+- wordpress-memberpress/CVE-2024-11299
 - wordpress-membership-for-woocommerce/CVE-2025-54692
 - wordpress-meta-box-aio/CVE-2026-39761
 - wordpress-miniorange-firebase-otp/CVE-2024-9861
@@ -9539,6 +9541,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-opt-in-hound/CVE-2024-9267
 - wordpress-orpheus-theme/CVE-2026-62008
 - wordpress-oxyextras/CVE-2024-29129
+- wordpress-page-and-post-restriction/CVE-2024-11297
 - wordpress-page-restrict/CVE-2024-0682
 - wordpress-paid-member-subscriptions/CVE-2024-11291
 - wordpress-paid-member-subscriptions/CVE-2024-1389
@@ -9595,10 +9598,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-rehub-framework/CVE-2025-14358
 - wordpress-rehub/CVE-2025-7366
 - wordpress-relais-2fa/CVE-2024-10245
+- wordpress-responsive-coming-soon/CVE-2024-1136
 - wordpress-restaurant-reservations/CVE-2025-68044
 - wordpress-restaurantconnect-reswidget/CVE-2024-48023
 - wordpress-restrict-user-access/CVE-2024-0687
 - wordpress-restrict-user-access/CVE-2024-29138
+- wordpress-restricted-content/CVE-2024-11351
 - wordpress-revy/CVE-2024-54214
 - wordpress-revy/CVE-2024-54215
 - wordpress-rexcoin-theme/CVE-2026-54856
