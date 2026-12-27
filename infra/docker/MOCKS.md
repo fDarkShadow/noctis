@@ -989,6 +989,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## arcgis-server-mock
 - arcgis-server/CVE-2024-51961
 
+## archer-mock
+- archer/CVE-2024-26309
+
 ## archibus-mock
 - archibus/CVE-2026-107187
 - archibus/CVE-2026-107188
@@ -20330,6 +20333,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## netapp-ontap-detect-mock
 - netapp/netapp-data-ontap-detect
+
+## netapp-storagegrid-mock
+- netapp-storagegrid/CVE-2024-21984
 
 ## netart-car-portal-login-mock
 - netart-car-portal/login-sqli
