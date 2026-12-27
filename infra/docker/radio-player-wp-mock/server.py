@@ -45,6 +45,12 @@ class Handler(BaseHTTPRequestHandler):
         if MODE == "echo":
             return self._send(200, "<pre>" + self.requestline + "</pre>")
         path = urlparse(self.path).path
+        # RP_BASE: a second WordPress in a sub-directory holds the plugin, the one at the root does not
+        base = os.environ.get("RP_BASE", "")
+        if base:
+            if path == "/wp-admin/admin-ajax.php":
+                return self._send(400, "0")
+            path = path[len(base):] if path.startswith(base + "/") else ""
         if path == "/wp-content/plugins/radio-player/readme.txt" and MODE != "absent":
             version = os.environ.get("RP_VERSION", "2.0.91" if MODE == "vuln" else "2.0.92")
             return self._send(200, "=== Radio Player - Live Shoutcast, Icecast and Any Audio Stream Player ===\nStable tag: " + version + "\n", "text/plain")
