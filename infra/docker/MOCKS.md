@@ -16831,6 +16831,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wc-ja-ja-pagamentos/CVE-2024-51624
 - wordpress-wp-slide-categorywise/CVE-2024-51690
 
+## lot5127-image-mapper-mock
+- wordpress-image-mapper/CVE-2024-56016
+
 ## lot514-mock
 - archon/CVE-2026-111322
 - openhealth/CVE-2026-111312
@@ -30540,15 +30543,19 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wpmobile-app/CVE-2024-35694
 
 ## wp-lot5074-mock
+- wordpress-bu-section-editing/CVE-2024-56018
 - wordpress-buooy-sticky-header/CVE-2024-51699
 - wordpress-content-syndication-toolkit-reader/CVE-2024-51696
 - wordpress-cryptocurrency-price-ticker/CVE-2024-43304
+- wordpress-custom-dashboard-widget/CVE-2024-56024
 - wordpress-doofinder/CVE-2024-51697
+- wordpress-ecommerce-quickpay/CVE-2024-56023
 - wordpress-master-bar/CVE-2024-51698
 - wordpress-mybooktable/CVE-2024-43255
 - wordpress-naver-analytics/CVE-2024-51700
 - wordpress-newsletters-lite/CVE-2024-43279
 - wordpress-orbisius-child-theme-creator/CVE-2024-43276
+- wordpress-preloader-sws/CVE-2024-56022
 - wordpress-white-label-cms/CVE-2024-43303
 
 ## wp-lot5093-mock
