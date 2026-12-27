@@ -1676,6 +1676,7 @@ group "default" {
     "filecatalyst-workflow-mock",
     "filecodebox-mock",
     "filecopa-ftp-mock",
+    "filedelete-lot4170-mock",
     "filemaker-pro-auth-mock",
     "filemaker-tcp-detect-mock",
     "filerise-mock",
@@ -4430,6 +4431,7 @@ group "default" {
     "readymade-unilevel-mock",
     "realestate7-mock",
     "realty-web-base-mock",
+    "realtyna-profilegrid-2024-mock",
     "rebuild-mock",
     "redatam-detect-mock",
     "redatam-rpwebutilities-traversal-mock",
@@ -21828,6 +21830,15 @@ target "filecopa-ftp-mock" {
   context    = "../docker/filecopa-ftp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/filecopa-ftp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "filedelete-lot4170-mock" {
+  name       = "filedelete-lot4170-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/filedelete-lot4170-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/filedelete-lot4170-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -46451,6 +46462,15 @@ target "realty-web-base-mock" {
   context    = "../docker/realty-web-base-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/realty-web-base-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "realtyna-profilegrid-2024-mock" {
+  name       = "realtyna-profilegrid-2024-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/realtyna-profilegrid-2024-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/realtyna-profilegrid-2024-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
