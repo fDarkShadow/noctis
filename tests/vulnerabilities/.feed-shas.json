@@ -1,4 +1,9 @@
 {
+  "wordpress-masteriyo/CVE-2024-43158.yaml": "d3bd9f949542e0ab93c7ef303b113274f941459aac0c238e2fe6941921928c48",
+  "wordpress-checkout-plugins-stripe/CVE-2024-43315.yaml": "0dfdf8b00c98be44901b6052cd23b090d498f16c17c8923935aebb2dbc25aeb2",
+  "wordpress-wptravelly/CVE-2024-43212.yaml": "316a82c663ed81c4e3bae9b7dd4960a104b7cb3f4ef4fce3e0d9a12c0d99a77a",
+  "wordpress-wp-ticket-ultra/CVE-2024-44011.yaml": "1641826b2aea7b9a0f047aca3bf419c83e779f9ec98eeda76f672014a71c1884",
+  "wordpress-wp-newsletter-subscription/CVE-2024-44012.yaml": "bc3d056a52a8c9cb8b179bef711706872c1d56212b886ad29ddc82ae09a6503d",
   "wordpress-ahime-image-printer/CVE-2024-49245.yaml": "f762e0614b1b3867fb8a789714e5b084170a2d91cfc612015c0c3d56256222cf",
   "wordpress-cryptocurrency-widgets-for-elementor/CVE-2024-53739.yaml": "6d3a1abb67061685221e24b22e74db25761bb51f1da939e62e941ccc3b7b3f3c",
   "wordpress-kali-forms/CVE-2024-22305.yaml": "3fd293ac7b994d17f95483a56ca83b2243b9c959688fb948aa6dcf4cd3f85742",
