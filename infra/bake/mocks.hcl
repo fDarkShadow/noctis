@@ -1485,6 +1485,7 @@ group "default" {
     "editeurscripts-mock",
     "editwrx-download-injection-mock",
     "edrys-mock",
+    "eduma-wphb-pipes-heateor-newsletters-wp-mock",
     "edusoho-mock",
     "edutrac-mock",
     "efi-fiery-detect-mock",
@@ -20246,6 +20247,15 @@ target "edrys-mock" {
   context    = "../docker/edrys-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/edrys-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "eduma-wphb-pipes-heateor-newsletters-wp-mock" {
+  name       = "eduma-wphb-pipes-heateor-newsletters-wp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/eduma-wphb-pipes-heateor-newsletters-wp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/eduma-wphb-pipes-heateor-newsletters-wp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
