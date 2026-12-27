@@ -1669,6 +1669,7 @@ group "default" {
     "exponent-cms-9284-mock",
     "export-wp-cookie-mock",
     "exposed-paths-mock",
+    "exposed-plugin-files-mock",
     "expressionengine-mock",
     "expressjs-detect-mock",
     "expressjs-devmode-mock",
@@ -6858,7 +6859,6 @@ group "default" {
     "wp-lot5348-mock",
     "wp-lot5356-mock",
     "wp-lot536-2026-mock",
-    "wp-lot5365-mock",
     "wp-lot5376-mock",
     "wp-lot557-2026-mock",
     "wp-lot585-2026-mock",
@@ -22194,6 +22194,15 @@ target "exposed-paths-mock" {
   context    = "../docker/exposed-paths-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/exposed-paths-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "exposed-plugin-files-mock" {
+  name       = "exposed-plugin-files-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/exposed-plugin-files-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/exposed-plugin-files-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -68653,15 +68662,6 @@ target "wp-lot536-2026-mock" {
   context    = "../docker/wp-lot536-2026-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-lot536-2026-mock:${variant}"]
-  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
-}
-
-target "wp-lot5365-mock" {
-  name       = "wp-lot5365-mock-${variant}"
-  matrix     = { variant = ["vuln", "patched"] }
-  context    = "../docker/wp-lot5365-mock"
-  dockerfile = "Dockerfile.${variant}"
-  tags       = ["noctis/wp-lot5365-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
