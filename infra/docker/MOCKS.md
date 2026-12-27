@@ -6364,6 +6364,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - flowise/CVE-2025-71334
 - flowise/CVE-2025-71336
 
+## flowise-xss-mock
+- flowise/CVE-2024-36423
+- flowise/CVE-2024-37145
+- flowise/CVE-2024-37146
+
 ## flowmon-mock
 - flowmon/CVE-2024-2389
 
@@ -8178,6 +8183,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - dwt-listing/CVE-2024-12827
 - ekuiper/CVE-2025-54379
 - elca-star-transmitter/CVE-2025-63209
+- esri-portal-arcgis/CVE-2024-38038
 - esri-portal-arcgis/CVE-2024-38040
 - esri-portal-arcgis/CVE-2025-4967
 - flowise/CVE-2024-36421
@@ -15027,6 +15033,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## italtel-embrace-mock
 - italtel-embrace/CVE-2024-31841
+- italtel-embrace/CVE-2024-31844
 
 ## italystrap-chuhpl-readme-mock
 - wordpress-advanced-control-manager/CVE-2024-54233
@@ -29358,6 +29365,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-popup-by-supsystic-73381-mock
 - wordpress-popup-by-supsystic/CVE-2026-73381
+
+## wordpress-popup4phone-mock
+- wordpress-popup4phone/CVE-2024-3231
 
 ## wordpress-premium-2026-mock
 - wordpress-betterdocs-pro/CVE-2026-4348
