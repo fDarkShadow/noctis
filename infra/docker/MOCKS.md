@@ -7052,6 +7052,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - glassfish/CVE-2011-0807
 - glassfish/CVE-2011-1511
 
+## glassfish-console-wp-xss-mock
+- glassfish/CVE-2024-10029
+- wordpress-aa-calculator/CVE-2024-0848
+- wordpress-dashboard-widgets-suite/CVE-2024-0979
+- wordpress-persian-woocommerce-sms/CVE-2024-10046
+- wordpress-wp-event-manager/CVE-2024-0976
+
 ## glassfish-default-credentials-mock
 - glassfish/glassfish-admin-default-credentials
 
@@ -21718,6 +21725,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## pedidos-mock
 - pedidos/CVE-2018-25172
+
+## peepso-eventon-xss-mock
+- wordpress-404-auto-redirect/CVE-2024-0509
+- wordpress-advanced-woo-search/CVE-2024-0251
+- wordpress-contact-form-7-connector/CVE-2024-0239
+- wordpress-eventon/CVE-2024-0233
+- wordpress-peepso/CVE-2024-0187
 
 ## pelco-sarix-detect-mock
 - pelco-sarix/pelco-sarix-detect

@@ -1941,6 +1941,7 @@ group "default" {
     "giveaway-boost-mock",
     "glances-mock",
     "glassfish-0807-mock",
+    "glassfish-console-wp-xss-mock",
     "glassfish-default-credentials-mock",
     "glassfish-mock",
     "glfusion-1466-mock",
@@ -4051,6 +4052,7 @@ group "default" {
     "pearweb-mock",
     "pecio-cms-xss-mock",
     "pedidos-mock",
+    "peepso-eventon-xss-mock",
     "pelco-sarix-detect-mock",
     "pelco-videoxpert-detect-mock",
     "pelco-videoxpert-mock",
@@ -24446,6 +24448,15 @@ target "glassfish-0807-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "glassfish-console-wp-xss-mock" {
+  name       = "glassfish-console-wp-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/glassfish-console-wp-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/glassfish-console-wp-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "glassfish-default-credentials-mock" {
   name       = "glassfish-default-credentials-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -43316,6 +43327,15 @@ target "pedidos-mock" {
   context    = "../docker/pedidos-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/pedidos-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "peepso-eventon-xss-mock" {
+  name       = "peepso-eventon-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/peepso-eventon-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/peepso-eventon-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
