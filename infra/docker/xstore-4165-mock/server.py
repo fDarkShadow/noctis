@@ -5,6 +5,7 @@ XSTORE_MODE: vuln | patched | off (version files only) | catchall (same page for
 | opml_everywhere (style.css, then the OPML document for every admin-ajax request).
 XSTORE_README / XSTORE_THEME: release announced by the plugin readme / theme style.css (not served when empty;
 both default to 5.3.5 / 9.3.5 when vuln and 5.3.9 / 9.3.9 when patched). XSTORE_PREFIX: WordPress sub-directory.
+XSTORE_AJAX_STATUS: status of the admin-ajax reply holding the OPML document (400 when PHP buffers its output).
 """
 import base64
 import os
@@ -15,10 +16,11 @@ from urllib.parse import parse_qs, urlsplit
 from mocklib import serve
 
 MODE = os.environ.get("XSTORE_MODE", "patched")
-VULN_IMAGE = MODE in ("vuln", "off") and os.environ.get("XSTORE_PATCHED_DEFAULTS") is None
+VULN_IMAGE = MODE in ("vuln", "off")
 README = os.environ.get("XSTORE_README", "5.3.5" if VULN_IMAGE else "5.3.9")
 THEME = os.environ.get("XSTORE_THEME", "9.3.5" if VULN_IMAGE else "9.3.9")
 PREFIX = os.environ.get("XSTORE_PREFIX", "")
+AJAX = int(os.environ.get("XSTORE_AJAX_STATUS", "200"))
 OPML = '<?xml version="1.0"?>\n<opml version="1.0">\n<head><!-- generator="WordPress/6.8" --></head>\n<body></body></opml>\n0'
 EXCEPTION = re.compile(
     'a:1:{s:4:"auth";a:1:{s:8:"provider";O:9:"Exception":1:{s:10:"\\x00\\*\\x00message";s:([0-9]+):"([^"]*)";}}}')
@@ -61,7 +63,9 @@ class Handler(BaseHTTPRequestHandler):
         if path == "/wp-admin/admin-ajax.php":
             helper = query.get("helper", [""])[0]
             if MODE == "opml_everywhere" or (MODE == "vuln" and helper == "../" * 6 + "wp-links-opml"):
-                return self._send(200, OPML, "text/xml")
+                return self._send(AJAX, OPML, "text/xml")
+            if MODE == "vuln" and helper == "../" * 6 + "wp-includes/version":
+                return self._send(400, "0")
             if MODE == "vuln" and helper:
                 return self._send(500, "<p>There has been a critical error on this website.</p>")
             return self._send(400, "0")
