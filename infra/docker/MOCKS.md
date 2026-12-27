@@ -17652,6 +17652,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-password-protected-woo-store/CVE-2024-1088
 - wordpress-related-post/CVE-2024-10937
 
+## lot5334-wp-mock
+- wordpress-directorist/CVE-2024-12041
+- wordpress-evergreen-content-poster/CVE-2024-12071
+- wordpress-friends/CVE-2024-12028
+- wordpress-learndash/CVE-2024-1208
+- wordpress-learndash/CVE-2024-1209
+
 ## lot558-2026-mock
 - dagu/CVE-2026-126752
 - dialoqbase/CVE-2026-63189
@@ -29309,6 +29316,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-xml-google-merchant-center/CVE-2024-13406
 - wordpress-yml-yandex-market/CVE-2024-1365
 - wordpress-yml-yandex-market/CVE-2024-9378
+
+## wordpress-cve-2024-lot5336-mock
+- wordpress-accept-authorize-net-cf7/CVE-2024-12250
+- wordpress-accept-stripe-cf7/CVE-2024-12255
+- wordpress-contact-forms-cimatti/CVE-2024-12184
+- wordpress-depay-payments/CVE-2024-12265
+- wordpress-wordlift/CVE-2024-12176
 
 ## wordpress-cve-2024-revi-jtexpress-mock
 - wordpress-jt-express/CVE-2024-54305
