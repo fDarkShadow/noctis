@@ -7016,6 +7016,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## glpi-26263-mock
 - glpi/CVE-2026-26263
 
+## glpi-41678-mock
+- glpi/CVE-2024-41678
+
 ## glpi-66417-mock
 - glpi/CVE-2025-66417
 
@@ -30784,6 +30787,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-tidy-up/CVE-2024-56015
 - wordpress-ultimate-classified-listings/CVE-2024-6529
 - wordpress-wp-emember/CVE-2024-5715
+
+## wp-lot5161-mock
+- wordpress-album-and-image-gallery-plus-lightbox/CVE-2024-4194
+- wordpress-back-in-stock-notifier-for-woocommerce/CVE-2024-4038
+- wordpress-simple-basic-contact-form/CVE-2024-4144
+- wordpress-woo-orders-tracking/CVE-2024-4039
 
 ## wp-lot532-mock
 - wordpress-emojination-theme/CVE-2026-62014
