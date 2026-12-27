@@ -3,6 +3,7 @@
 
 SULU_MODE  vuln     2.6.4: the requested file name is printed in the 404 reply
            patched  2.6.5: the reply names only the media
+           old      2.6.3: the name is ignored and the file is served
            other    a site that is not Sulu
 """
 import os
@@ -33,7 +34,10 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(404, "<html><body>Not found</body></html>")
         media, name = parts[2], unquote(parts[4])
         if media != "3":
-            return self._send(404, 'Invalid version "" for media with ID "%s".' % media)
+            body = "" if MODE == "old" else 'Invalid version "" for media with ID "%s".' % media
+            return self._send(404, body)
+        if MODE == "old":
+            return self._send(206, "%", "application/pdf")
         shown = ' "%s"' % name if MODE == "vuln" else ""
         self._send(404, 'Invalid file name%s for media with ID "%s".' % (shown, media))
 
