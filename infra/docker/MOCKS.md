@@ -16997,12 +16997,6 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - discuz/CVE-2024-30884
 - wordpress-mitm-bug-tracker/CVE-2024-49224
 
-## lot5159-mock
-- airc-mynet/CVE-2024-39037
-- wordpress-atarim-visual-collaboration/CVE-2024-38771
-- wordpress-currency-switcher/CVE-2024-38700
-- wordpress-tochat-be/CVE-2024-37563
-
 ## lot516-mock
 - 99ai/CVE-2026-111706
 - apache-kylin/CVE-2026-68573
@@ -18466,6 +18460,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## mymsg-mock
 - mymsg/CVE-2009-3528
+
+## mynet-wpcs-tochat-atarim-mock
+- airc-mynet/CVE-2024-39037
+- wordpress-atarim-visual-collaboration/CVE-2024-38771
+- wordpress-currency-switcher/CVE-2024-38700
+- wordpress-tochat-be/CVE-2024-37563
 
 ## mynews-49818-mock
 - mynews/mynews-filemanager-basepath-lfi

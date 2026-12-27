@@ -2986,7 +2986,6 @@ group "default" {
     "lot5137-wp-mock",
     "lot514-mock",
     "lot5143-xss-mock",
-    "lot5159-mock",
     "lot516-mock",
     "lot558-2026-mock",
     "lot565-2026-mock",
@@ -3436,6 +3435,7 @@ group "default" {
     "myeasybackup-mock",
     "myevent-mock",
     "mymsg-mock",
+    "mynet-wpcs-tochat-atarim-mock",
     "mynews-49818-mock",
     "myphpnuke-mock",
     "myre-agent-sqli-mock",
@@ -33738,15 +33738,6 @@ target "lot5143-xss-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
-target "lot5159-mock" {
-  name       = "lot5159-mock-${variant}"
-  matrix     = { variant = ["vuln", "patched"] }
-  context    = "../docker/lot5159-mock"
-  dockerfile = "Dockerfile.${variant}"
-  tags       = ["noctis/lot5159-mock:${variant}"]
-  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
-}
-
 target "lot516-mock" {
   name       = "lot516-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -37765,6 +37756,15 @@ target "mymsg-mock" {
   context    = "../docker/mymsg-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mymsg-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mynet-wpcs-tochat-atarim-mock" {
+  name       = "mynet-wpcs-tochat-atarim-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mynet-wpcs-tochat-atarim-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mynet-wpcs-tochat-atarim-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
