@@ -15589,6 +15589,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## kan-mock
 - kan/CVE-2026-32255
 
+## kanban-openid-xss-mock
+- wordpress-contact-form-7-newsletter/CVE-2024-31110
+- wordpress-kanban/CVE-2024-31103
+- wordpress-openid/CVE-2024-31107
+- wordpress-seo-title-tag/CVE-2024-31097
+- wordpress-yoo-slider/CVE-2024-31106
+
 ## kanboard-default-credentials-mock
 - kanboard/default-credentials
 
@@ -30192,13 +30199,6 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-mangboard/CVE-2024-30431
 - wordpress-nexter-blocks/CVE-2024-30435
 - wordpress-post-grid/CVE-2024-30441
-
-## wp-lot5047-mock
-- wordpress-contact-form-7-newsletter/CVE-2024-31110
-- wordpress-kanban/CVE-2024-31103
-- wordpress-openid/CVE-2024-31107
-- wordpress-seo-title-tag/CVE-2024-31097
-- wordpress-yoo-slider/CVE-2024-31106
 
 ## wp-lot5052-mock
 - wordpress-404-auto-redirect/CVE-2024-32559
