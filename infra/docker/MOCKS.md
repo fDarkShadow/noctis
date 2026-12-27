@@ -24304,6 +24304,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## shortcodeid-mdtf-mock
 - wordpress-mdtf/CVE-2024-34434
 
+## shortcodes-hss-shipos-mock
+- wordpress-ai-image-alt-text-generator/CVE-2024-12177
+- wordpress-shortcodes-blocks-creator/CVE-2024-12167
+- wordpress-wc-shipos-delivery/CVE-2024-12222
+- wordpress-weaver-for-bbpress/CVE-2024-12221
+- wordpress-woocommerce-hss/CVE-2024-12214
+
 ## shttp-detect-mock
 - general/shttp-detect
 
