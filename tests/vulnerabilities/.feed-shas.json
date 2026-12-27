@@ -1,4 +1,7 @@
 {
+  "wordpress-restricted-content/CVE-2024-11351.yaml": "1768d339dacf1f80ce244747de8ffc64f58913802b4dbb268a403b3eac418a92",
+  "wordpress-responsive-coming-soon/CVE-2024-1136.yaml": "f80994d5be746490063762c92c6dfc0bc7d6ca988443367af84bcdf6a2b363c5",
+  "wordpress-page-and-post-restriction/CVE-2024-11297.yaml": "34e43b8096cee44841613fbfd562cb40fd217da3a229906af0e7ea09850ce3c4",
   "archer/CVE-2024-26309.yaml": "9f3a4fd002da951fd1db48cc50d4ac474a3b9efd0f5239c537c8e0e2093173bd",
   "netapp-storagegrid/CVE-2024-21984.yaml": "6360635cb80ab1ee6cc078b2c12b64e0e8edebc073cafb0af6fc082ced745369",
   "phpgurukul-covid19-tms/CVE-2024-55268.yaml": "285315fd1ee8fcd50a45aea0e27f31fec74027edae541b89535dcc89e5d77240",
@@ -11560,6 +11563,7 @@
   "revive-adserver/CVE-2015-7370.yaml": "cc46faa3d84e5a375b4774b9ed9de62c4062f2f06ca87b412bc65a1402b7c513",
   "axigen/CVE-2024-50601.yaml": "f46248943fd07dd140f295c97380cb06313a92b24e55e9bcf426595c3d2ea3c9",
   "mirrorcache/CVE-2024-49505.yaml": "8a8bae79c53cb7e7bf50a66f1579872f5841a41370e4d9e00f9a575307ff3198",
+  "wordpress-memberpress/CVE-2024-11299.yaml": "7b7d27237492e88d51a5cd74adc7e6b49a6fbcbec42db2e6109238f93673ae56",
   "wordpress-memberpress/CVE-2024-5024.yaml": "986a2d42c6ef30e7baaabe891e355bab9b9686806cfae9e5984c58b86c046228",
   "zimbra/CVE-2024-50599.yaml": "109db008691de30eaa33144d8c4f30aedf5f36578817e69ffa2cd705c88cf229",
   "revive-adserver/CVE-2015-7371.yaml": "b285c74798dcd73f43b2cfefa14561eb0e6d7d737ac6ae31873e3c8a8eedb185",
@@ -14508,6 +14512,7 @@
   "wordpress-envira-gallery-lite/CVE-2020-35582.yaml": "7aa6e76a770f3a05265ae9174bba820fd2f4c8a27ba590cea95179edf2350c6a",
   "wordpress-envira-gallery-lite/CVE-2020-9334.yaml": "7b5273bd89d4caece12b74c04c988bb85e3dd184bf264a7401dbc89c68ca2da6",
   "wordpress-envira-gallery-lite/CVE-2021-24126.yaml": "d9ac47cd968aa0d99cc5ccdb65baf3f2753d0ceda2d8c9b0ddbac0c4a9b0828f",
+  "wordpress-envolve-plugin/CVE-2024-11615.yaml": "38a3ae89f6191fcbd99a2e4f6659a380808397e7653c1f75b51d50f8153406ad",
   "wordpress-envolve-plugin/CVE-2024-11617.yaml": "64820af37e13f3c4ddc3477efff51a61e66a73764bcbc5d8bac6e12b28685489",
   "wordpress-enzio-theme/CVE-2025-31912.yaml": "f63ac4d59ae8e44e4eb92121cd992a8c0b525d28a888785b4f1af08a33e72a6e",
   "wordpress-epayco-gateway/CVE-2026-78260.yaml": "15e657e52504ac4192bba9101bc5d50284ac549f538b416a3133fe61dbeef3b2",
