@@ -4713,7 +4713,7 @@
   "inductive-automation-ignition/ignition-multiple-vulnerabilities.yaml": "5c24aa2255020d51be25567de32f3f0330899e6d3ee64d10df708442be60d49f",
   "infility-global/CVE-2025-15268.yaml": "c0c152a36e3ed1c608246273a43866fb4977811559048fad843107e6a1327c83",
   "infility-global/CVE-2025-68865.yaml": "675b2d3bbfac037e03b3f4c36b6e31024e42229dd20ea40acac8606d522638a0",
-  "infility-global/CVE-2024-12723.yaml": "d25eeb8f772c8ee0493ee0fe3039f2bdd864b7c7d693d1458b0a24221cbe902e",
+  "infility-global/CVE-2024-12723.yaml": "7f52d904eb03121038f0b4c426cff24fa2074681de4a4616d2d8ba4410205715",
   "infinitt-pacs/CVE-2025-27721.yaml": "3adf77a03312d5292f791d4c1edd361ed808c28c59ad9d90efffac646f8d867b",
   "infoblox-netmri/CVE-2014-3418.yaml": "e1b6a51c1b2dcbf1a4ea5762ded0ab50a5aa22129dc75f47b9ee58a8e2318afa",
   "infoblox-netmri/CVE-2025-32814.yaml": "4db9b628507012b139f0f4b8addc50240dc66c1f84cdb64aeb7e6c1cc9727691",
