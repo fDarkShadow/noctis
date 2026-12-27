@@ -5614,6 +5614,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## etcd-mock
 - general/etcd-unauth
 
+## etemplates-lot4161-sqli-mock
+- wordpress-code-generator-pro/CVE-2024-55978
+- wordpress-critical-site-intel/CVE-2024-55976
+- wordpress-etemplates/CVE-2024-55972
+- wordpress-launchpage-app-importer/CVE-2024-55977
+- wordpress-wr-age-verification/CVE-2024-55980
+
 ## ethpress-19125-mock
 - ethpress/CVE-2026-19125
 

@@ -1549,6 +1549,7 @@ group "default" {
     "espocrm-mock",
     "esva-mock",
     "etcd-mock",
+    "etemplates-lot4161-sqli-mock",
     "ethpress-19125-mock",
     "eticket-mock",
     "etiko-cms-mock",
@@ -20705,6 +20706,15 @@ target "etcd-mock" {
   context    = "../docker/etcd-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/etcd-mock:${variant}"]
+}
+
+target "etemplates-lot4161-sqli-mock" {
+  name       = "etemplates-lot4161-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/etemplates-lot4161-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/etemplates-lot4161-sqli-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "ethpress-19125-mock" {
