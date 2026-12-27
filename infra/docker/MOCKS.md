@@ -27868,6 +27868,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-themify-ptb/CVE-2024-31365
 - wordpress-webinarpress/CVE-2024-31256
 
+## wordpress-cve-2024-lot5049-mock
+- wordpress-cost-estimation/CVE-2024-32510
+- wordpress-ez-form-calculator/CVE-2024-32133
+- wordpress-google-analytics-events/CVE-2024-32145
+- wordpress-job-postings/CVE-2024-32149
+- wordpress-shorten-url/CVE-2024-32138
+
 ## wordpress-dash-mock
 - wordpress-dash/CVE-2025-31049
 
