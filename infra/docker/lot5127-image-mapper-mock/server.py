@@ -48,7 +48,7 @@ class Handler(BaseHTTPRequestHandler):
         marker = form.get("marker_img_id", "")
         if VARIANT != "json" and (self.path != PREFIX + "/wp-admin/admin-ajax.php" or VARIANT == "other"):
             return self._send(404, "Not found")
-        if VARIANT == "noajax" or (VARIANT != "json" and form.get("action") != "room_details_position"):
+        if VARIANT == "noajax" or (VARIANT != "json" and form.get("action") != "room_details"):
             return self._send(400, "0")
         if not VULN and VARIANT != "json":
             marker = html.escape(marker)
