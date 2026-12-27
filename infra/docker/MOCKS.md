@@ -12360,6 +12360,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-data-tables-generator-by-supsystic/CVE-2020-12075
 - wordpress-data-tables-generator-by-supsystic/CVE-2020-12076
 - wordpress-delete-comments-by-status/CVE-2025-25130
+- wordpress-demo-awesome/CVE-2024-37206
 - wordpress-devkit-pro/CVE-2026-14378
 - wordpress-doccure-core/CVE-2025-8900
 - wordpress-doccure-core/CVE-2025-9113
@@ -12427,6 +12428,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-enable-media-replace/CVE-2022-2554
 - wordpress-enable-media-replace/CVE-2023-0255
 - wordpress-enable-media-replace/CVE-2023-4643
+- wordpress-enfold-theme/CVE-2024-37199
 - wordpress-envira-gallery-lite/CVE-2020-35581
 - wordpress-envira-gallery-lite/CVE-2020-35582
 - wordpress-envira-gallery-lite/CVE-2020-9334
@@ -13202,6 +13204,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-ultimate-social-media-icons/CVE-2023-41238
 - wordpress-ultimate-social-media-icons/CVE-2023-5070
 - wordpress-ultimate-social-media-icons/CVE-2023-5602
+- wordpress-uncanny-automator-pro/CVE-2024-37117
 - wordpress-uncanny-automator/CVE-2025-3623
 - wordpress-uncanny-automator/CVE-2026-15008
 - wordpress-uncanny-toolkit/CVE-2026-107127
@@ -13505,6 +13508,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-user-avatar/CVE-2024-2861
 - wordpress-wp-user-avatar/CVE-2024-2867
 - wordpress-wp-user-avatar/CVE-2024-3210
+- wordpress-wp-visitors-tracker/CVE-2024-35737
 - wordpress-wp-whatsapp-chat/CVE-2022-2361
 - wordpress-wpbruiser/CVE-2026-65556
 - wordpress-wpc-name-your-price/CVE-2025-12115
@@ -13530,6 +13534,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wpforo/CVE-2018-16613
 - wordpress-wpfront-scroll-top/CVE-2021-24564
 - wordpress-wpjobster/CVE-2026-22340
+- wordpress-wppizza/CVE-2024-35766
 - wordpress-wps-hide-login/CVE-2019-15823
 - wordpress-wps-hide-login/CVE-2019-15824
 - wordpress-wps-hide-login/CVE-2019-15825
