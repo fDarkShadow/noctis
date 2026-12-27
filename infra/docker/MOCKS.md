@@ -21028,6 +21028,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## nominas-mock
 - nominas/CVE-2018-25194
 
+## noptin-newspack-mock
+- wordpress-crm-perks-forms/CVE-2024-37463
+- wordpress-newsmatic-theme/CVE-2024-37468
+- wordpress-newspack-newsletters/CVE-2024-37475
+- wordpress-noptin/CVE-2024-37456
+- wordpress-tablesome/CVE-2024-37498
+
 ## nordex-nc2-5408-mock
 - nordex-nc2/CVE-2014-5408
 
