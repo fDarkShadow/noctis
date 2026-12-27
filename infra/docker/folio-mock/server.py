@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Okapi gateway with mod-login: vuln accepts the data export system user, patched has a secret password,
+"""Okapi gateway with mod-login: vuln accepts the FOLIO_USER system user (password = name), patched has a secret password,
 catchall answers every login with a token, plain is not FOLIO."""
 import json
 import os
@@ -8,7 +8,7 @@ from mocklib import serve
 
 MODE = os.environ.get("FOLIO_MODE", "patched")
 TENANT = os.environ.get("FOLIO_TENANT", "diku")
-USER = "data-export-system-user"
+USER = os.environ.get("FOLIO_USER", "data-export-system-user")
 
 
 class Handler(BaseHTTPRequestHandler):
