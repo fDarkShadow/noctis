@@ -1,7 +1,7 @@
 {
-  "flowise/CVE-2024-36423.yaml": "ca32e3e7dfe7ecdf9b2a85361bb709bcf538ce58eb4c33e3ee5cff13c27187ef",
-  "flowise/CVE-2024-37145.yaml": "4b23ec05250bb6a853bec13bf70b6215108206feeeacb0f3d39b7af60b3c00af",
-  "flowise/CVE-2024-37146.yaml": "4edf6687d61662c73ce866264f948b80240ef6e820d07698cc1478a62389d9f9",
+  "flowise/CVE-2024-36423.yaml": "6890b4c4fdc7d54934d4de49b89d09e6a08fbca580d8ecaf77b7027faa991c18",
+  "flowise/CVE-2024-37145.yaml": "9d43cb23bd950870efb838bca47fdbea4d4bfe1dedb20c44698d3243732b64a8",
+  "flowise/CVE-2024-37146.yaml": "78ea0275eca57d9f034f8553b9f0e9f726c16c3b1acf6ff3f1ae3c9f9116ee44",
   "esri-portal-arcgis/CVE-2024-38038.yaml": "00b0078148092ca5ded69ab9b87df4248875af528fbef8e1d51014ebae4f05f6",
   "instarispacs/CVE-2024-2259.yaml": "1220648ea71d167813acf454f9fa005de821a8a8046ac79a5ff859919d4b3a6c",
   "wordpress-fancy-product-designer/CVE-2024-0905.yaml": "02d7f9b18d08feff0faeb602dda9db1a0d333711d287114e4675dfd15e22674e",

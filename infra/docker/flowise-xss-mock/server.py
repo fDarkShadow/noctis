@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Flowise error page for an unknown id (CVE-2024-36423 / 37145 / 37146).
 
-FLOWISE_XSS_MODE: vuln (1.4.3), patched (JSON error), sanitized (1.4.5 and later: tag stripped),
+FLOWISE_XSS_MODE: vuln (1.4.3), patched (JSON error),
 auth (credentials behind basic auth), other (same reply from another product).
 """
 import json
@@ -42,8 +42,6 @@ class Handler(BaseHTTPRequestHandler):
             self._send(401, "")
         elif MODE == "patched":
             self._send(404, json.dumps({"message": f"{word} {ident} not found"}), "application/json")
-        elif MODE == "sanitized":
-            self._send(404, f"{word}  not found")
         else:
             self._send(404, f"{word} {ident} not found")
 
