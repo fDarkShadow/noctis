@@ -8865,6 +8865,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-cm-download-manager/CVE-2025-30910
 - wordpress-cnvrse/CVE-2025-69394
 - wordpress-cookiehint-wp/CVE-2025-68870
+- wordpress-cookies-enabler/CVE-2024-54380
 - wordpress-copypress-theme/CVE-2025-69118
 - wordpress-corbesier-theme/CVE-2025-69119
 - wordpress-couponxxl-theme/CVE-2025-60220
@@ -9088,6 +9089,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-store-toolkit/CVE-2025-60204
 - wordpress-storekeeper/CVE-2025-47687
 - wordpress-story-chief/CVE-2025-7441
+- wordpress-super-backup/CVE-2024-56067
 - wordpress-super-backup/CVE-2024-9290
 - wordpress-super-socializer/CVE-2024-9946
 - wordpress-super-store-finder/CVE-2024-43976
@@ -29627,6 +29629,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-email-customizer/CVE-2024-32781
 - wordpress-post-grid/CVE-2024-32816
 - wordpress-wp-travel-engine/CVE-2024-32798
+
+## wp-lot4189-mock
+- wordpress-filter-grids/CVE-2024-39664
+- wordpress-mdtf/CVE-2024-50450
+- wordpress-spreadr/CVE-2024-56008
 
 ## wp-lot464-mock
 - eduadmin-booking/CVE-2026-62101

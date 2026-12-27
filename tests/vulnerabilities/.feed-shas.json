@@ -1,5 +1,10 @@
 {
+  "wordpress-cookies-enabler/CVE-2024-54380.yaml": "da256640a5aaf175b948dbd49d6cc099cb849bdfb3dee75b614ed03e6c43be05",
+  "wordpress-filter-grids/CVE-2024-39664.yaml": "80b7a19463b2e1dfe87eb5424b8fd4d921fed3a711a0fe0db8f9cc44a5d0a385",
+  "wordpress-mdtf/CVE-2024-50450.yaml": "d67e4b7153c41c99b0277d79c65bcc7d82f288873d6daf8df24eeaca7161e727",
   "wordpress-partners/CVE-2024-56059.yaml": "0a403f7155ddacbb127b069fe88a4e5bd40b22cacb1cf6e0ff6c94140c74a7b1",
+  "wordpress-spreadr/CVE-2024-56008.yaml": "67489f0a37024bdcb8a2eb3324dd45ca34c4a5da9126151feb666404942dbbed",
+  "wordpress-super-backup/CVE-2024-56067.yaml": "6c72bb42131e897c0f2100e0e8bc80048eb805522b37087da819c80d43db5452",
   "wordpress-vrpconnector/CVE-2024-56058.yaml": "a39e0b26d10e832c2875208f6154584bec0164351f90b757f2e83546403e9376",
   "wordpress-wplms/CVE-2024-56044.yaml": "219f97710c082e5a5b43cced67b40ae7a6f4bc49debb10069345b11709f842f0",
   "wordpress-wplms/CVE-2024-56043.yaml": "eb5f2ed210fa07eb77dc6a84881413a1d11c73f2e75e45ade7f25eb4f13cb22e",
