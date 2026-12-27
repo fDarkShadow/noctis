@@ -4899,6 +4899,7 @@ group "default" {
     "solgens-ecommerce-mock",
     "sollae-mock",
     "solstice-pod-mock",
+    "sonaar-pickup-stars-mock",
     "sonarr-30976-mock",
     "sonexis-backup-mock",
     "sonicwall-aventail-mock",
@@ -50680,6 +50681,15 @@ target "solstice-pod-mock" {
   context    = "../docker/solstice-pod-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/solstice-pod-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sonaar-pickup-stars-mock" {
+  name       = "sonaar-pickup-stars-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sonaar-pickup-stars-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sonaar-pickup-stars-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
