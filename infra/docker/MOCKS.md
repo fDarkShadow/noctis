@@ -16598,6 +16598,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-specific-content-for-mobile/CVE-2024-29126
 - wordpress-woocommerce-license-manager/CVE-2024-29121
 
+## lot5045-wp-mock
+- wordpress-add-actions-and-filters/CVE-2024-30558
+- wordpress-appointment-calendar/CVE-2024-30561
+- wordpress-gallery-album/CVE-2024-30550
+- wordpress-toast-stick-anything/CVE-2024-30551
+- wordpress-weekly-class-schedule/CVE-2024-31084
+
 ## lot514-mock
 - archon/CVE-2026-111322
 - openhealth/CVE-2026-111312
@@ -27868,6 +27875,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-tablesome/CVE-2024-29110
 - wordpress-woothumbs/CVE-2024-29116
 
+## wordpress-cve-2024-lot5049-mock
+- wordpress-cost-estimation/CVE-2024-32510
+- wordpress-ez-form-calculator/CVE-2024-32133
+- wordpress-google-analytics-events/CVE-2024-32145
+- wordpress-job-postings/CVE-2024-32149
+- wordpress-shorten-url/CVE-2024-32138
+
 ## wordpress-dash-mock
 - wordpress-dash/CVE-2025-31049
 
@@ -30096,6 +30110,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-lot5031-xss-mock
 - wordpress-cf7-antispam/CVE-2024-27961
 - wordpress-wp-mpdf/CVE-2024-27962
+
+## wp-lot5043-mock
+- wordpress-creative-image-slider/CVE-2024-30447
+- wordpress-limit-attempts/CVE-2024-30439
+- wordpress-mangboard/CVE-2024-30431
+- wordpress-nexter-blocks/CVE-2024-30435
+- wordpress-post-grid/CVE-2024-30441
 
 ## wp-lot532-mock
 - wordpress-emojination-theme/CVE-2026-62014
