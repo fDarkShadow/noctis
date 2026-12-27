@@ -17267,5 +17267,10 @@
   "wordpress-upunzipper/CVE-2024-35744.yaml": "35061e1d9e77e87a4dbd8cc1893cd7245cc5fe07d1e7f254fa7eb97cb1a61c32",
   "wordpress-woocommerce-openpos/CVE-2024-37932.yaml": "8250f6c8884376f5a09dc10bab595ce31b03e0147bb25fce2a2f8e36c79a0ba6",
   "wordpress-bit-form-pro/CVE-2024-43248.yaml": "f0ae2d643591db6096b88a4f3b370351b1db97316a353ba7a344dd87f8f3118b",
-  "wordpress-noo-jobmonster-theme/CVE-2024-37928.yaml": "44daf9d20367054a8a599d279a09bdcad9df9b12f0a85695d384b0bcbbee73a2"
+  "wordpress-noo-jobmonster-theme/CVE-2024-37928.yaml": "44daf9d20367054a8a599d279a09bdcad9df9b12f0a85695d384b0bcbbee73a2",
+  "wordpress-booster/CVE-2024-13708.yaml": "41e3052eaf8680155e19a5c9c411d94cd65645e877bfd01377036cabfffa8149",
+  "wordpress-customily/CVE-2024-1774.yaml": "ed1c11dfff603b95d0bf43c5a68c3df062c6ad9e09a80d411fee77c7c8158c07",
+  "wordpress-flexible-wishlist/CVE-2024-13696.yaml": "278d31824ed66fbe96dd94119c3830832296fe214f032b0fd19aa1b2d59165f4",
+  "wordpress-ninja-forms-uploads/CVE-2024-1596.yaml": "3086f8856b91050e9580424ca6812be47c8d21e125f6da6e45896781b460531e",
+  "wordpress-super-testimonial/CVE-2024-13704.yaml": "f791695fab7a32d7a202081146ad7eb0e7bc70736f3cd30add6cf46b50134594"
 }
