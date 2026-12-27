@@ -8958,6 +8958,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-drop-uploader-cf7/CVE-2025-53283
 - wordpress-dsk/CVE-2025-24761
 - wordpress-dzs-videogallery/CVE-2025-47552
+- wordpress-easy-set-favicon/CVE-2024-33645
 - wordpress-easyeat-theme/CVE-2025-53433
 - wordpress-ebook-store/CVE-2025-7437
 - wordpress-echo-rss/CVE-2024-9265
@@ -9091,10 +9092,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-paid-member-subscriptions/CVE-2025-49870
 - wordpress-paid-member-subscriptions/CVE-2025-54017
 - wordpress-participants-database/CVE-2024-43141
+- wordpress-patron-button-and-widgets-by-codebard/CVE-2024-33928
 - wordpress-pdf-for-woocommerce/CVE-2026-109220
 - wordpress-pedalo-connector/CVE-2024-9822
 - wordpress-pedalo-connector/CVE-2024-9822-active
 - wordpress-pennews/CVE-2025-64223
+- wordpress-piotnet-addons-for-elementor-pro/CVE-2024-33633
 - wordpress-piotnet-addons-for-elementor-pro/CVE-2024-33635
 - wordpress-piotnet-addons-for-elementor-pro/CVE-2026-28192
 - wordpress-piotnet-addons-for-elementor-pro/CVE-2026-4885
@@ -9121,6 +9124,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-real-estate-pro/CVE-2025-69192
 - wordpress-real-spaces-theme/CVE-2025-6758
 - wordpress-realtyelite-theme/CVE-2025-52808
+- wordpress-realtyna-wpl/CVE-2024-33924
 - wordpress-reformer-elementor/CVE-2025-49444
 - wordpress-registrationmagic/CVE-2024-29113
 - wordpress-registrationmagic/CVE-2024-33947
@@ -26268,6 +26272,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## vnc-server-detect-mock
 - vnc/vnc-server-detect
+
+## vod-infomaniak-mock
+- wordpress-vod-infomaniak/CVE-2024-33571
 
 ## vodafone-h500s-mock
 - vodafone-h500s/CVE-2022-4985
