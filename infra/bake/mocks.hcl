@@ -746,6 +746,7 @@ group "default" {
     "cherokee-3902-mock",
     "cherokee-40831-mock",
     "cherryframework-mock",
+    "chessgame-shizzle-mock",
     "chillycms-mock",
     "chipmunk-board-mock",
     "chipmunk-guestbook-mock",
@@ -13731,6 +13732,15 @@ target "cherryframework-mock" {
   context    = "../docker/cherryframework-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cherryframework-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "chessgame-shizzle-mock" {
+  name       = "chessgame-shizzle-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/chessgame-shizzle-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/chessgame-shizzle-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

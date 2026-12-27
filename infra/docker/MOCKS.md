@@ -2845,6 +2845,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cherryframework-mock
 - cherry-framework/CVE-2018-25437
 
+## chessgame-shizzle-mock
+- wordpress-chessgame-shizzle/CVE-2024-11446
+
 ## chillycms-mock
 - chillycms/chillycms-media-upload
 
@@ -12375,6 +12378,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-ad-inserter/CVE-2023-4668
 - wordpress-add-to-any/CVE-2021-24568
 - wordpress-add-to-any/CVE-2021-24616
+- wordpress-additional-order-filters/CVE-2024-11418
 - wordpress-addon-elements-for-elementor-page-builder/CVE-2021-24259
 - wordpress-addon-elements-for-elementor-page-builder/CVE-2024-0834
 - wordpress-addons-for-elementor/CVE-2021-24260
@@ -13202,6 +13206,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-photo-gallery/CVE-2022-4058
 - wordpress-photo-gallery/CVE-2023-1427
 - wordpress-picu/CVE-2026-104406
+- wordpress-pie-forms/CVE-2024-11436
 - wordpress-pie-forms/CVE-2025-12528
 - wordpress-pie-register-premium/CVE-2024-53821
 - wordpress-pie-register-premium/CVE-2024-53822
@@ -13342,6 +13347,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-sagepay-server-gateway-for-woocommerce/CVE-2018-5316
 - wordpress-sakolawp/CVE-2024-12470
 - wordpress-sala-theme/CVE-2025-4606
+- wordpress-salavat-counter/CVE-2024-11435
 - wordpress-salon-booking/CVE-2026-105070
 - wordpress-salon-booking/CVE-2026-66453
 - wordpress-sassy-social-share/CVE-2021-39321
@@ -13710,6 +13716,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-booking-calendar/CVE-2024-1207
 - wordpress-wp-booking-system/CVE-2019-12239
 - wordpress-wp-bulk-delete/CVE-2024-47352
+- wordpress-wp-bulk-sms/CVE-2024-11434
 - wordpress-wp-central/CVE-2020-9043
 - wordpress-wp-cerber/CVE-2022-0429
 - wordpress-wp-cerber/CVE-2022-2939
