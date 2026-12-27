@@ -209,6 +209,7 @@ group "default" {
     "angular-base64-upload-mock",
     "anima-gallery-mock",
     "anka-build-cloud-mock",
+    "anki-mock",
     "annuaire-0899-mock",
     "anodyne-simm-mock",
     "ansibleforms-mock",
@@ -8758,6 +8759,15 @@ target "anka-build-cloud-mock" {
   context    = "../docker/anka-build-cloud-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/anka-build-cloud-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "anki-mock" {
+  name       = "anki-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/anki-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/anki-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
