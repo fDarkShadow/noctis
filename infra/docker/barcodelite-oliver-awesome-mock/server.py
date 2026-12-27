@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Mock for CVE-2024-32589, 13513, 12315, 12330 and 13567 (five WordPress plugins).
+"""Mock for CVE-2024-32589, 33567, 13513, 12315, 12330 and 13567 (five WordPress plugins).
 
 BOA_MODE: vuln, patched, other (plain WordPress), catchall (every probe answers positively
-whatever it asks, no Barcode Scanner readme) or activeonly (vulnerable behaviour, no readme).
+whatever it asks, no Barcode Scanner readme), activeonly (vulnerable behaviour, no readme) or refuseonly (fixed behaviour, no readme).
 """
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -15,6 +15,7 @@ P = "/wp-content/plugins/"
 BARCODE = P + "barcode-scanner-lite-pos-to-manage-products-inventory-and-orders/readme.txt"
 EMPTY = '{"users":[],"usersErrors":[],"createNew":true,"settings_updated_timestamp":""}'
 REFUSED = '{"redirect":0,"data":{"rout":"usersFind"},"f":1,"usbs":{}}'
+WRONG_DATA = '{"error":"Wrong data","settings_updated_timestamp":""}'
 VULN = MODE in ("vuln", "activeonly")
 
 
@@ -53,7 +54,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         path = urlsplit(self.path).path
-        if MODE not in ("other", "activeonly") and path in readmes() and not (MODE == "catchall" and path == BARCODE):
+        if MODE not in ("other", "activeonly", "refuseonly") and path in readmes() and not (MODE == "catchall" and path == BARCODE):
             return self._send(200, readmes()[path], "text/plain")
         if MODE == "activeonly" and path == P + "oliver-pos/readme.txt":
             return self._send(200, readme("Oliver POS - A WooCommerce Point of Sale (POS)", "trunk"), "text/plain")
@@ -70,15 +71,16 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         url = urlsplit(self.path)
         length = int(self.headers.get("Content-Length") or 0)
-        self.rfile.read(length)
+        form = parse_qs(self.rfile.read(length).decode(errors="replace"))
+        create = form.get("rout") == ["userCreate"]
         query = parse_qs(url.query)
         if MODE == "catchall":
-            return self._send(200, EMPTY)
+            return self._send(200, WRONG_DATA if create else EMPTY)
         if MODE != "other" and url.path == "/wp-admin/admin-ajax.php" \
                 and query.get("action") == ["barcodeScannerAction"]:
             token = (query.get("token") or [""])[0]
             if VULN and token in ("web", "usersFind"):
-                return self._send(200, EMPTY)
+                return self._send(200, WRONG_DATA if create else EMPTY)
             return self._send(200, REFUSED)
         return self._send(400, "0")
 
