@@ -12058,6 +12058,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-barber-shop-theme/CVE-2025-60230
 - wordpress-bbpress/CVE-2020-13487
 - wordpress-bbpress/CVE-2020-13693
+- wordpress-better-find-and-replace/CVE-2024-39636
 - wordpress-better-font-awesome/CVE-2022-37405
 - wordpress-better-font-awesome/CVE-2022-4512
 - wordpress-better-search-replace/CVE-2022-2593
@@ -12234,6 +12235,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-email-subscribers/CVE-2023-5414
 - wordpress-email-subscribers/CVE-2024-4295
 - wordpress-email-subscribers/CVE-2024-6172
+- wordpress-embedpress/CVE-2024-43328
 - wordpress-emojination-theme/CVE-2026-62014
 - wordpress-enable-media-replace/CVE-2022-2554
 - wordpress-enable-media-replace/CVE-2023-0255
@@ -12499,6 +12501,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-maps-marker-pro/CVE-2026-73183
 - wordpress-mapsvg/CVE-2025-47558
 - wordpress-mapsvg/CVE-2025-54669
+- wordpress-master-slider/CVE-2024-32600
 - wordpress-masterstudy-lms-pro/CVE-2025-64214
 - wordpress-masterstudy-lms/CVE-2024-1512
 - wordpress-masterstudy-theme/CVE-2025-64209
@@ -12724,6 +12727,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-premium-addons-for-elementor/CVE-2021-24257
 - wordpress-premium-addons-for-elementor/CVE-2024-24831
 - wordpress-premium-seo/CVE-2026-14812
+- wordpress-premmerce-permalink-manager/CVE-2024-27971
 - wordpress-premmerce-permalink-manager/CVE-2026-97272
 - wordpress-premmerce-wishlist/CVE-2026-54849
 - wordpress-premmerce-wishlist/CVE-2026-97268
@@ -27571,6 +27575,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-iframe-admin-pages-mock
 - wordpress-iframe-admin-pages/iframe-admin-pages-url-xss
+
+## wordpress-igd-users-mock
+- wordpress-integrate-google-drive/CVE-2024-32949
 
 ## wordpress-image-export-download-traversal-mock
 - wordpress-image-export/wordpress-image-export-download-traversal

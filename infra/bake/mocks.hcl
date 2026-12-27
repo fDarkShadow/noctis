@@ -6014,6 +6014,7 @@ group "default" {
     "wordpress-hiecor-mock",
     "wordpress-hippoo-mock",
     "wordpress-iframe-admin-pages-mock",
+    "wordpress-igd-users-mock",
     "wordpress-image-export-download-traversal-mock",
     "wordpress-imithemes-listing-mock",
     "wordpress-in5-embed-upload-mock",
@@ -60624,6 +60625,15 @@ target "wordpress-iframe-admin-pages-mock" {
   context    = "../docker/wordpress-iframe-admin-pages-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-iframe-admin-pages-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-igd-users-mock" {
+  name       = "wordpress-igd-users-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-igd-users-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-igd-users-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
