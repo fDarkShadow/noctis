@@ -15069,6 +15069,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ivanti-ics-104935-mock
 - ivanti-ics/CVE-2026-104935
 
+## ivanti-ics-13830-mock
+- ivanti-ics/CVE-2024-13830
+
 ## ivanti-ics-22024-mock
 - ivanti-ics/CVE-2024-22024
 
@@ -16978,6 +16981,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## lot5003-mock
 - adobe-connect/CVE-2024-54034
+- adobe-connect/CVE-2024-54042
+- adobe-connect/CVE-2024-54043
+- adobe-connect/CVE-2024-54044
+- adobe-connect/CVE-2024-54045
 - vtiger-crm/CVE-2024-44779
 - wordpress-coreactivity/CVE-2024-0852
 
@@ -17083,6 +17090,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - instarispacs/CVE-2024-2259
 - wordpress-fancy-product-designer/CVE-2024-0905
 - wordpress-linkz-ai/CVE-2024-9586
+
+## lot5176-wp-mock
+- wordpress-360-product-rotation/CVE-2024-13823
+- wordpress-magenet-article-monetization/CVE-2024-1379
+- wordpress-otter-blocks/CVE-2024-1691
+- wordpress-s3player/CVE-2024-13865
 
 ## lot558-2026-mock
 - dagu/CVE-2026-126752

@@ -2424,6 +2424,7 @@ group "default" {
     "ivanti-epmm-mock",
     "ivanti-ics-0282-mock",
     "ivanti-ics-104935-mock",
+    "ivanti-ics-13830-mock",
     "ivanti-ics-22024-mock",
     "ivanti-ics-mock",
     "ivanti-mock",
@@ -2995,6 +2996,7 @@ group "default" {
     "lot5158-wp-mock",
     "lot516-mock",
     "lot5172-mock",
+    "lot5176-wp-mock",
     "lot558-2026-mock",
     "lot565-2026-mock",
     "lot570-mock",
@@ -28738,6 +28740,15 @@ target "ivanti-ics-104935-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "ivanti-ics-13830-mock" {
+  name       = "ivanti-ics-13830-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ivanti-ics-13830-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ivanti-ics-13830-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "ivanti-ics-22024-mock" {
   name       = "ivanti-ics-22024-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -33838,6 +33849,15 @@ target "lot5172-mock" {
   context    = "../docker/lot5172-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/lot5172-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "lot5176-wp-mock" {
+  name       = "lot5176-wp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lot5176-wp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lot5176-wp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
