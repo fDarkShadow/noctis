@@ -9772,7 +9772,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - checkmk/CVE-2023-6251
 - churchcrm/CVE-2026-39337
 - churchcrm/CVE-2026-42288
+- cisco-asa/CVE-2024-20382
 - cisco-asa/CVE-2025-20363
+- cisco-ata/CVE-2024-20460
 - cleantalk-anti-spam/CVE-2026-1490
 - cloud-controller/CVE-2026-59387
 - cms-made-simple/CVE-2016-7904
