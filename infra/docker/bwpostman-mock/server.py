@@ -11,7 +11,7 @@ from mocklib import serve
 
 MODE = os.environ.get("BWPOSTMAN_MODE", "patched")
 PATH = "/administrator/components/com_bwpostman/bwpostman.xml"
-VERSIONS = {"vuln": "4.3.5", "subdir": "4.3.5", "patched": "4.4.0", "old": "0.9.0", "other": "1.0.1"}
+VERSIONS = {"vuln": "4.3.5", "subdir": "4.3.5", "patched": "4.4.0", "old": "1.9.9", "other": "4.0.0"}
 
 
 class Handler(BaseHTTPRequestHandler):
