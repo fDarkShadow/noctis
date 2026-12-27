@@ -1,7 +1,4 @@
 {
-  "wordpress-cas-theme/CVE-2024-4399.yaml": "d499be07cbc8cdcf532722377b740572a653a3f46e3f82a06d2fb2677c021a13",
-  "wordpress-nimble-portfolio/CVE-2024-5021.yaml": "cb132d101b8e369a7fb46532dd396ce6abab5bc8c72975c04273488695fbe471",
-  "wordpress-hustle/CVE-2024-0368.yaml": "eccae4e8be5f3519d8531a1304d1afc751f267aa4e25bceea33cf3abbc16f24c",
   "wordpress-cryptocurrency-widgets-for-elementor/CVE-2024-53739.yaml": "6d3a1abb67061685221e24b22e74db25761bb51f1da939e62e941ccc3b7b3f3c",
   "wordpress-kali-forms/CVE-2024-22305.yaml": "3fd293ac7b994d17f95483a56ca83b2243b9c959688fb948aa6dcf4cd3f85742",
   "wordpress-layouts-for-elementor/CVE-2024-30533.yaml": "ab36a07dbf816db3afaf23f15273b32d388b8a52a2042a47d2177cb4577e1148",
@@ -9747,6 +9744,9 @@
   "production-ssm/CVE-2026-31271.yaml": "bd4ce2dab606a35fee39feb85601d8e3b440bfeefbb27f05af895d6441d99efd",
   "profitori/CVE-2025-4631.yaml": "27a5dc38b08f1550b1e80b4eff66f36a7af69bd1d98622e7d96a694efdb2a567",
   "foreman/CVE-2024-7012.yaml": "732e798e03106bbc91355d1a295603d5832c0eb5ae9dbeeb9ca9c3ec612ad8bc",
+  "wordpress-cas-theme/CVE-2024-4399.yaml": "d499be07cbc8cdcf532722377b740572a653a3f46e3f82a06d2fb2677c021a13",
+  "wordpress-hustle/CVE-2024-0368.yaml": "eccae4e8be5f3519d8531a1304d1afc751f267aa4e25bceea33cf3abbc16f24c",
+  "wordpress-nimble-portfolio/CVE-2024-5021.yaml": "cb132d101b8e369a7fb46532dd396ce6abab5bc8c72975c04273488695fbe471",
   "wordpress-opti-marketing/CVE-2024-6928.yaml": "4d748af583e537f066477eea4cc970282c7629a6a58167c29561d28bb01c9d13",
   "wordpress-truebooker/CVE-2024-6924.yaml": "a1a771a9e620049ee0dc07a18c9519a0b468419e67b19839ab77038241973c33",
   "wordpress-viral-signup/CVE-2024-6926.yaml": "9972d4026f0fd71e9c67d64383aa7b889f3645d73cffa5f3db46eba258f3a854",
