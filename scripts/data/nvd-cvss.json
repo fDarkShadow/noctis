@@ -10327,5 +10327,10 @@
   "CVE-2024-8274": {"primary":[],"secondary":[6.1]},
   "CVE-2024-8544": {"primary":[],"secondary":[6.1]},
   "CVE-2024-8549": {"primary":[6.1],"secondary":[6.1]},
-  "CVE-2024-8622": {"primary":[],"secondary":[6.1]}
+  "CVE-2024-8622": {"primary":[],"secondary":[6.1]},
+  "CVE-2024-32814": {"primary":[],"secondary":[5.3]},
+  "CVE-2024-32820": {"primary":[],"secondary":[5.3]},
+  "CVE-2024-32823": {"primary":[],"secondary":[5.3]},
+  "CVE-2024-32826": {"primary":[],"secondary":[5.3]},
+  "CVE-2024-32827": {"primary":[],"secondary":[5.3]}
 }
