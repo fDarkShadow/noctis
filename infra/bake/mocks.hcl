@@ -5544,6 +5544,7 @@ group "default" {
     "vcast-mock",
     "vcenter-vsan-21972-mock",
     "vcenter-vsan-mock",
+    "vcita-debugdump-mock",
     "vcms-mock",
     "vdg-security-sense-mock",
     "veeam-mock",
@@ -6321,7 +6322,6 @@ group "default" {
     "wordpress-user-files-mock",
     "wordpress-userplus-9518-mock",
     "wordpress-vcita-37262-mock",
-    "wordpress-vcita-47638-mock",
     "wordpress-verbalize-wp-mock",
     "wordpress-viala-theme-mock",
     "wordpress-video-list-mock",
@@ -56553,6 +56553,15 @@ target "vcenter-vsan-mock" {
   tags       = ["noctis/vcenter-vsan-mock:${variant}"]
 }
 
+target "vcita-debugdump-mock" {
+  name       = "vcita-debugdump-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vcita-debugdump-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vcita-debugdump-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "vcms-mock" {
   name       = "vcms-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -63532,15 +63541,6 @@ target "wordpress-vcita-37262-mock" {
   context    = "../docker/wordpress-vcita-37262-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-vcita-37262-mock:${variant}"]
-  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
-}
-
-target "wordpress-vcita-47638-mock" {
-  name       = "wordpress-vcita-47638-mock-${variant}"
-  matrix     = { variant = ["vuln", "patched"] }
-  context    = "../docker/wordpress-vcita-47638-mock"
-  dockerfile = "Dockerfile.${variant}"
-  tags       = ["noctis/wordpress-vcita-47638-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
