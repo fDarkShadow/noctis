@@ -12285,6 +12285,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-autoptimize/CVE-2023-2113
 - wordpress-auxin-elements/CVE-2026-89095
 - wordpress-awp-classifieds/CVE-2026-59550
+- wordpress-ba-book-everything/CVE-2024-47360
 - wordpress-ba-plus/CVE-2024-22286
 - wordpress-back-button-widget/CVE-2023-51399
 - wordpress-backstage/CVE-2026-9842
@@ -12357,6 +12358,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-cars4rent-theme/CVE-2025-49434
 - wordpress-cf7-antispam/CVE-2024-27961
 - wordpress-cfdb-form-notifier/CVE-2026-125310
+- wordpress-chartify/CVE-2024-47347
 - wordpress-chatbot-chatgpt/CVE-2026-32579
 - wordpress-chatterbug-forms/CVE-2026-130010
 - wordpress-checkout-files-upload/CVE-2026-103688
@@ -13446,6 +13448,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-asset-clean-up/CVE-2021-24983
 - wordpress-wp-booking-calendar/CVE-2024-1207
 - wordpress-wp-booking-system/CVE-2019-12239
+- wordpress-wp-bulk-delete/CVE-2024-47352
 - wordpress-wp-central/CVE-2020-9043
 - wordpress-wp-cerber/CVE-2022-0429
 - wordpress-wp-cerber/CVE-2022-2939
@@ -13646,6 +13649,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wpfront-scroll-top/CVE-2021-24564
 - wordpress-wpify-woo/CVE-2024-33946
 - wordpress-wpjobster/CVE-2026-22340
+- wordpress-wpmobile-app/CVE-2024-47349
 - wordpress-wppizza/CVE-2024-35766
 - wordpress-wps-hide-login/CVE-2019-15823
 - wordpress-wps-hide-login/CVE-2019-15824
@@ -13662,6 +13666,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wpvivid-backuprestore/CVE-2023-5576
 - wordpress-xserver-migrator/CVE-2026-102387
 - wordpress-yellow-pencil-visual-theme-customizer/CVE-2024-43963
+- wordpress-yellow-pencil-visual-theme-customizer/CVE-2024-47348
 - wordpress-yet-another-related-posts-plugin/CVE-2022-45374
 - wordpress-yet-another-related-posts-plugin/CVE-2023-0579
 - wordpress-yet-another-related-posts-plugin/CVE-2023-2433
