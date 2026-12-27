@@ -31546,6 +31546,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-optinfirex-mock
 - wordpress/wordpress-optinfirex-id-xss
 
+## wp-oss-lot5258-mock
+- online-shopping-system-advanced/CVE-2024-3579
+- wordpress-customer-reviews-woocommerce/CVE-2024-3731
+- wordpress-interactive-world-maps/CVE-2024-3681
+- wordpress-media-library-folders/CVE-2024-3615
+
 ## wp-otpless-mock
 - wordpress-otpless/CVE-2025-3746
 

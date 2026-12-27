@@ -18486,5 +18486,9 @@
   "wordpress-cluevo-lms/CVE-2024-11328.yaml": "4a4567e9513b717b33747addc08e30df77c8594fb5f41d7540a04035ad001fe2",
   "wordpress-comfino-payment-gateway/CVE-2024-11329.yaml": "07194feca879594266abe9ee876f26b4f4858eb316d1380f593b41198ce0eaa9",
   "wordpress-sandbox/CVE-2024-13366.yaml": "a9fd6840ad02b7c9923e00e238aa058e2b5fff43c19f42ac81f786cf3307d3a7",
-  "wordpress-custom-css/CVE-2024-11330.yaml": "2eadf0922ed7a36b4cfe0726e9a61a5164fbbe1d92b0da44478fe40cc5531333"
+  "wordpress-custom-css/CVE-2024-11330.yaml": "2eadf0922ed7a36b4cfe0726e9a61a5164fbbe1d92b0da44478fe40cc5531333",
+  "online-shopping-system-advanced/CVE-2024-3579.yaml": "8759286c200d44e5a5ad17961f4e4419a424315068f26aa3a5b2bd9e9d83f332",
+  "wordpress-customer-reviews-woocommerce/CVE-2024-3731.yaml": "3f0037d82db848e9e15f03920a319f26e92e5e633b9fc467da29dbc53e1a9fcf",
+  "wordpress-interactive-world-maps/CVE-2024-3681.yaml": "fe4f1c563bbceaca3f511d747501d6812809e9535caf1efde7f8d46040081cf9",
+  "wordpress-media-library-folders/CVE-2024-3615.yaml": "df3d76e42b8535c2c5acb64aa450343f059e53f54e7d2e851199a7ecdac5377e"
 }
