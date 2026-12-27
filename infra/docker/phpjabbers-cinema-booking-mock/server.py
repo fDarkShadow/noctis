@@ -36,7 +36,7 @@ class Handler(BaseHTTPRequestHandler):
         if MODE == "patched":
             theme, hide = html.escape(theme), html.escape(hide)
         self._send(200, '<link href="index.php?controller=pjFront&action=pjActionLoadCss&theme=%s" rel="stylesheet">'
-                        '<script src="index.php?controller=pjFront&action=pjActionLoad&theme=%s&hide=%s"></script>' % (theme, theme, hide), cookie)
+                        '<script src="index.php?controller=pjFront&action=pjActionLoad&theme=%s&hide=%s"></script>' % (theme, theme, hide))
 
 
 if __name__ == "__main__":
