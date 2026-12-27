@@ -6003,7 +6003,7 @@
   "kerio-mailserver/CVE-2008-5769.yaml": "90efc5fcaa7acf700623939eb33137fe56acf104a7d097979ca17b8c2fd48204",
   "kerio-mailserver/CVE-2009-2636.yaml": "50c1aecd8c9656ebf9f047fd3ab53030b67f67d62d2acd74021dc8e5b63d8189",
   "kestra/CVE-2026-49869.yaml": "37386f5a7716714d7f2e149d77cfcda8db5433378454c4cb8877a1bec5b4fc76",
-  "kestra/CVE-2026-73246.yaml": "11a16dc30f1732b84f4606bb01b8ce2ae0e893bbcd12fb458b276b06a379b71c",
+  "kestra/CVE-2026-73246.yaml": "dbbfd9406d496ed2e34bf0deea0d52c7311afa030636cdfee574ff4e88fb5a1e",
   "wordpress-badgearoo/CVE-2024-13828.yaml": "2107609ab3e6f4b690e56eec0d1b07667b9c710a3ccc96d7adfd858360c85200",
   "wordpress-email-keep/CVE-2024-13825.yaml": "0a8dadb09bd9040db66bdce034be094679090e439fa5f278280404664b6eb814",
   "wordpress-razorpay-subscription-button-elementor/CVE-2024-13827.yaml": "8e369e06442ceee5d3bd2da9885e66323d05edcc3c744ca3bea2657528f9cee0",
