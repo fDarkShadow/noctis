@@ -1940,6 +1940,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## batflat-mock
 - batflat/CVE-2026-111559
 
+## bazarr-backup-mock
+- bazarr/CVE-2026-160416
+
 ## bazarr-swagger-mock
 - bazarr/CVE-2024-40348
 
@@ -15690,6 +15693,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## kotaemon-mock
 - kotaemon/CVE-2026-69098
 
+## kotori-mock
+- kotori/CVE-2026-160222
+
 ## krayin-inbound-mock
 - krayin-crm/CVE-2026-90944
 
@@ -26174,6 +26180,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - voltronic-snmp-web-pro/CVE-2026-22192
 - voltronic-snmp-web-pro/CVE-2026-22199
 
+## volumio-mock
+- volumio/CVE-2026-160415
+
 ## vonets-traversal-mock
 - vonets/CVE-2024-41936
 
@@ -30820,6 +30829,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wc-polo-payments/CVE-2025-60189
 - wordpress-wp-voting-contest/CVE-2025-60086
 - wordpress-yaypricing/CVE-2025-60077
+
+## ycode-mock
+- ycode/CVE-2026-160235
 
 ## yealink-ip-phone-detect-mock
 - yealink/yealink-ip-phone-detect

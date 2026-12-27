@@ -1,7 +1,10 @@
 {
+  "bazarr/CVE-2026-160416.yaml": "8fd0bad8a421e27e74ffbe6342a1c0aeb87e20c2a1914c8e30737761775df853",
   "celk-saude/CVE-2024-48761.yaml": "cced1a23844d527b38c18350669bcc34d120a43745711635da42c5a0b2502775",
   "kerio-control/CVE-2024-52875.yaml": "b0294c6ef0923f07769adf06b328aea8da9a3a5e73abecf502a81c6282a94b99",
+  "kotori/CVE-2026-160222.yaml": "a6c00d9307574cd7cf25ccf0a41850d18224854bc7cc717fef0194bf7b92ec79",
   "phoniebox/CVE-2024-3798.yaml": "0f2e616e3da38881d87b3cb5bcdee78a203eeba3e105e6ad2aeff007d4f907f5",
+  "volumio/CVE-2026-160415.yaml": "91d834428e083e76dbbd0f0dceb12b9633f20b074cd0a5924f8045f978f7063d",
   "wordpress-brizy/CVE-2024-2087.yaml": "ac3ab0622346c00eb79d971c8171db676c36c224345a04d6fa163674b1ffb0d0",
   "wordpress-calculated-fields-form/CVE-2024-2020.yaml": "5236af556452f36128a71170ef2d6c09246d2748b2d4fcc81380c56669bbf4db",
   "wordpress-coreactivity/CVE-2024-0852.yaml": "2b49891d7967b3fe956d1360752f5267edc85cb4f85f866c63ad575e4e9116d6",
@@ -17197,6 +17200,7 @@
   "yawcam/CVE-2017-17662.yaml": "b04f29875d088ef632e47663a8f7d5e11d1ef8705f3f08f4bde77aaecd562e3e",
   "yaws/CVE-2009-4495.yaml": "65ca8f35b275ab8313a938b305462dd66b90507da5818ae4ff1f01ff7ca7f4eb",
   "yaws/CVE-2010-4181.yaml": "bd23cc700260d4cf613bfb4c7a4448be61a6d521ca1d1031a372e85dd7e5574c",
+  "ycode/CVE-2026-160235.yaml": "4cac32dbb6633104876baed0a8fe2a71987974fae645f8fb3e502bcc37235963",
   "yealink/yealink-ip-phone-detect.yaml": "4f83a61a2449bbb7bdb25fcd8d712810b3cd4f42f6391f8b3210ac7510a316c6",
   "yealink/yealink-ip-phone-servlet-default-credentials.yaml": "c2c244d91f4921f69aa38d750f537a69d7b560d1884e939f23dfb2a6700cb09c",
   "yealink/yealink-sip-t38g-default-credentials.yaml": "d025cc5c299e1dba39bf8487f85ebc606b28875dfeee572cef27159a82d151a2",
