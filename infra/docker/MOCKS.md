@@ -3803,6 +3803,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-kineticpay/CVE-2024-52379
 - wordpress-kineticpay/CVE-2024-52379-upload
 
+## cve-2024-lot4162-mock
+- wordpress-nabz-image-gallery/CVE-2024-55981
+- wordpress-navayan-csv-export/CVE-2024-55988
+- wordpress-rich-web-share-button/CVE-2024-55982
+- wordpress-wplms/CVE-2024-56042
+
 ## cve-2025-lot2001-mock
 - samba/CVE-2025-10230
 - whodb/CVE-2025-24786
@@ -9074,6 +9080,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-urna-theme/CVE-2025-54689
 - wordpress-vavo-core/CVE-2026-28570
 - wordpress-vayu-blocks/CVE-2024-10124
+- wordpress-vibebp/CVE-2024-56039
 - wordpress-vikappointments/CVE-2026-15918
 - wordpress-vikappointments/CVE-2026-87115
 - wordpress-vizeon-theme/CVE-2025-31064
@@ -9116,6 +9123,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wpbot-pro/CVE-2025-47582
 - wordpress-wpeventplus/CVE-2025-47581
 - wordpress-wpguppy/CVE-2024-49222
+- wordpress-wplms/CVE-2024-56042
 - wordpress-wplms/CVE-2024-56046
 - wordpress-wplms/CVE-2025-49925
 - wordpress-wplms/CVE-2025-69097
