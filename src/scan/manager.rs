@@ -245,7 +245,7 @@ impl ScanManager {
                 let findings = match runner.run(&def, host.as_str(), Some(port), &svc).await {
                     Ok(f) => f,
                     Err(e) => {
-                        tracing::warn!(test = %def.uid, "test error: {e}");
+                        tracing::warn!(test = %def.uid, name = %def.name, "test error: {e}");
                         vec![]
                     }
                 };

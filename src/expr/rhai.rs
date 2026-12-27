@@ -5,18 +5,23 @@ use rhai::{Dynamic, Engine, Scope};
 
 use crate::error::{NoctisError, Result};
 
-/// Rhai operation budget of a `condition:` or a `script` step.
-const MAX_OPERATIONS: u64 = 100_000;
+/// Rhai operation budget of a `condition:`.
+const CONDITION_MAX_OPERATIONS: u64 = 100_000;
+
+/// Rhai operation budget of a `script` step and of a `loop: over_expr:`. Both walk
+/// target-sized data: a version feed reads every changelog heading of a plugin readme
+/// (about 220 operations each, thousands of headings on old plugins), and a list builder
+/// needs room to reach the runner's 10,000-item cap.
+const SCRIPT_MAX_OPERATIONS: u64 = 5_000_000;
 
 /// Building an engine registers every builtin and costs far more than most
 /// conditions and scripts do, so one is built per budget and shared by all scans.
 /// Evaluation takes `&Engine` and keeps variables in a per-call [`Scope`], so
 /// nothing a feed defines carries over to the next one.
 /// [`build_engine`] turns off the string interner for the same reason.
-static ENGINE: LazyLock<Engine> = LazyLock::new(|| build_engine(MAX_OPERATIONS));
-/// Engine of `loop: over_expr:` (see [`OVER_EXPR_MAX_OPERATIONS`]).
-static OVER_EXPR_ENGINE: LazyLock<Engine> =
-    LazyLock::new(|| build_engine(OVER_EXPR_MAX_OPERATIONS));
+static CONDITION_ENGINE: LazyLock<Engine> =
+    LazyLock::new(|| build_engine(CONDITION_MAX_OPERATIONS));
+static SCRIPT_ENGINE: LazyLock<Engine> = LazyLock::new(|| build_engine(SCRIPT_MAX_OPERATIONS));
 
 pub fn eval_condition(expr: &str, vars: &HashMap<String, serde_json::Value>) -> Result<bool> {
     let mut scope = Scope::new();
@@ -25,7 +30,7 @@ pub fn eval_condition(expr: &str, vars: &HashMap<String, serde_json::Value>) -> 
         scope.push_dynamic(key.replace('.', "_"), json_to_dynamic(val));
     }
 
-    let result: Dynamic = ENGINE
+    let result: Dynamic = CONDITION_ENGINE
         .eval_expression_with_scope::<Dynamic>(&mut scope, expr)
         .map_err(|e| NoctisError::ExprError {
             step: "<condition>".to_string(),
@@ -46,7 +51,7 @@ pub fn eval_script(
         scope.push_dynamic(key.replace('.', "_"), json_to_dynamic(val));
     }
 
-    let result: Dynamic = ENGINE
+    let result: Dynamic = SCRIPT_ENGINE
         .eval_with_scope::<Dynamic>(&mut scope, code)
         .map_err(|e| NoctisError::ExprError {
             step: step_id.to_string(),
@@ -69,11 +74,6 @@ pub fn eval_script(
     Ok(dynamic_to_json(result))
 }
 
-/// Rhai operation budget of a `loop: over_expr:`. A list builder walks every item of a
-/// (target-sized) stored result: it needs room to reach the runner's 10,000-item cap,
-/// while [`MAX_OPERATIONS`] stops a nested builder around 3,000 items.
-const OVER_EXPR_MAX_OPERATIONS: u64 = 5_000_000;
-
 /// Evaluate Rhai `code` (statements allowed, the last expression is the value) against
 /// `vars` without writing anything back, and return its value as JSON. Used by
 /// `loop: over_expr:`.
@@ -86,7 +86,7 @@ pub fn eval_value(
     for (key, val) in vars {
         scope.push_dynamic(key.replace('.', "_"), json_to_dynamic(val));
     }
-    let result: Dynamic = OVER_EXPR_ENGINE
+    let result: Dynamic = SCRIPT_ENGINE
         .eval_with_scope::<Dynamic>(&mut scope, code)
         .map_err(|e| NoctisError::ExprError {
             step: step_id.to_string(),
@@ -187,10 +187,38 @@ mod tests {
     }
 
     #[test]
-    fn over_expr_has_its_own_operation_budget() {
-        let code = "let n = 0; for i in 0..100000 { n += 1; } n";
-        assert!(eval_script(code, &mut HashMap::new(), "s").is_err());
-        assert_eq!(eval_value(code, &HashMap::new(), "l").unwrap(), 100_000);
+    fn script_reads_every_heading_of_a_long_changelog() {
+        // The version loop of the WordPress readme feeds, on more headings than any
+        // real readme has: it used to fail with "Too many operations" (#18947).
+        let readme: String = (0..5000)
+            .map(|i| format!("= 1.{}.{} =\n* fix\n", i / 100, i % 100))
+            .collect();
+        let code = r#"
+            fn parts(s) { let p = []; for t in split(s, ".") { p.push(int(t)); } p }
+            let best = [0, 0, 0];
+            let shown = "";
+            for l in split(egrep("(?m)^=+\\s*[0-9.]+\\s*=+$", body), "\n") {
+                let h = eregmatch("([0-9]+(\\.[0-9]+)+)", l);
+                if h.len() >= 2 {
+                    let v = parts(h[1]);
+                    for i in 0..3 {
+                        if v[i] != best[i] {
+                            if v[i] > best[i] { best = v; shown = h[1]; }
+                            break;
+                        }
+                    }
+                }
+            }
+            shown
+        "#;
+        let mut vars = v(&[("body", json!(readme))]);
+        assert_eq!(eval_script(code, &mut vars, "s").unwrap(), json!("1.49.99"));
+    }
+
+    #[test]
+    fn script_budget_is_bounded() {
+        let err = eval_script("loop { }", &mut HashMap::new(), "s").unwrap_err();
+        assert!(err.to_string().contains("Too many operations"), "{err}");
     }
 
     #[test]
