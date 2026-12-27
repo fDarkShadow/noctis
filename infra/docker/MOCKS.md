@@ -28937,6 +28937,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-iwantonebutton/wordpress-iwantonebutton-post-id-xss
 
 ## wordpress-javo-foodbakery-mock
+- wordpress-foodbakery/CVE-2024-13010
 - wordpress-foodbakery/CVE-2024-13011
 - wordpress-foodbakery/CVE-2025-0180
 - wordpress-foodbakery/CVE-2025-0181
@@ -31662,6 +31663,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-wpstickybar-mock
 - wordpress-wpstickybar/CVE-2024-5765
+
+## wp-xss-lot5235-mock
+- wordpress-fast-tube/CVE-2024-13218
+- wordpress-mediatagger/CVE-2024-13112
+- wordpress-opsi-israel-domestic-shipments/CVE-2024-13100
+- wordpress-projects-portfolio/CVE-2024-13114
 
 ## wp-yeepdf-2026-mock
 - wordpress-pdf-for-contact-form-7/CVE-2026-145205
