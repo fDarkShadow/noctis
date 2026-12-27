@@ -36,6 +36,8 @@ class Handler(BaseHTTPRequestHandler):
             self._send(200, README)
         elif MODE == "vuln" and path == DIR + last_month():
             self._send(200, "<html><head><title>Index of " + path + "</title></head><body><h1>Index of " + path + "</h1></body></html>", "text/html")
+        elif MODE == "nolisting" and path == DIR + last_month():
+            self._send(200, "<html><body>Welcome</body></html>", "text/html")
         else:
             self._send(404, "Not Found")
 
