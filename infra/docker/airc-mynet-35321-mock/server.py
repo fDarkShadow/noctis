@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""MyNET pages reflecting msg/msgtipo and parameter names (CVE-2024-35321 / 40317). Modes (MOCK_MODE): vuln, patched (escaped), other (same reflection, another product), subdir (vuln under /MyNet)."""
+"""MyNET pages reflecting msg/msgtipo and parameter names (CVE-2024-35321 / 40317). Modes (MOCK_MODE): vuln, patched (escaped), other (same reflection, another product), subdir (vuln under /MyNet), dquote (parameter names inside a double-quoted string)."""
 import os
 import html
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -38,7 +38,8 @@ class Handler(BaseHTTPRequestHandler):
         if parts.path.endswith("MyNetFormBD.asp"):
             known = ("formato", "intmenu", "semuser", "primeirachamada")
             extra = "&".join(k for k, _ in pairs if k not in known)
-            script = "abrir('MyNetFormBD.asp?" + js(extra) + "');"
+            q = '"' if MODE == "dquote" else "'"
+            script = "abrir(" + q + "MyNetFormBD.asp?" + js(extra) + q + ");"
         else:
             script = "showMessage('" + js(query.get("msg", "")) + "', '" + js(query.get("msgtipo", "")) + "');"
         title = "Other portal" if MODE == "other" else "MyNET"
