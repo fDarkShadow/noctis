@@ -30653,6 +30653,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-lot5074-mock
 - wordpress-adwork-media-ez-content-locker/CVE-2024-56025
+- wordpress-arconix-faq/CVE-2024-38783
+- wordpress-arconix-shortcodes/CVE-2024-38769
 - wordpress-buooy-sticky-header/CVE-2024-51699
 - wordpress-content-syndication-toolkit-reader/CVE-2024-51696
 - wordpress-cryptocurrency-price-ticker/CVE-2024-43304
@@ -30667,6 +30669,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-naver-analytics/CVE-2024-51700
 - wordpress-newsletters-lite/CVE-2024-43279
 - wordpress-orbisius-child-theme-creator/CVE-2024-43276
+- wordpress-order-delivery-date-wp-ecommerce/CVE-2024-0678
+- wordpress-product-delivery-date-for-woocommerce-lite/CVE-2024-9345
 - wordpress-simple-proxy/CVE-2024-56026
 - wordpress-upload-scanner/CVE-2024-56035
 - wordpress-white-label-cms/CVE-2024-43303
@@ -30681,6 +30685,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-lot5129-mock
 - wordpress-10centmail-subscription-management-and-analytics/CVE-2024-56030
 - wordpress-service-updates-for-customers/CVE-2024-56034
+
+## wp-lot5146-mock
+- wordpress-ce21-suite/CVE-2024-10294
 
 ## wp-lot532-mock
 - wordpress-emojination-theme/CVE-2026-62014
