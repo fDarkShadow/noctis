@@ -7865,6 +7865,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - confluence/CVE-2024-21672
 - confluence/CVE-2024-21674
 - confluence/CVE-2024-21677
+- confluence/CVE-2024-21690
 - confluence/CVE-2026-21577
 - confluence/CVE-2026-21579
 - controlid-idsecure/CVE-2025-49852
@@ -8849,6 +8850,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - tomee/CVE-2026-111244
 - tomee/CVE-2026-111256
 - tomee/CVE-2026-111264
+- typebot/CVE-2024-30264
 - urbango-membership/CVE-2025-3278
 - userpro/CVE-2024-12822
 - userpro/CVE-2024-56214
@@ -15605,6 +15607,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## kestra-mock
 - kestra/CVE-2026-49869
 
+## keycloak-connector-mock
+- keycloak-connector/CVE-2024-53843
+
 ## keycloak-http-detect-mock
 - keycloak/keycloak-http-detect
 
@@ -15875,6 +15880,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## lara-dashboard-mock
 - lara-dashboard/CVE-2026-86184
+
+## laravel-debug-xss-mock
+- laravel/CVE-2024-13918
+- laravel/CVE-2024-13919
 
 ## laravel-http-detect-mock
 - laravel/laravel-http-detect

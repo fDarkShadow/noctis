@@ -1,4 +1,9 @@
 {
+  "confluence/CVE-2024-21690.yaml": "02b55b1a4ac5b04ec9c00332e63c337917b73f6a43d9b02301f8d327ea483530",
+  "keycloak-connector/CVE-2024-53843.yaml": "2ede46af88088900fd58d254f69ff103530cf7bca40dc1e8faed7a2cbcdce78b",
+  "laravel/CVE-2024-13918.yaml": "dea1fb19727d888a4a7fc358fa97e3c674f466c42864fe85fc0feedbf3073e97",
+  "laravel/CVE-2024-13919.yaml": "6dccfece78c2ce15d666d2c390b812bed7ce8919454d96a7f9b51266141843c3",
+  "typebot/CVE-2024-30264.yaml": "1ab212ffd35663013a89c273479491c9ec2a0db5f0807b82b81a0cf8c07f870a",
   "wordpress-barcode-scanner/CVE-2024-27998.yaml": "d7b52ec412a2e3b13fb86d38a8bee52595a0ae0050a90ba77915b959622911d6",
   "wordpress-booster/CVE-2024-12278.yaml": "ae2ebf960af93afe8c7acc20e3b40fdadb182f3806fff47025fc3eb01fd1ff62",
   "wordpress-calendarista/CVE-2024-27993.yaml": "b58de75eeabdd34409143eaae2780475a6f3e9668f30eca6ca353b2fc7f5f09d",

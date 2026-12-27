@@ -2700,6 +2700,7 @@ group "default" {
     "kerio-winroute-mock",
     "kestra-73246-mock",
     "kestra-mock",
+    "keycloak-connector-mock",
     "keycloak-http-detect-mock",
     "keylime-mock",
     "kf-webserver-mock",
@@ -2781,6 +2782,7 @@ group "default" {
     "lantronix-webmanager-noauth-mock",
     "lantronix-xpress-dr-mock",
     "lara-dashboard-mock",
+    "laravel-debug-xss-mock",
     "laravel-http-detect-mock",
     "laravel-mock",
     "laravel-token-guard-mock",
@@ -31069,6 +31071,15 @@ target "kestra-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "keycloak-connector-mock" {
+  name       = "keycloak-connector-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/keycloak-connector-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/keycloak-connector-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "keycloak-http-detect-mock" {
   name       = "keycloak-http-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -31789,6 +31800,15 @@ target "lara-dashboard-mock" {
   context    = "../docker/lara-dashboard-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/lara-dashboard-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "laravel-debug-xss-mock" {
+  name       = "laravel-debug-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/laravel-debug-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/laravel-debug-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
