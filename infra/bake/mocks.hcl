@@ -691,6 +691,7 @@ group "default" {
     "ceragon-fibeair-mock",
     "cetil-logon-xss-mock",
     "cf-auth-proxy-mock",
+    "cforms-wolf-wpzoom-mock",
     "cgi-irc-0050-mock",
     "cgiemail-cgicso-xss-mock",
     "cgiemail-mock",
@@ -949,6 +950,7 @@ group "default" {
     "contentkeeper-mock",
     "context-forge-sandbox-mock",
     "convertforms-65758-mock",
+    "convhelper-pbpro-mock",
     "convoy-52562-mock",
     "cookie-object-mock",
     "copilot-mock",
@@ -6648,6 +6650,7 @@ group "default" {
     "wp-zingiri-initinc-mock",
     "wpabstracts-48338-mock",
     "wpad-mock",
+    "wpadverts-10108-mock",
     "wpadverts-11801-mock",
     "wpbookingly-mock",
     "wpcasa-wp-mock",
@@ -13086,6 +13089,15 @@ target "cf-auth-proxy-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "cforms-wolf-wpzoom-mock" {
+  name       = "cforms-wolf-wpzoom-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cforms-wolf-wpzoom-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cforms-wolf-wpzoom-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "cgi-irc-0050-mock" {
   name       = "cgi-irc-0050-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -15389,6 +15401,15 @@ target "convertforms-65758-mock" {
   context    = "../docker/convertforms-65758-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/convertforms-65758-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "convhelper-pbpro-mock" {
+  name       = "convhelper-pbpro-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/convhelper-pbpro-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/convhelper-pbpro-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -66406,6 +66427,15 @@ target "wpad-mock" {
   context    = "../docker/wpad-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wpad-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wpadverts-10108-mock" {
+  name       = "wpadverts-10108-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wpadverts-10108-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wpadverts-10108-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
