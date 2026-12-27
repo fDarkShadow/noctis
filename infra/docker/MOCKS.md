@@ -12768,6 +12768,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-hq60-fidelity-card/CVE-2024-51713
 - wordpress-hrm/CVE-2019-9574
 - wordpress-ht-easy-google-analytics/CVE-2024-29094
+- wordpress-html-forms/CVE-2024-56060
 - wordpress-html5-maps/CVE-2019-5983
 - wordpress-hydra-booking/CVE-2026-28188
 - wordpress-i-love-it-theme/index-path-disclosure
@@ -13019,6 +13020,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-ocean-extra/CVE-2023-0749
 - wordpress-ocean-extra/CVE-2023-49164
 - wordpress-ocean-extra/CVE-2024-3167
+- wordpress-od-photogallery-plugin/CVE-2024-56036
 - wordpress-official-facebook-pixel/CVE-2021-24217
 - wordpress-official-facebook-pixel/CVE-2021-24218
 - wordpress-official-statcounter-plugin-for-wordpress/CVE-2021-24920
@@ -13221,6 +13223,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-school-management/CVE-2024-9659
 - wordpress-search-order-by-sku/CVE-2024-51693
 - wordpress-searchiq/CVE-2024-31259
+- wordpress-sendsms/CVE-2024-56038
 - wordpress-seo-backlink-monitor/CVE-2024-29907
 - wordpress-seo-by-rank-math/CVE-2019-14786
 - wordpress-seo-by-rank-math/CVE-2020-11514
@@ -13447,6 +13450,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-use-any-font/CVE-2021-24977
 - wordpress-user-forms/CVE-2026-115234
 - wordpress-user-password-reset/CVE-2024-51714
+- wordpress-user-referral-free/CVE-2024-56037
 - wordpress-user-registration-pro/CVE-2026-74001
 - wordpress-user-verification/CVE-2025-12374
 - wordpress-userfeedback-lite/CVE-2023-39308
@@ -29671,6 +29675,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-xili-language-lang-xss-mock
 - wordpress-xili-language/wordpress-xili-language-lang-xss
+
+## wordpress-xss-lot5130-mock
+- wordpress-html-forms/CVE-2024-56060
+- wordpress-od-photogallery-plugin/CVE-2024-56036
+- wordpress-sendsms/CVE-2024-56038
+- wordpress-simplecharm-theme/CVE-2024-56056
+- wordpress-user-referral-free/CVE-2024-56037
 
 ## wordpress-yith-ajax-search-mock
 - wordpress-yith-woocommerce-ajax-search/CVE-2024-47350
