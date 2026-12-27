@@ -34,7 +34,7 @@ class Handler(BaseHTTPRequestHandler):
         if url.path == PREFIX + "/wp-content/plugins/car-demon/readme.txt":
             self._send(200, f"=== Car Demon ===\nStable tag: {VERSION}\n", "text/plain")
         elif url.path == PREFIX + "/":
-            self._send(200, f'<html><body><a href="{PREFIX}/cars/">Cars</a></body></html>')
+            self._send(200, f'<html><body><select class="search_condition" name="search_condition"></select><a href="{PREFIX}/cars/">Cars</a></body></html>')
         elif url.path == PREFIX + "/cars/":
             value = parse_qs(url.query).get("search_condition", [""])[0]
             value = value.replace("\\", "\\\\").replace("'", "\\'").replace('"', '\\"')
