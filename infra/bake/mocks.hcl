@@ -5186,6 +5186,7 @@ group "default" {
     "sysaid-lshw-mock",
     "sysaid-mock",
     "syspass-mock",
+    "system-dashboard-mock",
     "szechenyi-39429-mock",
     "ta-cms-lang-lfi-mock",
     "tabbycat-mock",
@@ -53414,6 +53415,15 @@ target "syspass-mock" {
   context    = "../docker/syspass-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/syspass-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "system-dashboard-mock" {
+  name       = "system-dashboard-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/system-dashboard-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/system-dashboard-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
