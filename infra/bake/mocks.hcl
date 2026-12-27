@@ -1033,6 +1033,7 @@ group "default" {
     "cve-2019-lot687-mock",
     "cve-2024-lot4028-mock",
     "cve-2024-lot4131-mock",
+    "cve-2024-lot4162-mock",
     "cve-2025-lot2001-mock",
     "cve-2025-lot2066-mock",
     "cve-2025-lot2080-mock",
@@ -1841,6 +1842,7 @@ group "default" {
     "gate-one-detect-mock",
     "gate-one-mock",
     "gate-pass-management-mock",
+    "gatekit-alloptions-mock",
     "gbforms-alone-bears-mock",
     "gcards-mock",
     "gdl-download-mock",
@@ -5503,6 +5505,7 @@ group "default" {
     "viewvc-mock",
     "vigorconnect-mock",
     "vikappointments-guest-mock",
+    "vikrentcar-mock",
     "vikunja-mock",
     "viral-signup-6926-mock",
     "viralad-mock",
@@ -16073,6 +16076,15 @@ target "cve-2024-lot4131-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "cve-2024-lot4162-mock" {
+  name       = "cve-2024-lot4162-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cve-2024-lot4162-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cve-2024-lot4162-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "cve-2025-lot2001-mock" {
   name       = "cve-2025-lot2001-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -23295,6 +23307,15 @@ target "gate-pass-management-mock" {
   context    = "../docker/gate-pass-management-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/gate-pass-management-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "gatekit-alloptions-mock" {
+  name       = "gatekit-alloptions-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/gatekit-alloptions-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/gatekit-alloptions-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -56038,6 +56059,15 @@ target "vikappointments-guest-mock" {
   context    = "../docker/vikappointments-guest-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/vikappointments-guest-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "vikrentcar-mock" {
+  name       = "vikrentcar-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vikrentcar-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vikrentcar-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
