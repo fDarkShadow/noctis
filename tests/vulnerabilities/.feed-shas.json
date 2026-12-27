@@ -1,4 +1,7 @@
 {
+  "openhab/CVE-2024-42470.yaml": "c15ac3627e71d032b44dabb46d09589663a9a7bd429e04dd079a3ab75d010478",
+  "wordpress-hello-agency-theme/CVE-2024-43341.yaml": "4b5b651b67f30aae17440facba8f4c918cb82714673a136cc52fbd28264e955a",
+  "wordpress-wc-product-table-lite/CVE-2024-43128.yaml": "1d3f976402541237926ac5500db3126e69c409c7a98a23cfa7335f85a18c0d42",
   "wordpress-woocommerce-pdf-vouchers/CVE-2024-56265.yaml": "93e478b9f230901f1bef61148144647934dd0c445232b59f043d5ac036098dfa",
   "wordpress-woo-social-login/CVE-2024-37502.yaml": "1de27cc8963e07dead1c824f392a5f63421443abef1cc476b515f80f3fdc9f37",
   "wordpress-mangboard/CVE-2024-56296.yaml": "ecf6b5d99f97bb5ec15e70c58a5d7a8d16b2fa7e29db6b75db7b6dcae3e610c3",
@@ -37,6 +40,7 @@
   "wordpress-upload-scanner/CVE-2024-56035.yaml": "a4273d77f5bbd1cd07dcdf2316031c7a5255b7876ab5d94d9cc413dc630272e7",
   "wordpress-visual-recent-posts/CVE-2024-54403.yaml": "8eb06a13276f9140fd883db2e88b4103e29b833e450074c3a4c95cbad8f2ab6a",
   "wordpress-wp-basics/CVE-2024-51703.yaml": "aa68459a11d5f325bc29f2025700897959c7a3941480e627260f5e64749a4e87",
+  "wordpress-wp-bitly/CVE-2024-43209.yaml": "82c743428244b986056e8f6ee4b38bcb46f08c7a653ff0f53b6eb34a6db028ff",
   "wordpress-wp-e-customers/CVE-2024-13885.yaml": "3092fa7d4150a1afbff85ba34dd861588915a47220dc9c707391421104d6261f",
   "wordpress-wp-js-impress/CVE-2024-51704.yaml": "7ea5239619d6afb59301fe9c34b1868ca5c7fb80bd26381290ad00051c431921",
   "wordpress-wp-mmenu-lite/CVE-2024-51705.yaml": "d4b389ed838ecc2dc95c7a8eaaa0e8f0669f63d38c46701b5a67cc05df3d9589",
