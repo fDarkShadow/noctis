@@ -1,9 +1,9 @@
 {
   "wordpress-quiz-maker/CVE-2024-1079.yaml": "50677add68e73a53b0a3a43ff91627466756e63681283019e0bcc06a7577b005",
   "wordpress-poll-maker/CVE-2024-56295.yaml": "90495d21b0ceff7b826e5494141552d05e25698ae81d6e410006bb08971224a8",
-  "wordpress-poll-maker/CVE-2024-3601.yaml": "a180037d3793a91feaaab6ce9408190335b7c191f0f7f817dc70408400980975",
-  "wordpress-newsletter-api/CVE-2024-5674.yaml": "6f7ea6d15523a59b433d25030ff0c5e577c754ea58e6d9e923e601c8c87f853f",
-  "wordpress-cf7-google-sheets-connector/CVE-2024-5654.yaml": "3956a70cd6c492ccdf8f00557be7312b654dbf1863d9ac5be2a5c3f2e7589204",
+  "wordpress-poll-maker/CVE-2024-3601.yaml": "8046735838ec1ce20cc61920112bf9e2aba254cc071a8bb130ad6c34090f2ede",
+  "wordpress-newsletter-api/CVE-2024-5674.yaml": "a278e68b50b2ef23bd78e821affc192978e4375bd437a03e854c8a40889a56e6",
+  "wordpress-cf7-google-sheets-connector/CVE-2024-5654.yaml": "82ba276965ad6e5fc8348da8621e8f4db1215e560fa27f7eddf9c11ee773fc62",
   "jira/CVE-2024-21685.yaml": "ef2d6774ffe9904f3da659948d5a2e219ceb66bc4bd18f8dfde79a1eee41f6eb",
   "wordpress-anps-theme-plugin/CVE-2024-13812.yaml": "9350df468d3e75505ee0a944789f75ee1a855dbe8dd5131d4755d608abc23e6d",
   "wordpress-antihacker/CVE-2024-1860.yaml": "0b4eb4e235a5e6ab9b9eafaa989d0081cfd0566edd8bd0875d3ffd5b250311df",
