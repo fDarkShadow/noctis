@@ -3833,6 +3833,7 @@ group "default" {
     "opmanager-7864-mock",
     "opmanager-7868-mock",
     "opmanager-mock",
+    "opor-filmix-spiffy-wp-mock",
     "opsview-agent-mock",
     "opti-marketing-6928-mock",
     "option-cloudgate-detect-mock",
@@ -6862,6 +6863,7 @@ group "default" {
     "yii2-mock",
     "yii2-starter-kit-mock",
     "yishaadmin-mock",
+    "yith-addons-lot5085-mock",
     "yoco-logs-mock",
     "yonyou-ksoa-mock",
     "yonyou-nc-mock",
@@ -41252,6 +41254,15 @@ target "opmanager-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "opor-filmix-spiffy-wp-mock" {
+  name       = "opor-filmix-spiffy-wp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/opor-filmix-spiffy-wp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/opor-filmix-spiffy-wp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "opsview-agent-mock" {
   name       = "opsview-agent-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -68388,6 +68399,15 @@ target "yishaadmin-mock" {
   context    = "../docker/yishaadmin-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/yishaadmin-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "yith-addons-lot5085-mock" {
+  name       = "yith-addons-lot5085-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/yith-addons-lot5085-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/yith-addons-lot5085-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
