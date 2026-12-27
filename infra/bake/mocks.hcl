@@ -438,6 +438,7 @@ group "default" {
     "axis2-web-services-detect-mock",
     "axis2-xsd-traversal-mock",
     "axxon-one-mock",
+    "ays-newsletter-api-wp-mock",
     "azon-dominator-mock",
     "aztek-forum-2725-mock",
     "b2epms-sqli-mock",
@@ -10937,6 +10938,15 @@ target "axxon-one-mock" {
   context    = "../docker/axxon-one-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/axxon-one-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ays-newsletter-api-wp-mock" {
+  name       = "ays-newsletter-api-wp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ays-newsletter-api-wp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ays-newsletter-api-wp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

@@ -1,4 +1,9 @@
 {
+  "wordpress-cf7-google-sheets-connector/CVE-2024-5654.yaml": "3956a70cd6c492ccdf8f00557be7312b654dbf1863d9ac5be2a5c3f2e7589204",
+  "wordpress-newsletter-api/CVE-2024-5674.yaml": "6f7ea6d15523a59b433d25030ff0c5e577c754ea58e6d9e923e601c8c87f853f",
+  "wordpress-poll-maker/CVE-2024-3601.yaml": "a180037d3793a91feaaab6ce9408190335b7c191f0f7f817dc70408400980975",
+  "wordpress-poll-maker/CVE-2024-56295.yaml": "90495d21b0ceff7b826e5494141552d05e25698ae81d6e410006bb08971224a8",
+  "wordpress-quiz-maker/CVE-2024-1079.yaml": "50677add68e73a53b0a3a43ff91627466756e63681283019e0bcc06a7577b005",
   "wordpress-anps-theme-plugin/CVE-2024-13812.yaml": "9350df468d3e75505ee0a944789f75ee1a855dbe8dd5131d4755d608abc23e6d",
   "wordpress-booking-calendar-and-notification/CVE-2024-13746.yaml": "9064a06e2a65300e002dd195724df916d6631f500d2d89e990118c0a569f36a9",
   "wordpress-jobify/CVE-2024-13698.yaml": "2949245040fe2a7cb52cde12dde5ce344eac7285bdf01a4dd3a023ffaf66223e",
