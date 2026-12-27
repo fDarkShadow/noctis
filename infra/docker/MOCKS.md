@@ -2419,6 +2419,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## butterfly-organizer-mock
 - butterfly-organizer/CVE-2008-6328
 
+## bwpostman-mock
+- joomla-bwpostman/CVE-2026-156699
+
 ## byob-mock
 - byob/CVE-2024-45256
 
@@ -5312,6 +5315,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## easycafe-mock
 - easycafe/CVE-2025-34119
+
+## easydiscuss-mock
+- joomla-easydiscuss/CVE-2026-155584
+- joomla-easydiscuss/CVE-2026-156692
 
 ## easyform-entry-report-mock
 - wordpress-easy-form/CVE-2025-66117
@@ -14015,6 +14022,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## hydrabooking-68027-mock
 - wordpress-hydra-booking/CVE-2025-68027
+
+## hype-slider-aior-mailster-xss-mock
+- wordpress-all-in-one-redirection/CVE-2024-30506
+- wordpress-booking-activities/CVE-2024-30449
+- wordpress-header-image-slider/CVE-2024-30547
+- wordpress-mailster/CVE-2024-30503
+- wordpress-tumult-hype-animations/CVE-2024-30461
 
 ## hyperip-detect-mock
 - netex-hyperip/hyperip-detect
@@ -29378,6 +29392,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-conversionninja-4017-mock
 - wordpress/CVE-2014-4017
 
+## wp-conversios-mock
+- wordpress-conversios/CVE-2024-29794
+
 ## wp-count-per-day-mock
 - wordpress/count-per-day-ajax-vulnerable-release
 
@@ -30132,6 +30149,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-cf7-antispam/CVE-2024-27961
 - wordpress-wp-mpdf/CVE-2024-27962
 
+## wp-lot5041-mock
+- sunshine-photo-cart/CVE-2024-30194
+- wordpress-advanced-sermons/CVE-2024-29928
+- wordpress-new-royalslider/CVE-2024-30195
+- wordpress-wp-google-maps/CVE-2024-29931
+- wordpress-wpdm-premium-packages/CVE-2024-29924
+
 ## wp-lot5043-mock
 - wordpress-creative-image-slider/CVE-2024-30447
 - wordpress-limit-attempts/CVE-2024-30439
@@ -30308,6 +30332,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-recommend-7276-mock
 - wordpress/CVE-2013-7276
+
+## wp-redi-reservation-mock
+- wordpress-redi-restaurant-reservation/CVE-2024-29806
 
 ## wp-reflex-gallery-mock
 - wordpress-reflex-gallery/wordpress-reflex-gallery-fileuploader-exposure
@@ -30497,6 +30524,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress/wordpress-universal-post-manager-number-xss
 
 ## wp-unlimited-elements-mock
+- wordpress-unlimited-elements/CVE-2024-29792
+- wordpress-unlimited-elements/CVE-2024-45454
 - wordpress-unlimited-elements/CVE-2026-18561
 
 ## wp-upm-polls-mock
@@ -30507,6 +30536,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-userpro-16562-mock
 - wordpress/CVE-2017-16562
+
+## wp-venipak-mock
+- wordpress-venipak/CVE-2024-29805
 
 ## wp-videowhisper-1905-mock
 - wordpress/CVE-2014-1905
