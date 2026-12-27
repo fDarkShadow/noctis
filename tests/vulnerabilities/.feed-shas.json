@@ -1,4 +1,8 @@
 {
+  "openshift-console/CVE-2024-50312.yaml": "4d3e9f7b03cde181acb078f354c5d966a4c7e3efcc24373f69c01894a4357b09",
+  "scoold/CVE-2024-50334.yaml": "600b3d9d9643a9a0d1ede2041cec5abc447688ea7db0e1deb5ae902557b7d5a4",
+  "whatsupgold/CVE-2024-5018.yaml": "01fcf9e9ae56219ad84db461bd9ac801bcefe998ef28c3a1f58d1322b0e7059c",
+  "whatsupgold/CVE-2024-5019.yaml": "7835d21b2a8534bf155d192e0c8379c16a330c6db357b51a5c4e6842023b2a22",
   "wordpress-moreconvert-wishlist/CVE-2024-34813.yaml": "0422b57e8c0d4f6b10cfa2371a2399d1bac5ec5cbb72c0fcb7804d70e0f6077e",
   "wordpress-moreconvert-wishlist/CVE-2024-34819.yaml": "283596650cc6e4b30081e795afc1f66b3d37daca27c9023d0526e71638482914",
   "wordpress-contact-list/CVE-2024-34821.yaml": "23f0aaa25f19d5065f0d11746f2a424741310534407b3ab2b5f0fe90d6425cff",
@@ -109,6 +113,7 @@
   "wordpress-wc-gsheetconnector/CVE-2024-1562.yaml": "ad8805367a4fbbf5771870c908adf89466dc4a98f29f50b44c348cd27a5474e9",
   "wordpress-wp-club-manager/CVE-2024-1177.yaml": "19676dd55cde008c397d5972de7929f27e28060107ad98770074eb45a033015b",
   "wordpress-wp-ultimate-review/CVE-2024-21746.yaml": "3c334c14f6488c5b5f1174bae9ec8952524b8af43d2d2e8702d9a2d5fb2852ed",
+  "wordpress-wpupper-share-buttons/CVE-2024-4997.yaml": "1e9156e3152c39c8a631d03935beeb29334c6fb7c0d339b25340427e4e6acb75",
   "wordpress-yotpo/CVE-2024-9356.yaml": "49e37507350b1288270b9fb8897c12b7a6eb41804054d57810ebf571b67f29d7",
   "casdoor/CVE-2024-41658.yaml": "6cead139a80c65809919706ce5bf785c41e5943d677f7f5309e9722ce55831b2",
   "churchcrm/CVE-2024-25895.yaml": "9820d6f0c6613947289a88afdabe1dade11ede7af34662110f688c4bec289d72",
