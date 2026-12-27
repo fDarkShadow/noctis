@@ -9231,6 +9231,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-evernote-sync/CVE-2024-54422
 - wordpress-exact-links/CVE-2025-28961
 - wordpress-exact-links/CVE-2025-28965
+- wordpress-exit-notifier/CVE-2024-8730
 - wordpress-export-customers-data/CVE-2024-12405
 - wordpress-export-woocommerce/CVE-2024-43127
 - wordpress-faith-hope-theme/CVE-2025-52768
@@ -9309,6 +9310,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-laboom-theme/CVE-2025-31632
 - wordpress-leaky-paywall/CVE-2024-33594
 - wordpress-learnpress-import-export/CVE-2025-60200
+- wordpress-leira-cron-jobs/CVE-2024-8731
+- wordpress-leira-roles/CVE-2024-8732
 - wordpress-lighthouse-theme/CVE-2025-58902
 - wordpress-like-on-vkontakte/CVE-2024-54424
 - wordpress-line-agency-theme/CVE-2025-69175
@@ -9316,7 +9319,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-listingpro/CVE-2025-64377
 - wordpress-login-with-phone-number/CVE-2024-32832
 - wordpress-loginpress-pro/CVE-2025-7444
+- wordpress-lucas-string-replace/CVE-2024-8734
 - wordpress-macro-admin-email-data-optin-calculator/CVE-2025-26730
+- wordpress-mailmunch/CVE-2024-8735
 - wordpress-marcell/CVE-2026-62001
 - wordpress-massive-dynamic-theme/CVE-2025-26916
 - wordpress-master-addons/CVE-2024-35660
