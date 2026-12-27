@@ -2240,6 +2240,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-fwduvp/CVE-2025-49430
 - wordpress-tabby-checkout/CVE-2025-68035
 
+## bpsearch-fvplayer-xss-mock
+- wordpress-bp-profile-search/CVE-2024-22293
+- wordpress-email-subscribers/CVE-2024-22300
+- wordpress-fv-wordpress-flowplayer/CVE-2024-22299
+- wordpress-simply-schedule-appointments/CVE-2024-22311
+- wordpress-wp-lister-for-ebay/CVE-2024-22307
+
 ## brainkeeper-corp-search-xss-mock
 - brainkeeper/brainkeeper-corp-search-xss
 
