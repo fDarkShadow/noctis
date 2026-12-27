@@ -8960,6 +8960,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-broadcast-live-video/CVE-2025-26752
 - wordpress-broadcast-live-video/CVE-2025-26753
 - wordpress-bsecure/CVE-2025-6187
+- wordpress-bsk-forms-blacklist/CVE-2024-47624
 - wordpress-buddyboss-platform-pro/CVE-2025-1909
 - wordpress-bulk-block-converter/CVE-2024-32542
 - wordpress-bulk-product-sync/CVE-2025-31599
@@ -9171,6 +9172,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-privatecontent/CVE-2025-47627
 - wordpress-profilepress-pro/CVE-2024-9947
 - wordpress-propovoice/CVE-2024-43941
+- wordpress-propovoice/CVE-2024-4747
 - wordpress-propovoice/CVE-2025-8422
 - wordpress-puca-theme/CVE-2025-30992
 - wordpress-putter-theme/CVE-2025-69147
@@ -9193,6 +9195,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-revy/CVE-2024-54214
 - wordpress-revy/CVE-2024-54215
 - wordpress-rexcoin-theme/CVE-2026-54856
+- wordpress-robokassa/CVE-2024-47395
 - wordpress-rsvpmaker/CVE-2025-31552
 - wordpress-s2member/CVE-2025-58998
 - wordpress-s2member/CVE-2025-62023
@@ -9301,6 +9304,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-file-upload/CVE-2024-7301
 - wordpress-wp-full-stripe-free/CVE-2026-62073
 - wordpress-wp-job-board-pro/CVE-2024-12213
+- wordpress-wp-jobsearch/CVE-2024-47394
 - wordpress-wp-jobsearch/CVE-2025-62025
 - wordpress-wp-lister-for-amazon/CVE-2024-37261
 - wordpress-wp-marketing-automations/CVE-2026-119163
@@ -29236,6 +29240,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-vcita-37262-mock
 - wordpress-vcita/CVE-2024-37262
+
+## wordpress-vcita-47638-mock
+- wordpress-vcita/CVE-2024-47638
 
 ## wordpress-verbalize-wp-mock
 - wordpress-verbalize-wp/CVE-2024-49668

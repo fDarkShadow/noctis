@@ -6320,6 +6320,7 @@ group "default" {
     "wordpress-user-files-mock",
     "wordpress-userplus-9518-mock",
     "wordpress-vcita-37262-mock",
+    "wordpress-vcita-47638-mock",
     "wordpress-verbalize-wp-mock",
     "wordpress-video-list-mock",
     "wordpress-videowall-xss-mock",
@@ -63518,6 +63519,15 @@ target "wordpress-vcita-37262-mock" {
   context    = "../docker/wordpress-vcita-37262-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-vcita-37262-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-vcita-47638-mock" {
+  name       = "wordpress-vcita-47638-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-vcita-47638-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-vcita-47638-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
