@@ -712,6 +712,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## anima-gallery-mock
 - anima-gallery/CVE-2015-4415
 
+## animated-al-list-mock
+- wordpress-animated-al-list/CVE-2024-5728
+
 ## anka-build-cloud-mock
 - anka-build-cloud/CVE-2024-41163
 - anka-build-cloud/CVE-2024-41922
@@ -2533,6 +2536,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## calibre-73249-mock
 - calibre/CVE-2026-73249
+
+## calibre-browse-xss-mock
+- calibre/CVE-2024-7008
 
 ## calibre-cdbcmd-mock
 - calibre/CVE-2024-6782
@@ -18745,6 +18751,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## moodle-1978-mock
 - moodle/CVE-2004-1978
 
+## moodle-h5p-template-mock
+- moodle/CVE-2024-43439
+
 ## moodle-mock
 - moodle/CVE-2009-4297
 - moodle/moodle-1-4-2-multiple-vulnerabilities
@@ -22481,6 +22490,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## phpip-management-mock
 - phpip-management/CVE-2008-0538
 
+## phpipam-install-xss-mock
+- phpipam/CVE-2024-55093
+
 ## phpix-mock
 - phpix/CVE-2000-0919
 
@@ -24834,6 +24846,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## simple-invoices-4932-mock
 - simple-invoices/CVE-2012-4932
+
+## simple-job-board-ajax-mock
+- wordpress-simple-job-board/CVE-2024-0593
 
 ## simple-job-script-mock
 - simple-job-script/CVE-2019-25498
