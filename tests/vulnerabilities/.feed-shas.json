@@ -14896,8 +14896,8 @@
   "wordpress-salesking/CVE-2024-22157.yaml": "12fbdee89422af71307b928e5329f9875fef86470ec00dd77e7a3baa4f0dcfa9",
   "wordpress-salon-booking/CVE-2024-30510.yaml": "53f9e8bce1bac815a83c727fdd2e3e88c0d66393e7a344fe5c6a7aadbd3c58e1",
   "wordpress-salon-booking/CVE-2024-3229.yaml": "b2e450b094c8565953bb18136de085d8d38b35118ad914d4e985ef5b86c2af94",
-  "wordpress-salon-booking/CVE-2024-4442-active.yaml": "548c2865248ce884c256b3c8d2ce4ae453b7ac1d6a1c292907dcc50ba078dc93",
-  "wordpress-salon-booking/CVE-2024-4442.yaml": "7e62f1c90e4b494a3103e360f2284527ae7f95e728c1a6e47e46a78cc8bfb54c",
+  "wordpress-salon-booking/CVE-2024-4442-active.yaml": "94515b8346c136e2b1248f3ff0a25b994e258ec1e5b804e63c1195442fe126b2",
+  "wordpress-salon-booking/CVE-2024-4442.yaml": "eb98c892b1ae798d00025fb95e46ec82e5df4b7a12e2135ddc25e76bdf73cb89",
   "wordpress-salon-booking/CVE-2026-105070.yaml": "f7e84f8a5c3b28594b03fa53a7fdc18dc2fdc04df662340847e906381871acce",
   "wordpress-salon-booking/CVE-2026-15070.yaml": "542348e611998e8fc3304bfe187319031bb4b36f8f6ad2567b85879baa344c40",
   "wordpress-salon-booking/CVE-2026-42666.yaml": "e5f71957880a96c63b965a05a91c3e94dc6dfd0300b27caa6e9e63c3423a1bdc",
@@ -17161,5 +17161,9 @@
   "zyxel/zyxel-nsa310-ftp-pass-injection.yaml": "e800317cd39c88e7c869e6a317b38fef99a0df2296a4d9850de1f2006654627a",
   "zyxel/zyxel-rompager-rpauth-xss.yaml": "70b02020c6f699f9695c1c4d9f1b920792503b13e16c706a392f549f3a021cb3",
   "zyxel/zyxel-router-http-detect.yaml": "f418f7a97d1d6210e0fedf115b3d0fc53f529f7900c742a6d5e05021ea872143",
-  "zzcms/CVE-2025-22957.yaml": "99973ff85511c52fe8834a9422199c100e2cdea5570cf7e623f546424bf467c9"
+  "zzcms/CVE-2025-22957.yaml": "99973ff85511c52fe8834a9422199c100e2cdea5570cf7e623f546424bf467c9",
+  "wordpress-upunzipper/CVE-2024-35744.yaml": "35061e1d9e77e87a4dbd8cc1893cd7245cc5fe07d1e7f254fa7eb97cb1a61c32",
+  "wordpress-woocommerce-openpos/CVE-2024-37932.yaml": "8250f6c8884376f5a09dc10bab595ce31b03e0147bb25fce2a2f8e36c79a0ba6",
+  "wordpress-bit-form-pro/CVE-2024-43248.yaml": "f0ae2d643591db6096b88a4f3b370351b1db97316a353ba7a344dd87f8f3118b",
+  "wordpress-noo-jobmonster-theme/CVE-2024-37928.yaml": "44daf9d20367054a8a599d279a09bdcad9df9b12f0a85695d384b0bcbbee73a2"
 }
