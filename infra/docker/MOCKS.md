@@ -8828,6 +8828,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-capie-theme/CVE-2025-31060
 - wordpress-case-theme-user/CVE-2025-5804
 - wordpress-ced-good-market-integration/CVE-2025-68877
+- wordpress-cf7-multi-step/CVE-2024-47331
 - wordpress-cf7-styler/CVE-2025-54028
 - wordpress-cf7-zoho/CVE-2025-49330
 - wordpress-childhope-theme/CVE-2025-53434
@@ -9005,6 +9006,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-privatecontent/CVE-2025-26966
 - wordpress-privatecontent/CVE-2025-47627
 - wordpress-profilepress-pro/CVE-2024-9947
+- wordpress-propovoice/CVE-2024-43941
 - wordpress-propovoice/CVE-2025-8422
 - wordpress-puca-theme/CVE-2025-30992
 - wordpress-putter-theme/CVE-2025-69147
@@ -9056,6 +9058,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-story-chief/CVE-2025-7441
 - wordpress-super-backup/CVE-2024-9290
 - wordpress-super-socializer/CVE-2024-9946
+- wordpress-super-store-finder/CVE-2024-43976
+- wordpress-super-store-finder/CVE-2024-43978
 - wordpress-super-store-finder/CVE-2025-52720
 - wordpress-swp-portfolio/CVE-2025-69375
 - wordpress-taskbot/CVE-2026-39753
@@ -28670,6 +28674,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-xili-language-lang-xss-mock
 - wordpress-xili-language/wordpress-xili-language-lang-xss
 
+## wordpress-yith-ajax-search-mock
+- wordpress-yith-woocommerce-ajax-search/CVE-2024-47350
+
 ## wordpress-yotuwp-mock
 - wordpress-yotuwp/CVE-2024-4258
 
@@ -29497,6 +29504,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-ajax-random-posts/CVE-2024-52409
 - wordpress-referrer-detector/CVE-2024-52410
 - wordpress-xin-theme/CVE-2024-52412
+
+## wp-lot4158-mock
+- wordpress-ajax-rating-custom-login/CVE-2024-49246
+- wordpress-email-verification-woocommerce/CVE-2024-49305
+- wordpress-rsvp-me/CVE-2024-50491
+- wordpress-woo-quote-calculator/CVE-2024-50479
+- wordpress-wp-sessions-time/CVE-2024-49681
 
 ## wp-lot416-mock
 - wordpress-headless-sso/CVE-2026-28149
