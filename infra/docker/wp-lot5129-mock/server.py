@@ -5,7 +5,8 @@ W_PLUGIN   10centmail (public unsubscribe page) or suc (Services updates for cus
 W_MODE     vuln (value printed as sent) or patched (value HTML-escaped)
 W_PREFIX   directory WordPress lives under (default "")
 W_VARIANT  "" default; "nowidget" (suc) the form is on no page, only the readme is served;
-           "echo" a catch-all echoing every request
+           "echo" a catch-all echoing every request;
+           "copy" (suc) another plugin printing the same form, without this plugin's stylesheet
 """
 import html
 import os
@@ -51,13 +52,15 @@ class Handler(BaseHTTPRequestHandler):
                 return self._send(500, '<div class="wp-die-message"><p>Something went wrong when trying to '
                                        "unsubscribe your email address at: %s</p></div>" % email)
             return self._send(200, "<html><body>Blog</body></html>")
-        if path == SUC_README:
+        if path == SUC_README and VARIANT != "copy":
             version = "1.0" if VULN else "1.1"
             return self._send(200, "=== Services updates for customers ===\nStable tag: %s\n" % version,
                               "text/plain")
         if (path == "/index.php" or path.startswith("/index.php/")) and VARIANT != "nowidget":
             action = show("http://mock" + PREFIX + unquote(path) + "?" + url.query)
-            return self._send(200, "<form name='quick_subscribe_form' id='quick_subscribe_form' method='POST' "
+            style = ("" if VARIANT == "copy" else "<link rel='stylesheet' href='http://mock%s/wp-content/plugins/"
+                     "service-updates-for-customers/suc-css/suc_style.css'>" % PREFIX)
+            return self._send(200, style + "<form name='quick_subscribe_form' id='quick_subscribe_form' method='POST' "
                                    "action='%s' ><input type='text' name='QS_user_email_widget'></form>" % action)
         self._send(404, "Not found")
 
