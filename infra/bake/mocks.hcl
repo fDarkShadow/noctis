@@ -1856,6 +1856,7 @@ group "default" {
     "ftpd-glob-mock",
     "ftplocate-flsearch-xss-mock",
     "ftpxq-mock",
+    "fudforum-mock",
     "fujifilm-printer-http-detect-mock",
     "fujitsu-kvm-default-credentials-mock",
     "fullcliente-vform-mock",
@@ -2052,6 +2053,7 @@ group "default" {
     "hacker-defender-mock",
     "hacs-mock",
     "hadoop-yarn-mock",
+    "hadsky-mock",
     "ham3d-4302-mock",
     "hape-pkh-mock",
     "happy-helpdesk-67977-mock",
@@ -3017,6 +3019,7 @@ group "default" {
     "lot5197-mock",
     "lot5218-wp-mock",
     "lot5224-wp-mock",
+    "lot5257-mock",
     "lot558-2026-mock",
     "lot565-2026-mock",
     "lot570-mock",
@@ -3941,6 +3944,7 @@ group "default" {
     "orientdb-default-creds-mock",
     "orion-4493-mock",
     "oriondb-xss-mock",
+    "orthanc-error-xss-mock",
     "ortro-mock",
     "osc-tvt-pacsone-flir-mock",
     "osclass-52336-mock",
@@ -4517,6 +4521,7 @@ group "default" {
     "radio-player-wp-mock",
     "radius-detect-mock",
     "radmin-detect-mock",
+    "rageframe-mock",
     "ragflow-mock",
     "raidenftpd-get-traversal-mock",
     "raidenftpd-mock",
@@ -5163,6 +5168,7 @@ group "default" {
     "sunway-forcecontrol-mock",
     "supermicro-ipmi-psblock-mock",
     "superset-mock",
+    "superwebmailer-nusoap-mock",
     "support-log-export-wp-mock",
     "supportcenter-plus-homepage-xss-mock",
     "surgeftp-admin-mock",
@@ -6327,6 +6333,7 @@ group "default" {
     "wordpress-pma-mod-mock",
     "wordpress-pods-115511-mock",
     "wordpress-pods-ajax-mock",
+    "wordpress-pollin-totalcontest-mock",
     "wordpress-popup-by-supsystic-73381-mock",
     "wordpress-popup4phone-mock",
     "wordpress-poststage-mock",
@@ -23712,6 +23719,15 @@ target "ftpxq-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "fudforum-mock" {
+  name       = "fudforum-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/fudforum-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/fudforum-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "fujifilm-printer-http-detect-mock" {
   name       = "fujifilm-printer-http-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -25469,6 +25485,15 @@ target "hadoop-yarn-mock" {
   context    = "../docker/hadoop-yarn-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/hadoop-yarn-mock:${variant}"]
+}
+
+target "hadsky-mock" {
+  name       = "hadsky-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hadsky-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hadsky-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "ham3d-4302-mock" {
@@ -34099,6 +34124,15 @@ target "lot5224-wp-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "lot5257-mock" {
+  name       = "lot5257-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lot5257-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lot5257-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "lot558-2026-mock" {
   name       = "lot558-2026-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -42367,6 +42401,15 @@ target "oriondb-xss-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "orthanc-error-xss-mock" {
+  name       = "orthanc-error-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/orthanc-error-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/orthanc-error-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "ortro-mock" {
   name       = "ortro-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -47512,6 +47555,15 @@ target "radmin-detect-mock" {
   context    = "../docker/radmin-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/radmin-detect-mock:${variant}"]
+}
+
+target "rageframe-mock" {
+  name       = "rageframe-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/rageframe-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/rageframe-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "ragflow-mock" {
@@ -53275,6 +53327,15 @@ target "superset-mock" {
   context    = "../docker/superset-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/superset-mock:${variant}"]
+}
+
+target "superwebmailer-nusoap-mock" {
+  name       = "superwebmailer-nusoap-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/superwebmailer-nusoap-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/superwebmailer-nusoap-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "support-log-export-wp-mock" {
@@ -63722,6 +63783,15 @@ target "wordpress-pods-ajax-mock" {
   context    = "../docker/wordpress-pods-ajax-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-pods-ajax-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-pollin-totalcontest-mock" {
+  name       = "wordpress-pollin-totalcontest-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-pollin-totalcontest-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-pollin-totalcontest-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
