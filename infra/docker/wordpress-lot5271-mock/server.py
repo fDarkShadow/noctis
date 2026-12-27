@@ -6,6 +6,7 @@ WAP_PREFIX   web root of the install, e.g. /wordpress
 WAP_VARIANT  other     another plugin's readme in the same folder, no registration form
              noreadme  no readme, the registration form only
              echo      a page that reflects the raw post but has no registration form
+             stale     the form escapes the field but the readme still announces 6.5.0
              tagdiv    Newspaper theme 12.6.5 (vuln) or 12.6.6 (patched) loading tagDiv Composer
              tagdiv-other  the same theme without tagDiv Composer
 """
@@ -35,7 +36,7 @@ class Handler(BaseHTTPRequestHandler):
             self._tagdiv(path)
         elif path == f"{BASE}/readme.txt" and VARIANT != "noreadme":
             name = "Contact Widget" if VARIANT == "other" else "WP Affiliate Platform"
-            self._send(200, f"=== {name} ===\nStable tag: {'6.5.0' if VULN else '6.5.1'}\n", "text/plain")
+            self._send(200, f"=== {name} ===\nStable tag: {'6.5.0' if VULN or VARIANT == 'stale' else '6.5.1'}\n", "text/plain")
         elif path == f"{BASE}/affiliates/register.php" and VARIANT != "other":
             self._send(200, "<p>Nothing here</p>" if VARIANT == "echo" else form(""))
         else:
@@ -62,7 +63,7 @@ class Handler(BaseHTTPRequestHandler):
         else:
             # WordPress magic quotes, then no escaping (vuln) or attribute escaping (patched).
             slashed = value.replace("\\", "\\\\").replace('"', '\\"')
-            self._send(200, form(slashed if VULN else html.escape(value, quote=True)))
+            self._send(200, form(slashed if VULN and VARIANT != "stale" else html.escape(value, quote=True)))
 
     def _send(self, code, body, ct="text/html; charset=utf-8"):
         body = body.encode()
