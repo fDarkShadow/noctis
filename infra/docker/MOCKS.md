@@ -5655,6 +5655,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## eocms-index-theme-lfi-mock
 - eocms/eocms-index-theme-lfi
 
+## eparcel-tydskrif-wp-mock
+- wordpress-advanced-options-editor/CVE-2024-54249
+- wordpress-barcode-scanner/CVE-2024-54265
+- wordpress-blaze-online-eparcel/CVE-2024-54240
+- wordpress-shortcodes-blocks-creator/CVE-2024-54264
+- wordpress-tydskrif-theme/CVE-2024-54257
+
 ## episodex-guestbook-mock
 - episodex-guestbook/CVE-2005-1685
 

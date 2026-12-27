@@ -1550,6 +1550,7 @@ group "default" {
     "enswitch-mock",
     "entrust-ifi-mock",
     "eocms-index-theme-lfi-mock",
+    "eparcel-tydskrif-wp-mock",
     "episodex-guestbook-mock",
     "epmd-detect-mock",
     "epmm-mock",
@@ -20873,6 +20874,15 @@ target "eocms-index-theme-lfi-mock" {
   context    = "../docker/eocms-index-theme-lfi-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/eocms-index-theme-lfi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "eparcel-tydskrif-wp-mock" {
+  name       = "eparcel-tydskrif-wp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/eparcel-tydskrif-wp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/eparcel-tydskrif-wp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
