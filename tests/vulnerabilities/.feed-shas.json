@@ -1,9 +1,9 @@
 {
-  "wordpress-wp-maintenance/CVE-2024-1472.yaml": "5923af6cf1828ed0c6e87459b557225548a0dce81b0f94fb50c1bab91d52763c",
-  "wordpress-maintenance-page/CVE-2024-1462.yaml": "9e289ae2fc13468cfdb42d4cb9c09a4a5003a5f6b26e3ca7239b1e20897f10ef",
-  "wordpress-myshopkit-popup-smartbar-slidein/CVE-2024-1436.yaml": "0f3f91d2f68031fd44b397886da240b6d393aed90929a7207fd9824f26d14055",
+  "wordpress-wp-maintenance/CVE-2024-1472.yaml": "38b42612670f791fa433e591493d8cb00d310ec8f63567421d87460c259989ea",
+  "wordpress-maintenance-page/CVE-2024-1462.yaml": "4fa10cf1198a91f6a5e6ba8c7c5f961f98abfc67cc7cdd01fd936191a7b7d659",
+  "wordpress-myshopkit-popup-smartbar-slidein/CVE-2024-1436.yaml": "e88b05bfa469452e3aaaab0424865da86aa96c9bd1dfa5ad7cdf900a73c0de48",
   "wordpress-tainacan/CVE-2024-1435.yaml": "6d7f22f0b245181f85aa3dc6722ce3b33e9a6145fa9b7b476228dc729e29a961",
-  "wordpress-cgc-maintenance-mode/CVE-2024-1418.yaml": "9bbaa425d3d082cfdfd18e9af70835c55cb12ae0035e8ad57ecec337fbe85078",
+  "wordpress-cgc-maintenance-mode/CVE-2024-1418.yaml": "5c9b282297bd440cb4eee513224df6098eab1080dd4a56527949df899a231b42",
   "wordpress-marketking/CVE-2024-12413.yaml": "529c7c724b9f892465de4f6fb8933d435d9e74de355be98c78049cbf96c37f32",
   "wordpress-multi-step-form/CVE-2024-12427.yaml": "beefc69985af14751c069546ffd3f955468648f6b8965814ea1a0bfdb0843d95",
   "wordpress-clickdesigns/CVE-2024-12559.yaml": "45430bc5eeea6526e2a6755a583cef71a0efbcfa3f69e501299474d4cd5939f1",
