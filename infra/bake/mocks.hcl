@@ -980,6 +980,7 @@ group "default" {
     "contenido-9433-mock",
     "content-control-order-tip-finale-af-otter-wp-mock",
     "contentkeeper-mock",
+    "contentlock-payflex-mock",
     "context-forge-sandbox-mock",
     "convert-spiderfaq-webinarpress-mock",
     "convertforms-65758-mock",
@@ -15985,6 +15986,15 @@ target "contentkeeper-mock" {
   context    = "../docker/contentkeeper-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/contentkeeper-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "contentlock-payflex-mock" {
+  name       = "contentlock-payflex-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/contentlock-payflex-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/contentlock-payflex-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

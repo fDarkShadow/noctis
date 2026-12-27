@@ -3669,6 +3669,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## contentkeeper-mock
 - contentkeeper/CVE-2009-20011
 
+## contentlock-payflex-mock
+- wordpress-content-control/CVE-2024-0615
+- wordpress-passster/CVE-2024-0616
+- wordpress-payflex-payment-gateway/CVE-2024-0619
+- wordpress-ppwp/CVE-2024-0620
+- wordpress-woo-product-category-discount/CVE-2024-0617
+
 ## context-forge-sandbox-mock
 - mcp-context-forge/CVE-2026-53710
 
