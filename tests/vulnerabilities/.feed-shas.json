@@ -1,7 +1,7 @@
 {
   "ibm-verify-access/CVE-2024-40700.yaml": "71b25fcbcac046a940a4c73ce0208e6184146800e64ff20e7e4f619abef7df05",
   "microweber/CVE-2024-40101.yaml": "c609330f138470db659efd709adc1b48149d2c98c80d5a4bab79cf1afbd7b673",
-  "wordpress-contest-code-checker/CVE-2024-11456.yaml": "e669ad313619ae892f2a7a984c5161b65d246dfaf057174802e028691ffda16f",
+  "wordpress-contest-code-checker/CVE-2024-11456.yaml": "bcc2ad4a8aa5cc3cb67682609b01c54e22c7c8755cff6a43740842a300da3172",
   "wordpress-country-blocker/CVE-2024-11459.yaml": "50cbea11224fe0c7a81004e1fcc2cfdbab1b1c46f2b885ead9581deadf50561c",
   "wordpress-faq-builder-ays/CVE-2024-11458.yaml": "4c57f7574fd8057f1fca57818395cf88a5f47f92233b5a3de3954078eb382557",
   "wordpress-feedpress-generator/CVE-2024-11457.yaml": "645864c126f3ce1d6ce22202f259250ec57bca7da874b5f2398735ffc14dcfe7",
