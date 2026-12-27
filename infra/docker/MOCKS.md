@@ -3656,6 +3656,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## contenido-9433-mock
 - contenido/CVE-2014-9433
 
+## content-control-order-tip-finale-af-otter-wp-mock
+- wordpress-advanced-forms/CVE-2024-1121
+- wordpress-content-control/CVE-2024-11153
+- wordpress-nextmove-lite/CVE-2024-1120
+- wordpress-order-tip-woo/CVE-2024-1119
+- wordpress-otter-blocks/CVE-2024-11219
+
 ## contentkeeper-mock
 - contentkeeper/CVE-2009-20011
 
