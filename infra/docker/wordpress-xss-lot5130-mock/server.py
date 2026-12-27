@@ -15,7 +15,7 @@ CASE = os.environ.get("LOT5130_CASE", "")
 # slug: (readme head, affected Stable tag, later Stable tag)
 READMES = {
     "od-photogallery-plugin": ("=== Plugin Name ===\r\nDonate link: http://www.ondrejd.info/projects/wordpress-plugins/"
-                               "od-photogallery-plugin/", "0.5.3", "0.5.4"),
+                               "od-wp-photogallery-plugin/", "0.5.3", "0.5.4"),
     "user-referral-free": ("=== User Referral ( Free ) - Points, Rewards ===", "8.0", "9.0"),
     "sendsms": ("=== SendSMS ===", "1.2.9", "1.3.0"),
     "html-forms": ("=== HTML Forms - Simple WordPress Forms Plugin ===", "1.4.1", "1.4.2"),
