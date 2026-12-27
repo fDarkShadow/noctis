@@ -2222,6 +2222,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## blob-blog-mock
 - blob-blog/CVE-2009-3594
 
+## blog2social-ibtana-staging-mock
+- wordpress-blog2social/CVE-2024-3678
+- wordpress-ibtana/CVE-2024-37123
+- wordpress-premium-seo-pack/CVE-2024-3679
+- wordpress-uncanny-automator-pro/CVE-2024-37119
+- wordpress-wp-staging/CVE-2024-3682
+
 ## blogcms-mock
 - blogcms/xss-confirm-tpl
 
