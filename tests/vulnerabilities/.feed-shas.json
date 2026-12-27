@@ -15895,7 +15895,7 @@
   "wordpress-social-auto-poster/CVE-2024-6750.yaml": "f22f7b10fc103a957fa0434950e57dd156bc4bffce47e3882e2328e6f0ca63a8",
   "wordpress-clover-online-orders/CVE-2024-7032.yaml": "82b831e5be8c5d43a0c1bc3279832cbbc2abcd44187dd6a5f97241069dcdd0d9",
   "wordpress-kb-support/CVE-2024-8632.yaml": "8a61076808d556e37047c089571e9b9617540fe0892d55b780e603fa607300e8",
-  "wordpress-pixelyoursite/CVE-2024-7870.yaml": "05863f6e330e5ac6d228a45246eb9551aae6dc16875fe11ce3ce4caca69678db",
+  "wordpress-pixelyoursite/CVE-2024-7870.yaml": "de2f50a51d34c28c6c6b88700bfb7310d0f96de0742168ddbc293ceb1c0aa9a8",
   "wordpress-social-auto-poster/CVE-2024-6755.yaml": "bc3f2d2627ee6d13975352cf39ad6c20397d021987930cde17a39af3086d42b2",
   "wordpress-social-connect/CVE-2024-4393.yaml": "75a44b2fc1b8a4fdc664196791b02f135d4095141b0104927f2c6a457ea7fad2",
   "wordpress-social-contact-form/CVE-2026-28571.yaml": "ffc43dc9ea148d5d1bfe436627c523964241c94ecd44059ad4c52f87546bab29",
