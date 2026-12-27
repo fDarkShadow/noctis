@@ -1,4 +1,9 @@
 {
+  "wordpress-drag-and-drop-multiple-file-upload-contact-form-7/CVE-2024-12267.yaml": "2f76ce76fcf60f5e6bc12342e156b2ed217276ae105729be234657bb7281c10b",
+  "wordpress-drag-and-drop-multiple-file-upload-contact-form-7/CVE-2024-3717.yaml": "a18a5dac26050d2e9926e431879b0ac714cbaebff74933e59442347a0c16e35c",
+  "wordpress-jupiterx-core/CVE-2024-12316.yaml": "afc26cedbbc4ec5abf547ce6c5df0c49005e5bf1906258d7003e45fe66d96ab0",
+  "wordpress-last-viewed-posts/CVE-2024-12294.yaml": "60943d62e401178a91b05d6b4d5f0ff85be0b36b2cfee55090f1823a92077d5e",
+  "wordpress-simpleshop/CVE-2024-1229.yaml": "05b96868d1163495bfd5be38bd5152d1400f559ee4f9f3d0ef99f2454d41ec73",
   "archer/CVE-2024-26309.yaml": "9f3a4fd002da951fd1db48cc50d4ac474a3b9efd0f5239c537c8e0e2093173bd",
   "erxes/CVE-2024-57186.yaml": "3e3f74a55676a0a3e9fc340f9248417e329c7ca9c8f57f049d1e4adcc1a49715",
   "netapp-storagegrid/CVE-2024-21984.yaml": "6360635cb80ab1ee6cc078b2c12b64e0e8edebc073cafb0af6fc082ced745369",
@@ -8,19 +13,10 @@
   "wordpress-advanced-forms/CVE-2024-1121.yaml": "a4cdcef02dac6195a8d2d331aea344d865592919e9caa651fe36d57dcd341764",
   "wordpress-auto-amazon-links/CVE-2024-9349.yaml": "5ed1767cc3e0db6e6b1e9bcf5a46749fa9ab103e207b1585b9a7939acef616e3",
   "wordpress-dpd-baltic/CVE-2024-9350.yaml": "adffa4cd0b9de78e3c4269e2295d21c65c489aa3f8c6a2614d47af954485dab0",
-<<<<<<< HEAD
-  "wordpress-drag-and-drop-multiple-file-upload-contact-form-7/CVE-2024-12267.yaml": "2f76ce76fcf60f5e6bc12342e156b2ed217276ae105729be234657bb7281c10b",
-  "wordpress-drag-and-drop-multiple-file-upload-contact-form-7/CVE-2024-3717.yaml": "a18a5dac26050d2e9926e431879b0ac714cbaebff74933e59442347a0c16e35c",
-  "wordpress-estatik-mortgage-calculator/CVE-2024-9354.yaml": "530ad97369de21efa3981e129de517e0d75c456ecb711b2dcb9a1a1f96602ed4",
-  "wordpress-jupiterx-core/CVE-2024-12316.yaml": "afc26cedbbc4ec5abf547ce6c5df0c49005e5bf1906258d7003e45fe66d96ab0",
-  "wordpress-last-viewed-posts/CVE-2024-12294.yaml": "60943d62e401178a91b05d6b4d5f0ff85be0b36b2cfee55090f1823a92077d5e",
-=======
   "wordpress-edubin-theme/CVE-2024-39637.yaml": "3588f702793c272c7ff12c1b32f37a9ab3362526996d867e77344f7af2b7af98",
   "wordpress-estatik-mortgage-calculator/CVE-2024-9354.yaml": "530ad97369de21efa3981e129de517e0d75c456ecb711b2dcb9a1a1f96602ed4",
   "wordpress-oshine-modules/CVE-2024-44055.yaml": "26a99e35439511f382d27b7fa6e79cd0de0599c8df8e5b0f826e583d3c30688c",
->>>>>>> origin/main
   "wordpress-popularis-extra/CVE-2024-9353.yaml": "984102307900f5e874e2c1165dd32277b88c2ed0884fb6644e546279771608d3",
-  "wordpress-simpleshop/CVE-2024-1229.yaml": "05b96868d1163495bfd5be38bd5152d1400f559ee4f9f3d0ef99f2454d41ec73",
   "wordpress-yotpo/CVE-2024-9356.yaml": "49e37507350b1288270b9fb8897c12b7a6eb41804054d57810ebf571b67f29d7",
   "casdoor/CVE-2024-41658.yaml": "6cead139a80c65809919706ce5bf785c41e5943d677f7f5309e9722ce55831b2",
   "churchcrm/CVE-2024-25895.yaml": "9820d6f0c6613947289a88afdabe1dade11ede7af34662110f688c4bec289d72",
