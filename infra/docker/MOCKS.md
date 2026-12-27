@@ -29427,6 +29427,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-depay-payments/CVE-2024-12265
 - wordpress-wordlift/CVE-2024-12176
 
+## wordpress-cve-2024-lot5370-mock
+- wordpress-better-messages/CVE-2024-32802
+- wordpress-easy-property-listings/CVE-2024-32799
+- wordpress-fg-joomla-to-wordpress/CVE-2024-32788
+- wordpress-flexible-shipping-usps/CVE-2024-32811
+- wordpress-integrate-google-drive/CVE-2024-32813
+
 ## wordpress-cve-2024-revi-jtexpress-mock
 - wordpress-jt-express/CVE-2024-54305
 - wordpress-persian-woocommerce-sms/CVE-2024-54312
