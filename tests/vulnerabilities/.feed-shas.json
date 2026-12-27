@@ -1,4 +1,6 @@
 {
+  "draytek/CVE-2024-41591.yaml": "637478647795f11d69ea277284bcaa9a103aadd3ec2542aa360b559de5824c86",
+  "learning-with-texts/CVE-2024-41572.yaml": "7715004b1b652728bf7abef11f5305cfe3659e92ee78679df1ee95ea6c5a980a",
   "wordpress-soledad-theme/CVE-2024-31368.yaml": "5d4febabc74557553fa15b185eaa748f98b61f277c94be5da3459293e7f923bb",
   "wordpress-embedpress/CVE-2024-31284.yaml": "4a1ddca4424eaab27361be84a2515d4895db31205f06eb90d334e5b9313fcf03",
   "wordpress-whizzy/CVE-2024-30543.yaml": "4eba922c1c8e6e58bdc3add7bc7650904e3aeed319949eece2037963a84ecd4a",

@@ -5242,6 +5242,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dragonfly-mock
 - dragonfly/CVE-2021-33564
 
+## draytek-41591-mock
+- draytek/CVE-2024-41591
+
 ## draytek-50994-mock
 - draytek/CVE-2022-50994
 
@@ -17254,6 +17257,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## luxcal-sqli-mock
 - luxcal/index-id-sqli
+
+## lwt-mock
+- learning-with-texts/CVE-2024-41572
 
 ## lyrion-mock
 - logitech-media-server/CVE-2026-50234
