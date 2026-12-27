@@ -6099,6 +6099,7 @@ group "default" {
     "wordpress-bbs-20072-mock",
     "wordpress-bccf-20068-mock",
     "wordpress-beeteam368-extensions-mock",
+    "wordpress-berqwp-embed-reflect-mock",
     "wordpress-betterlinks-mock",
     "wordpress-bing-search-api-mock",
     "wordpress-bit-form-mock",
@@ -61715,6 +61716,15 @@ target "wordpress-beeteam368-extensions-mock" {
   context    = "../docker/wordpress-beeteam368-extensions-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-beeteam368-extensions-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-berqwp-embed-reflect-mock" {
+  name       = "wordpress-berqwp-embed-reflect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-berqwp-embed-reflect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-berqwp-embed-reflect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
