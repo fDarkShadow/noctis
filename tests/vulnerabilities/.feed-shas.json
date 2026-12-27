@@ -1,6 +1,10 @@
 {
   "wordpress-ajax-rating-custom-login/CVE-2024-49246.yaml": "c270b029a8c029b8bdca7590a6414d33136f8c496a57e23d8d71aa69a2ddf375",
   "wordpress-email-verification-woocommerce/CVE-2024-49305.yaml": "13271b05512a10982c7e3a2a010cfa3bcd54a9657c31ccffa0c6e6693d9a5296",
+  "wordpress-leadconnector/CVE-2024-34378.yaml": "9f787d18f6fd18ecd5e56a4422a41962336b073f96fa0c41cd475fc78a83b9b0",
+  "wordpress-moveto/CVE-2024-25911.yaml": "1eb64a22547bdaddd01ac8c943348c22f769e50bd58d6e00d94d9b71f1c34338",
+  "wordpress-multivendorx/CVE-2024-24703.yaml": "7aed71ac667d17b0454533d99f0f85473feed700d13a08cc72433795509912fe",
+  "wordpress-woocommerce-checkout-field-editor-pro/CVE-2024-35658.yaml": "68e442119af8602a238c57f3c9d8f49733c75512af44881ad104d9c6e8fba093",
   "wordpress-wp-sessions-time/CVE-2024-49681.yaml": "a286796ac7867a64f7ce4fbd43dbd99148db9e4ef2029867a51151b64eb13bb4",
   "wordpress-woo-quote-calculator/CVE-2024-50479.yaml": "ea122d0b1339d486852d66076b8866e034ab4d8f0305fac0024ae35119d40a8a",
   "wordpress-rsvp-me/CVE-2024-50491.yaml": "e8192a16b085df0410a40949c427a5950b5e8e59bdfb9e784c85eed61d03a64a",

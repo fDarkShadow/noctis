@@ -16269,6 +16269,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-ti-woocommerce-wishlist/CVE-2024-9156
 - wordpress-ti-woocommerce-wishlist/CVE-2024-9156-active
 
+## lot4168-wp-mock
+- wordpress-leadconnector/CVE-2024-34378
+- wordpress-multivendorx/CVE-2024-24703
+- wordpress-woocommerce-checkout-field-editor-pro/CVE-2024-35658
+
 ## lot477-mock
 - aisoc/CVE-2026-103055
 - marmite/CVE-2026-102811
@@ -22730,6 +22735,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## salesking-moveto-ere-mock
 - wordpress-ere-recently-viewed/CVE-2024-24797
 - wordpress-moveto/CVE-2024-25910
+- wordpress-moveto/CVE-2024-25911
 - wordpress-moveto/CVE-2024-25912
 - wordpress-salesking/CVE-2024-22157
 
