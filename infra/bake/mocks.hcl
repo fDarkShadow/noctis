@@ -427,6 +427,7 @@ group "default" {
     "axdcms-mock",
     "axel-gstfcgi-mock",
     "axigen-3459-mock",
+    "axigen-50601-mock",
     "axigen-webadmin-mock",
     "axiom-five-lfi-themes-mock",
     "axiom-lfi-themes-mock",
@@ -3335,6 +3336,7 @@ group "default" {
     "mipl-checkout-mock",
     "mipl-sync-12152-mock",
     "mirasvit-cache-warmer-mock",
+    "mirrorcache-mock",
     "mirth-connect-mock",
     "misaka-111644-mock",
     "misaka-danmu-server-mock",
@@ -10964,6 +10966,15 @@ target "axigen-3459-mock" {
   context    = "../docker/axigen-3459-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/axigen-3459-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "axigen-50601-mock" {
+  name       = "axigen-50601-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/axigen-50601-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/axigen-50601-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -36992,6 +37003,15 @@ target "mirasvit-cache-warmer-mock" {
   context    = "../docker/mirasvit-cache-warmer-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mirasvit-cache-warmer-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mirrorcache-mock" {
+  name       = "mirrorcache-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mirrorcache-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mirrorcache-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
