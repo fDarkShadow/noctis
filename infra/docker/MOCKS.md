@@ -9210,6 +9210,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-acl-floating-cart-for-woocommerce/CVE-2024-49640
 - wordpress-action-network/CVE-2024-12394
 - wordpress-action-network/CVE-2024-25921
+- wordpress-acurax-maintenance-mode/CVE-2024-1476
 - wordpress-add-categories-post-footer/CVE-2024-49239
 - wordpress-addify-registration-fields/CVE-2025-60207
 - wordpress-addison-theme/CVE-2025-60216
@@ -9287,6 +9288,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-cliengo/CVE-2024-5992
 - wordpress-cm-download-manager/CVE-2025-30910
 - wordpress-cnvrse/CVE-2025-69394
+- wordpress-colorlib-coming-soon/CVE-2024-1473
 - wordpress-coming-soon-maintenance-mode/CVE-2024-1475
 - wordpress-configure-smtp/CVE-2024-27192
 - wordpress-contact-form-7-paypal-add-on/CVE-2024-10683
@@ -9420,6 +9422,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-gulri-slider/CVE-2024-56223
 - wordpress-hash-form/CVE-2024-5085
 - wordpress-hdforms/CVE-2025-68912
+- wordpress-hkdev-maintenance-mode/CVE-2024-1478
 - wordpress-hockeydata-los/CVE-2025-26889
 - wordpress-hocwp-extensions/CVE-2024-9930
 - wordpress-hocwp-extensions/CVE-2024-9930-active
@@ -9724,6 +9727,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-cardealer/CVE-2025-13764
 - wordpress-wp-compress/CVE-2024-47384
 - wordpress-wp-datepicker/CVE-2024-47321
+- wordpress-wp-e-commerce/CVE-2024-1516
 - wordpress-wp-email-debug/CVE-2025-5486
 - wordpress-wp-erp/CVE-2024-47640
 - wordpress-wp-estore/CVE-2024-6072
@@ -9768,6 +9772,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wpeventplus/CVE-2025-47581
 - wordpress-wpfunnels/CVE-2024-10792
 - wordpress-wpguppy/CVE-2024-49222
+- wordpress-wpify-woo/CVE-2024-1492
 - wordpress-wplms/CVE-2024-56042
 - wordpress-wplms/CVE-2024-56045
 - wordpress-wplms/CVE-2024-56046
