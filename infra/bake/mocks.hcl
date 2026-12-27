@@ -4349,6 +4349,7 @@ group "default" {
     "presto-pagemanager-mock",
     "presto-player-mock",
     "pretty-link-mock",
+    "pricealert-lyrics-atlas-mock",
     "prime-cms-mock",
     "primefaces-1000486-mock",
     "print-invoice-56060-mock",
@@ -6119,6 +6120,7 @@ group "default" {
     "wordpress-hb-audio-gallery-mock",
     "wordpress-hd-webplayer-mock",
     "wordpress-helloprint-mock",
+    "wordpress-help-scout-mock",
     "wordpress-hiecor-mock",
     "wordpress-hippoo-mock",
     "wordpress-iframe-admin-pages-mock",
@@ -6192,6 +6194,7 @@ group "default" {
     "wordpress-lot497-mock",
     "wordpress-lot5058-mock",
     "wordpress-lot5090-mock",
+    "wordpress-lot5110-mock",
     "wordpress-lot5111-mock",
     "wordpress-lot5124-mock",
     "wordpress-lot57-mock",
@@ -6254,6 +6257,7 @@ group "default" {
     "wordpress-product-sales-reporting-mock",
     "wordpress-product-website-showcase-mock",
     "wordpress-project-notebooks-mock",
+    "wordpress-propertyshift-mock",
     "wordpress-purity-of-soul-mock",
     "wordpress-qode-themes-poi-mock",
     "wordpress-qrcdr-mock",
@@ -45905,6 +45909,15 @@ target "pretty-link-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "pricealert-lyrics-atlas-mock" {
+  name       = "pricealert-lyrics-atlas-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pricealert-lyrics-atlas-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pricealert-lyrics-atlas-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "prime-cms-mock" {
   name       = "prime-cms-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -61746,6 +61759,15 @@ target "wordpress-helloprint-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-help-scout-mock" {
+  name       = "wordpress-help-scout-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-help-scout-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-help-scout-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-hiecor-mock" {
   name       = "wordpress-hiecor-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -62403,6 +62425,15 @@ target "wordpress-lot5090-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-lot5110-mock" {
+  name       = "wordpress-lot5110-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-lot5110-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-lot5110-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-lot5111-mock" {
   name       = "wordpress-lot5111-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -62958,6 +62989,15 @@ target "wordpress-project-notebooks-mock" {
   context    = "../docker/wordpress-project-notebooks-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-project-notebooks-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-propertyshift-mock" {
+  name       = "wordpress-propertyshift-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-propertyshift-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-propertyshift-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
