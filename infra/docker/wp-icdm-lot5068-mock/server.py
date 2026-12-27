@@ -17,8 +17,9 @@ PLUGINS = {
     "codoc": ("codoc", "codoc", "0.9.51.12", "0.9.52"),
     "wcps": ("woocommerce-predictive-search", "Predictive Search for WooCommerce", "6.0.1", "6.1.0"),
 }
-ICDM = {"vuln": "Modbus Server 7.10", "patched": "Modbus Server 7.11", "eipmb": "EtherNet/IP - Modbus 1.01.11",
-        "eipmb-fixed": "EtherNet/IP - Modbus 1.08", "socket": "SocketServer 11.64", "other": "Modbus Server 7.10"}
+ICDM = {"vuln": "Modbus Server 7.10", "patched": "Modbus Server 7.12", "eipmb": "EtherNet/IP - Modbus 1.01.11",
+        "eipmb-fixed": "EtherNet/IP - Modbus 1.09", "socket": "SocketServer 11.65", "other": "Modbus Server 7.10",
+        "devicemaster": "SocketServer 11.52"}
 
 
 def readme():
@@ -30,8 +31,9 @@ def readme():
 
 
 def icdm_home():
-    brand = "Some Router Vendor" if MODE == "other" else "&copy; Pepperl+Fuchs"
-    return ('<!DOCTYPE html><html><head><title>Home</title></head><body><h3>ICDM-RX</h3><table>'
+    brand = {"other": "Some Router Vendor", "devicemaster": "&copy; Comtrol"}.get(MODE, "&copy; Pepperl+Fuchs")
+    model = "DeviceMaster Info" if MODE in ("devicemaster", "eipmb", "eipmb-fixed", "other") else "ICDM-RX"
+    return (f'<!DOCTYPE html><html><head><title>Home</title></head><body><h3>{model}</h3><table>'
             f'<tr><td><b>Firmware:</b></td><td>{ICDM[MODE]}</td></tr>'
             f'<tr><td><b>Device Name:</b></td><td></td></tr></table><p>{brand}</p></body></html>')
 
