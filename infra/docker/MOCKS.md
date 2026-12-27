@@ -17223,6 +17223,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mattermost-detect-mock
 - mattermost/mattermost-detect
 
+## maxaddons-wzone-xstore-xss-mock
+- wordpress-max-addons-pro-bricks/CVE-2024-32952
+- wordpress-woozone/CVE-2024-33548
+- wordpress-wp-media-category-management/CVE-2024-32950
+- wordpress-xstore/CVE-2024-33554
+- wordpress-xstore/CVE-2024-33562
+
 ## maxsite-70554-mock
 - maxsite-cms/CVE-2026-70554
 

@@ -3119,6 +3119,7 @@ group "default" {
     "mathopd-1050-mock",
     "matt-wright-guestbook-mock",
     "mattermost-detect-mock",
+    "maxaddons-wzone-xstore-xss-mock",
     "maxsite-70554-mock",
     "maxsite-87927-mock",
     "maxun-mock",
@@ -34849,6 +34850,15 @@ target "mattermost-detect-mock" {
   context    = "../docker/mattermost-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mattermost-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "maxaddons-wzone-xstore-xss-mock" {
+  name       = "maxaddons-wzone-xstore-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/maxaddons-wzone-xstore-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/maxaddons-wzone-xstore-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
