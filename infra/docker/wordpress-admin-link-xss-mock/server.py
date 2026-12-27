@@ -2,7 +2,7 @@
 """WordPress serving one plugin readme (MOCK_PRODUCT).
 
 MOCK_MODE: vuln (last affected version), patched (next one), other (another plugin's readme
-under the same path), catchall (the same HTML page for every path).
+under the same path), oldtitle (a release with an older readme title), catchall (the same HTML page for every path).
 """
 import os
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -59,6 +59,9 @@ class Handler(BaseHTTPRequestHandler):
         # The SEO Keywords 1.1.5 package still says "Stable tag: 1.1.4".
         if PRODUCT == "seo-keywords" and version == "1.1.5":
             tag, version = "1.1.4", "1.0"
+        # Releases before 3.1.2 of the cart have "WordPress" in their readme title.
+        if MODE == "oldtitle":
+            title, tag, version = "WordPress " + title, "3.1.1", "3.1.1"
         heading = "Donation Form & Fundraising Campaigns v" + version if PRODUCT == "charitable" else version
         self._send(200, "=== %s ===\nStable tag: %s\n\n== Changelog ==\n\n= %s =\n* Release\n" % (title, tag, heading))
 
