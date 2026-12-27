@@ -2677,6 +2677,7 @@ group "default" {
     "kaltura-mock",
     "kaltura-mwembed-mock",
     "kan-mock",
+    "kanban-openid-xss-mock",
     "kanboard-default-credentials-mock",
     "karapace-mock",
     "karmada-dashboard-mock",
@@ -30899,6 +30900,15 @@ target "kan-mock" {
   context    = "../docker/kan-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/kan-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "kanban-openid-xss-mock" {
+  name       = "kanban-openid-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/kanban-openid-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/kanban-openid-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

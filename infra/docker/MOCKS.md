@@ -15617,6 +15617,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## kan-mock
 - kan/CVE-2026-32255
 
+## kanban-openid-xss-mock
+- wordpress-contact-form-7-newsletter/CVE-2024-31110
+- wordpress-kanban/CVE-2024-31103
+- wordpress-openid/CVE-2024-31107
+- wordpress-seo-title-tag/CVE-2024-31097
+- wordpress-yoo-slider/CVE-2024-31106
+
 ## kanboard-default-credentials-mock
 - kanboard/default-credentials
 
