@@ -602,6 +602,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## alpha-asl26555-mock
 - alpha-networks/alpha-networks-asl26555-info-disclosure
 
+## alpine-dlt-mock
+- alpine-halo9/CVE-2024-23962
+
 ## alstrasoft-askme-mock
 - alstrasoft-askme/CVE-2008-2902
 
@@ -6570,6 +6573,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - fog-server/fog-server-updates-sqli
 
 ## folio-mock
+- folio/CVE-2024-23685
 - folio/CVE-2024-23687
 
 ## fonality-trixbox-mock
@@ -13588,6 +13592,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-pie-register-premium/CVE-2024-53822
 - wordpress-pie-register-premium/CVE-2026-84999
 - wordpress-pie-register-social-site/CVE-2024-11293
+- wordpress-pilotpress/CVE-2024-23524
 - wordpress-piotnet-addons-for-elementor-pro/CVE-2026-28192
 - wordpress-piotnet-addons-for-elementor-pro/CVE-2026-4885
 - wordpress-pixelyoursite/CVE-2018-0578
@@ -13630,6 +13635,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-post-smtp/CVE-2023-6629
 - wordpress-post-smtp/CVE-2023-6875
 - wordpress-post-smtp/CVE-2023-7027
+- wordpress-post-thumbnail-editor/CVE-2024-24845
 - wordpress-post-views-counter/CVE-2021-24613
 - wordpress-post-views-stats/CVE-2024-22289
 - wordpress-posturinn/CVE-2024-11815
@@ -14145,6 +14151,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-db-backup/CVE-2026-4030
 - wordpress-wp-desklite/CVE-2024-12724
 - wordpress-wp-downloadmanager/CVE-2024-47341
+- wordpress-wp-dummy-content-generator/CVE-2024-24805
 - wordpress-wp-dummy-content-generator/CVE-2024-32599
 - wordpress-wp-duplicate-page/CVE-2022-2093
 - wordpress-wp-duplicate/CVE-2026-123751
