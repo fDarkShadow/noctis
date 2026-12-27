@@ -7117,6 +7117,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## greymatter-2816-mock
 - greymatter/CVE-2005-2816
 
+## grids-mdtf-spreadr-mock
+- wordpress-filter-grids/CVE-2024-39664
+- wordpress-mdtf/CVE-2024-50450
+- wordpress-spreadr/CVE-2024-56008
+
 ## grmlt-wp01-mock
 - wordpress-greek-multi-tool/CVE-2025-30797
 - wordpress-wp01/CVE-2025-30567
@@ -8878,6 +8883,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-cm-download-manager/CVE-2025-30910
 - wordpress-cnvrse/CVE-2025-69394
 - wordpress-cookiehint-wp/CVE-2025-68870
+- wordpress-cookies-enabler/CVE-2024-54380
 - wordpress-copypress-theme/CVE-2025-69118
 - wordpress-corbesier-theme/CVE-2025-69119
 - wordpress-couponxxl-theme/CVE-2025-60220
@@ -9103,6 +9109,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-storekeeper/CVE-2025-47687
 - wordpress-story-chief/CVE-2025-7441
 - wordpress-strategery-migrations/CVE-2024-35745
+- wordpress-super-backup/CVE-2024-56067
 - wordpress-super-backup/CVE-2024-9290
 - wordpress-super-socializer/CVE-2024-9946
 - wordpress-super-store-finder/CVE-2024-43976
@@ -15551,6 +15558,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## kkfileview-mock
 - kkfileview/CVE-2026-95140
+
+## klaviyo-havoc-lot4190-mock
+- havoc/CVE-2024-41570
+- havoc/CVE-2024-41570-active
+- wordpress-booking-ultra-pro/CVE-2024-38717
+- wordpress-sitepact-klaviyo-cf7/CVE-2024-25928
+- wordpress/CVE-2024-34444
 
 ## kloxo-mock
 - kloxo/CVE-2014-125123
@@ -23953,6 +23967,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - sonicwall-sma/CVE-2024-38475
 
 ## sonicwall-sma1000-mock
+- sonicwall-sma1000/CVE-2024-45317
 - sonicwall-sma1000/CVE-2025-2170
 - sonicwall-sma1000/CVE-2025-23006
 - sonicwall-sma1000/CVE-2025-40595
@@ -24907,6 +24922,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-grandrestaurant-theme/CVE-2025-39352
 - wordpress-grandtour-theme/CVE-2025-39485
 - wordpress-photography-theme/CVE-2025-47579
+
+## themehorse-pdfinvoices-mock
+- wordpress-clean-retina-theme/CVE-2024-50436
+- wordpress-mags-theme/CVE-2024-49701
+- wordpress-meta-news-theme/CVE-2024-50435
+- wordpress-newscard-theme/CVE-2024-50434
+- wordpress-pdf-rechnungsverwaltung/CVE-2024-49287
 
 ## themerex-lfi-lot616-mock
 - wordpress-choreo-theme/CVE-2025-69165
@@ -26710,6 +26732,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## whatsupgold-testcontroller-mock
 - whatsupgold/CVE-2024-4883
 - whatsupgold/CVE-2024-4884
+- whatsupgold/CVE-2024-5010
 
 ## whd-26399-mock
 - whd/CVE-2025-26399
@@ -26932,6 +26955,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-woostagram-connect/CVE-2024-49327
 - wordpress-woostagram-connect/CVE-2024-49327-upload
 - wordpress-wp-dropbox-dropins/CVE-2024-49607
+
+## wordpress-2024-lot4184-mock
+- wordpress-instant-chat/CVE-2024-44018
+- wordpress-mh-board/CVE-2024-44017
+- wordpress-podiant/CVE-2024-44016
+- wordpress-users-control/CVE-2024-44015
+- wordpress-vr-calendar/CVE-2024-44013
 
 ## wordpress-2025-lot2113-mock
 - e-xact-hosted-payment/CVE-2025-14829
@@ -27696,11 +27726,17 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-fiber-admin-mock
 - wordpress-fiber-admin/CVE-2026-121491
 
+## wordpress-file-manager-advanced-trash-mock
+- wordpress-file-manager-advanced/CVE-2024-5598
+
 ## wordpress-file-manager-pro-mock
 - wordpress-file-manager-pro/CVE-2024-8746
 
 ## wordpress-filedownload-mock
 - wordpress/wordpress-filedownload-path-traversal
+
+## wordpress-fileorganizer-trash-mock
+- wordpress-fileorganizer/CVE-2024-5599
 
 ## wordpress-flexible-chat-mock
 - wordpress-flexible-chat/CVE-2026-116861
@@ -29709,6 +29745,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-kali-forms/CVE-2024-22305
 - wordpress-layouts-for-elementor/CVE-2024-30533
 - wordpress-total-upkeep/CVE-2024-24869
+
+## wp-lot4177-mock
+- citadela-listing/CVE-2024-32086
+- olive-demo-import/CVE-2024-32715
+- podlove-publisher/CVE-2024-32712
+- sharkdropship/CVE-2024-32724
+- wordpress-frontend-dashboard/CVE-2024-32726
 
 ## wp-lot4178-mock
 - wordpress-bizprint/CVE-2024-32777
