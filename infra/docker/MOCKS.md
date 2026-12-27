@@ -9515,6 +9515,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-motorix-theme/CVE-2026-62004
 - wordpress-motors-events/CVE-2025-47586
 - wordpress-motors-theme/CVE-2025-4322
+- wordpress-move-addons/CVE-2024-30525
 - wordpress-music-request-manager/CVE-2024-6018
 - wordpress-muzicon-theme/CVE-2026-62005
 - wordpress-mycurator/CVE-2024-29139
@@ -9525,6 +9526,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-nestbyte-core/CVE-2025-69308
 - wordpress-netgsm/CVE-2024-35672
 - wordpress-new-user-approve/CVE-2025-69063
+- wordpress-newsletter/CVE-2024-30522
 - wordpress-newsmatic-theme/CVE-2026-110184
 - wordpress-nextend-social-login-pro/CVE-2024-9893
 - wordpress-nextend-social-login-pro/CVE-2025-1061
@@ -9564,6 +9566,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-piotnet-addons-for-elementor-pro/CVE-2026-28192
 - wordpress-piotnet-addons-for-elementor-pro/CVE-2026-4885
 - wordpress-planmyday-theme/CVE-2025-53435
+- wordpress-pmpro-mailchimp/CVE-2024-30523
+- wordpress-pmpro-payfast/CVE-2024-30514
 - wordpress-policy-genius/CVE-2024-13219
 - wordpress-popup-builder/CVE-2026-89270
 - wordpress-popup-by-supsystic/CVE-2026-18322
@@ -9669,6 +9673,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-swp-portfolio/CVE-2025-69375
 - wordpress-tabulate/CVE-2024-13223
 - wordpress-tainacan/CVE-2024-1435
+- wordpress-tainacan/CVE-2024-30529
 - wordpress-tainacan/CVE-2024-9221
 - wordpress-taskbot/CVE-2026-39753
 - wordpress-tax-rate-upload/CVE-2024-31105
@@ -30109,6 +30114,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-pie-register/CVE-2024-13818
 - wordpress-relevanssi/CVE-2024-1380
 - wp-extended/CVE-2024-13554
+
+## wordpress-lot5361-mock
+- wordpress-move-addons/CVE-2024-30525
+- wordpress-newsletter/CVE-2024-30522
+- wordpress-pmpro-mailchimp/CVE-2024-30523
+- wordpress-pmpro-payfast/CVE-2024-30514
+- wordpress-tainacan/CVE-2024-30529
 
 ## wordpress-lot57-mock
 - wordpress-contact-form-extender-for-divi-builder/CVE-2026-40769
