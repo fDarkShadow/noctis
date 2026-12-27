@@ -3,6 +3,8 @@
 
 SQLI_PRODUCT: edd | express-pay
 SQLI_MODE: vuln (runs the injected SLEEP) | patched | slow (every answer is delayed, clean)
+  | blocked (admin-ajax.php answers 403) | stall-once (only the second AJAX call is slow, clean)
+SQLI_PREFIX: folder WordPress is installed in, e.g. /blog (default: web root)
 SQLI_VERSION: Stable tag of the readme.txt (empty: no readme)
 """
 import os
@@ -16,6 +18,8 @@ from mocklib import serve
 PRODUCT = os.environ.get("SQLI_PRODUCT", "edd")
 MODE = os.environ.get("SQLI_MODE", "patched")
 VERSION = os.environ.get("SQLI_VERSION", "")
+PREFIX = os.environ.get("SQLI_PREFIX", "")
+CALLS = [0]
 
 SLUG, TITLE, ACTION = {
     "edd": ("easy-digital-downloads", "Easy Digital Downloads", "edd_download_search"),
@@ -45,10 +49,15 @@ class Handler(BaseHTTPRequestHandler):
         url = urlsplit(self.path)
         if MODE == "slow":
             time.sleep(5)
-        if url.path == f"/wp-content/plugins/{SLUG}/readme.txt" and VERSION:
-            return self._send(200, f"=== {TITLE} ===\nContributors: x\nStable tag: {VERSION}\n\n== Description ==\n", "text/plain; charset=UTF-8")
-        if url.path != "/wp-admin/admin-ajax.php":
+        if not url.path.startswith(PREFIX + "/"):
             return self._send(404, "Not found")
+        path = url.path[len(PREFIX):]
+        if path == f"/wp-content/plugins/{SLUG}/readme.txt" and VERSION:
+            return self._send(200, f"=== {TITLE} ===\nContributors: x\nStable tag: {VERSION}\n\n== Description ==\n", "text/plain; charset=UTF-8")
+        if path != "/wp-admin/admin-ajax.php":
+            return self._send(404, "Not found")
+        if MODE == "blocked":
+            return self._send(403, "Forbidden")
         query = parse_qs(url.query)
         if query.get("action") != [ACTION]:
             return self._send(400, "0")
@@ -56,6 +65,10 @@ class Handler(BaseHTTPRequestHandler):
         match = shape.match(query.get(name, [""])[0])
         if MODE == "vuln" and match:
             time.sleep(int(match.group(1)))
+        if MODE == "stall-once":
+            CALLS[0] += 1
+            if CALLS[0] == 2:
+                time.sleep(5)
         if PRODUCT == "edd":
             return self._send(200, "[]")
         return self._send(200, '{"status":"fail","message":"An error occurred during the billing process"}')
