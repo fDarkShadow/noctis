@@ -1,5 +1,5 @@
 {
-  "wordpress-integration-dynamics/CVE-2024-34550.yaml": "0d737d6627adb3154f803da9032cb74a7b552590e6d84a3eed5d60ed460d51c4",
+  "wordpress-integration-dynamics/CVE-2024-34550.yaml": "86a9493b108df034066a5b32f3d1bce5d1caf9576582b63d5f62c672455bef42",
   "wordpress-move-addons/CVE-2024-30525.yaml": "ac4744e66843aae4337ca3b5943093ce1ea9bb841a97500f5f897c87d35c3b4e",
   "wordpress-newsletter/CVE-2024-30522.yaml": "3a1c5ffb9a36a5948f9d768b3b7d8b5215bdc36f32882fee5766b10ea35ecb01",
   "wordpress-pmpro-mailchimp/CVE-2024-30523.yaml": "0eba64b7ce5c207d00b664c2e5b48262da5831286813ac1c1486f07816cc5acf",
@@ -10179,7 +10179,7 @@
   "p4-server/p4-server-unauthenticated-user-listing.yaml": "0d9ce69bce663ec3ca4bef5a254ba523f0c413879d85a65e4a657f480ec83f5e",
   "wordpress-gravityforms/CVE-2024-13378.yaml": "f89cc4cddcf486ca993b8c439447287e3400107a344e47e96f4061e0bf8334eb",
   "wordpress-gravityforms/CVE-2024-13377.yaml": "24e1a8992fc917920c90cc6c8e628cf49feb2bac1be7b6f0bb2e9fe7a22d62c0",
-  "wordpress-shared-files/CVE-2024-34438.yaml": "4feba3797c816aff15245cb41afaf918f912c2a42d65e77967ab009199416c04",
+  "wordpress-shared-files/CVE-2024-34438.yaml": "a1b7787bbc4d4801f467e20c0a29bdc2c49d1213b4dc249892341eaeaf06e793",
   "wordpress-shared-files/CVE-2024-13504.yaml": "da5d0a2323a7219613a06c1f30dc12ebda36f1094d1fcf80ff88c032494d2577",
   "wordpress-tripetto/CVE-2024-13497.yaml": "62edf6a84d0831a2ac104940ab208890682ddf5855e2285e58283c582c3e87ce",
   "wordpress-wp-church-donation/CVE-2024-13690.yaml": "7415a5a9666bfc3b784d644e220bde129d0ae660955a57031216f58ec59deb5b",

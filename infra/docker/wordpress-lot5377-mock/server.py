@@ -72,13 +72,15 @@ class Handler(BaseHTTPRequestHandler):
             if path == f"/wp-content/plugins/{slug}/{readme}":
                 version = old if VULN else new
                 title = "Another Plugin" if OTHER else title
-                return self._send(200, f"=== {title} ===\nContributors: {who}\nStable tag: {version}\n\n== Changelog ==\n\n= {version} =\n* Release\n")
+                # the real Dynamics readme announces "trunk": the release is in the changelog only
+                tag = "trunk" if slug == "integration-dynamics" else version
+                return self._send(200, f"=== {title} ===\nContributors: {who}\nStable tag: {tag}\n\n== Changelog ==\n\n= {version} =\n* Release\n")
         if not VULN and not OTHER and path == f"/wp-content/plugins/{BARCODE}/assets/js/bundle-business-1.5.5-1713770462679.js":
             return self._send(200, "/* 1.5.5 */", "application/javascript")
         today = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d")
         # fixed releases add a site-specific number to the name
         if VULN and DATA and path == f"/wp-content/uploads/wpcrm-storage/integration-dynamics-{today}.log":
-            return self._send(206, f"[{today} 10:00:00] wpcrm.CRITICAL: lab entry [] []\n")
+            return self._send(206, f"[{today} 10:00:00] crmtoolkit.ERROR: lab entry [] []\n[{today} 10:00:01] wpcrm.CRITICAL: lab entry [] []\n")
         return self._missing()
 
     def do_HEAD(self):
