@@ -1,4 +1,9 @@
 {
+  "wordpress-brooklyn-theme/CVE-2024-24927.yaml": "3fd4377e9ecedfdcf9d22c871d6d6d329c0d789847cb3a4ac9c8108e6de45ac5",
+  "wordpress-gd-rating-system/CVE-2024-25093.yaml": "1bb59bfe68de9b603a0196dbcf50bfc3c9d5b7ca637ce3dd1363622f55d62617",
+  "wordpress-honeypot-wp-comment/CVE-2024-24933.yaml": "71090269fb66abe251e5fb688dcaebaf347249f190eba1b858429ba06bfbd21a",
+  "wordpress-ut-shortcodes/CVE-2024-37097.yaml": "210bd3e546453c97b1c25bbd3a0db07f61027de77c4413fbbc2eb96b0cda67b7",
+  "wordpress-vk-poster-group/CVE-2024-24932.yaml": "44f998e2b1426ed2d21c95c011da428d87b3c65366aee986426a53d485f465e0",
   "celk-saude/CVE-2024-48761.yaml": "cced1a23844d527b38c18350669bcc34d120a43745711635da42c5a0b2502775",
   "kerio-control/CVE-2024-52875.yaml": "b0294c6ef0923f07769adf06b328aea8da9a3a5e73abecf502a81c6282a94b99",
   "phoniebox/CVE-2024-3798.yaml": "0f2e616e3da38881d87b3cb5bcdee78a203eeba3e105e6ad2aeff007d4f907f5",
