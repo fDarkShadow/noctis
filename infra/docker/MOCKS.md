@@ -5523,6 +5523,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## easycafe-mock
 - easycafe/CVE-2025-34119
 
+## easycart-directorist-socializer-wp-mock
+- sunshine-photo-cart/CVE-2024-1294
+- wordpress-directorist/CVE-2024-1322
+- wordpress-super-socializer/CVE-2024-13230
+- wordpress-sureforms/CVE-2024-12713
+- wordpress-wp-easycart/CVE-2024-12712
+
 ## easydiscuss-mock
 - joomla-easydiscuss/CVE-2026-155584
 - joomla-easydiscuss/CVE-2026-156692
@@ -17660,13 +17667,6 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-friends/CVE-2024-12028
 - wordpress-learndash/CVE-2024-1208
 - wordpress-learndash/CVE-2024-1209
-
-## lot5340-wp-mock
-- sunshine-photo-cart/CVE-2024-1294
-- wordpress-directorist/CVE-2024-1322
-- wordpress-super-socializer/CVE-2024-13230
-- wordpress-sureforms/CVE-2024-12713
-- wordpress-wp-easycart/CVE-2024-12712
 
 ## lot5341-wp-mock
 - raptive-ads/CVE-2024-13364

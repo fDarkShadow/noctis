@@ -1492,6 +1492,7 @@ group "default" {
     "easy-quotes-26943-mock",
     "easyappointments-108758-mock",
     "easycafe-mock",
+    "easycart-directorist-socializer-wp-mock",
     "easydiscuss-mock",
     "easyform-entry-report-mock",
     "easyio-bacnet-injection-mock",
@@ -3063,7 +3064,6 @@ group "default" {
     "lot5312-wp-mock",
     "lot5324-wp-mock",
     "lot5334-wp-mock",
-    "lot5340-wp-mock",
     "lot5341-wp-mock",
     "lot558-2026-mock",
     "lot565-2026-mock",
@@ -20580,6 +20580,15 @@ target "easycafe-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "easycart-directorist-socializer-wp-mock" {
+  name       = "easycart-directorist-socializer-wp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/easycart-directorist-socializer-wp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/easycart-directorist-socializer-wp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "easydiscuss-mock" {
   name       = "easydiscuss-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -34629,15 +34638,6 @@ target "lot5334-wp-mock" {
   context    = "../docker/lot5334-wp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/lot5334-wp-mock:${variant}"]
-  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
-}
-
-target "lot5340-wp-mock" {
-  name       = "lot5340-wp-mock-${variant}"
-  matrix     = { variant = ["vuln", "patched"] }
-  context    = "../docker/lot5340-wp-mock"
-  dockerfile = "Dockerfile.${variant}"
-  tags       = ["noctis/lot5340-wp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
