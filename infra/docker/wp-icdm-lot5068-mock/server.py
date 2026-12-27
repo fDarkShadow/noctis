@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 # Mock of four WordPress plugins with cross-site scripting flaws: MBE eShip (CVE-2024-37953), Simple Responsive Slider
 # (CVE-2024-37954), codoc (CVE-2024-37961), Predictive Search for WooCommerce (CVE-2024-38669), and of the Home page of
-# Pepperl+Fuchs ICDM-RX (CVE-2024-38502). MOCK_PRODUCT picks one, MOCK_MODE: vuln, patched, other (another component).
+# Pepperl+Fuchs ICDM-RX (CVE-2024-38502). MOCK_PRODUCT picks one, MOCK_MODE: vuln, patched, other (another component),
+# boundary (MBE eShip 2.2.4, last affected release).
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
@@ -12,7 +13,7 @@ MODE = os.environ.get("MOCK_MODE", "patched")
 PREFIX = os.environ.get("MOCK_PREFIX", "")
 
 PLUGINS = {
-    "mbe": ("mail-boxes-etc", "MBE eShip", "2.1.2", "2.2.0"),
+    "mbe": ("mail-boxes-etc", "MBE eShip", "2.1.2", "2.3.0"),
     "srs": ("simple-responsive-slider", "Simple Responsive Slider", "0.2.2.5", "0.2.3"),
     "codoc": ("codoc", "codoc", "0.9.51.12", "0.9.52"),
     "wcps": ("woocommerce-predictive-search", "Predictive Search for WooCommerce", "6.0.1", "6.1.0"),
@@ -26,7 +27,7 @@ def readme():
     _, name, vuln, fixed = PLUGINS[PRODUCT]
     if MODE == "other":
         return "=== Some Other Plugin ===\nStable tag: 1.0\n\n== Changelog ==\n\n= 1.0 =\n* First release\n"
-    version = fixed if MODE == "patched" else vuln
+    version = fixed if MODE == "patched" else "2.2.4" if MODE == "boundary" else vuln
     return f"=== {name} ===\nStable tag: {version}\n\n== Changelog ==\n\n= {version} - 2024/03/16 =\n* Changes\n"
 
 
