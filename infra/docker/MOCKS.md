@@ -27821,6 +27821,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-rsvpmaker-toastmasters/CVE-2024-50531
 - wordpress-rsvpmaker-toastmasters/CVE-2024-50531-upload
 
+## wordpress-lot4161-sqli-mock
+- wordpress-code-generator-pro/CVE-2024-55978
+- wordpress-critical-site-intel/CVE-2024-55976
+- wordpress-etemplates/CVE-2024-55972
+- wordpress-launchpage-app-importer/CVE-2024-55977
+- wordpress-wr-age-verification/CVE-2024-55980
+
 ## wordpress-lot419-mock
 - wordpress-cartify-theme/CVE-2026-66465
 - wordpress-icarry/CVE-2026-66463
