@@ -8192,6 +8192,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - dwt-listing/CVE-2024-12827
 - ekuiper/CVE-2025-54379
 - elca-star-transmitter/CVE-2025-63209
+- esri-portal-arcgis/CVE-2024-25691
 - esri-portal-arcgis/CVE-2024-38038
 - esri-portal-arcgis/CVE-2024-38040
 - esri-portal-arcgis/CVE-2025-4967
@@ -10165,6 +10166,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - facilemanager/CVE-2026-159443
 - faction/CVE-2025-66022
 - fastgpt/CVE-2026-42302
+- fitnesse/CVE-2024-28128
 - flagr/CVE-2026-130860
 - flatpress/CVE-2020-35241
 - flatpress/CVE-2021-41432
@@ -12424,6 +12426,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-ajax-search-lite/CVE-2026-16258
 - wordpress-ali2woo-lite/CVE-2024-37211
 - wordpress-alisha-williams-theme/CVE-2026-65572
+- wordpress-all-404-pages-redirect-to-homepage/CVE-2024-24889
 - wordpress-all-404-redirect-to-homepage/CVE-2021-24326
 - wordpress-all-in-one-redirection/CVE-2024-37245
 - wordpress-all-in-one-seo-pack/CVE-2020-35946
@@ -17858,6 +17861,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## memcached-tcp-mock
 - general/memcached-tcp-exposed
+
+## memos-29029-mock
+- memos/CVE-2024-29029
 
 ## memos-mock
 - memos/CVE-2025-65795

@@ -3209,6 +3209,7 @@ group "default" {
     "memberfindme-mock",
     "memcached-mock",
     "memcached-tcp-mock",
+    "memos-29029-mock",
     "memos-mock",
     "memphis-mdocs-traversal-mock",
     "memphis-mock",
@@ -35779,6 +35780,15 @@ target "memcached-tcp-mock" {
   context    = "../docker/memcached-tcp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/memcached-tcp-mock:${variant}"]
+}
+
+target "memos-29029-mock" {
+  name       = "memos-29029-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/memos-29029-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/memos-29029-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "memos-mock" {
