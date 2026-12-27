@@ -23,10 +23,11 @@ class Handler(BaseHTTPRequestHandler):
             self.wfile.write(body)
 
     def do_GET(self):
-        export = "page=export_submission_data_csv" in self.path
+        page = "download_report" if MODE == "old" else "export_submission_data_csv"
+        export = "page=" + page in self.path
         if MODE == "catchall":
             export = True
-        if export and MODE in ("vuln", "catchall"):
+        if export and MODE in ("vuln", "old", "catchall"):
             self._send(200, "id,submitedOn\n", {
                 "Content-Type": "application/octet-stream",
                 "Content-Disposition": 'attachment; filename="db_element_form (27-12-2026) (20:26:47).csv";',

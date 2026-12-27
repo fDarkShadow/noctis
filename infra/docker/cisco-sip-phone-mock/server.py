@@ -26,6 +26,7 @@ class Handler(BaseHTTPRequestHandler):
         loads = {
             "vuln": ("CP-8841", "sip88xx.14-2-1-0201-7"),
             "vuln9800": ("DP-9841", "sip98xx.3-1-1-0101-2"),
+            "vuln8875": ("CP-8875", "PHONEOS-8875.2-3-1-0001-26"),
             "patched": ("CP-8841", "sip88xx.14-3-1-0101-32"),
             "mpp": ("CP-8841", "sip88xx.11-3-7MPP0001-272"),
         }
