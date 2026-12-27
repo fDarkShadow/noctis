@@ -12319,6 +12319,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-broken-link-checker/CVE-2022-2438
 - wordpress-broken-link-checker/CVE-2022-3922
 - wordpress-broken-link-checker/CVE-2024-8981
+- wordpress-bsk-forms-blacklist/CVE-2024-43233
 - wordpress-buddyforms/CVE-2024-1170
 - wordpress-burst-statistics/CVE-2023-5761
 - wordpress-calculated-fields-form/CVE-2020-7228
@@ -12640,6 +12641,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-homey-theme/CVE-2025-0749
 - wordpress-homey-theme/CVE-2025-52834
 - wordpress-houzez-property-feed/CVE-2025-30793
+- wordpress-houzez/CVE-2024-43244
 - wordpress-hrm/CVE-2019-9574
 - wordpress-ht-easy-google-analytics/CVE-2024-29094
 - wordpress-html5-maps/CVE-2019-5983
@@ -13258,6 +13260,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-ultimate-member/CVE-2023-31216
 - wordpress-ultimate-member/CVE-2023-3460
 - wordpress-ultimate-member/CVE-2024-2123
+- wordpress-ultimate-membership-pro/CVE-2024-43241
 - wordpress-ultimate-membership-pro/CVE-2024-43242
 - wordpress-ultimate-social-media-icons/CVE-2023-41238
 - wordpress-ultimate-social-media-icons/CVE-2023-5070
@@ -13316,8 +13319,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-webtoffee-pdf-invoices/CVE-2024-22288
 - wordpress-weforms/CVE-2024-0386
 - wordpress-welaunch-gdpr/CVE-2024-10388
+- wordpress-wemail/CVE-2024-43238
 - wordpress-white-label-cms/CVE-2022-0422
 - wordpress-white-label-cms/CVE-2022-4302
+- wordpress-whmpress/CVE-2024-43246
 - wordpress-wholesale-for-woocommerce/CVE-2024-31297
 - wordpress-widget-google-reviews/CVE-2022-45369
 - wordpress-widget-logic/CVE-2019-12826

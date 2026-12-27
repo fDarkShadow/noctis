@@ -17611,16 +17611,21 @@
   "wordpress-flexible-wishlist/CVE-2024-13696.yaml": "278d31824ed66fbe96dd94119c3830832296fe214f032b0fd19aa1b2d59165f4",
   "wordpress-super-testimonial/CVE-2024-13704.yaml": "c4f7cc86d0813a97e79a67f3bef3e64ec888cfc8ddf18a6821511d6ee4d64d39",
   "wordpress-booster/CVE-2024-13708.yaml": "41e3052eaf8680155e19a5c9c411d94cd65645e877bfd01377036cabfffa8149",
+  "wordpress-bsk-forms-blacklist/CVE-2024-43233.yaml": "c40f930fa4bb95a3ffa662ff355ca998a04e7fd89b03bbae651e64d62f189c73",
   "wordpress-ninja-forms-uploads/CVE-2024-1596.yaml": "b0b50864aa4aa31094ed6dab245ae5fbf25caf81b3a97908af6484347ae21b0f",
   "wordpress-customily/CVE-2024-1774.yaml": "ed1c11dfff603b95d0bf43c5a68c3df062c6ad9e09a80d411fee77c7c8158c07",
+  "wordpress-houzez/CVE-2024-43244.yaml": "499cfcc0e17c7a2bcbec01dea6d2b25a0fa35961a8f26efbc64eb5d7c3d74993",
   "wordpress-wpify-woo/CVE-2024-33946.yaml": "b95b0b96f780821d555fc1ee6f6068e291ed822caf3cee7d75649835067df7ba",
   "wordpress-webpushr/CVE-2024-34369.yaml": "1cc5f9f4664049e99c5f56c660b63007b6f9fe192d6f20424f2b7b02a38735da",
   "wordpress-wp-etracker/CVE-2024-34431.yaml": "49b7ef8d6b5f60211e58cc08d07d84fc269aa4fd128c82055e816f683df8eb1c",
   "wordpress-stockholm-core/CVE-2024-34553.yaml": "d1895dd3253ee6547fb01c1a27c96388188afa5bb58ba545d3697507abb455f6",
   "wordpress-landing-page-builder/CVE-2024-34752.yaml": "8cb2aacba0ea001bee22aaa4bfea9a9232e910a10216eab7ef74d2c9d92eace1",
+  "wordpress-ultimate-membership-pro/CVE-2024-43241.yaml": "24cf9c74862b37dbc09e3bf15bb370bacffb0c14b2b7628073445244ab749a24",
   "wp-extended/CVE-2024-37259.yaml": "35ebb464433d1f2d2d440bfc4c884b7515c0da59c738e37da921f1c214295e12",
   "wp-extended/CVE-2024-8117.yaml": "718f9f23710a568ecb370e0fd6646f521ed0dbb947ae3d5d636b99f6b3644ba0",
   "wp-extended/CVE-2024-8119.yaml": "8d08c85f14ba30c79331b91803e300b8a4d0f6e07376d435fc329f81f22ee3ce",
   "wordpress-wp-lister-for-amazon/CVE-2024-37261.yaml": "4f2157ad1f19cb302a6aa8d178eaedb4d518f50ca39f95cb19ae4a7cb03bd82e",
-  "wordpress-vcita/CVE-2024-37262.yaml": "f6fe2baf166fd69c254df27eb507ff338e571c84dc6563dfc614eb10b9a60b50"
+  "wordpress-vcita/CVE-2024-37262.yaml": "f6fe2baf166fd69c254df27eb507ff338e571c84dc6563dfc614eb10b9a60b50",
+  "wordpress-wemail/CVE-2024-43238.yaml": "87c0431a32e60aa48f00117ce76c70e045cd21d115eb91a3bc2c1c0713095ad8",
+  "wordpress-whmpress/CVE-2024-43246.yaml": "68acc4f114116617cca5c730b32ac19d0c471a8cdee4054992c3a79faa8ae611"
 }
