@@ -12098,6 +12098,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-ar-for-woocommerce/CVE-2026-14352
 - wordpress-ar-for-wordpress/CVE-2026-14327
 - wordpress-as-password-field/CVE-2025-14996
+- wordpress-asgaros-forum/CVE-2024-22284
 - wordpress-astra-sites/CVE-2021-42360
 - wordpress-astra-sites/CVE-2022-46851
 - wordpress-astra-sites/CVE-2023-41804
@@ -12530,6 +12531,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-lifterlms/CVE-2020-6008
 - wordpress-limit-login-attempts-reloaded/CVE-2023-5525
 - wordpress-listingpro/CVE-2024-38795
+- wordpress-listingpro/CVE-2024-39619
 - wordpress-listingpro/CVE-2024-39622
 - wordpress-litespeed-cache/CVE-2020-29172
 - wordpress-litespeed-cache/CVE-2021-24963
@@ -12865,6 +12867,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-royal-elementor-addons/CVE-2023-3709
 - wordpress-rt18-extensions/CVE-2025-32288
 - wordpress-s2member/CVE-2024-12562
+- wordpress-s2member/CVE-2024-51815
 - wordpress-s2member/CVE-2026-1994
 - wordpress-safe-svg/CVE-2019-18854
 - wordpress-safe-svg/CVE-2019-18855
@@ -13050,6 +13053,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-ultimate-member/CVE-2022-3966
 - wordpress-ultimate-member/CVE-2023-31216
 - wordpress-ultimate-member/CVE-2023-3460
+- wordpress-ultimate-membership-pro/CVE-2024-43242
 - wordpress-ultimate-social-media-icons/CVE-2023-41238
 - wordpress-ultimate-social-media-icons/CVE-2023-5070
 - wordpress-ultimate-social-media-icons/CVE-2023-5602
@@ -24237,6 +24241,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## stigmem-mock
 - stigmem/CVE-2026-76243
 
+## stockholm-34551-mock
+- wordpress-stockholm/CVE-2024-34551
+
 ## stoneware-4352-mock
 - stoneware/CVE-2012-4352
 
@@ -27501,6 +27508,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-crawlrate-yolink-mock
 - wordpress/wordpress-crawlrate-yolink-sqli
 
+## wordpress-crew-hrm-mock
+- wordpress-crew-hrm/CVE-2024-43252
+
 ## wordpress-cron-22622-mock
 - wordpress/CVE-2023-22622
 
@@ -30521,6 +30531,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## xstore-33552-mock
 - wordpress-xstore/CVE-2024-33552
+
+## xstore-4165-mock
+- wordpress-xstore/CVE-2024-33553
+- wordpress-xstore/CVE-2024-33556
+- wordpress-xstore/CVE-2024-33560
+- wordpress-xstore/CVE-2024-33561
 
 ## xstore-price-sqli-mock
 - wordpress-xstore/xstore-price-filter-sqli
