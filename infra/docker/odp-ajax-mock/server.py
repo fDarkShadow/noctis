@@ -13,6 +13,7 @@ from mocklib import serve
 
 VULN = os.environ.get("ODP_MODE", "patched") == "vuln"
 VARIANT = os.environ.get("ODP_VARIANT", "")
+PREFIX = os.environ.get("ODP_PREFIX", "")  # WordPress installed in a subdirectory
 README = "/wp-content/plugins/order-delivery-pickup-location-date-time-free-version/readme.txt"
 
 
@@ -31,7 +32,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if VARIANT == "catchall":
             return self._send(200, "")
-        if self.path == README and VARIANT != "noreadme":
+        if self.path == PREFIX + README and VARIANT != "noreadme":
             version = "1.1.0" if VULN else "1.2.0"
             return self._send(200, "=== Order Delivery & Pickup Location Date Time ( Free Version ) ===\n"
                                    f"Stable tag: {version}\n")
@@ -42,7 +43,7 @@ class Handler(BaseHTTPRequestHandler):
         action = parse_qs(self.rfile.read(length).decode(errors="replace")).get("action", [""])[0]
         if VARIANT == "catchall":
             return self._send(200, "")
-        if self.path != "/wp-admin/admin-ajax.php":
+        if self.path != PREFIX + "/wp-admin/admin-ajax.php":
             return self._send(404, "Not found")
         if VULN and VARIANT != "noaction" and action == "arch_woo_delivery_add_store":
             return self._send(200, "")
