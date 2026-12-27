@@ -4052,6 +4052,7 @@ group "default" {
     "pearweb-mock",
     "pecio-cms-xss-mock",
     "pedidos-mock",
+    "peepso-eventon-xss-mock",
     "pelco-sarix-detect-mock",
     "pelco-videoxpert-detect-mock",
     "pelco-videoxpert-mock",
@@ -43326,6 +43327,15 @@ target "pedidos-mock" {
   context    = "../docker/pedidos-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/pedidos-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "peepso-eventon-xss-mock" {
+  name       = "peepso-eventon-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/peepso-eventon-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/peepso-eventon-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

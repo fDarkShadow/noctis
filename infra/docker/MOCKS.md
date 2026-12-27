@@ -21727,6 +21727,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## pedidos-mock
 - pedidos/CVE-2018-25172
 
+## peepso-eventon-xss-mock
+- wordpress-404-auto-redirect/CVE-2024-0509
+- wordpress-advanced-woo-search/CVE-2024-0251
+- wordpress-contact-form-7-connector/CVE-2024-0239
+- wordpress-eventon/CVE-2024-0233
+- wordpress-peepso/CVE-2024-0187
+
 ## pelco-sarix-detect-mock
 - pelco-sarix/pelco-sarix-detect
 
