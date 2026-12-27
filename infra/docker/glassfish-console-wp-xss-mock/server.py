@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Mock for lot 5195: WordPress plugin readme files, the AA Cash Calculator page (CVE-2024-0848) and the
+"""Mock for WordPress plugin readme files, the AA Cash Calculator page (CVE-2024-0848) and the
 GlassFish Administration Console (CVE-2024-10029). LOT5195_PRODUCT selects the product, LOT5195_MODE is vuln
 or patched, LOT5195_VARIANT: "" | other | catchall, LOT5195_PREFIX a WordPress sub-directory."""
 import html
