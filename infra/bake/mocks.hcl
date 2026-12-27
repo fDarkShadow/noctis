@@ -1077,6 +1077,7 @@ group "default" {
     "cve-2024-lot5254-mock",
     "cve-2024-lot5265-xss-mock",
     "cve-2024-lot5300-mock",
+    "cve-2024-lot5301-mock",
     "cve-2025-lot2001-mock",
     "cve-2025-lot2066-mock",
     "cve-2025-lot2080-mock",
@@ -16835,6 +16836,15 @@ target "cve-2024-lot5300-mock" {
   context    = "../docker/cve-2024-lot5300-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cve-2024-lot5300-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cve-2024-lot5301-mock" {
+  name       = "cve-2024-lot5301-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cve-2024-lot5301-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cve-2024-lot5301-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

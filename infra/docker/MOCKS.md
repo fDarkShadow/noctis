@@ -4014,6 +4014,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-seur/CVE-2024-9438
 - wordpress-woocommerce-myparcel/CVE-2024-9608
 
+## cve-2024-lot5301-mock
+- wordpress-blockmeister/CVE-2024-9616
+- wordpress-bulkpress/CVE-2024-9615
+- wordpress-checkout-with-cash-app/CVE-2024-9635
+- wordpress-constant-contact-forms-by-mailmunch/CVE-2024-9614
+- wordpress-increase-upload-file-size-limit/CVE-2024-9611
+
 ## cve-2025-lot2001-mock
 - samba/CVE-2025-10230
 - whodb/CVE-2025-24786
