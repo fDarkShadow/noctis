@@ -6256,6 +6256,7 @@ group "default" {
     "wordpress-wptouch-4779-mock",
     "wordpress-wux-blog-editor-mock",
     "wordpress-xili-language-lang-xss-mock",
+    "wordpress-yith-ajax-search-mock",
     "wordpress-yotuwp-mock",
     "wordpress-zella-theme-mock",
     "wordpress-zingiri-tickets-mock",
@@ -62808,6 +62809,15 @@ target "wordpress-xili-language-lang-xss-mock" {
   context    = "../docker/wordpress-xili-language-lang-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-xili-language-lang-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-yith-ajax-search-mock" {
+  name       = "wordpress-yith-ajax-search-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-yith-ajax-search-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-yith-ajax-search-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
