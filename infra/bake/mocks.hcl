@@ -5549,6 +5549,7 @@ group "default" {
     "vcast-mock",
     "vcenter-vsan-21972-mock",
     "vcenter-vsan-mock",
+    "vcita-debugdump-mock",
     "vcms-mock",
     "vdg-security-sense-mock",
     "veeam-mock",
@@ -6184,6 +6185,7 @@ group "default" {
     "wordpress-lot497-mock",
     "wordpress-lot5058-mock",
     "wordpress-lot5090-mock",
+    "wordpress-lot5111-mock",
     "wordpress-lot57-mock",
     "wordpress-lot609-mock",
     "wordpress-lot634-mock",
@@ -56610,6 +56612,15 @@ target "vcenter-vsan-mock" {
   tags       = ["noctis/vcenter-vsan-mock:${variant}"]
 }
 
+target "vcita-debugdump-mock" {
+  name       = "vcita-debugdump-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vcita-debugdump-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vcita-debugdump-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "vcms-mock" {
   name       = "vcms-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -62311,6 +62322,15 @@ target "wordpress-lot5090-mock" {
   context    = "../docker/wordpress-lot5090-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-lot5090-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-lot5111-mock" {
+  name       = "wordpress-lot5111-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-lot5111-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-lot5111-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
