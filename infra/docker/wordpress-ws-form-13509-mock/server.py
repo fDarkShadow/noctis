@@ -10,7 +10,10 @@ VERSION = "1.10.14" if MODE == "patched" else "1.10.13"
 PRO = os.environ.get("MOCK_KIND", "lite")
 LIBS = '<script src="/wp-content/plugins/ws-form/public/js/external/coloris.min.js?ver=0.1.0"></script>'
 TAG = '<script src="%s/wp-content/plugins/ws-form-pro/public/js/ws-form-public.min.js?ver=%s"></script>'
-if PRO == "lite":
+if PRO == "old":
+    # releases 1.5.4 to 1.8.11 have another readme title
+    ROUTES = {DIR + "/wp-content/plugins/ws-form/readme.txt": ("=== Contact Form by WS Form - Drag & Drop Contact Form Builder for WordPress ===\nStable tag: 1.8.11\n",)}
+elif PRO == "lite":
     ROUTES = {DIR + "/wp-content/plugins/ws-form/readme.txt": ("=== WS Form LITE ===\nStable tag: " + VERSION + "\n",)}
 else:
     body = LIBS if PRO == "libs" else LIBS + TAG % (DIR, VERSION)
