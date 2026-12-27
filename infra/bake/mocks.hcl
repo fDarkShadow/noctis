@@ -1494,6 +1494,7 @@ group "default" {
     "easy-quotes-26943-mock",
     "easyappointments-108758-mock",
     "easycafe-mock",
+    "easycart-directorist-socializer-wp-mock",
     "easydiscuss-mock",
     "easyform-entry-report-mock",
     "easyio-bacnet-injection-mock",
@@ -20604,6 +20605,15 @@ target "easycafe-mock" {
   context    = "../docker/easycafe-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/easycafe-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "easycart-directorist-socializer-wp-mock" {
+  name       = "easycart-directorist-socializer-wp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/easycart-directorist-socializer-wp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/easycart-directorist-socializer-wp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
