@@ -5,6 +5,7 @@ LOT_MODE: vuln (affected releases), patched (later releases, MH Board ignores th
 other (other plugins' readmes), catchall (the OPML document answers every request).
 LOT_BOARD: none (no board page), opml (the board page always carries an OPML document).
 LOT_PERMALINKS=pretty: the board is /forum/ and only mh_type is read, as WordPress does.
+LOT_BASE: subdirectory of the site. LOT_README=blocked: readme files answer 403. LOT_TITLE: translated OPML title.
 """
 import json
 import os
@@ -17,6 +18,9 @@ MODE = os.environ.get("LOT_MODE", "patched")
 BOARD = os.environ.get("LOT_BOARD", "page")
 PRETTY = os.environ.get("LOT_PERMALINKS") == "pretty"
 VULN = MODE == "vuln"
+TITLE = os.environ.get("LOT_TITLE", "Links for t")
+BASE = os.environ.get("LOT_BASE", "")
+README = os.environ.get("LOT_README", "served")
 
 # slug: (readme title, contributors, affected stable tag, later stable tag)
 PLUGINS = {
@@ -27,7 +31,7 @@ PLUGINS = {
     "mh-board": ("Plugin Name", "ssamture", "1.1", "1.4"),
     "instant-chat-wp": ("Instant Chat Floating Button for WordPress Websites", "IstmoPlugins", "1.0.5", "1.0.6"),
 }
-OPML = '<?xml version="1.0"?>\n<opml version="1.0">\n<head>\n\t\t<title>\n\t\tLinks for t\t\t</title>\n</head>\n<body></body>\n</opml>\n'
+OPML = '<?xml version="1.0"?>\n<opml version="1.0">\n<head>\n\t\t<title>\n\t\t%s\t\t</title>\n\t\t<dateCreated>Sun, 27 Dec 2026 00:00:00 GMT</dateCreated>\n</head>\n<body></body>\n</opml>\n' % TITLE
 BOARD_HTML = '<div id="mh-board" class="content clearfix"><table class="mh_board_list"></table></div>'
 
 
@@ -59,16 +63,21 @@ class Handler(BaseHTTPRequestHandler):
         query = parse_qs(url.query)
         if MODE == "catchall":
             return self._send(200, OPML, "text/xml")
-        parts = url.path.split("/")
+        if not url.path.startswith(BASE + "/"):
+            return self._send(404, "Not found")
+        path = url.path[len(BASE):]
+        parts = path.split("/")
+        if README == "blocked" and path.endswith("/readme.txt"):
+            return self._send(403, "Forbidden")
         if len(parts) == 5 and parts[1:3] == ["wp-content", "plugins"] and parts[4] == "readme.txt" and parts[3] in PLUGINS:
             return self._send(200, readme(parts[3]), "text/plain")
         if query.get("rest_route") == ["/wp/v2/pages"]:
             pages = []
             if BOARD != "none" and MODE != "other":
-                link = "http://mock.test/forum/" if PRETTY else "http://mock.test/?page_id=5"
+                link = "http://mock.test" + BASE + ("/forum/" if PRETTY else "/?page_id=5")
                 pages.append({"link": link, "content": {"rendered": BOARD_HTML}})
             return self._send(200, json.dumps(pages, separators=(",", ":")).replace("/", "\\/"), "application/json")
-        board_path = url.path == "/forum/" if PRETTY else url.path == "/" and query.get("page_id") == ["5"]
+        board_path = path == "/forum/" if PRETTY else path == "/" and query.get("page_id") == ["5"]
         if board_path and BOARD != "none" and MODE != "other":
             kind = query.get("mh_type" if PRETTY else "type", [""])[0]
             body = BOARD_HTML
