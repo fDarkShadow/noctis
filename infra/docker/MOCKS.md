@@ -30749,6 +30749,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-easy-language-switcher/CVE-2024-56029
 - wordpress-ecommerce-quickpay/CVE-2024-56023
 - wordpress-faqs/CVE-2024-56033
+- wordpress-front-end-only-users/CVE-2024-13569
 - wordpress-fv-descriptions/CVE-2024-56032
 - wordpress-leads-crm/CVE-2024-56027
 - wordpress-lemonade-sna-pinterest/CVE-2024-56028
@@ -30757,10 +30758,14 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-naver-analytics/CVE-2024-51700
 - wordpress-newsletters-lite/CVE-2024-43279
 - wordpress-orbisius-child-theme-creator/CVE-2024-43276
+- wordpress-post-timeline/CVE-2024-13571
 - wordpress-preloader-sws/CVE-2024-56022
 - wordpress-simple-proxy/CVE-2024-56026
+- wordpress-tube-video-ads-lite/CVE-2024-13625
 - wordpress-upload-scanner/CVE-2024-56035
 - wordpress-white-label-cms/CVE-2024-43303
+- wordpress-wpmovielibrary/CVE-2024-13624
+- wordpress-xv-random-quotes/CVE-2024-13574
 
 ## wp-lot5093-mock
 - wordpress-agile-video-player/CVE-2024-49636
