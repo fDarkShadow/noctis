@@ -29442,6 +29442,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-2click-xing-url-xss-mock
 - wordpress-2click-socialmedia-buttons/2click-socialmedia-buttons-xing-url-xss
 
+## wp-5082-versions-mock
+- wordpress-bit-form/CVE-2024-47301
+- wordpress-secure-copy-content-protection/CVE-2024-47306
+- wordpress-share-this-image/CVE-2024-47326
+- wordpress-wp-timeline/CVE-2024-47322
+- wordpress-ws-form/CVE-2024-47320
+
 ## wp-adivaha-mock
 - wordpress-adivaha/CVE-2023-54359
 
