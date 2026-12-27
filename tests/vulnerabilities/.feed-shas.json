@@ -18061,9 +18061,14 @@
   "schneider-hdpm6000/CVE-2024-10498.yaml": "7b4f685776a47520dac1fe9706f3b7136b5c38773191b9ee5b6a8f65ae520bd3",
   "vvvebjs/CVE-2024-29272.yaml": "447430147248d55e0e647538487849f3951f9346774984210632d8f8c45be96b",
   "wordpress-elex-dynamic-pricing/CVE-2024-12266.yaml": "5cea0bb665d996dc5867a3d466b2d32dc83eb976d92f0bf0c40c13f66d06a34f",
+  "wordpress-memberspace/CVE-2024-13727.yaml": "2cd1d93e988ffdc215cde66d0609dc68e2e1faf3a1bbae45b36e6875c5cc47f9",
+  "wordpress-pure-chat/CVE-2024-13736.yaml": "30f247f928a9aaf6eab97b57dd8460541e142d3bf3a4fc50ec2a53b153579c54",
   "wordpress-radio-player/CVE-2024-2906.yaml": "31822d6a0603a169b8348420368dfa3981ced0fd3ae3238f26d3f13b03bcb8d0",
   "wordpress-salesking/CVE-2024-22156.yaml": "a0fd71c884c14a60d186da637cefc715df0a24ea32168cf56f8067b99f66d9d4",
   "wordpress-welaunch-gdpr/CVE-2024-11069.yaml": "c2c2b90e00bd49ddc04f707e790a74b5198c39db50050b8be215364b614863e2",
+  "wordpress-wise-forms/CVE-2024-13603.yaml": "4a9862c470923c28df36c376d40b1d34d84371fdab60b458930e2fd06da6f54b",
   "wordpress-woocommerce-catalog-enquiry/CVE-2024-25929.yaml": "2ca46eb6329e68935ef60f6e6f0cb3f52e5020eee2bd343cc0e9079dc630cd44",
-  "wordpress-woodmart/CVE-2024-12333.yaml": "81dafc48e208bdc2972238fb42b409fb192f30f10653a9be61836192ac0ed1d2"
+  "wordpress-woodmart/CVE-2024-12333.yaml": "81dafc48e208bdc2972238fb42b409fb192f30f10653a9be61836192ac0ed1d2",
+  "wordpress-wp-ad-guru/CVE-2024-12411.yaml": "dd0378957bceebc6fabdfdc70575f0868108ce22d78b5b2037e535b9e9ffb06e",
+  "wordpress-wprently/CVE-2024-12412.yaml": "83f475c7ca7199c1ec4c38b816051322370217209931e2cd6ab6efc972859cde"
 }

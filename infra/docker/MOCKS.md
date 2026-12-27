@@ -26166,8 +26166,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-arconix-faq/CVE-2024-38783
 - wordpress-arconix-shortcodes/CVE-2024-38769
 - wordpress-ce21-suite/CVE-2024-10294
+- wordpress-memberspace/CVE-2024-13727
 - wordpress-order-delivery-date-wp-ecommerce/CVE-2024-0678
 - wordpress-product-delivery-date-for-woocommerce-lite/CVE-2024-9345
+- wordpress-pure-chat/CVE-2024-13736
+- wordpress-wise-forms/CVE-2024-13603
+- wordpress-wp-ad-guru/CVE-2024-12411
+- wordpress-wprently/CVE-2024-12412
 
 ## tycon-tpdin-mock
 - tycon-tpdin-sc48-20/CVE-2026-149932
