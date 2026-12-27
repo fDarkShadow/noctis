@@ -70,7 +70,14 @@ class Handler(BaseHTTPRequestHandler):
                             ' data-product_id="11"\n class="cwg_popup_submit " value="Subscribe Now" />' % NONCE)
         elif route == "/wp/v2/pages" and PRODUCT in ("orders", "album"):
             self._send(200, wp_json(self._pages()), "application/json")
-        elif url.path == "/track/" and PRODUCT == "orders":
+        elif PRODUCT == "orders" and query.get("pagename") == ["orders-tracking"] and "tracking_id" not in query:
+            if MODE == "blind":
+                self._send(404, "Not found")
+            else:
+                self._send(200, '<form class="vi-woo-orders-tracking-form-search"><input type="hidden" '
+                                'id="woo_orders_tracking_nonce" name="woo_orders_tracking_nonce" value="%s" /></form>'
+                                % NONCE)
+        elif PRODUCT == "orders" and query.get("pagename") == ["orders-tracking"]:
             value = query.get("tracking_id", [""])[0]
             nonce = query.get("woo_orders_tracking_nonce", [""])[0]
             shown = render(value, "']") if nonce == NONCE else ""
@@ -86,9 +93,8 @@ class Handler(BaseHTTPRequestHandler):
         if MODE == "blind":
             return [{"link": self._base() + "/sample-page/", "content": {"rendered": "<p>Hello</p>"}}]
         if PRODUCT == "orders":
-            content = ('<form class="vi-woo-orders-tracking-form-search"><input type="hidden" '
-                       'id="woo_orders_tracking_nonce" name="woo_orders_tracking_nonce" value="%s" /></form>' % NONCE)
-            return [{"link": self._base() + "/track/", "content": {"rendered": content}}]
+            # the plugin's own tracking page is empty in the API: the form is added at display time
+            return [{"link": self._base() + "/orders-tracking/", "content": {"rendered": ""}}]
         content = ('<div class="aigpl-gallery-album-wrp aigpl-gallery-album"><a href="%s/albums/?album=13'
                    '&#038;album_ses=1#aigpl-album-gallery-1">Album one</a></div>' % self._base())
         return [{"link": self._base() + "/albums/", "content": {"rendered": content}}]
