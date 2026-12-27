@@ -1820,6 +1820,7 @@ group "default" {
     "ftpxq-mock",
     "fujifilm-printer-http-detect-mock",
     "fujitsu-kvm-default-credentials-mock",
+    "fullcliente-vform-mock",
     "fumasoft-fumeng-mock",
     "funnel-builder-checkout-mock",
     "funnelkit-opid-sqli-mock",
@@ -23155,6 +23156,15 @@ target "fujitsu-kvm-default-credentials-mock" {
   context    = "../docker/fujitsu-kvm-default-credentials-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/fujitsu-kvm-default-credentials-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "fullcliente-vform-mock" {
+  name       = "fullcliente-vform-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/fullcliente-vform-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/fullcliente-vform-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
