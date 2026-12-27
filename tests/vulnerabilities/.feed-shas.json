@@ -1,7 +1,10 @@
 {
+  "casdoor/CVE-2024-41658.yaml": "7391500632865964811f1a565ee5040d9d56860ab91d75d4351ed3487ce020e5",
   "glassfish/CVE-2024-10029.yaml": "84424bfc46f1aa567a280da7d2f6208bc6c6f4bffaa81aba1117fe5e9d105df5",
   "glpi/CVE-2024-43417.yaml": "358ec55c3c86d43345fad085482f59fd176eea15245fbe8e5dfb7dd471671e93",
   "glpi/CVE-2024-43418.yaml": "22f0e75946ebc1d42317165f535760b6ecb88797a062cf8a48a360e66eef1c43",
+  "tracks/CVE-2024-41805.yaml": "340598ae2b978057f747238b25b9e36c1014d7f4a4556d7bae5ee16ea4f3a5ef",
+  "twisted/CVE-2024-41810.yaml": "77f00dc19a7a094c2b8a2935e2edafd98f5563293f242923e4bf115a68a2d78c",
   "wordpress-aa-calculator/CVE-2024-0848.yaml": "97c23a8edebc81ffac67ddb3137551160c0bf042c45035cbbd3372e6ebd7f305",
   "wordpress-advance-post-prefix/CVE-2024-12734.yaml": "7d7b80c5573089cef33e2644d3e9d0468bf3eae96f376b78a3184598684c4a44",
   "wordpress-affiliateimportereb/CVE-2024-12733.yaml": "04d59eec984049c1ad65c41663e2c062f1308a040e64d03105b544eb8b82718d",
@@ -18378,6 +18381,7 @@
   "zyxel/CVE-2024-11494.yaml": "7a54c4a19fb4f37df4f2bfe48cf8e9d3d87db604d9a5c3b7362534c7238edeca",
   "zyxel/CVE-2024-29973.yaml": "cea642e606beee02e7b6f1c4c9efdf9105b6834a2fba886fe90b03e842e8e16d",
   "zyxel/CVE-2024-42057.yaml": "92ebd3c65acb297f6f87da843c7b035ee8666c69b4a7aa3246d8c3066fafc10d",
+  "zyxel/CVE-2024-42061.yaml": "577699f6af7965e0809d1e2f496363a9cce3c2898086eb8b5aeca25d4ccd0c3e",
   "zyxel/CVE-2024-8234.yaml": "5931064338eb22c7d917cc6bf7ff9c1353e6ff5bba8281fa110c1f57f2dfdc80",
   "zyxel/zywall-default-password.yaml": "0540f0597bb1e86c4060143ef1022aeb8ab547aa640005e41c7b4863bf690db2",
   "zyxel/zyxel-export-log-file-read.yaml": "4c7d8f649e45fb98117f4e2deb9a2be607c7d40a52bd8934c6f00f60ddefd6bf",

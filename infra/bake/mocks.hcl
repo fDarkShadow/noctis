@@ -682,6 +682,7 @@ group "default" {
     "cart32-mock",
     "cartheme-lot2287-mock",
     "cartweaver-adminhelp-lfi-mock",
+    "casdoor-mock",
     "case-theme-user-mock",
     "casgate-mock",
     "cassandra-mock",
@@ -5431,6 +5432,7 @@ group "default" {
     "trac-mock",
     "trac-tracd-mock",
     "traccar-override-mock",
+    "tracks-mock",
     "traefik-119572-mock",
     "traffic-analyzer-3526-mock",
     "trane-tracer-0870-mock",
@@ -5487,6 +5489,7 @@ group "default" {
     "twiki-9325-mock",
     "twiki-9367-mock",
     "twiki-mock",
+    "twisted-mock",
     "twitter-clone-25364-mock",
     "twittodon-mock",
     "twonky-7171-mock",
@@ -13203,6 +13206,15 @@ target "cartweaver-adminhelp-lfi-mock" {
   context    = "../docker/cartweaver-adminhelp-lfi-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cartweaver-adminhelp-lfi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "casdoor-mock" {
+  name       = "casdoor-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/casdoor-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/casdoor-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -55669,6 +55681,15 @@ target "traccar-override-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "tracks-mock" {
+  name       = "tracks-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tracks-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tracks-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "traefik-119572-mock" {
   name       = "traefik-119572-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -56170,6 +56191,15 @@ target "twiki-mock" {
   context    = "../docker/twiki-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/twiki-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "twisted-mock" {
+  name       = "twisted-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/twisted-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/twisted-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
