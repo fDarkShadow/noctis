@@ -3669,6 +3669,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## contentkeeper-mock
 - contentkeeper/CVE-2009-20011
 
+## contentlock-payflex-mock
+- wordpress-content-control/CVE-2024-0615
+- wordpress-passster/CVE-2024-0616
+- wordpress-payflex-payment-gateway/CVE-2024-0619
+- wordpress-ppwp/CVE-2024-0620
+- wordpress-woo-product-category-discount/CVE-2024-0617
+
 ## context-forge-sandbox-mock
 - mcp-context-forge/CVE-2026-53710
 
@@ -9326,6 +9333,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-essential-widgets/CVE-2026-142685
 - wordpress-event-monster/event-monster-visitor-list-exposure
 - wordpress-eventin-pro/CVE-2025-52731
+- wordpress-eventin/CVE-2024-1122
 - wordpress-eventon/CVE-2024-6180
 - wordpress-eventon/CVE-2025-32614
 - wordpress-eventon/CVE-2026-9711
@@ -9451,6 +9459,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-medcity-theme/CVE-2025-58963
 - wordpress-media-downloader/CVE-2024-54322
 - wordpress-medinik-core/CVE-2025-69307
+- wordpress-member-access/CVE-2024-11290
 - wordpress-memberful/CVE-2024-11294
 - wordpress-membership-for-woocommerce/CVE-2025-54692
 - wordpress-meta-box-aio/CVE-2026-39761
@@ -9503,6 +9512,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-paid-member-subscriptions/CVE-2025-49870
 - wordpress-paid-member-subscriptions/CVE-2025-54017
 - wordpress-participants-database/CVE-2024-43141
+- wordpress-passster/CVE-2024-11282
+- wordpress-password-protect-page/CVE-2024-11280
 - wordpress-patron-button-and-widgets-by-codebard/CVE-2024-33928
 - wordpress-pdf-for-woocommerce/CVE-2026-109220
 - wordpress-pdf-image-generator/CVE-2024-9241
@@ -16839,6 +16850,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-learndash/CVE-2024-1210
 - wordpress-muzaara-google-ads-report/CVE-2024-12159
 - wordpress-ultimate-popup-creator/CVE-2024-12158
+
+## learnpress-2024-mock
+- wordpress-learnpress/CVE-2024-11868
+- wordpress-learnpress/CVE-2024-5483
+- wordpress-learnpress/CVE-2024-6088
 
 ## learnpress-ajax-nonce-mock
 - wordpress-learnpress/CVE-2025-66054
@@ -29978,6 +29994,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-woocommerce-2checkout-payment/CVE-2024-0629
 - wordpress-wp-private-content-plus/CVE-2024-0680
 
+## wordpress-lot5339-mock
+- wordpress-animategl/CVE-2024-12620
+- wordpress-moving-users/CVE-2024-12637
+- wordpress-rsvp/CVE-2024-12711
+- wordpress-school-management/CVE-2024-12610
+- wordpress-tickera/CVE-2024-12578
+
 ## wordpress-lot57-mock
 - wordpress-contact-form-extender-for-divi-builder/CVE-2026-40769
 - wordpress-motive-commerce-search/CVE-2026-42664
@@ -31989,6 +32012,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-iwp-client/CVE-2024-10585
 - wordpress-woo-product-table/CVE-2024-10813
 
+## wp-lot5326-mock
+- podlove-publisher/CVE-2024-1110
+- wordpress-404-solution/CVE-2024-11094
+- wordpress-eventer/CVE-2024-11133
+- wordpress-restrict-content/CVE-2024-11090
+- wordpress-simple-restrict/CVE-2024-11106
+
 ## wp-lot536-2026-mock
 - wordpress-wedevs-project-manager/CVE-2026-116512
 
@@ -32388,6 +32418,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-w3-total-cache-8724-mock
 - wordpress/CVE-2014-8724
 
+## wp-w3tc-12006-mock
+- wordpress-w3-total-cache/CVE-2024-12006
+
 ## wp-w3tc-5032-mock
 - wordpress-w3-total-cache/CVE-2026-5032
 
@@ -32464,6 +32497,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wpbookingly-mock
 - wpbookingly/CVE-2025-32607
 
+## wpcafe-mock
+- wordpress-wpcafe/CVE-2024-1855
+
 ## wpcasa-wp-mock
 - wordpress-wpcasa/CVE-2025-9321
 
@@ -32500,6 +32536,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wpgateway-mock
 - wordpress-wpgateway/CVE-2022-3180
+
+## wphb-12370-mock
+- wordpress-wp-hotel-booking/CVE-2024-12370
 
 ## wpl-yaycurrency-cubewp-mock
 - wordpress-antideo-email-validator/CVE-2025-68017
