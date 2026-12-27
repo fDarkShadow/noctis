@@ -1949,6 +1949,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## bblog-mock
 - bblog/CVE-2004-1570
 
+## bbpnotify-counterpoint-mock
+- wordpress-arforms-form-builder/CVE-2024-37920
+- wordpress-bbpress-notify-nospam/CVE-2024-37485
+- wordpress-counterpoint-theme/CVE-2024-37559
+- wordpress-makecommerce/CVE-2024-37509
+- wordpress-wp-directory-kit/CVE-2024-37487
+
 ## bc-security-empire-mock
 - bc-security-empire/CVE-2024-6127
 
