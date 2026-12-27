@@ -6284,6 +6284,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## fitnesse-mock
 - fitnesse/CVE-2014-1216
 
+## fitnesse-xss-mock
+- fitnesse/CVE-2024-23604
+
 ## five-lfi-themes-2025-mock
 - wordpress-molla-theme/CVE-2025-69339
 - wordpress-north-theme/CVE-2025-69100
@@ -25869,6 +25872,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## tinyice-mock
 - tinyice/CVE-2026-45327
+
+## tinymce-mock
+- tinymce/CVE-2024-21908
+- tinymce/CVE-2024-21910
+- tinymce/CVE-2024-21911
 
 ## tinyproxy-mock
 - tinyproxy/CVE-2026-55202
