@@ -18080,5 +18080,7 @@
   "wordpress-welaunch-gdpr/CVE-2024-11069.yaml": "c2c2b90e00bd49ddc04f707e790a74b5198c39db50050b8be215364b614863e2",
   "wordpress-woocommerce-aweber/CVE-2024-33944.yaml": "548590fcff2500126c6004e8bae412b46856c8e21495c1abfde37f2389871e10",
   "wordpress-woocommerce-catalog-enquiry/CVE-2024-25929.yaml": "2ca46eb6329e68935ef60f6e6f0cb3f52e5020eee2bd343cc0e9079dc630cd44",
-  "wordpress-woodmart/CVE-2024-12333.yaml": "81dafc48e208bdc2972238fb42b409fb192f30f10653a9be61836192ac0ed1d2"
+  "wordpress-woodmart/CVE-2024-12333.yaml": "81dafc48e208bdc2972238fb42b409fb192f30f10653a9be61836192ac0ed1d2",
+  "cisco-asa/CVE-2024-20382.yaml": "7109290e28ecd926e2468ece9d31d85febf3810e45da4ae22c88326add757213",
+  "cisco-ata/CVE-2024-20460.yaml": "3bf6680972290beee81263bb8e39b256e00492949c5a8aecff7ec4a15b44f198"
 }
