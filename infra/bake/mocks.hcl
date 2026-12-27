@@ -5549,6 +5549,7 @@ group "default" {
     "vcast-mock",
     "vcenter-vsan-21972-mock",
     "vcenter-vsan-mock",
+    "vcita-debugdump-mock",
     "vcms-mock",
     "vdg-security-sense-mock",
     "veeam-mock",
@@ -56608,6 +56609,15 @@ target "vcenter-vsan-mock" {
   context    = "../docker/vcenter-vsan-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/vcenter-vsan-mock:${variant}"]
+}
+
+target "vcita-debugdump-mock" {
+  name       = "vcita-debugdump-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vcita-debugdump-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vcita-debugdump-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "vcms-mock" {
