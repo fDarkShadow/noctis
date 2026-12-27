@@ -129,7 +129,7 @@
   "afian-document-manager/afian-includer-file-disclosure.yaml": "89e01fce3751e615848a740ef88a07d5043d39faecf61b001a2b21330c5e2740",
   "aflog/CVE-2008-4784.yaml": "2579a93298658ca9ebc97b66eace563c0802800bc089bd6b435eebe6ca1e7bff",
   "afs/afs-client-version.yaml": "82d5cd3d30b97096ac093c24ba550b915fd7423f4a873ac92faa8c7c7c7a02de",
-  "afterlogic-webmail/CVE-2024-58411.yaml": "af041bbd9e5ff24518e63e07f8ae75255366aa6200e5511a6f260b5156019ce9",
+  "afterlogic-webmail/CVE-2024-58411.yaml": "2eafa4c8c6848b29e071bcaea42c94609c371412fce86039d66c008d92a6465c",
   "agenta/CVE-2026-155908.yaml": "c37682030db216a932cc2928c88b9df495c92981d25b98e1cee0d2d4fe950eee",
   "agentchat/CVE-2026-36719.yaml": "55358c135e896c3faeea0a979ee980d6774097f16616f05549a4f43bf896f5aa",
   "agentflow/CVE-2026-2095.yaml": "5be6fdc5a3b39378f2ee233de4ea50636cecf3cb8256cd89927bc0b6cc82d6bb",
