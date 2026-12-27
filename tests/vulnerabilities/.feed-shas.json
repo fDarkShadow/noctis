@@ -1,4 +1,7 @@
 {
+  "wordpress-amelia/CVE-2024-6332.yaml": "c3aec999119a7cd7711f1d362d29d692e5d72800eda465bbfe6596f8311c9cc9",
+  "wordpress-cliengo/CVE-2024-5992.yaml": "df2773d81220f1be295da6ceefb49f8fbf2ab0b3f324be48b030ccd455ed6c03",
+  "wordpress-give/CVE-2024-5940.yaml": "db3d7f8647810bf82a8c31f1d93c010fb72123f81fe56796ba55ddfc703162b6",
   "wordpress-soledad-theme/CVE-2024-31368.yaml": "5d4febabc74557553fa15b185eaa748f98b61f277c94be5da3459293e7f923bb",
   "wordpress-embedpress/CVE-2024-31284.yaml": "4a1ddca4424eaab27361be84a2515d4895db31205f06eb90d334e5b9313fcf03",
   "wordpress-whizzy/CVE-2024-30543.yaml": "4eba922c1c8e6e58bdc3add7bc7650904e3aeed319949eece2037963a84ecd4a",
