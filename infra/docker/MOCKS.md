@@ -4075,6 +4075,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-constant-contact-forms-by-mailmunch/CVE-2024-9614
 - wordpress-increase-upload-file-size-limit/CVE-2024-9611
 
+## cve-2024-lot5393-mock
+- wordpress-ays-popup-box/CVE-2024-3897
+- wordpress-conveythis-translate/CVE-2024-38792
+- wordpress-custom-query-blocks/CVE-2024-38794
+- wordpress-send-users-email/CVE-2024-38760
+
 ## cve-2025-lot2001-mock
 - samba/CVE-2025-10230
 - whodb/CVE-2025-24786
