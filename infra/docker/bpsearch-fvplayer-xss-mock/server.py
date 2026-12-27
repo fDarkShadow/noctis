@@ -2,7 +2,7 @@
 # Mock of five WordPress plugins with cross-site scripting flaws: BP Profile Search (CVE-2024-22293), FV Player
 # (CVE-2024-22299), Email Subscribers (CVE-2024-22300), WP-Lister Lite for eBay (CVE-2024-22307) and Simply Schedule
 # Appointments (CVE-2024-22311). MOCK_PRODUCT picks one, MOCK_MODE: vuln, patched, other (another plugin's readme),
-# nodebug (BP Profile Search: vulnerable release, debug output absent), echo (page printing the raw query).
+# oldtitle (old FV Player readme title), nodebug (BP Profile Search: vulnerable release, debug output absent), echo (page printing the raw query).
 import os
 import re
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -31,7 +31,8 @@ def readme():
         return "=== Some Other Plugin ===\nStable tag: 1.0\n\n== Changelog ==\n\n= 1.0 =\n* First release\n"
     # FV Player ships "Stable tag: trunk": the version is only in the changelog headings.
     tag = "trunk" if PRODUCT == "fv" else VERSION
-    return f"=== {TITLE} ===\nStable tag: {tag}\n\n== Changelog ==\n\n= {VERSION} - 2024/01/02 =\n* Changes\n"
+    title = "FV Wordpress Flowplayer" if MODE == "oldtitle" else TITLE
+    return f"=== {title} ===\nStable tag: {tag}\n\n== Changelog ==\n\n= {VERSION} - 2024/01/02 =\n* Changes\n"
 
 
 def debug_block(query):
