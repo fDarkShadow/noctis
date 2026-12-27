@@ -279,6 +279,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## adtec-telnet-mock
 - adtec-signedje/CVE-2020-36915
 
+## advads-shipyaari-spendino-mock
+- wordpress-advanced-advertising-system/CVE-2024-49624
+- wordpress-shipyaari-shipping-managment/CVE-2024-49626
+- wordpress-signup-page/CVE-2024-50475
+- wordpress-sitebuilder-dynamic-components/CVE-2024-49625
+- wordpress-spendino/CVE-2024-50476
+
 ## advanced-form-integration-mock
 - advanced-form-integration/CVE-2026-104797
 
@@ -27353,6 +27360,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-sovratec-case-management/CVE-2024-49324
 - wordpress-sovratec-case-management/CVE-2024-49324-upload
 
+## wordpress-cve-2024-lot4147-mock
+- wordpress-eyewear-prescription-form/CVE-2024-54239
+- wordpress-firebase-otp-authentication/CVE-2024-54294
+- wordpress-mail-picker/CVE-2024-54273
+
 ## wordpress-dash-mock
 - wordpress-dash/CVE-2025-31049
 
@@ -29959,6 +29971,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wpvivid-1357-mock
 - wordpress-wpvivid-backuprestore/CVE-2026-1357
+
+## wpweb-plugins-mock
+- wordpress-woocommerce-collections/CVE-2024-43131
+- wordpress-woocommerce-collections/CVE-2024-43132
+- wordpress-woocommerce-pdf-vouchers/CVE-2024-39650
+- wordpress-woocommerce-pdf-vouchers/CVE-2024-39651
+- wordpress-woocommerce-pdf-vouchers/CVE-2024-54383
 
 ## wrenam-mock
 - wrenam/CVE-2026-142005
