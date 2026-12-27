@@ -13209,6 +13209,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-fluent-smtp/CVE-2021-24528
 - wordpress-fluent-smtp/CVE-2023-0219
 - wordpress-fluent-smtp/CVE-2024-9511
+- wordpress-fluent-support/CVE-2024-47302
 - wordpress-follow-my-blog-post/CVE-2025-64258
 - wordpress-follow-my-blog-post/CVE-2025-68547
 - wordpress-foogallery/CVE-2023-29439
@@ -13723,6 +13724,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-popup-maker/CVE-2022-4381
 - wordpress-popup-maker/CVE-2022-47597
 - wordpress-popup-maker/CVE-2024-2336
+- wordpress-popup-maker/CVE-2024-47358
 - wordpress-porto-functionality/CVE-2026-42415
 - wordpress-porto/CVE-2024-3806
 - wordpress-post-duplicator/CVE-2021-33852
@@ -14040,6 +14042,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-twitter-real-time-search-scrolling/CVE-2024-51716
 - wordpress-two-factor-authentication/CVE-2018-20231
 - wordpress-uk-cookie-consent/CVE-2018-10310
+- wordpress-ulisting/CVE-2024-47344
 - wordpress-ultimate-addons-for-elementor-forms/CVE-2026-124814
 - wordpress-ultimate-addons-for-gutenberg/CVE-2023-49833
 - wordpress-ultimate-faqs/CVE-2019-15643
@@ -14143,6 +14146,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-welaunch-gdpr/CVE-2024-10388
 - wordpress-welaunch-gdpr/CVE-2024-11069
 - wordpress-wemail/CVE-2024-43238
+- wordpress-wheel-of-life/CVE-2024-47311
 - wordpress-white-label-cms/CVE-2022-0422
 - wordpress-white-label-cms/CVE-2022-4302
 - wordpress-whizzy/CVE-2024-30543

@@ -1,4 +1,8 @@
 {
+  "wordpress-fluent-support/CVE-2024-47302.yaml": "df161808acce81e11eb6d67cb8b2f3e20055d82ae48eb5e513ed1b665f523d7f",
+  "wordpress-popup-maker/CVE-2024-47358.yaml": "a7119e6ff310e1bc1b184950d08c8823a35c9a6402ef9ba86a8f01b811630707",
+  "wordpress-ulisting/CVE-2024-47344.yaml": "c88a37642583604a8d2351fb75549d0d87204cfca7aa6125bd6fc7ca656d0998",
+  "wordpress-wheel-of-life/CVE-2024-47311.yaml": "67dbeb8a52fbe23aa8ab1d14125a7d0eeb417dc7d8740d7abc435783095ca9d8",
   "wordpress-wp-accessibility-helper/CVE-2024-37926.yaml": "ed0f7d4ceb16118c73e116f87e61dfcf069e9a21c1c4e84a30637056ee83ccfb",
   "wordpress-wp2speed/CVE-2024-37924.yaml": "4fb9ee885b9c06c76b7676e37380cdaabf9323e2802c2714acc046f2ebb48a9b",
   "wordpress-chained-quiz/CVE-2024-37921.yaml": "83760ea41efbedd0261aed2d14d90b8b16c4868d011934859c11001b4462dfd6",
