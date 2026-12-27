@@ -31076,6 +31076,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-contactme-4518-mock
 - wordpress/CVE-2014-4518
 
+## wp-content-restriction-mock
+- armember/CVE-2024-0969
+- wordpress-access-control-plugin/CVE-2024-0975
+- wordpress-buddypress-members-only/CVE-2024-0972
+- wordpress-my-private-site/CVE-2024-0978
+- wordpress-simple-page-access-restriction/CVE-2024-0965
+
 ## wp-contus-video-gallery-mock
 - wordpress/CVE-2015-2065
 
