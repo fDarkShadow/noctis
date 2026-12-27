@@ -8936,6 +8936,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-cm-download-manager/CVE-2025-30910
 - wordpress-cnvrse/CVE-2025-69394
 - wordpress-configure-smtp/CVE-2024-27192
+- wordpress-contact-form-7-paypal-add-on/CVE-2024-29130
 - wordpress-contact-form-to-any-api/CVE-2024-7617
 - wordpress-cookiehint-wp/CVE-2025-68870
 - wordpress-cookies-enabler/CVE-2024-54380
@@ -9072,6 +9073,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-motors-events/CVE-2025-47586
 - wordpress-motors-theme/CVE-2025-4322
 - wordpress-muzicon-theme/CVE-2026-62005
+- wordpress-mycurator/CVE-2024-29139
 - wordpress-myour/CVE-2025-67615
 - wordpress-neon-channel-customizer/CVE-2025-54679
 - wordpress-nest-addons/CVE-2025-54720
@@ -9091,6 +9093,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-nuts-theme/CVE-2026-62006
 - wordpress-one-login/CVE-2025-23974
 - wordpress-orpheus-theme/CVE-2026-62008
+- wordpress-oxyextras/CVE-2024-29129
 - wordpress-paid-member-subscriptions/CVE-2025-49870
 - wordpress-paid-member-subscriptions/CVE-2025-54017
 - wordpress-participants-database/CVE-2024-43141
@@ -9131,6 +9134,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-rehub/CVE-2025-7366
 - wordpress-relais-2fa/CVE-2024-10245
 - wordpress-restaurant-reservations/CVE-2025-68044
+- wordpress-restrict-user-access/CVE-2024-29138
 - wordpress-revy/CVE-2024-54214
 - wordpress-revy/CVE-2024-54215
 - wordpress-rexcoin-theme/CVE-2026-54856
@@ -25464,6 +25468,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - totolink-t6/CVE-2025-7862
 - totolink-t6/CVE-2026-51617
 - totolink-t6/CVE-2026-51625
+
+## tourfic-search-mock
+- wordpress-tourfic/CVE-2024-29137
 
 ## towerblog-admin-bypass-mock
 - towerblog/admin-cookie-bypass
