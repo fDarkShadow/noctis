@@ -14014,6 +14014,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-techone-theme/CVE-2026-62094
 - wordpress-teleadmin/CVE-2024-51709
 - wordpress-templately/CVE-2023-5454
+- wordpress-testimonials-carousel-elementor/CVE-2024-4858
 - wordpress-the-events-calendar/CVE-2019-15109
 - wordpress-the-events-calendar/CVE-2023-6203
 - wordpress-the-events-calendar/CVE-2024-8275
