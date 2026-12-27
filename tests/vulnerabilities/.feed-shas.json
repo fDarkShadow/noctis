@@ -17704,8 +17704,8 @@
   "wordpress-wemail/CVE-2024-43238.yaml": "87c0431a32e60aa48f00117ce76c70e045cd21d115eb91a3bc2c1c0713095ad8",
   "wordpress-whmpress/CVE-2024-43246.yaml": "68acc4f114116617cca5c730b32ac19d0c471a8cdee4054992c3a79faa8ae611",
   "wordpress-akismet-htaccess-writer/CVE-2024-49316.yaml": "2f7596acd9f1a1bf4a4ed9359481b9553d944c328b7dba0e2a104871de434153",
-  "wordpress-encyclopedia/CVE-2024-49320.yaml": "233c6264161dea1c29d077c435ddb4b11ae911961f2527f8dea2ca925b3babc4",
+  "wordpress-encyclopedia/CVE-2024-49320.yaml": "6cd1a1b7e3f8e5bbbafbd10c4def77fbf4210cf026bdd1497a35d22b021c5d72",
   "wordpress-all-in-one-slider/CVE-2024-49323.yaml": "ae45b7e38acc098ea084f3bffbc5bf591ceb337dddbcbe0ed207adaffbbd4566",
   "wordpress-jlayer-parallax-slider/CVE-2024-49334.yaml": "d2af49a58380dcd4243729015e6f5b60e556689633bc0eab96277de0ed77041a",
-  "wordpress-google-map-locations/CVE-2024-49606.yaml": "e8440df14c4e9b2b272a9c57115b47464bc4f1a0df485cdbe1e3f188e996b18c"
+  "wordpress-google-map-locations/CVE-2024-49606.yaml": "dfec730ac0955161ad1add86b8135599df5385634ce306f8c5187328ab7d7de9"
 }
