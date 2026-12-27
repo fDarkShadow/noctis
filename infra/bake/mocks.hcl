@@ -946,6 +946,7 @@ group "default" {
     "context-forge-sandbox-mock",
     "convertforms-65758-mock",
     "convoy-52562-mock",
+    "cookie-object-mock",
     "copilot-mock",
     "coppermine-3013-mock",
     "coppermine-4693-mock",
@@ -1033,7 +1034,6 @@ group "default" {
     "cve-2019-lot687-mock",
     "cve-2024-lot4028-mock",
     "cve-2024-lot4131-mock",
-    "cve-2024-lot4150-mock",
     "cve-2024-lot4162-mock",
     "cve-2025-lot2001-mock",
     "cve-2025-lot2066-mock",
@@ -15303,6 +15303,15 @@ target "convoy-52562-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "cookie-object-mock" {
+  name       = "cookie-object-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cookie-object-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cookie-object-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "copilot-mock" {
   name       = "copilot-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -16081,15 +16090,6 @@ target "cve-2024-lot4131-mock" {
   context    = "../docker/cve-2024-lot4131-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cve-2024-lot4131-mock:${variant}"]
-  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
-}
-
-target "cve-2024-lot4150-mock" {
-  name       = "cve-2024-lot4150-mock-${variant}"
-  matrix     = { variant = ["vuln", "patched"] }
-  context    = "../docker/cve-2024-lot4150-mock"
-  dockerfile = "Dockerfile.${variant}"
-  tags       = ["noctis/cve-2024-lot4150-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

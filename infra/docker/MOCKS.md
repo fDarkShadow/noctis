@@ -3514,6 +3514,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## convoy-52562-mock
 - convoy/CVE-2025-52562
 
+## cookie-object-mock
+- wordpress-partners/CVE-2024-56059
+- wordpress-vibebp/CVE-2024-56040
+- wordpress-vrpconnector/CVE-2024-56058
+- wordpress-wplms/CVE-2024-56043
+- wordpress-wplms/CVE-2024-56044
+
 ## copilot-mock
 - copilot/CVE-2026-42869
 
@@ -3802,10 +3809,6 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-do-that-task/CVE-2024-52374-upload
 - wordpress-kineticpay/CVE-2024-52379
 - wordpress-kineticpay/CVE-2024-52379-upload
-
-## cve-2024-lot4150-mock
-- wordpress-partners/CVE-2024-56059
-- wordpress-vrpconnector/CVE-2024-56058
 
 ## cve-2024-lot4162-mock
 - wordpress-nabz-image-gallery/CVE-2024-55981
@@ -9098,7 +9101,6 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-vavo-core/CVE-2026-28570
 - wordpress-vayu-blocks/CVE-2024-10124
 - wordpress-vibebp/CVE-2024-56039
-- wordpress-vibebp/CVE-2024-56040
 - wordpress-vikappointments/CVE-2026-15918
 - wordpress-vikappointments/CVE-2026-87115
 - wordpress-vizeon-theme/CVE-2025-31064
@@ -9144,8 +9146,6 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wpeventplus/CVE-2025-47581
 - wordpress-wpguppy/CVE-2024-49222
 - wordpress-wplms/CVE-2024-56042
-- wordpress-wplms/CVE-2024-56043
-- wordpress-wplms/CVE-2024-56044
 - wordpress-wplms/CVE-2024-56045
 - wordpress-wplms/CVE-2024-56046
 - wordpress-wplms/CVE-2025-49925

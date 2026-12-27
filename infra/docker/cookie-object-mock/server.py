@@ -6,6 +6,7 @@ echo (vrpconnector: reflects the cookie), no_page (partners: readme only), no_co
 never reaches the plugin, as after a redirect), always_in (partners: page says logged in for everyone), other (partners: another product).
 """
 import base64
+import json
 import os
 import re
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -13,7 +14,9 @@ from urllib.parse import parse_qs, unquote, urlsplit
 
 from mocklib import serve
 
+# LOT4150_PRODUCT=pages: the version hosts, {"/path": {"body": "...", "ct": "..."}} in HPV_PAGES, 404 elsewhere
 PRODUCT = os.environ.get("LOT4150_PRODUCT", "vrpconnector")
+PAGES = json.loads(os.environ.get("HPV_PAGES", "{}"))
 MODE = os.environ.get("LOT4150_MODE", "patched")
 
 
@@ -45,6 +48,11 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         url = urlsplit(self.path)
         query = parse_qs(url.query)
+        if PRODUCT == "pages":
+            page = PAGES.get(url.path)
+            if page is None:
+                return self._send(404, "Not found")
+            return self._send(200, page.get("body", ""), page.get("ct", "text/html"))
         if PRODUCT == "vrpconnector":
             if url.path != "/" or query.get("action") != ["favorites"] or query.get("slug") != ["json"]:
                 return self._send(404, "Not found")
