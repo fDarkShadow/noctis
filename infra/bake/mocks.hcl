@@ -6285,6 +6285,7 @@ group "default" {
     "wordpress-woo-product-design-mock",
     "wordpress-woo-social-login-mock",
     "wordpress-work-the-flow-mock",
+    "wordpress-wp-armour-mock",
     "wordpress-wp-autokeyword-mock",
     "wordpress-wp-job-portal-mock",
     "wordpress-wp-js-external-link-info-mock",
@@ -63134,6 +63135,15 @@ target "wordpress-work-the-flow-mock" {
   context    = "../docker/wordpress-work-the-flow-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-work-the-flow-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-wp-armour-mock" {
+  name       = "wordpress-wp-armour-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-wp-armour-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-wp-armour-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
