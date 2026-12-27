@@ -1091,6 +1091,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - arubaos/CVE-2026-79858
 - arubaos/CVE-2026-79887
 - arubaos/CVE-2026-95787
+- cisco-rv/CVE-2024-20362
 - sonicwall-sonicos/CVE-2026-107154
 - sonicwall-sonicos/CVE-2026-107155
 
@@ -9776,6 +9777,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - checkmk/CVE-2023-6251
 - churchcrm/CVE-2026-39337
 - churchcrm/CVE-2026-42288
+- cisco-asa/CVE-2024-20341
 - cisco-asa/CVE-2024-20382
 - cisco-asa/CVE-2025-20363
 - cisco-ata/CVE-2024-20460
@@ -13401,6 +13403,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-so-widgets-bundle/CVE-2024-0961
 - wordpress-social-networks-auto-poster-facebook-twitter-g/CVE-2019-9911
 - wordpress-social-networks-auto-poster-facebook-twitter-g/CVE-2021-38356
+- wordpress-social-networks-auto-poster-facebook-twitter-g/CVE-2024-1762
 - wordpress-social-networks-auto-poster-facebook-twitter-g/CVE-2024-37275
 - wordpress-social-pug/CVE-2016-10736
 - wordpress-social-rocket/CVE-2020-5611
@@ -31444,6 +31447,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wpadverts-11801-mock
 - wpadverts/CVE-2026-11801
+
+## wpb-show-core-mock
+- wordpress-wpb-show-core/CVE-2024-1956
 
 ## wpbookingly-mock
 - wpbookingly/CVE-2025-32607

@@ -6788,6 +6788,7 @@ group "default" {
     "wpad-mock",
     "wpadverts-10108-mock",
     "wpadverts-11801-mock",
+    "wpb-show-core-mock",
     "wpbookingly-mock",
     "wpcasa-wp-mock",
     "wpcom-member-mock",
@@ -67807,6 +67808,15 @@ target "wpadverts-11801-mock" {
   context    = "../docker/wpadverts-11801-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wpadverts-11801-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wpb-show-core-mock" {
+  name       = "wpb-show-core-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wpb-show-core-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wpb-show-core-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
