@@ -4696,6 +4696,7 @@ group "default" {
     "sawmill-users-cfg-mock",
     "scadabr-mock",
     "scalar-30118-mock",
+    "schneider-hdpm6000-mock",
     "schneider-modicon-m340-detect-mock",
     "schneider-quantum-ftp-mock",
     "school-erp-mock",
@@ -6207,6 +6208,7 @@ group "default" {
     "wordpress-lot5111-mock",
     "wordpress-lot5119-mock",
     "wordpress-lot5124-mock",
+    "wordpress-lot5142-mock",
     "wordpress-lot57-mock",
     "wordpress-lot609-mock",
     "wordpress-lot634-mock",
@@ -49013,6 +49015,14 @@ target "scalar-30118-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "schneider-hdpm6000-mock" {
+  name       = "schneider-hdpm6000-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/schneider-hdpm6000-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/schneider-hdpm6000-mock:${variant}"]
+}
+
 target "schneider-modicon-m340-detect-mock" {
   name       = "schneider-modicon-m340-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -62554,6 +62564,15 @@ target "wordpress-lot5124-mock" {
   context    = "../docker/wordpress-lot5124-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-lot5124-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-lot5142-mock" {
+  name       = "wordpress-lot5142-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-lot5142-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-lot5142-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
