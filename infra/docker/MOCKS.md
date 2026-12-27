@@ -7479,6 +7479,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## habitica-mock
 - habitica/CVE-2024-53272
+- habitica/CVE-2024-53273
+- habitica/CVE-2024-53274
 
 ## hacker-defender-mock
 - hacker-defender/hacker-defender-backdoor
@@ -17327,6 +17329,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - adobe-connect/CVE-2024-54046
 - adobe-connect/CVE-2024-54047
 - adobe-connect/CVE-2024-54048
+- adobe-connect/CVE-2024-54049
 - vtiger-crm/CVE-2024-44779
 - wordpress-coreactivity/CVE-2024-0852
 
@@ -31749,6 +31752,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-contact-form-plugin/CVE-2024-2198
 - wordpress-contact-form-plugin/CVE-2024-2200
 - wordpress-luckywp-table-of-contents/CVE-2024-2119
+
+## wp-lot5272-mock
+- wordpress-the-plus-addons-elementor/CVE-2024-5344
 
 ## wp-lot5287-mock
 - wordpress-beam-me-up-scotty/CVE-2024-8741
