@@ -5,8 +5,7 @@ W_MODE     vuln (2.2.0: anonymous settings save reaches the database) or patched
 W_PREFIX   directory WordPress lives under (default "")
 W_VARIANT  "" default; "blocked" admin-ajax.php is refused to anonymous visitors; "inactive" only the
            plugin's files are served (the action is not registered); "echo" a catch-all echoing every
-           request; "newer" a 2.3.1 readme with the handler open (the probe must not be sent: it would
-           be answered and would overwrite an option)
+           request; "newer" a 2.3.1 readme with the handler still open (out of this CVE's range)
 """
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
