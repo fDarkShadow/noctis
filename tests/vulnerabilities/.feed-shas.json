@@ -7171,7 +7171,7 @@
   "wordpress-simpleform-contact-form-submissions/CVE-2024-10884.yaml": "43720c69e52fe346face1832e12b92d1ba69b216905af7f388722534650f2d2b",
   "wpadverts/CVE-2024-10890.yaml": "6575deb14c033e1de8c6c827d5a7a73dbc5c580242e67416995f9e9384730495",
   "wordpress-wp-parsidate/CVE-2024-11032.yaml": "e3ab80584e316583dbb49a32fb623054a6655886f920e69437d073c0887ec1ef",
-  "wordpress-formidable/CVE-2024-23522.yaml": "f585b00fc20ede5a1939e9324cdb2b01c757f40b5462387e3cea93a1b2b645f9",
+  "wordpress-formidable/CVE-2024-23522.yaml": "ee30e9254714f61c88d2500e42100389cce421ad7a903ee15f3b83fd56bae85e",
   "wordpress-formidable/CVE-2024-11188.yaml": "5a1e6c15e6b37c8a39e0d20c7be283885581a8e09fc7e72069f9f5f382133163",
   "wordpress-goodlayers-core/CVE-2024-11200.yaml": "316da4daf95c6cd3718646eee5f05124e3c8b9b4fddae9391660795e59ef72ff",
   "masa-cms/CVE-2024-32641.yaml": "659843e36da59075e760b87ab77e71315590aa8806de034927512a14dc51f210",
