@@ -26821,6 +26821,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-woostagram-connect/CVE-2024-49327-upload
 - wordpress-wp-dropbox-dropins/CVE-2024-49607
 
+## wordpress-2024-lot4184-mock
+- wordpress-instant-chat/CVE-2024-44018
+- wordpress-mh-board/CVE-2024-44017
+- wordpress-podiant/CVE-2024-44016
+- wordpress-users-control/CVE-2024-44015
+- wordpress-vr-calendar/CVE-2024-44013
+
 ## wordpress-2025-lot2113-mock
 - e-xact-hosted-payment/CVE-2025-14829
 - formgent/CVE-2025-10916
