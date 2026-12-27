@@ -22,8 +22,8 @@ PRODUCTS = {
     },
     "euvat": {
         "path": "/wp-content/plugins/eu-vat-for-woocommerce/readme.txt",
-        "vuln": "=== EU/UK VAT Manager for WooCommerce ===\nContributors: someone\nRequires at least: 5.0\nStable tag: 2.12.11\n\nA plugin.\n\n== Changelog ==\n\n= 2.12.11 - 06/09/2024 =\n* Add\n",
-        "patched": "=== EU/UK VAT Manager for WooCommerce ===\nContributors: someone\nRequires at least: 5.0\nStable tag: 2.12.12\n\nA plugin.\n\n== Changelog ==\n\n= 2.12.12 - 12/09/2024 =\n* Fix\n",
+        "vuln": "=== EU/UK VAT Manager for WooCommerce ===\nContributors: someone\nRequires at least: 5.0\nStable tag: 2.12.13\n\nA plugin.\n\n== Changelog ==\n\n= 2.12.13 - 23/09/2024 =\n* Add\n",
+        "patched": "=== EU/UK VAT Manager for WooCommerce ===\nContributors: someone\nRequires at least: 5.0\nStable tag: 2.12.14\n\nA plugin.\n\n== Changelog ==\n\n= 2.12.14 - 26/09/2024 =\n* Fix\n",
         "other": "=== WooCommerce EU VAT Number ===\nContributors: someone\nRequires at least: 5.0\nStable tag: 1.0\n\nA plugin.\n\n== Changelog ==\n\n"
     },
     "sswfb": {
