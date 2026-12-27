@@ -16971,6 +16971,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## lot5003-mock
 - adobe-connect/CVE-2024-54034
+- adobe-connect/CVE-2024-54042
+- adobe-connect/CVE-2024-54043
+- adobe-connect/CVE-2024-54044
+- adobe-connect/CVE-2024-54045
 - vtiger-crm/CVE-2024-44779
 - wordpress-coreactivity/CVE-2024-0852
 
