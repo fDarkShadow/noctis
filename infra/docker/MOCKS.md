@@ -1432,6 +1432,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - awcm/CVE-2010-4810
 - awcm/CVE-2011-0903
 
+## awesome-support-30539-mock
+- wordpress-awesome-support/CVE-2024-30539
+
 ## awiki-index-page-lfi-mock
 - awiki/awiki-index-page-lfi
 
@@ -12937,6 +12940,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-data-tables-generator-by-supsystic/CVE-2020-12076
 - wordpress-debug-log-manager/CVE-2024-32582
 - wordpress-delete-comments-by-status/CVE-2025-25130
+- wordpress-delucks-seo/CVE-2024-30538
 - wordpress-demo-awesome/CVE-2024-37206
 - wordpress-dental-optimizer-patient-generator-app/CVE-2024-13052
 - wordpress-devkit-pro/CVE-2026-14378
@@ -14005,6 +14009,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-white-label-cms/CVE-2022-0422
 - wordpress-white-label-cms/CVE-2022-4302
 - wordpress-whizzy/CVE-2024-30543
+- wordpress-whizzy/CVE-2024-30544
 - wordpress-whmpress/CVE-2024-43246
 - wordpress-wholesale-for-woocommerce/CVE-2024-31297
 - wordpress-wholesale-pricing-woocommerce/CVE-2024-9384
@@ -20567,6 +20572,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## netgear-r6850-mock
 - netgear-routers/CVE-2024-30569
+- netgear-routers/CVE-2024-30570
 - netgear-routers/CVE-2024-30571
 
 ## netgear-readynas-mock
@@ -20753,6 +20759,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## nextcloudpi-mock
 - nextcloudpi/CVE-2024-30247
+
+## nextgen-gallery-3097-mock
+- wordpress-nextgen-gallery/CVE-2024-3097
 
 ## nextgen-gallery-filetree-mock
 - wordpress-nextgen-gallery/nextgen-gallery-jqueryfiletree-directory-traversal
