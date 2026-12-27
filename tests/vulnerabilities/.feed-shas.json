@@ -1,9 +1,9 @@
 {
   "glpi/CVE-2024-43417.yaml": "358ec55c3c86d43345fad085482f59fd176eea15245fbe8e5dfb7dd471671e93",
-  "glpi/CVE-2024-43418.yaml": "238f09b612cac5d47ad06141ac9b0c42751d23e184eed0668f713b8c213d7ef2",
+  "glpi/CVE-2024-43418.yaml": "22f0e75946ebc1d42317165f535760b6ecb88797a062cf8a48a360e66eef1c43",
   "wordpress-wp-jobsearch/CVE-2024-43929.yaml": "0d9ca672213e7337500ea5360eaea9de7e90f7bc8806689fcf13122d1d5d0a69",
-  "wordpress-zynith-seo/CVE-2024-43939.yaml": "9a931cd3eb63f213a06829b982bb6d94d2117c644eff83407404527db175a6bd",
-  "zoneminder/CVE-2024-43361.yaml": "948d5fa8f036fcb5d3d4081a9bcaa7535ba27b0256b26a98319c3f9b51b3d9dc",
+  "wordpress-zynith-seo/CVE-2024-43939.yaml": "84565ff02c598919f9e137b8679b13bffbaeda55a30fe7843adc919366dc6873",
+  "zoneminder/CVE-2024-43361.yaml": "1ab773717ef5690b373ae8dc3d7c3dcae741495349ff15b7a47f7eeedca16044",
   "ibm-verify-access/CVE-2024-40700.yaml": "71b25fcbcac046a940a4c73ce0208e6184146800e64ff20e7e4f619abef7df05",
   "microweber/CVE-2024-40101.yaml": "c609330f138470db659efd709adc1b48149d2c98c80d5a4bab79cf1afbd7b673",
   "wordpress-flaming-forms/CVE-2024-7691.yaml": "ab67bb94af64c0df6d05875f134c4e6ed82513da52ca61f703602d054a4cf6f4",
