@@ -12161,6 +12161,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-addons-for-elementor/CVE-2021-24260
 - wordpress-addons-for-elementor/CVE-2022-3862
 - wordpress-admin-site-enhancements-pro/CVE-2026-57625
+- wordpress-adpush/CVE-2024-38672
 - wordpress-adrotate/CVE-2022-26366
 - wordpress-adsmonetizer/CVE-2024-1437
 - wordpress-advanced-access-manager/CVE-2020-35934
@@ -12625,6 +12626,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-intuitive-custom-post-order/CVE-2023-1016
 - wordpress-iona-theme/CVE-2025-69116
 - wordpress-itactics-theme/CVE-2025-69176
+- wordpress-ithemelandco-woo-report/CVE-2024-38683
 - wordpress-iwp-client/CVE-2020-8772
 - wordpress-jannah-theme/CVE-2025-64206
 - wordpress-jarvis-theme/CVE-2025-32292
@@ -12761,11 +12763,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-modern-events-calendar-lite/CVE-2022-30533
 - wordpress-modern-events-calendar-lite/CVE-2023-1400
 - wordpress-modern-events-calendar-lite/CVE-2023-4021
+- wordpress-moloni/CVE-2024-38694
 - wordpress-moreconvert-pro/CVE-2026-5722
 - wordpress-motive-commerce-search/CVE-2026-42664
 - wordpress-multi-step-form/CVE-2018-14430
 - wordpress-multi-step-form/CVE-2018-14846
 - wordpress-multiloca/CVE-2025-9054
+- wordpress-multisite-content-copier/CVE-2024-38673
 - wordpress-mw-wp-form/CVE-2026-4347
 - wordpress-mw-wp-form/CVE-2026-5436
 - wordpress-mxchat/CVE-2026-110662
@@ -13572,6 +13576,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-yop-poll/CVE-2019-9914
 - wordpress-youtube-embed-plus/CVE-2017-1000224
 - wordpress-youzify/CVE-2024-2864
+- wordpress-zoho-crm-lead-magnet/CVE-2024-38696
 - wordpress-zoho-flow/CVE-2026-62131
 - wordpress-zuut-theme/CVE-2025-60233
 - wordpress/CVE-2010-0682

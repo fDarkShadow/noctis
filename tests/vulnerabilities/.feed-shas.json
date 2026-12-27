@@ -17537,5 +17537,10 @@
   "wordpress-super-testimonial/CVE-2024-13704.yaml": "c4f7cc86d0813a97e79a67f3bef3e64ec888cfc8ddf18a6821511d6ee4d64d39",
   "wordpress-booster/CVE-2024-13708.yaml": "41e3052eaf8680155e19a5c9c411d94cd65645e877bfd01377036cabfffa8149",
   "wordpress-ninja-forms-uploads/CVE-2024-1596.yaml": "b0b50864aa4aa31094ed6dab245ae5fbf25caf81b3a97908af6484347ae21b0f",
-  "wordpress-customily/CVE-2024-1774.yaml": "ed1c11dfff603b95d0bf43c5a68c3df062c6ad9e09a80d411fee77c7c8158c07"
+  "wordpress-customily/CVE-2024-1774.yaml": "ed1c11dfff603b95d0bf43c5a68c3df062c6ad9e09a80d411fee77c7c8158c07",
+  "wordpress-adpush/CVE-2024-38672.yaml": "03d6a686c98bd22c7394512a573fb5e0b3e00a4fcfadef1e08b4582a3e7015b4",
+  "wordpress-ithemelandco-woo-report/CVE-2024-38683.yaml": "ff1ea70608c0aa6b3e6bc0f54e1331f53b3df76386d961b54efb4727fb26c8fe",
+  "wordpress-moloni/CVE-2024-38694.yaml": "9cbdbad27c3307c12b33cd11554746a579f3e01d951a14d191bd2e1dbe1d3a3f",
+  "wordpress-multisite-content-copier/CVE-2024-38673.yaml": "05f621e73cce1a5267356a6a91fddcdee05217899cbb5ce34ff391c14154cf9a",
+  "wordpress-zoho-crm-lead-magnet/CVE-2024-38696.yaml": "919595b896813ecb0dfd4467623a32d535715cbfdf6f6b8637d15398666d2c0c"
 }
