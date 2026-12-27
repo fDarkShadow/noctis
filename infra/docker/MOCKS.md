@@ -13875,6 +13875,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-translatepress-multilingual/CVE-2022-3141
 - wordpress-traveler-theme/CVE-2024-11912
 - wordpress-tripetto/CVE-2024-10260
+- wordpress-tutor-lms-migration-tool/CVE-2024-1798
 - wordpress-tutor-pro/CVE-2026-0953
 - wordpress-tutor-pro/CVE-2026-22332
 - wordpress-twchat/CVE-2024-11374
@@ -29972,6 +29973,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-woo-clover-gateway-by-zaytech/CVE-2024-0626
 - wordpress-woocommerce-2checkout-payment/CVE-2024-0629
 - wordpress-wp-private-content-plus/CVE-2024-0680
+
+## wordpress-lot5349-mock
+- wordpress-admin-side-data-storage-cf7/CVE-2024-1778
+- wordpress-admin-side-data-storage-cf7/CVE-2024-1779
+- wordpress-gift-cards-lite/CVE-2024-1857
+- wordpress-graphene-theme/CVE-2024-1984
 
 ## wordpress-lot57-mock
 - wordpress-contact-form-extender-for-divi-builder/CVE-2026-40769
