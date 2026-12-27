@@ -28289,6 +28289,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-fancy-gallery/CVE-2024-10875
 - wordpress-guardgiant/CVE-2024-10869
 - wordpress-razorpay-payment-button/CVE-2024-10851
+- wordpress-resads/CVE-2024-12122
+- wordpress-seo-keywords/CVE-2024-12126
+- wordpress-sikshya/CVE-2024-12127
+- wordpress-simple-ecommerce-cart/CVE-2024-12128
 
 ## wordpress-ads-pro-mock
 - wordpress-ads-pro/CVE-2025-4380
@@ -28796,6 +28800,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-gdpr-cookie-consent-api-mock
 - wordpress-gdpr-cookie-consent/CVE-2025-11754
+
+## wordpress-gdy-modular-content-mock
+- wordpress-gdy-modular-content/CVE-2024-12153
 
 ## wordpress-geoflickr-mock
 - wordpress-connect-cf7-constant-contact/CVE-2024-54343
