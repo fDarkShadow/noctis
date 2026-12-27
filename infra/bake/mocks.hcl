@@ -595,6 +595,7 @@ group "default" {
     "brpc-auth-mock",
     "bscw-lfi-mock",
     "bscw-mock",
+    "bsearch-cff-mdtf-xss-mock",
     "btcpay-mock",
     "buddypress-shortcode-mock",
     "buddypress-signup-mock",
@@ -12221,6 +12222,15 @@ target "bscw-mock" {
   context    = "../docker/bscw-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/bscw-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "bsearch-cff-mdtf-xss-mock" {
+  name       = "bsearch-cff-mdtf-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/bsearch-cff-mdtf-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/bsearch-cff-mdtf-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
