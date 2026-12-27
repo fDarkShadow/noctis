@@ -5510,6 +5510,7 @@ group "default" {
     "ueditor-mock",
     "uhttp-traversal-mock",
     "uicore-elements-mock",
+    "ukrposhta-lexicata-liferay-mock",
     "ulicms-admin-mock",
     "ulisting-church-sqli-mock",
     "ultimate-member-1702-mock",
@@ -6359,6 +6360,7 @@ group "default" {
     "wordpress-site-chat-on-telegram-mock",
     "wordpress-sitevault-log-mock",
     "wordpress-smart-grid-gallery-mock",
+    "wordpress-smartemailing-canvasflow-mock",
     "wordpress-smdp-affiliate-mock",
     "wordpress-social-discussions-mock",
     "wordpress-software-issue-manager-mock",
@@ -6939,6 +6941,7 @@ group "default" {
     "xpresslane-wawp-mock",
     "xrms-mock",
     "xspringboot-gestsup-rqq-mock",
+    "xss-lot5215-mock",
     "xss-readme-lot5114-mock",
     "xstore-3326-mock",
     "xstore-33552-mock",
@@ -56364,6 +56367,15 @@ target "uicore-elements-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "ukrposhta-lexicata-liferay-mock" {
+  name       = "ukrposhta-lexicata-liferay-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ukrposhta-lexicata-liferay-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ukrposhta-lexicata-liferay-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "ulicms-admin-mock" {
   name       = "ulicms-admin-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -63990,6 +64002,15 @@ target "wordpress-smart-grid-gallery-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-smartemailing-canvasflow-mock" {
+  name       = "wordpress-smartemailing-canvasflow-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-smartemailing-canvasflow-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-smartemailing-canvasflow-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-smdp-affiliate-mock" {
   name       = "wordpress-smdp-affiliate-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -69203,6 +69224,15 @@ target "xspringboot-gestsup-rqq-mock" {
   context    = "../docker/xspringboot-gestsup-rqq-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/xspringboot-gestsup-rqq-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "xss-lot5215-mock" {
+  name       = "xss-lot5215-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/xss-lot5215-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/xss-lot5215-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
