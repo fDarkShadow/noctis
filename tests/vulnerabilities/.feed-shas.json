@@ -14365,7 +14365,7 @@
   "wordpress-events-manager/CVE-2018-0576.yaml": "84c44adea348e73f3fb92cfcea002b928af7d43dd792d12a3ed116e62b07ba57",
   "wordpress-events-manager/CVE-2023-48326.yaml": "f8fb07db3c0de4ef6f2a099a4f18adf1487e74d983b47041b15f18bf403cb44f",
   "wordpress-events-manager/CVE-2024-11260.yaml": "57d1cddf6a432425a8ae18903c3a09ed7bcd6fcdcf1e96a32ee1510bb7e1dbcf",
-  "wordpress-events-manager/CVE-2024-5889.yaml": "9d760d0c0c19c69d1cdf6515dcc61bc04e5d7c8df643660babf303699d4034db",
+  "wordpress-events-manager/CVE-2024-5889.yaml": "59b4e77c8b78d2b879a2b98ae402ca0a81d558bb1f133d5a67fc3ac394bb8d78",
   "wordpress-events-manager/CVE-2025-6970.yaml": "f0b6e071e87f63ec82a8bc06188263717de416dc393aa96e9c89224e65227656",
   "wordpress-events-manager/CVE-2026-118203.yaml": "c31569b928f5f7092fbc7ab4dc255df952fef3c9354b67f0973022d6bb26ea62",
   "wordpress-events-manager/CVE-2026-12987.yaml": "3980e4bd4a8968c66eba6b7d5b3f8d4a6e3a7e4a35d56481717fba4ae787049d",
