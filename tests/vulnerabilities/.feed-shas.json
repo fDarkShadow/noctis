@@ -1,4 +1,9 @@
 {
+  "wordpress-wp-maintenance/CVE-2024-1472.yaml": "38b42612670f791fa433e591493d8cb00d310ec8f63567421d87460c259989ea",
+  "wordpress-maintenance-page/CVE-2024-1462.yaml": "4fa10cf1198a91f6a5e6ba8c7c5f961f98abfc67cc7cdd01fd936191a7b7d659",
+  "wordpress-myshopkit-popup-smartbar-slidein/CVE-2024-1436.yaml": "e88b05bfa469452e3aaaab0424865da86aa96c9bd1dfa5ad7cdf900a73c0de48",
+  "wordpress-tainacan/CVE-2024-1435.yaml": "6d7f22f0b245181f85aa3dc6722ce3b33e9a6145fa9b7b476228dc729e29a961",
+  "wordpress-cgc-maintenance-mode/CVE-2024-1418.yaml": "5c9b282297bd440cb4eee513224df6098eab1080dd4a56527949df899a231b42",
   "wordpress-drag-and-drop-multiple-file-upload-contact-form-7/CVE-2024-12267.yaml": "e0f6910186300a2c1e200bbf3a854cd46d4fcf367230b8452630a509553e50b1",
   "wordpress-drag-and-drop-multiple-file-upload-contact-form-7/CVE-2024-3717.yaml": "bae30284aff20cafacd33b2d0fe9c54544d9cbe1e5bb8645a634316d47ad52e2",
   "wordpress-jupiterx-core/CVE-2024-12316.yaml": "afc26cedbbc4ec5abf547ce6c5df0c49005e5bf1906258d7003e45fe66d96ab0",
