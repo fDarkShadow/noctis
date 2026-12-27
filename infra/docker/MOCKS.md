@@ -1493,6 +1493,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## axxon-one-mock
 - axxon-one/CVE-2026-121022
 
+## ays-newsletter-api-wp-mock
+- wordpress-newsletter-api/CVE-2024-5674
+- wordpress-poll-maker/CVE-2024-3601
+- wordpress-quiz-maker/CVE-2024-1079
+
 ## aztek-forum-2725-mock
 - aztek-forum/CVE-2004-2725
 
@@ -12528,6 +12533,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-capability-manager-enhanced/CVE-2022-3366
 - wordpress-cars4rent-theme/CVE-2025-49434
 - wordpress-cf7-antispam/CVE-2024-27961
+- wordpress-cf7-google-sheets-connector/CVE-2024-5654
 - wordpress-cfdb-form-notifier/CVE-2026-125310
 - wordpress-chartify/CVE-2024-47347
 - wordpress-chatbot-chatgpt/CVE-2026-32579
@@ -13206,6 +13212,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-pods/CVE-2021-24338
 - wordpress-pods/CVE-2021-24339
 - wordpress-poll-maker/CVE-2024-3600
+- wordpress-poll-maker/CVE-2024-56295
 - wordpress-polldaddy/CVE-2023-51488
 - wordpress-popup-builder/CVE-2019-14695
 - wordpress-popup-builder/CVE-2020-9006
