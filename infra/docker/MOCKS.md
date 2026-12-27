@@ -6634,6 +6634,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## gate-pass-management-mock
 - gate-pass-management/CVE-2018-25424
 
+## gatekit-alloptions-mock
+- wordpress-agency-toolkit/CVE-2024-56066
+- wordpress-ai-magic/CVE-2024-56205
+- wordpress-edd-recent-purchases/CVE-2024-35629
+- wordpress-simple-dashboard/CVE-2024-56071
+- wordpress-ssl-wireless-sms/CVE-2024-56220
+
 ## gbforms-alone-bears-mock
 - wordpress-alone-theme/CVE-2025-52718
 - wordpress-alone-theme/CVE-2025-5393
@@ -29419,13 +29426,6 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-maanstore-api/CVE-2024-50487
 - wordpress-meetup/CVE-2024-50483
 - wordpress-swoop-password-free-authentication/CVE-2024-50478
-
-## wp-lot4151-mock
-- wordpress-agency-toolkit/CVE-2024-56066
-- wordpress-ai-magic/CVE-2024-56205
-- wordpress-edd-recent-purchases/CVE-2024-35629
-- wordpress-simple-dashboard/CVE-2024-56071
-- wordpress-ssl-wireless-sms/CVE-2024-56220
 
 ## wp-lot416-mock
 - wordpress-headless-sso/CVE-2026-28149

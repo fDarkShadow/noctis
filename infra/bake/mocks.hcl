@@ -1840,6 +1840,7 @@ group "default" {
     "gate-one-detect-mock",
     "gate-one-mock",
     "gate-pass-management-mock",
+    "gatekit-alloptions-mock",
     "gbforms-alone-bears-mock",
     "gcards-mock",
     "gdl-download-mock",
@@ -6440,7 +6441,6 @@ group "default" {
     "wp-lot4117-shortcodes-mock",
     "wp-lot4128-mock",
     "wp-lot4142-mock",
-    "wp-lot4151-mock",
     "wp-lot416-mock",
     "wp-lot464-mock",
     "wp-lot499-mock",
@@ -23277,6 +23277,15 @@ target "gate-pass-management-mock" {
   context    = "../docker/gate-pass-management-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/gate-pass-management-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "gatekit-alloptions-mock" {
+  name       = "gatekit-alloptions-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/gatekit-alloptions-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/gatekit-alloptions-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -64452,15 +64461,6 @@ target "wp-lot4142-mock" {
   context    = "../docker/wp-lot4142-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-lot4142-mock:${variant}"]
-  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
-}
-
-target "wp-lot4151-mock" {
-  name       = "wp-lot4151-mock-${variant}"
-  matrix     = { variant = ["vuln", "patched"] }
-  context    = "../docker/wp-lot4151-mock"
-  dockerfile = "Dockerfile.${variant}"
-  tags       = ["noctis/wp-lot4151-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
