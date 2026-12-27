@@ -96,7 +96,7 @@
   "wordpress-reconstruction-theme/CVE-2024-52417.yaml": "23400364c5ac3b863346618871f0d2bdb252d658748edfca8dc702aec72f540f",
   "wordpress-gameplan-theme/CVE-2024-52418.yaml": "30ade51ae4eef1169268bbb444900786d14452aaee4400e4a3444f86bc70db35",
   "wordpress-openedx-integrator/CVE-2024-52452.yaml": "c2838c346d925e3323ec5ed71272c5dea70904aad7823fdf1c6b095c9da3ad83",
-  "wordpress-library-bookshelves/CVE-2024-52453.yaml": "59864df34d28a9c5613db0dc8c72d86ae1e03ecf0e1d7f4f9927a524dc993630",
+  "wordpress-library-bookshelves/CVE-2024-52453.yaml": "059915bcd497ad1ecd39f3c24c695f80109b71566a9276bd0a7b4d3ccde772b9",
   "wordpress-codoc/CVE-2024-37961.yaml": "5ce0dc5c122dc3d889be8b8ca4241d30467789f8b1526ddf2659eaabbab46492",
   "wordpress-disconnected-theme/CVE-2024-49268.yaml": "2e685124a47a3cbc4a99dbdd1a3e33bf14d4d8eacfeb1928ddab13b605760daa",
   "wordpress-documentpress/CVE-2024-49656.yaml": "448a57795e68026420589cec944c710618f38e9e13f456c0f5c73c1aaf3baad3",
@@ -18195,5 +18195,9 @@
   "wordpress-woocommerce-catalog-enquiry/CVE-2024-25929.yaml": "2ca46eb6329e68935ef60f6e6f0cb3f52e5020eee2bd343cc0e9079dc630cd44",
   "wordpress-woodmart/CVE-2024-12333.yaml": "81dafc48e208bdc2972238fb42b409fb192f30f10653a9be61836192ac0ed1d2",
   "cisco-asa/CVE-2024-20382.yaml": "d8bd7f72fd8061c90480689f84b0ed6727c5d0f9ed23f9263f8a15b7adbd3bbb",
-  "cisco-ata/CVE-2024-20460.yaml": "8f6333ade4031a3355792c9d67720de1417a6eb843480a4c2cb577f39f7fb050"
+  "cisco-ata/CVE-2024-20460.yaml": "8f6333ade4031a3355792c9d67720de1417a6eb843480a4c2cb577f39f7fb050",
+  "wordpress-isee-products-extractor/CVE-2024-11331.yaml": "9cded79b5a724a85d195c775f3aa703bbc4228fedc9fe3ef6f1c78fd5f7770e2",
+  "wordpress-page-parts/CVE-2024-11360.yaml": "53b486ccb6177c0b6cd78bf719484b19a7f676452da2497cce2ab91f6884e207",
+  "wordpress-pdf-invoicing-for-woocommerce/CVE-2024-11361.yaml": "65fee96332062107b362a3e4ca506e371032ab609ab80a45239aea82a982fa7b",
+  "wordpress-peachpay-for-woocommerce/CVE-2024-11362.yaml": "461af4ec88b0b1b645dac2e1064163c07a2c99ebaaeb6bda17938115662e3ddc"
 }
