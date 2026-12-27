@@ -6287,6 +6287,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## fitnesse-mock
 - fitnesse/CVE-2014-1216
 
+## fitnesse-xss-mock
+- fitnesse/CVE-2024-23604
+
 ## five-lfi-themes-2025-mock
 - wordpress-molla-theme/CVE-2025-69339
 - wordpress-north-theme/CVE-2025-69100
@@ -6350,6 +6353,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - floci/CVE-2026-108598
 - floci/CVE-2026-108598-template-injection
 
+## flowise-36422-mock
+- flowise/CVE-2024-36422
+
 ## flowise-8181-mock
 - flowise/CVE-2024-8181
 
@@ -6360,6 +6366,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - flowise/CVE-2025-58434
 - flowise/CVE-2025-71334
 - flowise/CVE-2025-71336
+
+## flowise-xss-mock
+- flowise/CVE-2024-36423
+- flowise/CVE-2024-37145
+- flowise/CVE-2024-37146
 
 ## flowmon-mock
 - flowmon/CVE-2024-2389
@@ -8175,9 +8186,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - dwt-listing/CVE-2024-12827
 - ekuiper/CVE-2025-54379
 - elca-star-transmitter/CVE-2025-63209
+- esri-portal-arcgis/CVE-2024-38038
 - esri-portal-arcgis/CVE-2024-38040
 - esri-portal-arcgis/CVE-2025-4967
 - flowise/CVE-2024-36421
+- flowise/CVE-2024-36422
 - flowise/CVE-2025-71324
 - flowise/CVE-2025-71327
 - flowise/CVE-2025-71333
@@ -8928,6 +8941,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - openfire/openfire-3-6-5-multiple
 - openziti/CVE-2026-58165
 - ordasoft-joomla-cck/CVE-2026-102428
+- phormer/CVE-2024-34749
 - pictshare/CVE-2026-104051
 - pligg/multiple-vulnerabilities-1-1-4
 - punbb/img-tag-xss-version
@@ -13051,6 +13065,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-my-calendar/CVE-2019-15713
 - wordpress-narnoo-commerce-manager/CVE-2024-51708
 - wordpress-news-magazine-x-theme/CVE-2025-24766
+- wordpress-newsletter-popup/CVE-2024-3641
 - wordpress-newsletter-subscription-form/CVE-2026-41555
 - wordpress-newsletter/CVE-2020-35933
 - wordpress-newsletter/CVE-2022-1756
@@ -21675,6 +21690,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## phoniebox-mock
 - phoniebox/CVE-2025-63951
 
+## phormer-mock
+- phormer/CVE-2024-34749
+
 ## phorum-4561-mock
 - phorum/CVE-2011-4561
 
@@ -25875,6 +25893,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## tinyice-mock
 - tinyice/CVE-2026-45327
+
+## tinymce-mock
+- tinymce/CVE-2024-21908
+- tinymce/CVE-2024-21910
+- tinymce/CVE-2024-21911
 
 ## tinyproxy-mock
 - tinyproxy/CVE-2026-55202
