@@ -4,6 +4,8 @@ Frontend Admin (CVE-2024-10788, 10793, 11052, 11582, 11720).
 
 LOT5010_MODE: vuln, patched or other (an old release of an unrelated plugin answers on every slug).
 LOT5010_PREFIX: sub-directory WordPress is installed in.
+LOT5010_README: file name of the readme (some old releases ship ReadMe.txt).
+LOT5010_OLD_TITLE: set to use the plugin's former readme title.
 """
 import os
 import re
@@ -13,6 +15,9 @@ from mocklib import serve
 
 MODE = os.environ.get("LOT5010_MODE", "patched")
 PREFIX = os.environ.get("LOT5010_PREFIX", "")
+README = os.environ.get("LOT5010_README", "readme.txt")
+# former readme titles
+OLD_TITLES = {"subscribe2": "Subscribe2", "aryo-activity-log": "ARYO Activity Log"}
 # slug: (readme title, last vulnerable release, fixed release)
 PLUGINS = {
     "aryo-activity-log": ("Activity Log - Monitor & Record User Changes", "2.11.1", "2.11.2"),
@@ -36,10 +41,12 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
     def do_GET(self):
-        m = re.fullmatch(re.escape(PREFIX) + r"/wp-content/plugins/([a-z0-9-]+)/readme\.txt", self.path)
+        m = re.fullmatch(re.escape(PREFIX) + r"/wp-content/plugins/([a-z0-9-]+)/" + re.escape(README), self.path)
         if not m or m.group(1) not in PLUGINS:
             return self._send(404, "Not found")
         title, old, new = PLUGINS[m.group(1)]
+        if os.environ.get("LOT5010_OLD_TITLE"):
+            title = OLD_TITLES.get(m.group(1), title)
         if MODE == "other":
             title, v = "Hello Dolly", "1.0"
         else:

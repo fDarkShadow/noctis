@@ -1984,6 +1984,7 @@ group "default" {
     "greenstone-users-gdb-mock",
     "greeny-fitline-harper-theme-mock",
     "greymatter-2816-mock",
+    "grids-mdtf-spreadr-mock",
     "grmlt-wp01-mock",
     "grocerymart-mock",
     "groupoffice-mock",
@@ -2706,6 +2707,7 @@ group "default" {
     "kiwifs-mock",
     "kiwix-1032-mock",
     "kkfileview-mock",
+    "klaviyo-havoc-lot4190-mock",
     "kloxo-mock",
     "knowledge-builder-mock",
     "knowns-mock",
@@ -5202,6 +5204,7 @@ group "default" {
     "thecartpress-register-mock",
     "theia-mock",
     "themegoods-theme-poi-mock",
+    "themehorse-pdfinvoices-mock",
     "themerex-lfi-lot616-mock",
     "themify-product-filter-mock",
     "theserver-mock",
@@ -5829,6 +5832,7 @@ group "default" {
     "wordpress-1409-mock",
     "wordpress-2024-lot4119-mock",
     "wordpress-2024-lot4125-mock",
+    "wordpress-2024-lot4184-mock",
     "wordpress-2025-lot2113-mock",
     "wordpress-2025-lot2136-mock",
     "wordpress-2025-lot2138-mock",
@@ -6016,8 +6020,10 @@ group "default" {
     "wordpress-ezoic-mock",
     "wordpress-fbpromotions-4528-mock",
     "wordpress-fiber-admin-mock",
+    "wordpress-file-manager-advanced-trash-mock",
     "wordpress-file-manager-pro-mock",
     "wordpress-filedownload-mock",
+    "wordpress-fileorganizer-trash-mock",
     "wordpress-flexible-chat-mock",
     "wordpress-fluent-forms-mock",
     "wordpress-formidable-charts-mock",
@@ -24624,6 +24630,15 @@ target "greymatter-2816-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "grids-mdtf-spreadr-mock" {
+  name       = "grids-mdtf-spreadr-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/grids-mdtf-spreadr-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/grids-mdtf-spreadr-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "grmlt-wp01-mock" {
   name       = "grmlt-wp01-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -31078,6 +31093,15 @@ target "kkfileview-mock" {
   context    = "../docker/kkfileview-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/kkfileview-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "klaviyo-havoc-lot4190-mock" {
+  name       = "klaviyo-havoc-lot4190-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/klaviyo-havoc-lot4190-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/klaviyo-havoc-lot4190-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -53382,6 +53406,15 @@ target "themegoods-theme-poi-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "themehorse-pdfinvoices-mock" {
+  name       = "themehorse-pdfinvoices-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/themehorse-pdfinvoices-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/themehorse-pdfinvoices-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "themerex-lfi-lot616-mock" {
   name       = "themerex-lfi-lot616-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -59007,6 +59040,15 @@ target "wordpress-2024-lot4125-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-2024-lot4184-mock" {
+  name       = "wordpress-2024-lot4184-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-2024-lot4184-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-2024-lot4184-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-2025-lot2113-mock" {
   name       = "wordpress-2025-lot2113-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -60690,6 +60732,15 @@ target "wordpress-fiber-admin-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-file-manager-advanced-trash-mock" {
+  name       = "wordpress-file-manager-advanced-trash-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-file-manager-advanced-trash-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-file-manager-advanced-trash-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-file-manager-pro-mock" {
   name       = "wordpress-file-manager-pro-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -60705,6 +60756,15 @@ target "wordpress-filedownload-mock" {
   context    = "../docker/wordpress-filedownload-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-filedownload-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-fileorganizer-trash-mock" {
+  name       = "wordpress-fileorganizer-trash-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-fileorganizer-trash-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-fileorganizer-trash-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
