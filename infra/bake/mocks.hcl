@@ -6420,6 +6420,7 @@ group "default" {
     "wordpress-multi-purpose-mail-form-mock",
     "wordpress-music-store-welcart-mock",
     "wordpress-my-auctions-12850-mock",
+    "wordpress-my-wp-brand-mock",
     "wordpress-narnoo-commerce-manager-mock",
     "wordpress-network-summary-mock",
     "wordpress-newsletter-subscription-xss-mock",
@@ -64725,6 +64726,15 @@ target "wordpress-my-auctions-12850-mock" {
   context    = "../docker/wordpress-my-auctions-12850-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-my-auctions-12850-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-my-wp-brand-mock" {
+  name       = "wordpress-my-wp-brand-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-my-wp-brand-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-my-wp-brand-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
