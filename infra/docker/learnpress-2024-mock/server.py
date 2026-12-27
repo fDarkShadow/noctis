@@ -5,6 +5,7 @@
 #   patched     4.2.7.4, registration disabled
 #   regopen     4.2.6.8, registration enabled
 #   readmeonly  4.2.6.8, REST API and login page unreachable
+#   oldstatus   4.2.6.3 material reply ("status":200)
 #   other       not WordPress
 #   catchall    every request gets the same "success" reply, no readme
 import os
@@ -25,7 +26,7 @@ class Handler(BaseHTTPRequestHandler):
         self.send_response(code)
         self.send_header("Content-Type", ct)
         self.send_header("Content-Length", str(len(body)))
-        for k, v in headers:
+        for k, v in (("X-Robots-Tag", "noindex"), *headers):
             self.send_header(k, v)
         self.end_headers()
         self.wfile.write(body)
@@ -60,7 +61,8 @@ class Handler(BaseHTTPRequestHandler):
         if url.path.startswith("/wp-json/lp/v1/material/item-materials/"):
             if MODE == "patched":
                 return self._send(401, '{"code":"rest_forbidden","message":"Sorry, you are not allowed to do that.","data":{"status":401}}')
-            return self._send(200, '{"status":"success","message":"Empty material!","data":{}}')
+            status = "200" if MODE == "oldstatus" else '"success"'
+            return self._send(200, '{"status":' + status + ',"message":"Empty material!","data":{}}')
         self._missing()
 
     def do_POST(self):
