@@ -5,7 +5,8 @@ WP5388_APP      pp | fifu | patreon
 WP5388_MODE     vuln | patched (set by the image)
 WP5388_VERSION  release announced by readme.txt (default: the last affected / first fixed one)
 WP5388_VARIANT  "" | closed (vulnerable build where the active proof is not reachable: license key
-                set, or image locking off) | catchall (every POST answers "[]")
+                set, or image locking off) | catchall (every POST answers "[]") |
+                placeholder (Patreon: the picked image is locked, the handler sends its placeholder)
 """
 import json
 import os
@@ -62,6 +63,8 @@ class Handler(BaseHTTPRequestHandler):
                 locked = VARIANT != "closed"
                 skipped = VULN and self.headers.get("Referer", "").lower().startswith("wp-admin")
                 if locked and not skipped:
+                    if VARIANT == "placeholder":
+                        return self._send(200, PNG, "image/png", [("Last-Modified", "Mon, 01 Jan 2024 00:00:00 GMT"), ("Cache-Control", "no-store, no-cache, must-revalidate"), ("Cache-Control", "post-check=0, pre-check=0")])
                     return self._send(200, PNG, "image/png", [("X-Powered-By", "PHP/8.1")])
                 return self._send(200, PNG, "image/png", [("ETag", '"2a-61b"'), ("Accept-Ranges", "bytes")])
         if url.path == "/":
