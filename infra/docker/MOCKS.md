@@ -20308,6 +20308,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## omnigen2-rl-mock
 - omnigen2-rl/CVE-2026-25873
 
+## omnipress-animator-mock
+- wordpress-animator/CVE-2024-49308
+- wordpress-curcy/CVE-2024-49283
+- wordpress-digitally/CVE-2024-49309
+- wordpress-hero-menu/CVE-2024-49300
+- wordpress-omnipress/CVE-2024-49278
+
 ## omnipro-httpd-mock
 - omnipro-httpd/CVE-2001-0778
 

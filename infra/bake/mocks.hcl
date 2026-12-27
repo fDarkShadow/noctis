@@ -3704,6 +3704,7 @@ group "default" {
     "omni-secure-browse-mock",
     "omniapp-mock",
     "omnigen2-rl-mock",
+    "omnipress-animator-mock",
     "omnipro-httpd-mock",
     "omnistar-dms-xss-mock",
     "omnistar-mailer-sqli-mock",
@@ -40106,6 +40107,15 @@ target "omnigen2-rl-mock" {
   context    = "../docker/omnigen2-rl-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/omnigen2-rl-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "omnipress-animator-mock" {
+  name       = "omnipress-animator-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/omnipress-animator-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/omnipress-animator-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
