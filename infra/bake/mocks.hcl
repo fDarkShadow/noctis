@@ -3855,6 +3855,7 @@ group "default" {
     "opac-kpwinsql-detect-mock",
     "opac-kpwinsql-zaznam-mock",
     "opcua-detect-mock",
+    "opcua-https-mock",
     "opcua-netstandard-mock",
     "open-audit-list-xss-mock",
     "open-event-server-mock",
@@ -3908,6 +3909,7 @@ group "default" {
     "openforum-mock",
     "opengist-mock",
     "openhab-wcpt-bitly-hello-mock",
+    "openhab-wlcms-typesquare-easycart-mock",
     "openimis-mock",
     "openinferno-oiblogs-mock",
     "openmage-custom-options-mock",
@@ -41764,6 +41766,15 @@ target "opcua-detect-mock" {
   tags       = ["noctis/opcua-detect-mock:${variant}"]
 }
 
+target "opcua-https-mock" {
+  name       = "opcua-https-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/opcua-https-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/opcua-https-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "opcua-netstandard-mock" {
   name       = "opcua-netstandard-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -42236,6 +42247,15 @@ target "openhab-wcpt-bitly-hello-mock" {
   context    = "../docker/openhab-wcpt-bitly-hello-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/openhab-wcpt-bitly-hello-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "openhab-wlcms-typesquare-easycart-mock" {
+  name       = "openhab-wlcms-typesquare-easycart-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/openhab-wlcms-typesquare-easycart-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/openhab-wlcms-typesquare-easycart-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
