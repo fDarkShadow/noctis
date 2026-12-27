@@ -14588,7 +14588,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - iball/iball-baton-password-cgi-auth-bypass
 
 ## ibarn-mock
+- ibarn/CVE-2024-37625
 - ibarn/CVE-2024-38469
+- ibarn/CVE-2024-38470
 
 ## ibill-pm-mock
 - ibill/CVE-2001-0839
@@ -23593,6 +23595,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## restaurant-ms-mock
 - restaurant-management-system/CVE-2026-103229
+
+## restaurant-reservation-system-mock
+- restaurant-reservation-system/CVE-2024-37800
 
 ## restaurant-seafile-2026-mock
 - seafile/CVE-2026-56768

@@ -4600,6 +4600,7 @@ group "default" {
     "rest-api-to-miniprogram-8484-mock",
     "rest-api-to-miniprogram-mock",
     "restaurant-ms-mock",
+    "restaurant-reservation-system-mock",
     "restaurant-seafile-2026-mock",
     "restrict-content-mock",
     "restropress-wp-mock",
@@ -48250,6 +48251,15 @@ target "restaurant-ms-mock" {
   context    = "../docker/restaurant-ms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/restaurant-ms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "restaurant-reservation-system-mock" {
+  name       = "restaurant-reservation-system-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/restaurant-reservation-system-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/restaurant-reservation-system-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
