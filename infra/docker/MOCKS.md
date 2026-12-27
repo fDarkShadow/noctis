@@ -9367,10 +9367,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-kubio/CVE-2024-13516
 - wordpress-kundgenerator/CVE-2024-54319
 - wordpress-laboom-theme/CVE-2025-31632
+- wordpress-landing-page-cat/CVE-2024-9226
 - wordpress-leaky-paywall/CVE-2024-33594
 - wordpress-learnpress-import-export/CVE-2025-60200
 - wordpress-leira-cron-jobs/CVE-2024-8731
 - wordpress-leira-roles/CVE-2024-8732
+- wordpress-lh-copy-media-file/CVE-2024-9220
 - wordpress-lighthouse-theme/CVE-2025-58902
 - wordpress-like-on-vkontakte/CVE-2024-54424
 - wordpress-line-agency-theme/CVE-2025-69175
@@ -9437,6 +9439,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-opt-in-hound/CVE-2024-9267
 - wordpress-orpheus-theme/CVE-2026-62008
 - wordpress-oxyextras/CVE-2024-29129
+- wordpress-paid-member-subscriptions/CVE-2024-9222
 - wordpress-paid-member-subscriptions/CVE-2025-49870
 - wordpress-paid-member-subscriptions/CVE-2025-54017
 - wordpress-participants-database/CVE-2024-43141
@@ -9549,6 +9552,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-super-store-finder/CVE-2025-52720
 - wordpress-swp-portfolio/CVE-2025-69375
 - wordpress-tabulate/CVE-2024-13223
+- wordpress-tainacan/CVE-2024-9221
 - wordpress-taskbot/CVE-2026-39753
 - wordpress-tax-rate-upload/CVE-2024-31105
 - wordpress-tax-rate-upload/CVE-2024-32546
@@ -9644,6 +9648,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-s3-smart-upload/CVE-2024-33597
 - wordpress-wp-scraper-extendons/CVE-2025-69129
 - wordpress-wp-scraper-extendons/CVE-2025-69131
+- wordpress-wp-seopress/CVE-2024-9225
 - wordpress-wp-smart-contracts/CVE-2025-31565
 - wordpress-wp-stats-manager/CVE-2026-96267
 - wordpress-wp-time-capsule/CVE-2024-38770
@@ -30262,6 +30267,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-tagninja-mock
 - wordpress-tagninja/wordpress-tagninja-profile-xss
+
+## wordpress-tainacan-xss-mock
+- wordpress-tainacan/CVE-2024-9221
 
 ## wordpress-team-118group-mock
 - wordpress-team-118group-agent/CVE-2025-23512
