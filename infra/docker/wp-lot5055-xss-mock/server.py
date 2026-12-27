@@ -2,8 +2,7 @@
 """WordPress public version pages for CVE-2024-32950, 32952, 33548, 33554 and 33562.
 
 PRODUCT: mcm, maxaddons, woozone, core (XStore Core), theme (XStore) or other (unrelated site).
-VERSION: release announced. SOURCE: readme (default), asset (front page ?ver= only),
-libs (front page loads bundled libraries only) or theme (XStore style.css only).
+VERSION: release announced. SOURCE: readme (default) or theme (XStore style.css only).
 """
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -43,15 +42,6 @@ class Handler(BaseHTTPRequestHandler):
         style = path == "/wp-content/themes/xstore/style.css"
         if style and (PRODUCT == "theme" or (PRODUCT == "core" and SOURCE == "theme")):
             return self._send(200, f"/*\nTheme Name: XStore\nVersion: {VERSION}\n*/\n", "text/css")
-        if path == "/":
-            head = '<meta name="generator" content="WordPress 6.5" />'
-            if plugin and SOURCE in ("asset", "libs"):
-                base = f"/wp-content/plugins/{plugin[0]}/assets"
-                head += f'<script src="{base}/js/swiper.min.js?ver=1.0.0"></script>'
-                head += f'<link rel="stylesheet" href="{base}/vendor/select2/style.css?ver=1.2.0" />'
-                if SOURCE == "asset":
-                    head += f'<link rel="stylesheet" href="{base}/css/frontend-style.css?ver={VERSION}" />'
-            return self._send(200, f"<html><head>{head}</head><body><h1>Shop</h1></body></html>")
         return self._send(404, "Not found", "text/plain")
 
 
