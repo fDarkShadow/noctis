@@ -2979,6 +2979,7 @@ group "default" {
     "lot5100-wp-mock",
     "lot5125-wp-mock",
     "lot514-mock",
+    "lot5143-xss-mock",
     "lot516-mock",
     "lot558-2026-mock",
     "lot565-2026-mock",
@@ -33652,6 +33653,15 @@ target "lot514-mock" {
   context    = "../docker/lot514-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/lot514-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "lot5143-xss-mock" {
+  name       = "lot5143-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lot5143-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lot5143-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
