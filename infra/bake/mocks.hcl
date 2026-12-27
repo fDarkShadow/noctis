@@ -1010,7 +1010,6 @@ group "default" {
     "cruxcms-2717-mock",
     "cruxcms-template-lfi-mock",
     "cruxpa-mock",
-    "cryptocurrency-widgets-43304-mock",
     "cryptographp-lfi-mock",
     "cryptolog-mock",
     "cs-whois-lookup-mock",
@@ -6580,6 +6579,7 @@ group "default" {
     "wp-lot5043-mock",
     "wp-lot5052-mock",
     "wp-lot5059-mock",
+    "wp-lot5074-mock",
     "wp-lot532-mock",
     "wp-lot536-2026-mock",
     "wp-lot557-2026-mock",
@@ -15997,15 +15997,6 @@ target "cruxpa-mock" {
   context    = "../docker/cruxpa-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cruxpa-mock:${variant}"]
-  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
-}
-
-target "cryptocurrency-widgets-43304-mock" {
-  name       = "cryptocurrency-widgets-43304-mock-${variant}"
-  matrix     = { variant = ["vuln", "patched"] }
-  context    = "../docker/cryptocurrency-widgets-43304-mock"
-  dockerfile = "Dockerfile.${variant}"
-  tags       = ["noctis/cryptocurrency-widgets-43304-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -65855,6 +65846,15 @@ target "wp-lot5059-mock" {
   context    = "../docker/wp-lot5059-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-lot5059-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-lot5074-mock" {
+  name       = "wp-lot5074-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-lot5074-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-lot5074-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
