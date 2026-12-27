@@ -7,6 +7,7 @@ LOT_VERSION  version announced by the readme / style.css (default: the last affe
 LOT_PREFIX   directory WordPress lives under (default "")
 LOT_ACTIVE   "0": files are served but the plugin does not run (version fallback)
 LOT_PLAIN   "1": no pretty permalinks, /wp-json/ answers the home page
+LOT_SIBLING "1": another plugin of the Scratch & Win vendor answers the same handler
 LOT_CATCHALL "1": every request gets the same page holding the markers (must stay clean)
 """
 import os
@@ -22,6 +23,7 @@ PREFIX = os.environ.get("LOT_PREFIX", "")
 ACTIVE = os.environ.get("LOT_ACTIVE", "1") == "1"
 CATCHALL = os.environ.get("LOT_CATCHALL", "") == "1"
 PLAIN = os.environ.get("LOT_PLAIN", "") == "1"
+SIBLING = os.environ.get("LOT_SIBLING", "") == "1"
 # product: (readme/style path, title, affected version, fixed version)
 FILES = {
     "uber": ("/wp-content/plugins/uber-grid/readme.txt", "WordPress Portfolio Builder - Portfolio Gallery", "1.1.7", "1.2.0"),
@@ -78,7 +80,7 @@ class Handler(BaseHTTPRequestHandler):
                 # A fixed build would refuse the anonymous call.
                 return self._send(200, "") if VULN else self._send(400, "0")
             return self._send(400, "0")
-        if PRODUCT == "scratch" and running and self.command == "POST" and "verify_user" in form \
+        if (SIBLING or (PRODUCT == "scratch" and running)) and self.command == "POST" and "verify_user" in form \
                 and re.search("(?<=.)Appsmav", self.headers.get("User-Agent", "")):
             return self._send(200, NO_USER, "application/json; charset=UTF-8")
         if PLAIN and path.startswith("/wp-json/"):
