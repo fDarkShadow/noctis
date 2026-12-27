@@ -1,4 +1,7 @@
 {
+  "celk-saude/CVE-2024-48761.yaml": "cced1a23844d527b38c18350669bcc34d120a43745711635da42c5a0b2502775",
+  "kerio-control/CVE-2024-52875.yaml": "b0294c6ef0923f07769adf06b328aea8da9a3a5e73abecf502a81c6282a94b99",
+  "phoniebox/CVE-2024-3798.yaml": "0f2e616e3da38881d87b3cb5bcdee78a203eeba3e105e6ad2aeff007d4f907f5",
   "wordpress-masteriyo/CVE-2024-43158.yaml": "d3bd9f949542e0ab93c7ef303b113274f941459aac0c238e2fe6941921928c48",
   "wordpress-checkout-plugins-stripe/CVE-2024-43315.yaml": "0dfdf8b00c98be44901b6052cd23b090d498f16c17c8923935aebb2dbc25aeb2",
   "wordpress-wptravelly/CVE-2024-43212.yaml": "316a82c663ed81c4e3bae9b7dd4960a104b7cb3f4ef4fce3e0d9a12c0d99a77a",
