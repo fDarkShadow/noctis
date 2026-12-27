@@ -39,7 +39,7 @@
   "wordpress-role-includer/CVE-2024-54290.yaml": "f3b462f2c64893ed0b89ed5367b496e7ffe500183f3a5c9d1aa061f253cbeb98",
   "wordpress-schedule/CVE-2024-13891.yaml": "80c03fa4b4b09a7a4c80671564f40c41dca892593467636aad301a87ea15776e",
   "wordpress-service-updates-for-customers/CVE-2024-56034.yaml": "0408a6ab75c195804d38aaeaa7cf2cf7626f7d16dad9f76a7f2f2afb52495761",
-  "ivanti-ics/CVE-2024-11004.yaml": "44db6ef75c24f417f1db6a8b5c7a0cb3e55431f6150e08620984ea89abea5f94",
+  "ivanti-ics/CVE-2024-11004.yaml": "dec6c5b3b3956031520e9df44ab442b34b16723a931e8738aa037e169178a561",
   "wordpress-studiocart/CVE-2024-14015.yaml": "30bbddfa2d1567e84ebf4047bed3030c8bfdf24315d31466d9dd977d76d59e5e",
   "wordpress-system-dashboard/CVE-2024-11107.yaml": "e8955b91b7959ac118494c685fbece2f56c2b61e159139d4d544f1fe6acad0f2",
   "wordpress-taggator/CVE-2024-54390.yaml": "ba463e7c4929324489ba213af2e8faec0446c1de8dd36d77e3fa74d5ac790efa",
