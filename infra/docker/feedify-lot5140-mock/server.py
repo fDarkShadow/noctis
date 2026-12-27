@@ -53,13 +53,14 @@ def page(path, query):
     slashed = raw.replace('"', '\\"')
     if PRODUCT == "s3bubble":
         direct = path == f"{PLUGINS}{S3}/includes/amp-iframe.php"
-        if not (direct or path == "/s3frame"):
+        # The plugin serves /s3frame only when that is the whole request path: never in a subdirectory.
+        if not (direct or (path == "/s3frame" and not PREFIX)):
             return None
         value = safe if safe is not None else (raw if direct else slashed)
         return (200 if direct else 404), ("<!DOCTYPE html><link id='s3bubble-hosted-cdn-css' />"
                                           f'<div class="s3bubble" data-code="{value}"></div>')
     if PRODUCT == "stylish-google-sheet-reader":
-        if path != f"{PLUGINS}{FOLDER}/Pages/intro.php" or PATCHED_IMAGE:
+        if path != f"{PLUGINS}{FOLDER}/Pages/intro.php":
             return None
         if safe is not None:
             # The re-released 4.0 file escapes with a WordPress function: a direct request stops on a fatal error.
