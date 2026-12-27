@@ -6592,6 +6592,7 @@ group "default" {
     "wp-comment-rating-xss-mock",
     "wp-complete-gallery-upload-mock",
     "wp-contactme-4518-mock",
+    "wp-content-restriction-mock",
     "wp-contus-video-gallery-mock",
     "wp-conversionninja-4017-mock",
     "wp-conversios-mock",
@@ -66173,6 +66174,15 @@ target "wp-contactme-4518-mock" {
   context    = "../docker/wp-contactme-4518-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-contactme-4518-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-content-restriction-mock" {
+  name       = "wp-content-restriction-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-content-restriction-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-content-restriction-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

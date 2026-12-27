@@ -18697,5 +18697,10 @@
   "wordpress-sign-up-sheets/CVE-2024-6020.yaml": "1461df13e0dafc18e28a8fbf8e55a14dbca32b1e85936591a2c97a081c099a68",
   "wordpress-wp-estore/CVE-2024-6072.yaml": "1182a6574f983f40f4e05f091a6f29a50f2f24719f38f4b9484263fa53f4e044",
   "wordpress-wp-estore/CVE-2024-6073.yaml": "17654b15116b5fb3c3adfd1c1537bd595eddb2065a1781d43b44845ab771a4c4",
-  "wordpress-wp-estore/CVE-2024-6074.yaml": "eb23f8f0b6e65be59420dbe9d5082147a22ddd2796bb45942a584c45faa3e4ad"
+  "wordpress-wp-estore/CVE-2024-6074.yaml": "eb23f8f0b6e65be59420dbe9d5082147a22ddd2796bb45942a584c45faa3e4ad",
+  "wordpress-content-control/CVE-2024-0615.yaml": "856770fa91b53816a21c406ce93f820b515b5b9094b5697b85d094e127372ecb",
+  "wordpress-passster/CVE-2024-0616.yaml": "eb493bf951b4c1ea1d240d7c11ffa3dac8cdff41b171e8833d2ec4658a2df5a4",
+  "wordpress-payflex-payment-gateway/CVE-2024-0619.yaml": "22716ef723d0a94a4d645b63a478cd5a2bc80f5fd0d48fbf21c8e70450749470",
+  "wordpress-ppwp/CVE-2024-0620.yaml": "d85487c16353f39b0d0608b25bf6b1f7ac321f28a06e05757ec57635c7d98396",
+  "wordpress-woo-product-category-discount/CVE-2024-0617.yaml": "4bd0c6f5150b48215fe06e3863f8f43b6a30685a05598f6180d16016f193cde1"
 }
