@@ -4632,6 +4632,7 @@ group "default" {
     "school-erp-mock",
     "school-management-system-mock",
     "scm-files-mock",
+    "scottcart-mock",
     "screen-sft-dab-mock",
     "screen-sftdab-userlist-mock",
     "screenconnect-mock",
@@ -48267,6 +48268,15 @@ target "scm-files-mock" {
   context    = "../docker/scm-files-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/scm-files-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "scottcart-mock" {
+  name       = "scottcart-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/scottcart-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/scottcart-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
