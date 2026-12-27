@@ -28653,6 +28653,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-disconnected-theme/CVE-2024-49268
 - wordpress-my-flatonica-theme/CVE-2024-49269
 
+## wordpress-lot5111-mock
+- wordpress-atarapay/CVE-2024-52460
+- wordpress-chameleoni-jobs/CVE-2024-52459
+- wordpress-infinite-slider/CVE-2024-52461
+- wordpress-post-by-email/CVE-2024-52463
+- wordpress-wpec-style-email/CVE-2024-52462
+
 ## wordpress-lot57-mock
 - wordpress-contact-form-extender-for-divi-builder/CVE-2026-40769
 - wordpress-motive-commerce-search/CVE-2026-42664
