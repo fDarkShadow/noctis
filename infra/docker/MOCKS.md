@@ -16443,6 +16443,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - movabletype/CVE-2026-96408
 - sonicwall-sma1000/CVE-2026-102255
 
+## lot5001-2024-mock
+- froxlor/CVE-2024-34070
+- openhab/CVE-2024-42467
+- wordpress-registrations-for-the-events-calendar/CVE-2024-7982
+
 ## lot5003-mock
 - adobe-connect/CVE-2024-54034
 - vtiger-crm/CVE-2024-44779
