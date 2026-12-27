@@ -1,4 +1,9 @@
 {
+  "wordpress-mollie-payments/CVE-2024-6448.yaml": "64f7a9262df4c985642176366f6185e72ee27423d98602f45ae01d3a0f46cc20",
+  "github-enterprise/CVE-2024-6336.yaml": "3c3c80da11e8d8384411794c25351d14802c09febd7c350cb9a9b1725bb5486d",
+  "wordpress-duplicator/CVE-2024-6210.yaml": "32e6fdc57f0381bdf0f9b60a28717b7ecc75dfcd1f2adcbf364248c5c731263c",
+  "wordpress-give/CVE-2024-5939.yaml": "77a752145e62d29ab34085518080bf8665be46fc603dd88a98e4e42b5c98d87c",
+  "wordpress-wp-easy-pay/CVE-2024-5861.yaml": "3d88a1d401e41c6a9c2f7d1217ec30aa4c33f7f2eccfe5644db1ab0d8af9a30b",
   "wordpress-moreconvert-wishlist/CVE-2024-34813.yaml": "0422b57e8c0d4f6b10cfa2371a2399d1bac5ec5cbb72c0fcb7804d70e0f6077e",
   "wordpress-moreconvert-wishlist/CVE-2024-34819.yaml": "283596650cc6e4b30081e795afc1f66b3d37daca27c9023d0526e71638482914",
   "wordpress-contact-list/CVE-2024-34821.yaml": "23f0aaa25f19d5065f0d11746f2a424741310534407b3ab2b5f0fe90d6425cff",

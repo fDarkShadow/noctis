@@ -6737,6 +6737,7 @@ group "default" {
     "wp-gametabs-4531-mock",
     "wp-gde-mock",
     "wp-geo-mashup-4062-mock",
+    "wp-give-5939-mock",
     "wp-google-maps-10692-mock",
     "wp-hash-form-9417-mock",
     "wp-hash-form-mock",
@@ -6896,6 +6897,7 @@ group "default" {
     "wp-members-9231-mock",
     "wp-mobile-detector-mock",
     "wp-mobile-pack-5337-mock",
+    "wp-mollie-6448-mock",
     "wp-mortgage-tickets-locator-mock",
     "wp-moxa-lot560-mock",
     "wp-multi-store-locator-28898-mock",
@@ -67588,6 +67590,15 @@ target "wp-geo-mashup-4062-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wp-give-5939-mock" {
+  name       = "wp-give-5939-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-give-5939-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-give-5939-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wp-google-maps-10692-mock" {
   name       = "wp-google-maps-10692-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -69016,6 +69027,15 @@ target "wp-mobile-pack-5337-mock" {
   context    = "../docker/wp-mobile-pack-5337-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-mobile-pack-5337-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-mollie-6448-mock" {
+  name       = "wp-mollie-6448-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-mollie-6448-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-mollie-6448-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
