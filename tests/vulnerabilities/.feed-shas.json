@@ -13871,7 +13871,7 @@
   "wordpress-grid-plus/CVE-2024-10910.yaml": "ca39f03137dae976874389419141e25a176a5e96cc8bacd524ef00edcbc0e0b7",
   "wordpress-grillandchow-theme/CVE-2025-49297.yaml": "344bfe0b93aeb1a5b7c304cd7f5240f4660c1c31d6f2c93239236510c55dec4e",
   "wordpress-grip-theme/CVE-2025-26735.yaml": "6191ade06dae4b85778710227b8e6ba00b1e981be969a565d4049ddcd82ec3cb",
-  "wordpress-groundhogg/CVE-2026-104385.yaml": "7d917efe233191fb3397d101336f6361bad42eddb68070c737e9be41e9ec8b46",
+  "wordpress-groundhogg/CVE-2026-104385.yaml": "04d90131e352dc49eb22f5dda8343b717a18f41abaa802d3c33ba47c1f829a04",
   "wordpress-gs-jwt-auth/CVE-2026-113615.yaml": "c4f06754291483a6d2ac713e871ad628334446f593f66b07610afc63107b240c",
   "wordpress-gs-logo-slider/CVE-2025-2262.yaml": "453a50628961f81f44156c40243c522fb8b23ac5af99db8f92e495a68c5942e4",
   "wordpress-gunslinger-theme/CVE-2025-69166.yaml": "e5186da0e9dab1f032157fb5f9443ac44353b5e2d9bad874a00bbf40f354c674",
@@ -17528,4 +17528,9 @@
   "wordpress-booster/CVE-2024-13708.yaml": "41e3052eaf8680155e19a5c9c411d94cd65645e877bfd01377036cabfffa8149",
   "wordpress-ninja-forms-uploads/CVE-2024-1596.yaml": "b0b50864aa4aa31094ed6dab245ae5fbf25caf81b3a97908af6484347ae21b0f",
   "wordpress-customily/CVE-2024-1774.yaml": "ed1c11dfff603b95d0bf43c5a68c3df062c6ad9e09a80d411fee77c7c8158c07"
+  "wordpress-groundhogg/CVE-2024-37264.yaml": "8bb8a6a416213c1e2433715885505241aa99c4c3870086e9e2ce56761ea71407",
+  "wordpress-mailster/CVE-2024-37433.yaml": "d77a36a0ef4c3935b1eb44d5d3cb5546b3fa006f7146023ff5f23ccaf094ba31",
+  "wordpress-social-networks-auto-poster-facebook-twitter-g/CVE-2024-37275.yaml": "e5b88f08c26d65de93adc0674a639ffe9ccbef2608349d43d51489ae377d9033",
+  "wordpress-striking-theme/CVE-2024-37267.yaml": "9cdacfafc2152282a279231f901ff5b21236c3b767bf0d609f8ff41776ed79d6",
+  "wordpress-wp-photo-album-plus/CVE-2024-37416.yaml": "85d0499e85f172ca8615eaa6cc5061892fe997cf72be9de8478b9ca1e3cc1932",
 }
