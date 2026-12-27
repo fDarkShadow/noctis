@@ -16641,6 +16641,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-toast-stick-anything/CVE-2024-30551
 - wordpress-weekly-class-schedule/CVE-2024-31084
 
+## lot5046-wp-xss-mock
+- wordpress-comic-easel/CVE-2024-31092
+- wordpress-custom-field-bulk-editor/CVE-2024-31091
+- wordpress-down-as-pdf/CVE-2024-31090
+- wordpress-pagemash/CVE-2024-31087
+- wordpress-post-plugin-library/CVE-2024-31085
+
 ## lot514-mock
 - archon/CVE-2026-111322
 - openhealth/CVE-2026-111312
