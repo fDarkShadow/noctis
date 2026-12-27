@@ -9434,6 +9434,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-nuts-theme/CVE-2026-62006
 - wordpress-olivia-theme/CVE-2024-56014
 - wordpress-one-login/CVE-2025-23974
+- wordpress-opt-in-hound/CVE-2024-9267
 - wordpress-orpheus-theme/CVE-2026-62008
 - wordpress-oxyextras/CVE-2024-29129
 - wordpress-paid-member-subscriptions/CVE-2025-49870
@@ -9441,6 +9442,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-participants-database/CVE-2024-43141
 - wordpress-patron-button-and-widgets-by-codebard/CVE-2024-33928
 - wordpress-pdf-for-woocommerce/CVE-2026-109220
+- wordpress-pdf-image-generator/CVE-2024-9241
 - wordpress-pedalo-connector/CVE-2024-9822
 - wordpress-pedalo-connector/CVE-2024-9822-active
 - wordpress-peepso/CVE-2024-11447
@@ -9670,6 +9672,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wp-extended/CVE-2024-47386
 - wp-extended/CVE-2024-8117
 - wp-extended/CVE-2024-8119
+- wp-extended/CVE-2024-9347
 - wpadverts/CVE-2024-10890
 - wso2/CVE-2024-5848
 - wso2/CVE-2025-10611
@@ -28849,6 +28852,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-beeteam368-extensions-mock
 - wordpress-beeteam368-extensions/CVE-2025-25174
+
+## wordpress-berqwp-embed-reflect-mock
+- wordpress-searchpro/CVE-2024-9344
+- wordpress-video-embed-privacy/CVE-2024-9346
 
 ## wordpress-betterlinks-mock
 - wordpress-betterlinks/CVE-2023-45104
