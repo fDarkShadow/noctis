@@ -2380,6 +2380,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-co-marquage-service-public/CVE-2024-29758
 - wordpress-mdtf/CVE-2024-29763
 
+## buddypress-docs-mock
+- wordpress-buddypress-docs/CVE-2024-9207
+
 ## buddypress-signup-mock
 - wordpress-buddypress/CVE-2025-62022
 
@@ -9224,6 +9227,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-email-subscribers/CVE-2024-5756
 - wordpress-emallshop-theme/CVE-2026-39443
 - wordpress-emberlyn-theme/CVE-2025-53431
+- wordpress-enable-accessibility/CVE-2024-9208
 - wordpress-energia-theme/CVE-2025-50002
 - wordpress-envolve-plugin/CVE-2024-11617
 - wordpress-enzio-theme/CVE-2025-31912
@@ -9266,6 +9270,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-formula-theme/CVE-2024-5638
 - wordpress-foxiz-theme/CVE-2024-37260
 - wordpress-front-end-only-users/CVE-2025-2005
+- wordpress-full-customer/CVE-2024-9211
 - wordpress-full-customer/CVE-2025-26757
 - wordpress-funnel-builder/CVE-2025-54750
 - wordpress-gable-theme/CVE-2025-69395
@@ -9332,6 +9337,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-login-with-phone-number/CVE-2024-32832
 - wordpress-loginpress-pro/CVE-2025-7444
 - wordpress-macro-admin-email-data-optin-calculator/CVE-2025-26730
+- wordpress-mailchimp-top-bar/CVE-2024-9210
 - wordpress-marcell/CVE-2026-62001
 - wordpress-massive-dynamic-theme/CVE-2025-26916
 - wordpress-master-addons/CVE-2024-35660
@@ -9448,6 +9454,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-scw-seat-reservation/CVE-2024-13344
 - wordpress-scw-seat-reservation/CVE-2025-58951
 - wordpress-seafood-company-theme/CVE-2025-69122
+- wordpress-search-analytics/CVE-2024-9209
 - wordpress-seil-theme/CVE-2025-53242
 - wordpress-sell-downloads/CVE-2025-68850
 - wordpress-selling-commander/CVE-2025-60243
