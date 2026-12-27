@@ -15033,6 +15033,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## italtel-embrace-mock
 - italtel-embrace/CVE-2024-31841
+- italtel-embrace/CVE-2024-31844
 
 ## italystrap-chuhpl-readme-mock
 - wordpress-advanced-control-manager/CVE-2024-54233
@@ -29357,6 +29358,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-popup-by-supsystic-73381-mock
 - wordpress-popup-by-supsystic/CVE-2026-73381
+
+## wordpress-popup4phone-mock
+- wordpress-popup4phone/CVE-2024-3231
 
 ## wordpress-premium-2026-mock
 - wordpress-betterdocs-pro/CVE-2026-4348
