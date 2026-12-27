@@ -12596,6 +12596,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-advanced-database-cleaner/CVE-2022-2173
 - wordpress-advanced-database-cleaner/CVE-2022-46813
 - wordpress-advanced-database-cleaner/CVE-2023-49764
+- wordpress-advanced-post-block/CVE-2024-0908
 - wordpress-advanced-schedule-posts/CVE-2024-0249
 - wordpress-advanced-woo-search/CVE-2020-12070
 - wordpress-affiliateimportereb/CVE-2024-12732
@@ -12633,6 +12634,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-ambient-theme/CVE-2026-66566
 - wordpress-analytics-cat/CVE-2024-12072
 - wordpress-anarkali/CVE-2025-47474
+- wordpress-anonymous-restricted-content/CVE-2024-0909
 - wordpress-anotte-theme/CVE-2025-49436
 - wordpress-anual-archive/CVE-2023-0178
 - wordpress-apppresser/CVE-2026-121852
@@ -13029,6 +13031,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-funnel-builder/CVE-2025-26979
 - wordpress-funnel-builder/CVE-2026-42381
 - wordpress-fwdevp/CVE-2025-28955
+- wordpress-fx-private-site/CVE-2024-0906
 - wordpress-gallery-photo-gallery/CVE-2024-29919
 - wordpress-gameplan-theme/CVE-2024-52418
 - wordpress-gamezone-theme/CVE-2026-62015
@@ -13569,6 +13572,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-responsive-lightbox/CVE-2023-49174
 - wordpress-responsive-menu/CVE-2017-18513
 - wordpress-responsive-menu/CVE-2022-25602
+- wordpress-restrict-for-elementor/CVE-2024-0910
 - wordpress-resurs-theme/CVE-2025-69172
 - wordpress-review-slider-pro/CVE-2026-8441
 - wordpress-revivenews-theme/CVE-2024-43974
@@ -13591,6 +13595,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-royal-elementor-addons/CVE-2024-32786
 - wordpress-royal-elementor-addons/CVE-2024-56226
 - wordpress-rt18-extensions/CVE-2025-32288
+- wordpress-s2member/CVE-2024-0899
 - wordpress-s2member/CVE-2024-11376
 - wordpress-s2member/CVE-2024-12562
 - wordpress-s2member/CVE-2024-31237
@@ -31986,6 +31991,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-responsive-images-mock
 - wordpress-wp-responsive-images/CVE-2026-1557
+
+## wp-rest-restricted-mock
+- wordpress-anonymous-restricted-content/CVE-2024-0909
+- wordpress-fx-private-site/CVE-2024-0906
+- wordpress-s2member/CVE-2024-0899
 
 ## wp-review-slider-pro-mock
 - wordpress-review-slider-pro/CVE-2026-8441

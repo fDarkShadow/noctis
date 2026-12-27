@@ -6835,6 +6835,7 @@ group "default" {
     "wp-related-posts-exit-popup-mock",
     "wp-rename-login-mock",
     "wp-responsive-images-mock",
+    "wp-rest-restricted-mock",
     "wp-review-slider-pro-mock",
     "wp-riaxe-directorypress-2026-mock",
     "wp-rokbox-xss-mock",
@@ -68365,6 +68366,15 @@ target "wp-responsive-images-mock" {
   context    = "../docker/wp-responsive-images-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-responsive-images-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-rest-restricted-mock" {
+  name       = "wp-rest-restricted-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-rest-restricted-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-rest-restricted-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
