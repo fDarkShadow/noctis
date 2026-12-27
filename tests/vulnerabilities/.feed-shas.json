@@ -1,4 +1,9 @@
 {
+  "wordpress-marketking/CVE-2024-12413.yaml": "529c7c724b9f892465de4f6fb8933d435d9e74de355be98c78049cbf96c37f32",
+  "wordpress-multi-step-form/CVE-2024-12427.yaml": "beefc69985af14751c069546ffd3f955468648f6b8965814ea1a0bfdb0843d95",
+  "wordpress-clickdesigns/CVE-2024-12559.yaml": "45430bc5eeea6526e2a6755a583cef71a0efbcfa3f69e501299474d4cd5939f1",
+  "wordpress-suremembers/CVE-2024-12434.yaml": "31ad2d0cbfefb0a66e440e475d3c035736f5caf0dd27b3f1d3dad848736bebcb",
+  "wordpress-poll-maker/CVE-2024-12575.yaml": "e469ec5ece843ee675cac3cd590b8fe726a02f26f59cffe097835e1aa885dd09",
   "archer/CVE-2024-26309.yaml": "9f3a4fd002da951fd1db48cc50d4ac474a3b9efd0f5239c537c8e0e2093173bd",
   "netapp-storagegrid/CVE-2024-21984.yaml": "6360635cb80ab1ee6cc078b2c12b64e0e8edebc073cafb0af6fc082ced745369",
   "phpgurukul-covid19-tms/CVE-2024-55268.yaml": "285315fd1ee8fcd50a45aea0e27f31fec74027edae541b89535dcc89e5d77240",

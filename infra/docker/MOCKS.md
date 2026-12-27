@@ -3298,6 +3298,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - click5-crm-ninja-forms/CVE-2026-84258
 - click5-crm-wpforms/CVE-2026-84259
 
+## clickdesigns-12559-mock
+- wordpress-clickdesigns/CVE-2024-12559
+
 ## clicknet-cms-mock
 - clicknet-cms/CVE-2009-2325
 
@@ -18104,6 +18107,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## marker-mock
 - marker/CVE-2026-85684
 
+## marketking-12413-mock
+- wordpress-marketking/CVE-2024-12413
+
 ## marmite-mock
 - marmite/CVE-2026-102810
 
@@ -18922,6 +18928,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-prider-theme/CVE-2025-69072
 - wordpress-tantum-theme/CVE-2025-69071
 - wordpress-tornados-theme/CVE-2025-69070
+
+## multi-step-form-12427-mock
+- wordpress-multi-step-form/CVE-2024-12427
 
 ## multi-store-locator-26974-mock
 - wordpress-multi-store-locator/CVE-2025-26974
@@ -23028,6 +23037,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## poll-it-mock
 - poll-it/CVE-2000-0590
 
+## poll-maker-12575-mock
+- wordpress-poll-maker/CVE-2024-12575
+
 ## polyaxon-mock
 - polyaxon/CVE-2024-9362
 
@@ -25851,6 +25863,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## supportcenter-plus-homepage-xss-mock
 - manageengine-supportcenter-plus/supportcenter-plus-homepage-xss
+
+## suremembers-12434-mock
+- wordpress-suremembers/CVE-2024-12434
 
 ## surgeftp-admin-mock
 - surgeftp/surgeftp-mirror-stored-xss
