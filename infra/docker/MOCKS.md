@@ -12071,6 +12071,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-addons-for-elementor/CVE-2022-3862
 - wordpress-admin-site-enhancements-pro/CVE-2026-57625
 - wordpress-adrotate/CVE-2022-26366
+- wordpress-adsmonetizer/CVE-2024-1437
 - wordpress-advanced-access-manager/CVE-2020-35934
 - wordpress-advanced-access-manager/CVE-2020-35935
 - wordpress-advanced-cf7-db/CVE-2019-13571
@@ -12147,6 +12148,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-bit-assist/CVE-2025-30834
 - wordpress-bit-form-pro/CVE-2024-43248
 - wordpress-bizuno-accounting/CVE-2026-107644
+- wordpress-block-editor-bootstrap-blocks/CVE-2024-11402
 - wordpress-blocksy-companion-pro/CVE-2026-39596
 - wordpress-blocksy-companion-pro/CVE-2026-57624
 - wordpress-blocksy-companion-pro/CVE-2026-58480
@@ -12914,6 +12916,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-sg-security/CVE-2023-0234
 - wordpress-shapepress-dsgvo/CVE-2019-15777
 - wordpress-shiprocket/CVE-2025-68051
+- wordpress-shortcodes-finder/CVE-2024-21750
 - wordpress-shortcodes-ultimate/CVE-2021-24525
 - wordpress-shortcodes-ultimate/CVE-2022-38086
 - wordpress-shortcodes-ultimate/CVE-2022-41136
@@ -28181,6 +28184,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-blocksy-companion/CVE-2026-107645
 - wordpress-expivi/CVE-2026-103889
 - wordpress-extensions-for-cf7/CVE-2026-94589
+
+## wordpress-lot5021-mock
+- wordpress-conversion-helper/CVE-2024-10676
+- wordpress-profile-builder/CVE-2024-22142
 
 ## wordpress-lot57-mock
 - wordpress-contact-form-extender-for-divi-builder/CVE-2026-40769

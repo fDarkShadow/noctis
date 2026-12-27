@@ -1,4 +1,7 @@
 {
+  "wordpress-adsmonetizer/CVE-2024-1437.yaml": "cc271def3261feb97b097a8aa7a8473e40d248ba1e5a104ff686ff41dd4251bd",
+  "wordpress-block-editor-bootstrap-blocks/CVE-2024-11402.yaml": "ddadd6bb85063994545a0cc0b7d6f16f76725e6e99a9de0069d207c0564892f9",
+  "wordpress-conversion-helper/CVE-2024-10676.yaml": "e0b85822af3c5b76b37f44d7e3d0789946fa4a145678aca25de49273afb80185",
   "wordpress-coreactivity/CVE-2024-0852.yaml": "2b49891d7967b3fe956d1360752f5267edc85cb4f85f866c63ad575e4e9116d6",
   "adobe-connect/CVE-2024-54034.yaml": "b6e8fb542eca13b805001b95695158f1cd54a8fb1d2511bb7e9365f45ab49c80",
   "vtiger-crm/CVE-2024-44779.yaml": "4f5b181007e564d04b26a7e891b82b0feb6b57b11b6998d89cd2d33fa9b1175e",
@@ -9,6 +12,8 @@
   "wordpress-frontend-dashboard/CVE-2024-32726.yaml": "902da8c67acc90798b60bb58819626d1d418a1c5e6d99bfd62b8d39bdd07d79d",
   "wordpress-jobify/CVE-2024-52481.yaml": "4f5b25569c7c2507700f6129133de470c8d948d7e10408ba9bda88cdd46459fd",
   "wordpress-jobify/CVE-2024-52481-active.yaml": "565b955c3406ff876003ae2db2127ca8ce09fac4deb41911b9c5c5fd60acdb33",
+  "wordpress-profile-builder/CVE-2024-22142.yaml": "2493e8ee11c9ed1068be741a428d23d5af0d15bf891d05ffff7f0e504eec4097",
+  "wordpress-shortcodes-finder/CVE-2024-21750.yaml": "8387a85b30606a58089ea8845cbe6ab7b15e480895057dec97864822cccf9514",
   "wordpress-wp-mailster/CVE-2024-53805.yaml": "0600c189b0b4b470778ab17172beb405b3a4ae068d8819f68c958e5900d3b353",
   "wordpress-wp-nerd-toolkit/CVE-2024-54279.yaml": "d0e28aad0efc44c24d90c6162c44df1d608603d8abb8392d1b2782ff678999e5",
   "wordpress-sogrid/CVE-2024-54374.yaml": "c43054c69962d1be51b6e7a6962f0ad83b3c7e84c7c48166501c2cda3dc3968c",
