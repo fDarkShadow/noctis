@@ -3720,6 +3720,7 @@ group "default" {
     "nodesforum-mock",
     "noindex-mc4wp-wp-2024-mock",
     "nominas-mock",
+    "noptin-newspack-mock",
     "nordex-nc2-5408-mock",
     "norman-security-suite-detect-mock",
     "nortel-annex-telnet-mock",
@@ -40538,6 +40539,15 @@ target "nominas-mock" {
   context    = "../docker/nominas-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/nominas-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "noptin-newspack-mock" {
+  name       = "noptin-newspack-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/noptin-newspack-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/noptin-newspack-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
