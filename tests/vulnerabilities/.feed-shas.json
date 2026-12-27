@@ -18561,7 +18561,7 @@
   "restaurant-reservation-system/CVE-2024-37800.yaml": "426015fc0b6ff1ec72efdf2871da4278ccb912c9482eeaf9e5a74dc39768bfda",
   "sowa-opac/CVE-2024-6050.yaml": "b3774b1cf4be8df51ca00fde8a603553439b3c7063cd4fd0b3d381290e8e2afc",
   "wordpress-sign-up-sheets/CVE-2024-6020.yaml": "1461df13e0dafc18e28a8fbf8e55a14dbca32b1e85936591a2c97a081c099a68",
-  "wordpress-wp-estore/CVE-2024-6072.yaml": "13df6e4c9d128c7b6189b9563043416735ecb8bc765892032154ddda8375c060",
-  "wordpress-wp-estore/CVE-2024-6073.yaml": "c61894dbe12f8598e8fc1de399806b3870811f5e8b1d03acd510b87183a06582",
-  "wordpress-wp-estore/CVE-2024-6074.yaml": "6a04bd094259bfd0f616ec75a9552199ec1733877b09928af29bc6824e37b102"
+  "wordpress-wp-estore/CVE-2024-6072.yaml": "1182a6574f983f40f4e05f091a6f29a50f2f24719f38f4b9484263fa53f4e044",
+  "wordpress-wp-estore/CVE-2024-6073.yaml": "17654b15116b5fb3c3adfd1c1537bd595eddb2065a1781d43b44845ab771a4c4",
+  "wordpress-wp-estore/CVE-2024-6074.yaml": "eb23f8f0b6e65be59420dbe9d5082147a22ddd2796bb45942a584c45faa3e4ad"
 }
