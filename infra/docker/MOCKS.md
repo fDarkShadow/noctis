@@ -31525,6 +31525,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-contact-form-plugin/CVE-2024-2200
 - wordpress-luckywp-table-of-contents/CVE-2024-2119
 
+## wp-lot5279-mock
+- wordpress-contact-form-7-math-captcha/CVE-2024-6517
+- wordpress-kbucket/CVE-2024-6667
+- wordpress-phlox/CVE-2024-6339
+
 ## wp-lot532-mock
 - wordpress-emojination-theme/CVE-2026-62014
 - wordpress-gamezone-theme/CVE-2026-62015
@@ -31957,6 +31962,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-wpstickybar-mock
 - wordpress-wpstickybar/CVE-2024-5765
+- wordpress-wpstickybar/CVE-2024-6226
 
 ## wp-yeepdf-2026-mock
 - wordpress-pdf-for-contact-form-7/CVE-2026-145205

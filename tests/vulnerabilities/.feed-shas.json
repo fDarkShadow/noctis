@@ -18535,5 +18535,9 @@
   "i-educar/CVE-2024-45057.yaml": "c0da7339026d4307c5eb563aae88cb22c795cc18663bc79d907df210f408e109",
   "icehrm/CVE-2024-46073.yaml": "5f157d7380a36600b3d7bf4e6d762370e88505d3ab91f4d50988c3eab12d74ef",
   "mozilo/CVE-2024-44872.yaml": "f818e22f3a28c9742789860ec7ba99171f990ab94f249f586cd23a0a627c6093",
-  "openc3-cosmos/CVE-2024-43795.yaml": "fa682fef5203836f789fda4afa73b0d356a9bb66df516e62efd10b3e6991d58c"
+  "openc3-cosmos/CVE-2024-43795.yaml": "fa682fef5203836f789fda4afa73b0d356a9bb66df516e62efd10b3e6991d58c",
+  "wordpress-wpstickybar/CVE-2024-6226.yaml": "854c7034214706d433ac69b1b2357201e55c9d3aaa60a8c63cc3d1375191714a",
+  "wordpress-contact-form-7-math-captcha/CVE-2024-6517.yaml": "dab04272f0fe9a287a1193ff7c77fb1d2ae37ab6ec59f83e34c3d35d04df14c2",
+  "wordpress-phlox/CVE-2024-6339.yaml": "2fba474438e915907f2fe31e02a9673cf392eadf79bca396ad6eeced3a05e109",
+  "wordpress-kbucket/CVE-2024-6667.yaml": "e5a0dd526b073c90a252993a11e3daa2b116e9f602a6e3032dbe567a080dcda3"
 }
