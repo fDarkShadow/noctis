@@ -115,6 +115,7 @@ impl Context {
         vars.insert("oob_token".to_string(), Value::String(oob_token.clone()));
         vars.insert("oob_enabled".to_string(), Value::Bool(oob_server.is_some()));
         if let Some(ref srv) = oob_server {
+            srv.issue(&oob_token);
             vars.insert("oob_host".to_string(), Value::String(srv.host.clone()));
             vars.insert("oob_port".to_string(), Value::Number(srv.port.into()));
             vars.insert(
