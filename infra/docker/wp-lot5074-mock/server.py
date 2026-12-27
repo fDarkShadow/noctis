@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Cryptocurrency Widgets (WordPress plugin) table request mock, CVE-2024-43304.
+"""WordPress plugin mock of lot 5074.
+
+HVP_PATH     when set, only serve that page (HVP_BODY, HVP_CT) under HVP_PREFIX: the readme version
+             hosts of CVE-2024-43255, -43276, -43279 and -43303. Otherwise the Cryptocurrency Widgets
+             table request of CVE-2024-43304:
 
 CCW_MODE     vuln (2.8.0: draw returned as sent) or patched (2.8.1: draw cast to an integer)
 CCW_PREFIX   directory WordPress lives under (default "")
@@ -17,6 +21,7 @@ from mocklib import serve
 VULN = os.environ.get("CCW_MODE", "patched") == "vuln"
 PREFIX = os.environ.get("CCW_PREFIX", "")
 VARIANT = os.environ.get("CCW_VARIANT", "")
+PAGE = os.environ.get("HVP_PATH", "")
 NONCE = "f8ec42be23"
 HOME = "/site" if VARIANT == "redirect" else PREFIX
 AJAX = "http://mock%s/wp-admin/admin-ajax.php" % HOME
@@ -38,6 +43,10 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         url = urlsplit(self.path)
+        if PAGE:
+            if url.path == os.environ.get("HVP_PREFIX", "") + PAGE:
+                return self._send(200, os.environ.get("HVP_BODY", ""), os.environ.get("HVP_CT", "text/plain"))
+            return self._send(404, "Not found")
         query = parse_qs(url.query)
         if VARIANT == "echo":
             return self._send(200, "You asked for " + self.path)
