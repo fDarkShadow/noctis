@@ -1,4 +1,9 @@
 {
+  "wordpress-moreconvert-wishlist/CVE-2024-34813.yaml": "0422b57e8c0d4f6b10cfa2371a2399d1bac5ec5cbb72c0fcb7804d70e0f6077e",
+  "wordpress-moreconvert-wishlist/CVE-2024-34819.yaml": "8db349b1ba3b8e0aed6bcb3e35a1bcc6d1368e3bfc3b69a95cd9d171ac805a03",
+  "wordpress-contact-list/CVE-2024-34821.yaml": "8c88b4b96f05376a8bcb37fc84e9e8637671efc5e934c8f5123c2680ec0b421e",
+  "wordpress-wemail/CVE-2024-34822.yaml": "d7c31b6fd6f5e588d7183660726cc29be572907bdebf9dc09121b907b5167e9c",
+  "wordpress-gutenify/CVE-2024-35165.yaml": "8e643a92b129d5b9db1ae1db47275f2acfae19c82610d7f517590d40df57ec7b",
   "wordpress-move-addons/CVE-2024-30525.yaml": "ac4744e66843aae4337ca3b5943093ce1ea9bb841a97500f5f897c87d35c3b4e",
   "wordpress-newsletter/CVE-2024-30522.yaml": "3a1c5ffb9a36a5948f9d768b3b7d8b5215bdc36f32882fee5766b10ea35ecb01",
   "wordpress-pmpro-mailchimp/CVE-2024-30523.yaml": "0eba64b7ce5c207d00b664c2e5b48262da5831286813ac1c1486f07816cc5acf",
