@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Mock of WordPress with one of the plugins of lot 5326 (WP_PRODUCT), in a WP_MODE:
 "" (release given by the image), other (plugin absent), norest (REST API closed),
-allrefused (every REST page request refused), asset (no readme, stylesheet version on the front page)."""
+allrefused (every REST page request refused), noreadme (behaviour without a plugin readme),
+oldtitle (readme title of older releases), freeplugin (the free plugin of the same slug), asset (no readme, stylesheet version on the front page)."""
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from urllib.parse import urlsplit, parse_qs
@@ -40,9 +41,11 @@ class Handler(BaseHTTPRequestHandler):
                 body = '[{"id":1,"title":{"rendered":"Public page"}}]' if term == "e" else "[]"
                 return self._send(200, body, "application/json")
             return self._send(403, REFUSED, "application/json")
-        if url.path == "/wp-content/plugins/%s/%s" % (P["slug"], P["readme"]) and installed and MODE != "asset":
+        if url.path == "/wp-content/plugins/%s/%s" % (P["slug"], P["readme"]) and installed and MODE not in ("asset", "noreadme"):
+            title = "WordPress Membership Plugin - Restrict Content" if MODE == "oldtitle" else P["title"]
+            extra = "Use the [eventer_submit_form] shortcode.\n" if MODE == "freeplugin" else ""
             return self._send(200, "=== %s ===\nContributors: mock\nStable tag: %s\n\n== Description ==\n"
-                              % (P["title"], VERSION), "text/plain")
+                              % (title, VERSION) + extra, "text/plain")
         if url.path == "/" and not url.query and MODE == "asset":
             return self._send(200, '<link rel="stylesheet" href="/wp-content/plugins/%s/css/admin-font.css?ver=%s">'
                               % (P["slug"], VERSION))
