@@ -1,4 +1,9 @@
 {
+  "wordpress-mg-post-contributors/CVE-2024-51701.yaml": "01213a92986a898fe5697f7d7429dda2c81899722e3ed9b92116738f0f76024b",
+  "wordpress-truenorth-srcset/CVE-2024-51702.yaml": "d5e75f432bebacb11cc5e10d9767d7b33d4d050b52267fc390daa004aa5e80e1",
+  "wordpress-wp-basics/CVE-2024-51703.yaml": "aa68459a11d5f325bc29f2025700897959c7a3941480e627260f5e64749a4e87",
+  "wordpress-wp-js-impress/CVE-2024-51704.yaml": "7ea5239619d6afb59301fe9c34b1868ca5c7fb80bd26381290ad00051c431921",
+  "wordpress-wp-mmenu-lite/CVE-2024-51705.yaml": "d4b389ed838ecc2dc95c7a8eaaa0e8f0669f63d38c46701b5a67cc05df3d9589",
   "pepperl-fuchs-icdm-rx/CVE-2024-38502.yaml": "229cded871f2eddc7f014b2444d482ec3919b72396996cddf35e52e1e21d17c1",
   "wordpress-ab-categories-search-widget/CVE-2024-49240.yaml": "7f99bc8b3861e33d9553eecbae516c5e7e397787b3a82f700169c7cf20160f79",
   "wordpress-ad-inserter/CVE-2024-49248.yaml": "ffa65ac6192876e9b759db0b8e85c926b7ae77b1aa3cbab8b020550dab2d85f9",

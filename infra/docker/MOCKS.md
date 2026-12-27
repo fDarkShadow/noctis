@@ -28143,6 +28143,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-google-map-locations/CVE-2024-49606
 - wordpress-jlayer-parallax-slider/CVE-2024-49334
 
+## wordpress-cve-2024-lot5103-mock
+- wordpress-mg-post-contributors/CVE-2024-51701
+- wordpress-truenorth-srcset/CVE-2024-51702
+- wordpress-wp-basics/CVE-2024-51703
+- wordpress-wp-js-impress/CVE-2024-51704
+- wordpress-wp-mmenu-lite/CVE-2024-51705
+
 ## wordpress-dash-mock
 - wordpress-dash/CVE-2025-31049
 
