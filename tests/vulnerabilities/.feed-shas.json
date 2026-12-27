@@ -1,4 +1,7 @@
 {
+  "wordpress-coreactivity/CVE-2024-0852.yaml": "2b49891d7967b3fe956d1360752f5267edc85cb4f85f866c63ad575e4e9116d6",
+  "adobe-connect/CVE-2024-54034.yaml": "b6e8fb542eca13b805001b95695158f1cd54a8fb1d2511bb7e9365f45ab49c80",
+  "vtiger-crm/CVE-2024-44779.yaml": "4f5b181007e564d04b26a7e891b82b0feb6b57b11b6998d89cd2d33fa9b1175e",
   "citadela-listing/CVE-2024-32086.yaml": "9ec4c65c2e14843f00283eb9aef92b83e076459a6151cd1b3d842c7d73779dca",
   "olive-demo-import/CVE-2024-32715.yaml": "a74f15eda06de99bb3a3d547be26128d615d91408330a6284f34fecd4e92aed2",
   "podlove-publisher/CVE-2024-32712.yaml": "a73e73843903eec5f189509d3da288b7f1b33706eb6fda2c0e63b7eb0f6ce877",

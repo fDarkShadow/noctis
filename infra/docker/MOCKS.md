@@ -16397,6 +16397,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - movabletype/CVE-2026-96408
 - sonicwall-sma1000/CVE-2026-102255
 
+## lot5003-mock
+- adobe-connect/CVE-2024-54034
+- vtiger-crm/CVE-2024-44779
+- wordpress-coreactivity/CVE-2024-0852
+
 ## lot514-mock
 - archon/CVE-2026-111322
 - openhealth/CVE-2026-111312
