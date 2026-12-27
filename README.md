@@ -148,7 +148,8 @@ curl -s http://localhost:8080/scans/<id>/findings
 ]
 ```
 
-Feeds tagged `destructive` (they write to or change the target: file upload, mail relay…)
+Feeds tagged `destructive` (they write to or change the target: file upload, mail relay…, or make it
+send data to a third party)
 are **off by default**; add `"allow_destructive": true` to the request to run them, on a target
 you are allowed to modify.
 
