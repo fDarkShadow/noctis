@@ -8290,6 +8290,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - cybozu-office/CVE-2018-0526
 - cybozu-office/CVE-2018-0565
 - dell-avamar/CVE-2024-47484
+- dell-insightiq/CVE-2024-28972
 - dell-insightiq/CVE-2024-39581
 - discuz/CVE-2024-30884
 - dlink-dir/CVE-2026-151066
@@ -9596,6 +9597,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-vibebp/CVE-2024-56039
 - wordpress-vikappointments/CVE-2026-15918
 - wordpress-vikappointments/CVE-2026-87115
+- wordpress-vikrentcar/CVE-2024-32780
 - wordpress-vizeon-theme/CVE-2025-31064
 - wordpress-waitlist-woocommerce/CVE-2024-8724
 - wordpress-wanium-theme/CVE-2025-69136
