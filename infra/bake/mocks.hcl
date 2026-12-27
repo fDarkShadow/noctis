@@ -1723,6 +1723,7 @@ group "default" {
     "firstclass-http-detect-mock",
     "fishcart-mock",
     "fitnesse-mock",
+    "fitnesse-xss-mock",
     "five-lfi-themes-2025-mock",
     "fiyo-cms-4032-mock",
     "fk-9186-mock",
@@ -5321,6 +5322,7 @@ group "default" {
     "tinycontrol-lk3-mock",
     "tinycontrol-lk3-webui-mock",
     "tinyice-mock",
+    "tinymce-mock",
     "tinyproxy-mock",
     "tinyweb-mock",
     "tinywebgallery-admin-mock",
@@ -22444,6 +22446,15 @@ target "fitnesse-mock" {
   context    = "../docker/fitnesse-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/fitnesse-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "fitnesse-xss-mock" {
+  name       = "fitnesse-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/fitnesse-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/fitnesse-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -54607,6 +54618,15 @@ target "tinyice-mock" {
   context    = "../docker/tinyice-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/tinyice-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "tinymce-mock" {
+  name       = "tinymce-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tinymce-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tinymce-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
