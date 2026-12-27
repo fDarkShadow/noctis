@@ -31170,6 +31170,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-uix-slideshow/CVE-2024-9839
 - wordpress-uix-slideshow/CVE-2024-9839-comment
 
+## wp-2024-lot5398-mock
+- wordpress-atarim-visual-collaboration/CVE-2024-43290
+- wordpress-contest-gallery/CVE-2024-43283
+- wordpress-userswp/CVE-2024-43277
+- wordpress-wp-backitup/CVE-2024-43270
+
 ## wp-2025-lot2182-mock
 - wordpress-azurecurve-shortcodes-in-comments/CVE-2025-2809
 - wordpress-azurecurve-shortcodes-in-comments/CVE-2025-2809-comment
