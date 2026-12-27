@@ -2878,6 +2878,7 @@ group "default" {
     "ldap-null-base-mock",
     "lead-capture-0932-mock",
     "leaguemanager-mock",
+    "learndash-cnc-upc-muzaara-mock",
     "learnpress-ajax-nonce-mock",
     "leemons-mock",
     "legacy-2021-rce-sqli-mock",
@@ -6805,6 +6806,7 @@ group "default" {
     "wp-lot5308-mock",
     "wp-lot5309-mock",
     "wp-lot532-mock",
+    "wp-lot5323-mock",
     "wp-lot536-2026-mock",
     "wp-lot557-2026-mock",
     "wp-lot585-2026-mock",
@@ -32950,6 +32952,15 @@ target "leaguemanager-mock" {
   context    = "../docker/leaguemanager-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/leaguemanager-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "learndash-cnc-upc-muzaara-mock" {
+  name       = "learndash-cnc-upc-muzaara-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/learndash-cnc-upc-muzaara-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/learndash-cnc-upc-muzaara-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -68119,6 +68130,15 @@ target "wp-lot532-mock" {
   context    = "../docker/wp-lot532-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-lot532-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-lot5323-mock" {
+  name       = "wp-lot5323-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-lot5323-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-lot5323-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
