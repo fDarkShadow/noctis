@@ -956,6 +956,7 @@ group "default" {
     "confluence-setup-mock",
     "confluence-ssti-mock",
     "confluence-status-list-mo-xss-mock",
+    "consul-10086-mock",
     "consul-mock",
     "contact-form-entries-9843-mock",
     "contao-4335-mock",
@@ -1939,6 +1940,7 @@ group "default" {
     "giveaway-boost-mock",
     "glances-mock",
     "glassfish-0807-mock",
+    "glassfish-console-wp-xss-mock",
     "glassfish-default-credentials-mock",
     "glassfish-mock",
     "glfusion-1466-mock",
@@ -3006,6 +3008,7 @@ group "default" {
     "lot5176-wp-mock",
     "lot5190-web-mock",
     "lot5194-mock",
+    "lot5196-wp-mock",
     "lot5197-mock",
     "lot5224-wp-mock",
     "lot558-2026-mock",
@@ -15630,6 +15633,15 @@ target "confluence-status-list-mo-xss-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "consul-10086-mock" {
+  name       = "consul-10086-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/consul-10086-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/consul-10086-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "consul-mock" {
   name       = "consul-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -24423,6 +24435,15 @@ target "glassfish-0807-mock" {
   context    = "../docker/glassfish-0807-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/glassfish-0807-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "glassfish-console-wp-xss-mock" {
+  name       = "glassfish-console-wp-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/glassfish-console-wp-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/glassfish-console-wp-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -33965,6 +33986,15 @@ target "lot5194-mock" {
   context    = "../docker/lot5194-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/lot5194-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "lot5196-wp-mock" {
+  name       = "lot5196-wp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lot5196-wp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lot5196-wp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
