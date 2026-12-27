@@ -6684,6 +6684,7 @@ group "default" {
     "xot-detect-mock",
     "xplode-search-xss-mock",
     "xpolog-center-detect-mock",
+    "xpresslane-wawp-mock",
     "xrms-mock",
     "xspringboot-gestsup-rqq-mock",
     "xstore-3326-mock",
@@ -66651,6 +66652,15 @@ target "xpolog-center-detect-mock" {
   context    = "../docker/xpolog-center-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/xpolog-center-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "xpresslane-wawp-mock" {
+  name       = "xpresslane-wawp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/xpresslane-wawp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/xpresslane-wawp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

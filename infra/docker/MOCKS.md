@@ -30268,6 +30268,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## xpolog-center-detect-mock
 - xpolog/xpolog-center-detect
 
+## xpresslane-wawp-mock
+- wordpress-automation-web-platform/CVE-2024-52475
+- wordpress-geolocator/CVE-2024-52443
+- wordpress-quick-learn/CVE-2024-52441
+- wordpress-xpresslane/CVE-2024-52440
+
 ## xrms-mock
 - xrms/CVE-2008-3664
 
