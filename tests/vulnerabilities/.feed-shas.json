@@ -138,7 +138,7 @@
   "wordpress-loggedin/CVE-2024-9228.yaml": "2b89866cbb3b41910b67e3984f79534eaddf21dd96c1ca51a98b8f2416ea8103",
   "wordpress-media-library-assistant/CVE-2024-5544.yaml": "ac51aea3e16b6da81842728d79ea00e0f54564a56c22ba94f6c2f4e492cfa26e",
   "wordpress-order-attachments-for-woocommerce/CVE-2024-13638.yaml": "5c1fc32a99f68365047118b939a1053cbea2f76fe110c226965e49fbb89ad84b",
-  "wordpress-order-export-and-more-for-woocommerce/CVE-2024-13623.yaml": "4bb77cb68f87f1fd35b1d8b03a7e6d11d1de63b30307a353c2adf0838d5d958a",
+  "wordpress-order-export-and-more-for-woocommerce/CVE-2024-13623.yaml": "76a7e80ccc92831a1fba26a7b3a22cae8fe895d57ee0e68cbd3bee0deab5ec1d",
   "wordpress-order-status-for-woocommerce/CVE-2024-11814.yaml": "a83480ade8f607fcec0abb86f52baf89630bbd6429c5b83676bab78c519e3ae1",
   "wordpress-page-restrict/CVE-2024-0682.yaml": "45ffd3d7e459acf1e66a43d1fe638d98a0ecdb6d6f114b166fe7e94f6a87be35",
   "wordpress-pago-redsys-tpv-grafreak/CVE-2024-12467.yaml": "876cf55c287894679b2740f1f676f0be5f1c855b04d203d1de2c2e053f319e81",
@@ -15740,6 +15740,7 @@
   "wordpress-media-downloader/CVE-2024-54322.yaml": "b9a56401e77490a5c664e39d81d7514385ed2a84c5b98dd1c8c4b224a61b7007",
   "wordpress-smsify/CVE-2024-54324.yaml": "7d206404b0ad3e6a5021c0ee43b6695a2cb731cd480e44ef470f5ad034cd6dbb",
   "wordpress-media-from-ftp/CVE-2018-5310.yaml": "a62085e77d27a1ab3a1deb3d40921bc10f4f21cb892505a9ffbcf32a4e7147d5",
+  "wordpress-mediavine-create/CVE-2024-43264.yaml": "42b28be345da5ca095fc00882609b4345b16e2f59de3dbf2ed3ebf0fd24ddddc",
   "wordpress-mediavine-create/CVE-2024-1711.yaml": "879b94826a214661a1a1254e35e3a2244606e46218672121e6df60342eac714c",
   "wordpress-medical-prescription-attachment-plugin-for-woocommerce/CVE-2025-29009-upload.yaml": "c682a956493ceba68c4a8dc8a819b186de4ca8e7a4e2fc986af9dcaa00628c1d",
   "wordpress-medical-prescription-attachment-plugin-for-woocommerce/CVE-2025-29009.yaml": "52ec76c483016123557a201a3a50038e029a2c8e638ba7f11d11852a5330ba29",
@@ -16811,6 +16812,7 @@
   "wordpress-widget-bundle/CVE-2024-4616.yaml": "de564f4bd873141262b4e9e0ba15525a6907a94ac4ceb46b5bdc1ca47bc81cd3",
   "wordpress-so-widgets-bundle/CVE-2024-0961.yaml": "74f99359482fc8b8f96bc7d38e4ee6fcd078be38d5734af49c372a96e3357e4b",
   "wordpress-social-auto-poster/CVE-2024-6750.yaml": "f22f7b10fc103a957fa0434950e57dd156bc4bffce47e3882e2328e6f0ca63a8",
+  "wordpress-clover-online-orders/CVE-2024-43253.yaml": "142caff6a2baa67bd5cf98e73f00b1e9e2347f86c72d3d35e4234ce247898c9a",
   "wordpress-clover-online-orders/CVE-2024-7032.yaml": "82b831e5be8c5d43a0c1bc3279832cbbc2abcd44187dd6a5f97241069dcdd0d9",
   "wordpress-auto-featured-image-from-title/CVE-2024-8786.yaml": "faa0ade2726ae2e36a35d662e2fb30494a8bf6eb0b2a3284e00cd79a18b48af3",
   "wordpress-clover-online-orders/CVE-2024-8787.yaml": "3cb8ffbafeb7306bcd4b3f5ed849d773ae2e50e276c010809d5f4bf49b46c5f2",
@@ -19073,5 +19075,7 @@
   "wordpress-wp-booking-calendar/CVE-2024-8274.yaml": "598b69f06a7b3eff2b292a312e3cf1b50df4c77154cd1e1bafb9d6e5f2717ef7",
   "wordpress-pixel-cat/CVE-2024-8544.yaml": "11f3d96ed91cfcb00335965625898ca1ce422f72199c61488b0f6aa952fa9f1d",
   "wordpress-simple-calendar/CVE-2024-8549.yaml": "b31d249b01e2ece4809f12b16bc32b98b09e5d6f70b0cd9a454d55c9f96176c9",
-  "wordpress-amcharts-charts-and-maps/CVE-2024-8622.yaml": "1551331a73368cf17de1c0456b84ad92fb0162abd9896c5a993d528104f0cfe9"
+  "wordpress-amcharts-charts-and-maps/CVE-2024-8622.yaml": "1551331a73368cf17de1c0456b84ad92fb0162abd9896c5a993d528104f0cfe9",
+  "wordpress-store-locator-le/CVE-2024-43258.yaml": "fb2762ae42c03c193a374e99a9b1cd89556bf61b248e6b0a12ffbfa37789de64",
+  "wordpress-tag-groups/CVE-2024-43237.yaml": "64a7b6a0c483fa0c815eba9951249357f53ce8993dcd1fb04da152546d50dfbe"
 }
