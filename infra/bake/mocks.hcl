@@ -6967,6 +6967,7 @@ group "default" {
     "xrms-mock",
     "xspringboot-gestsup-rqq-mock",
     "xss-lot5215-mock",
+    "xss-lot5248-mock",
     "xss-readme-lot5114-mock",
     "xstore-3326-mock",
     "xstore-33552-mock",
@@ -69483,6 +69484,15 @@ target "xss-lot5215-mock" {
   context    = "../docker/xss-lot5215-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/xss-lot5215-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "xss-lot5248-mock" {
+  name       = "xss-lot5248-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/xss-lot5248-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/xss-lot5248-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
