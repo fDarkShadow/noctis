@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # Mock for the SalesKing (CVE-2024-22157), ERE Recently Viewed (CVE-2024-24797) and MoveTo (CVE-2024-25910,
-# CVE-2024-25912) tests. LOT_PRODUCT picks the plugin, LOT_MODE the build, LOT_VARIANT an edge case:
+# CVE-2024-25912, CVE-2024-25911) tests. LOT_PRODUCT picks the plugin, LOT_MODE the build, LOT_VARIANT an edge case:
 # asset (no readme, version on the assets), libs (only bundled libraries), wpver (assets carry the WordPress
 # version), other (a site without the plugin, answering another plugin's readme).
 import os
