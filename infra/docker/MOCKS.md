@@ -7046,6 +7046,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - glassfish/CVE-2011-0807
 - glassfish/CVE-2011-1511
 
+## glassfish-console-wp-xss-mock
+- glassfish/CVE-2024-10029
+- wordpress-aa-calculator/CVE-2024-0848
+- wordpress-dashboard-widgets-suite/CVE-2024-0979
+- wordpress-persian-woocommerce-sms/CVE-2024-10046
+- wordpress-wp-event-manager/CVE-2024-0976
+
 ## glassfish-default-credentials-mock
 - glassfish/glassfish-admin-default-credentials
 

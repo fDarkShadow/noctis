@@ -1940,6 +1940,7 @@ group "default" {
     "giveaway-boost-mock",
     "glances-mock",
     "glassfish-0807-mock",
+    "glassfish-console-wp-xss-mock",
     "glassfish-default-credentials-mock",
     "glassfish-mock",
     "glfusion-1466-mock",
@@ -24434,6 +24435,15 @@ target "glassfish-0807-mock" {
   context    = "../docker/glassfish-0807-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/glassfish-0807-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "glassfish-console-wp-xss-mock" {
+  name       = "glassfish-console-wp-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/glassfish-console-wp-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/glassfish-console-wp-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
