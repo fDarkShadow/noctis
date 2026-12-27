@@ -1550,6 +1550,7 @@ group "default" {
     "enswitch-mock",
     "entrust-ifi-mock",
     "eocms-index-theme-lfi-mock",
+    "eparcel-tydskrif-wp-mock",
     "episodex-guestbook-mock",
     "epmd-detect-mock",
     "epmm-mock",
@@ -6861,6 +6862,7 @@ group "default" {
     "xpresslane-wawp-mock",
     "xrms-mock",
     "xspringboot-gestsup-rqq-mock",
+    "xss-readme-lot5114-mock",
     "xstore-3326-mock",
     "xstore-33552-mock",
     "xstore-4165-mock",
@@ -20873,6 +20875,15 @@ target "eocms-index-theme-lfi-mock" {
   context    = "../docker/eocms-index-theme-lfi-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/eocms-index-theme-lfi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "eparcel-tydskrif-wp-mock" {
+  name       = "eparcel-tydskrif-wp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/eparcel-tydskrif-wp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/eparcel-tydskrif-wp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -68423,6 +68434,15 @@ target "xspringboot-gestsup-rqq-mock" {
   context    = "../docker/xspringboot-gestsup-rqq-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/xspringboot-gestsup-rqq-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "xss-readme-lot5114-mock" {
+  name       = "xss-readme-lot5114-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/xss-readme-lot5114-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/xss-readme-lot5114-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
