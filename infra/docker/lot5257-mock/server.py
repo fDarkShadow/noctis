@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Lot 5257 mock. LOT_PRODUCT: mla, ue, su (plugin readme) or mynet. MOCK_MODE: vuln, patched, other."""
+"""Lot 5257 mock. LOT_PRODUCT: mla, ue, su (plugin readme) or mynet. MOCK_MODE: vuln, patched, other,
+trunk (su: old release whose Stable tag is "trunk")."""
 import html
 import os
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -27,6 +28,8 @@ def readme():
         # The real 1.5.102 readme still lists 1.5.101 first, and its Stable tag is not maintained.
         top = "1.5.103" if MODE == "patched" else "1.5.101"
         return "=== %s ===\r\nStable tag: 1.0\r\n\r\n== Changelog ==\r\n\r\n\r\nversion %s: 2024-04-03\r\n\r\n* Fix\r\n" % (name, top)
+    if MODE == "trunk":
+        return "=== %s ===\nStable tag: trunk\n\n== Changelog ==\n\n= 5.0.0 =\n* Fix\n\n= 4.10.2 =\n* Fix\n" % name
     return "=== %s ===\nStable tag: %s\n\n== Changelog ==\n\n= %s =\n* Fix\n" % (name, version, version)
 
 
