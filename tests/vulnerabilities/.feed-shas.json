@@ -1,4 +1,8 @@
 {
+  "wordpress-nextcart-woocommerce-migration/CVE-2024-11687.yaml": "0247beb34c810ed3e5a705a5670d962da58f8e67333cb96efc7fbc91ca5d2659",
+  "wordpress-financial-stocks-crypto-market-data/CVE-2024-11690.yaml": "4cf586e78f4180bcf18734c43651f5ece422305ab5a3d918c4993febad25e0dc",
+  "wordpress-my-auctions-allegro/CVE-2024-11707.yaml": "52dbc41816cfe7d27f10e8c39a089c6940affe35e80d4d97b899c747b6746b73",
+  "wordpress-kvcore-idx/CVE-2024-11723.yaml": "0ccef2f289e5dc2b773cd8d03c731018a424e7fa439d1ebba455229c17129176",
   "afterlogic-webmail/CVE-2024-58411.yaml": "2cea486ec0720b832a1835a737af8d7f14869811a4450e2900cf306bb8006f67",
   "bagisto/CVE-2024-58401.yaml": "8ca0d9f515a8b261f49610ca18992fa14a5a5a4ea8b6dce36d941e69297ed7f0",
   "ibm-verify-access/CVE-2024-40700.yaml": "71b25fcbcac046a940a4c73ce0208e6184146800e64ff20e7e4f619abef7df05",
@@ -638,7 +642,7 @@
   "wordpress-front-end-only-users/CVE-2024-13569.yaml": "f3fb554da4f4e6a784917c7e4c9eaffc2a25da73e0485c2477ce90e9d8343704",
   "wordpress-give/CVE-2024-35679.yaml": "47e621df82df8a807d68c44337f664d60ca0b033278143d81d2f12ffaf214ebe",
   "wordpress-js-paper/CVE-2024-49678.yaml": "09005c9ce3f2156d71f36f40718632d135f6fa9381beef0a0ef8a67c6b2a69d2",
-  "wordpress-latex2html/CVE-2024-49673.yaml": "3edea29710efcb599d6bec5d054f8af6571481cf572fd8d24a2a977b8ef882f4",
+  "wordpress-latex2html/CVE-2024-49673.yaml": "a49dc0a7cc48304c46179e774841716d2b2b948d1638ce736ad31e9868eb8890",
   "wordpress-post-timeline/CVE-2024-13571.yaml": "bebf611581dcda57eaafcc46549fdccf06bb307877009d7dd265004e2aeebc27",
   "wordpress-tube-video-ads-lite/CVE-2024-13625.yaml": "c4e0ff914f3fd7cc79df446cb7d2f00ecd198e5e87c529854df55c02e595b364",
   "wordpress-wp-docs/CVE-2024-35696.yaml": "47aa3ab7a504d8c20cb7ac9e75af0c1ec7ae7b5a2bf0f38b1412e5dd0407e5a3",
