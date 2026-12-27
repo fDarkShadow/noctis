@@ -954,6 +954,7 @@ group "default" {
     "confluence-setup-mock",
     "confluence-ssti-mock",
     "confluence-status-list-mo-xss-mock",
+    "consul-10086-mock",
     "consul-mock",
     "contact-form-entries-9843-mock",
     "contao-4335-mock",
@@ -3001,6 +3002,7 @@ group "default" {
     "lot5172-mock",
     "lot5176-wp-mock",
     "lot5194-mock",
+    "lot5196-wp-mock",
     "lot558-2026-mock",
     "lot565-2026-mock",
     "lot570-mock",
@@ -15590,6 +15592,15 @@ target "confluence-status-list-mo-xss-mock" {
   context    = "../docker/confluence-status-list-mo-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/confluence-status-list-mo-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "consul-10086-mock" {
+  name       = "consul-10086-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/consul-10086-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/consul-10086-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -33901,6 +33912,15 @@ target "lot5194-mock" {
   context    = "../docker/lot5194-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/lot5194-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "lot5196-wp-mock" {
+  name       = "lot5196-wp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lot5196-wp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lot5196-wp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

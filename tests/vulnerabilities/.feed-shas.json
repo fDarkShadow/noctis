@@ -1,4 +1,7 @@
 {
+  "consul/CVE-2024-10086.yaml": "7e6b0728324bad027a875addbf670dafa5f5ec09043e24f5d8486b532ce51119",
+  "wordpress-post-status-notifier/CVE-2024-10048.yaml": "53612f1e543b88df8be332104e067793e1c139f1ba6552638b96003a7a07a30d",
+  "wordpress-woo-edit-templates/CVE-2024-10049.yaml": "2f449758a695e0183f4dfe9ffd00160dc09e8039547da3b4fa9986ba5ca2a195",
   "wordpress-newsletter-popup/CVE-2024-3641.yaml": "d723f777dd9ca611ebf290ae24b62cba1ec05241186733dff15452a3186bbc53",
   "flowise/CVE-2024-36422.yaml": "ca2452d6f75e4d89f46d96fcb0e51fb84d97c1a3f3988a056912f1a0fed5b65c",
   "phormer/CVE-2024-34749.yaml": "e51b35578a8fddc3f147fb24351c195edeb3fd5a54d926cdc5eb9aec3685b00d",
