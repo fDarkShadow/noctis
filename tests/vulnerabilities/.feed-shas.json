@@ -18806,5 +18806,10 @@
   "wordpress-wp-estore/CVE-2024-6074.yaml": "eb23f8f0b6e65be59420dbe9d5082147a22ddd2796bb45942a584c45faa3e4ad",
   "wordpress-ultimate-auction/CVE-2024-6591.yaml": "a28c24dab4723fc6106638e30ff33c0f6ed5db8cea7120cab5ded9d3bb72332c",
   "wordpress-arforms-form-builder/CVE-2024-13785.yaml": "5ac9d62ab876e0e20af7357074dba772cb0c87ebcc5499b9af3aacbe8fadea3e",
-  "wordpress-civi-theme/CVE-2024-13772.yaml": "62856848cca4cb860fb79d6e452787f795b7553ee0a91bb6db73e341c7405b93"
+  "wordpress-civi-theme/CVE-2024-13772.yaml": "62856848cca4cb860fb79d6e452787f795b7553ee0a91bb6db73e341c7405b93",
+  "uber-grid/CVE-2024-13231.yaml": "5a5c3f71cf0f2608e494d3babf821fd2429759bbdfb0950986d35c561a395f2c",
+  "wordpress-qqworld-auto-save-images/CVE-2024-1324.yaml": "96fc0a253363db1566dfec3c0e42a112a563f5d7b9757a40d59f3961994215f3",
+  "wordpress-reales-wp/CVE-2024-13307.yaml": "493b976afa201ddf3e92a1a300476e7273b4e82ad7f1c8456238057386db29f4",
+  "wordpress-scratch-win/CVE-2024-13316.yaml": "61d4837a689495e9ead6639f58a910c85be73d3cf120655379501545b953e121",
+  "raptive-ads/CVE-2024-13364.yaml": "8bb6118a860b9d887170b4fdf05eb9562d7515f0556456327b29aeddac7b23c0"
 }
