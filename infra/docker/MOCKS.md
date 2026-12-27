@@ -22408,6 +22408,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## pretty-link-mock
 - wordpress-pretty-link/pretty-link-pretty-bar-xss
 
+## pricealert-lyrics-atlas-mock
+- wordpress-dynamic-url-seo/CVE-2024-52470
+- wordpress-extensions-for-elementor/CVE-2024-52471
+- wordpress-html5-lyrics-karaoke-player/CVE-2024-52473
+- wordpress-price-alert-woocommerce/CVE-2024-52469
+- wordpress-weather-atlas/CVE-2024-52472
+
 ## prime-cms-mock
 - prime-cms/CVE-2026-129941
 

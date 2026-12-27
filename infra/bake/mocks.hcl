@@ -4348,6 +4348,7 @@ group "default" {
     "presto-pagemanager-mock",
     "presto-player-mock",
     "pretty-link-mock",
+    "pricealert-lyrics-atlas-mock",
     "prime-cms-mock",
     "primefaces-1000486-mock",
     "print-invoice-56060-mock",
@@ -45892,6 +45893,15 @@ target "pretty-link-mock" {
   context    = "../docker/pretty-link-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/pretty-link-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "pricealert-lyrics-atlas-mock" {
+  name       = "pricealert-lyrics-atlas-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pricealert-lyrics-atlas-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pricealert-lyrics-atlas-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
