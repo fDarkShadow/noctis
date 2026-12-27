@@ -30205,6 +30205,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-cf7-antispam/CVE-2024-27961
 - wordpress-wp-mpdf/CVE-2024-27962
 
+## wp-lot5038-mock
+- wordpress-bulk-noindex-nofollow/CVE-2024-29791
+- wordpress-doneren-met-mollie/CVE-2024-29767
+- wordpress-pretty-link/CVE-2024-29770
+- wordpress-squirrly-seo/CVE-2024-29790
+- wordpress-wp-directory-kit/CVE-2024-29774
+
 ## wp-lot5041-mock
 - sunshine-photo-cart/CVE-2024-30194
 - wordpress-advanced-sermons/CVE-2024-29928
