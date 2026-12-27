@@ -2,7 +2,8 @@
 """WordPress plugin missing-authorization mock (CVE-2024-32776, -32675, -32805, -3295, -32509).
 
 MOCK_MODE=vuln|patched, LOT5155_PRODUCT selects the plugin, LOT5155_PREFIX a sub-directory install.
-LOT5155_VARIANT: other (another product), old (Order Limit 1.0.0), notoken (no token on any page),
+LOT5155_VARIANT: other (another product), old (a release that must only be read: Order Limit 1.0.0,
+Social Snap 1.3.4, User Registration 3.0.4.1), notoken (no token on any page),
 catchall (same success-looking answer to every request), libs (only bundled library assets)."""
 import os
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -20,6 +21,7 @@ REMOVED = '{"success":true,"data":{"message":"User profile picture removed succe
 README = {
     "apppresser": ("apppresser", "AppPresser - Mobile App Framework", "4.3.0", "4.3.1"),
     "orderlimit": ("wc-order-limit-lite", "Order Limit for WooCommerce", "2.0.0", "2.0.1"),
+    "socialsnap": ("socialsnap", "Social Share Buttons by Social Snap", "1.3.5", "1.3.6"),
     "userreg": ("user-registration", "User Registration - Custom Registration Form", "3.1.5", "3.2.0"),
 }
 
@@ -50,8 +52,8 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         url = urlsplit(self.path)
         if VARIANT == "catchall":
-            # Order Limit needs a matching readme before it sends its request
-            if not (PRODUCT == "orderlimit" and url.path.endswith("/readme.txt")):
+            # Order Limit and Social Snap need a matching readme before it sends its request
+            if not (PRODUCT in ("orderlimit", "socialsnap") and url.path.endswith("/readme.txt")):
                 return self._catchall()
         if not url.path.startswith(PREFIX + "/"):
             return self._send(404, "Not found")
@@ -61,7 +63,11 @@ class Handler(BaseHTTPRequestHandler):
             if path == "/wp-content/plugins/%s/readme.txt" % slug:
                 if VARIANT == "other":
                     return self._send(200, "=== Another Plugin ===\nStable tag: 1.0.0\n", "text/plain")
-                version = "1.0.0" if VARIANT == "old" else (vulnerable if VULN else fixed)
+                version = vulnerable if VULN else fixed
+                if VARIANT == "old":
+                    version = {"orderlimit": "1.0.0", "userreg": "3.0.4.1", "socialsnap": "trunk"}.get(PRODUCT, version)
+                if version == "trunk":
+                    return self._send(200, "=== %s ===\nStable tag: trunk\n\n== Changelog ==\n\n= 1.3.4 =\n- Fix\n" % title, "text/plain")
                 return self._send(200, "=== %s ===\nStable tag: %s\n" % (title, version), "text/plain")
         if PRODUCT == "costestimation" and path == "/":
             version = "10.1.76" if VULN else "10.1.77"
