@@ -2,7 +2,7 @@
 """WPCafe readme, home page form token and reservation AJAX handler (CVE-2024-1855).
 
 WPCAFE_MODE=vuln posts to the wpc_webhook address; patched sends nothing.
-WPCAFE_VERSION is the version announced by the readme, WPCAFE_NAME its title. Like the real plugin, the booking is
+WPCAFE_VERSION is the version announced by the readme, WPCAFE_NAME its title; only 2.2.23 publishes and checks a token. Like the real plugin, the booking is
 refused when the guest count differs from the number of seats, after the webhook was called.
 """
 import json
@@ -36,7 +36,8 @@ class Handler(BaseHTTPRequestHandler):
         if path == "/wp-content/plugins/wp-cafe/readme.txt":
             return self._send(200, "===%s===\nStable tag: %s\n" % (NAME, VERSION), "text/plain")
         if path == "/":
-            data = json.dumps([json.dumps({"_nonces": {"wpc_check_for_submission_nonce": NONCE}})])
+            nonces = {"wpc_check_for_submission_nonce": NONCE} if VERSION == "2.2.23" else {}
+            data = json.dumps([json.dumps({"_nonces": nonces})])
             return self._send(200, "<html><script>var wpc_form_client_data = %s;</script></html>" % data)
         return self._send(404, "Not found")
 
@@ -45,7 +46,7 @@ class Handler(BaseHTTPRequestHandler):
         form = {k: v[0] for k, v in parse_qs(self.rfile.read(length).decode()).items()}
         if urlsplit(self.path).path != "/wp-admin/admin-ajax.php" or form.get("action") != "wpc_check_for_submission":
             return self._send(400, "0")
-        if form.get("_wpc_nonce") != NONCE:
+        if VERSION == "2.2.23" and form.get("_wpc_nonce") != NONCE:
             return self._send(200, '{"success":false,"data":{"message":"Nonce verification failed!"}}', "application/json")
         url = form.get("wpc_webhook", "")
         if VULN and url.startswith("http://"):
