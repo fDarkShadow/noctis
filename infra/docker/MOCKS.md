@@ -12136,6 +12136,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-autoptimize/CVE-2023-2113
 - wordpress-auxin-elements/CVE-2026-89095
 - wordpress-awp-classifieds/CVE-2026-59550
+- wordpress-ba-plus/CVE-2024-22286
 - wordpress-back-button-widget/CVE-2023-51399
 - wordpress-backstage/CVE-2026-9842
 - wordpress-backup-backup/CVE-2023-6553
@@ -12822,6 +12823,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-post-smtp/CVE-2023-6875
 - wordpress-post-smtp/CVE-2023-7027
 - wordpress-post-views-counter/CVE-2021-24613
+- wordpress-post-views-stats/CVE-2024-22289
 - wordpress-powerpress/CVE-2026-104387
 - wordpress-ppv-live-webcams/CVE-2025-22663
 - wordpress-premium-addons-for-elementor/CVE-2021-24257
@@ -12921,6 +12923,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-seopress-for-mainwp/CVE-2025-48298
 - wordpress-sg-security/CVE-2023-0234
 - wordpress-shapepress-dsgvo/CVE-2019-15777
+- wordpress-shield-security/CVE-2024-22163
 - wordpress-shiprocket/CVE-2025-68051
 - wordpress-shortcodes-ultimate/CVE-2021-24525
 - wordpress-shortcodes-ultimate/CVE-2022-38086
@@ -13135,6 +13138,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-webp-converter-for-media/CVE-2021-25074
 - wordpress-webp-express/CVE-2019-15330
 - wordpress-webp-express/CVE-2019-15837
+- wordpress-webtoffee-pdf-invoices/CVE-2024-22288
 - wordpress-white-label-cms/CVE-2022-0422
 - wordpress-white-label-cms/CVE-2022-4302
 - wordpress-wholesale-for-woocommerce/CVE-2024-31297
@@ -23549,6 +23553,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## simpleid-mock
 - simpleid/CVE-2009-4972
+
+## simplemap-mock
+- wordpress-simplemap/CVE-2024-22282
 
 ## simply-classified-mock
 - simply-classified/simply-classified-adverts-sqli
