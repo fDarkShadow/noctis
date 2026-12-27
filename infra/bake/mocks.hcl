@@ -6165,6 +6165,7 @@ group "default" {
     "wordpress-event-tickets-2026-mock",
     "wordpress-eventin-3419-mock",
     "wordpress-events-manager-12987-mock",
+    "wordpress-events-manager-5889-mock",
     "wordpress-everest-forms-mock",
     "wordpress-everest-forms-pro-mock",
     "wordpress-express-checkout-mock",
@@ -6894,6 +6895,7 @@ group "default" {
     "wsal-54806-mock",
     "wsn-software-directory-3820-mock",
     "wso2-29464-mock",
+    "wso2-apim-5962-mock",
     "wso2-apim-9152-mock",
     "wso2-apim-mock",
     "wso2-carbon-detect-mock",
@@ -62280,6 +62282,15 @@ target "wordpress-events-manager-12987-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-events-manager-5889-mock" {
+  name       = "wordpress-events-manager-5889-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-events-manager-5889-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-events-manager-5889-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-everest-forms-mock" {
   name       = "wordpress-everest-forms-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -68837,6 +68848,15 @@ target "wso2-29464-mock" {
   context    = "../docker/wso2-29464-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wso2-29464-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wso2-apim-5962-mock" {
+  name       = "wso2-apim-5962-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wso2-apim-5962-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wso2-apim-5962-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

@@ -9326,6 +9326,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-motorix-theme/CVE-2026-62004
 - wordpress-motors-events/CVE-2025-47586
 - wordpress-motors-theme/CVE-2025-4322
+- wordpress-music-request-manager/CVE-2024-6018
 - wordpress-muzicon-theme/CVE-2026-62005
 - wordpress-mycurator/CVE-2024-29139
 - wordpress-myour/CVE-2025-67615
@@ -9575,6 +9576,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wp-extended/CVE-2024-8117
 - wp-extended/CVE-2024-8119
 - wpadverts/CVE-2024-10890
+- wso2/CVE-2024-5848
 - wso2/CVE-2025-10611
 - yeswiki/CVE-2026-104445
 - yoshop/CVE-2025-56161
@@ -29003,6 +29005,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-events-manager-12987-mock
 - wordpress-events-manager/CVE-2026-12987
 
+## wordpress-events-manager-5889-mock
+- wordpress-events-manager/CVE-2024-5889
+
 ## wordpress-everest-forms-mock
 - wordpress-everest-forms/CVE-2025-1128
 - wordpress-everest-forms/CVE-2025-3439
@@ -32092,6 +32097,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wso2-29464-mock
 - wso2/CVE-2022-29464
+
+## wso2-apim-5962-mock
+- wso2/CVE-2024-5962
 
 ## wso2-apim-9152-mock
 - wso2/CVE-2025-9152
