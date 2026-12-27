@@ -419,6 +419,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - aiopmsd/CVE-2018-25418
 - aiopmsd/CVE-2018-25419
 
+## airc-mynet-xss-mock
+- airc-mynet/CVE-2024-25812
+- airc-mynet/CVE-2024-25814
+
 ## aircontrol-mock
 - ubiquiti-aircontrol/CVE-2020-37052
 
@@ -2881,6 +2885,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## chuanhuchatgpt-mock
 - chuanhuchatgpt/CVE-2024-2217
+
+## churchcrm-25895-mock
+- churchcrm/CVE-2024-25895
 
 ## churchcrm-39339-mock
 - churchcrm/CVE-2026-39339
@@ -7467,6 +7474,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## havalite-upload-mock
 - havalite/CVE-2013-10055
+
+## hawki-25976-mock
+- hawki/CVE-2024-25976
 
 ## haxcms-mock
 - haxcms/CVE-2025-54137
@@ -17903,6 +17913,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## matt-wright-guestbook-mock
 - matt-wright-guestbook/CVE-1999-1053
 
+## mattermost-2445-mock
+- mattermost/CVE-2024-2445
+
 ## mattermost-detect-mock
 - mattermost/mattermost-detect
 
@@ -23036,6 +23049,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## propertyhive-applicant-export-mock
 - wordpress-propertyhive/CVE-2025-66088
+
+## prophoenix-ordat-gppremium-hfcm-mock
+- ordat-foss-online/CVE-2024-34335
+- prophoenix-law-rms/CVE-2024-34321
+- prophoenix-law-rms/CVE-2024-34326
+- wordpress-gp-premium/CVE-2024-3469
+- wordpress-header-footer-code-manager-pro/CVE-2024-3473
 
 ## proquiz-mock
 - proquiz/proquiz-admin-login-sqli
