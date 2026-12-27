@@ -2419,6 +2419,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## butterfly-organizer-mock
 - butterfly-organizer/CVE-2008-6328
 
+## bwpostman-mock
+- joomla-bwpostman/CVE-2026-156699
+
 ## byob-mock
 - byob/CVE-2024-45256
 
@@ -5312,6 +5315,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## easycafe-mock
 - easycafe/CVE-2025-34119
+
+## easydiscuss-mock
+- joomla-easydiscuss/CVE-2026-155584
+- joomla-easydiscuss/CVE-2026-156692
 
 ## easyform-entry-report-mock
 - wordpress-easy-form/CVE-2025-66117
