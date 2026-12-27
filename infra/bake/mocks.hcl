@@ -2976,6 +2976,7 @@ group "default" {
     "lot5072-wp-xss-mock",
     "lot5086-wp-xss-mock",
     "lot5100-wp-mock",
+    "lot5125-wp-mock",
     "lot514-mock",
     "lot516-mock",
     "lot558-2026-mock",
@@ -4347,6 +4348,7 @@ group "default" {
     "presto-pagemanager-mock",
     "presto-player-mock",
     "pretty-link-mock",
+    "pricealert-lyrics-atlas-mock",
     "prime-cms-mock",
     "primefaces-1000486-mock",
     "print-invoice-56060-mock",
@@ -6058,6 +6060,7 @@ group "default" {
     "wordpress-cve-2024-lot5050-mock",
     "wordpress-cve-2024-lot5092-mock",
     "wordpress-cve-2024-lot5103-mock",
+    "wordpress-cve-2024-revi-jtexpress-mock",
     "wordpress-dash-mock",
     "wordpress-debug-tool-mock",
     "wordpress-debugger-troubleshooter-mock",
@@ -6116,6 +6119,7 @@ group "default" {
     "wordpress-hb-audio-gallery-mock",
     "wordpress-hd-webplayer-mock",
     "wordpress-helloprint-mock",
+    "wordpress-help-scout-mock",
     "wordpress-hiecor-mock",
     "wordpress-hippoo-mock",
     "wordpress-iframe-admin-pages-mock",
@@ -6189,7 +6193,9 @@ group "default" {
     "wordpress-lot497-mock",
     "wordpress-lot5058-mock",
     "wordpress-lot5090-mock",
+    "wordpress-lot5110-mock",
     "wordpress-lot5111-mock",
+    "wordpress-lot5124-mock",
     "wordpress-lot57-mock",
     "wordpress-lot609-mock",
     "wordpress-lot634-mock",
@@ -6250,6 +6256,7 @@ group "default" {
     "wordpress-product-sales-reporting-mock",
     "wordpress-product-website-showcase-mock",
     "wordpress-project-notebooks-mock",
+    "wordpress-propertyshift-mock",
     "wordpress-purity-of-soul-mock",
     "wordpress-qode-themes-poi-mock",
     "wordpress-qrcdr-mock",
@@ -33618,6 +33625,15 @@ target "lot5100-wp-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "lot5125-wp-mock" {
+  name       = "lot5125-wp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lot5125-wp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lot5125-wp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "lot514-mock" {
   name       = "lot514-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -45880,6 +45896,15 @@ target "pretty-link-mock" {
   context    = "../docker/pretty-link-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/pretty-link-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "pricealert-lyrics-atlas-mock" {
+  name       = "pricealert-lyrics-atlas-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pricealert-lyrics-atlas-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pricealert-lyrics-atlas-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -61193,6 +61218,15 @@ target "wordpress-cve-2024-lot5103-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-cve-2024-revi-jtexpress-mock" {
+  name       = "wordpress-cve-2024-revi-jtexpress-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-cve-2024-revi-jtexpress-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-cve-2024-revi-jtexpress-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-dash-mock" {
   name       = "wordpress-dash-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -61712,6 +61746,15 @@ target "wordpress-helloprint-mock" {
   context    = "../docker/wordpress-helloprint-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-helloprint-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-help-scout-mock" {
+  name       = "wordpress-help-scout-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-help-scout-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-help-scout-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -62372,12 +62415,30 @@ target "wordpress-lot5090-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-lot5110-mock" {
+  name       = "wordpress-lot5110-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-lot5110-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-lot5110-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-lot5111-mock" {
   name       = "wordpress-lot5111-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
   context    = "../docker/wordpress-lot5111-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-lot5111-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-lot5124-mock" {
+  name       = "wordpress-lot5124-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-lot5124-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-lot5124-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -62918,6 +62979,15 @@ target "wordpress-project-notebooks-mock" {
   context    = "../docker/wordpress-project-notebooks-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-project-notebooks-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-propertyshift-mock" {
+  name       = "wordpress-propertyshift-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-propertyshift-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-propertyshift-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
