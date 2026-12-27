@@ -18285,6 +18285,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## memcached-tcp-mock
 - general/memcached-tcp-exposed
 
+## memos-29028-mock
+- memos/CVE-2024-29028
+
 ## memos-29029-mock
 - memos/CVE-2024-29029
 
@@ -30879,6 +30882,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-blog-designer-pack-31082-mock
 - wordpress-blog-designer-pack/CVE-2025-31082
 
+## wp-blossom-spa-mock
+- wordpress-blossom-spa-theme/CVE-2024-2107
+
 ## wp-bradesco-5916-mock
 - wordpress/CVE-2013-5916
 
@@ -31860,6 +31866,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-ninja-forms/CVE-2024-0685
 - wordpress-woo-manage-fraud-orders/CVE-2024-9937
 - wordpress-wp-photo-album-plus/CVE-2024-9951
+
+## wp-lot5308-mock
+- wordpress-buddyforms/CVE-2024-30198
+- wordpress-relevanssi/CVE-2024-3214
+- wordpress-user-rights-access-manager/CVE-2024-31122
 
 ## wp-lot5309-mock
 - wordpress-code-insert-manager/CVE-2024-32547
