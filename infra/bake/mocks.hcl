@@ -5202,6 +5202,7 @@ group "default" {
     "thecartpress-register-mock",
     "theia-mock",
     "themegoods-theme-poi-mock",
+    "themehorse-pdfinvoices-mock",
     "themerex-lfi-lot616-mock",
     "themify-product-filter-mock",
     "theserver-mock",
@@ -53378,6 +53379,15 @@ target "themegoods-theme-poi-mock" {
   context    = "../docker/themegoods-theme-poi-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/themegoods-theme-poi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "themehorse-pdfinvoices-mock" {
+  name       = "themehorse-pdfinvoices-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/themehorse-pdfinvoices-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/themehorse-pdfinvoices-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
