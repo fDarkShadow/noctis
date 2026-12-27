@@ -22,7 +22,7 @@ CATCH_ALL = os.environ.get("CATCH_ALL") == "1"
 
 # slug: (readme title, contributor, affected release, fixed release, extra description)
 PLUGINS = {
-    "wti-like-post": ("=== WTI Like Post ===", "webtechideas", "1.4.6", "1.4.7", ""),
+    "wti-like-post": ("=== WTI Like Post ===", "webtechideas", "1.4.7", "1.4.8", ""),
     "democracy-poll": ("=== Plugin Name ===", "Tkama", "6.0.3", "6.0.4", "Democracy Poll "),
     "directorist": ("\ufeff=== Directorist - WordPress Business Directory Plugin with Classified Ads Listings ===", "wpwax", "7.8.6", "7.9.0", ""),
     "media-cleaner": ("=== Media Cleaner: Clean your WordPress! ===", "TigrouMeow", "6.7.2", "6.7.3", ""),
