@@ -989,6 +989,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## arcgis-server-mock
 - arcgis-server/CVE-2024-51961
 
+## archer-mock
+- archer/CVE-2024-26309
+
 ## archibus-mock
 - archibus/CVE-2026-107187
 - archibus/CVE-2026-107188
@@ -5849,6 +5852,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## essential-wp-real-estate-mock
 - wordpress-essential-wp-real-estate/CVE-2024-13318
+
+## estatik-dpd-wp-mock
+- wordpress-auto-amazon-links/CVE-2024-9349
+- wordpress-dpd-baltic/CVE-2024-9350
+- wordpress-estatik-mortgage-calculator/CVE-2024-9354
+- wordpress-popularis-extra/CVE-2024-9353
+- wordpress-yotpo/CVE-2024-9356
 
 ## esva-mock
 - esva/CVE-2012-10046
@@ -20324,6 +20334,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## netapp-ontap-detect-mock
 - netapp/netapp-data-ontap-detect
 
+## netapp-storagegrid-mock
+- netapp-storagegrid/CVE-2024-21984
+
 ## netart-car-portal-login-mock
 - netart-car-portal/login-sqli
 
@@ -32342,6 +32355,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wpn-xm-xss-mock
 - wpn-xm/wpn-xm-webinterface-page-xss
+
+## wporder-exposure-mock
+- wordpress-1-click-migration/CVE-2024-13609
+- wordpress-order-attachments-for-woocommerce/CVE-2024-13638
+- wordpress-order-export-and-more-for-woocommerce/CVE-2024-13623
+- wordpress-woo-refund-and-exchange-lite/CVE-2024-13641
+- wordpress-woocommerce-delivery-notes/CVE-2024-13640
 
 ## wppa-6379-mock
 - wordpress/CVE-2026-6379
