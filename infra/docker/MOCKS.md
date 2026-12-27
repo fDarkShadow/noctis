@@ -29425,6 +29425,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-woo-pdf-invoice-builder/CVE-2024-11276
 - wordpress-wpdm-premium-packages/CVE-2024-11225
 
+## wordpress-lot5241-mock
+- wordpress-booking-package/CVE-2024-13508
+- wordpress-cf7-email-spam-blocker/CVE-2024-13467
+- wordpress-guten-free-options/CVE-2024-13492
+- wordpress-simply-schedule-appointments/CVE-2024-13431
+- wordpress-wp-inventory-manager/CVE-2024-13434
+
 ## wordpress-lot57-mock
 - wordpress-contact-form-extender-for-divi-builder/CVE-2026-40769
 - wordpress-motive-commerce-search/CVE-2026-42664
