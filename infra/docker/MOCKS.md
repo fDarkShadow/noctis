@@ -13241,6 +13241,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-all-import/CVE-2022-2711
 - wordpress-wp-all-import/CVE-2022-3418
 - wordpress-wp-all-import/CVE-2022-36386
+- wordpress-wp-armour/CVE-2024-29091
 - wordpress-wp-asset-clean-up/CVE-2021-24937
 - wordpress-wp-asset-clean-up/CVE-2021-24983
 - wordpress-wp-booking-calendar/CVE-2024-1207
@@ -28912,7 +28913,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress/CVE-2015-10138-rce
 
 ## wordpress-wp-armour-mock
-- wordpress-wp-armour/CVE-2024-29091
+- wordpress-wp-armour/CVE-2024-29091-reflection
 
 ## wordpress-wp-autokeyword-mock
 - wordpress-wp-autokeyword/CVE-2025-31579
