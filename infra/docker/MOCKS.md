@@ -3900,6 +3900,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## current-students-mock
 - current-students/CVE-2025-50870
 
+## custombanners-rabbitloader-wp-mock
+- wordpress-custom-banners/CVE-2024-8799
+- wordpress-rabbit-loader/CVE-2024-8800
+- wordpress-store-exporter/CVE-2024-8793
+- wordpress-wp-booking-system/CVE-2024-8797
+
 ## customer-support-system-mock
 - sourcecodester-customer-support-system/CVE-2025-70141
 
