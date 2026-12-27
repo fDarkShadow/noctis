@@ -28598,6 +28598,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-language-switcher-for-transposh-32695-mock
 - wordpress-language-switcher-for-transposh/CVE-2024-32695
 
+## wordpress-ldd-mock
+- wordpress-ldd-directory-lite/CVE-2024-54288
+
 ## wordpress-leadsnap-mock
 - wordpress-leadsnap/CVE-2026-90888
 
@@ -28923,6 +28926,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-infinite-slider/CVE-2024-52461
 - wordpress-post-by-email/CVE-2024-52463
 - wordpress-wpec-style-email/CVE-2024-52462
+
+## wordpress-lot5119-mock
+- wordpress-csv-to-html/CVE-2024-54275
+- wordpress-imagerecycle/CVE-2024-54266
+- wordpress-ldd-directory-lite/CVE-2024-54288
+- wordpress-octrace-support/CVE-2024-54274
+- wordpress-role-includer/CVE-2024-54290
 
 ## wordpress-lot5124-mock
 - wordpress-3d-avatar-user-profile/CVE-2024-54358
