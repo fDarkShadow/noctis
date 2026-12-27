@@ -6278,6 +6278,7 @@ group "default" {
     "wordpress-watchtowerhq-mock",
     "wordpress-wc-sudan-payment-gateway-mock",
     "wordpress-wcpa-pro-mock",
+    "wordpress-wcpt-ajax-mock",
     "wordpress-whois-5194-mock",
     "wordpress-woo-events-mock",
     "wordpress-woo-product-design-mock",
@@ -63069,6 +63070,15 @@ target "wordpress-wcpa-pro-mock" {
   context    = "../docker/wordpress-wcpa-pro-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-wcpa-pro-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-wcpt-ajax-mock" {
+  name       = "wordpress-wcpt-ajax-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-wcpt-ajax-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-wcpt-ajax-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
