@@ -17600,6 +17600,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-spiffy-calendar/CVE-2024-30427
 - wordpress-users-customers-import-export-for-wp-woocommerce/CVE-2024-32835
 
+## lot5334-wp-mock
+- wordpress-directorist/CVE-2024-12041
+- wordpress-evergreen-content-poster/CVE-2024-12071
+- wordpress-friends/CVE-2024-12028
+- wordpress-learndash/CVE-2024-1208
+- wordpress-learndash/CVE-2024-1209
+
 ## lot558-2026-mock
 - dagu/CVE-2026-126752
 - dialoqbase/CVE-2026-63189
