@@ -6019,6 +6019,7 @@ group "default" {
     "wordpress-ad-manager-wd-mock",
     "wordpress-add-product-frontend-mock",
     "wordpress-adirectory-mock",
+    "wordpress-admin-link-xss-mock",
     "wordpress-ads-pro-mock",
     "wordpress-adsense-49713-mock",
     "wordpress-advance-product-search-mock",
@@ -60910,6 +60911,15 @@ target "wordpress-adirectory-mock" {
   context    = "../docker/wordpress-adirectory-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-adirectory-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-admin-link-xss-mock" {
+  name       = "wordpress-admin-link-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-admin-link-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-admin-link-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
