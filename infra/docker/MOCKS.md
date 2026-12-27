@@ -3528,6 +3528,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## convertforms-65758-mock
 - joomla-convert-forms/CVE-2026-65758
 
+## convhelper-pbpro-mock
+- wordpress-conversion-helper/CVE-2024-10676
+- wordpress-profile-builder/CVE-2024-22142
+
 ## convoy-52562-mock
 - convoy/CVE-2025-52562
 
@@ -28278,10 +28282,6 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-blocksy-companion/CVE-2026-107645
 - wordpress-expivi/CVE-2026-103889
 - wordpress-extensions-for-cf7/CVE-2026-94589
-
-## wordpress-lot5021-mock
-- wordpress-conversion-helper/CVE-2024-10676
-- wordpress-profile-builder/CVE-2024-22142
 
 ## wordpress-lot57-mock
 - wordpress-contact-form-extender-for-divi-builder/CVE-2026-40769

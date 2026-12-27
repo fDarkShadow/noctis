@@ -949,6 +949,7 @@ group "default" {
     "contentkeeper-mock",
     "context-forge-sandbox-mock",
     "convertforms-65758-mock",
+    "convhelper-pbpro-mock",
     "convoy-52562-mock",
     "cookie-object-mock",
     "copilot-mock",
@@ -6131,7 +6132,6 @@ group "default" {
     "wordpress-lot442-mock",
     "wordpress-lot490-mock",
     "wordpress-lot497-mock",
-    "wordpress-lot5021-mock",
     "wordpress-lot57-mock",
     "wordpress-lot609-mock",
     "wordpress-lot634-mock",
@@ -15389,6 +15389,15 @@ target "convertforms-65758-mock" {
   context    = "../docker/convertforms-65758-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/convertforms-65758-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "convhelper-pbpro-mock" {
+  name       = "convhelper-pbpro-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/convhelper-pbpro-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/convhelper-pbpro-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -61753,15 +61762,6 @@ target "wordpress-lot497-mock" {
   context    = "../docker/wordpress-lot497-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-lot497-mock:${variant}"]
-  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
-}
-
-target "wordpress-lot5021-mock" {
-  name       = "wordpress-lot5021-mock-${variant}"
-  matrix     = { variant = ["vuln", "patched"] }
-  context    = "../docker/wordpress-lot5021-mock"
-  dockerfile = "Dockerfile.${variant}"
-  tags       = ["noctis/wordpress-lot5021-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
