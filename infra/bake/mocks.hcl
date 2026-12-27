@@ -4695,6 +4695,7 @@ group "default" {
     "sawmill-users-cfg-mock",
     "scadabr-mock",
     "scalar-30118-mock",
+    "schneider-hdpm6000-mock",
     "schneider-modicon-m340-detect-mock",
     "schneider-quantum-ftp-mock",
     "school-erp-mock",
@@ -49002,6 +49003,14 @@ target "scalar-30118-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/scalar-30118-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "schneider-hdpm6000-mock" {
+  name       = "schneider-hdpm6000-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/schneider-hdpm6000-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/schneider-hdpm6000-mock:${variant}"]
 }
 
 target "schneider-modicon-m340-detect-mock" {

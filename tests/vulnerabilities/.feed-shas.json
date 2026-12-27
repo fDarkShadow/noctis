@@ -18018,5 +18018,9 @@
   "wordpress-easy-language-switcher/CVE-2024-56029.yaml": "daaa6a7def754dd39897d1da63564c30e25628d746c03900a0838577f33a14e0",
   "wordpress-leads-crm/CVE-2024-56027.yaml": "6d7f4a662de06ab192e31042c83956771bbe73f50a317aa2070095114f5dd475",
   "wordpress-lemonade-sna-pinterest/CVE-2024-56028.yaml": "6f41a4fd69960ec9247fb94b6cbb20dfb4d3287ced0d96400d7a6b14b77b6b9c",
-  "wordpress-simple-proxy/CVE-2024-56026.yaml": "56c235ea2e90d17bbcc63253a6739b52dfa9197a5fa245160eeef5575faa221c"
+  "wordpress-simple-proxy/CVE-2024-56026.yaml": "56c235ea2e90d17bbcc63253a6739b52dfa9197a5fa245160eeef5575faa221c",
+  "schneider-hdpm6000/CVE-2024-10498.yaml": "7b4f685776a47520dac1fe9706f3b7136b5c38773191b9ee5b6a8f65ae520bd3",
+  "wordpress-elex-dynamic-pricing/CVE-2024-12266.yaml": "5cea0bb665d996dc5867a3d466b2d32dc83eb976d92f0bf0c40c13f66d06a34f",
+  "wordpress-welaunch-gdpr/CVE-2024-11069.yaml": "c2c2b90e00bd49ddc04f707e790a74b5198c39db50050b8be215364b614863e2",
+  "wordpress-woodmart/CVE-2024-12333.yaml": "81dafc48e208bdc2972238fb42b409fb192f30f10653a9be61836192ac0ed1d2"
 }
