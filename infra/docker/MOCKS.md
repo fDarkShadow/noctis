@@ -2247,6 +2247,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-fwduvp/CVE-2025-49430
 - wordpress-tabby-checkout/CVE-2025-68035
 
+## bpsearch-fvplayer-xss-mock
+- wordpress-bp-profile-search/CVE-2024-22293
+- wordpress-email-subscribers/CVE-2024-22300
+- wordpress-fv-wordpress-flowplayer/CVE-2024-22299
+- wordpress-simply-schedule-appointments/CVE-2024-22311
+- wordpress-wp-lister-for-ebay/CVE-2024-22307
+
 ## brainkeeper-corp-search-xss-mock
 - brainkeeper/brainkeeper-corp-search-xss
 
@@ -29931,6 +29938,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-invetex-theme/CVE-2026-62123
 - wordpress-law-office-theme/CVE-2026-62120
 - wordpress-n7-golf-club-theme/CVE-2026-62124
+
+## wp-lot5026-mock
+- wordpress-biteship/CVE-2024-24866
+- wordpress-calculatorpro-calculators/CVE-2024-24847
+- wordpress-portugal-ctt-tracking/CVE-2024-24878
+- wordpress-pt-sign-ups/CVE-2024-24848
+- wordpress-wonder-slider-lite/CVE-2024-24877
 
 ## wp-lot532-mock
 - wordpress-emojination-theme/CVE-2026-62014
