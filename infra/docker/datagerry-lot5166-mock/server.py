@@ -2,7 +2,8 @@
 """Mock for DATAGerry (CVE-2024-50967) and the WordPress plugins WP Menu Image, WP Travel and Master Addons.
 
 LOT5166_MODE: vuln | patched | guarded (affected version, probe refused) | noprobe (affected version, probed route
-missing) | catchall (every request gets the same reply). LOT5166_DIR: WordPress subdirectory.
+missing) | catchall (every request gets the same reply). LOT5166_DIR: WordPress subdirectory. LOT5166_VERSION: readme
+version override.
 """
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -35,6 +36,9 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
     def _missing(self):
+        # noprobe: the REST API itself is unreachable; otherwise WordPress says the route does not exist
+        if MODE == "noprobe":
+            return self._send(404, "Not found", "text/html")
         self._send(404, '{"code":"rest_no_route"}')
 
     def do_GET(self):
@@ -53,7 +57,7 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(401, '{"description":"The server could not verify that you are authorized"}')
         for slug, (title, old, new) in PLUGINS.items():
             if path == "%s/wp-content/plugins/%s/readme.txt" % (DIR, slug):
-                return self._send(200, "%s\nStable tag: %s\n" % (title, new if NEW else old), "text/plain")
+                return self._send(200, "%s\nStable tag: %s\n" % (title, os.environ.get("LOT5166_VERSION") or (new if NEW else old)), "text/plain")
         if path == DIR + "/wp-json/masteraddons/v2/select2/singular_list/":
             if MODE == "vuln":
                 return self._send(200, '{"results":[{"id":2,"text":"Sample Page"}]}')
