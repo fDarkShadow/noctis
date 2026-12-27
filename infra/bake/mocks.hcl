@@ -6297,6 +6297,7 @@ group "default" {
     "wordpress-story-chief-mock",
     "wordpress-support-ticket-system-mock",
     "wordpress-sureforms-berqwp-cf7-mock",
+    "wordpress-svt-simple-mock",
     "wordpress-tableon-mock",
     "wordpress-tagninja-mock",
     "wordpress-team-118group-mock",
@@ -63339,6 +63340,15 @@ target "wordpress-sureforms-berqwp-cf7-mock" {
   context    = "../docker/wordpress-sureforms-berqwp-cf7-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-sureforms-berqwp-cf7-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-svt-simple-mock" {
+  name       = "wordpress-svt-simple-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-svt-simple-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-svt-simple-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

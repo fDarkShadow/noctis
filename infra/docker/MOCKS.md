@@ -12285,6 +12285,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-air-supply-theme/CVE-2025-69110
 - wordpress-ait-csv-import-export/CVE-2020-36849
 - wordpress-aiwu/CVE-2026-65507
+- wordpress-ajax-content-filter/CVE-2024-51717
 - wordpress-ajax-search-lite/CVE-2026-16258
 - wordpress-ali2woo-lite/CVE-2024-37211
 - wordpress-alisha-williams-theme/CVE-2026-65572
@@ -12478,6 +12479,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-custom-sidebars/CVE-2017-18511
 - wordpress-customily/CVE-2024-1774
 - wordpress-cyr3lat/CVE-2022-4290
+- wordpress-dashing-memberships/CVE-2024-51760
 - wordpress-data-tables-generator-by-supsystic/CVE-2020-12075
 - wordpress-data-tables-generator-by-supsystic/CVE-2020-12076
 - wordpress-debug-log-manager/CVE-2024-32582
@@ -13220,6 +13222,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-simple-login-log/CVE-2025-49438
 - wordpress-simple-membership/CVE-2016-10884
 - wordpress-simple-membership/CVE-2019-14328
+- wordpress-simple-modal/CVE-2024-51718
+- wordpress-simplistic-seo/CVE-2024-51719
 - wordpress-simply-schedule-appointments/CVE-2026-92245
 - wordpress-simply-static/CVE-2024-32825
 - wordpress-single-sign-on-for-tng/CVE-2026-15964
@@ -29181,6 +29185,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-searchpro/CVE-2025-7443
 - wordpress-sureforms/CVE-2025-6691
 - wordpress-sureforms/CVE-2025-6742
+
+## wordpress-svt-simple-mock
+- wordpress-svt-simple/CVE-2024-51759
 
 ## wordpress-tableon-mock
 - wordpress-tableon/CVE-2026-18881
