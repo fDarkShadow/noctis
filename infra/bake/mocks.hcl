@@ -74,6 +74,7 @@ group "default" {
     "adb-mock",
     "adcon-a840-detect-mock",
     "adcon-a840-telnet-mock",
+    "adfo-4104-mock",
     "adforest-mock",
     "adguard-h2c-mock",
     "adh-web-server-variable-cgi-mock",
@@ -128,6 +129,7 @@ group "default" {
     "aio-sandbox-mock",
     "aiocp-mock",
     "aiopmsd-mock",
+    "airc-mynet-35321-mock",
     "aircontrol-mock",
     "airflow-13927-mock",
     "airflow-45784-mock",
@@ -166,6 +168,7 @@ group "default" {
     "ale-mock",
     "alefmentor-mock",
     "alerta-mock",
+    "alfresco-40347-mock",
     "alfresco-transform-mock",
     "alienform-mock",
     "alienor-mock",
@@ -3716,6 +3719,7 @@ group "default" {
     "nuxt-vitenode-mock",
     "nvidia-dynamo-mock",
     "nvms9000-mock",
+    "oahms-40484-mock",
     "oathkeeper-mock",
     "oauth2-proxy-mock",
     "obby-service-detect-mock",
@@ -7759,6 +7763,15 @@ target "adcon-a840-telnet-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "adfo-4104-mock" {
+  name       = "adfo-4104-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/adfo-4104-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/adfo-4104-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "adforest-mock" {
   name       = "adforest-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -8241,6 +8254,15 @@ target "aiopmsd-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "airc-mynet-35321-mock" {
+  name       = "airc-mynet-35321-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/airc-mynet-35321-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/airc-mynet-35321-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "aircontrol-mock" {
   name       = "aircontrol-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -8579,6 +8601,15 @@ target "alerta-mock" {
   context    = "../docker/alerta-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/alerta-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "alfresco-40347-mock" {
+  name       = "alfresco-40347-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/alfresco-40347-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/alfresco-40347-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -40337,6 +40368,15 @@ target "nvms9000-mock" {
   context    = "../docker/nvms9000-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/nvms9000-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "oahms-40484-mock" {
+  name       = "oahms-40484-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/oahms-40484-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/oahms-40484-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
