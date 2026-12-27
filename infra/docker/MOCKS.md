@@ -16475,6 +16475,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-woo-product-feed-pro/CVE-2024-24800
 - wordpress-wp-editor/CVE-2024-24700
 
+## lot5035-wp-xss-mock
+- wordpress-advanced-access-manager/CVE-2024-29127
+- wordpress-coupon-affiliates/CVE-2024-29125
+- wordpress-post-smtp/CVE-2024-29128
+- wordpress-specific-content-for-mobile/CVE-2024-29126
+- wordpress-woocommerce-license-manager/CVE-2024-29121
+
 ## lot514-mock
 - archon/CVE-2026-111322
 - openhealth/CVE-2026-111312
