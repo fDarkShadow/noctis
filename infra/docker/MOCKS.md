@@ -9067,6 +9067,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-case-theme-user/CVE-2025-5804
 - wordpress-ced-good-market-integration/CVE-2025-68877
 - wordpress-cf7-multi-step/CVE-2024-47331
+- wordpress-cf7-redirect-thank-you-page/CVE-2024-10685
 - wordpress-cf7-styler/CVE-2025-54028
 - wordpress-cf7-zoho/CVE-2025-49330
 - wordpress-check-pincode-for-woocommerce/CVE-2024-54333
@@ -9081,6 +9082,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-cm-download-manager/CVE-2025-30910
 - wordpress-cnvrse/CVE-2025-69394
 - wordpress-configure-smtp/CVE-2024-27192
+- wordpress-contact-form-7-paypal-add-on/CVE-2024-10683
 - wordpress-contact-form-7-paypal-add-on/CVE-2024-29130
 - wordpress-contact-form-7-paypal-add-on/CVE-2024-48021
 - wordpress-contact-form-to-any-api/CVE-2024-7617
@@ -9208,6 +9210,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-kelly-young-theme/CVE-2025-69141
 - wordpress-kiamo-theme/CVE-2025-31633
 - wordpress-kleo-theme/CVE-2024-56209
+- wordpress-kognetiks-chatbot/CVE-2024-10684
 - wordpress-kossy-theme/CVE-2025-52807
 - wordpress-kundgenerator/CVE-2024-54319
 - wordpress-laboom-theme/CVE-2025-31632
@@ -9472,6 +9475,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wpbot-pro/CVE-2024-13091
 - wordpress-wpbot-pro/CVE-2025-47582
 - wordpress-wpeventplus/CVE-2025-47581
+- wordpress-wpfunnels/CVE-2024-10792
 - wordpress-wpguppy/CVE-2024-49222
 - wordpress-wplms/CVE-2024-56042
 - wordpress-wplms/CVE-2024-56045
@@ -11136,6 +11140,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - phpipam/CVE-2023-0678
 - phpipam/CVE-2023-1211
 - phpipam/CVE-2023-1212
+- phpipam/CVE-2024-10727
 - phpipam/CVE-2026-67602
 - phplist/CVE-2017-20029
 - phplist/CVE-2017-20030
