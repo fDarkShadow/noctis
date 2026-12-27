@@ -29732,6 +29732,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-html5avmanager-upload-mock
 - wordpress/wp-html5avmanager-custom-php-upload
 
+## wp-icdm-lot5068-mock
+- pepperl-fuchs-icdm-rx/CVE-2024-38502
+- wordpress-codoc/CVE-2024-37961
+- wordpress-mbe-eship/CVE-2024-37953
+- wordpress-predictive-search/CVE-2024-38669
+- wordpress-simple-responsive-slider/CVE-2024-37954
+
 ## wp-icons-factory-mock
 - wordpress-icons-factory/CVE-2025-7778
 
