@@ -28843,6 +28843,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-hmd-theme/CVE-2024-54350
 - wordpress-wp-quick-shop/CVE-2024-54344
 
+## wordpress-lot5141-mock
+- wordpress-meintopf/CVE-2024-13876
+- wordpress-my-quota/CVE-2024-13880
+- wordpress-passbeemedia-web-push-notification/CVE-2024-13877
+- wordpress-spotbot/CVE-2024-13878
+- wordpress-wp-pmanager/CVE-2024-13875
+
 ## wordpress-lot57-mock
 - wordpress-contact-form-extender-for-divi-builder/CVE-2026-40769
 - wordpress-motive-commerce-search/CVE-2026-42664
