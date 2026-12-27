@@ -128,6 +128,7 @@ group "default" {
     "aio-sandbox-mock",
     "aiocp-mock",
     "aiopmsd-mock",
+    "airc-mynet-xss-mock",
     "aircontrol-mock",
     "airflow-13927-mock",
     "airflow-45784-mock",
@@ -756,6 +757,7 @@ group "default" {
     "chromic-pdf-mock",
     "chronoframe-mock",
     "chuanhuchatgpt-mock",
+    "churchcrm-25895-mock",
     "churchcrm-39339-mock",
     "chyrp-2743-mock",
     "chyrp-2744-mock",
@@ -2058,6 +2060,7 @@ group "default" {
     "hastymail-4541-mock",
     "hastymail-4542-mock",
     "havalite-upload-mock",
+    "hawki-25976-mock",
     "haxcms-mock",
     "hcl-domino-detect-mock",
     "headlessx-redis-mock",
@@ -3163,6 +3166,7 @@ group "default" {
     "material-dashboard-mock",
     "mathopd-1050-mock",
     "matt-wright-guestbook-mock",
+    "mattermost-2445-mock",
     "mattermost-detect-mock",
     "maxaddons-wzone-xstore-xss-mock",
     "maxsite-70554-mock",
@@ -8229,6 +8233,15 @@ target "aiopmsd-mock" {
   context    = "../docker/aiopmsd-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/aiopmsd-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "airc-mynet-xss-mock" {
+  name       = "airc-mynet-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/airc-mynet-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/airc-mynet-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -13850,6 +13863,15 @@ target "chuanhuchatgpt-mock" {
   context    = "../docker/chuanhuchatgpt-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/chuanhuchatgpt-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "churchcrm-25895-mock" {
+  name       = "churchcrm-25895-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/churchcrm-25895-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/churchcrm-25895-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -25507,6 +25529,15 @@ target "havalite-upload-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "hawki-25976-mock" {
+  name       = "hawki-25976-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hawki-25976-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hawki-25976-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "haxcms-mock" {
   name       = "haxcms-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -35391,6 +35422,15 @@ target "matt-wright-guestbook-mock" {
   context    = "../docker/matt-wright-guestbook-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/matt-wright-guestbook-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mattermost-2445-mock" {
+  name       = "mattermost-2445-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mattermost-2445-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mattermost-2445-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
