@@ -4,8 +4,9 @@
 WPL_PRODUCT: fraud-orders | bounce-handler | photo-album | ninja-forms | frontend-admin
 WPL_MODE:    vuln (highest affected version) | patched (first later version)
 WPL_VARIANT: "" | other (same path, another product)
-             photo-album only: no-home (the home page prints no version) | lagging-readme (the home page prints the
-             later version while the readme still announces the affected one)
+             photo-album only: no-home (the home page prints no version, the readme announces an older affected
+             release or, in patched mode, lags at 8.8.05.003) | lagging-readme (the home page prints the later
+             version while the readme lags)
 WPL_PREFIX:  WordPress sub-directory, e.g. /wordpress
 """
 import os
@@ -32,7 +33,12 @@ PREFIX = os.environ.get("WPL_PREFIX", "")
 if VARIANT == "other":
     TITLE = "Another Plugin"
 VERSION = AFFECTED if VULN else LATER
-README = "=== %s ===\nStable tag: %s\n" % (TITLE, AFFECTED if VARIANT == "lagging-readme" else VERSION)
+README_VERSION = VERSION
+if VARIANT == "lagging-readme" or (VARIANT == "no-home" and not VULN):
+    README_VERSION = AFFECTED
+elif VARIANT == "no-home":
+    README_VERSION = "8.8.05.002"
+README = "=== %s ===\nStable tag: %s\n" % (TITLE, README_VERSION)
 HOME = "<html><head><title>Blog</title></head><body>\n"
 if PRODUCT == "photo-album" and VARIANT not in ("no-home", "other"):
     HOME += '<script>\nvar wppaDebug = false,\n\twppaVersion = "%s",\n\twppaBackgroundColor = "";\n</script>\n' % VERSION
