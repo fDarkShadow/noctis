@@ -9117,12 +9117,14 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-contact-form-7-paypal-add-on/CVE-2024-29130
 - wordpress-contact-form-7-paypal-add-on/CVE-2024-48021
 - wordpress-contact-form-to-any-api/CVE-2024-7617
+- wordpress-contest-code-checker/CVE-2024-11456
 - wordpress-cookiehint-wp/CVE-2025-68870
 - wordpress-cookies-enabler/CVE-2024-54380
 - wordpress-copymatic/CVE-2024-35716
 - wordpress-copypress-theme/CVE-2025-69118
 - wordpress-copyscape-premium/CVE-2024-47644
 - wordpress-corbesier-theme/CVE-2025-69119
+- wordpress-country-blocker/CVE-2024-11459
 - wordpress-couponxxl-theme/CVE-2025-60220
 - wordpress-crawlomatic/CVE-2025-4389
 - wordpress-creative-mail/CVE-2026-3985
@@ -9186,10 +9188,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-export-woocommerce/CVE-2024-43127
 - wordpress-faith-hope-theme/CVE-2025-52768
 - wordpress-fami-sales-popup/CVE-2025-25141
+- wordpress-faq-builder-ays/CVE-2024-11458
 - wordpress-farmagrico-theme/CVE-2025-52745
 - wordpress-favorites/CVE-2025-60202
 - wordpress-fcunited-theme/CVE-2026-66565
 - wordpress-featured-posts-custom-groups/CVE-2024-48032
+- wordpress-feedpress-generator/CVE-2024-11457
 - wordpress-filestack-upload/CVE-2024-11462
 - wordpress-finag-theme/CVE-2025-60237
 - wordpress-flex-store-users/CVE-2025-13619
@@ -9321,6 +9325,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-pdf-for-woocommerce/CVE-2026-109220
 - wordpress-pedalo-connector/CVE-2024-9822
 - wordpress-pedalo-connector/CVE-2024-9822-active
+- wordpress-peepso/CVE-2024-11447
 - wordpress-pennews/CVE-2025-64223
 - wordpress-piotnet-addons-for-elementor-pro/CVE-2024-33633
 - wordpress-piotnet-addons-for-elementor-pro/CVE-2024-33635
@@ -24299,6 +24304,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## shortcodeid-mdtf-mock
 - wordpress-mdtf/CVE-2024-34434
 
+## shortcodes-hss-shipos-mock
+- wordpress-ai-image-alt-text-generator/CVE-2024-12177
+- wordpress-shortcodes-blocks-creator/CVE-2024-12167
+- wordpress-wc-shipos-delivery/CVE-2024-12222
+- wordpress-weaver-for-bbpress/CVE-2024-12221
+- wordpress-woocommerce-hss/CVE-2024-12214
+
 ## shttp-detect-mock
 - general/shttp-detect
 
@@ -31274,6 +31286,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-lot5187-mock
 - wordpress-fs-product-inquiry/CVE-2024-4857
 - wordpress-widget-bundle/CVE-2024-4616
+
+## wp-lot5227-mock
+- wordpress-wc-affiliate/CVE-2024-12334
+- wordpress-wc-planzer-shipping/CVE-2024-12337
+- wordpress-website-toolbox-forums/CVE-2024-12338
+- wordpress-wedesin-html-sitemap/CVE-2024-12339
+- wordpress-woo-binary-mlm/CVE-2024-12384
 
 ## wp-lot532-mock
 - wordpress-emojination-theme/CVE-2026-62014
