@@ -6521,6 +6521,7 @@ group "default" {
     "wp-flexolio-thumb-xss-mock",
     "wp-forms-connector-mock",
     "wp-forum-server-1047-mock",
+    "wp-fotawp-mock",
     "wp-frontend-dashboard-4104-mock",
     "wp-frontend-dashboard-mock",
     "wp-frontend-file-delete-mock",
@@ -65395,6 +65396,15 @@ target "wp-forum-server-1047-mock" {
   context    = "../docker/wp-forum-server-1047-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-forum-server-1047-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-fotawp-mock" {
+  name       = "wp-fotawp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-fotawp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-fotawp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
