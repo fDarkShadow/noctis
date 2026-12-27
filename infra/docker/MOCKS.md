@@ -29737,6 +29737,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-layouts-for-elementor/CVE-2024-30533
 - wordpress-total-upkeep/CVE-2024-24869
 
+## wp-lot4177-mock
+- citadela-listing/CVE-2024-32086
+- olive-demo-import/CVE-2024-32715
+- podlove-publisher/CVE-2024-32712
+- sharkdropship/CVE-2024-32724
+- wordpress-frontend-dashboard/CVE-2024-32726
+
 ## wp-lot4178-mock
 - wordpress-bizprint/CVE-2024-32777
 - wordpress-conversational-forms/CVE-2024-32729

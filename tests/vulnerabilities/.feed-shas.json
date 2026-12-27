@@ -1,4 +1,9 @@
 {
+  "citadela-listing/CVE-2024-32086.yaml": "9ec4c65c2e14843f00283eb9aef92b83e076459a6151cd1b3d842c7d73779dca",
+  "olive-demo-import/CVE-2024-32715.yaml": "a74f15eda06de99bb3a3d547be26128d615d91408330a6284f34fecd4e92aed2",
+  "podlove-publisher/CVE-2024-32712.yaml": "a73e73843903eec5f189509d3da288b7f1b33706eb6fda2c0e63b7eb0f6ce877",
+  "sharkdropship/CVE-2024-32724.yaml": "fea95c0f045e5ab793af2e3e55fed0b37730b83522b43e4759b27c45d88699db",
+  "wordpress-frontend-dashboard/CVE-2024-32726.yaml": "902da8c67acc90798b60bb58819626d1d418a1c5e6d99bfd62b8d39bdd07d79d",
   "wordpress-jobify/CVE-2024-52481.yaml": "4f5b25569c7c2507700f6129133de470c8d948d7e10408ba9bda88cdd46459fd",
   "wordpress-jobify/CVE-2024-52481-active.yaml": "565b955c3406ff876003ae2db2127ca8ce09fac4deb41911b9c5c5fd60acdb33",
   "wordpress-wp-mailster/CVE-2024-53805.yaml": "0600c189b0b4b470778ab17172beb405b3a4ae068d8819f68c958e5900d3b353",
