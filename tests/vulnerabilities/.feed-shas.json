@@ -73,7 +73,7 @@
   "wordpress-send-email-only-on-reply-to-my-comment/CVE-2024-6223.yaml": "2f6c4c0c3988646d36d096e9bf972e704a5737af9b5023345a3624bbd8c2a6b9",
   "wordpress-seo-help/CVE-2024-12156.yaml": "98c53f7cdad2e6f2d6e9be9c1cf8631bdc32b0f18444cdeeeb8065d0fffe6e99",
   "wordpress-seraphinite-discount/CVE-2024-12160.yaml": "3993a7522f803cb509dcbf7c65de10277d0229a958238180a4cf0a360ec3e585",
-  "wordpress-simple-job-board/CVE-2024-0593.yaml": "c17540c70b4dd13c0eb10c536525c1b44c22cd12bd2fcb23c025bfdcb4e0d56a",
+  "wordpress-simple-job-board/CVE-2024-0593.yaml": "2279a717c41b25ff5295fa78a9961b89007385d263c886d030ee4f43195300c7",
   "wordpress-smartemailing/CVE-2024-12261.yaml": "d146eab8b170eeabe9598f363718bc21789d80dc6f2991e6c6fac38d78b5e2bc",
   "wordpress-stageshow/CVE-2024-13705.yaml": "2e218fd207000ea6b9b135c1e4ef97a06f7ea85c4eed9f2d6799267b8ffe4d7d",
   "wordpress-tagdiv-composer/CVE-2024-5212.yaml": "23c9e198ea37a611e345546d204326581dde37998ce56ec523b287c6175d93d5",
