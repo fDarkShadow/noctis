@@ -43,6 +43,12 @@ class Handler(BaseHTTPRequestHandler):
             return self.phoenix(path, q, enc)
         if PRODUCT == "ordat":
             return self.ordat(path, q, enc)
+        if PRODUCT == "gp" and MODE == "rootlinks":
+            if path == "/":
+                return self._send(200, f'<link href="/wordpress/wp-content/plugins/gp-premium/menu-plus/functions/css/offside.min.css?ver=2.4.0">')
+            if path == "/wordpress/wp-content/plugins/gp-premium/readme.txt":
+                return self._send(200, f"=== GP Premium ===\nStable tag: {'2.4.0' if VULN else '2.4.1'}\n", "text/plain")
+            return self._send(404, "Not found")
         if MODE == "subdir":
             if not path.startswith("/wordpress/"):
                 return self._send(404, "Not found")
