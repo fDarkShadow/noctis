@@ -2663,6 +2663,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ceragon-fibeair-mock
 - ceragon/ceragon-fibeair-auth-bypass
 
+## certain-simplepress-affiliate-mock
+- wordpress-joomsport/CVE-2024-12633
+- wordpress-simple-certain-time-to-show-content/CVE-2024-10152
+- wordpress-simplepress/CVE-2024-10483
+- wordpress-tourmaster/CVE-2024-12400
+- wordpress-wc-affiliate/CVE-2024-12321
+
 ## cetil-logon-xss-mock
 - cetil/logon-senha-uid-xss
 
