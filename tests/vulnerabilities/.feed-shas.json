@@ -1,8 +1,13 @@
 {
+  "wordpress-access-category-password/CVE-2024-32535.yaml": "d6d75ae8651d043c85e6041bf4afbc7df20bca400f3df6e834027889008aa774",
   "wordpress-arforms/CVE-2024-32702.yaml": "1b2f8c5f9d9d8eb52bd7fcebf8ed39e01e2e703cc688d85a9ad38d243cdd3e67",
+  "wordpress-gucherry-blog-theme/CVE-2024-32531.yaml": "54521e82028c64c11e2aec74bac1144e69f3793d7ce0989bb36cd0f91cfe27ce",
   "wordpress-language-switcher-for-transposh/CVE-2024-32695.yaml": "21d9332a9ef41fbf27bac94a3b5e183451cddbfa924854a332ffeabd1bc535ca",
   "wordpress-learnpress-import-export/CVE-2024-32588.yaml": "226ca638a2c831b082a236c441c52a0c2ee3e354a0762c9b0fe0937ad71d6526",
+  "wordpress-lh-add-media-from-url/CVE-2024-32533.yaml": "41764fc8f6039c0b1bd0085585a2ffa4cc0e4dac661a7f2764da1ef4611c1f5c",
   "wordpress-real3d-flipbook/CVE-2024-32694.yaml": "95034727508d91d8e5a7a10936dedbd9d0c3e96e44b878caf589d55a679b7019",
+  "wordpress-wp-cufon/CVE-2024-32541.yaml": "f880cdc60aa9d6ef2c0d057595bed76d8bc5f507c5b23a5bf1cb245eb93c8b12",
+  "wordpress-wp-dynamic-keywords-injector/CVE-2024-32528.yaml": "2c6bc5ef04127a43592a4456d4353ac5c9a799549ce31a188436d765e8798d8b",
   "wordpress-shorten-url/CVE-2024-32138.yaml": "f643a72a0134a3d77802f496c4e40f0261a865ad64a56ea110243546c2bb258e",
   "wordpress-job-postings/CVE-2024-32149.yaml": "2db0ae3bcc4f05d93a2d20e237ae6aa1f7c90ae44566da12a532de87bba46f91",
   "wordpress-google-analytics-events/CVE-2024-32145.yaml": "d1aa019c3898e3bae2e05a31098294a07514b14883eb0ab5001ed4c3eb90cf8a",

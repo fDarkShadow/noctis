@@ -27902,6 +27902,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-job-postings/CVE-2024-32149
 - wordpress-shorten-url/CVE-2024-32138
 
+## wordpress-cve-2024-lot5050-mock
+- wordpress-access-category-password/CVE-2024-32535
+- wordpress-gucherry-blog-theme/CVE-2024-32531
+- wordpress-lh-add-media-from-url/CVE-2024-32533
+- wordpress-wp-cufon/CVE-2024-32541
+- wordpress-wp-dynamic-keywords-injector/CVE-2024-32528
+
 ## wordpress-dash-mock
 - wordpress-dash/CVE-2025-31049
 
