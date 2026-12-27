@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Kiwi Social Share (CVE-2024-3228). KIWI_MODE: vuln, patched, nopost (2.1.7 files, no protected post)."""
+"""Kiwi Social Share (CVE-2024-3228). KIWI_MODE: vuln, patched, nopost (2.1.7 files, no protected post),
+nopin (2.1.7 bar without a Pinterest button)."""
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
@@ -29,7 +30,10 @@ class Handler(BaseHTTPRequestHandler):
             protected = "false" if MODE == "nopost" else "true"
             return self._send(200, '[{"id":1,"content":{"protected":false}},{"id":10,"content":{"protected":%s}}]' % protected, "application/json")
         if path == "/" and query == "p=10":
-            bar = "" if MODE == "patched" else '<ul class="kiwi-article-bar rect kiwi-article-bar-center "><li><a class="kiwi-nw-pinterest">Pin</a></li></ul>'
+            pin = '<li><a class="kiwi-nw-pinterest" href="https://pinterest.com/pin/create/button/?url=x&#038;description=Protected+text">Pin</a></li>'
+            if MODE == "nopin":
+                pin = '<li><a class="kiwi-nw-facebook">Share</a></li>'
+            bar = "" if MODE == "patched" else '<ul class="kiwi-article-bar rect kiwi-article-bar-center ">' + pin + "</ul>"
             return self._send(200, '<form class="post-password-form"></form>' + bar, "text/html")
         self._send(404, "Not found")
 
