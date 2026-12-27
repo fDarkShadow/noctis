@@ -1743,6 +1743,7 @@ group "default" {
     "flir-camera-mock",
     "flir-stream-mock",
     "floci-mock",
+    "flowise-36422-mock",
     "flowise-8181-mock",
     "flowise-8943-mock",
     "flowise-lot638-mock",
@@ -4054,6 +4055,7 @@ group "default" {
     "phoenix-storybook-mock",
     "phoniebox-3798-mock",
     "phoniebox-mock",
+    "phormer-mock",
     "phorum-4561-mock",
     "photopost-mock",
     "photosmash-action-xss-mock",
@@ -22630,6 +22632,15 @@ target "floci-mock" {
   context    = "../docker/floci-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/floci-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "flowise-36422-mock" {
+  name       = "flowise-36422-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/flowise-36422-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/flowise-36422-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -43301,6 +43312,15 @@ target "phoniebox-mock" {
   context    = "../docker/phoniebox-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phoniebox-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phormer-mock" {
+  name       = "phormer-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phormer-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phormer-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
