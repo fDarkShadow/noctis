@@ -1,5 +1,10 @@
 {
   "wordpress-mg-post-contributors/CVE-2024-51701.yaml": "01213a92986a898fe5697f7d7429dda2c81899722e3ed9b92116738f0f76024b",
+  "wordpress-form-maker/CVE-2024-43220.yaml": "8080ccaae05c958e410283437cacba395f518fe5d3451cd2b64f5ec5de60e00a",
+  "wordpress-kodex-posts-likes/CVE-2024-43217.yaml": "763947ac125b9eceed0c65c3d06338e66cca6130b3020d2601bd73fe5e4bb59c",
+  "wordpress-multivendorx/CVE-2024-43213.yaml": "6222c8761d7c2ae4c7172f30526be7fe366eb73252fa8d9042fb3107dff15eb3",
+  "wordpress-parcelpanel/CVE-2024-43163.yaml": "2152a9087833e7747c49f9fc39e57942239430784f0d62744eed7fff2ba06f3b",
+  "wordpress-post-grid-master/CVE-2024-43156.yaml": "ae369ce6bcd4bbde00d8975c3fae484da8b29127397ec8d5a7b1f2c40ee79f04",
   "wordpress-truenorth-srcset/CVE-2024-51702.yaml": "d5e75f432bebacb11cc5e10d9767d7b33d4d050b52267fc390daa004aa5e80e1",
   "wordpress-wp-basics/CVE-2024-51703.yaml": "aa68459a11d5f325bc29f2025700897959c7a3941480e627260f5e64749a4e87",
   "wordpress-wp-js-impress/CVE-2024-51704.yaml": "7ea5239619d6afb59301fe9c34b1868ca5c7fb80bd26381290ad00051c431921",
@@ -13,20 +18,12 @@
   "wordpress-disconnected-theme/CVE-2024-49268.yaml": "2e685124a47a3cbc4a99dbdd1a3e33bf14d4d8eacfeb1928ddab13b605760daa",
   "wordpress-documentpress/CVE-2024-49656.yaml": "448a57795e68026420589cec944c710618f38e9e13f456c0f5c73c1aaf3baad3",
   "wordpress-extra-privacy-for-elementor/CVE-2024-49654.yaml": "4a8e6c75adf8d6278bc76ab52d9cd99d0daaee5d48e6b68d77ba80f28a173467",
-<<<<<<< HEAD
-  "wordpress-form-maker/CVE-2024-43220.yaml": "8080ccaae05c958e410283437cacba395f518fe5d3451cd2b64f5ec5de60e00a",
-  "wordpress-kodex-posts-likes/CVE-2024-43217.yaml": "763947ac125b9eceed0c65c3d06338e66cca6130b3020d2601bd73fe5e4bb59c",
-=======
   "wordpress-hq60-fidelity-card/CVE-2024-51713.yaml": "5ed34f718564feacc47f019405962f451c2ae11407a3452117d36facab871d8a",
   "wordpress-jigoshop-store-toolkit/CVE-2024-51712.yaml": "89189a55228eac038f060c9f3fa2b03e46503a55b45ffa226d6d16586df76a40",
->>>>>>> origin/main
   "wordpress-mbe-eship/CVE-2024-37953.yaml": "8be8473fb8e6544a33cd7de39658cc23d2ee42cf594244ea0e1808293476cb20",
   "wordpress-moloni/CVE-2024-38694.yaml": "0981ebb16272461b0edee0327b6d1c2ba3086589772b67b2943095acea522068",
   "wordpress-multisite-content-copier/CVE-2024-38673.yaml": "fbf017447ecfbd9c0d9b80bacb5fc976fa14a7fbdaf46267f22fe095678a8e2f",
-  "wordpress-multivendorx/CVE-2024-43213.yaml": "6222c8761d7c2ae4c7172f30526be7fe366eb73252fa8d9042fb3107dff15eb3",
   "wordpress-my-flatonica-theme/CVE-2024-49269.yaml": "2fdbbeb4edb7e5d103eb82334bfc6c1b1ebe8bdba847ab0c70706e4a2cd2452f",
-  "wordpress-parcelpanel/CVE-2024-43163.yaml": "2152a9087833e7747c49f9fc39e57942239430784f0d62744eed7fff2ba06f3b",
-  "wordpress-post-grid-master/CVE-2024-43156.yaml": "ae369ce6bcd4bbde00d8975c3fae484da8b29127397ec8d5a7b1f2c40ee79f04",
   "wordpress-predictive-search/CVE-2024-38669.yaml": "8c06350042a3ee6e23beedbfeffebca0f57d0ad5960249ee361d208267fb98ec",
   "wordpress-saragna-social-stream/CVE-2024-51711.yaml": "7126d1a67df64466d23eabe0a34af7f7c75ae181e1d2cf4b13903473f35412cb",
   "wordpress-simple-responsive-slider/CVE-2024-37954.yaml": "7cbae4e4088c1203257ce68836063fb592120b86613909d9fa7ead0e87761b95",

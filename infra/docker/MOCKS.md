@@ -16802,18 +16802,16 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-pagemash/CVE-2024-31087
 - wordpress-post-plugin-library/CVE-2024-31085
 
-<<<<<<< HEAD
 ## lot5072-wp-xss-mock
 - wordpress-form-maker/CVE-2024-43220
 - wordpress-kodex-posts-likes/CVE-2024-43217
 - wordpress-multivendorx/CVE-2024-43213
 - wordpress-parcelpanel/CVE-2024-43163
 - wordpress-post-grid-master/CVE-2024-43156
-=======
+
 ## lot5086-wp-xss-mock
 - wordpress-nex-forms/CVE-2024-47389
 - wordpress-wp-compress/CVE-2024-12047
->>>>>>> origin/main
 
 ## lot514-mock
 - archon/CVE-2026-111322
