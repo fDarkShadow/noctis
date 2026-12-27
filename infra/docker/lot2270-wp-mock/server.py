@@ -19,7 +19,7 @@ PLUGINS = {
 }
 # product -> (anonymous action the vulnerable build registers, its reply)
 ACTIONS = {
-    "realty": ("realty_workstation_logout", "1"),
+    "realty": ("workstation_public_ajax", '{"msg":"Something was wrong"}'),
     "bookpress": ("update_element_page_unmber", ""),
 }
 
