@@ -8940,6 +8940,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-flex-store-users/CVE-2025-13619
 - wordpress-food-drop-theme/CVE-2025-69125
 - wordpress-form-block/CVE-2025-54693
+- wordpress-foxiz-theme/CVE-2024-37260
 - wordpress-front-end-only-users/CVE-2025-2005
 - wordpress-full-customer/CVE-2025-26757
 - wordpress-funnel-builder/CVE-2025-54750
@@ -9086,6 +9087,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-seil-theme/CVE-2025-53242
 - wordpress-sell-downloads/CVE-2025-68850
 - wordpress-selling-commander/CVE-2025-60243
+- wordpress-seraphinite-post-docx/CVE-2024-38728
 - wordpress-shiftcv-theme/CVE-2026-66564
 - wordpress-sign-up-sheets/CVE-2025-49393
 - wordpress-simple-file-list/CVE-2025-54021
@@ -28138,6 +28140,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-journalist-ai/CVE-2026-66469
 - wordpress-nokri-theme/CVE-2026-66691
 - wordpress-storegrowth-sales-booster/CVE-2026-66466
+
+## wordpress-lot4198-ssrf-mock
+- wordpress-hurrakify/CVE-2024-54330
+- wordpress-rapidload/CVE-2024-31288
+- wordpress-searchpro/CVE-2024-37942
 
 ## wordpress-lot433-mock
 - wordpress-digits/CVE-2026-28165
