@@ -17060,6 +17060,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-learnpress/CVE-2026-104736
 - wordpress-user-registration/CVE-2026-92798
 
+## lot5172-mock
+- instarispacs/CVE-2024-2259
+- wordpress-fancy-product-designer/CVE-2024-0905
+- wordpress-linkz-ai/CVE-2024-9586
+
 ## lot5176-wp-mock
 - wordpress-360-product-rotation/CVE-2024-13823
 - wordpress-magenet-article-monetization/CVE-2024-1379
