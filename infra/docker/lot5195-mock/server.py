@@ -16,10 +16,15 @@ VARIANT = os.environ.get("LOT5195_VARIANT", "")
 # readme title, affected release, release outside the range
 PLUGINS = {
     "aa-calculator": ("AA Cash Calculator", "1.0", "1.0.1"),
-    "wp-event-manager": ("WP Event Manager \u2013 Events Calendar, Registrations", "3.1.41", "3.1.42"),
+    "wp-event-manager": ("WP Event Manager \u2013 Events Calendar, Registrations", "3.1.42", "3.1.43"),
     "dashboard-widgets-suite": ("Dashboard Widgets Suite", "3.4.3", "3.4.4"),
     "persian-woocommerce-sms": ("Persian WooCommerce SMS", "7.0.5", "7.0.6"),
 }
+
+LOGIN = ('<title>Login</title><img src="/resource/community-theme/images/login-product_name_open.png">'
+         '<form action="j_security_check" method="POST"><input name="j_username" id="Login.username"></form>')
+# another Java application with its own FORM login on a server that says GlassFish
+OTHER_LOGIN = '<title>Sign in</title><form action="j_security_check" method="POST"><input name="j_username"></form>'
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -54,7 +59,7 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(200, "<title>Login Error</title>")
         if url.path == "/shared/instanceStatus.jsf":
             if "JSESSIONID=auth" not in (self.headers.get("Cookie") or ""):
-                return self._send(200, '<title>Login</title><form action="j_security_check" method="POST"></form>',
+                return self._send(200, LOGIN if VARIANT != "otherlogin" else OTHER_LOGIN,
                                   extra={"Set-Cookie": "JSESSIONID=anon; Path=/; HttpOnly"})
             name = parse_qs(url.query).get("instanceName", [""])[0]
             # both escape angle brackets; the affected page leaves the quote alone

@@ -1,5 +1,5 @@
 {
-  "glassfish/CVE-2024-10029.yaml": "70abeab7ee2ac231f77c88c5a8d0b8579339fa4828e6e6983eddc4a1afaa273f",
+  "glassfish/CVE-2024-10029.yaml": "84424bfc46f1aa567a280da7d2f6208bc6c6f4bffaa81aba1117fe5e9d105df5",
   "wordpress-aa-calculator/CVE-2024-0848.yaml": "97c23a8edebc81ffac67ddb3137551160c0bf042c45035cbbd3372e6ebd7f305",
   "wordpress-dashboard-widgets-suite/CVE-2024-0979.yaml": "c4ad11f4f09f6751a55516be1c39f562f6d9db61046e322b87adc2aa8c6b6cc5",
   "wordpress-newsletter-popup/CVE-2024-3641.yaml": "d723f777dd9ca611ebf290ae24b62cba1ec05241186733dff15452a3186bbc53",
@@ -79,7 +79,7 @@
   "wordpress-visual-recent-posts/CVE-2024-54403.yaml": "8eb06a13276f9140fd883db2e88b4103e29b833e450074c3a4c95cbad8f2ab6a",
   "wordpress-wp-basics/CVE-2024-51703.yaml": "aa68459a11d5f325bc29f2025700897959c7a3941480e627260f5e64749a4e87",
   "wordpress-wp-e-customers/CVE-2024-13885.yaml": "3092fa7d4150a1afbff85ba34dd861588915a47220dc9c707391421104d6261f",
-  "wordpress-wp-event-manager/CVE-2024-0976.yaml": "74a47bf857ffc92d0a937dfa558310a615d95e165be53fbf09627a37e4e98e56",
+  "wordpress-wp-event-manager/CVE-2024-0976.yaml": "57583cbd8cda871a9a524d24163835dc3b1204dbe4695c1de8dc52b48ed47c51",
   "wordpress-wp-js-impress/CVE-2024-51704.yaml": "7ea5239619d6afb59301fe9c34b1868ca5c7fb80bd26381290ad00051c431921",
   "wordpress-wp-mmenu-lite/CVE-2024-51705.yaml": "d4b389ed838ecc2dc95c7a8eaaa0e8f0669f63d38c46701b5a67cc05df3d9589",
   "pepperl-fuchs-icdm-rx/CVE-2024-38502.yaml": "229cded871f2eddc7f014b2444d482ec3919b72396996cddf35e52e1e21d17c1",
