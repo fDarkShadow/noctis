@@ -4554,6 +4554,7 @@ group "default" {
     "redis-mock",
     "redis-wannamine-mock",
     "redsea-ehr-mock",
+    "redsys-grafreak-mock",
     "redv-signage-mock",
     "redvector-136168-mock",
     "refbase-mock",
@@ -47811,6 +47812,15 @@ target "redsea-ehr-mock" {
   context    = "../docker/redsea-ehr-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/redsea-ehr-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "redsys-grafreak-mock" {
+  name       = "redsys-grafreak-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/redsys-grafreak-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/redsys-grafreak-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
