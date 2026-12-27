@@ -9012,6 +9012,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - smf/smf-2-0-3-file-disclosure
 - snipe-it/CVE-2026-156125
 - sourcecodester-online-book-store/CVE-2025-63891
+- sowa-opac/CVE-2024-6050
 - spip/CVE-2016-7980
 - spip/CVE-2016-7981
 - spip/CVE-2016-7982
@@ -9420,6 +9421,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-seraphinite-post-docx/CVE-2024-38728
 - wordpress-seriously-simple-podcasting/CVE-2024-25599
 - wordpress-shiftcv-theme/CVE-2026-66564
+- wordpress-sign-up-sheets/CVE-2024-6020
 - wordpress-sign-up-sheets/CVE-2025-49393
 - wordpress-simple-file-list/CVE-2025-54021
 - wordpress-simple-form/CVE-2026-118235
@@ -9525,6 +9527,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-datepicker/CVE-2024-47321
 - wordpress-wp-email-debug/CVE-2025-5486
 - wordpress-wp-erp/CVE-2024-47640
+- wordpress-wp-estore/CVE-2024-6072
+- wordpress-wp-estore/CVE-2024-6073
+- wordpress-wp-estore/CVE-2024-6074
 - wordpress-wp-fast-total-search/CVE-2024-39663
 - wordpress-wp-file-upload/CVE-2024-11635
 - wordpress-wp-file-upload/CVE-2024-7301
@@ -25146,6 +25151,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sourcefire-report-cgi-lfi-mock
 - sourcefire-defense-center/sourcefire-report-cgi-file-lfi
 
+## sowa-opac-mock
+- sowa-opac/CVE-2024-6050
+
 ## sp-client-document-manager-mock
 - wordpress/sp-client-document-manager-email-vendor-xss
 
@@ -29919,6 +29927,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-shuffle-theme-mock
 - wordpress-shuffle-theme/CVE-2025-15637
+
+## wordpress-sign-up-sheets-6020-mock
+- wordpress-sign-up-sheets/CVE-2024-6020
 
 ## wordpress-silverorchid-xss-mock
 - wordpress-silverorchid/wordpress-silverorchid-search-xss
