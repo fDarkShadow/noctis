@@ -19074,9 +19074,9 @@
   "wordpress-pixel-cat/CVE-2024-8544.yaml": "11f3d96ed91cfcb00335965625898ca1ce422f72199c61488b0f6aa952fa9f1d",
   "wordpress-simple-calendar/CVE-2024-8549.yaml": "b31d249b01e2ece4809f12b16bc32b98b09e5d6f70b0cd9a454d55c9f96176c9",
   "wordpress-amcharts-charts-and-maps/CVE-2024-8622.yaml": "1551331a73368cf17de1c0456b84ad92fb0162abd9896c5a993d528104f0cfe9",
-  "wordpress-elementskit-lite/CVE-2024-37255.yaml": "5e59cca08bb0a9d24693afb85af9068b2255d34271414f6c085a20232860aab4",
-  "wordpress-elementskit-lite/CVE-2024-6455.yaml": "fbdcf47dd2bfc0cc158cd941b53ae91f23b1354dc1437fcb87f8ad03478a81af",
-  "wordpress-masterstudy-elementor-widgets/CVE-2024-37269.yaml": "7fec612b3296fdd94e95bbed01e44a2743a4069b50aa7dc0befc51ba953235d4",
-  "wordpress-metform/CVE-2024-4266.yaml": "6cf9ca28a46840eada343cddade7ea7c4c3cad18bea4432c4b1b63902b990e93",
+  "wordpress-elementskit-lite/CVE-2024-37255.yaml": "daa5aa2dd7ce8f11854f1e698382dfac56121f2d18a52fdefc6be803cc80b906",
+  "wordpress-elementskit-lite/CVE-2024-6455.yaml": "c63820ef727ea711ae889f11158160190a50a5fe2206dfc8820048195a62db47",
+  "wordpress-masterstudy-elementor-widgets/CVE-2024-37269.yaml": "ebf434e377a55ccd1f4b145c386ada462cda0d34885e0962078fe76ce1da8116",
+  "wordpress-metform/CVE-2024-4266.yaml": "f775bbdcb312c8c95618fd76693e8a98d32957e323503fabfa00cedbc81420dc",
   "wordpress-trustedlogin-vendor/CVE-2024-37270.yaml": "f26f917dda10db7e235ae0a290796faa579498017d36957f076d9fd7a776a1d1"
 }

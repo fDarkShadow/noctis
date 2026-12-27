@@ -56,6 +56,9 @@ class Handler(BaseHTTPRequestHandler):
             tags = '<script src="%sassets/js/swiper.min.js?ver=1.0.0"></script>' % BASE
             if ASSET:
                 tags += '<link href="%sassets/css/widgets.css?ver=%s" rel="stylesheet">' % (BASE, VERSION)
+            # WordPress appends its own version to assets enqueued without one
+            tags += '<meta name="generator" content="WordPress 6.5.3">'
+            tags += '<script src="%sassets/js/front.js?ver=6.5.3"></script>' % BASE
             return self._send(200, "<html><head>%s</head></html>" % tags)
         if PRODUCT == "ek" and route.startswith("/elementskit/v1/dynamic-content/content_editor/") and not NO_PROBE:
             try:
