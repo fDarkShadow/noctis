@@ -31988,6 +31988,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-iwp-client/CVE-2024-10585
 - wordpress-woo-product-table/CVE-2024-10813
 
+## wp-lot5326-mock
+- podlove-publisher/CVE-2024-1110
+- wordpress-404-solution/CVE-2024-11094
+- wordpress-eventer/CVE-2024-11133
+- wordpress-restrict-content/CVE-2024-11090
+- wordpress-simple-restrict/CVE-2024-11106
+
 ## wp-lot536-2026-mock
 - wordpress-wedevs-project-manager/CVE-2026-116512
 
