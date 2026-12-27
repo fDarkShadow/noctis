@@ -17341,7 +17341,17 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## lot5257-mock
 - airc-mynet/CVE-2024-35322
 - wordpress-media-library-assistant/CVE-2024-3519
+- wordpress-shortcodes-ultimate/CVE-2021-24525
+- wordpress-shortcodes-ultimate/CVE-2022-38086
+- wordpress-shortcodes-ultimate/CVE-2022-41136
+- wordpress-shortcodes-ultimate/CVE-2023-0890
+- wordpress-shortcodes-ultimate/CVE-2023-0911
+- wordpress-shortcodes-ultimate/CVE-2023-6225
+- wordpress-shortcodes-ultimate/CVE-2023-6226
+- wordpress-shortcodes-ultimate/CVE-2024-1808
+- wordpress-shortcodes-ultimate/CVE-2024-2583
 - wordpress-shortcodes-ultimate/CVE-2024-3548
+- wordpress-shortcodes-ultimate/CVE-2024-3550
 - wordpress-unlimited-elements/CVE-2024-3547
 
 ## lot558-2026-mock
