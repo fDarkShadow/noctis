@@ -29930,6 +29930,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-woocommerce-2checkout-payment/CVE-2024-0629
 - wordpress-wp-private-content-plus/CVE-2024-0680
 
+## wordpress-lot5342-mock
+- wordpress-bit-form/CVE-2024-13451
+- wordpress-gift-voucher/CVE-2024-13520
+- wordpress-honeypot-wp-comment/CVE-2024-1350
+- wordpress-nex-forms/CVE-2024-13498
+- wordpress-sparkling-theme/CVE-2024-13423
+
 ## wordpress-lot57-mock
 - wordpress-contact-form-extender-for-divi-builder/CVE-2026-40769
 - wordpress-motive-commerce-search/CVE-2026-42664
