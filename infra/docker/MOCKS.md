@@ -16851,6 +16851,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-kodex-posts-likes/CVE-2024-43217
 - wordpress-multivendorx/CVE-2024-43213
 - wordpress-parcelpanel/CVE-2024-43163
+- wordpress-parcelpanel/CVE-2024-43163-active
 - wordpress-post-grid-master/CVE-2024-43156
 
 ## lot5086-wp-xss-mock
