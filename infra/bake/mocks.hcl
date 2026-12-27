@@ -1568,6 +1568,7 @@ group "default" {
     "events-manager-6970-mock",
     "eventum-forgot-password-xss-mock",
     "eventum-login-xss-mock",
+    "everest-backup-10028-mock",
     "everest-forms-pro-5927-mock",
     "everest-frontend-listing-mock",
     "everfocus-lfi-mock",
@@ -2209,6 +2210,7 @@ group "default" {
     "ibm-symphony-mock",
     "ibm-tem-6113-mock",
     "ibm-verify-access-mock",
+    "ibm-verify-privilege-mock",
     "ibm-wcm-0714-mock",
     "ibm-wcm-6735-mock",
     "iboutique-mock",
@@ -4998,6 +5000,7 @@ group "default" {
     "status2k-mock",
     "sths-mock",
     "stigmem-mock",
+    "stockholm-34551-mock",
     "stoneware-4352-mock",
     "stop-user-enumeration-mock",
     "storecalc-traversal-mock",
@@ -5294,6 +5297,7 @@ group "default" {
     "totalcalendar-mock",
     "totaljs-mock",
     "totemomail-mock",
+    "totolink-ex200-mock",
     "totolink-n300rt-mock",
     "totolink-shttpd-mock",
     "totolink-t6-mock",
@@ -6484,6 +6488,7 @@ group "default" {
     "wp-lot4178-mock",
     "wp-lot4183-mock",
     "wp-lot4185-mock",
+    "wp-lot4188-mock",
     "wp-lot4189-mock",
     "wp-lot464-mock",
     "wp-lot499-mock",
@@ -6726,6 +6731,7 @@ group "default" {
     "xspringboot-gestsup-rqq-mock",
     "xstore-3326-mock",
     "xstore-33552-mock",
+    "xstore-4165-mock",
     "xstore-price-sqli-mock",
     "xtel-detect-mock",
     "xtreamerpro-traversal-mock",
@@ -20894,6 +20900,15 @@ target "eventum-login-xss-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "everest-backup-10028-mock" {
+  name       = "everest-backup-10028-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/everest-backup-10028-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/everest-backup-10028-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "everest-forms-pro-5927-mock" {
   name       = "everest-forms-pro-5927-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -26630,6 +26645,15 @@ target "ibm-verify-access-mock" {
   context    = "../docker/ibm-verify-access-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ibm-verify-access-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ibm-verify-privilege-mock" {
+  name       = "ibm-verify-privilege-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ibm-verify-privilege-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ibm-verify-privilege-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -51555,6 +51579,15 @@ target "stigmem-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "stockholm-34551-mock" {
+  name       = "stockholm-34551-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/stockholm-34551-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/stockholm-34551-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "stoneware-4352-mock" {
   name       = "stoneware-4352-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -54198,6 +54231,15 @@ target "totemomail-mock" {
   context    = "../docker/totemomail-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/totemomail-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "totolink-ex200-mock" {
+  name       = "totolink-ex200-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/totolink-ex200-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/totolink-ex200-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -64896,6 +64938,15 @@ target "wp-lot4185-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wp-lot4188-mock" {
+  name       = "wp-lot4188-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-lot4188-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-lot4188-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wp-lot4189-mock" {
   name       = "wp-lot4189-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -67067,6 +67118,15 @@ target "xstore-33552-mock" {
   context    = "../docker/xstore-33552-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/xstore-33552-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "xstore-4165-mock" {
+  name       = "xstore-4165-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/xstore-4165-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/xstore-4165-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
