@@ -1439,6 +1439,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## axigen-3459-mock
 - axigen/CVE-2010-3459
 
+## axigen-50601-mock
+- axigen/CVE-2024-50601
+
 ## axigen-webadmin-mock
 - axigen/CVE-2026-157299
 
@@ -13142,6 +13145,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-medicenter-theme/CVE-2025-54014
 - wordpress-memberpress/CVE-2024-1412
 - wordpress-memberpress/CVE-2024-43956
+- wordpress-memberpress/CVE-2024-5024
 - wordpress-membership-by-supsystic/CVE-2020-37244
 - wordpress-membership-for-woocommerce/CVE-2025-67909
 - wordpress-mentoring/CVE-2025-13618
@@ -14488,6 +14492,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - zabbix/CVE-2011-4615
 - zabbix/CVE-2011-5027
 - zarinpal-woocommerce/CVE-2026-2592
+- zimbra/CVE-2024-50599
 - zimbra/CVE-2026-73570
 - zoneminder/CVE-2024-43361
 
@@ -18331,6 +18336,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## mirasvit-cache-warmer-mock
 - mirasvit-cache-warmer/CVE-2026-45247
+
+## mirrorcache-mock
+- mirrorcache/CVE-2024-49505
 
 ## mirth-connect-mock
 - mirth-connect/CVE-2023-43208
