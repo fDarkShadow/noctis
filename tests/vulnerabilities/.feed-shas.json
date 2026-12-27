@@ -18928,5 +18928,10 @@
   "wordpress-tickera/CVE-2024-12578.yaml": "99cd4ff413c73c916d89a715927df98663f563883ce0ead0e2f4f02d88476914",
   "wordpress-eleforms/CVE-2024-2043.yaml": "6655796d9377c80986e91fde2a20cf86c75c78d6f121a9f5e5dd5e8815541cbf",
   "cisco-ip-phone/CVE-2024-20445.yaml": "061c47910fc4c29075f90563a386c805a158b3204c4a446d81a90024d305a1c2",
-  "codeastro-house-rental/CVE-2024-2076.yaml": "c1c4543d47392bdddef62dedf4a61a501307630287beeae1445f2867a5e9f633"
+  "codeastro-house-rental/CVE-2024-2076.yaml": "c1c4543d47392bdddef62dedf4a61a501307630287beeae1445f2867a5e9f633",
+  "wordpress-mm-breaking-news/CVE-2024-8056.yaml": "ddb7607233092644fe87442de7c0bb4fdeaaee7270829a15dbd85b1e1e4dfec3",
+  "wordpress-wp-booking-calendar/CVE-2024-8274.yaml": "598b69f06a7b3eff2b292a312e3cf1b50df4c77154cd1e1bafb9d6e5f2717ef7",
+  "wordpress-pixel-cat/CVE-2024-8544.yaml": "11f3d96ed91cfcb00335965625898ca1ce422f72199c61488b0f6aa952fa9f1d",
+  "wordpress-simple-calendar/CVE-2024-8549.yaml": "1f91e205ac20e68ab117f90d0062e99301c586f255da73cb77c16f3fe41a29d5",
+  "wordpress-amcharts-charts-and-maps/CVE-2024-8622.yaml": "1551331a73368cf17de1c0456b84ad92fb0162abd9896c5a993d528104f0cfe9"
 }
