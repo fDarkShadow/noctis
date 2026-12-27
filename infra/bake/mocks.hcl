@@ -854,6 +854,7 @@ group "default" {
     "click5-crm-mock",
     "clicknet-cms-mock",
     "client-database-management-mock",
+    "clipart-mock",
     "clipbucket-2102-mock",
     "clipbucket-4187-mock",
     "clipbucket-45060-mock",
@@ -1577,6 +1578,7 @@ group "default" {
     "esmira-mock",
     "espocrm-mock",
     "essb-bear-contest-mock",
+    "essential-wp-real-estate-mock",
     "esva-mock",
     "etcd-mock",
     "etemplates-lot4161-sqli-mock",
@@ -14716,6 +14718,15 @@ target "client-database-management-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "clipart-mock" {
+  name       = "clipart-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/clipart-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/clipart-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "clipbucket-2102-mock" {
   name       = "clipbucket-2102-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -21185,6 +21196,15 @@ target "essb-bear-contest-mock" {
   context    = "../docker/essb-bear-contest-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/essb-bear-contest-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "essential-wp-real-estate-mock" {
+  name       = "essential-wp-real-estate-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/essential-wp-real-estate-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/essential-wp-real-estate-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

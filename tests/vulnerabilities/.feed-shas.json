@@ -1,6 +1,11 @@
 {
   "glpi/CVE-2024-43417.yaml": "358ec55c3c86d43345fad085482f59fd176eea15245fbe8e5dfb7dd471671e93",
   "glpi/CVE-2024-43418.yaml": "22f0e75946ebc1d42317165f535760b6ecb88797a062cf8a48a360e66eef1c43",
+  "wordpress-affiliateimportereb/CVE-2024-12732.yaml": "96bc9dccfc0f5b8d8abf2d33f29755455c02b539dcc9c0843ac4addc19cf6b65",
+  "wordpress-aklamator-infeed/CVE-2024-12731.yaml": "1ebc70ed792a9f25867d7571326e64393467e783d2a5e2d17a978ef2de6150d4",
+  "wordpress-clasify-classified-listing/CVE-2024-12725.yaml": "ac825dfbeca44b1972eb93ac9a212d20de7754be71540b9ffaa7fb9a877232b8",
+  "wordpress-clipart/CVE-2024-12726.yaml": "73878fae7ce391a32625ac6e9c49295012a1d5ba52c90fb7bf095738fe0b1bbe",
+  "wordpress-essential-wp-real-estate/CVE-2024-13318.yaml": "5d15f7e99259c836e06dbce0f38e3ef41837a35f73f62602fea3ce421d229092",
   "wordpress-wp-jobsearch/CVE-2024-43929.yaml": "0d9ca672213e7337500ea5360eaea9de7e90f7bc8806689fcf13122d1d5d0a69",
   "wordpress-zynith-seo/CVE-2024-43939.yaml": "84565ff02c598919f9e137b8679b13bffbaeda55a30fe7843adc919366dc6873",
   "zoneminder/CVE-2024-43361.yaml": "1ab773717ef5690b373ae8dc3d7c3dcae741495349ff15b7a47f7eeedca16044",
