@@ -2049,6 +2049,7 @@ group "default" {
     "ha-bridge-mock",
     "habari-config-path-mock",
     "habari-mock",
+    "habitica-mock",
     "hacker-defender-mock",
     "hacs-mock",
     "hadoop-yarn-mock",
@@ -6275,6 +6276,7 @@ group "default" {
     "wordpress-lot5185-mock",
     "wordpress-lot5204-mock",
     "wordpress-lot5241-mock",
+    "wordpress-lot5271-mock",
     "wordpress-lot57-mock",
     "wordpress-lot609-mock",
     "wordpress-lot634-mock",
@@ -25441,6 +25443,15 @@ target "habari-mock" {
   context    = "../docker/habari-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/habari-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "habitica-mock" {
+  name       = "habitica-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/habitica-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/habitica-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -63252,6 +63263,15 @@ target "wordpress-lot5241-mock" {
   context    = "../docker/wordpress-lot5241-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-lot5241-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-lot5271-mock" {
+  name       = "wordpress-lot5271-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-lot5271-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-lot5271-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
