@@ -9202,6 +9202,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-alone-theme/CVE-2025-60206
 - wordpress-amelia/CVE-2024-6332
 - wordpress-analyticswp/CVE-2024-13321
+- wordpress-analytify/CVE-2024-1584
 - wordpress-ann-theme/CVE-2026-65581
 - wordpress-anona-theme/CVE-2025-68901
 - wordpress-anona-theme/CVE-2025-68902
@@ -9215,6 +9216,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-belingogeo/CVE-2025-47603
 - wordpress-bet-wc-2018-russia/CVE-2024-49637
 - wordpress-better-author-bio/CVE-2024-49229
+- wordpress-bit-form/CVE-2024-1640
 - wordpress-blockons/CVE-2025-14360
 - wordpress-blockons/blockons-protected-post-disclosure
 - wordpress-blogpoet-theme/CVE-2024-43998
@@ -9479,6 +9481,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-nestbyte-core/CVE-2025-69308
 - wordpress-netgsm/CVE-2024-35672
 - wordpress-new-user-approve/CVE-2025-69063
+- wordpress-newsmatic-theme/CVE-2024-1587
 - wordpress-newsmatic-theme/CVE-2026-110184
 - wordpress-nextend-social-login-pro/CVE-2024-9893
 - wordpress-nextend-social-login-pro/CVE-2025-1061
@@ -9603,6 +9606,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-story-chief/CVE-2025-7441
 - wordpress-strategery-migrations/CVE-2024-35745
 - wordpress-stray-quotes/CVE-2024-13570
+- wordpress-subway/CVE-2024-1678
 - wordpress-super-backup/CVE-2024-56067
 - wordpress-super-backup/CVE-2024-56069
 - wordpress-super-backup/CVE-2024-9290
@@ -9661,6 +9665,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-waitlist-woocommerce/CVE-2024-8724
 - wordpress-wanium-theme/CVE-2025-69136
 - wordpress-wbw-product-table/CVE-2024-13234
+- wordpress-wc-gsheetconnector/CVE-2024-1562
 - wordpress-wc-pagaleve/CVE-2025-48287
 - wordpress-webriti-custom-login-page/CVE-2024-51634
 - wordpress-widgets-controller/CVE-2024-25926
