@@ -1,4 +1,9 @@
 {
+  "kivicare/CVE-2024-35659.yaml": "77bc08312611b987017591b1e0acd224e3142a43a5232ef0fa0e1c30e2338616",
+  "wordpress-academy/CVE-2024-35171.yaml": "da464d0fff730995d2ebfb45e2091062e4be87b93d4de5387e7ac7b49883cc4b",
+  "wordpress-filebird/CVE-2024-35166.yaml": "3cf2dbcdfee5a92175a2a8da1603114cc4a8b69037cf51d72bb8554306fd493d",
+  "wordpress-flo-forms/CVE-2024-35174.yaml": "b9e31a53a98fb387ca8dd816ad29d98d605ad5f28cb75fb60ed9f14ead167cc4",
+  "wordpress-insert-post-ads/CVE-2024-35665.yaml": "75375df7191c6a2fd5b707fa76bff14675da0a1c2955eb3dda52b185bf7958a1",
   "wordpress-move-addons/CVE-2024-30525.yaml": "ac4744e66843aae4337ca3b5943093ce1ea9bb841a97500f5f897c87d35c3b4e",
   "wordpress-newsletter/CVE-2024-30522.yaml": "3a1c5ffb9a36a5948f9d768b3b7d8b5215bdc36f32882fee5766b10ea35ecb01",
   "wordpress-pmpro-mailchimp/CVE-2024-30523.yaml": "0eba64b7ce5c207d00b664c2e5b48262da5831286813ac1c1486f07816cc5acf",

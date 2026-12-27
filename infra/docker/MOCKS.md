@@ -29019,6 +29019,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-abtest-mock
 - wordpress-abtest/wordpress-abtest-lfi
 
+## wordpress-academy-35171-mock
+- wordpress-academy/CVE-2024-35171
+
 ## wordpress-active-products-tables-1514-mock
 - wordpress-active-products-tables/CVE-2025-1514
 
@@ -29553,6 +29556,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-file-manager-pro-mock
 - wordpress-file-manager-pro/CVE-2024-8746
 
+## wordpress-filebird-35166-mock
+- wordpress-filebird/CVE-2024-35166
+
 ## wordpress-filedownload-mock
 - wordpress/wordpress-filedownload-path-traversal
 
@@ -29561,6 +29567,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-flexible-chat-mock
 - wordpress-flexible-chat/CVE-2026-116861
+
+## wordpress-flo-forms-mock
+- wordpress-flo-forms/CVE-2024-35174
 
 ## wordpress-fluent-forms-mock
 - wordpress-fluent-forms/CVE-2024-2771
@@ -29668,6 +29677,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-insert-php-mock
 - wordpress-insert-php/CVE-2017-20251
 
+## wordpress-insert-post-ads-mock
+- wordpress-insert-post-ads/CVE-2024-35665
+
 ## wordpress-instawp-connect-2667-mock
 - wordpress-instawp-connect/CVE-2024-2667
 
@@ -29713,6 +29725,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-kivicare-11728-mock
 - kivicare/CVE-2024-11728
+
+## wordpress-kivicare-35659-mock
+- kivicare/CVE-2024-35659
 
 ## wordpress-kuantokusta-mock
 - wordpress-feed-kuantokusta-for-woocommerce/CVE-2026-39441
