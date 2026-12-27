@@ -2067,6 +2067,7 @@ group "default" {
     "groupoffice-mock",
     "groupwise-admin-console-detect-mock",
     "gscripts-dns-tools-mock",
+    "gsheet-subway-wp-mock",
     "gtb-console-mock",
     "guardian-34113-mock",
     "guardian-language-system-mock",
@@ -25757,6 +25758,15 @@ target "gscripts-dns-tools-mock" {
   context    = "../docker/gscripts-dns-tools-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/gscripts-dns-tools-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "gsheet-subway-wp-mock" {
+  name       = "gsheet-subway-wp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/gsheet-subway-wp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/gsheet-subway-wp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
