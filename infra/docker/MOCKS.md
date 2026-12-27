@@ -30130,6 +30130,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-email-subscribers-mock
 - wordpress-email-subscribers/wordpress-email-subscribers-export
 
+## wp-embed-shortcode-mock
+- wordpress-ai-infographic-maker/CVE-2024-12415
+- wordpress-cf7-styler/CVE-2024-12419
+- wordpress-coupon-affiliates/CVE-2024-12421
+- wordpress-share-buttons/CVE-2024-13117
+- wordpress-simple-link-directory/CVE-2024-12417
+
 ## wp-emember-54811-mock
 - wordpress-wp-emember/CVE-2026-54811
 
