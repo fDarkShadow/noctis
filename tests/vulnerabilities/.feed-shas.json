@@ -6479,7 +6479,7 @@
   "wordpress-country-blocker/CVE-2024-11459.yaml": "50cbea11224fe0c7a81004e1fcc2cfdbab1b1c46f2b885ead9581deadf50561c",
   "wordpress-faq-builder-ays/CVE-2024-11458.yaml": "4c57f7574fd8057f1fca57818395cf88a5f47f92233b5a3de3954078eb382557",
   "wordpress-feedpress-generator/CVE-2024-11457.yaml": "645864c126f3ce1d6ce22202f259250ec57bca7da874b5f2398735ffc14dcfe7",
-  "wordpress-peepso/CVE-2024-25923.yaml": "1a5168ba921b39a09a0bfe7e129b8b6c4adb5cd0d0d7a26b34ee86bbe1d803c9",
+  "wordpress-peepso/CVE-2024-25923.yaml": "bdd8ee5760a3988da80b955a25304d1113bd7e3c42219602024a73bde48db927",
   "wordpress-peepso/CVE-2024-11447.yaml": "6fdf22c1d2692d275621b98fb6604aea59997e4c7c89663b9255bf46496b8ec2",
   "liferay/CVE-2020-7961.yaml": "a1b963d159f2b056725eb7ffdfec02af5bafc1f5261d11b33e3f816471c09a59",
   "liferay/CVE-2025-4581.yaml": "b3ba3054feee201279bb45c9e7805e563f362f1ba72c273efa28ce39c16ec31f",

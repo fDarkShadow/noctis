@@ -3,7 +3,8 @@
 Manager), -25923 (Community by PeepSo) and -25933 (PeproDev Ultimate Invoice).
 
 PRODUCT selects the plugin ("other": none of them), LOT_MODE vuln|patched the release. NO_PROOF=1 keeps a
-vulnerable release without the exposed file or export; CATCH_ALL=1 answers the proof to any address.
+vulnerable release without the exposed file or export; OLD_TITLE=1 serves the readme title of early
+PeepSo releases; CATCH_ALL=1 answers the proof to any address.
 """
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -19,7 +20,7 @@ PLUGINS = {
     "wp-editor": ("wp-editor", "WP Editor", "1.2.7", "1.2.8"),
     "defender": ("defender-security", "Defender Security - Malware Scanner, Login Security & Firewall", "4.4.1", "4.4.2"),
     "ffm": ("nmedia-user-file-uploader", "Frontend File Manager Plugin", "22.7", "22.8"),
-    "peepso": ("peepso-core", "Community by PeepSo - Social Network, Membership, Registration, User Profiles", "6.2.7.0", "6.3.0.0"),
+    "peepso": ("peepso-core", "Community by PeepSo - Social Network, Membership, Registration, User Profiles", "6.2.7.0", "6.2.7.1"),
     "pepro": ("pepro-ultimate-invoice", "PeproDev Ultimate Invoice", "1.9.7", "1.9.8"),
 }
 EXPORT = ('<!DOCTYPE html><html><head><title>Export as PHP Script</title></head><body><div class="log5"><code>'
@@ -54,6 +55,8 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(200, "<html><title>Site</title></html>") if path == "/" else self._send(404, "Not found")
         slug, title, old, new = PLUGINS[PRODUCT]
         version = old if VULN else new
+        if os.environ.get("OLD_TITLE") == "1":
+            title = "PeepSo - User Profile and Social Networking Plugin"
         proof = VULN and not NO_PROOF
         if path == f"/wp-content/plugins/{slug}/readme.txt":
             if PRODUCT == "peepso":
