@@ -1,20 +1,51 @@
+use std::cell::Cell;
 use std::collections::HashMap;
 use std::sync::LazyLock;
+use std::time::{Duration, Instant};
 
-use rhai::{Dynamic, Engine, Scope};
+use rhai::{Dynamic, Engine, EvalAltResult, Scope};
 
 use crate::error::{NoctisError, Result};
 
-/// Rhai operation budget of a `condition:` or a `script` step.
-const MAX_OPERATIONS: u64 = 100_000;
+/// Rhai operation budget of a `condition:`.
+const CONDITION_MAX_OPERATIONS: u64 = 100_000;
+
+/// Rhai operation budget of a `script` step. It walks target-sized data: a version feed
+/// reads every changelog heading of a plugin readme (about 220 operations each, a few
+/// thousand headings on old plugins).
+const SCRIPT_MAX_OPERATIONS: u64 = 1_000_000;
+
+/// Longest a `script` step may run. Operations don't bound time (an array grown in a
+/// loop costs more at each push) and scripts run on async workers over target data.
+const SCRIPT_MAX_DURATION: Duration = Duration::from_secs(10);
+
+/// Rhai operation budget of a `loop: over_expr:`. A list builder walks every item of a
+/// (target-sized) stored result: it needs room to reach the runner's 10,000-item cap.
+const OVER_EXPR_MAX_OPERATIONS: u64 = 5_000_000;
+
+thread_local! {
+    /// When the `script` step running on this thread must stop.
+    static SCRIPT_DEADLINE: Cell<Option<Instant>> = const { Cell::new(None) };
+}
 
 /// Building an engine registers every builtin and costs far more than most
 /// conditions and scripts do, so one is built per budget and shared by all scans.
 /// Evaluation takes `&Engine` and keeps variables in a per-call [`Scope`], so
 /// nothing a feed defines carries over to the next one.
 /// [`build_engine`] turns off the string interner for the same reason.
-static ENGINE: LazyLock<Engine> = LazyLock::new(|| build_engine(MAX_OPERATIONS));
-/// Engine of `loop: over_expr:` (see [`OVER_EXPR_MAX_OPERATIONS`]).
+static CONDITION_ENGINE: LazyLock<Engine> =
+    LazyLock::new(|| build_engine(CONDITION_MAX_OPERATIONS));
+static SCRIPT_ENGINE: LazyLock<Engine> = LazyLock::new(|| {
+    let mut engine = build_engine(SCRIPT_MAX_OPERATIONS);
+    engine.on_progress(|_| {
+        SCRIPT_DEADLINE
+            .get()
+            .filter(|deadline| Instant::now() >= *deadline)
+            .map(|_| "script exceeded its time limit".into())
+    });
+    engine
+});
+/// Engine of `loop: over_expr:`.
 static OVER_EXPR_ENGINE: LazyLock<Engine> =
     LazyLock::new(|| build_engine(OVER_EXPR_MAX_OPERATIONS));
 
@@ -25,7 +56,7 @@ pub fn eval_condition(expr: &str, vars: &HashMap<String, serde_json::Value>) -> 
         scope.push_dynamic(key.replace('.', "_"), json_to_dynamic(val));
     }
 
-    let result: Dynamic = ENGINE
+    let result: Dynamic = CONDITION_ENGINE
         .eval_expression_with_scope::<Dynamic>(&mut scope, expr)
         .map_err(|e| NoctisError::ExprError {
             step: "<condition>".to_string(),
@@ -40,18 +71,31 @@ pub fn eval_script(
     vars: &mut HashMap<String, serde_json::Value>,
     step_id: &str,
 ) -> Result<serde_json::Value> {
+    eval_script_within(code, vars, step_id, SCRIPT_MAX_DURATION)
+}
+
+fn eval_script_within(
+    code: &str,
+    vars: &mut HashMap<String, serde_json::Value>,
+    step_id: &str,
+    max_duration: Duration,
+) -> Result<serde_json::Value> {
     let mut scope = Scope::new();
 
     for (key, val) in vars.iter() {
         scope.push_dynamic(key.replace('.', "_"), json_to_dynamic(val));
     }
 
-    let result: Dynamic = ENGINE
-        .eval_with_scope::<Dynamic>(&mut scope, code)
-        .map_err(|e| NoctisError::ExprError {
-            step: step_id.to_string(),
-            message: e.to_string(),
-        })?;
+    SCRIPT_DEADLINE.set(Some(Instant::now() + max_duration));
+    let result = SCRIPT_ENGINE.eval_with_scope::<Dynamic>(&mut scope, code);
+    SCRIPT_DEADLINE.set(None);
+    let result: Dynamic = result.map_err(|e| NoctisError::ExprError {
+        step: step_id.to_string(),
+        message: match *e {
+            EvalAltResult::ErrorTerminated(reason, _) => reason.to_string(),
+            e => e.to_string(),
+        },
+    })?;
 
     // Write back only the variables the script actually changed. An untouched
     // var keeps its original JSON value, so nested stored results (e.g. a
@@ -68,11 +112,6 @@ pub fn eval_script(
 
     Ok(dynamic_to_json(result))
 }
-
-/// Rhai operation budget of a `loop: over_expr:`. A list builder walks every item of a
-/// (target-sized) stored result: it needs room to reach the runner's 10,000-item cap,
-/// while [`MAX_OPERATIONS`] stops a nested builder around 3,000 items.
-const OVER_EXPR_MAX_OPERATIONS: u64 = 5_000_000;
 
 /// Evaluate Rhai `code` (statements allowed, the last expression is the value) against
 /// `vars` without writing anything back, and return its value as JSON. Used by
@@ -187,10 +226,45 @@ mod tests {
     }
 
     #[test]
-    fn over_expr_has_its_own_operation_budget() {
-        let code = "let n = 0; for i in 0..100000 { n += 1; } n";
-        assert!(eval_script(code, &mut HashMap::new(), "s").is_err());
-        assert_eq!(eval_value(code, &HashMap::new(), "l").unwrap(), 100_000);
+    fn script_reads_every_heading_of_a_long_changelog() {
+        // The version loop of the WordPress readme feeds, on more headings than any
+        // real readme has: it used to fail with "Too many operations" (#18947).
+        let readme: String = (0..3000)
+            .map(|i| format!("= 1.{}.{} =\n* fix\n", i / 100, i % 100))
+            .collect();
+        let code = r#"
+            fn parts(s) { let p = []; for t in split(s, ".") { p.push(int(t)); } p }
+            let best = [0, 0, 0];
+            let shown = "";
+            for l in split(egrep("(?m)^=+\\s*[0-9.]+\\s*=+$", body), "\n") {
+                let h = eregmatch("([0-9]+(\\.[0-9]+)+)", l);
+                if h.len() >= 2 {
+                    let v = parts(h[1]);
+                    for i in 0..3 {
+                        if v[i] != best[i] {
+                            if v[i] > best[i] { best = v; shown = h[1]; }
+                            break;
+                        }
+                    }
+                }
+            }
+            shown
+        "#;
+        let mut vars = v(&[("body", json!(readme))]);
+        assert_eq!(eval_script(code, &mut vars, "s").unwrap(), json!("1.29.99"));
+    }
+
+    #[test]
+    fn script_budget_is_bounded() {
+        let err = eval_script("loop { }", &mut HashMap::new(), "s").unwrap_err();
+        assert!(err.to_string().contains("Too many operations"), "{err}");
+    }
+
+    #[test]
+    fn script_past_its_time_limit_is_stopped() {
+        let err =
+            eval_script_within("loop { }", &mut HashMap::new(), "s", Duration::ZERO).unwrap_err();
+        assert!(err.to_string().contains("time limit"), "{err}");
     }
 
     #[test]
