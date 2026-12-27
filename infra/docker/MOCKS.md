@@ -9620,6 +9620,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-privatecontent/CVE-2025-47627
 - wordpress-profilepress-pro/CVE-2024-9947
 - wordpress-propertyhive/CVE-2024-27985
+- wordpress-propovoice/CVE-2024-43350
 - wordpress-propovoice/CVE-2024-43941
 - wordpress-propovoice/CVE-2024-4747
 - wordpress-propovoice/CVE-2025-8422
@@ -9644,12 +9645,14 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-rehub/CVE-2025-7366
 - wordpress-relais-2fa/CVE-2024-10245
 - wordpress-responsive-coming-soon/CVE-2024-1136
+- wordpress-responsive-lightbox/CVE-2024-43924
 - wordpress-restaurant-reservations/CVE-2024-33596
 - wordpress-restaurant-reservations/CVE-2025-68044
 - wordpress-restaurantconnect-reswidget/CVE-2024-48023
 - wordpress-restrict-user-access/CVE-2024-0687
 - wordpress-restrict-user-access/CVE-2024-29138
 - wordpress-restricted-content/CVE-2024-11351
+- wordpress-reviewx/CVE-2024-43323
 - wordpress-revy/CVE-2024-54214
 - wordpress-revy/CVE-2024-54215
 - wordpress-rexcoin-theme/CVE-2026-54856
@@ -9734,6 +9737,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-theme-exzo/CVE-2025-69393
 - wordpress-tida-url-screenshot/CVE-2024-49641
 - wordpress-tiger-theme/CVE-2025-13675
+- wordpress-timetics/CVE-2024-43923
 - wordpress-timetics/CVE-2024-9263
 - wordpress-tin-canny-reporting/CVE-2024-39656
 - wordpress-tmm-content-composer/CVE-2025-53299
@@ -9830,6 +9834,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-scraper-extendons/CVE-2025-69131
 - wordpress-wp-seopress/CVE-2024-9225
 - wordpress-wp-smart-contracts/CVE-2025-31565
+- wordpress-wp-sms/CVE-2024-43331
 - wordpress-wp-stats-manager/CVE-2026-96267
 - wordpress-wp-time-capsule/CVE-2024-38770
 - wordpress-wp-time-slots-booking-form/CVE-2024-33543
