@@ -3,7 +3,8 @@
 # (CVE-2024-12177), WooCommerce HSS Extension (CVE-2024-12214), Turnkey bbPress (CVE-2024-12221) and Deliver via
 # Shipos (CVE-2024-12222). MOCK_PRODUCT picks one, MOCK_MODE: vuln, patched, other (another plugin's readme),
 # filtered / inactive (HSS: script without the reflection / no script), noexec (Turnkey bbPress: downloader.php
-# refused), echo (every page repeats the query), newer (Shipos 2.2.1).
+# refused), echo (every page repeats the query), newer (Shipos 2.2.1), minified (HSS script without spaces),
+# lowercase (Alt Text: readme.txt instead of README.txt).
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from urllib.parse import parse_qs, unquote, urlsplit
@@ -44,8 +45,10 @@ def front(query):
             value = ""
         script = ("<script>var data = {action: 'get_download_links', purchase_id: event.target.id,\n"
                   f"videolink: '{value}'\n}};</script>")
-    return ("<!DOCTYPE html><html><head><link href='/wp-content/themes/t/style.css'></head><body>Home"
-            f"{script}</body></html>")
+    if MODE == "minified":
+        script = script.replace(": '", ":'")
+    theme = "" if MODE == "other" else "<link href='/wp-content/themes/t/style.css'>"
+    return f"<!DOCTYPE html><html><head>{theme}</head><body>Home{script}</body></html>"
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -68,7 +71,7 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(404, "Not found")
         path = url.path[len(PREFIX):]
         query = parse_qs(url.query)
-        if path == BASE + README:
+        if path == BASE + ("readme.txt" if MODE == "lowercase" else README):
             return self._send(200, readme(), "text/plain")
         if path == "/":
             return self._send(200, front(query))
