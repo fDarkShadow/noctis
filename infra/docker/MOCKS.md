@@ -2639,6 +2639,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cf-auth-proxy-mock
 - cloud-foundry-log-cache/CVE-2026-40964
 
+## cforms-wolf-wpzoom-mock
+- wordpress-bulk-editor/CVE-2024-22159
+- wordpress-cforms2/CVE-2024-22149
+- wordpress-image-tag-manager/CVE-2024-22160
+- wordpress-wp-smart-editor/CVE-2024-22148
+- wordpress-wpzoom-shortcodes/CVE-2024-22162
+
 ## cgi-irc-0050-mock
 - cgi-irc/CVE-2011-0050
 
