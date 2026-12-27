@@ -1,4 +1,9 @@
 {
+  "wordpress-shorten-url/CVE-2024-32138.yaml": "f643a72a0134a3d77802f496c4e40f0261a865ad64a56ea110243546c2bb258e",
+  "wordpress-job-postings/CVE-2024-32149.yaml": "2db0ae3bcc4f05d93a2d20e237ae6aa1f7c90ae44566da12a532de87bba46f91",
+  "wordpress-google-analytics-events/CVE-2024-32145.yaml": "d1aa019c3898e3bae2e05a31098294a07514b14883eb0ab5001ed4c3eb90cf8a",
+  "wordpress-ez-form-calculator/CVE-2024-32133.yaml": "f46d0777cd981afc24c9fc17b5db97cbe4df0646980f0e2712be6fc7c6c8d69a",
+  "wordpress-cost-estimation/CVE-2024-32510.yaml": "87433e7a6a184d6afdc9dce4dd06163b496fab7ebd84c605e8c6a0bb7e65e2bd",
   "bazarr/CVE-2026-160416.yaml": "80eeb537d4f9e0afb8241899bf55942189287c7fb5d2de671b60db90c07cdf0d",
   "confluence/CVE-2024-21690.yaml": "02b55b1a4ac5b04ec9c00332e63c337917b73f6a43d9b02301f8d327ea483530",
   "keycloak-connector/CVE-2024-53843.yaml": "2ede46af88088900fd58d254f69ff103530cf7bca40dc1e8faed7a2cbcdce78b",
