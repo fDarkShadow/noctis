@@ -24556,6 +24556,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - adtran-smartos/CVE-2026-132152
 
 ## smartsearchwp-mock
+- wordpress-smartsearchwp/CVE-2024-6843
 - wordpress-smartsearchwp/CVE-2024-6847
 
 ## smartshop-25341-mock
