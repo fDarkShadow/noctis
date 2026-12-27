@@ -357,7 +357,7 @@
   "wordpress-evergreen-content-poster/CVE-2024-29099.yaml": "102dccb90b49be0d14a9658d1fcd55898bb2713fca8499ba4cb509155de9eec0",
   "wordpress-favicon-rotator/CVE-2024-28001.yaml": "12ec8ce8c75715532540ce94b8ee5ccf9187ef9008c4f2e85b829d597448ff05",
   "wordpress-give/CVE-2024-27987.yaml": "1dd17f4115787bef9c5f85da0ee3f4cd98e5af933650dc04f61239e4ba05405b",
-  "wordpress-ht-easy-google-analytics/CVE-2024-1176.yaml": "8601187c5d32700bb643a35b69f7e49b4b30142f8388cf24ba94126535bfa880",
+  "wordpress-ht-easy-google-analytics/CVE-2024-1176.yaml": "4431b5eec17c1fef04fcf0621b060fcce112788015ba6d64c0ba424876d2e40c",
   "wordpress-ht-easy-google-analytics/CVE-2024-29094.yaml": "3fe17cb0f9f74ed091108f463a74a5e1af32665cbe1734519dbb3fd61fb1ec65",
   "wordpress-limit-attempts/CVE-2024-30439.yaml": "ffa704f0b1ae62b2a61c89a9bcd10e23ac197241d708852a719ff5300d1363df",
   "wordpress-link-whisper/CVE-2024-27992.yaml": "89271b726f7caed741417b102a15817ef572ad2453434a753febab89347c7190",
