@@ -22214,6 +22214,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - phpgroupware/CVE-2009-4414
 - phpgroupware/phpgroupware-sqli-lfi
 
+## phpgurukul-lot5268-mock
+- phpgurukul-dj-booking/CVE-2024-51075
+- phpgurukul-dj-booking/CVE-2024-51076
+- phpgurukul-marriage-registration/CVE-2024-50990
+- phpgurukul-medical-card/CVE-2024-51099
+- phpgurukul-teachers-record/CVE-2024-48744
+
 ## phpgurukul-news-portal-mock
 - phpgurukul-news-portal/CVE-2026-128664
 
