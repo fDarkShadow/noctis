@@ -1,13 +1,10 @@
 #!/usr/bin/env python3
 # Mock of the WordPress plugins of CVE-2024-13875 (WP-PManager), -13876 (mEintopf), -13877 (Passbeemedia Web Push
 # Notification), -13878 (SpotBot) and -13880 (My Quota). MOCK_PRODUCT picks one (its slug).
-# MOCK_MODE: vuln, patched, other (another product), catchall (same page everywhere), escaped (affected release,
-# check_bot output escaped), noreadme (flaw present, readme blocked), echo (page printing the request raw).
-import base64
-import html
+# MOCK_MODE: vuln, patched, other (another product), catchall (same page everywhere).
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
-from urllib.parse import parse_qs, unquote, unquote_plus, urlsplit
+from urllib.parse import unquote, urlsplit
 
 from mocklib import serve
 
@@ -39,16 +36,6 @@ def readme():
     return f"{bom}=== {TITLE} ===\nStable tag: {VERSION}\n\n{extra}{log}"
 
 
-def check_bot(query):
-    # check_bot.php prints file_get_contents(urldecode($_GET['url'])); only data: URLs are served here.
-    url = unquote_plus(query.get("url", [""])[0])
-    head = "data:text/plain;base64,"
-    if not url.startswith(head):
-        return ""
-    out = base64.b64decode(url[len(head):]).decode()
-    return html.escape(out) if MODE == "escaped" or PATCHED_IMAGE else out
-
-
 class Handler(BaseHTTPRequestHandler):
     def log_message(self, *args):
         pass
@@ -66,15 +53,11 @@ class Handler(BaseHTTPRequestHandler):
         path = unquote(url.path)
         if MODE == "catchall":
             return self._send(200, "<html><body>Welcome</body></html>")
-        if MODE == "echo":
-            return self._send(200, f"<p>you sent {unquote(url.query)}</p>")
         if not path.startswith(PREFIX + "/"):
             return self._send(404, "Not found")
         path = path[len(PREFIX):]
-        if path == BASE + "/readme.txt" and MODE != "noreadme":
+        if path == BASE + "/readme.txt":
             return self._send(200, readme(), "text/plain")
-        if PRODUCT == "spotbot" and MODE != "other" and path == BASE + "/check_bot.php":
-            return self._send(200, check_bot(parse_qs(url.query)))
         self._send(404, "Not found")
 
 

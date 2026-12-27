@@ -21,7 +21,7 @@
   "wordpress-post-grid-master/CVE-2024-43156.yaml": "ae369ce6bcd4bbde00d8975c3fae484da8b29127397ec8d5a7b1f2c40ee79f04",
   "wordpress-posts-date-ranges/CVE-2024-54387.yaml": "b934dafebe18ee05bac192ca81800146161f08954f24f58301e3497cdd19ce24",
   "wordpress-service-updates-for-customers/CVE-2024-56034.yaml": "0408a6ab75c195804d38aaeaa7cf2cf7626f7d16dad9f76a7f2f2afb52495761",
-  "wordpress-spotbot/CVE-2024-13878.yaml": "357d7b8773cbb092f457e83f10d2fc8f8abc293c2ab41825f7813f25399269c9",
+  "wordpress-spotbot/CVE-2024-13878.yaml": "d954418fe5d42275f989d0a0913012279b052ed14b0d1cfc94a3f5ce8670f05e",
   "wordpress-taggator/CVE-2024-54390.yaml": "ba463e7c4929324489ba213af2e8faec0446c1de8dd36d77e3fa74d5ac790efa",
   "wordpress-truenorth-srcset/CVE-2024-51702.yaml": "d5e75f432bebacb11cc5e10d9767d7b33d4d050b52267fc390daa004aa5e80e1",
   "wordpress-upload-scanner/CVE-2024-56035.yaml": "a4273d77f5bbd1cd07dcdf2316031c7a5255b7876ab5d94d9cc413dc630272e7",
