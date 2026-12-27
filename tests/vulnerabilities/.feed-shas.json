@@ -9,7 +9,7 @@
   "olive-demo-import/CVE-2024-32715.yaml": "a74f15eda06de99bb3a3d547be26128d615d91408330a6284f34fecd4e92aed2",
   "podlove-publisher/CVE-2024-32712.yaml": "a73e73843903eec5f189509d3da288b7f1b33706eb6fda2c0e63b7eb0f6ce877",
   "sharkdropship/CVE-2024-32724.yaml": "fea95c0f045e5ab793af2e3e55fed0b37730b83522b43e4759b27c45d88699db",
-  "wordpress-booking-calendar-wpdevart/CVE-2024-9504.yaml": "7e4054106bcb96bf66dcdffa3ee83af5531fa51b8b5148c31ebb211f331850c0",
+  "wordpress-booking-calendar-wpdevart/CVE-2024-9504.yaml": "868c5df1b461e54d5c203455efb0af40de65f0946b6866eedf64819a96db8449",
   "wordpress-frontend-dashboard/CVE-2024-32726.yaml": "902da8c67acc90798b60bb58819626d1d418a1c5e6d99bfd62b8d39bdd07d79d",
   "wordpress-jobify/CVE-2024-52481.yaml": "4f5b25569c7c2507700f6129133de470c8d948d7e10408ba9bda88cdd46459fd",
   "wordpress-jobify/CVE-2024-52481-active.yaml": "565b955c3406ff876003ae2db2127ca8ce09fac4deb41911b9c5c5fd60acdb33",
