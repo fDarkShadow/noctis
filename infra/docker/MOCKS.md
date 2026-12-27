@@ -32127,6 +32127,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-wpstickybar-mock
 - wordpress-wpstickybar/CVE-2024-5765
 
+## wp-xss-lot5303-mock
+- wordpress-ashe-theme/CVE-2024-9777
+- wordpress-bard-theme/CVE-2024-9830
+- wordpress-bbp-core/CVE-2024-9896
+- wordpress-wp-imagezoom/CVE-2024-9934
+
 ## wp-yeepdf-2026-mock
 - wordpress-pdf-for-contact-form-7/CVE-2026-145205
 - wordpress-pdf-for-ninja-forms/CVE-2026-144942
