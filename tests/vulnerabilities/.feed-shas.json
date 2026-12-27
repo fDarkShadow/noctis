@@ -5137,7 +5137,7 @@
   "wordpress-noo-jobmonster-theme/CVE-2024-37927.yaml": "a979c8cb665e4cc908959b1436b851a38ffa3d139e3ec3e5ff36e9da415b1b81",
   "wordpress-participants-database/CVE-2024-43141.yaml": "c79f23e13a8b6856a3c35e7234509b9f3d3050d92e853d692e6a0575472c3b5a",
   "wordpress-recently-viewed-products/CVE-2024-49218.yaml": "9c8db0fbc1b79effb4949eac2912a29895e421dcd7ffde00f417e418993d8997",
-  "wordpress-simple-dashboard/CVE-2024-56071.yaml": "92ed162305de50d01c19bca2367bd190536d7c1224cc2377697baa28542eccb9",
+  "wordpress-simple-dashboard/CVE-2024-56071.yaml": "3aadc9c11cba3fc2cb60920196acc8b885b581e97f37b441fd255a097b2af419",
   "wordpress-ssl-wireless-sms/CVE-2024-56220.yaml": "d1a2a988e884a9b75e80acf20bd42b5cb0bb044714b1fcb62e72e181bd0a9756",
   "wordpress-talkback/CVE-2024-48033.yaml": "e8bea3b461a9645b3c4e89b50aced98dee7125878060a29a3b353f69f45980d2",
   "wordpress-audio-record/CVE-2024-51792-upload.yaml": "a49a34f9fbf165cea347245f3fb2350747543eb963186b92a3d0963a2aa74443",
