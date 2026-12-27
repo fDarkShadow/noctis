@@ -2220,6 +2220,7 @@ group "default" {
     "iball-baton-default-mock",
     "iball-baton-detect-mock",
     "iball-baton-mock",
+    "ibarn-mock",
     "ibill-pm-mock",
     "ibm-clearquest-mock",
     "ibm-db2-das-detect-mock",
@@ -3850,6 +3851,7 @@ group "default" {
     "openstage-sip-default-credentials-mock",
     "opentaps-mock",
     "opentext-filr-mock",
+    "openui-mock",
     "openurgence-vaccin-mock",
     "openvas-administrator-mock",
     "openvas-oap-detect-mock",
@@ -26927,6 +26929,15 @@ target "iball-baton-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "ibarn-mock" {
+  name       = "ibarn-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ibarn-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ibarn-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "ibill-pm-mock" {
   name       = "ibill-pm-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -41498,6 +41509,15 @@ target "opentext-filr-mock" {
   context    = "../docker/opentext-filr-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/opentext-filr-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "openui-mock" {
+  name       = "openui-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/openui-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/openui-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
