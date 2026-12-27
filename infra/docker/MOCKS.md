@@ -31216,6 +31216,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - yishaadmin/CVE-2022-51022
 - yishaadmin/CVE-2026-149095
 
+## yith-addons-lot5085-mock
+- wordpress-social-auto-poster/CVE-2024-47369
+- wordpress-web-directory-free/CVE-2024-47379
+- wordpress-wp-lister-for-ebay/CVE-2024-47380
+- wordpress-yith-woocommerce-product-add-ons/CVE-2024-47367
+- wpcom-member/CVE-2024-47378
+
 ## yoco-logs-mock
 - wordpress-yoco-payment-gateway/CVE-2025-13801
 
