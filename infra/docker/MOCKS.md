@@ -8595,6 +8595,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - jira/CVE-2021-43947
 - jira/CVE-2022-36799
 - jira/CVE-2022-36801
+- jira/CVE-2024-21685
 - jira/CVE-2026-21590
 - jira/CVE-2026-21601
 - jira/jira-4-1-multiple
@@ -27601,6 +27602,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-awesome-shortcodes/CVE-2024-54209
 - wordpress-block-controller/CVE-2024-54208
 - wordpress-ni-woocommerce-order-export/CVE-2024-54231
+
+## wordpress-2024-lot5152-mock
+- wordpress-antihacker/CVE-2024-1860
+- wordpress-product-sort-and-display/CVE-2024-1807
+- wordpress-vk-all-in-one-expansion-unit/CVE-2024-2093
+- wordpress-wpvivid-backuprestore/CVE-2024-1982
 
 ## wordpress-2025-lot2113-mock
 - e-xact-hosted-payment/CVE-2025-14829
