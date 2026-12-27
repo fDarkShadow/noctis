@@ -3,7 +3,8 @@
 
 LOT4188_MODE: vuln | patched. LOT4188_PRODUCT: jobify | mailster | nerd | sogrid | woolook.
 LOT4188_VARIANT: other (another product only) | catchall (same text for every request) |
-noajax (affected version, actions blocked) | nobackup (plugin present, nothing listed).
+noajax (affected version, actions blocked) | nobackup (plugin present, nothing listed) |
+oldtitle (readme title of earlier releases).
 """
 import os
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -33,13 +34,16 @@ def files():
         return {plugins + "wp-mailster/readme.txt": readme("WP Mailster", "1.8.16.0" if VULN else "1.8.17.0")}
     if PRODUCT == "sogrid":
         title = "Wordpress Post Grid Layouts with Pagination - Sogrid"
+        if VARIANT == "oldtitle":
+            title = "Sogrid - Wordpress Post Grid Layouts"
         return {plugins + "sogrid/readme.txt": readme(title, "1.5.6" if VULN else "1.5.7")}
     # WP-NERD Toolkit and Woolook have no fixed release: the clean host does not have the plugin.
     if not VULN:
         return {}
     if PRODUCT == "nerd":
         return {plugins + "wp-nerd-toolkit/readme.txt": readme("WP-NERD Toolkit", "4.4")}
-    return {plugins + "woolook/readme.txt": readme("Woocommerce Blocks - Woolook", "1.7.0")}
+    title = "Woolook - Woocommerce Blocks" if VARIANT == "oldtitle" else "Woocommerce Blocks - Woolook"
+    return {plugins + "woolook/readme.txt": readme(title, "1.7.0")}
 
 
 class Handler(BaseHTTPRequestHandler):
