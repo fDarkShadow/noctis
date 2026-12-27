@@ -1,4 +1,7 @@
 {
+  "wordpress-cas-theme/CVE-2024-4399.yaml": "d499be07cbc8cdcf532722377b740572a653a3f46e3f82a06d2fb2677c021a13",
+  "wordpress-nimble-portfolio/CVE-2024-5021.yaml": "cb132d101b8e369a7fb46532dd396ce6abab5bc8c72975c04273488695fbe471",
+  "wordpress-hustle/CVE-2024-0368.yaml": "eccae4e8be5f3519d8531a1304d1afc751f267aa4e25bceea33cf3abbc16f24c",
   "wordpress-partners/CVE-2024-56059.yaml": "0a403f7155ddacbb127b069fe88a4e5bd40b22cacb1cf6e0ff6c94140c74a7b1",
   "wordpress-vrpconnector/CVE-2024-56058.yaml": "a39e0b26d10e832c2875208f6154584bec0164351f90b757f2e83546403e9376",
   "wordpress-wplms/CVE-2024-56044.yaml": "219f97710c082e5a5b43cced67b40ae7a6f4bc49debb10069345b11709f842f0",
