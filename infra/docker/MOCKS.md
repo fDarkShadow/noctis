@@ -31425,6 +31425,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-w3tc-9501-mock
 - wordpress-w3-total-cache/CVE-2025-9501
 
+## wp-weak-xss-5200-mock
+- wordpress-customize-my-account-for-woocommerce/CVE-2024-10837
+- wordpress-flixita-theme/CVE-2024-10836
+- wordpress-hide-my-wp/CVE-2024-10825
+- wordpress-posti-shipping/CVE-2024-10832
+- wordpress-razorpay-payment-button-elementor/CVE-2024-10850
+
 ## wp-webengage-4574-mock
 - wordpress/CVE-2014-4574
 
