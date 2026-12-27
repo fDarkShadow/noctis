@@ -196,6 +196,7 @@ group "default" {
     "amcrest-mock",
     "ampache-login-xss-mock",
     "amqp-mock",
+    "amr-lgpd-explara-leadboxer-mock",
     "amsi-download-mock",
     "an-guestbook-mock",
     "an-image-gallery-mock",
@@ -695,6 +696,7 @@ group "default" {
     "centreon-mock",
     "centrestack-mock",
     "ceragon-fibeair-mock",
+    "certain-simplepress-affiliate-mock",
     "cetil-logon-xss-mock",
     "cf-auth-proxy-mock",
     "cforms-wolf-wpzoom-mock",
@@ -2301,6 +2303,7 @@ group "default" {
     "ilohamail-lang-mock",
     "ilohamail-session-arbitrary-file-access-mock",
     "image-hosting-dpi-mock",
+    "image-mapper-xss-mock",
     "imageview-admin-page-lfi-mock",
     "imap-mock",
     "imap-starttls-detect-mock",
@@ -8761,6 +8764,15 @@ target "amqp-mock" {
   tags       = ["noctis/amqp-mock:${variant}"]
 }
 
+target "amr-lgpd-explara-leadboxer-mock" {
+  name       = "amr-lgpd-explara-leadboxer-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/amr-lgpd-explara-leadboxer-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/amr-lgpd-explara-leadboxer-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "amsi-download-mock" {
   name       = "amsi-download-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -13227,6 +13239,15 @@ target "ceragon-fibeair-mock" {
   context    = "../docker/ceragon-fibeair-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ceragon-fibeair-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "certain-simplepress-affiliate-mock" {
+  name       = "certain-simplepress-affiliate-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/certain-simplepress-affiliate-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/certain-simplepress-affiliate-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -27599,6 +27620,15 @@ target "image-hosting-dpi-mock" {
   context    = "../docker/image-hosting-dpi-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/image-hosting-dpi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "image-mapper-xss-mock" {
+  name       = "image-mapper-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/image-mapper-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/image-mapper-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
