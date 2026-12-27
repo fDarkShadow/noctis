@@ -22847,6 +22847,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wechat-subscribers-lite/CVE-2024-50522
 - wordpress-yith-woocommerce-product-add-ons/CVE-2024-50448
 
+## plugin-xss-lot5283-mock
+- wordpress-gtm-server-side/CVE-2024-8712
+- wordpress-kodex-posts-likes/CVE-2024-8713
+- wordpress-slicewp/CVE-2024-8714
+- wordpress-yith-custom-login/CVE-2024-8665
+- wordpress-yith-woocommerce-product-add-ons/CVE-2024-35680
+
 ## plume-cms-mock
 - plume-cms/CVE-2006-0725
 
