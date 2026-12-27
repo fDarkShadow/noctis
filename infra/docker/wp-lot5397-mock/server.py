@@ -24,6 +24,7 @@ CATCH_ALL = os.environ.get("CATCH_ALL", "")
 OPEN_API = os.environ.get("OPEN_API") == "1"
 JSON = "application/json; charset=UTF-8"
 
+# Store Locator Plus has no fixed release: its "fixed" side stands for a later one that protects the route.
 # slug: (readme file, readme title, affected release, fixed release, route)
 PLUGINS = {
     "tag-groups": ("readme.txt", "=== Tag Groups is the Advanced Way to Display Your Taxonomy Terms===",
@@ -31,7 +32,7 @@ PLUGINS = {
     "clover-online-orders": ("readme.txt", "\ufeff=== Smart Online Order for Clover ===",
                              "1.5.6", "1.5.7", "/moo-clover/v1/clean/items/1/1"),
     "store-locator-le": ("readme.txt", "=== Store Locator Plus\u00ae ===",
-                         "2502.27.01", "2503.05.02", "/store-locator-plus/v2/options/all"),
+                         "2503.05.02", "2601.01.01", "/store-locator-plus/v2/options/all"),
     "mediavine-create": ("README.txt", "=== Create by Mediavine ===", "1.9.8", "1.9.9", "/mv-create/v1/reviews"),
 }
 
