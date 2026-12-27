@@ -2707,6 +2707,7 @@ group "default" {
     "kiwifs-mock",
     "kiwix-1032-mock",
     "kkfileview-mock",
+    "klaviyo-havoc-lot4190-mock",
     "kloxo-mock",
     "knowledge-builder-mock",
     "knowns-mock",
@@ -2934,6 +2935,7 @@ group "default" {
     "lot4168-wp-mock",
     "lot477-mock",
     "lot494-mock",
+    "lot5003-mock",
     "lot514-mock",
     "lot516-mock",
     "lot558-2026-mock",
@@ -4898,6 +4900,7 @@ group "default" {
     "solgens-ecommerce-mock",
     "sollae-mock",
     "solstice-pod-mock",
+    "sonaar-pickup-stars-mock",
     "sonarr-30976-mock",
     "sonexis-backup-mock",
     "sonicwall-aventail-mock",
@@ -5054,6 +5057,7 @@ group "default" {
     "sunway-forcecontrol-mock",
     "supermicro-ipmi-psblock-mock",
     "superset-mock",
+    "support-log-export-wp-mock",
     "supportcenter-plus-homepage-xss-mock",
     "surgeftp-admin-mock",
     "surgeldap-mock",
@@ -6019,8 +6023,10 @@ group "default" {
     "wordpress-ezoic-mock",
     "wordpress-fbpromotions-4528-mock",
     "wordpress-fiber-admin-mock",
+    "wordpress-file-manager-advanced-trash-mock",
     "wordpress-file-manager-pro-mock",
     "wordpress-filedownload-mock",
+    "wordpress-fileorganizer-trash-mock",
     "wordpress-flexible-chat-mock",
     "wordpress-fluent-forms-mock",
     "wordpress-formidable-charts-mock",
@@ -6105,6 +6111,7 @@ group "default" {
     "wordpress-lot4129-upload-mock",
     "wordpress-lot4156-mock",
     "wordpress-lot419-mock",
+    "wordpress-lot4198-ssrf-mock",
     "wordpress-lot433-mock",
     "wordpress-lot434-mock",
     "wordpress-lot442-mock",
@@ -6488,9 +6495,11 @@ group "default" {
     "wp-lot416-mock",
     "wp-lot4160-mock",
     "wp-lot4175-readme-mock",
+    "wp-lot4177-mock",
     "wp-lot4178-mock",
     "wp-lot4183-mock",
     "wp-lot4185-mock",
+    "wp-lot4187-2024-mock",
     "wp-lot4188-mock",
     "wp-lot464-mock",
     "wp-lot499-mock",
@@ -31092,6 +31101,15 @@ target "kkfileview-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "klaviyo-havoc-lot4190-mock" {
+  name       = "klaviyo-havoc-lot4190-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/klaviyo-havoc-lot4190-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/klaviyo-havoc-lot4190-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "kloxo-mock" {
   name       = "kloxo-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -33114,6 +33132,15 @@ target "lot494-mock" {
   context    = "../docker/lot494-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/lot494-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "lot5003-mock" {
+  name       = "lot5003-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lot5003-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lot5003-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -50667,6 +50694,15 @@ target "solstice-pod-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "sonaar-pickup-stars-mock" {
+  name       = "sonaar-pickup-stars-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sonaar-pickup-stars-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sonaar-pickup-stars-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "sonarr-30976-mock" {
   name       = "sonarr-30976-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -52060,6 +52096,15 @@ target "superset-mock" {
   context    = "../docker/superset-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/superset-mock:${variant}"]
+}
+
+target "support-log-export-wp-mock" {
+  name       = "support-log-export-wp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/support-log-export-wp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/support-log-export-wp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "supportcenter-plus-homepage-xss-mock" {
@@ -60719,6 +60764,15 @@ target "wordpress-fiber-admin-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-file-manager-advanced-trash-mock" {
+  name       = "wordpress-file-manager-advanced-trash-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-file-manager-advanced-trash-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-file-manager-advanced-trash-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-file-manager-pro-mock" {
   name       = "wordpress-file-manager-pro-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -60734,6 +60788,15 @@ target "wordpress-filedownload-mock" {
   context    = "../docker/wordpress-filedownload-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-filedownload-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-fileorganizer-trash-mock" {
+  name       = "wordpress-fileorganizer-trash-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-fileorganizer-trash-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-fileorganizer-trash-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -61490,6 +61553,15 @@ target "wordpress-lot419-mock" {
   context    = "../docker/wordpress-lot419-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-lot419-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-lot4198-ssrf-mock" {
+  name       = "wordpress-lot4198-ssrf-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-lot4198-ssrf-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-lot4198-ssrf-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -64940,6 +65012,15 @@ target "wp-lot4175-readme-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wp-lot4177-mock" {
+  name       = "wp-lot4177-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-lot4177-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-lot4177-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wp-lot4178-mock" {
   name       = "wp-lot4178-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -64964,6 +65045,15 @@ target "wp-lot4185-mock" {
   context    = "../docker/wp-lot4185-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-lot4185-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-lot4187-2024-mock" {
+  name       = "wp-lot4187-2024-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-lot4187-2024-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-lot4187-2024-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
