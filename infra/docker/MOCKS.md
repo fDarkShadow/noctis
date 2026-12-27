@@ -1276,6 +1276,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## automad-mock
 - automad/CVE-2026-45332
 
+## automation360-mock
+- automation-anywhere/CVE-2024-6922
+
 ## autonomic-controls-detect-mock
 - autonomic-controls/autonomic-controls-detect
 
@@ -12006,6 +12009,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - symetrix-edge/CVE-2026-156190
 - taipy/CVE-2026-48544
 - team-password-manager/CVE-2026-84699
+- teamcity/CVE-2024-31137
 - teamcity/CVE-2026-63077
 - teampass/CVE-2015-7562
 - teampass/CVE-2015-7563
@@ -12285,6 +12289,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-affiliates-manager/CVE-2021-25078
 - wordpress-affiliates-manager/CVE-2022-2799
 - wordpress-affiliates-manager/CVE-2026-52692
+- wordpress-ai-engine/CVE-2024-0378
 - wordpress-ai-engine/CVE-2026-15988
 - wordpress-ai-feeds/CVE-2025-13597
 - wordpress-aio-contact/CVE-2024-54219
