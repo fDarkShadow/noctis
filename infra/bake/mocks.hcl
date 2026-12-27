@@ -6065,7 +6065,6 @@ group "default" {
     "wordpress-cve-2024-lot5050-mock",
     "wordpress-cve-2024-lot5092-mock",
     "wordpress-cve-2024-lot5103-mock",
-    "wordpress-cve-2024-lot5139-mock",
     "wordpress-cve-2024-revi-jtexpress-mock",
     "wordpress-dash-mock",
     "wordpress-debug-tool-mock",
@@ -6364,6 +6363,7 @@ group "default" {
     "wordpress-videowall-xss-mock",
     "wordpress-vidshop-filemanager-mock",
     "wordpress-vidshop-products-mock",
+    "wordpress-vr-frases-quintet-mock",
     "wordpress-watchtowerhq-mock",
     "wordpress-wc-sudan-payment-gateway-mock",
     "wordpress-wcfm-marketplace-44009-mock",
@@ -61273,15 +61273,6 @@ target "wordpress-cve-2024-lot5103-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
-target "wordpress-cve-2024-lot5139-mock" {
-  name       = "wordpress-cve-2024-lot5139-mock-${variant}"
-  matrix     = { variant = ["vuln", "patched"] }
-  context    = "../docker/wordpress-cve-2024-lot5139-mock"
-  dockerfile = "Dockerfile.${variant}"
-  tags       = ["noctis/wordpress-cve-2024-lot5139-mock:${variant}"]
-  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
-}
-
 target "wordpress-cve-2024-revi-jtexpress-mock" {
   name       = "wordpress-cve-2024-revi-jtexpress-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -63961,6 +63952,15 @@ target "wordpress-vidshop-products-mock" {
   context    = "../docker/wordpress-vidshop-products-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-vidshop-products-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-vr-frases-quintet-mock" {
+  name       = "wordpress-vr-frases-quintet-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-vr-frases-quintet-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-vr-frases-quintet-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

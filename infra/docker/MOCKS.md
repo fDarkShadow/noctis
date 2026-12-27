@@ -28306,13 +28306,6 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-js-impress/CVE-2024-51704
 - wordpress-wp-mmenu-lite/CVE-2024-51705
 
-## wordpress-cve-2024-lot5139-mock
-- wordpress-activity-o-meter/CVE-2024-13668
-- wordpress-om-stripe/CVE-2024-13631
-- wordpress-simple-catalogue/CVE-2024-13633
-- wordpress-vr-frases/CVE-2024-13626
-- wordpress-wp-extra-fields/CVE-2024-13632
-
 ## wordpress-cve-2024-revi-jtexpress-mock
 - wordpress-jt-express/CVE-2024-54305
 - wordpress-persian-woocommerce-sms/CVE-2024-54312
@@ -29586,6 +29579,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-vidshop-products-mock
 - wordpress-vidshop/CVE-2026-130055
+
+## wordpress-vr-frases-quintet-mock
+- wordpress-activity-o-meter/CVE-2024-13668
+- wordpress-om-stripe/CVE-2024-13631
+- wordpress-simple-catalogue/CVE-2024-13633
+- wordpress-vr-frases/CVE-2024-13626
+- wordpress-wp-extra-fields/CVE-2024-13632
 
 ## wordpress-watchtowerhq-mock
 - wordpress-watchtowerhq/CVE-2024-9933
