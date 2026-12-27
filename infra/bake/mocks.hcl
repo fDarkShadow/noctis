@@ -4881,6 +4881,7 @@ group "default" {
     "sharp-printer-http-detect-mock",
     "shellshock-mock",
     "shibboleth-sp-mock",
+    "shiftcontroller-mock",
     "shinobi-82448-mock",
     "shopper-mock",
     "shopplus-mock",
@@ -50824,6 +50825,15 @@ target "shibboleth-sp-mock" {
   context    = "../docker/shibboleth-sp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/shibboleth-sp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "shiftcontroller-mock" {
+  name       = "shiftcontroller-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/shiftcontroller-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/shiftcontroller-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
