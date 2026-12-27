@@ -8794,6 +8794,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - magento/CVE-2021-28583
 - magento/CVE-2021-28584
 - magento/CVE-2021-28585
+- magento/CVE-2024-45123
 - magento/CVE-2025-24406
 - magento/magento-1-9-1-0-multiple
 - mantisbt/CVE-2009-20001
@@ -16954,7 +16955,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-registrations-for-the-events-calendar/CVE-2024-7982
 
 ## lot5003-mock
+- adobe-connect/CVE-2024-49550
 - adobe-connect/CVE-2024-54034
+- adobe-connect/CVE-2024-54046
+- adobe-connect/CVE-2024-54047
+- adobe-connect/CVE-2024-54048
 - vtiger-crm/CVE-2024-44779
 - wordpress-coreactivity/CVE-2024-0852
 

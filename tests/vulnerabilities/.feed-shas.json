@@ -1,4 +1,9 @@
 {
+  "adobe-connect/CVE-2024-49550.yaml": "d7ccc31e4cdbb069745b15434a15c369c0be2c28c7ab6a0fce521edb47ff7558",
+  "adobe-connect/CVE-2024-54046.yaml": "77fb5abb9f426bfb937d847dcb1d369c0ac70972b74e99264769d478927e57e4",
+  "adobe-connect/CVE-2024-54047.yaml": "997a00f4bd20dda653cf79425a1e2f2904a39eea019c2faff1013e6cfd943590",
+  "adobe-connect/CVE-2024-54048.yaml": "037f4b6090aae73829bae5b0a877fd89673fe83f76a3456b0d210028e8724770",
+  "magento/CVE-2024-45123.yaml": "59b1c18a67e3cc05f6f38e86f4c5afcdfa1040c86a47b292b6193731251d50f7",
   "wordpress-amelia/CVE-2024-6332.yaml": "c3aec999119a7cd7711f1d362d29d692e5d72800eda465bbfe6596f8311c9cc9",
   "wordpress-cliengo/CVE-2024-5992.yaml": "df2773d81220f1be295da6ceefb49f8fbf2ab0b3f324be48b030ccd455ed6c03",
   "wordpress-give/CVE-2024-5940.yaml": "db3d7f8647810bf82a8c31f1d93c010fb72123f81fe56796ba55ddfc703162b6",
