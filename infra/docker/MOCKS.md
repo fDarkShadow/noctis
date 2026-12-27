@@ -29868,6 +29868,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-dk/CVE-2026-42706
 - wordpress-tonda-membership/CVE-2026-62022
 
+## wp-lot5005-mock
+- wordpress-fs-product-inquiry/CVE-2024-4856
+- wordpress-plum-spin-wheel/CVE-2024-38744
+- wordpress-wp-emember/CVE-2024-4749
+- wordpress-zynith-seo/CVE-2024-32562
+
 ## wp-lot502-mock
 - wordpress-asia-garden-theme/CVE-2026-62125
 - wordpress-barcode-scanner/CVE-2026-62118
