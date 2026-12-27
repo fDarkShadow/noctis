@@ -6477,6 +6477,7 @@ group "default" {
     "wp-ecommerce-cart-messages-xss-mock",
     "wp-email-subscribers-2876-mock",
     "wp-email-subscribers-mock",
+    "wp-embed-shortcode-mock",
     "wp-emember-54811-mock",
     "wp-event-aggregator-mock",
     "wp-ezpz-backup-mock",
@@ -64973,6 +64974,15 @@ target "wp-email-subscribers-mock" {
   context    = "../docker/wp-email-subscribers-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-email-subscribers-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-embed-shortcode-mock" {
+  name       = "wp-embed-shortcode-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-embed-shortcode-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-embed-shortcode-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
