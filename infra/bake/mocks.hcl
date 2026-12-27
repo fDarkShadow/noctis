@@ -913,6 +913,7 @@ group "default" {
     "collabnet-svn-edge-mock",
     "collabtive-mock",
     "coloradoftp-mock",
+    "comboblocks-polls-2024-wp-mock",
     "comersus-0301-mock",
     "comersus-0681-mock",
     "comet-websensor-mock",
@@ -15138,6 +15139,15 @@ target "coloradoftp-mock" {
   context    = "../docker/coloradoftp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/coloradoftp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "comboblocks-polls-2024-wp-mock" {
+  name       = "comboblocks-polls-2024-wp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/comboblocks-polls-2024-wp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/comboblocks-polls-2024-wp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
