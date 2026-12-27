@@ -11958,6 +11958,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - vbulletin/CVE-2020-25123
 - vbulletin/CVE-2020-25124
 - vllm/CVE-2026-41523
+- vtiger-crm/CVE-2024-44777
+- vtiger-crm/CVE-2024-44778
 - vulnity/CVE-2026-75903
 - wavelog/CVE-2026-55508
 - webinfos/CVE-2026-12872
@@ -12106,6 +12108,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-astra-sites/CVE-2022-46851
 - wordpress-astra-sites/CVE-2023-41804
 - wordpress-auto-affiliate-links/CVE-2026-7330
+- wordpress-automatorwp/CVE-2024-12626
 - wordpress-automatorwp/CVE-2026-126173
 - wordpress-autoparts-theme/CVE-2026-22331
 - wordpress-autoptimize/CVE-2020-24948
@@ -15336,6 +15339,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## jupyter-server-proxy-mock
 - jupyter/CVE-2024-28179
+- jupyter/CVE-2024-35225
 
 ## justaddcommerce-rtm-log-mock
 - rich-media-justaddcommerce/justaddcommerce-rtm-log-exposed

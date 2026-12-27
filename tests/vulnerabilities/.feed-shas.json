@@ -1,4 +1,8 @@
 {
+  "jupyter/CVE-2024-35225.yaml": "7971dac4abe830ea8dc5435b0e6def5cebfb6e645abee1e9a66a2fbe79e02879",
+  "vtiger-crm/CVE-2024-44777.yaml": "f2c4e4e9554dcd38f42054676dbd02bd9bf1b2acf0f49a85b2e4d33928044951",
+  "vtiger-crm/CVE-2024-44778.yaml": "f319117bb45b56d45c7e38c8e223b4dd80b5919d3109623907330de555bee6ab",
+  "wordpress-automatorwp/CVE-2024-12626.yaml": "6da4b571237963f96d1d990ba8998e2d0da05ea6e515a3f0da5d196767d4c84d",
   "wordpress-jobify/CVE-2024-52481.yaml": "4f5b25569c7c2507700f6129133de470c8d948d7e10408ba9bda88cdd46459fd",
   "wordpress-jobify/CVE-2024-52481-active.yaml": "565b955c3406ff876003ae2db2127ca8ce09fac4deb41911b9c5c5fd60acdb33",
   "wordpress-wp-mailster/CVE-2024-53805.yaml": "0600c189b0b4b470778ab17172beb405b3a4ae068d8819f68c958e5900d3b353",
