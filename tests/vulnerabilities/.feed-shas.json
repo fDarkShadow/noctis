@@ -18600,7 +18600,7 @@
   "wordpress-interactive-world-maps/CVE-2024-3681.yaml": "5fa02c354b9b6a6f93779447d1d416aec7ff285aff0b5c456aa854095b788452",
   "wordpress-media-library-folders/CVE-2024-3615.yaml": "068d912ba76bbceafe8d55609ffe815beda89c39ada6862a79787a2cbd5e5cc2",
   "wordpress-wpstickybar/CVE-2024-6226.yaml": "854c7034214706d433ac69b1b2357201e55c9d3aaa60a8c63cc3d1375191714a",
-  "wordpress-contact-form-7-math-captcha/CVE-2024-6517.yaml": "dab04272f0fe9a287a1193ff7c77fb1d2ae37ab6ec59f83e34c3d35d04df14c2",
-  "wordpress-phlox/CVE-2024-6339.yaml": "2fba474438e915907f2fe31e02a9673cf392eadf79bca396ad6eeced3a05e109",
-  "wordpress-kbucket/CVE-2024-6667.yaml": "e5a0dd526b073c90a252993a11e3daa2b116e9f602a6e3032dbe567a080dcda3"
+  "wordpress-contact-form-7-math-captcha/CVE-2024-6517.yaml": "6efa8cf5376829feccc3881744d10a01ae71a147a354ed5de78afe905d62e3d3",
+  "wordpress-phlox/CVE-2024-6339.yaml": "a52626ff943bf935d6f25d9f0050c07062df6468dfca155bf20af628d46dfaf3",
+  "wordpress-kbucket/CVE-2024-6667.yaml": "cf2ceb598e3e017adb284ced8a367ae6ae6f242eaa0d95e12456df6e537a1b87"
 }

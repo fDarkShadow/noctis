@@ -10,8 +10,11 @@ from mocklib import serve
 PRODUCT = os.environ.get("MOCK_PRODUCT", "cf7m")
 # vuln | patched | other (site without the product) | echo (every page repeats the request, escaped)
 # noreadme | versiononly (the probed page is unavailable) | inactive (plugin installed but not active)
+# nonce (CF7 3.0.0: empty 200 without a nonce) | escaped (the page is fixed, the files still say the old release)
 MODE = os.environ.get("MOCK_MODE", "patched")
 PREFIX = os.environ.get("MOCK_PREFIX", "")
+# a second WordPress without the product at the web root
+BARE_ROOT = os.environ.get("MOCK_BARE_ROOT") == "1"
 CF7 = "ds-cf7-math-captcha"
 
 
@@ -29,6 +32,8 @@ class Handler(BaseHTTPRequestHandler):
 
     def _route(self, form):
         url = urlsplit(self.path)
+        if BARE_ROOT and url.path == "/wp-admin/admin-ajax.php":
+            return self._send(400, "0")
         if not url.path.startswith(PREFIX + "/"):
             return self._send(404, "Not found")
         path = url.path[len(PREFIX):]
@@ -43,7 +48,7 @@ class Handler(BaseHTTPRequestHandler):
         return self._send(404, "Not found")
 
     def _cf7m(self, path, query, form):
-        version = "3.0.1" if MODE == "patched" else "2.0.1"
+        version = {"patched": "3.0.1", "nonce": "3.0.0"}.get(MODE, "2.0.1")
         if path == f"/wp-content/plugins/{CF7}/readme.txt" and MODE != "noreadme":
             return (200, f"=== Contact Form 7 Math Captcha===\nStable tag: {version}\n\n== Changelog ==\n\n= {version} =\n",
                     "text/plain")
@@ -52,8 +57,10 @@ class Handler(BaseHTTPRequestHandler):
                 return 400, "0"
             if MODE == "versiononly":
                 return 403, "Forbidden"
+            if MODE == "nonce":
+                return 200, ""
             tag = form.get("tagname", [""])[0]
-            if MODE == "patched":
+            if MODE in ("patched", "escaped"):
                 # sanitize_text_field strips tags
                 tag = ""
             return 200, f'<input name="dscf7_hidden_val1-{tag}" id="dscf7_hidden_val1-{tag}" type="hidden" value="4" />'
@@ -65,7 +72,7 @@ class Handler(BaseHTTPRequestHandler):
         if path == "/" and query.startswith("s=") and MODE != "versiononly":
             # add_query_arg keeps decoded parameter names; esc_url (the fix) drops < and > and encodes quotes
             extra = "&".join(unquote_plus(part) for part in query.split("&"))
-            if MODE == "patched":
+            if MODE in ("patched", "escaped"):
                 extra = extra.replace("<", "").replace(">", "").replace("'", "&#039;").replace("&", "&#038;")
             return 200, ('<html><link href="/wp-content/themes/phlox-pro/css/base.css"><body>'
                          f"<span class='aux-show-all-results'><a href='/?{extra}&post_type=page'>"
