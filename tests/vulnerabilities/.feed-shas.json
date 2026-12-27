@@ -8,7 +8,7 @@
   "wordpress-persian-woocommerce-sms/CVE-2024-10046.yaml": "5e50e8b05f93b8104aa8f300cad2a066ddf148664dad0c916c45cc82ebf59fe3",
   "wordpress-wp-event-manager/CVE-2024-0976.yaml": "57583cbd8cda871a9a524d24163835dc3b1204dbe4695c1de8dc52b48ed47c51",
   "wordpress-wp-jobsearch/CVE-2024-43929.yaml": "0d9ca672213e7337500ea5360eaea9de7e90f7bc8806689fcf13122d1d5d0a69",
-  "wordpress-wp-migrate-2-aws/CVE-2024-12408.yaml": "66dc9c1f0bb3c02b8a85ed97e2258f4c5d59f1c155341a27977533b76ab91c84",
+  "wordpress-wp-migrate-2-aws/CVE-2024-12408.yaml": "2a4552d6373d8e78778e423d08abe9f9fe450b2e0cd9fe04a656aa33c77533b5",
   "wordpress-zynith-seo/CVE-2024-43939.yaml": "84565ff02c598919f9e137b8679b13bffbaeda55a30fe7843adc919366dc6873",
   "zoneminder/CVE-2024-43361.yaml": "1ab773717ef5690b373ae8dc3d7c3dcae741495349ff15b7a47f7eeedca16044",
   "afterlogic-webmail/CVE-2024-58411.yaml": "2cea486ec0720b832a1835a737af8d7f14869811a4450e2900cf306bb8006f67",
