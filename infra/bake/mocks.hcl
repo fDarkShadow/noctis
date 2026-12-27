@@ -6108,6 +6108,7 @@ group "default" {
     "wordpress-lot4129-upload-mock",
     "wordpress-lot4156-mock",
     "wordpress-lot419-mock",
+    "wordpress-lot4198-ssrf-mock",
     "wordpress-lot433-mock",
     "wordpress-lot434-mock",
     "wordpress-lot442-mock",
@@ -61521,6 +61522,15 @@ target "wordpress-lot419-mock" {
   context    = "../docker/wordpress-lot419-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-lot419-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-lot4198-ssrf-mock" {
+  name       = "wordpress-lot4198-ssrf-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-lot4198-ssrf-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-lot4198-ssrf-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
