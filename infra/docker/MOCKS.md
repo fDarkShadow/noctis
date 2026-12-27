@@ -10300,6 +10300,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - hadoop/CVE-2018-8009
 - hexpm/CVE-2026-129514
 - hortusfox/CVE-2026-134034
+- i-educar/CVE-2024-45057
 - ibm-elm/CVE-2024-43184
 - ibm-elm/CVE-2025-36157
 - ibm-elm/CVE-2026-3660
@@ -10714,6 +10715,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - mistserver/CVE-2026-143980
 - modula/CVE-2026-107659
 - moneyprinterturbo/CVE-2025-7897
+- mozilo/CVE-2024-44872
 - n-central/CVE-2026-129275
 - n-central/CVE-2026-86218
 - netartmedia-php-scripts/netartmedia-scripts-login-sqli
@@ -10881,6 +10883,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - open-xchange/CVE-2021-26699
 - open-xchange/CVE-2021-37402
 - open-xchange/CVE-2021-37403
+- openc3-cosmos/CVE-2024-43795
 - opencast/CVE-2017-1000217
 - opencast/CVE-2017-1000221
 - opencast/CVE-2020-26234
@@ -14722,6 +14725,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## icehrm-login-key-xss-mock
 - icehrm/icehrm-login-key-xss
 
+## icehrm-next-xss-mock
+- icehrm/CVE-2024-46073
+
 ## icewarp-55507-mock
 - icewarp/webmail-pda-raw-phpinfo
 
@@ -17338,7 +17344,17 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## lot5257-mock
 - airc-mynet/CVE-2024-35322
 - wordpress-media-library-assistant/CVE-2024-3519
+- wordpress-shortcodes-ultimate/CVE-2021-24525
+- wordpress-shortcodes-ultimate/CVE-2022-38086
+- wordpress-shortcodes-ultimate/CVE-2022-41136
+- wordpress-shortcodes-ultimate/CVE-2023-0890
+- wordpress-shortcodes-ultimate/CVE-2023-0911
+- wordpress-shortcodes-ultimate/CVE-2023-6225
+- wordpress-shortcodes-ultimate/CVE-2023-6226
+- wordpress-shortcodes-ultimate/CVE-2024-1808
+- wordpress-shortcodes-ultimate/CVE-2024-2583
 - wordpress-shortcodes-ultimate/CVE-2024-3548
+- wordpress-shortcodes-ultimate/CVE-2024-3550
 - wordpress-unlimited-elements/CVE-2024-3547
 
 ## lot558-2026-mock
@@ -22210,6 +22226,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## phpgroupware-mock
 - phpgroupware/CVE-2009-4414
 - phpgroupware/phpgroupware-sqli-lfi
+
+## phpgurukul-lot5268-mock
+- phpgurukul-dj-booking/CVE-2024-51075
+- phpgurukul-dj-booking/CVE-2024-51076
+- phpgurukul-marriage-registration/CVE-2024-50990
+- phpgurukul-medical-card/CVE-2024-51099
+- phpgurukul-teachers-record/CVE-2024-48744
 
 ## phpgurukul-news-portal-mock
 - phpgurukul-news-portal/CVE-2026-128664
@@ -27929,6 +27952,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wholesalex/CVE-2024-30224
 - wordpress-wp-migrate/CVE-2024-30225
 
+## whoogle-mock
+- whoogle-search/CVE-2024-22417
+
 ## wiccle-member-search-xss-mock
 - wiccle-web-builder/wiccle-member-search-xss
 
@@ -29556,6 +29582,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-guten-free-options/CVE-2024-13492
 - wordpress-simply-schedule-appointments/CVE-2024-13431
 - wordpress-wp-inventory-manager/CVE-2024-13434
+
+## wordpress-lot5261-mock
+- wordpress-pet-manager/CVE-2024-3917
+- wordpress-tagdiv-composer/CVE-2024-3886
+- wordpress-tainacan/CVE-2024-3867
 
 ## wordpress-lot57-mock
 - wordpress-contact-form-extender-for-divi-builder/CVE-2026-40769
@@ -31494,6 +31525,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wedesin-html-sitemap/CVE-2024-12339
 - wordpress-woo-binary-mlm/CVE-2024-12384
 
+## wp-lot5249-mock
+- wordpress-christmas-greetings/CVE-2024-2116
+- wordpress-contact-form-plugin/CVE-2024-2198
+- wordpress-contact-form-plugin/CVE-2024-2200
+- wordpress-luckywp-table-of-contents/CVE-2024-2119
+
 ## wp-lot532-mock
 - wordpress-emojination-theme/CVE-2026-62014
 - wordpress-gamezone-theme/CVE-2026-62015
@@ -32319,6 +32356,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-kvcore-idx/CVE-2024-11723
 - wordpress-my-auctions-allegro/CVE-2024-11707
 - wordpress-nextcart-woocommerce-migration/CVE-2024-11687
+
+## xss-lot5248-mock
+- wordpress-amelia/CVE-2024-1484
+- wordpress-archivist/CVE-2024-1810
+- wordpress-bizcalendar-web/CVE-2024-1780
+- wordpress-blue-triad-ezanalytics/CVE-2024-1782
 
 ## xss-readme-lot5114-mock
 - wordpress-fence-url/CVE-2024-53733
