@@ -1,7 +1,12 @@
 {
+  "ibm-verify-access/CVE-2024-40700.yaml": "71b25fcbcac046a940a4c73ce0208e6184146800e64ff20e7e4f619abef7df05",
+  "microweber/CVE-2024-40101.yaml": "c609330f138470db659efd709adc1b48149d2c98c80d5a4bab79cf1afbd7b673",
   "wordpress-amelia/CVE-2024-6332.yaml": "c3aec999119a7cd7711f1d362d29d692e5d72800eda465bbfe6596f8311c9cc9",
   "wordpress-cliengo/CVE-2024-5992.yaml": "df2773d81220f1be295da6ceefb49f8fbf2ab0b3f324be48b030ccd455ed6c03",
+  "wordpress-flaming-forms/CVE-2024-7691.yaml": "ab67bb94af64c0df6d05875f134c4e6ed82513da52ca61f703602d054a4cf6f4",
+  "wordpress-flaming-forms/CVE-2024-7692.yaml": "5805ee6b4cf71d2ccacee0a4d3f2e38f1975ea71879ef3fb2cbd9b387c8fbb78",
   "wordpress-give/CVE-2024-5940.yaml": "db3d7f8647810bf82a8c31f1d93c010fb72123f81fe56796ba55ddfc703162b6",
+  "wordpress-pray-for-me/CVE-2024-3966.yaml": "35360b50bba4d63e9d20b2a342e64c8ba7919a38aa661d6837455e1127104918",
   "wordpress-soledad-theme/CVE-2024-31368.yaml": "5d4febabc74557553fa15b185eaa748f98b61f277c94be5da3459293e7f923bb",
   "wordpress-embedpress/CVE-2024-31284.yaml": "4a1ddca4424eaab27361be84a2515d4895db31205f06eb90d334e5b9313fcf03",
   "wordpress-whizzy/CVE-2024-30543.yaml": "4eba922c1c8e6e58bdc3add7bc7650904e3aeed319949eece2037963a84ecd4a",
