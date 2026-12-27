@@ -5800,6 +5800,7 @@ group "default" {
     "webapp-mock",
     "webcalendar-1495-mock",
     "webcalendar-2247-mock",
+    "webcalendar-22635-mock",
     "webcalendar-viewentry-mock",
     "webcamxp-traversal-mock",
     "webcollab-2652-mock",
@@ -59006,6 +59007,15 @@ target "webcalendar-2247-mock" {
   context    = "../docker/webcalendar-2247-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/webcalendar-2247-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "webcalendar-22635-mock" {
+  name       = "webcalendar-22635-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/webcalendar-22635-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/webcalendar-22635-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
