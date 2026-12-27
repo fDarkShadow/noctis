@@ -7023,6 +7023,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## glpi-26263-mock
 - glpi/CVE-2026-26263
 
+## glpi-41678-mock
+- glpi/CVE-2024-41678
+
 ## glpi-66417-mock
 - glpi/CVE-2025-66417
 
@@ -8286,6 +8289,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - glassfish/CVE-2016-3608
 - glassfish/CVE-2016-5477
 - glassfish/CVE-2016-5519
+- glpi/CVE-2024-45609
+- glpi/CVE-2024-45610
 - grafana/CVE-2018-1000816
 - grafana/CVE-2018-12099
 - grafana/CVE-2018-15727
@@ -9009,10 +9014,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-better-author-bio/CVE-2024-49229
 - wordpress-blockons/CVE-2025-14360
 - wordpress-blockons/blockons-protected-post-disclosure
+- wordpress-blogpoet-theme/CVE-2024-43998
 - wordpress-booking-activities/CVE-2026-97248
 - wordpress-bookingpress-pro/CVE-2026-68566
 - wordpress-bookingpress-pro/CVE-2026-6960
 - wordpress-booster/CVE-2024-12278
+- wordpress-booster/CVE-2024-3957
+- wordpress-booster/CVE-2024-9239
 - wordpress-bricksforge/CVE-2024-31243
 - wordpress-bricksforge/CVE-2024-31244
 - wordpress-bricksforge/CVE-2026-147724
@@ -9160,6 +9168,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-immotoolbox-connect/CVE-2024-54335
 - wordpress-in5-embed/CVE-2025-47642
 - wordpress-ingenioso-theme/CVE-2025-69117
+- wordpress-insta-gallery/CVE-2024-39640
 - wordpress-invoice-payment-for-woocommerce/CVE-2024-54328
 - wordpress-ioncube-tester-plus/CVE-2025-69411
 - wordpress-jcarousel/CVE-2024-54437
@@ -9342,6 +9351,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-tax-rate-upload/CVE-2024-32546
 - wordpress-tax-service-hdm/CVE-2024-54261
 - wordpress-team-showcase/CVE-2024-44002
+- wordpress-templately/CVE-2024-47308
 - wordpress-tf-woo-product-grid/CVE-2025-59007
 - wordpress-thanh-toan-qr/CVE-2024-8914
 - wordpress-the-wound/CVE-2025-2558
@@ -9400,6 +9410,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-auctions/CVE-2024-51615
 - wordpress-wp-cardealer/CVE-2025-13764
 - wordpress-wp-compress/CVE-2024-47384
+- wordpress-wp-datepicker/CVE-2024-47321
 - wordpress-wp-email-debug/CVE-2025-5486
 - wordpress-wp-erp/CVE-2024-47640
 - wordpress-wp-fast-total-search/CVE-2024-39663
@@ -9415,6 +9426,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-membership/CVE-2025-69193
 - wordpress-wp-migration-duplicator/CVE-2026-97197
 - wordpress-wp-optimize-by-xtraffic/CVE-2025-28970
+- wordpress-wp-poll/CVE-2024-39655
 - wordpress-wp-project-manager/CVE-2024-10520
 - wordpress-wp-recaptcha-integration/CVE-2024-8739
 - wordpress-wp-rest-cache/CVE-2025-52716
@@ -17556,6 +17568,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - mattermost/mattermost-detect
 
 ## maxaddons-wzone-xstore-xss-mock
+- wordpress-max-addons-pro-bricks/CVE-2024-32951
 - wordpress-max-addons-pro-bricks/CVE-2024-32952
 - wordpress-woozone/CVE-2024-33548
 - wordpress-wp-media-category-management/CVE-2024-32950
@@ -29081,6 +29094,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-midtrans-mock
 - wordpress-midtrans-woocommerce/CVE-2026-39758
 
+## wordpress-missing-authz-lot5156-mock
+- wordpress-bookingpress/CVE-2024-34799
+- wordpress-jw-player/CVE-2024-33931
+- wordpress-rometheme/CVE-2024-33919
+- wordpress-woocommerce-aweber/CVE-2024-33944
+
 ## wordpress-mobilechief-captcha-xss-mock
 - wordpress-mobilechief/wordpress-mobilechief-captcha-demo-xss
 
@@ -29756,6 +29775,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-wp-members-mock
 - wordpress-wp-members/wp-members-register-xss
 
+## wordpress-wp-photo-album-plus-4037-mock
+- wordpress-wp-photo-album-plus/CVE-2024-4037
+
 ## wordpress-wp-propagator-mock
 - wordpress-wp-propagator/CVE-2024-50495
 
@@ -30114,6 +30136,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-email-subscribers-mock
 - wordpress-email-subscribers/wordpress-email-subscribers-export
+
+## wp-embed-shortcode-mock
+- wordpress-ai-infographic-maker/CVE-2024-12415
+- wordpress-cf7-styler/CVE-2024-12419
+- wordpress-coupon-affiliates/CVE-2024-12421
+- wordpress-share-buttons/CVE-2024-13117
+- wordpress-simple-link-directory/CVE-2024-12417
 
 ## wp-emember-54811-mock
 - wordpress-wp-emember/CVE-2026-54811
@@ -30878,6 +30907,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-booking-calendar-and-notification/CVE-2024-13746
 - wordpress-jobify/CVE-2024-13698
 - wordpress-ut-shortcodes/CVE-2024-13557
+
+## wp-lot5161-mock
+- wordpress-album-and-image-gallery-plus-lightbox/CVE-2024-4194
+- wordpress-back-in-stock-notifier-for-woocommerce/CVE-2024-4038
+- wordpress-simple-basic-contact-form/CVE-2024-4144
+- wordpress-woo-orders-tracking/CVE-2024-4039
 
 ## wp-lot532-mock
 - wordpress-emojination-theme/CVE-2026-62014
