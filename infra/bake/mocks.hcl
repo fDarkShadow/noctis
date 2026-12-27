@@ -3520,6 +3520,7 @@ group "default" {
     "newforma-35051-mock",
     "newscoop-1935-mock",
     "newsletters-lite-3018-mock",
+    "newspack-blocks-mock",
     "newsportal-post-xss-mock",
     "nextcloud-mcp-mock",
     "nextcloudpi-mock",
@@ -4219,6 +4220,7 @@ group "default" {
     "pligg-search-xss-mock",
     "plone-gpg-services-mock",
     "plume-cms-mock",
+    "pmpro-twocheckout-mock",
     "pms-10261-mock",
     "pmwiki-4748-mock",
     "pmwiki-mock",
@@ -6474,6 +6476,7 @@ group "default" {
     "wp-lot4158-mock",
     "wp-lot416-mock",
     "wp-lot4160-mock",
+    "wp-lot4175-readme-mock",
     "wp-lot4178-mock",
     "wp-lot4187-2024-mock",
     "wp-lot464-mock",
@@ -38339,6 +38342,15 @@ target "newsletters-lite-3018-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "newspack-blocks-mock" {
+  name       = "newspack-blocks-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/newspack-blocks-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/newspack-blocks-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "newsportal-post-xss-mock" {
   name       = "newsportal-post-xss-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -44602,6 +44614,15 @@ target "plume-cms-mock" {
   context    = "../docker/plume-cms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/plume-cms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "pmpro-twocheckout-mock" {
+  name       = "pmpro-twocheckout-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pmpro-twocheckout-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pmpro-twocheckout-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -64794,6 +64815,15 @@ target "wp-lot4160-mock" {
   context    = "../docker/wp-lot4160-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-lot4160-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-lot4175-readme-mock" {
+  name       = "wp-lot4175-readme-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-lot4175-readme-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-lot4175-readme-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
