@@ -8839,6 +8839,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-aardvark-plugin/CVE-2025-69297
 - wordpress-abelle-theme/CVE-2025-69142
 - wordpress-ach-invoice-app/CVE-2025-22364
+- wordpress-action-network/CVE-2024-25921
 - wordpress-addify-registration-fields/CVE-2025-60207
 - wordpress-addison-theme/CVE-2025-60216
 - wordpress-ads-pro/CVE-2024-13322
@@ -8895,6 +8896,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-click-pledge-connect/CVE-2025-32550
 - wordpress-cm-download-manager/CVE-2025-30910
 - wordpress-cnvrse/CVE-2025-69394
+- wordpress-configure-smtp/CVE-2024-27192
 - wordpress-cookiehint-wp/CVE-2025-68870
 - wordpress-cookies-enabler/CVE-2024-54380
 - wordpress-copypress-theme/CVE-2025-69118
@@ -9101,6 +9103,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-sell-downloads/CVE-2025-68850
 - wordpress-selling-commander/CVE-2025-60243
 - wordpress-seraphinite-post-docx/CVE-2024-38728
+- wordpress-seriously-simple-podcasting/CVE-2024-25599
 - wordpress-shiftcv-theme/CVE-2026-66564
 - wordpress-sign-up-sheets/CVE-2025-49393
 - wordpress-simple-file-list/CVE-2025-54021
@@ -9148,6 +9151,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-traveler-theme/CVE-2025-64373
 - wordpress-ultimate-addons-contact-form-7/CVE-2026-100386
 - wordpress-ultimate-addons-contact-form-7/CVE-2026-82901
+- wordpress-ultimate-reviews/CVE-2024-25597
 - wordpress-uni-cpo/CVE-2025-10412
 - wordpress-universam/CVE-2025-60238
 - wordpress-urna-theme/CVE-2025-54689
@@ -9160,6 +9164,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wanium-theme/CVE-2025-69136
 - wordpress-wbw-product-table/CVE-2024-13234
 - wordpress-wc-pagaleve/CVE-2025-48287
+- wordpress-widgets-controller/CVE-2024-25926
 - wordpress-windsor-theme/CVE-2026-66563
 - wordpress-wishlist-member/CVE-2024-37110
 - wordpress-wishlist-member/CVE-2024-37111
