@@ -1,0 +1,10 @@
+---
+- name: "XStore shop price filter SQL injection (CVE-2024-33551, CVE-2024-33559)"
+  hosts: xstore_price_filter_sqli
+  gather_facts: false
+  vars:
+    cve_id: "xstore-price-filter-sqli"
+    expected_cves: ["CVE-2024-33551", "CVE-2024-33559"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wordpress-xstore/xstore-price-filter-sqli.yaml"
+  roles:
+    - common_docker
