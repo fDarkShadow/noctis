@@ -1280,6 +1280,7 @@ group "default" {
     "directory-manager-mock",
     "directory-php-mock",
     "directory-serve-mock",
+    "directus-mock",
     "dirphp-mock",
     "discard-service-tcp-mock",
     "discloser-mock",
@@ -3216,6 +3217,7 @@ group "default" {
     "matt-wright-guestbook-mock",
     "mattermost-2445-mock",
     "mattermost-detect-mock",
+    "mautic-mock",
     "maxaddons-wzone-xstore-xss-mock",
     "maxsite-70554-mock",
     "maxsite-87927-mock",
@@ -18677,6 +18679,15 @@ target "directory-serve-mock" {
   context    = "../docker/directory-serve-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/directory-serve-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "directus-mock" {
+  name       = "directus-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/directus-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/directus-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -36000,6 +36011,15 @@ target "mattermost-detect-mock" {
   context    = "../docker/mattermost-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mattermost-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mautic-mock" {
+  name       = "mautic-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mautic-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mautic-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

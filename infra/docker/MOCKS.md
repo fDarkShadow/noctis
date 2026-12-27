@@ -2810,6 +2810,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - general/CVE-1999-0639
 
 ## charx-mock
+- phoenix-charx/CVE-2024-25996
 - phoenix-charx/CVE-2024-25998
 - phoenix-charx/CVE-2024-6788
 - phoenix-charx/CVE-2025-25270
@@ -4822,6 +4823,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## directory-serve-mock
 - directory-serve/CVE-2026-72569
 
+## directus-mock
+- directus/CVE-2024-27296
+
 ## dirphp-mock
 - dirphp/CVE-2014-5115
 
@@ -6642,6 +6646,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - fortiauthenticator/CVE-2026-126238
 - fortiauthenticator/CVE-2026-126257
 - fortiauthenticator/CVE-2026-149138
+- fortimanager/CVE-2024-26011
 - fortimanager/CVE-2024-35277
 - fortimanager/CVE-2024-48884
 - fortimanager/CVE-2026-126170
@@ -18202,6 +18207,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## mattermost-detect-mock
 - mattermost/mattermost-detect
+
+## mautic-mock
+- mautic/CVE-2024-2730
 
 ## maxaddons-wzone-xstore-xss-mock
 - wordpress-max-addons-pro-bricks/CVE-2024-32951
