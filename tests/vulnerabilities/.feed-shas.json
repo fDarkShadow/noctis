@@ -11,7 +11,7 @@
   "wordpress-eventprime/CVE-2024-12024.yaml": "2d87ca8cf02587cbb5c6780c49e4d9be8502de88436f2e3d83492e7a7cfe2bbb",
   "wordpress-favicon-rotator/CVE-2024-28001.yaml": "12ec8ce8c75715532540ce94b8ee5ccf9187ef9008c4f2e85b829d597448ff05",
   "wordpress-limit-attempts/CVE-2024-30439.yaml": "ffa704f0b1ae62b2a61c89a9bcd10e23ac197241d708852a719ff5300d1363df",
-  "wordpress-mangboard/CVE-2024-30431.yaml": "b28aaa1849376323f12bc0e59dc1159f8a16f5242251e27b3a052970d3e88958",
+  "wordpress-mangboard/CVE-2024-30431.yaml": "ff4dd9888501b08b2603cdff1549719cda98f3a437b98bd8dda022be517b5505",
   "wordpress-nexter-blocks/CVE-2024-30435.yaml": "8c0f380cfa4fcd9b2ec604246bb28293749b661290102fd3a1405f0c246ffde0",
   "wordpress-post-grid/CVE-2024-30441.yaml": "d4ca30c49237745a4db3ae9bcd3fd4379b2d0c59ac32cd0a8daeabcc0b8a6a85",
   "wordpress-preview-emails/CVE-2024-27999.yaml": "a7a95c09ad078a06a3102c65ae6c0ed1e94b336b380e27eb96147a60284bbd97",
