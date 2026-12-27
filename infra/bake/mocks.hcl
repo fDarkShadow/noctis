@@ -1153,6 +1153,7 @@ group "default" {
     "datacycle-32820-mock",
     "dataease-mock",
     "datagear-mock",
+    "datagerry-lot5166-mock",
     "datalife-1412-mock",
     "datalog-mock",
     "datalogics-mock",
@@ -2397,6 +2398,7 @@ group "default" {
     "ipmux-2l-telnet-mock",
     "ipp-detect-mock",
     "iptanus-11613-mock",
+    "iptime-a2004-mock",
     "iq-invision-oidtable-mock",
     "irc-server-detect-mock",
     "irc-starttls-detect-mock",
@@ -2990,7 +2992,9 @@ group "default" {
     "lot5137-wp-mock",
     "lot514-mock",
     "lot5143-xss-mock",
+    "lot5158-wp-mock",
     "lot516-mock",
+    "lot5172-mock",
     "lot558-2026-mock",
     "lot565-2026-mock",
     "lot570-mock",
@@ -3439,6 +3443,7 @@ group "default" {
     "myeasybackup-mock",
     "myevent-mock",
     "mymsg-mock",
+    "mynet-wpcs-tochat-atarim-mock",
     "mynews-49818-mock",
     "myphpnuke-mock",
     "myre-agent-sqli-mock",
@@ -3700,6 +3705,7 @@ group "default" {
     "octopi-detect-mock",
     "octosts-scart-popupkit-autoamazon-targa-mock",
     "odbc-tools-mock",
+    "odp-ajax-mock",
     "ofbiz-0432-mock",
     "ofbiz-32113-mock",
     "ofbiz-45195-mock",
@@ -4417,6 +4423,7 @@ group "default" {
     "pyftpd-mock",
     "pygeoapi-stac-mock",
     "pyload-captcha-mock",
+    "pysite-kbdesk-clover-mock",
     "python-http-detect-mock",
     "qa-heatmap-analytics-27544-mock",
     "qcadoo-mes-mock",
@@ -6782,6 +6789,7 @@ group "default" {
     "wpad-mock",
     "wpadverts-10108-mock",
     "wpadverts-11801-mock",
+    "wpb-show-core-mock",
     "wpbookingly-mock",
     "wpcasa-wp-mock",
     "wpcom-member-mock",
@@ -17355,6 +17363,15 @@ target "datagear-mock" {
   context    = "../docker/datagear-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/datagear-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "datagerry-lot5166-mock" {
+  name       = "datagerry-lot5166-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/datagerry-lot5166-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/datagerry-lot5166-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -28486,6 +28503,15 @@ target "iptanus-11613-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "iptime-a2004-mock" {
+  name       = "iptime-a2004-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/iptime-a2004-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/iptime-a2004-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "iq-invision-oidtable-mock" {
   name       = "iq-invision-oidtable-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -33786,12 +33812,30 @@ target "lot5143-xss-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "lot5158-wp-mock" {
+  name       = "lot5158-wp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lot5158-wp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lot5158-wp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "lot516-mock" {
   name       = "lot516-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
   context    = "../docker/lot516-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/lot516-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "lot5172-mock" {
+  name       = "lot5172-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lot5172-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lot5172-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -37807,6 +37851,15 @@ target "mymsg-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "mynet-wpcs-tochat-atarim-mock" {
+  name       = "mynet-wpcs-tochat-atarim-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mynet-wpcs-tochat-atarim-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mynet-wpcs-tochat-atarim-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "mynews-49818-mock" {
   name       = "mynews-49818-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -40131,6 +40184,15 @@ target "odbc-tools-mock" {
   context    = "../docker/odbc-tools-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/odbc-tools-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "odp-ajax-mock" {
+  name       = "odp-ajax-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/odp-ajax-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/odp-ajax-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -46547,6 +46609,15 @@ target "pyload-captcha-mock" {
   context    = "../docker/pyload-captcha-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/pyload-captcha-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "pysite-kbdesk-clover-mock" {
+  name       = "pysite-kbdesk-clover-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pysite-kbdesk-clover-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pysite-kbdesk-clover-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -67747,6 +67818,15 @@ target "wpadverts-11801-mock" {
   context    = "../docker/wpadverts-11801-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wpadverts-11801-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wpb-show-core-mock" {
+  name       = "wpb-show-core-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wpb-show-core-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wpb-show-core-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
