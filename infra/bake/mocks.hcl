@@ -1151,6 +1151,7 @@ group "default" {
     "datacycle-32820-mock",
     "dataease-mock",
     "datagear-mock",
+    "datagerry-lot5166-mock",
     "datalife-1412-mock",
     "datalog-mock",
     "datalogics-mock",
@@ -17319,6 +17320,15 @@ target "datagear-mock" {
   context    = "../docker/datagear-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/datagear-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "datagerry-lot5166-mock" {
+  name       = "datagerry-lot5166-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/datagerry-lot5166-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/datagerry-lot5166-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
