@@ -16672,6 +16672,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## lcdproc-detect-mock
 - lcdproc/lcdproc-detect
 
+## ldap-dflip-flexmls-xss-mock
+- wordpress-dearflip/CVE-2024-8717
+- wordpress-flexmls-idx/CVE-2024-8719
+- wordpress-gravity-forms-toolbar/CVE-2024-8718
+- wordpress-simple-ldap-login/CVE-2024-8715
+- wordpress-xt-woo-ajax-add-to-cart/CVE-2024-8716
+
 ## ldap-mock
 - general/ldap-anonymous-bind
 

@@ -2861,6 +2861,7 @@ group "default" {
     "lawyerdirectory-69181-mock",
     "lazyown-mock",
     "lcdproc-detect-mock",
+    "ldap-dflip-flexmls-xss-mock",
     "ldap-mock",
     "ldap-ntds-info-mock",
     "ldap-null-base-mock",
@@ -32757,6 +32758,15 @@ target "lcdproc-detect-mock" {
   context    = "../docker/lcdproc-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/lcdproc-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ldap-dflip-flexmls-xss-mock" {
+  name       = "ldap-dflip-flexmls-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ldap-dflip-flexmls-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ldap-dflip-flexmls-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
