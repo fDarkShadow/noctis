@@ -7505,6 +7505,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## gscripts-dns-tools-mock
 - gscripts-dns-tools/gscripts-dns-tools-dig-rce
 
+## gsheet-subway-wp-mock
+- wordpress-analytify/CVE-2024-1584
+- wordpress-bit-form/CVE-2024-1640
+- wordpress-newsmatic-theme/CVE-2024-1587
+- wordpress-subway/CVE-2024-1678
+- wordpress-wc-gsheetconnector/CVE-2024-1562
+
 ## gtb-console-mock
 - gtb-central-console/CVE-2024-22108
 
