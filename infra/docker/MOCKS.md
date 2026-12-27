@@ -13236,6 +13236,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-intuitive-custom-post-order/CVE-2023-1016
 - wordpress-invite-anyone/CVE-2024-43327
 - wordpress-iona-theme/CVE-2025-69116
+- wordpress-ip-address-blocker/CVE-2024-30479
 - wordpress-isee-products-extractor/CVE-2024-11331
 - wordpress-itactics-theme/CVE-2025-69176
 - wordpress-ithemelandco-woo-report/CVE-2024-38683
@@ -13256,6 +13257,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-kadence-woocommerce-email-designer/CVE-2026-28005
 - wordpress-kbx-pro/CVE-2025-60232
 - wordpress-kintpv-connect/CVE-2024-56233
+- wordpress-klarna-payments/CVE-2024-30477
 - wordpress-kognetiks-chatbot/CVE-2024-32700
 - wordpress-ksher-payment/CVE-2024-56001
 - wordpress-kute-boutique-theme/CVE-2026-62099
@@ -14006,6 +14008,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-white-label-cms/CVE-2022-4302
 - wordpress-whizzy/CVE-2024-30543
 - wordpress-whmpress/CVE-2024-43246
+- wordpress-wholesale-for-woocommerce/CVE-2024-30469
 - wordpress-wholesale-for-woocommerce/CVE-2024-31297
 - wordpress-wholesale-pricing-woocommerce/CVE-2024-9384
 - wordpress-widget-google-reviews/CVE-2022-45369
@@ -30019,6 +30022,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-lot5343-mock
 - wordpress-enfold-theme/CVE-2024-13693
+- wordpress-fg-prestashop-to-woocommerce/CVE-2024-30511
+- wordpress-mycred/CVE-2024-43214
 - wordpress-page-duplicator/CVE-2024-1368
 - wordpress-pie-register/CVE-2024-13818
 - wordpress-relevanssi/CVE-2024-1380
