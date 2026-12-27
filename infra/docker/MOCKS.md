@@ -6124,6 +6124,14 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## exposed-paths-mock
 - general/exposed-paths
 
+## exposed-plugin-files-mock
+- wordpress-contact-form-to-email/CVE-2024-31302
+- wordpress-email-subscribers/CVE-2024-31352
+- wordpress-email-subscribers/CVE-2024-31352-queue
+- wordpress-restrict-content/CVE-2024-31432
+- wordpress-slideshow-gallery/CVE-2024-31353
+- wordpress-user-spam-remover/CVE-2024-31298
+
 ## expressionengine-mock
 - expressionengine/CVE-2009-1070
 
