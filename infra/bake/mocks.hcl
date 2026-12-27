@@ -4491,6 +4491,7 @@ group "default" {
     "rhinos-mock",
     "riak-http-mock",
     "riak-pb-detect-mock",
+    "ricaricaweb-iploc-discgolf-mock",
     "ricoh-iwb-detect-mock",
     "ricoh-printer-detect-mock",
     "riello-netman-204-detect-mock",
@@ -46989,6 +46990,15 @@ target "riak-pb-detect-mock" {
   context    = "../docker/riak-pb-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/riak-pb-detect-mock:${variant}"]
+}
+
+target "ricaricaweb-iploc-discgolf-mock" {
+  name       = "ricaricaweb-iploc-discgolf-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ricaricaweb-iploc-discgolf-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ricaricaweb-iploc-discgolf-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "ricoh-iwb-detect-mock" {
