@@ -4262,6 +4262,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - unilevel-mlm-plan/CVE-2024-12324
 - waymark/CVE-2024-12325
 
+## cve2024-lot5337-mock
+- wordpress-drag-and-drop-multiple-file-upload-contact-form-7/CVE-2024-12267
+- wordpress-drag-and-drop-multiple-file-upload-contact-form-7/CVE-2024-3717
+- wordpress-jupiterx-core/CVE-2024-12316
+- wordpress-last-viewed-posts/CVE-2024-12294
+- wordpress-simpleshop/CVE-2024-1229
+
 ## cve2025-lot2033-mock
 - wordpress-academist/CVE-2025-1671
 - wordpress-alloggio/CVE-2025-1638
