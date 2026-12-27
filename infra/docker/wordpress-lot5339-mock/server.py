@@ -56,7 +56,8 @@ class Handler(BaseHTTPRequestHandler):
         present = VARIANT != "other"
         blocked = VARIANT == "blocked"
 
-        if present and path == f"/wp-content/plugins/{slug}/readme.txt":
+        readme = "README.txt" if PRODUCT == "animategl" else "readme.txt"
+        if present and path == f"/wp-content/plugins/{slug}/{readme}":
             return self._send(200, f"=== {title} ===\nStable tag: {version}\n", "text/plain")
         exports = "/wp-content/uploads/moving-users/"
         if present and PRODUCT == "moving-users" and path.startswith(exports) and not blocked:
@@ -82,7 +83,9 @@ class Handler(BaseHTTPRequestHandler):
             if (present and PRODUCT == "tickera" and not blocked and query.get("tickera") == "tickera_translation"
                     and "api_key" in query):
                 return self._send(200, '{"pass":""}' if FIXED else LABELS, "application/json")
-            links = "".join(f'<link href="{PREFIX}/wp-content/plugins/{slug}/{a}?ver={version}" />'
+            # RSVP registers its styles without a version: WordPress appends its own
+            ver = "6.7.1" if PRODUCT == "rsvp" else version
+            links = "".join(f'<link href="{PREFIX}/wp-content/plugins/{slug}/{a}?ver={ver}" />'
                             for a in assets) if present else ""
             return self._send(200, f"<html><head>{links}</head><body>WordPress</body></html>")
         return self._send(404, "Not found")
