@@ -57,7 +57,10 @@ class Handler(BaseHTTPRequestHandler):
         path = url.path
         if MODE == "echo":
             return self._send(200, "<html><body>%s</body></html>" % unquote(self.path), "text/html")
-        if MODE == "subdir":
+        if MODE == "rootinactive" and path == "/" and url.query.startswith("rest_route="):
+            # a WordPress without the plugin at the web root, the affected one under /blog
+            return self._json(404, {"code": "rest_no_route", "message": "No route was found"})
+        if MODE in ("subdir", "rootinactive"):
             prefix = "/argocd" if PRODUCT == "argocd" else "/blog"
             if not path.startswith(prefix + "/"):
                 return self._send(404, "Not found")
