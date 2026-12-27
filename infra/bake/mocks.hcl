@@ -6179,6 +6179,7 @@ group "default" {
     "wordpress-performancestats-mock",
     "wordpress-personal-qr-message-mock",
     "wordpress-phastpress-mock",
+    "wordpress-photo-gallery-32583-mock",
     "wordpress-photocrati-100016-mock",
     "wordpress-photokit-mock",
     "wordpress-php-speedy-mock",
@@ -62200,6 +62201,15 @@ target "wordpress-phastpress-mock" {
   context    = "../docker/wordpress-phastpress-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-phastpress-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-photo-gallery-32583-mock" {
+  name       = "wordpress-photo-gallery-32583-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-photo-gallery-32583-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-photo-gallery-32583-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
