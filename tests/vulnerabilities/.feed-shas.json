@@ -7559,7 +7559,7 @@
   "wordpress-debug-log-config-tool/CVE-2024-34798.yaml": "58d04be74993534bf52075cc1b74e43ae46335fd25a655778b9400ecc4a83bdf",
   "wordpress-fastly/CVE-2024-34768.yaml": "b29ba7d8434c0df548951b959b8812d9a0698eb06298fc10deb9b0546553ef1b",
   "wordpress-shopbuilder/CVE-2024-34812.yaml": "4cc1ee3fb2216d04bd534e46ccf5a977bce74dc08ea73b0e94a0c885edc31902",
-  "wordpress-woo-product-reviews-shortcode/CVE-2024-34763.yaml": "42c4aada82b484457b6217835171ec770379b9dc6da7053502898e9ee6da86d5",
+  "wordpress-woo-product-reviews-shortcode/CVE-2024-34763.yaml": "67b2c477e52c68b32fc800a4bfc7dd304d1702405f9069b51853573dfc72b38d",
   "mirth-connect/CVE-2023-43208.yaml": "66c177a0ca9de3470f4195410bd7b306c7870c3c9f80932e2dc21e44ab925ceb",
   "misaka-danmu-server/CVE-2026-111643.yaml": "7c3c0e37f80d3856838b7e4fe3ba4e275c577bdfa250e270eb1045fcc88d36d7",
   "misaka-danmu-server/CVE-2026-111644.yaml": "2efec93c21d043b0bcb62fcc0abbfcd6977e0a4a7b406dee3272a1a4dbedc8ed",
