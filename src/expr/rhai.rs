@@ -147,7 +147,17 @@ fn build_engine(max_operations: u64) -> Engine {
     super::builtins::register(&mut engine);
     super::crypto::register(&mut engine);
     super::binpack::register(&mut engine);
+    engine.register_fn("parse_json", parse_json);
     engine
+}
+
+/// `parse_json(text)`, replacing Rhai's own: that one reads JSON with the script lexer,
+/// which refuses the `\/`, `\b`, `\f` and surrogate-pair escapes PHP and others write,
+/// and its syntax error aborted the whole test, `try` or not.
+fn parse_json(text: &str) -> std::result::Result<Dynamic, Box<EvalAltResult>> {
+    serde_json::from_str::<serde_json::Value>(text)
+        .map(|v| json_to_dynamic(&v))
+        .map_err(|e| format!("parse_json: {e}").into())
 }
 
 pub(crate) fn json_to_dynamic(v: &serde_json::Value) -> Dynamic {
@@ -212,6 +222,36 @@ mod tests {
             .iter()
             .map(|(k, v)| (k.to_string(), v.clone()))
             .collect()
+    }
+
+    #[test]
+    fn parse_json_reads_what_web_applications_send() {
+        // PHP writes "/" as "\/" and an emoji as a surrogate pair; \b and \f are legal JSON.
+        // Rhai's own parse_json refused all of them and aborted the test (no finding).
+        let mut vars = v(&[(
+            "body",
+            json!(
+                r#"{"url":"http:\/\/a","emoji":"\ud83c\udf89","ctl":"\b\f","n":null,"a":1,"a":2}"#
+            ),
+        )]);
+        let out = eval_script(
+            r#"let d = parse_json(body); [d.url, d.emoji, d.ctl.len(), type_of(d.n), d.a]"#,
+            &mut vars,
+            "s",
+        )
+        .unwrap();
+        assert_eq!(out, json!(["http://a", "\u{1F389}", 2, "()", 2]));
+    }
+
+    #[test]
+    fn parse_json_error_can_be_caught_by_the_script() {
+        let out = eval_script(
+            r#"let out = "parsed"; try { parse_json("{\"a\":"); } catch { out = "caught"; } out"#,
+            &mut HashMap::new(),
+            "s",
+        )
+        .unwrap();
+        assert_eq!(out, json!("caught"));
     }
 
     // ── eval_condition ────────────────────────────────────────────────────
