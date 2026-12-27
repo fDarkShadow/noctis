@@ -17184,5 +17184,9 @@
   "wordpress-upunzipper/CVE-2024-35744.yaml": "35061e1d9e77e87a4dbd8cc1893cd7245cc5fe07d1e7f254fa7eb97cb1a61c32",
   "wordpress-woocommerce-openpos/CVE-2024-37932.yaml": "8250f6c8884376f5a09dc10bab595ce31b03e0147bb25fce2a2f8e36c79a0ba6",
   "wordpress-bit-form-pro/CVE-2024-43248.yaml": "f0ae2d643591db6096b88a4f3b370351b1db97316a353ba7a344dd87f8f3118b",
-  "wordpress-noo-jobmonster-theme/CVE-2024-37928.yaml": "44daf9d20367054a8a599d279a09bdcad9df9b12f0a85695d384b0bcbbee73a2"
+  "wordpress-noo-jobmonster-theme/CVE-2024-37928.yaml": "44daf9d20367054a8a599d279a09bdcad9df9b12f0a85695d384b0bcbbee73a2",
+  "sonicwall-sma1000/CVE-2024-45317.yaml": "7a633959994684a29a4a9d3829e448da1ccb8940f281d371334ded78c2f04adc",
+  "whatsupgold/CVE-2024-5010.yaml": "129779e9677a5c8d85b7c9a6d78594db8fb867559d9cb46a947396bf52339328",
+  "wordpress-file-manager-advanced/CVE-2024-5598.yaml": "5c3b31a42bbdda2904e1b6c64b9c67bd3ee6251c06291f8f8984610f5c2ec905",
+  "wordpress-fileorganizer/CVE-2024-5599.yaml": "64570316b6283b84c2f43266aabb71c81ed3f0f643e6ff92595a0a2ca1936eb4"
 }
