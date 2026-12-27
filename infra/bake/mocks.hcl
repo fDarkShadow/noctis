@@ -2797,6 +2797,7 @@ group "default" {
     "lexmark-mve-mock",
     "lexmark-printer-detect-mock",
     "lexmark-snf-13771-mock",
+    "lfi-opml-wp-mock",
     "lg-smart-ip-default-credentials-mock",
     "librechat-realchar-uvp-mock",
     "librecrawl-mock",
@@ -31875,6 +31876,15 @@ target "lexmark-snf-13771-mock" {
   context    = "../docker/lexmark-snf-13771-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/lexmark-snf-13771-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "lfi-opml-wp-mock" {
+  name       = "lfi-opml-wp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lfi-opml-wp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lfi-opml-wp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
