@@ -17796,5 +17796,10 @@
   "wordpress-encyclopedia/CVE-2024-49320.yaml": "6cd1a1b7e3f8e5bbbafbd10c4def77fbf4210cf026bdd1497a35d22b021c5d72",
   "wordpress-all-in-one-slider/CVE-2024-49323.yaml": "ae45b7e38acc098ea084f3bffbc5bf591ceb337dddbcbe0ed207adaffbbd4566",
   "wordpress-jlayer-parallax-slider/CVE-2024-49334.yaml": "910afdb17d0c357c6c9f27593902c1060ff0dcb87959130fd7a6ddcf36805823",
-  "wordpress-google-map-locations/CVE-2024-49606.yaml": "dfec730ac0955161ad1add86b8135599df5385634ce306f8c5187328ab7d7de9"
+  "wordpress-google-map-locations/CVE-2024-49606.yaml": "dfec730ac0955161ad1add86b8135599df5385634ce306f8c5187328ab7d7de9",
+  "wordpress-check-pincode-for-woocommerce/CVE-2024-54333.yaml": "d08577b6836187b66d3cc61d654e3c0e61dd4325f1060ef4e6c768bc80555365",
+  "wordpress-clevernode-related-content/CVE-2024-54329.yaml": "ea952c801c799738fc64283a5e77e8d111bb317bcb88c6fc158ccf3cd88e5a6b",
+  "wordpress-immotoolbox-connect/CVE-2024-54335.yaml": "7bddab2ba37db08ac8b7c57d0d6485a1b370fa612026514a5835729107b16140",
+  "wordpress-invoice-payment-for-woocommerce/CVE-2024-54328.yaml": "72c22212587314010ca70dd8d931388587303abc38cc2b71d68e955e634c9f6e",
+  "wordpress-universam/CVE-2024-54327.yaml": "411a46d5b420cefad713f902b347e8badf0c734e99c995ec2ae4190ee60a40a2"
 }
