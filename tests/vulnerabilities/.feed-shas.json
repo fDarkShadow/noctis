@@ -1,5 +1,9 @@
 {
+  "wordpress-newsletters-lite/CVE-2024-32953.yaml": "0fe908478292dc6cd33c5d0cda070738cbc3f2eb166ed0677f9bf1be429d7f66",
   "wordpress-partners/CVE-2024-56059.yaml": "0a403f7155ddacbb127b069fe88a4e5bd40b22cacb1cf6e0ff6c94140c74a7b1",
+  "wordpress-searchiq/CVE-2024-31259.yaml": "16f50bae66571f32d4304e24925ae20b4d27a1d8638104ba402c473c637c576d",
+  "wordpress-simply-static/CVE-2024-32825.yaml": "429de4a675b16744a139b644be0165f83523146f14138cc88e8a6a4d4dbdec24",
+  "wordpress-solid-affiliate/CVE-2024-33637.yaml": "22e169c8b36e5090b4c8f76b2f0ebe9be4670e8b3f1799fa3e57b3e15a2d886f",
   "wordpress-vrpconnector/CVE-2024-56058.yaml": "a39e0b26d10e832c2875208f6154584bec0164351f90b757f2e83546403e9376",
   "wordpress-wplms/CVE-2024-56044.yaml": "219f97710c082e5a5b43cced67b40ae7a6f4bc49debb10069345b11709f842f0",
   "wordpress-wplms/CVE-2024-56043.yaml": "eb5f2ed210fa07eb77dc6a84881413a1d11c73f2e75e45ade7f25eb4f13cb22e",
@@ -3578,6 +3582,7 @@
   "gofound/CVE-2026-120444.yaml": "67bd0d48a957ca807cf17f401b9d8c42c519239eca5c0b28803563d167bf4f6f",
   "armember/CVE-2024-32948.yaml": "dafb5d3e5b0d3408e15481194e763537e23321e36cb2040244507dc193ce78ce",
   "wordpress-wpbot/CVE-2024-22309.yaml": "57a562e2c462ab86f260dc241f2b438ca56ba3b1063b31b1602104b676fc3189",
+  "wordpress-yikes-inc-easy-mailchimp-extender/CVE-2024-25095.yaml": "da1f3a18281e399ff1ffd01bae3f35cac083ee87bcb8cb0a53958565e31bacc3",
   "wordpress-zita/CVE-2024-54369.yaml": "9d1d678d5f729bb84a00b2fce2a4257096c4a233de58c1a0835902dfd4fb556b",
   "wordpress-wplms/CVE-2024-56045.yaml": "9498f63b53c08d0e82d7512b4032d25c4910c88e91da05bb5fb6bba488b76572",
   "wordpress-simple-user-registration/CVE-2024-53810.yaml": "8383e135d3d31fba6ae58cef25843f4aec9229d6f36f47d6f058ccd9c5524a97",
