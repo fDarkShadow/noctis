@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Shared mock of the lot 5152 WordPress plugins. LOT5152_MODE=vuln behaves like the affected releases, anything else
 like the fixed ones. LOT5152_VARIANT: other = another plugin's readme; catchall = every POST answers an empty 200;
-open = no protected entry."""
+open = no protected entry;
+pages = only a page is protected."""
 import json
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -51,16 +52,19 @@ class Handler(BaseHTTPRequestHandler):
                                   % (title, contributor, stable, changelog), "text/plain")
         query = parse_qs(url.query)
         if url.path == "/" and query.get("rest_route") == ["/wp/v2/posts"]:
-            protected = VARIANT != "open"
+            protected = VARIANT not in ("open", "pages")
             return self._send(200, json.dumps([{"id": 4, "content": {"rendered": "" if protected else "<p>x</p>",
                                                                     "protected": protected}}],
                                               separators=(",", ":")), "application/json")
         if url.path == "/" and query.get("rest_route") == ["/wp/v2/pages"]:
+            if VARIANT == "pages":
+                return self._send(200, '[{"id":7,"content":{"rendered":"","protected":true}}]', "application/json")
             return self._send(200, "[]", "application/json")
-        if url.path == "/" and query.get("p") == ["4"]:
+        if url.path == "/" and (query.get("p") == ["4"] and VARIANT != "pages" or query.get("page_id") == ["7"]):
             desc = "SECRETEXCERPT charlie" if VULN else "This article is protected by a password."
-            return self._send(200, '<html><head><meta property="og:description" content="%s" />'
-                              '<!-- [ VK All in One Expansion Unit Article Structure Data ] --></head><body>'
+            return self._send(200, '<html><head><!-- [ VK All in One Expansion Unit OGP ] -->'
+                              '<meta property="og:description" content="%s" />'
+                              '<!-- [ / VK All in One Expansion Unit OGP ] --></head><body>'
                               '<form class="post-password-form" method="post"></form></body></html>' % desc)
         self._send(404, "Not found")
 
