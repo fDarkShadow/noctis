@@ -239,6 +239,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - adforest/CVE-2025-8359
 - adforest/CVE-2026-1729
 
+## adfoxly-shopbuilder-debuglog-mock
+- wordpress-adfoxly/CVE-2024-34802
+- wordpress-debug-log-config-tool/CVE-2024-34798
+- wordpress-shopbuilder/CVE-2024-34812
+
 ## adguard-h2c-mock
 - adguard-home/CVE-2026-32136
 
@@ -13104,6 +13109,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-facebook-for-woocommerce/CVE-2019-15840
 - wordpress-facebook-for-woocommerce/CVE-2019-15841
 - wordpress-falang/CVE-2025-58619
+- wordpress-fastly/CVE-2024-34768
 - wordpress-fat-services-booking/CVE-2024-54220
 - wordpress-favicon-by-realfavicongenerator/CVE-2022-0471
 - wordpress-favicon-rotator/CVE-2024-28001
@@ -14082,6 +14088,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-woo-product-filter/CVE-2026-32554
 - wordpress-woo-product-filter/CVE-2026-95601
 - wordpress-woo-product-multiaction/CVE-2025-49417
+- wordpress-woo-product-reviews-shortcode/CVE-2024-34763
 - wordpress-woo-smart-wishlist/CVE-2023-34386
 - wordpress-woocommerce-abandoned-cart-pro/CVE-2026-66682
 - wordpress-woocommerce-abandoned-cart/CVE-2023-2986
