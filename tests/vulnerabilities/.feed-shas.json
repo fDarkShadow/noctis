@@ -17672,5 +17672,10 @@
   "wordpress-wp-lister-for-amazon/CVE-2024-37261.yaml": "4f2157ad1f19cb302a6aa8d178eaedb4d518f50ca39f95cb19ae4a7cb03bd82e",
   "wordpress-vcita/CVE-2024-37262.yaml": "f6fe2baf166fd69c254df27eb507ff338e571c84dc6563dfc614eb10b9a60b50",
   "wordpress-wemail/CVE-2024-43238.yaml": "87c0431a32e60aa48f00117ce76c70e045cd21d115eb91a3bc2c1c0713095ad8",
-  "wordpress-whmpress/CVE-2024-43246.yaml": "68acc4f114116617cca5c730b32ac19d0c471a8cdee4054992c3a79faa8ae611"
+  "wordpress-whmpress/CVE-2024-43246.yaml": "68acc4f114116617cca5c730b32ac19d0c471a8cdee4054992c3a79faa8ae611",
+  "wordpress-code-generator/CVE-2024-49646.yaml": "4748f058d05bac22372dbfd77dfccd200113f83fd8301a1b389d2ce03a614f52",
+  "wordpress-fifthsegment-whitelist/CVE-2024-49643.yaml": "0a07b268963ec6d1cb10db3aee88ad393f723c79a8feaff942d4a2623f3b0529",
+  "wordpress-simple-custom-admin/CVE-2024-49647.yaml": "5688dabf9a4171127f424aa33ddac480c270357959ef0e2a3504e9ba8718a44e",
+  "wordpress-smdp-affiliate-platform/CVE-2024-49645.yaml": "94c95defd43c546016c7bef037ee76489de2b174d19ebec781df5ea421dba4cd",
+  "wordpress-todo-custom-field/CVE-2024-49642.yaml": "8bfe128e5d3c3b4f158912e4f67e6010e2bbc4b7a805830aec07bc6ddb14f55b"
 }
