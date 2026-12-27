@@ -4371,6 +4371,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## datagear-mock
 - datagear/CVE-2026-92566
 
+## datagerry-lot5166-mock
+- datagerry/CVE-2024-50967
+- wordpress-master-addons/CVE-2024-5382
+- wordpress-wp-menu-image/CVE-2024-52485
+- wordpress-wp-travel/CVE-2024-53813
+
 ## datalife-1412-mock
 - datalife-engine/CVE-2013-1412
 
