@@ -1,4 +1,9 @@
 {
+  "pepperl-fuchs-icdm-rx/CVE-2024-38502.yaml": "53591676bf04a6cde52f0b0db2c2049f55ca1e9de0ce5b70611886e156e1b537",
+  "wordpress-codoc/CVE-2024-37961.yaml": "5ce0dc5c122dc3d889be8b8ca4241d30467789f8b1526ddf2659eaabbab46492",
+  "wordpress-mbe-eship/CVE-2024-37953.yaml": "9d404c836588905cbe1b69fa921a096baf057aeb5705071987e6bf3c9ade6f7a",
+  "wordpress-predictive-search/CVE-2024-38669.yaml": "8c06350042a3ee6e23beedbfeffebca0f57d0ad5960249ee361d208267fb98ec",
+  "wordpress-simple-responsive-slider/CVE-2024-37954.yaml": "7cbae4e4088c1203257ce68836063fb592120b86613909d9fa7ead0e87761b95",
   "wordpress-access-category-password/CVE-2024-32535.yaml": "d6d75ae8651d043c85e6041bf4afbc7df20bca400f3df6e834027889008aa774",
   "wordpress-gucherry-blog-theme/CVE-2024-32531.yaml": "54521e82028c64c11e2aec74bac1144e69f3793d7ce0989bb36cd0f91cfe27ce",
   "wordpress-lh-add-media-from-url/CVE-2024-32533.yaml": "41764fc8f6039c0b1bd0085585a2ffa4cc0e4dac661a7f2764da1ef4611c1f5c",
