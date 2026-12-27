@@ -5,6 +5,7 @@
 LOT_PRODUCT: abc | bnd | zij | apb | wpt
 LOT_MODE:    vuln | patched | other (plain site) | catchall (returns the OPML to every request)
              | subdir (WordPress under /blog)
+             | zij only: buffered (output buffering: the OPML comes with HTTP 500)
              | wpt only: asset (version only in a page asset) | wpver (asset carries the WordPress
                version) | libs (only bundled libraries)
 """
@@ -18,7 +19,7 @@ from mocklib import serve
 PRODUCT = os.environ.get("LOT_PRODUCT", "abc")
 MODE = os.environ.get("LOT_MODE", "patched")
 PREFIX = "/blog" if MODE == "subdir" else ""
-OPML = ('<?xml version="1.0"?>\n<opml version="1.0">\n\t<head>\n\t\t<title>\n\t\tLinks for Mock\t\t</title>\n'
+OPML = ('<?xml version="1.0"?>\n<opml version="1.0">\n\t<head>\n\t\t<title>\n\t\tLiens pour Mock\t\t</title>\n'
         '\t</head>\n\t<body>\n</body>\n</opml>\n')
 
 # product -> (request value, traversal prefix of a working include)
@@ -88,7 +89,7 @@ class Handler(BaseHTTPRequestHandler):
         if PRODUCT == "bnd":
             return self._send(200, json.dumps(out).replace("/", "\\/"), "application/json")
         if PRODUCT == "zij":
-            return self._send(200 if included else 500, out + "<p>There has been a critical error on this website.</p>")
+            return self._send(200 if included and MODE != "buffered" else 500, out + "<p>There has been a critical error on this website.</p>")
         return self._send(200, out if included else "Content cannot be shown.")
 
     def do_GET(self):
