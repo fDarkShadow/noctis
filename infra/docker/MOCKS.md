@@ -9005,6 +9005,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-couponxxl-theme/CVE-2025-60220
 - wordpress-crawlomatic/CVE-2025-4389
 - wordpress-creative-mail/CVE-2026-3985
+- wordpress-csv-to-html/CVE-2024-54275
 - wordpress-curcy/CVE-2024-13320
 - wordpress-customer-area/CVE-2025-60201
 - wordpress-deliciosa-theme/CVE-2025-69121
@@ -9093,6 +9094,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-homey-theme/CVE-2024-51800
 - wordpress-hostmev2-theme/CVE-2025-68907
 - wordpress-hot-coffee-theme/CVE-2025-69108
+- wordpress-imagerecycle/CVE-2024-54266
 - wordpress-images-optimizer/CVE-2025-25163
 - wordpress-in5-embed/CVE-2025-47642
 - wordpress-ingenioso-theme/CVE-2025-69117
@@ -9106,6 +9108,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-kiamo-theme/CVE-2025-31633
 - wordpress-kossy-theme/CVE-2025-52807
 - wordpress-laboom-theme/CVE-2025-31632
+- wordpress-ldd-directory-lite/CVE-2024-54288
 - wordpress-leaky-paywall/CVE-2024-33594
 - wordpress-learnpress-import-export/CVE-2025-60200
 - wordpress-lighthouse-theme/CVE-2025-58902
@@ -9159,6 +9162,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-noo-jobmonster-theme/CVE-2025-5397
 - wordpress-noo-jobmonster-theme/CVE-2025-54738
 - wordpress-nuts-theme/CVE-2026-62006
+- wordpress-octrace-support/CVE-2024-54274
 - wordpress-one-login/CVE-2025-23974
 - wordpress-orpheus-theme/CVE-2026-62008
 - wordpress-oxyextras/CVE-2024-29129
@@ -9212,6 +9216,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-revy/CVE-2024-54215
 - wordpress-rexcoin-theme/CVE-2026-54856
 - wordpress-robokassa/CVE-2024-47395
+- wordpress-role-includer/CVE-2024-54290
 - wordpress-rsvpmaker/CVE-2025-31552
 - wordpress-s2member/CVE-2025-58998
 - wordpress-s2member/CVE-2025-62023
@@ -28433,6 +28438,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-language-switcher-for-transposh-32695-mock
 - wordpress-language-switcher-for-transposh/CVE-2024-32695
+
+## wordpress-ldd-mock
+- wordpress-ldd-directory-lite/CVE-2024-54288
 
 ## wordpress-leadsnap-mock
 - wordpress-leadsnap/CVE-2026-90888

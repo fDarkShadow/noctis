@@ -1,5 +1,10 @@
 {
+  "wordpress-csv-to-html/CVE-2024-54275.yaml": "374616d7f2c6af5cfdf9acdc8f79a417253f00e7a22976f4b2d1f1700b66e658",
+  "wordpress-imagerecycle/CVE-2024-54266.yaml": "88e2801deaca0410d5de43eed6e401d40b793bcb4806a5a78a590aad739ff263",
+  "wordpress-ldd-directory-lite/CVE-2024-54288.yaml": "4c96a7f8e8497e0904bf9b52f8b3d6bffdee83c8ee215d5d16215e780726ecba",
   "wordpress-mg-post-contributors/CVE-2024-51701.yaml": "01213a92986a898fe5697f7d7429dda2c81899722e3ed9b92116738f0f76024b",
+  "wordpress-octrace-support/CVE-2024-54274.yaml": "9a82feb4ac69ac6051f214649dc9ec00f1539dc6dee0ee20095ecaef9536cc23",
+  "wordpress-role-includer/CVE-2024-54290.yaml": "f3b462f2c64893ed0b89ed5367b496e7ffe500183f3a5c9d1aa061f253cbeb98",
   "wordpress-truenorth-srcset/CVE-2024-51702.yaml": "d5e75f432bebacb11cc5e10d9767d7b33d4d050b52267fc390daa004aa5e80e1",
   "wordpress-wp-basics/CVE-2024-51703.yaml": "aa68459a11d5f325bc29f2025700897959c7a3941480e627260f5e64749a4e87",
   "wordpress-wp-js-impress/CVE-2024-51704.yaml": "7ea5239619d6afb59301fe9c34b1868ca5c7fb80bd26381290ad00051c431921",

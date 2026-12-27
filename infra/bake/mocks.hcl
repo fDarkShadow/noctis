@@ -6134,6 +6134,7 @@ group "default" {
     "wordpress-kivicare-11728-mock",
     "wordpress-kuantokusta-mock",
     "wordpress-language-switcher-for-transposh-32695-mock",
+    "wordpress-ldd-mock",
     "wordpress-leadsnap-mock",
     "wordpress-learnpress-import-export-32588-mock",
     "wordpress-learnpress-mock",
@@ -61863,6 +61864,15 @@ target "wordpress-language-switcher-for-transposh-32695-mock" {
   context    = "../docker/wordpress-language-switcher-for-transposh-32695-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-language-switcher-for-transposh-32695-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-ldd-mock" {
+  name       = "wordpress-ldd-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-ldd-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-ldd-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
