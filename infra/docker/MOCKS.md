@@ -12702,6 +12702,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-homey-theme/CVE-2025-52834
 - wordpress-houzez-property-feed/CVE-2025-30793
 - wordpress-houzez/CVE-2024-43244
+- wordpress-hq60-fidelity-card/CVE-2024-51713
 - wordpress-hrm/CVE-2019-9574
 - wordpress-ht-easy-google-analytics/CVE-2024-29094
 - wordpress-html5-maps/CVE-2019-5983
@@ -12737,6 +12738,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-jet-booking/CVE-2026-54820
 - wordpress-jet-engine/CVE-2026-12360
 - wordpress-jet-engine/CVE-2026-66613
+- wordpress-jigoshop-store-toolkit/CVE-2024-51712
 - wordpress-job-board-light/CVE-2024-43243
 - wordpress-js-support-ticket/CVE-2026-2511
 - wordpress-js-support-ticket/CVE-2026-48886
@@ -13303,6 +13305,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-tripetto/CVE-2024-10260
 - wordpress-tutor-pro/CVE-2026-0953
 - wordpress-tutor-pro/CVE-2026-22332
+- wordpress-twitter-real-time-search-scrolling/CVE-2024-51716
 - wordpress-two-factor-authentication/CVE-2018-20231
 - wordpress-uk-cookie-consent/CVE-2018-10310
 - wordpress-ultimate-addons-for-elementor-forms/CVE-2026-124814
@@ -13364,6 +13367,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-usc-e-shop/CVE-2025-27130
 - wordpress-use-any-font/CVE-2021-24977
 - wordpress-user-forms/CVE-2026-115234
+- wordpress-user-password-reset/CVE-2024-51714
 - wordpress-user-registration-pro/CVE-2026-74001
 - wordpress-user-verification/CVE-2025-12374
 - wordpress-userfeedback-lite/CVE-2023-39308
@@ -27442,6 +27446,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-podiant/CVE-2024-44016
 - wordpress-users-control/CVE-2024-44015
 - wordpress-vr-calendar/CVE-2024-44013
+
+## wordpress-2024-lot5105-mock
+- wordpress-hq60-fidelity-card/CVE-2024-51713
+- wordpress-jigoshop-store-toolkit/CVE-2024-51712
+- wordpress-saragna-social-stream/CVE-2024-51711
+- wordpress-twitter-real-time-search-scrolling/CVE-2024-51716
+- wordpress-user-password-reset/CVE-2024-51714
 
 ## wordpress-2025-lot2113-mock
 - e-xact-hosted-payment/CVE-2025-14829
