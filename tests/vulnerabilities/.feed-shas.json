@@ -1,4 +1,8 @@
 {
+  "wordpress-formfacade/CVE-2024-43313.yaml": "5e28fa9b162ebee92dc21c294886d30416c34b2fdf7b08a1379881bac5d46325",
+  "wordpress-formfacade/formfacade-editor-reflected-xss.yaml": "bf6462b380e26868d945e14d2c0c96277242f63ce21fe18d023f42ef6d2bdfc1",
+  "wordpress-invite-anyone/CVE-2024-43327.yaml": "34196bf64c83a5db4a8f5a34678bf02b4321903be8b5d88fffadc346be0a601c",
+  "wordpress-beaver-powerpack/CVE-2024-43330.yaml": "f984b186878dc3a587dab34175459ed9ff46e33405856c44d039f13f1ff55a66",
   "wordpress-bulk-noindex-nofollow/CVE-2024-29791.yaml": "365d09fd7c0fb8d3200f2f386cb84d329b27fba7dbe9c996d45672f7cd76f3ab",
   "wordpress-doneren-met-mollie/CVE-2024-29767.yaml": "8322cc2329d6433b5d0db2d1491caf7e0d3719587ba9110492d3828b6e13adc6",
   "wordpress-pretty-link/CVE-2024-29770.yaml": "b8116a4a1ba33367494190237155721faabfe30007e57f519cefb78397cb2935",
