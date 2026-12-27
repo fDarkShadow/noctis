@@ -6,7 +6,8 @@ W_MODE     vuln or patched
 W_PREFIX   directory WordPress lives under (default "")
 W_VARIANT  "" default; "other" the readme belongs to another plugin; "echo" a catch-all echoing
            every request; (ucl) "noreadme" no readme.txt, "nopages" no listing page at all;
-           (emember) "noreadme" assets only, "libs" only bundled libraries are loaded
+           (emember) "noreadme" assets only, "libs" only bundled libraries are loaded,
+           "corever" the asset carries the WordPress version and there is no readme
 """
 import html
 import os
@@ -77,7 +78,7 @@ class Handler(BaseHTTPRequestHandler):
         path = url.path[len(PREFIX):]
         query = parse_qs(url.query)
         if path == "/wp-content/plugins/%s/readme.txt" % SLUGS[PLUGIN]:
-            if VARIANT in ("noreadme", "libs"):
+            if VARIANT in ("noreadme", "libs", "corever"):
                 return self._send(404, "Not found")
             return self._send(200, readme(), "text/plain")
         base = "http://mock" + PREFIX
@@ -86,6 +87,8 @@ class Handler(BaseHTTPRequestHandler):
             if VARIANT == "libs":
                 return self._send(200, "<script src='%sjs/libs/jquery.tools.js?ver=1.2.7'></script>" % asset)
             version = "10.6.6" if VULN else "10.6.7"
+            if VARIANT == "corever":
+                version = "6.7.1"
             return self._send(200, "<link rel='stylesheet' href='%scss/eMember_style.css?ver=%s'>" % (asset, version))
         if PLUGIN == "ucl":
             if query.get("rest_route") == ["/wp/v2/pages"]:
