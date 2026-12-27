@@ -48,6 +48,9 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         path = urlsplit(self.path).path
         plugin = PLUGINS.get(PRODUCT)
+        # releases before 1.1.1 are titled "Rometheme For Elementor"
+        if PRODUCT == "rometheme" and release() < (1, 1, 1):
+            plugin = (plugin[0], "Rometheme For Elementor")
         if plugin:
             base = f"/wp-content/plugins/{plugin[0]}/"
             if MODE != "changelog" and path == base + "readme.txt":
@@ -70,7 +73,8 @@ class Handler(BaseHTTPRequestHandler):
         if MODE == "catchall" and handler:
             return self._send(200, handler[2])
         action = form.get("action", [""])[0]
-        if handler and MODE != "inactive" and action == handler[0] and release() < handler[1]:
+        if handler and MODE != "inactive" and action == handler[0] and release() < handler[1] and not (
+                PRODUCT == "rometheme" and release() < (1, 1, 0)):
             return self._send(200, handler[2])
         return self._send(400, "0")
 
