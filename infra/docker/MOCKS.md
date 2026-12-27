@@ -3587,6 +3587,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## confluence-status-list-mo-xss-mock
 - confluence/confluence-status-list-mo-xss
 
+## consul-10086-mock
+- consul/CVE-2024-10086
+
 ## consul-mock
 - general/consul-no-acl
 
@@ -7042,6 +7045,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## glassfish-0807-mock
 - glassfish/CVE-2011-0807
 - glassfish/CVE-2011-1511
+
+## glassfish-console-wp-xss-mock
+- glassfish/CVE-2024-10029
+- wordpress-aa-calculator/CVE-2024-0848
+- wordpress-dashboard-widgets-suite/CVE-2024-0979
+- wordpress-persian-woocommerce-sms/CVE-2024-10046
+- wordpress-wp-event-manager/CVE-2024-0976
 
 ## glassfish-default-credentials-mock
 - glassfish/glassfish-admin-default-credentials
@@ -17199,6 +17209,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-cost-of-goods-for-woocommerce/CVE-2024-0821
 - wordpress-customer-area/CVE-2024-0665
 - wordpress-wpdatatables/CVE-2024-0591
+
+## lot5196-wp-mock
+- wordpress-post-status-notifier/CVE-2024-10048
+- wordpress-woo-edit-templates/CVE-2024-10049
 
 ## lot5197-mock
 - wordpress-all-in-one-wp-security-and-firewall/CVE-2024-1037
