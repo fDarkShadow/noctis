@@ -7222,6 +7222,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## golo-civi-altair-pms-mock
 - wordpress-altair-theme/CVE-2024-12922
 - wordpress-civi-theme/CVE-2024-13771
+- wordpress-civi-theme/CVE-2024-13772
 - wordpress-civi-theme/CVE-2024-13773
 - wordpress-golo-theme/CVE-2024-12876
 - wordpress-paid-member-subscriptions/CVE-2024-12919
@@ -30436,6 +30437,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-udraw/CVE-2026-128857
 - wordpress-udraw/CVE-2026-128857-upload
 
+## wordpress-ultimate-auction-mock
+- wordpress-ultimate-auction/CVE-2024-6591
+
 ## wordpress-ultimate-auction-pro-mock
 - wordpress-ultimate-auction-pro/CVE-2025-4204
 
@@ -30741,6 +30745,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-arforms-biagiotti-mock
 - wordpress-arforms-form-builder/CVE-2024-13784
+- wordpress-arforms-form-builder/CVE-2024-13785
 - wordpress-biagiotti-membership/CVE-2024-12287
 
 ## wp-aspose-mock

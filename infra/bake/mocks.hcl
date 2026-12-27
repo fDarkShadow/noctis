@@ -6483,6 +6483,7 @@ group "default" {
     "wordpress-twitter-feed-4825-mock",
     "wordpress-uacf7-export-mock",
     "wordpress-udraw-mock",
+    "wordpress-ultimate-auction-mock",
     "wordpress-ultimate-auction-pro-mock",
     "wordpress-url-shortener-xss-mock",
     "wordpress-urna-cozystay-patiotime-photography-docket-mock",
@@ -65187,6 +65188,15 @@ target "wordpress-udraw-mock" {
   context    = "../docker/wordpress-udraw-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-udraw-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-ultimate-auction-mock" {
+  name       = "wordpress-ultimate-auction-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-ultimate-auction-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-ultimate-auction-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
