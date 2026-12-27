@@ -6,7 +6,8 @@ from mocklib import serve
 # Directus admin application: /admin/ and its main bundle, as served by 10.8.2 (version compiled in) and 10.8.3 (not).
 MODE = os.environ.get("DIRECTUS_MODE", "patched")
 VERSION = os.environ.get("DIRECTUS_VERSION", "10.8.2" if MODE == "vuln" else "")
-STORE = os.environ.get("DIRECTUS_LAYOUT") == "store"  # releases up to 9.20 keep the constant in the application store
+# how the constant is compiled: store (up to 9.20), format (9.21 to 9.24), setup (9.25), renamed (10.1), default 10.x
+LAYOUT = os.environ.get("DIRECTUS_LAYOUT", "")
 OTHER = os.environ.get("DIRECTUS_OTHER")
 
 PAGE = """<!doctype html><html lang="en"><head><base href="/admin/" /><title>Loading&hellip;</title>
@@ -20,7 +21,14 @@ def bundle():
     lib = 'const La="9.2.2",Ye=-1,Ue="en-US";'
     if not VERSION:
         return lib + 'const JJe=Wt({__name:"navigation",setup(n){const{t}=Dn(),i=[{icon:"database",name:t("settings_data_model")}]}})'
-    if STORE:
+    if LAYOUT == "format":
+        return lib + 'const MN="%s";function G4(e,t=0,n=["K","M","B","T"]){}' % VERSION
+    if LAYOUT == "setup":
+        return lib + ('var sQe=1,aQe="%s",oQe=Gt({setup(){const{t:e}=En(),'
+                      't=[{icon:"public",name:e("settings_project")}]}})' % VERSION)
+    if LAYOUT == "renamed":
+        return lib + 'const n="%s",{t:e}=zn(),r=[{icon:"public",name:e("settings_project")}]' % VERSION
+    if LAYOUT == "store":
         return lib + 'const ea="%s",ht=Ct({id:"appStore",state:()=>({sidebarOpen:!1})})' % VERSION
     return lib + ('const JJe=Wt({__name:"navigation",setup(n){const e="%s",{t}=Dn(),'
                   'i=[{icon:"database",name:t("settings_data_model")}]}})' % VERSION)
