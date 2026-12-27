@@ -2301,6 +2301,7 @@ group "default" {
     "ilohamail-lang-mock",
     "ilohamail-session-arbitrary-file-access-mock",
     "image-hosting-dpi-mock",
+    "image-mapper-xss-mock",
     "imageview-admin-page-lfi-mock",
     "imap-mock",
     "imap-starttls-detect-mock",
@@ -27598,6 +27599,15 @@ target "image-hosting-dpi-mock" {
   context    = "../docker/image-hosting-dpi-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/image-hosting-dpi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "image-mapper-xss-mock" {
+  name       = "image-mapper-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/image-mapper-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/image-mapper-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

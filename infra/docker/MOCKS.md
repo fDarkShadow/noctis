@@ -14581,6 +14581,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## image-hosting-dpi-mock
 - image-hosting-dpi/CVE-2009-4252
 
+## image-mapper-xss-mock
+- wordpress-image-mapper/CVE-2024-56016
+
 ## imageview-admin-page-lfi-mock
 - imageview/imageview-admin-page-lfi
 
@@ -30693,11 +30696,14 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-lot5074-mock
 - wordpress-adwork-media-ez-content-locker/CVE-2024-56025
+- wordpress-bu-section-editing/CVE-2024-56018
 - wordpress-buooy-sticky-header/CVE-2024-51699
 - wordpress-content-syndication-toolkit-reader/CVE-2024-51696
 - wordpress-cryptocurrency-price-ticker/CVE-2024-43304
+- wordpress-custom-dashboard-widget/CVE-2024-56024
 - wordpress-doofinder/CVE-2024-51697
 - wordpress-easy-language-switcher/CVE-2024-56029
+- wordpress-ecommerce-quickpay/CVE-2024-56023
 - wordpress-faqs/CVE-2024-56033
 - wordpress-fv-descriptions/CVE-2024-56032
 - wordpress-leads-crm/CVE-2024-56027
@@ -30707,6 +30713,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-naver-analytics/CVE-2024-51700
 - wordpress-newsletters-lite/CVE-2024-43279
 - wordpress-orbisius-child-theme-creator/CVE-2024-43276
+- wordpress-preloader-sws/CVE-2024-56022
 - wordpress-simple-proxy/CVE-2024-56026
 - wordpress-upload-scanner/CVE-2024-56035
 - wordpress-white-label-cms/CVE-2024-43303
