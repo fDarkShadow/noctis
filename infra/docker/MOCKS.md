@@ -7975,6 +7975,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - atlassian-fisheye-crucible/fisheye-multiple-vulnerabilities-2-4-4
 - backend-ai/CVE-2025-49652
 - bpost-shipping-platform/CVE-2026-8082
+- branda/CVE-2024-9371
 - bugzilla/CVE-2009-1213
 - bugzilla/CVE-2009-3125
 - bugzilla/CVE-2009-3165
@@ -9155,6 +9156,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-canva/CVE-2024-32545
 - wordpress-capella-theme/CVE-2025-15689
 - wordpress-capie-theme/CVE-2025-31060
+- wordpress-captcha-bank/CVE-2024-9375
 - wordpress-cardealerpress/CVE-2024-54325
 - wordpress-case-theme-user/CVE-2025-5804
 - wordpress-ced-good-market-integration/CVE-2025-68877
@@ -9251,6 +9253,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-exit-notifier/CVE-2024-8730
 - wordpress-export-customers-data/CVE-2024-12405
 - wordpress-export-woocommerce/CVE-2024-43127
+- wordpress-export-woocommerce/CVE-2024-9377
 - wordpress-faith-hope-theme/CVE-2025-52768
 - wordpress-fami-sales-popup/CVE-2025-25141
 - wordpress-fantastic-elasticsearch/CVE-2024-13221
@@ -9507,6 +9510,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-tax-service-hdm/CVE-2024-54261
 - wordpress-team-showcase/CVE-2024-44002
 - wordpress-templately/CVE-2024-47308
+- wordpress-terms-descriptions/CVE-2024-9374
 - wordpress-tf-woo-product-grid/CVE-2025-59007
 - wordpress-thanh-toan-qr/CVE-2024-8914
 - wordpress-the-wound/CVE-2025-2558
@@ -9610,6 +9614,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wplms/CVE-2025-49925
 - wordpress-wplms/CVE-2025-69097
 - wordpress-wpml/CVE-2026-76877
+- wordpress-xili-tidy-tags/CVE-2024-9357
 - wordpress-yahman-add-ons/CVE-2026-75799
 - wordpress-yith-request-a-quote/CVE-2026-84238
 - wordpress-yith-woocommerce-subscription/CVE-2026-132205
