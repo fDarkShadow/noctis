@@ -12678,6 +12678,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-custom-facebook-feed/CVE-2021-25065
 - wordpress-custom-facebook-feed/CVE-2022-4477
 - wordpress-custom-field-suite/CVE-2019-11871
+- wordpress-custom-login-page/CVE-2024-13226
 - wordpress-custom-post-type-ui/CVE-2023-1623
 - wordpress-custom-sidebars/CVE-2017-18510
 - wordpress-custom-sidebars/CVE-2017-18511
@@ -12725,6 +12726,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-easy-wp-smtp/CVE-2022-45829
 - wordpress-easy-wp-smtp/CVE-2022-45833
 - wordpress-ecoblue-theme/CVE-2026-22338
+- wordpress-ect-homepage-products/CVE-2024-13225
 - wordpress-edukart-pro/CVE-2025-13559
 - wordpress-eewee-admincustom/CVE-2024-51780
 - wordpress-elasticpress/CVE-2026-116518
@@ -12910,6 +12912,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-give/CVE-2024-27987
 - wordpress-give/CVE-2024-5932
 - wordpress-give/CVE-2024-8353
+- wordpress-glossy/CVE-2024-13325
 - wordpress-godam/CVE-2026-14282
 - wordpress-good-homes-theme/CVE-2026-62017
 - wordpress-google-analyticator/CVE-2015-4697
@@ -13488,6 +13491,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-skt-templates/CVE-2024-44007
 - wordpress-slide-anything/CVE-2022-1303
 - wordpress-slide-anything/CVE-2023-28499
+- wordpress-slidedeck-lite/CVE-2024-13224
 - wordpress-slider-by-10web/CVE-2024-32578
 - wordpress-slideshow-gallery/CVE-2018-18017
 - wordpress-slideshow-gallery/CVE-2018-18018
@@ -13592,6 +13596,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-the-hospital-theme/CVE-2025-60231
 - wordpress-theatre/CVE-2024-11371
 - wordpress-thegov-core/CVE-2026-34893
+- wordpress-themify-builder/CVE-2024-13319
 - wordpress-throws-spam-away/CVE-2026-81763
 - wordpress-ti-woocommerce-wishlist/CVE-2022-0412
 - wordpress-ti-woocommerce-wishlist/CVE-2024-43917
@@ -29753,6 +29758,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-smart-grid-gallery-mock
 - wordpress-smart-grid-gallery/CVE-2026-135643
 
+## wordpress-smartemailing-canvasflow-mock
+- infility-global/CVE-2024-12290
+- wordpress-canvasflow/CVE-2024-12275
+- wordpress-ebook-store/CVE-2024-12262
+- wordpress-sema-api/CVE-2024-12285
+- wordpress-smartemailing/CVE-2024-12261
+
 ## wordpress-smdp-affiliate-mock
 - wordpress-smdp-affiliate-platform/CVE-2024-49645
 
@@ -31287,6 +31299,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-lot5187-mock
 - wordpress-fs-product-inquiry/CVE-2024-4857
 - wordpress-widget-bundle/CVE-2024-4616
+
+## wp-lot5227-mock
+- wordpress-wc-affiliate/CVE-2024-12334
+- wordpress-wc-planzer-shipping/CVE-2024-12337
+- wordpress-website-toolbox-forums/CVE-2024-12338
+- wordpress-wedesin-html-sitemap/CVE-2024-12339
+- wordpress-woo-binary-mlm/CVE-2024-12384
 
 ## wp-lot532-mock
 - wordpress-emojination-theme/CVE-2026-62014
