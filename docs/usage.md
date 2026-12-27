@@ -106,7 +106,8 @@ To drive the API from a pipeline, see [vulnerability scanning in CI/CD](vulnerab
 ### Destructive tests
 
 A feed tagged `destructive` writes to or changes the target and has no harmless proof: it
-uploads a file, stores a payload, relays a mail or modifies a setting. These feeds are
+uploads a file, stores a payload, relays a mail or modifies a setting. The tag also covers a
+test that makes the target send data to a third party. These feeds are
 **disabled by default**: without `"allow_destructive": true` in the request no task is created
 for them. Enable them only on a target you are authorized to modify:
 
