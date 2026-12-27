@@ -58,8 +58,6 @@ class Handler(BaseHTTPRequestHandler):
         f = {k: v[0] for k, v in parse_qs(self._raw().decode("latin-1")).items()}
         if os.environ.get("MOCK_CATCHALL") == "1":
             return self._send(200, '{"status":"error","message":"File not found."}', "application/json")
-        if VULN and u.path == "/wp-admin/admin-ajax.php" and f.get("action") == "pc_added_uploaded_image" and not any(k.startswith("file") for k in f):
-            return self._send(200, "")
         if VULN and u.path == "/wp-admin/admin-ajax.php" and f.get("action") == "pc_remove_uploaded_image" and not any(k.startswith("file") for k in f):
             return self._send(200, '{"status":"error","message":"File not found."}', "application/json")
         if u.path != "/wp-admin/admin-ajax.php" or f.get("action") != "ajax_upload_image_base64" or f.get("type") != "share_image":

@@ -1,9 +1,9 @@
 {
-  "wordpress-digipass/CVE-2024-52378.yaml": "f4ae5b1caf8fd0f4e27c3ba819d564ff73ae121d8419960daf9983323f80c0b0",
+  "wordpress-digipass/CVE-2024-52378.yaml": "900101cf904379d0c7f04797ee4d7ed66cda291a3cf2472c6acc6362cad08cfc",
   "wordpress-ai-auto-tool/CVE-2024-52383.yaml": "fea23773f95e21629110c9435673d9d0fe087200ccd059a33375893a699dd223",
-  "wordpress-bootscraper/CVE-2024-52449.yaml": "7bd5d268c990532b24dd75ba7afec391220f50d0acf2dc26d1de941b7acae113",
-  "wordpress-opal-woo-custom-product-variation/CVE-2024-52444.yaml": "607cefa6fec8e9dc2e09259055efc7ce7c1ba47808cd11488610753601335011",
-  "wordpress-woo-product-design/CVE-2024-50508.yaml": "411b24cef162748da56053d79e05cf57f80ce5a1ec23c7fc4dac9d0e3562c562",
+  "wordpress-bootscraper/CVE-2024-52449.yaml": "7f09dc7337269bf639088203b32550dfd9b469b77427b1755db80a8d101f577e",
+  "wordpress-opal-woo-custom-product-variation/CVE-2024-52444.yaml": "bc6893fbb68753dc235a09449b38506c2c505866ca32e0598724a47dacc5ccea",
+  "wordpress-woo-product-design/CVE-2024-50508.yaml": "19be2b1fcb172fbae389401d046031e76cbb583c42219e948aea67c6c3dbf067",
   "wordpress-partners/CVE-2024-56059.yaml": "0a403f7155ddacbb127b069fe88a4e5bd40b22cacb1cf6e0ff6c94140c74a7b1",
   "wordpress-vrpconnector/CVE-2024-56058.yaml": "a39e0b26d10e832c2875208f6154584bec0164351f90b757f2e83546403e9376",
   "wordpress-wplms/CVE-2024-56044.yaml": "219f97710c082e5a5b43cced67b40ae7a6f4bc49debb10069345b11709f842f0",

@@ -2,7 +2,8 @@
 """WordPress plugins of CVE 2024 lot 4187: DigiPass, Ai Auto Tool, Bootscraper, Opal Woo Custom Product Variation.
 
 MOCK_PRODUCT picks the plugin. MOCK_MODE: vuln, patched, other (another plugin's readme), catchall (the same
-file content or reply for every request),
+file content or reply for every request), removed (plugin absent), trunk (readme announces trunk), fail-open (Opal
+1.1.4 reply before any upload),
 windows (DigiPass: only win.ini readable), no-nonce (Opal: cart page without the token).
 Nothing is ever read from disk or deleted."""
 import os
@@ -20,7 +21,7 @@ WININI = "; for 16-bit app support\r\n[fonts]\r\n[extensions]\r\n"
 PRODUCTS = {
     "digipass": ("=== Plugin Name ===\nContributors: labs64, Rudkovskiy\n", "0.3.0", "0.3.0"),
     "ai-auto-tool": ("=== Ai Auto Tool Content Writing Assistant (Gemini Writer, ChatGPT ) All in One ===\nContributors: KCT\n", "2.1.2", "2.1.3"),
-    "wp-bootscraper": ("\ufeff=== WordPress Bootscraper ===\nContributors: navzme\n", "3.0.0", "4.0.0"),
+    "wp-bootscraper": ("\ufeff=== WordPress Bootscraper ===\nContributors: navzme\n", "3.0.0", "3.0.0"),
     "opal-woo-custom-product-variation": ("=== Opal Woo Custom Product Variation ===\nContributors: khanhhv2240\n", "1.1.3", "1.1.4"),
 }
 DEBUG_SERVER = "/wp-content/plugins/digipass/vendor/php-curl-class/php-curl-class/tests/PHPCurlClass/server.php"
@@ -30,7 +31,8 @@ def readme():
     if MODE == "other":
         return "=== Some Other Plugin ===\nContributors: someone\nStable tag: 0.1.0\n"
     head, vuln, patched = PRODUCTS[SLUG]
-    return "%sStable tag: %s\n" % (head.replace("\n", "\r\n"), patched if MODE == "patched" else vuln)
+    version = {"patched": patched, "fail-open": patched, "trunk": "trunk"}.get(MODE, vuln)
+    return "%sStable tag: %s\n" % (head.replace("\n", "\r\n"), version)
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -50,7 +52,7 @@ class Handler(BaseHTTPRequestHandler):
         query = parse_qs(url.query)
         if MODE == "catchall":
             return self._send(200, PASSWD + WININI + "This file is no longer exists")
-        if not url.path.startswith(PREFIX + "/"):
+        if MODE == "removed" or not url.path.startswith(PREFIX + "/"):
             return self._send(404, "Not found")
         path = url.path[len(PREFIX):]
         if path == "/wp-content/plugins/%s/readme.txt" % SLUG:
