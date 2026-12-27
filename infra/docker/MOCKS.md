@@ -9773,7 +9773,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - checkmk/CVE-2023-6251
 - churchcrm/CVE-2026-39337
 - churchcrm/CVE-2026-42288
+- cisco-asa/CVE-2024-20382
 - cisco-asa/CVE-2025-20363
+- cisco-ata/CVE-2024-20460
 - cleantalk-anti-spam/CVE-2026-1490
 - cloud-controller/CVE-2026-59387
 - cms-made-simple/CVE-2016-7904
@@ -17059,6 +17061,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - tektronix-mdo3/CVE-2026-111855
 - wordpress-learnpress/CVE-2026-104736
 - wordpress-user-registration/CVE-2026-92798
+
+## lot5172-mock
+- instarispacs/CVE-2024-2259
+- wordpress-fancy-product-designer/CVE-2024-0905
+- wordpress-linkz-ai/CVE-2024-9586
 
 ## lot558-2026-mock
 - dagu/CVE-2026-126752
