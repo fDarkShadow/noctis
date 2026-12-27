@@ -15588,7 +15588,7 @@
   "wordpress-winnex-theme/CVE-2025-32302.yaml": "09b977943fcca9373bbc5e83b4e2e93ce113fa16197f49e5aa15ef8dfc74fad7",
   "wordpress-wise-chat/CVE-2019-6780.yaml": "94d5fbc70040aaf47f4eb6347bf07ce9095883febcacaef09826d419f09f30cd",
   "wordpress-wise-chat/CVE-2024-13613.yaml": "637d18d3c64b887201c65a8f39903ae893c827e7fff7edfdaf7667b4d6d1e92e",
-  "wordpress-banner-system/CVE-2024-54359.yaml": "7dd8cdec9de85a506001056c5021c28a940805870913332d67aba54488614568",
+  "wordpress-banner-system/CVE-2024-54359.yaml": "b525315c31085594687abca145d2e481a2e6ef0aa83f42b6992a13eec6988542",
   "wordpress-mailster/CVE-2024-32523.yaml": "65ac2b70fb8e4d532a2a016dc9bfe461222c7c42eb1450a5bd37c2714e74f622",
   "wordpress-sendgrid-mailer/CVE-2024-43965.yaml": "ac34104f28562f4172304068e7c24157509227c523b86453afd1ad3ce7f9b62d",
   "wordpress-wishlist-member/CVE-2024-37106.yaml": "c36cd545726a987276e858bc37892a294c7cbf12ea6947424c091c37b33e9049",
