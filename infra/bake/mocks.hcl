@@ -3119,6 +3119,7 @@ group "default" {
     "mathopd-1050-mock",
     "matt-wright-guestbook-mock",
     "mattermost-detect-mock",
+    "maxaddons-wzone-xstore-xss-mock",
     "maxsite-70554-mock",
     "maxsite-87927-mock",
     "maxun-mock",
@@ -5600,6 +5601,7 @@ group "default" {
     "vnc-mock",
     "vnc-security-types-mock",
     "vnc-server-detect-mock",
+    "vod-infomaniak-mock",
     "vodafone-h500s-mock",
     "voipnow-mock",
     "voltronic-mock",
@@ -6557,6 +6559,7 @@ group "default" {
     "wp-lot502-mock",
     "wp-lot5026-mock",
     "wp-lot5031-xss-mock",
+    "wp-lot5038-mock",
     "wp-lot5041-mock",
     "wp-lot5043-mock",
     "wp-lot5052-mock",
@@ -34851,6 +34854,15 @@ target "mattermost-detect-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "maxaddons-wzone-xstore-xss-mock" {
+  name       = "maxaddons-wzone-xstore-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/maxaddons-wzone-xstore-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/maxaddons-wzone-xstore-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "maxsite-70554-mock" {
   name       = "maxsite-70554-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -57026,6 +57038,15 @@ target "vnc-server-detect-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "vod-infomaniak-mock" {
+  name       = "vod-infomaniak-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vod-infomaniak-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vod-infomaniak-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "vodafone-h500s-mock" {
   name       = "vodafone-h500s-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -65628,6 +65649,15 @@ target "wp-lot5031-xss-mock" {
   context    = "../docker/wp-lot5031-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-lot5031-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-lot5038-mock" {
+  name       = "wp-lot5038-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-lot5038-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-lot5038-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
