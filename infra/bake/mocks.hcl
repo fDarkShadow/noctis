@@ -175,6 +175,7 @@ group "default" {
     "alienvault-ossim-geoloc-mock",
     "alienvault-ossim-mock",
     "alienvault-ossim-tele-compress-mock",
+    "alist-mock",
     "allegro-rompager-6786-mock",
     "allegro-rompager-mock",
     "allocpsa-sessid-xss-mock",
@@ -961,6 +962,7 @@ group "default" {
     "consul-mock",
     "contact-form-entries-9843-mock",
     "contao-4335-mock",
+    "contao-cookiebar-mock",
     "contec-smart-home-mock",
     "contenido-9433-mock",
     "contentkeeper-mock",
@@ -1537,6 +1539,7 @@ group "default" {
     "elfinder-26960-mock",
     "elite-bulletin-board-mock",
     "elitecms-mock",
+    "ellevo-mock",
     "elog-mock",
     "elprolog-sensorview-xss-mock",
     "email-keep-badgearoo-mock",
@@ -4681,6 +4684,7 @@ group "default" {
     "safenet-sas-owa-mock",
     "safenet-sentinel-mock",
     "sage-dpw-mock",
+    "sage-frp-1000-mock",
     "sahana-accesscontroller-approot-lfi-mock",
     "sahana-mock",
     "sahana-stream-lfi-mock",
@@ -5150,6 +5154,7 @@ group "default" {
     "sugarcrm-mock",
     "suggestarr-113703-mock",
     "suitecrm-export-mock",
+    "sulu-mock",
     "sun-cobalt-adaptive-firewall-exposed-mock",
     "sun-directory-server-detect-mock",
     "sun-portal-4187-mock",
@@ -8664,6 +8669,15 @@ target "alienvault-ossim-tele-compress-mock" {
   context    = "../docker/alienvault-ossim-tele-compress-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/alienvault-ossim-tele-compress-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "alist-mock" {
+  name       = "alist-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/alist-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/alist-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -15701,6 +15715,15 @@ target "contao-4335-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "contao-cookiebar-mock" {
+  name       = "contao-cookiebar-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/contao-cookiebar-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/contao-cookiebar-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "contec-smart-home-mock" {
   name       = "contec-smart-home-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -20855,6 +20878,15 @@ target "elitecms-mock" {
   context    = "../docker/elitecms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/elitecms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ellevo-mock" {
+  name       = "ellevo-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ellevo-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ellevo-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -48970,6 +49002,15 @@ target "sage-dpw-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "sage-frp-1000-mock" {
+  name       = "sage-frp-1000-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sage-frp-1000-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sage-frp-1000-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "sahana-accesscontroller-approot-lfi-mock" {
   name       = "sahana-accesscontroller-approot-lfi-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -53155,6 +53196,15 @@ target "suitecrm-export-mock" {
   context    = "../docker/suitecrm-export-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/suitecrm-export-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sulu-mock" {
+  name       = "sulu-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sulu-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sulu-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
