@@ -3469,6 +3469,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## codethat-shoppingcart-mock
 - codethat-shoppingcart/codethat-shoppingcart-catalog-sqli-xss
 
+## codimd-mock
+- codimd/CVE-2024-38353
+
 ## codoforum-hybridauth-mock
 - codoforum/codoforum-hybridauth-install-xss
 
@@ -25051,6 +25054,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sim-upload-mock
 - sim/CVE-2025-7114
 
+## simatic-rf-snmp-mock
+- siemens-simatic/CVE-2024-37991
+
 ## simatic-scalance-http-detect-mock
 - siemens-scalance/simatic-scalance-http-detect
 
@@ -32269,6 +32275,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-post-grid-master/CVE-2024-34372
 - wordpress-robo-gallery/CVE-2024-34382
 - wordpress-wp-seopress/CVE-2024-34383
+
+## wp-lot5391-mock
+- wordpress-contact-form-cfdb7/CVE-2024-3870
+- wordpress-ipanorama-360/CVE-2024-38690
+- wordpress-theme-smartmag/CVE-2024-37930
 
 ## wp-lot557-2026-mock
 - lms/CVE-2026-129961
