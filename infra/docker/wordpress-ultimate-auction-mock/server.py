@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Ultimate WordPress Auction readme and admin-ajax behaviour, as observed on the real releases.
 
-UA_MODE: vuln (4.2.7) | old (4.2.5) | patched (4.2.8) | current (4.3.5) | other | catchall
+UA_MODE: vuln (4.2.7) | old (4.2.5) | patched (4.2.8) | current (4.3.5) | trunk (before 4.0.5) | other | catchall
 """
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -9,7 +9,7 @@ from urllib.parse import parse_qs
 from mocklib import serve
 
 MODE = os.environ.get("UA_MODE", "patched")
-VERSIONS = {"vuln": "4.2.7", "old": "4.2.5", "patched": "4.2.8", "current": "4.3.5", "other": "4.2.7", "catchall": "4.2.7"}
+VERSIONS = {"vuln": "4.2.7", "old": "4.2.5", "patched": "4.2.8", "current": "4.3.5", "other": "4.2.7", "catchall": "4.2.7", "trunk": "trunk"}
 
 
 class Handler(BaseHTTPRequestHandler):
