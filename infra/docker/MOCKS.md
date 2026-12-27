@@ -17132,6 +17132,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-otter-blocks/CVE-2024-1691
 - wordpress-s3player/CVE-2024-13865
 
+## lot5190-web-mock
+- afterlogic-webmail/CVE-2024-58411
+- bagisto/CVE-2024-58401
+- retool/CVE-2024-58394
+
 ## lot5194-mock
 - wordpress-accelerated-mobile-pages/CVE-2024-0587
 - wordpress-accelerated-mobile-pages/CVE-2024-11254
@@ -26346,8 +26351,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-arconix-shortcodes/CVE-2024-38769
 - wordpress-ce21-suite/CVE-2024-10294
 - wordpress-memberspace/CVE-2024-13727
+- wordpress-music-request-manager/CVE-2024-6019
 - wordpress-opal-membership/CVE-2024-7649
 - wordpress-order-delivery-date-wp-ecommerce/CVE-2024-0678
+- wordpress-payment-gateway-per-product/CVE-2024-55996
 - wordpress-product-delivery-date-for-woocommerce-lite/CVE-2024-9345
 - wordpress-pure-chat/CVE-2024-13736
 - wordpress-wise-forms/CVE-2024-13603
