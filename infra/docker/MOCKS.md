@@ -28240,6 +28240,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-js-impress/CVE-2024-51704
 - wordpress-wp-mmenu-lite/CVE-2024-51705
 
+## wordpress-cve-2024-revi-jtexpress-mock
+- wordpress-jt-express/CVE-2024-54305
+- wordpress-persian-woocommerce-sms/CVE-2024-54312
+- wordpress-revi-io/CVE-2024-54299
+- wordpress-simple-payment/CVE-2024-54303
+- wordpress-v-form/CVE-2024-54302
+
 ## wordpress-dash-mock
 - wordpress-dash/CVE-2025-31049
 
@@ -30609,15 +30616,20 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wpmobile-app/CVE-2024-35694
 
 ## wp-lot5074-mock
+- wordpress-adwork-media-ez-content-locker/CVE-2024-56025
 - wordpress-buooy-sticky-header/CVE-2024-51699
 - wordpress-content-syndication-toolkit-reader/CVE-2024-51696
 - wordpress-cryptocurrency-price-ticker/CVE-2024-43304
 - wordpress-doofinder/CVE-2024-51697
+- wordpress-easy-language-switcher/CVE-2024-56029
+- wordpress-leads-crm/CVE-2024-56027
+- wordpress-lemonade-sna-pinterest/CVE-2024-56028
 - wordpress-master-bar/CVE-2024-51698
 - wordpress-mybooktable/CVE-2024-43255
 - wordpress-naver-analytics/CVE-2024-51700
 - wordpress-newsletters-lite/CVE-2024-43279
 - wordpress-orbisius-child-theme-creator/CVE-2024-43276
+- wordpress-simple-proxy/CVE-2024-56026
 - wordpress-white-label-cms/CVE-2024-43303
 
 ## wp-lot5093-mock

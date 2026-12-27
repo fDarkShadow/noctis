@@ -1410,6 +1410,11 @@
   "chamilo/CVE-2022-27426.yaml": "0188df52fed2bd008c26d76b05282b58b99ce8d51635eba3271ae7214c6b3653",
   "chamilo/CVE-2022-42029.yaml": "7983b871a2145524f1496f43a9c7c6a03ce768ac7a646ccf1d4f8e5241526834",
   "wordpress-wp-poll/CVE-2024-7134.yaml": "21c9e811b95de80d9fec0698323e77527d2549f29c2ac249da1ac3e02e1315f3",
+  "wordpress-revi-io/CVE-2024-54299.yaml": "47405ff7832cd7fe15eb50e2d0c12ccfce2c30df556696cae269c677a504608e",
+  "wordpress-v-form/CVE-2024-54302.yaml": "a50e25a080377512e5e468082e435ce22645f005616862c90e9211d35d186e4f",
+  "wordpress-simple-payment/CVE-2024-54303.yaml": "af9c62fb31cb440b3ec8b69b84133bfaf721696c7197ace3075779a1b0121267",
+  "wordpress-jt-express/CVE-2024-54305.yaml": "503cf2b7173776d1d8fb2eaadaa88c8a1dedac39bb57222280733ef56ada9567",
+  "wordpress-persian-woocommerce-sms/CVE-2024-54312.yaml": "118ae81f64be775ef784992398f5cac2ce28e047b0aa8cecd7d6297e90bfa272",
   "wordpress-v-form/CVE-2024-6770.yaml": "bf2d7171afb104da7270ae36d4467f0df19a0b4d0f40852f9d7ea0d22ee06c78",
   "wordpress-the-events-calendar/CVE-2024-6931.yaml": "358f554ffa3d1f7617a98925e275ac885123e8623b83490c75ff8ca24f54080f",
   "wordpress-social-auto-poster/CVE-2024-6753.yaml": "1b1cb800ed2cfb450be8949dc3a4a833a78f4d677b196efe99dc263698df92a0",
@@ -17877,5 +17882,10 @@
   "wordpress-responsive-data-table/CVE-2024-51710.yaml": "5c16ff9fed9dabd807974e3f037a35567d704b4baf53514e791784cdef25e4be",
   "wordpress-teleadmin/CVE-2024-51709.yaml": "32142a3dddace06e81ff28e552e592668fc4b170a0b4e17c286e650fc9b2413b",
   "wordpress-uw-freelancer/CVE-2024-51706.yaml": "15f587521a0d04b5a7bfdd2a756838d86d6e12abcc5b82e47e3fe0ce7a42035b",
-  "wordpress-wp-visual-adverts/CVE-2024-51707.yaml": "9add85aa97d95568bd01bc371814251deba1bc2bd74b5274d0e6620d3329223d"
+  "wordpress-wp-visual-adverts/CVE-2024-51707.yaml": "9add85aa97d95568bd01bc371814251deba1bc2bd74b5274d0e6620d3329223d",
+  "wordpress-adwork-media-ez-content-locker/CVE-2024-56025.yaml": "05fe88dcced78ba714898a35b6aa35b4e583569b802f4464e04a1923253afe3b",
+  "wordpress-easy-language-switcher/CVE-2024-56029.yaml": "daaa6a7def754dd39897d1da63564c30e25628d746c03900a0838577f33a14e0",
+  "wordpress-leads-crm/CVE-2024-56027.yaml": "6d7f4a662de06ab192e31042c83956771bbe73f50a317aa2070095114f5dd475",
+  "wordpress-lemonade-sna-pinterest/CVE-2024-56028.yaml": "6f41a4fd69960ec9247fb94b6cbb20dfb4d3287ced0d96400d7a6b14b77b6b9c",
+  "wordpress-simple-proxy/CVE-2024-56026.yaml": "56c235ea2e90d17bbcc63253a6739b52dfa9197a5fa245160eeef5575faa221c"
 }
