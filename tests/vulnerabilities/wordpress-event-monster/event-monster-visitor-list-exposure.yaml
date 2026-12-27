@@ -1,5 +1,6 @@
 # Event Monster WordPress plugin: the visitor export is written to a fixed public file (CVE-2024-11396 <= 1.4.3, and
-# CVE-2024-5059, "sensitive data exposure", same plugin and same fixed release 1.4.4 whose changelog names the CSV file).
+# CVE-2024-5059, "sensitive data exposure": Patchstack gives <= 1.4.3, fixed in 1.4.4, whose changelog names the CSV file;
+# the CVE record says through 1.4.0).
 # Active proof: a Range request for the CSV header line only, plus a control name that must not return it. The rows
 # (names, e-mail addresses, phone numbers) are never put in a finding. The file exists once an administrator has exported
 # the list; otherwise the version of the readme is reported. Reproduced on WordPress 6.6 with 1.4.3.
@@ -66,7 +67,7 @@ steps:
     headers: {Range: "bytes=0-46"}
     tls_insecure: true
     timeout_secs: 15
-    condition: 'found != ""'
+    condition: 'found != "" && control.status == 0'
     store_as: control
 
   - id: verdict
@@ -137,7 +138,7 @@ steps:
       }
       let b = if type_of(page.body) == "string" { page.body } else { "" };
       let out = "";
-      if page.status == 200 && egrep("(?im)^\\W{0,6}===[ \t]*Event Monster[^=\r\n]*===", b) != "" {
+      if page.status == 200 && egrep("(?im)^\\W{0,6}===[ \t]*(Event Monster|Event Management Tickets Booking By Event Monster)[^=\r\n]*===", b) != "" {
         let m = eregmatch("(?mi)^\\s*Stable tag:\\s*([0-9]+(\\.[0-9]+)*)\\s*$", b);
         if type_of(m) == "array" && m.len() >= 2 {
           let v = vparse(m[1]);
