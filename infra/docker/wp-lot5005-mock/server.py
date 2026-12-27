@@ -3,7 +3,7 @@
 
 MOCK_PRODUCT: zynith | plum | emember | fsinquiry.
 MOCK_VARIANT: assets (no readme, version only on the front page), libs (front page lists only
-libraries and WordPress-versioned assets), noform (FS Product Inquiry page does not render its form),
+libraries and WordPress-versioned assets), noform (FS Product Inquiry page does not render its form), noajax (eMember action not answering),
 other (plugin absent), catchall (every request succeeds and echoes the request).
 """
 import json
@@ -66,7 +66,7 @@ class Handler(BaseHTTPRequestHandler):
                 return self._send(200, json.dumps({"pages": []}), "application/json")
             return self._send(400, '{"error":true,"message":"Invalid token"}', "application/json")
         if PRODUCT == "emember" and present and url.path == "/wp-admin/admin-ajax.php":
-            if query.get("action", [""])[0] == "check_name":
+            if query.get("action", [""])[0] == "check_name" and VARIANT != "noajax":
                 field = query.get("fieldId", [""])[0]
                 return self._send(200, '["%s",false,"Name not available"]' % (field if VULN else escape(field)))
             return self._send(400, "0")
@@ -81,9 +81,10 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         url = urlsplit(self.path)
         length = int(self.headers.get("Content-Length") or 0)
-        form = parse_qs(self.rfile.read(length).decode("latin-1"))
+        raw = self.rfile.read(length).decode("latin-1")
+        form = parse_qs(raw)
         if VARIANT == "catchall":
-            return self._send(200, unquote_plus(url.query))
+            return self._send(200, unquote_plus(url.query + " " + raw))
         plain = parse_qs(url.query).get("pagename", [""])[0] == "fspi-product-inquiry"
         page = url.path == "/fspi-product-inquiry/" or (url.path == "/" and plain)
         if PRODUCT == "fsinquiry" and VARIANT not in ("other", "noform") and page:
