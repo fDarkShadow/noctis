@@ -6755,6 +6755,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ftpxq-mock
 - ftpxq/CVE-2006-5569
 
+## fudforum-mock
+- fudforum/CVE-2024-30951
+
 ## fujifilm-printer-http-detect-mock
 - fujifilm-printer/fujifilm-printer-http-detect
 
@@ -7422,6 +7425,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## hadoop-yarn-mock
 - general/hadoop-yarn-exposed
+
+## hadsky-mock
+- hadsky/CVE-2024-30885
 
 ## ham3d-4302-mock
 - ham3d-shop-engine/CVE-2014-4302
@@ -23322,6 +23328,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## radmin-detect-mock
 - radmin/radmin-detect
 
+## rageframe-mock
+- rageframe/CVE-2024-30879
+
 ## ragflow-mock
 - ragflow/CVE-2025-69286
 
@@ -27273,6 +27282,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - vvveb/CVE-2026-41930
 
 ## vvvebjs-mock
+- vvvebjs/CVE-2024-29271
 - vvvebjs/CVE-2024-29272
 
 ## vwebserver-mock
