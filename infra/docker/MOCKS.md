@@ -25443,6 +25443,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - tooljet/CVE-2026-151642
 - tooljet/CVE-2026-151643
 
+## toolkit-payplus-ideapush-woffice-xss-mock
+- wordpress-ideapush/CVE-2024-37461
+- wordpress-payplus-payment-gateway/CVE-2024-37459
+- wordpress-uncanny-toolkit-pro/CVE-2024-37436
+- wordpress-woffice-core/CVE-2024-37471
+- wordpress-woffice-theme/CVE-2024-37472
+
 ## topic-calendar-0872-mock
 - phpbb-topic-calendar/CVE-2005-0872
 
