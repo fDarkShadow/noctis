@@ -1073,11 +1073,19 @@
   "CVE-2011-0986": {"primary":[],"secondary":[]},
   "CVE-2011-0987": {"primary":[],"secondary":[]},
   "CVE-2024-0852": {"primary":[],"secondary":[8.8]},
+<<<<<<< Updated upstream
   "CVE-2024-27193": {"primary":[6.1],"secondary":[7.1]},
   "CVE-2024-27196": {"primary":[6.1],"secondary":[7.1]},
   "CVE-2024-27952": {"primary":[6.1],"secondary":[7.1]},
   "CVE-2024-27958": {"primary":[6.1],"secondary":[7.1]},
   "CVE-2024-27959": {"primary":[6.1],"secondary":[7.1]},
+=======
+  "CVE-2024-29907": {"primary":[],"secondary":[7.1]},
+  "CVE-2024-29915": {"primary":[6.1],"secondary":[7.1]},
+  "CVE-2024-29918": {"primary":[5.4],"secondary":[7.1]},
+  "CVE-2024-29919": {"primary":[],"secondary":[7.1]},
+  "CVE-2024-29923": {"primary":[6.1],"secondary":[7.1]},
+>>>>>>> Stashed changes
   "CVE-2024-7301": {"primary":[],"secondary":[7.2]},
   "CVE-2024-7485": {"primary":[],"secondary":[7.2]},
   "CVE-2024-7617": {"primary":[],"secondary":[7.2]},
