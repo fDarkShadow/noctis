@@ -2,7 +2,8 @@
 """LifterLMS mock (CVE-2025-52717): plugin readme, student dashboard registration form, voucher lookup.
 
 LIFTERLMS_MODE: vuln (8.0.6, voucher code injectable), patched (8.0.7), closed (8.0.6, registration closed),
-catchall (fixed version whose form reply carries both voucher messages), other (not this product).
+catchall (fixed version whose form reply carries both voucher messages), other (not this product),
+oldtitle (5.5.0 readme under the former "LMS by LifterLMS" title, no registration form).
 """
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -40,6 +41,9 @@ class Handler(BaseHTTPRequestHandler):
         url = urlsplit(self.path)
         if MODE == "other":
             self._send(404, "Not found", "text/plain")
+        elif MODE == "oldtitle" and url.path == "/wp-content/plugins/lifterlms/readme.txt":
+            self._send(200, "=== LMS by LifterLMS - Online Course, Membership & Learning Management System Plugin for WordPress ===\n"
+                       "Stable tag: 5.5.0\n\n== Changelog ==\n\n= v5.5.0 - 2021-09-29 =\n", "text/plain")
         elif url.path == "/wp-content/plugins/lifterlms/readme.txt":
             # the real 8.0.6 and 8.0.7 packages announce the previous release as their stable tag
             stable = "8.0.5" if VERSION == "8.0.6" else "8.0.6"
