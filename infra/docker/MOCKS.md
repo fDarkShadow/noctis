@@ -9259,6 +9259,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-hot-coffee-theme/CVE-2025-69108
 - wordpress-icdsoft-reseller-store/CVE-2024-54320
 - wordpress-if-so/CVE-2024-34820
+- wordpress-image-source-control/CVE-2024-13515
 - wordpress-images-optimizer/CVE-2025-25163
 - wordpress-immotoolbox-connect/CVE-2024-54335
 - wordpress-in5-embed/CVE-2025-47642
@@ -9277,6 +9278,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-kleo-theme/CVE-2024-56209
 - wordpress-kognetiks-chatbot/CVE-2024-10684
 - wordpress-kossy-theme/CVE-2025-52807
+- wordpress-kubio/CVE-2024-13516
 - wordpress-kundgenerator/CVE-2024-54319
 - wordpress-laboom-theme/CVE-2025-31632
 - wordpress-leaky-paywall/CVE-2024-33594
@@ -9437,6 +9439,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-storekeeper/CVE-2025-47687
 - wordpress-story-chief/CVE-2025-7441
 - wordpress-strategery-migrations/CVE-2024-35745
+- wordpress-stray-quotes/CVE-2024-13570
 - wordpress-super-backup/CVE-2024-56067
 - wordpress-super-backup/CVE-2024-56069
 - wordpress-super-backup/CVE-2024-9290
@@ -9559,6 +9562,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-yahman-add-ons/CVE-2026-75799
 - wordpress-yith-request-a-quote/CVE-2026-84238
 - wordpress-yith-woocommerce-subscription/CVE-2026-132205
+- wordpress-zarinpal-paid-downloads/CVE-2024-13543
 - wordpress-zita/CVE-2024-54369
 - wp-extended/CVE-2024-37259
 - wp-extended/CVE-2024-47386
@@ -13136,6 +13140,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-mdtf/CVE-2026-54845
 - wordpress-media-from-ftp/CVE-2018-5310
 - wordpress-medicenter-theme/CVE-2025-54014
+- wordpress-memberpress/CVE-2024-1412
 - wordpress-memberpress/CVE-2024-43956
 - wordpress-membership-by-supsystic/CVE-2020-37244
 - wordpress-membership-for-woocommerce/CVE-2025-67909
@@ -19998,6 +20003,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - nagios-xi/nagios-xi-nagiosim-service-sqli
 
 ## nagios-xi-version-mock
+- nagios-xi/CVE-2024-13993
 - nagios-xi/CVE-2024-13994
 - nagios-xi/CVE-2024-54961
 
@@ -29172,6 +29178,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-library-management-system/CVE-2025-12707
 - wordpress-library-management-system/CVE-2026-12582
 
+## wordpress-listivo-theme-xss-mock
+- wordpress-listivo-theme/CVE-2024-13867
+
 ## wordpress-local-sync-mock
 - wordpress-wp-duplicate/CVE-2026-123751
 - wordpress-wp-duplicate/CVE-2026-14491
@@ -29832,6 +29841,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-sagepay-4549-mock
 - wordpress/CVE-2014-4549
 
+## wordpress-seo-tools-xss-mock
+- wordpress-seo-automatic-seo-tools/CVE-2024-13853
+
 ## wordpress-serped-net-mock
 - wordpress-serped-net/CVE-2025-28998
 
@@ -30164,6 +30176,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-ultimate-auction-pro-mock
 - wordpress-ultimate-auction-pro/CVE-2025-4204
+
+## wordpress-url-shortener-xss-mock
+- wordpress-easy-broken-link-checker/CVE-2024-13868
 
 ## wordpress-urna-cozystay-patiotime-photography-docket-mock
 - wordpress-cozystay-theme/CVE-2025-67988
