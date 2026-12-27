@@ -19133,5 +19133,10 @@
   "wordpress-wp-booking-calendar/CVE-2024-8274.yaml": "598b69f06a7b3eff2b292a312e3cf1b50df4c77154cd1e1bafb9d6e5f2717ef7",
   "wordpress-pixel-cat/CVE-2024-8544.yaml": "11f3d96ed91cfcb00335965625898ca1ce422f72199c61488b0f6aa952fa9f1d",
   "wordpress-simple-calendar/CVE-2024-8549.yaml": "b31d249b01e2ece4809f12b16bc32b98b09e5d6f70b0cd9a454d55c9f96176c9",
-  "wordpress-amcharts-charts-and-maps/CVE-2024-8622.yaml": "1551331a73368cf17de1c0456b84ad92fb0162abd9896c5a993d528104f0cfe9"
+  "wordpress-amcharts-charts-and-maps/CVE-2024-8622.yaml": "1551331a73368cf17de1c0456b84ad92fb0162abd9896c5a993d528104f0cfe9",
+  "wordpress-elementskit-lite/CVE-2024-37255.yaml": "1e65ea1c971fa053ed47ed929443e4c37d6453ba785715df1339c54e63b5f0ae",
+  "wordpress-elementskit-lite/CVE-2024-6455.yaml": "c63820ef727ea711ae889f11158160190a50a5fe2206dfc8820048195a62db47",
+  "wordpress-masterstudy-elementor-widgets/CVE-2024-37269.yaml": "ebf434e377a55ccd1f4b145c386ada462cda0d34885e0962078fe76ce1da8116",
+  "wordpress-metform/CVE-2024-4266.yaml": "f775bbdcb312c8c95618fd76693e8a98d32957e323503fabfa00cedbc81420dc",
+  "wordpress-trustedlogin-vendor/CVE-2024-37270.yaml": "f26f917dda10db7e235ae0a290796faa579498017d36957f076d9fd7a776a1d1"
 }
