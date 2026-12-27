@@ -5614,6 +5614,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## etcd-mock
 - general/etcd-unauth
 
+## etemplates-lot4161-sqli-mock
+- wordpress-code-generator-pro/CVE-2024-55978
+- wordpress-critical-site-intel/CVE-2024-55976
+- wordpress-etemplates/CVE-2024-55972
+- wordpress-launchpage-app-importer/CVE-2024-55977
+- wordpress-wr-age-verification/CVE-2024-55980
+
 ## ethpress-19125-mock
 - ethpress/CVE-2026-19125
 
@@ -12169,6 +12176,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-complianz-gdpr/CVE-2023-33333
 - wordpress-complianz-gdpr/CVE-2026-121654
 - wordpress-constant-contact-api/CVE-2025-48101
+- wordpress-consulting-elementor-widgets/CVE-2024-37089
 - wordpress-contact-form-7-simple-recaptcha/CVE-2022-2187
 - wordpress-contact-form-7/CVE-2020-35489
 - wordpress-contact-form-7/CVE-2026-114432
@@ -12306,6 +12314,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-facebook-for-woocommerce/CVE-2019-15841
 - wordpress-falang/CVE-2025-58619
 - wordpress-favicon-by-realfavicongenerator/CVE-2022-0471
+- wordpress-fediverse-embeds/CVE-2024-52476
 - wordpress-file-upload/CVE-2026-17044
 - wordpress-file-uploader-for-woocommerce/CVE-2025-13329
 - wordpress-fileorganizer/CVE-2023-3664
@@ -12714,6 +12723,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-photo-gallery/CVE-2023-1427
 - wordpress-picu/CVE-2026-104406
 - wordpress-pie-forms/CVE-2025-12528
+- wordpress-pie-register-premium/CVE-2024-53822
 - wordpress-pie-register-premium/CVE-2026-84999
 - wordpress-pie-register-social-site/CVE-2024-11293
 - wordpress-piotnet-addons-for-elementor-pro/CVE-2026-28192
@@ -12919,6 +12929,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-spike-theme/CVE-2025-69168
 - wordpress-sprout-invoices/CVE-2025-64227
 - wordpress-staff-training/CVE-2026-65541
+- wordpress-stm-megamenu/CVE-2024-35677
 - wordpress-stops-core-theme-and-plugin-updates/CVE-2019-15650
 - wordpress-string-locator/CVE-2022-0493
 - wordpress-string-locator/CVE-2022-2434
@@ -12964,6 +12975,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-thegov-core/CVE-2026-34893
 - wordpress-throws-spam-away/CVE-2026-81763
 - wordpress-ti-woocommerce-wishlist/CVE-2022-0412
+- wordpress-ti-woocommerce-wishlist/CVE-2024-43917
 - wordpress-ti-woocommerce-wishlist/CVE-2026-124647
 - wordpress-tinysalt-theme/CVE-2025-49454
 - wordpress-tipsy-theme/CVE-2025-69173
@@ -27472,6 +27484,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-firebase-otp-authentication/CVE-2024-54294
 - wordpress-mail-picker/CVE-2024-54273
 
+## wordpress-cve-2024-lot4167-mock
+- wordpress-echo-knowledge-base/CVE-2024-24842
+- wordpress-product-designer/CVE-2024-31277
+- wordpress-propertyhive/CVE-2024-23513
+- wordpress-wpbot/CVE-2024-22309
+- wowstore/CVE-2024-23512
+
 ## wordpress-dash-mock
 - wordpress-dash/CVE-2025-31049
 
@@ -27967,6 +27986,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-rsvpmaker-toastmasters/CVE-2024-50531
 - wordpress-rsvpmaker-toastmasters/CVE-2024-50531-upload
 
+## wordpress-lot4156-mock
+- wordpress-cost-calculator-builder/CVE-2024-43144
+- wordpress-masterstudy-lms/CVE-2024-37094
+- wordpress-ti-woocommerce-wishlist/CVE-2024-43917-active
+
 ## wordpress-lot419-mock
 - wordpress-cartify-theme/CVE-2026-66465
 - wordpress-icarry/CVE-2026-66463
@@ -28114,6 +28138,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-orderconvo-mock
 - wordpress-orderconvo/CVE-2025-10162
 
+## wordpress-pathomation-mock
+- wordpress-pathomation/CVE-2024-52490
+
 ## wordpress-paymob-sqli-mock
 - wordpress-paymob-for-woocommerce/CVE-2026-15205
 
@@ -28148,6 +28175,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-php-speedy-title-xss-mock
 - wordpress/wordpress-php-speedy-title-xss
+
+## wordpress-picsmize-mock
+- wordpress-picsmize/CVE-2024-52380
 
 ## wordpress-pix-mock
 - wordpress-payment-gateway-pix-for-woocommerce/CVE-2026-3891
