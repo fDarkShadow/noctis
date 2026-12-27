@@ -15484,6 +15484,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## kivicare-mock
 - kivicare/CVE-2026-2991
 
+## kivo-rehub-lot4164-mock
+- armember/CVE-2024-30223
+- wordpress-arforms-form-builder/CVE-2024-31270
+- wordpress-betterdocs/CVE-2024-30226
+- wordpress-cf-geoplugin/CVE-2024-30227
+- wordpress-rehub/CVE-2024-31231
+
 ## kiwi-syslog-mock
 - kiwi-syslog/kiwi-syslog-login-user-enumeration
 
@@ -29614,13 +29621,6 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-instant-appointment/CVE-2024-54361
 - wordpress-wp-limit-failed-login-attempts/CVE-2024-54234
 - wordpress-wpbookit/CVE-2024-54280
-
-## wp-lot4164-mock
-- armember/CVE-2024-30223
-- wordpress-arforms-form-builder/CVE-2024-31270
-- wordpress-betterdocs/CVE-2024-30226
-- wordpress-cf-geoplugin/CVE-2024-30227
-- wordpress-rehub/CVE-2024-31231
 
 ## wp-lot464-mock
 - eduadmin-booking/CVE-2026-62101

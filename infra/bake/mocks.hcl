@@ -2696,6 +2696,7 @@ group "default" {
     "king-addons-mock",
     "kirki-mock",
     "kivicare-mock",
+    "kivo-rehub-lot4164-mock",
     "kiwi-syslog-mock",
     "kiwifs-mock",
     "kiwix-1032-mock",
@@ -6471,7 +6472,6 @@ group "default" {
     "wp-lot4158-mock",
     "wp-lot416-mock",
     "wp-lot4160-mock",
-    "wp-lot4164-mock",
     "wp-lot464-mock",
     "wp-lot499-mock",
     "wp-lot502-mock",
@@ -30969,6 +30969,15 @@ target "kivicare-mock" {
   context    = "../docker/kivicare-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/kivicare-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "kivo-rehub-lot4164-mock" {
+  name       = "kivo-rehub-lot4164-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/kivo-rehub-lot4164-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/kivo-rehub-lot4164-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -64763,15 +64772,6 @@ target "wp-lot4160-mock" {
   context    = "../docker/wp-lot4160-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-lot4160-mock:${variant}"]
-  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
-}
-
-target "wp-lot4164-mock" {
-  name       = "wp-lot4164-mock-${variant}"
-  matrix     = { variant = ["vuln", "patched"] }
-  context    = "../docker/wp-lot4164-mock"
-  dockerfile = "Dockerfile.${variant}"
-  tags       = ["noctis/wp-lot4164-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
