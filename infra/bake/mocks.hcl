@@ -482,6 +482,7 @@ group "default" {
     "bazarr-swagger-mock",
     "bblog-mock",
     "bbpnotify-counterpoint-mock",
+    "bbpress-ebook-404solution-mock",
     "bc-security-empire-mock",
     "beanshell-http-mock",
     "beanshell-server-mock",
@@ -11369,6 +11370,15 @@ target "bbpnotify-counterpoint-mock" {
   context    = "../docker/bbpnotify-counterpoint-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/bbpnotify-counterpoint-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "bbpress-ebook-404solution-mock" {
+  name       = "bbpress-ebook-404solution-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/bbpress-ebook-404solution-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/bbpress-ebook-404solution-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

@@ -1982,6 +1982,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-makecommerce/CVE-2024-37509
 - wordpress-wp-directory-kit/CVE-2024-37487
 
+## bbpress-ebook-404solution-mock
+- wordpress-404-solution/CVE-2024-11277
+- wordpress-accounting-for-woocommerce/CVE-2024-11324
+- wordpress-ebook-store/CVE-2024-11287
+- wordpress-gd-bbpress-attachments/CVE-2024-11278
+- wordpress-schema-app-structured-data/CVE-2024-11279
+
 ## bc-security-empire-mock
 - bc-security-empire/CVE-2024-6127
 
