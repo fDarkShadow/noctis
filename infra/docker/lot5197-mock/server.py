@@ -15,7 +15,7 @@ PREFIX = os.environ.get("MOCK_PREFIX", "")
 PLUGINS = {
     "aios": ("all-in-one-wp-security-and-firewall", "All-In-One Security (AIOS) \u2013 Security and Firewall", "5.2.5", "5.2.6"),
     "cm": ("co-marquage-service-public", "Co-marquage service-public.fr", "0.5.76", "0.5.77"),
-    "frc": ("fat-rat-collect", "\u80d6\u9f20\u91c7\u96c6(Fat Rat Collect)", "2.7.2", "2.7.5"),
+    "frc": ("fat-rat-collect", "\u80d6\u9f20\u91c7\u96c6(Fat Rat Collect)", "2.7.3", "2.7.5"),
     "wl": ("wish-list-for-woocommerce-pro", "Wishlist for WooCommerce: Multi Wishlists Per Customer ", "3.1.2", "3.1.3"),
 }
 
@@ -43,6 +43,8 @@ class Handler(BaseHTTPRequestHandler):
             return self.nioland(path, query, fixed)
         slug, title, old, new = PLUGINS[PRODUCT]
         version = new if fixed else old
+        if MODE == "older":
+            version = "3.0.7"
         readme = f"/wp-content/plugins/{slug}/readme.txt"
         if MODE == "free":
             readme = readme.replace("-pro/", "/")
@@ -56,9 +58,9 @@ class Handler(BaseHTTPRequestHandler):
 
     def wishlist(self, path, query, fixed):
         if query.get("rest_route") == ["/wp/v2/pages"]:
-            link = f"http://shop.example{PREFIX}/wish-list/".replace("/", "\\/")
+            link = f"http://shop.example{PREFIX}/ma-liste/".replace("/", "\\/")
             return self._send(200, f'[{{"link":"{link}"}}]', "application/json")
-        if path != "/wish-list/":
+        if path != "/ma-liste/":
             return self._send(404, "Not found")
         tab = query.get("wtab", [""])[0]
         shown = tab.replace('"', '\\"')
