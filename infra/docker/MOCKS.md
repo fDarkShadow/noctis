@@ -8160,6 +8160,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## hserver-mock
 - hserver/CVE-2012-5100
 
+## hss-swift-footer-mock
+- wordpress-hss-embed-streaming-video/CVE-2025-23523
+- wordpress-swift-calendar/CVE-2025-23526
+
 ## hsts-detect-mock
 - general/hsts-detect
 
@@ -13652,6 +13656,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-ksher-payment/CVE-2024-56001
 - wordpress-kute-boutique-theme/CVE-2026-62099
 - wordpress-kuteshop-theme/CVE-2026-62115
+- wordpress-kv-send-email-from-admin/CVE-2025-23525
 - wordpress-landing-page-builder/CVE-2024-34752
 - wordpress-latepoint/CVE-2024-8911
 - wordpress-latepoint/CVE-2024-8943
@@ -13811,6 +13816,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-mw-wp-form/CVE-2026-5436
 - wordpress-mxchat/CVE-2026-110662
 - wordpress-my-calendar/CVE-2019-15713
+- wordpress-mycbgenie-clickbank-storefront/CVE-2025-23524
 - wordpress-mycred/CVE-2024-8658
 - wordpress-name-directory/CVE-2025-15283
 - wordpress-narnoo-commerce-manager/CVE-2024-51708
@@ -14109,6 +14115,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-royal-elementor-addons/CVE-2024-32786
 - wordpress-royal-elementor-addons/CVE-2024-56226
 - wordpress-rs-survey/CVE-2025-23485
+- wordpress-rsvpmaker-volunteer-roles/CVE-2025-23531
 - wordpress-rt18-extensions/CVE-2025-32288
 - wordpress-s2member/CVE-2024-0899
 - wordpress-s2member/CVE-2024-11376
