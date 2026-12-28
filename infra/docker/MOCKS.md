@@ -121,6 +121,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## acf-export-include-mock
 - wordpress-advanced-custom-fields/CVE-2012-10025
 
+## acg-utm-lot6126-mock
+- wordpress-altcoin-payment-gateway/CVE-2025-26541
+- wordpress-cf7-utm-tracking/CVE-2025-26544
+- wordpress-cookies-pro/CVE-2025-26546
+- wordpress-random-image-selector/CVE-2025-26548
+- wordpress-zalo-live-chat/CVE-2025-26542
+
 ## achecker-34523-mock
 - achecker/CVE-2024-34523
 
@@ -18556,6 +18563,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-nofollow-free/CVE-2025-23853
 - wordpress-spiderdisplay/CVE-2025-23855
 
+## lot6104-2025-mock
+- wordpress-a-gateway-for-pasargad-bank-on-woocommerce/CVE-2025-23966
+- wordpress-flashy-theme/CVE-2025-23979
+- wordpress-google-plus-google/CVE-2025-23964
+- wordpress-save-import-image-from-url/CVE-2025-23960
+- wordpress-try-on-for-woocommerce/CVE-2025-23973
+
 ## lot624-2026-mock
 - branda/CVE-2025-14998
 - fts-monitoring/CVE-2025-71458
@@ -33532,6 +33546,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-infunding/CVE-2025-23768
 - wordpress-pootle-button/CVE-2025-23758
 
+## wp-lot6097-mock
+- wordpress-bauernregeln/CVE-2025-23838
+- wordpress-custom-coming-soon/CVE-2025-23836
+- wordpress-legal-plus/CVE-2025-23835
+- wordpress-one-backend-language/CVE-2025-23837
+- wordpress-sticky-chat-button/CVE-2025-23839
+
 ## wp-lot61-mock
 - wordpress-ecommerce-product-catalog/CVE-2026-52693
 - wordpress-fastdup/CVE-2026-52703
@@ -33541,6 +33562,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-lot6116-mock
 - wordpress-custom-store-locator/CVE-2025-24676
+
+## wp-lot6131-mock
+- wordpress-advance-wp-query-search-filter/CVE-2025-26743
+- wordpress-events-planner/CVE-2025-26586
+- wordpress-ie-css3-support/CVE-2025-26589
+- wordpress-sidebartabs/CVE-2025-26587
+- wordpress-ttt-crop/CVE-2025-26588
 
 ## wp-lot628-mock
 - wordpress-academy/CVE-2025-15521

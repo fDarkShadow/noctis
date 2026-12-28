@@ -8480,6 +8480,11 @@
   "CVE-2025-2558": {"primary":[],"secondary":[8.6]},
   "CVE-2025-2563": {"primary":[],"secondary":[8.1]},
   "CVE-2025-2566": {"primary":[],"secondary":[]},
+  "CVE-2025-26586": {"primary":[],"secondary":[7.1]},
+  "CVE-2025-26587": {"primary":[],"secondary":[7.1]},
+  "CVE-2025-26588": {"primary":[],"secondary":[7.1]},
+  "CVE-2025-26589": {"primary":[],"secondary":[7.1]},
+  "CVE-2025-26743": {"primary":[],"secondary":[7.1]},
   "CVE-2025-2611": {"primary":[],"secondary":[]},
   "CVE-2025-26137": {"primary":[],"secondary":[7.5]},
   "CVE-2025-26167": {"primary":[],"secondary":[7.5]},
@@ -8491,6 +8496,11 @@
   "CVE-2025-26466": {"primary":[5.9],"secondary":[5.9]},
   "CVE-2025-26530": {"primary":[6.1],"secondary":[8.3]},
   "CVE-2025-26534": {"primary":[],"secondary":[8.6]},
+  "CVE-2025-26541": {"primary":[],"secondary":[7.1]},
+  "CVE-2025-26542": {"primary":[],"secondary":[7.1]},
+  "CVE-2025-26544": {"primary":[],"secondary":[7.1]},
+  "CVE-2025-26546": {"primary":[],"secondary":[7.1]},
+  "CVE-2025-26548": {"primary":[],"secondary":[7.1]},
   "CVE-2025-26535": {"primary":[],"secondary":[9.3]},
   "CVE-2025-26551": {"primary":[],"secondary":[7.1]},
   "CVE-2025-26552": {"primary":[],"secondary":[7.1]},
@@ -10924,10 +10934,19 @@
   "CVE-2026-160558": {"primary":[7.5],"secondary":[]},
   "CVE-2026-160657": {"primary":[9.8],"secondary":[]},
   "CVE-2025-24017": {"primary":[6.1],"secondary":[7.6]},
+<<<<<<< HEAD
   "CVE-2025-26556": {"primary":[],"secondary":[7.1]},
   "CVE-2025-26557": {"primary":[],"secondary":[7.1]},
   "CVE-2025-26560": {"primary":[],"secondary":[7.1]},
   "CVE-2025-26563": {"primary":[],"secondary":[7.1]},
   "CVE-2025-26564": {"primary":[],"secondary":[7.1]},
   "CVE-2025-53528": {"primary":[],"secondary":[7.6]}
+=======
+  "CVE-2025-53528": {"primary":[],"secondary":[7.6]},
+  "CVE-2025-23835": {"primary":[],"secondary":[7.1]},
+  "CVE-2025-23836": {"primary":[],"secondary":[7.1]},
+  "CVE-2025-23837": {"primary":[],"secondary":[7.1]},
+  "CVE-2025-23838": {"primary":[],"secondary":[7.1]},
+  "CVE-2025-23839": {"primary":[],"secondary":[7.1]}
+>>>>>>> origin/main
 }
