@@ -3989,6 +3989,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - crmeb/CVE-2026-146602
 - crmeb/CVE-2026-146604
 
+## crmperks-mailster-cleanup-mock
+- wordpress-awesome-event-booking/CVE-2025-24560
+- wordpress-cleanup-light/CVE-2025-24563
+- wordpress-contact-form-with-shortcode/CVE-2025-24564
+- wordpress-crm-perks-helpdesk/CVE-2025-24558
+- wordpress-wp-mailster/CVE-2025-24559
+
 ## crontab-ui-mock
 - crontab-ui/CVE-2026-72589
 - crontab-ui/CVE-2026-72590
