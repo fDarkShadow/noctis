@@ -6190,7 +6190,7 @@
   "jielink/CVE-2023-54424.yaml": "a96d8c3c1a13bde8ca6995221a14153310c6d3f7bb5abcc677951651b44e9c41",
   "jimureport/CVE-2026-58375.yaml": "bf55bdd4aab15847caad2b64eda799e8880e21b8781e19e17bfee504e89fe9e2",
   "jimureport/CVE-2026-75479.yaml": "bb864e529ccf316c2f835a035fd7fd9e6b43b0fc89aab7b8539c509113627d3d",
-  "wordpress-feedify/CVE-2024-13874.yaml": "7b27d516c50ef1f6019b361418f9536a129e640ee7d7fcc19adacd4fb3fe8e24",
+  "wordpress-feedify/CVE-2024-13874.yaml": "23d8b17f189e8d3e4a725e9a9d76c9f088e1d8c28e0e532e89d6a7e5fe92c51e",
   "wordpress-s3bubble-media-streaming/CVE-2024-13862.yaml": "c279ffe626f6d952735c13fce797600e21841c597aa218b185aae7cf698fb683",
   "wordpress-stylish-google-sheet-reader/CVE-2024-13863.yaml": "fd1e2bd57d005089ce73999ae6b37d068275a4491f6f9a3d62074d0b36a89c63",
   "wordpress-timer-countdown/CVE-2024-13864.yaml": "32d68cb3323b0941c5592f60491289793834541cafe2ad5dc0a376ed9ddf02cb",
