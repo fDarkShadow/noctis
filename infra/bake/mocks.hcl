@@ -747,6 +747,7 @@ group "default" {
     "cgimail-mock",
     "cgit-2117-mock",
     "cgiwebupdate-mock",
+    "cgm-event-calendar-nanosupport-mock",
     "chama-mock",
     "chamilo-28430-mock",
     "chamilo-45144-mock",
@@ -14187,6 +14188,15 @@ target "cgiwebupdate-mock" {
   context    = "../docker/cgiwebupdate-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cgiwebupdate-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cgm-event-calendar-nanosupport-mock" {
+  name       = "cgm-event-calendar-nanosupport-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cgm-event-calendar-nanosupport-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cgm-event-calendar-nanosupport-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
