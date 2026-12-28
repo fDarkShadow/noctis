@@ -1,5 +1,10 @@
 {
   "wordpress-advanced-angular-contact-form/CVE-2025-23658.yaml": "c121e5b1334324083d6f14df982e9994c96862997c0dc88db9e6e2e8693d28f5",
+  "wordpress-captchelfie/CVE-2025-23620.yaml": "6a4b6533ae0f5e5c5429c9b95e78069fcfc2df1625d07154b7dd1cc9c2ef1fc1",
+  "wordpress-catch-duplicate-switcher/CVE-2025-23619.yaml": "b2508a5d84fd391b3da6215543b73470389377b07d7d5791c9271fbdd2a0624f",
+  "wordpress-causes/CVE-2025-23621.yaml": "6538864de75bc8a6119b8ccdf5b32f543418e59948831f7a389a42ae4d68af17",
+  "wordpress-cbx-accounting/CVE-2025-23622.yaml": "b30425b5a5e12b09a70db6fac820ea12ea0ff45ddc6b8171e405f05723245332",
+  "wordpress-cf7-ccavenue/CVE-2025-23623.yaml": "12ff3388626c5faa1b094fe4d04ae1bddbd3096b7e314c8d6d4d5cdde1c52f35",
   "wordpress-contexto/CVE-2025-23663.yaml": "eda078248c9853fc67513b9e2914f158f98b91a5de863e122d3bf058309933df",
   "wordpress-custom-post-edit/CVE-2025-23667.yaml": "73c7c50aa5f0b6c4e481565c22641dc169906791c0aaaaf7a14f26d6e64af332",
   "wordpress-featured-page-widget/CVE-2025-22569.yaml": "89c9d09e7066a7ffeb4169e4945893d9e3e73fe85812edefc4d510209ead60e4",
