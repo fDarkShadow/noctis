@@ -1839,6 +1839,7 @@ group "default" {
     "flex-qr-update-mock",
     "flexnet-lmadmin-mock",
     "flexwatch-mock",
+    "flipbox-multimailer-mock",
     "flir-brickstream-mock",
     "flir-camera-mock",
     "flir-stream-mock",
@@ -3822,6 +3823,7 @@ group "default" {
     "nodesforum-mock",
     "noindex-mc4wp-wp-2024-mock",
     "nominas-mock",
+    "nomupay-revamp-mock",
     "noptin-newspack-mock",
     "nordex-nc2-5408-mock",
     "norman-security-suite-detect-mock",
@@ -5278,6 +5280,7 @@ group "default" {
     "sp-client-document-manager-mock",
     "sp-property-avideo-2026-mock",
     "spamass-milter-mock",
+    "spamblocker-abapayway-mock",
     "spark-mock",
     "sparkleblog-mock",
     "sparkview-mock",
@@ -6576,6 +6579,7 @@ group "default" {
     "wordpress-lot6129-mock",
     "wordpress-lot6142-mock",
     "wordpress-lot6158-mock",
+    "wordpress-lot6182-mock",
     "wordpress-lot6186-mock",
     "wordpress-lot634-mock",
     "wordpress-lot638-mock",
@@ -6873,6 +6877,7 @@ group "default" {
     "wp-count-per-day-notes-mock",
     "wp-cp-multiview-calendar-mock",
     "wp-crmperks-2026-mock",
+    "wp-crowdfunding-xss-mock",
     "wp-css-compress-lfi-mock",
     "wp-cta-4661-mock",
     "wp-custom-field-list-widget-lfi-mock",
@@ -23964,6 +23969,15 @@ target "flexwatch-mock" {
   context    = "../docker/flexwatch-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/flexwatch-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "flipbox-multimailer-mock" {
+  name       = "flipbox-multimailer-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/flipbox-multimailer-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/flipbox-multimailer-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -41707,6 +41721,15 @@ target "nominas-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "nomupay-revamp-mock" {
+  name       = "nomupay-revamp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/nomupay-revamp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/nomupay-revamp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "noptin-newspack-mock" {
   name       = "noptin-newspack-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -54719,6 +54742,15 @@ target "spamass-milter-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "spamblocker-abapayway-mock" {
+  name       = "spamblocker-abapayway-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/spamblocker-abapayway-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/spamblocker-abapayway-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "spark-mock" {
   name       = "spark-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -66364,6 +66396,15 @@ target "wordpress-lot6158-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-lot6182-mock" {
+  name       = "wordpress-lot6182-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-lot6182-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-lot6182-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-lot6186-mock" {
   name       = "wordpress-lot6186-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -69034,6 +69075,15 @@ target "wp-crmperks-2026-mock" {
   context    = "../docker/wp-crmperks-2026-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-crmperks-2026-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-crowdfunding-xss-mock" {
+  name       = "wp-crowdfunding-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-crowdfunding-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-crowdfunding-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

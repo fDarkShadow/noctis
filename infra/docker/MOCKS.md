@@ -6809,6 +6809,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## flexwatch-mock
 - flexwatch/CVE-2003-1160
 
+## flipbox-multimailer-mock
+- wordpress-cool-flipbox/CVE-2025-32521
+- wordpress-health-server-condition/CVE-2025-32520
+- wordpress-related-videos-jw-player/CVE-2025-32516
+- wordpress-scand-multi-mailer/CVE-2025-32517
+- wordpress-terminal-africa/CVE-2025-32515
+
 ## flir-brickstream-mock
 - flir-brickstream/CVE-2018-3813
 
@@ -9634,6 +9641,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-attach-gallery-posts/CVE-2025-23441
 - wordpress-author-showcase/CVE-2025-23443
 - wordpress-authorizer/CVE-2026-103752
+- wordpress-automatic-ban-ip/CVE-2025-32632
 - wordpress-automation-web-platform/CVE-2026-14281
 - wordpress-automation-web-platform/CVE-2026-77264
 - wordpress-aw-woocommerce-kode-pembayaran/CVE-2025-23450
@@ -9707,6 +9715,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-contact-form-to-any-api/CVE-2024-7617
 - wordpress-content-planner/CVE-2025-23631
 - wordpress-contest-code-checker/CVE-2024-11456
+- wordpress-contest-code-checker/CVE-2025-32634
 - wordpress-convertkit/CVE-2024-3961
 - wordpress-cookiehint-wp/CVE-2025-68870
 - wordpress-cookies-enabler/CVE-2024-54380
@@ -10288,9 +10297,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-workreap-theme/CVE-2025-4973
 - wordpress-wp-auctions/CVE-2024-51615
 - wordpress-wp-bookmarks/CVE-2025-31431
+- wordpress-wp-businessdirectory/CVE-2025-32630
 - wordpress-wp-cardealer/CVE-2025-13764
 - wordpress-wp-compress/CVE-2024-47384
 - wordpress-wp-datepicker/CVE-2024-47321
+- wordpress-wp-donate/CVE-2025-32637
 - wordpress-wp-e-commerce/CVE-2024-1516
 - wordpress-wp-email-debug/CVE-2025-5486
 - wordpress-wp-erp/CVE-2024-47640
@@ -21939,6 +21950,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## nominas-mock
 - nominas/CVE-2018-25194
 
+## nomupay-revamp-mock
+- wordpress-course-booking-system/CVE-2025-32508
+- wordpress-make-email-customizer/CVE-2025-32511
+- wordpress-nomupay/CVE-2025-32513
+- wordpress-revamp-crm/CVE-2025-32512
+- wordpress-wc-estimate-quote/CVE-2025-32514
+
 ## noptin-newspack-mock
 - wordpress-crm-perks-forms/CVE-2024-37463
 - wordpress-newsmatic-theme/CVE-2024-37468
@@ -26811,6 +26829,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## spamass-milter-mock
 - spamass-milter/CVE-2010-1132
 
+## spamblocker-abapayway-mock
+- wordpress-aba-payway/CVE-2025-32586
+- wordpress-cf7-manual-spam-blocker/CVE-2025-32581
+- wordpress-credova-financial/CVE-2025-32588
+- wordpress-web2application/CVE-2025-32590
+- wordpress-wp-autokeyword/CVE-2025-32582
+
 ## spark-mock
 - general/spark-master-exposed
 
@@ -31556,6 +31581,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-replymail/CVE-2025-31029
 - wordpress-wp-hide-categories/CVE-2025-31028
 
+## wordpress-lot6182-mock
+- wordpress-chillpay-payment-gateway/CVE-2025-32570
+- wordpress-coming-soon-countdown/CVE-2025-32578
+- wordpress-debounce-email-validator/CVE-2025-32580
+- wordpress-license-envato/CVE-2025-32566
+- wordpress-stop-registration-spam/CVE-2025-32564
+
 ## wordpress-lot6186-mock
 - wordpress-clinked-client-portal/CVE-2025-32615
 - wordpress-mobile-pages/CVE-2025-32625
@@ -32723,6 +32755,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-cf7-hubspot/CVE-2026-49763
 - wordpress-cf7-mailchimp/CVE-2026-49765
 - wordpress-cf7-zendesk/CVE-2026-49105
+
+## wp-crowdfunding-xss-mock
+- wordpress-crowdfunding-for-woocommerce/CVE-2025-32628
 
 ## wp-css-compress-lfi-mock
 - wordpress-wp-css/wp-css-compress-lfi
@@ -34081,13 +34116,18 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-search-reflect-mock
 - wordpress-at-internet-smarttag/CVE-2025-32506
 - wordpress-awesome-event-booking/CVE-2025-31416
+- wordpress-awsa-shipping/CVE-2025-32604
 - wordpress-email-shortcode/CVE-2025-32507
 - wordpress-gravel-theme/CVE-2025-31418
 - wordpress-link-shield/CVE-2025-32503
+- wordpress-memberpress-discord/CVE-2025-32605
 - wordpress-more-mime-type-filters/CVE-2025-31394
+- wordpress-movylo-widget/CVE-2025-32608
 - wordpress-sequel/CVE-2025-31389
 - wordpress-silvasoft-boekhouden/CVE-2025-32504
+- wordpress-verowa-connect/CVE-2025-32609
 - wordpress-videos/CVE-2025-31384
+- wordpress-wooms/CVE-2025-32602
 - wordpress-wp-secure/CVE-2025-32490
 
 ## wp-sendpress-2026-mock
