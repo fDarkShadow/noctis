@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""WordPress mock for lot 6129. LOT6129_MODE = <vuln|nopage|noreadme|patched|other>-<plugin slug>."""
+"""WordPress mock for lot 6129. LOT6129_MODE = <vuln|nopage|noreadme|patched|elsewhere|other>-<plugin slug>."""
 import html
 import json
 import os
@@ -48,20 +48,25 @@ class Handler(BaseHTTPRequestHandler):
     def _guestbook(self, query):
         """The affected header echoes parameter names decoded; a corrected one escapes them."""
         name = unquote(query.rsplit("&", 1)[-1].split("=", 1)[0])
+        raw = name
         if MODE not in ("vuln", "noreadme"):
             name = html.escape(name)
+        # "elsewhere": the header is escaped but another part of the page echoes the name unescaped.
+        other = f'\n<a href="/share?{raw}=1">Share</a>' if MODE == "elsewhere" else ""
         return ('<div class="rizzi-guestbook-header">\n'
-                f'<a href="/guestbook/?{name}=1&sign=1">Sign Guestbook</a> | Show Guestbook </div>')
+                f'<a href="/guestbook/?{name}=1&sign=1">Sign Guestbook</a> | Show Guestbook </div>' + other)
 
     def do_GET(self):
         url = urlsplit(self.path)
         if url.path == f"/wp-content/plugins/{SLUG}/{PLUGINS[SLUG][0]}" and MODE != "noreadme":
             return self._send(200, readme(), "text/plain")
-        if SLUG == "rizzi-guestbook" and MODE in ("vuln", "noreadme", "patched"):
+        if SLUG == "rizzi-guestbook" and MODE in ("vuln", "noreadme", "patched", "elsewhere"):
             if url.query.startswith("rest_route="):
                 link = f"http://{self.headers['Host']}/?page_id=5"
                 return self._send(200, json.dumps([{"link": link}]), "application/json")
-            if url.path in ("/", "/guestbook/") and url.query:
+            # Without a readme, only the page returned by the page search carries the guestbook.
+            paths = ("/",) if MODE == "noreadme" else ("/", "/guestbook/")
+            if url.path in paths and url.query and (MODE != "noreadme" or url.query.startswith("page_id=5&")):
                 return self._send(200, self._guestbook(url.query))
         return self._send(404, "Not found")
 
