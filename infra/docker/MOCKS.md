@@ -18585,6 +18585,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-save-import-image-from-url/CVE-2025-23960
 - wordpress-try-on-for-woocommerce/CVE-2025-23973
 
+## lot6134-xss-mock
+- wordpress-accessibe/CVE-2025-26981
+- wordpress-frontend-admin/CVE-2025-26987
+- wordpress-privatecontent/CVE-2025-26972
+- wordpress-sms-alert/CVE-2025-26984
+- wordpress-zooeffect/CVE-2025-26954
+
 ## lot624-2026-mock
 - branda/CVE-2025-14998
 - fts-monitoring/CVE-2025-71458
