@@ -18787,6 +18787,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-tayori/CVE-2025-46437
 - wp-total-donations/CVE-2025-43837
 
+## lot6208-wp-mock
+- wordpress-cf7-editor-button/CVE-2025-48345
+- wordpress-eform/CVE-2025-48333
+- wordpress-real-time-validation-for-gravity-forms/CVE-2025-48329
+- wordpress-simple-link-directory-pro/CVE-2025-48297
+- wordpress-smu-manual-dofollow/CVE-2025-49031
+
 ## lot624-2026-mock
 - branda/CVE-2025-14998
 - fts-monitoring/CVE-2025-71458
