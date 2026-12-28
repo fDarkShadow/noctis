@@ -293,11 +293,13 @@ resp.body_md5    string          ‚Üê MD5 (lowercase hex) of the RAW body bytes ‚
 
 **Shared GETs** (`src/engine/shared_get.rs`): a `GET` / `HEAD` step with no `body:`,
 `headers:` or query string may be answered with the reply another test of the scan got for
-that URL. This stops as soon as the test does anything else (POST, custom header, query,
-socket step, `sleep`, `wait_oob`), on a second read of the same URL, and for a feed that reads
-`.duration_ms`. Replies with `Set-Cookie`, status 5xx / 408 / 429, and failures are never
-shared. A test that must see a change made outside its own steps has to send a header or a
-query string. Tests that count the requests a server receives must account for it.
+that URL in the last 60 s. A test reads for itself once it has done anything else (POST,
+custom header, query, socket step, `sleep`, `wait_oob`) or on a second read of a URL, and a
+feed never shares when it reads `.duration_ms` or puts a computed value (anything but
+built-ins, `vars:` and fixed loop variables) in a request. Only 2xx, 3xx and 404 replies
+without `Set-Cookie` / `WWW-Authenticate` are shared. A test that must see a change made
+outside its own steps has to send a header or a query string; a test counting the requests a
+server receives must account for this.
 
 All `http_request` steps of a scan with the same `follow_redirects` / `tls_insecure` /
 `timeout_secs` / `http_version` share one client, so kept-alive connections are reused across

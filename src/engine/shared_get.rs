@@ -11,26 +11,33 @@
 //!   a socket exchange, a query string, a `sleep`… it reads for itself, since
 //!   it may be looking for what it just changed);
 //! - for a URL the test has not requested yet;
-//! - from a test that reads no `duration_ms`.
+//! - from a test that reads no `duration_ms` and builds no request out of
+//!   anything it read (a Digest nonce, a form token, the server's `Date`).
 //!
-//! Only a reply that says nothing about this one exchange is kept: no
-//! `Set-Cookie` (a session or CSRF token must not be handed to two tests), no
-//! server error or throttling status. Failures are never shared.
+//! Only a reply that says nothing about this one exchange is kept: a success,
+//! a redirect or a 404, without `Set-Cookie` or `WWW-Authenticate` (a session
+//! or a nonce must not be handed to two tests). Failures are never shared, and
+//! a kept reply expires after [`TTL`], so a passing state of the target does
+//! not follow the scan to its end.
 
 use std::collections::HashMap;
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::{Arc, Mutex, PoisonError};
+use std::time::{Duration, Instant};
 
 use tokio::sync::OnceCell;
 
 use crate::checks::http::{HttpResult, HttpVersion};
 use crate::error::Result;
+use crate::model::step::Step;
 use crate::model::test_def::TestDef;
 
 /// Largest body worth keeping.
 const MAX_BODY: usize = 1024 * 1024;
 /// Bodies and URLs kept per scan; past this, later replies are not shared.
 const MAX_TOTAL: usize = 256 * 1024 * 1024;
+/// How long a kept reply is served.
+const TTL: Duration = Duration::from_secs(60);
 
 /// What a reply depends on.
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
@@ -43,16 +50,32 @@ pub struct Key {
     pub version: HttpVersion,
 }
 
-type Cell = Arc<OnceCell<Option<Arc<HttpResult>>>>;
+/// What the first fetch left behind: when, and the reply if it can be shared.
+type Fetched = (Instant, Option<Arc<HttpResult>>);
+type Cell = Arc<OnceCell<Fetched>>;
 
 /// The scan's shared replies.
-#[derive(Default)]
 pub struct SharedGets {
     cells: Mutex<HashMap<Key, Cell>>,
     kept: AtomicUsize,
+    ttl: Duration,
+}
+
+impl Default for SharedGets {
+    fn default() -> Self {
+        Self::with_ttl(TTL)
+    }
 }
 
 impl SharedGets {
+    fn with_ttl(ttl: Duration) -> Self {
+        Self {
+            cells: Mutex::default(),
+            kept: AtomicUsize::new(0),
+            ttl,
+        }
+    }
+
     /// The reply for `key`: fetched by the first caller while the others wait
     /// for it. When that reply cannot be shared (or the request failed), every
     /// other caller fetches its own, side by side.
@@ -62,13 +85,10 @@ impl SharedGets {
         Fut: std::future::Future<Output = Result<HttpResult>>,
     {
         let size = key.url.len();
-        let cell = {
-            let mut cells = self.cells.lock().unwrap_or_else(PoisonError::into_inner);
-            cells.entry(key).or_default().clone()
-        };
+        let cell = self.cell(key);
         let mut fetch = Some(fetch);
         let mut own = None;
-        let shared = cell
+        let (_, shared) = cell
             .get_or_init(|| async {
                 let result = (fetch.take().expect("fetch once"))().await;
                 let shared = result
@@ -77,7 +97,7 @@ impl SharedGets {
                     .filter(|r| self.keep(r, size))
                     .map(|r| Arc::new(r.clone()));
                 own = Some(result);
-                shared
+                (Instant::now(), shared)
             })
             .await;
         match (own, shared) {
@@ -87,24 +107,111 @@ impl SharedGets {
         }
     }
 
+    /// The cell of `key`, a fresh one when the last reply has expired.
+    fn cell(&self, key: Key) -> Cell {
+        let size = key.url.len();
+        let mut cells = self.cells.lock().unwrap_or_else(PoisonError::into_inner);
+        let cell = cells.entry(key).or_default();
+        if let Some((at, reply)) = cell.get() {
+            if at.elapsed() >= self.ttl {
+                if let Some(reply) = reply {
+                    self.kept
+                        .fetch_sub(reply.body.len() + size, Ordering::Relaxed);
+                }
+                *cell = Cell::default();
+            }
+        }
+        cell.clone()
+    }
+
     /// Whether `reply` may be handed to another test; counts it if so.
     fn keep(&self, reply: &HttpResult, url_len: usize) -> bool {
-        if reply.headers.contains_key("set-cookie")
-            || reply.status >= 500
-            || matches!(reply.status, 408 | 429)
+        if !matches!(reply.status, 200..=399 | 404)
+            || reply.headers.contains_key("set-cookie")
+            || reply.headers.contains_key("www-authenticate")
             || reply.body.len() > MAX_BODY
         {
             return false;
         }
         let size = reply.body.len() + url_len;
-        self.kept.fetch_add(size, Ordering::Relaxed) + size <= MAX_TOTAL
+        if self.kept.fetch_add(size, Ordering::Relaxed) + size <= MAX_TOTAL {
+            return true;
+        }
+        self.kept.fetch_sub(size, Ordering::Relaxed);
+        false
     }
 }
 
-/// `true` when nothing in `def` reads how long a request took: a shared reply
-/// carries the duration of someone else's request.
+/// Variables the engine sets before a test starts.
+const BUILTINS: [&str; 13] = [
+    "target_host",
+    "port",
+    "target_port",
+    "scheme",
+    "oob_token",
+    "oob_url",
+    "oob_host",
+    "oob_port",
+    "oob_enabled",
+    "cred_enabled",
+    "cred_username",
+    "cred_password",
+    "cred_token",
+];
+
+/// `true` when the replies `def` reads may be another test's: it reads no
+/// request duration (a shared reply carries someone else's), and every request
+/// it sends is made of what is known before it starts. A request built from a
+/// value computed on the way may carry a nonce, a token or a date taken from a
+/// reply, which has to be that test's own.
 pub fn may_share(def: &TestDef) -> bool {
-    serde_json::to_string(def).is_ok_and(|s| !s.contains(".duration_ms"))
+    if !serde_json::to_string(def).is_ok_and(|s| !s.contains(".duration_ms")) {
+        return false;
+    }
+    // Loop variables over a fixed list or a count are known too; `over_expr`
+    // ones are computed.
+    let known = |name: &str| {
+        BUILTINS.contains(&name)
+            || def.vars.contains_key(name)
+            || def.steps.iter().any(|s| {
+                s.loop_cfg
+                    .as_ref()
+                    .is_some_and(|l| l.var == name && l.over_expr.is_none())
+            })
+    };
+    def.steps.iter().all(|step| {
+        request_fields(step)
+            .iter()
+            .flat_map(|field| field.split("{{").skip(1))
+            .all(|rest| {
+                let name = rest.split(['.', '[', '}']).next().unwrap_or("");
+                known(name.trim())
+            })
+    })
+}
+
+/// Every text `step` puts on the wire.
+fn request_fields(step: &Step) -> Vec<&str> {
+    let one = [
+        &step.method,
+        &step.path,
+        &step.body,
+        &step.port,
+        &step.send,
+        &step.send_hex,
+        &step.username,
+        &step.password,
+        &step.command,
+        &step.community,
+    ];
+    let mut fields: Vec<&str> = one.into_iter().flatten().map(String::as_str).collect();
+    for (name, value) in step.headers.iter().flatten() {
+        fields.extend([name.as_str(), value.as_str()]);
+    }
+    for list in [&step.commands, &step.credentials, &step.communities] {
+        fields.extend(list.iter().map(String::as_str));
+    }
+    fields
 }
 
 #[cfg(test)]
@@ -139,6 +246,8 @@ mod tests {
                     let (status, extra) = match line.as_str() {
                         "GET /cookie" => ("200 OK", "Set-Cookie: s=1\r\n"),
                         "GET /busy" => ("503 Service Unavailable", ""),
+                        "GET /denied" => ("403 Forbidden", ""),
+                        "GET /digest" => ("200 OK", "WWW-Authenticate: Digest nonce=1\r\n"),
                         _ => ("200 OK", ""),
                     };
                     *log.lock().unwrap().entry(line).or_default() += 1;
@@ -179,7 +288,7 @@ mod tests {
 
     #[tokio::test]
     async fn cookies_errors_and_queries_are_not_shared() {
-        for path in ["/cookie", "/busy", "/a?x=1"] {
+        for path in ["/cookie", "/busy", "/denied", "/digest", "/a?x=1"] {
             let seen = run_twice(&get(path)).await;
             assert_eq!(seen[&format!("GET {path}")], 2, "{path}");
         }
@@ -222,28 +331,76 @@ mod tests {
         assert_eq!(run_twice(steps).await["GET /t"], 2);
     }
 
-    #[tokio::test]
-    async fn concurrent_callers_wait_for_one_fetch_and_failures_are_not_shared() {
-        let shared = SharedGets::default();
-        let key = || Key {
+    #[test]
+    fn a_request_built_from_a_reply_is_not_shared() {
+        let known = "  - {id: a, action: http_request, path: '/{{p}}/{{i}}/{{oob_token}}', \
+                     loop: {var: i, count: 2}}\n";
+        let mut d = def(known);
+        d.vars.insert("p".into(), serde_json::json!("x"));
+        assert!(may_share(&d));
+        for steps in [
+            "  - {id: a, action: http_request, path: /}\n  - {id: b, action: http_request, method: POST, body: 't={{token}}'}\n",
+            "  - {id: a, action: http_request, path: /, headers: {Authorization: 'Digest {{ auth.value }}'}}\n",
+            "  - {id: a, action: http_request, path: '{{e.path}}', loop: {var: e, over_expr: 'x'}}\n",
+        ] {
+            assert!(!may_share(&def(steps)), "{steps}");
+        }
+    }
+
+    fn key() -> Key {
+        Key {
             method: "GET".into(),
             url: "http://h/".into(),
             follow_redirects: true,
             tls_insecure: false,
             timeout_secs: 10,
             version: HttpVersion::Http11,
-        };
+        }
+    }
+
+    fn reply() -> HttpResult {
+        HttpResult {
+            status: 200,
+            headers: HashMap::new(),
+            body: "ok".into(),
+            body_md5: String::new(),
+            duration_ms: 1,
+            url: "http://h/".into(),
+            http_version: "1.1".into(),
+        }
+    }
+
+    /// Ask twice, side by side, then once more; return the requests sent.
+    async fn ask(shared: &SharedGets, ok: bool) -> usize {
         let calls = AtomicUsize::new(0);
-        let fail = || async {
+        let fetch = || async {
             calls.fetch_add(1, Ordering::SeqCst);
-            tokio::time::sleep(std::time::Duration::from_millis(20)).await;
-            Err(crate::error::NoctisError::Tcp("refused".into()))
+            tokio::time::sleep(Duration::from_millis(20)).await;
+            if ok {
+                Ok(reply())
+            } else {
+                Err(crate::error::NoctisError::Tcp("refused".into()))
+            }
         };
         let (a, b) = tokio::join!(
-            shared.get_or_fetch(key(), fail),
-            shared.get_or_fetch(key(), fail)
+            shared.get_or_fetch(key(), fetch),
+            shared.get_or_fetch(key(), fetch)
         );
-        assert!(a.is_err() && b.is_err());
-        assert_eq!(calls.load(Ordering::SeqCst), 2);
+        assert_eq!((a.is_ok(), b.is_ok()), (ok, ok));
+        let _ = shared.get_or_fetch(key(), fetch).await;
+        calls.load(Ordering::SeqCst)
+    }
+
+    #[tokio::test]
+    async fn concurrent_callers_wait_for_one_fetch_and_failures_are_not_shared() {
+        assert_eq!(ask(&SharedGets::default(), true).await, 1);
+        assert_eq!(ask(&SharedGets::default(), false).await, 3);
+    }
+
+    #[tokio::test]
+    async fn an_expired_reply_is_fetched_again() {
+        let shared = SharedGets::with_ttl(Duration::ZERO);
+        // The waiter still takes the reply it waited for; the next one does not.
+        assert_eq!(ask(&shared, true).await, 2);
     }
 }

@@ -224,9 +224,10 @@ remote target, where more of the time is spent waiting for replies, including st
 adds a run of the web tests.
 
 Within one scan, the reply to a plain `GET` (no body, custom header or query string) is shared
-by the tests that have only read so far, so the home page or a plugin's `readme.txt` is fetched
-once rather than by every test that looks at it. Replies that set a cookie, server errors and
-`429` are fetched again each time.
+for up to a minute by the tests that have only read so far, so the home page or a plugin's
+`readme.txt` is not fetched again by every test that looks at it. A test that builds a request
+from what it reads (a login token, a nonce) always fetches its own, and replies that set a
+cookie, ask for authentication or are errors other than `404` are never shared.
 
 To go faster, narrow `tests` to the products you run. Raising `concurrency` (up to 100) helps
 most against slow targets; on this local one it saved little.
