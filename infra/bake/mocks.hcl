@@ -341,6 +341,7 @@ group "default" {
     "asaancart-mock",
     "asbru-cms-mock",
     "asbru-detect-mock",
+    "askme-zhina-plestar-mock",
     "asp-cms-mdb-mock",
     "asp-dev-xm-forum-1008-mock",
     "asp-inline-calendar-mock",
@@ -10480,6 +10481,15 @@ target "asbru-detect-mock" {
   context    = "../docker/asbru-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/asbru-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "askme-zhina-plestar-mock" {
+  name       = "askme-zhina-plestar-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/askme-zhina-plestar-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/askme-zhina-plestar-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

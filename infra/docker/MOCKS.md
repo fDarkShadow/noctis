@@ -1150,6 +1150,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## asbru-detect-mock
 - asbru-cms/asbru-detect
 
+## askme-zhina-plestar-mock
+- wordpress-mancx-askme-widget/CVE-2025-23718
+- wordpress-mind3dom-ryebread-widgets/CVE-2025-23722
+- wordpress-mobigatevn/CVE-2025-23721
+- wordpress-plestar-directory-listing/CVE-2025-23723
+- wordpress-zhina-twitter-widget/CVE-2025-23719
+
 ## asp-cms-mdb-mock
 - asp-cms/asp-cms-news-database-exposure
 
