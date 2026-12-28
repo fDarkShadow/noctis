@@ -93,6 +93,7 @@ group "default" {
     "adobe-aem-detect-mock",
     "adobe-aem-mock",
     "adobe-coldfusion-detect-mock",
+    "adobe-connect-43567-mock",
     "adpeeps-mock",
     "adtec-telnet-mock",
     "advads-shipyaari-spendino-mock",
@@ -8178,6 +8179,15 @@ target "adobe-coldfusion-detect-mock" {
   context    = "../docker/adobe-coldfusion-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/adobe-coldfusion-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "adobe-connect-43567-mock" {
+  name       = "adobe-connect-43567-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/adobe-connect-43567-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/adobe-connect-43567-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
