@@ -1622,6 +1622,7 @@ group "default" {
     "eniture-carrier-editions-mock",
     "eniture-carrier-quotes-mock",
     "eniture-usps-rules-mock",
+    "enmasse-quoteme-mock",
     "enquiry-59512-mock",
     "enrollment-system-mock",
     "enswitch-mock",
@@ -21947,6 +21948,15 @@ target "eniture-usps-rules-mock" {
   context    = "../docker/eniture-usps-rules-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/eniture-usps-rules-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "enmasse-quoteme-mock" {
+  name       = "enmasse-quoteme-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/enmasse-quoteme-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/enmasse-quoteme-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
