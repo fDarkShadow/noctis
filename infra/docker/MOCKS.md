@@ -2846,6 +2846,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## chamilo-tags-sqli-mock
 - chamilo/CVE-2021-48021
 
+## changedetection-mock
+- changedetection/CVE-2024-34061
+
 ## chanjet-crm-mock
 - chanjet-crm/CVE-2021-48008
 
@@ -7396,6 +7399,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - gocast/CVE-2024-28892
 - gocast/CVE-2024-29224
 
+## gocd-mock
+- gocd/CVE-2024-28866
+
 ## gofound-mock
 - gofound/CVE-2026-120444
 
@@ -7770,6 +7776,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## hesk-5287-mock
 - hesk/CVE-2011-5287
+
+## hestia-nginx-cache-mock
+- wordpress-hestia-nginx-cache/CVE-2024-56236
 
 ## hexpm-129514-mock
 - hexpm/CVE-2026-129514
@@ -21746,6 +21755,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## opencart-1621-mock
 - opencart/CVE-2009-1621
 
+## opencart-21517-mock
+- opencart/CVE-2024-21517
+
 ## opencart-divido-21514-mock
 - opencart/CVE-2024-21514
 
@@ -22479,6 +22491,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## panos-cas-mock
 - panos/CVE-2026-0265
 
+## panos-globalprotect-version-mock
+- panos/CVE-2024-0010
+
 ## panos-gp-mock
 - panos/CVE-2026-0257
 
@@ -23014,6 +23029,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## phpldapadmin-4427-mock
 - phpldapadmin/CVE-2009-4427
+
+## phpldapadmin-9101-mock
+- phpldapadmin/CVE-2024-9101
 
 ## phpldapadmin-mock
 - phpldapadmin/phpldapadmin-welcome-custom-page-inclusion
@@ -23742,6 +23760,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - production-ssm/CVE-2026-31271
 
 ## profilegrid-mock
+- wordpress-profilegrid/CVE-2024-49273
 - wordpress-profilegrid/CVE-2026-103693
 - wordpress-profilegrid/CVE-2026-12073
 - wordpress-profilegrid/CVE-2026-12687
@@ -23872,6 +23891,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## pvr-media-reviews-mock
 - wordpress-pvr-media-reviews/CVE-2026-128900
+
+## pwa-for-wp-mock
+- wordpress-pwa-for-wp/CVE-2024-47318
 
 ## pwsphp-mock
 - pwsphp/CVE-2005-1508
@@ -32684,6 +32706,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-sully/CVE-2024-5032
 - wordpress-ultimate-classified-listings/CVE-2024-5883
 - wordpress-widget4call/CVE-2024-5727
+
+## wp-lot5430-page-mock
+- wordpress-ar-for-wordpress/CVE-2024-12300
+- wordpress-manutencao/CVE-2024-22139
+- wordpress-minimal-coming-soon-maintenance-mode/CVE-2024-1075
+- wordpress-postlists/CVE-2024-10815
 
 ## wp-lot557-2026-mock
 - lms/CVE-2026-129961

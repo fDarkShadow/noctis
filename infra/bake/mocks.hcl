@@ -743,6 +743,7 @@ group "default" {
     "chamilo-openid-mock",
     "chamilo-pens-mock",
     "chamilo-tags-sqli-mock",
+    "changedetection-mock",
     "chanjet-crm-mock",
     "chaos-mesh-59360-mock",
     "chaos-mesh-mock",
@@ -2028,6 +2029,7 @@ group "default" {
     "goanywhere-license-mock",
     "goanywhere-mock",
     "gocast-mock",
+    "gocd-mock",
     "gofound-mock",
     "gogs-25242-mock",
     "golabi-cms-lfi-mock",
@@ -2139,6 +2141,7 @@ group "default" {
     "hermes-webui-terminal-mock",
     "hero-framework-login-xss-mock",
     "hesk-5287-mock",
+    "hestia-nginx-cache-mock",
     "hexpm-129514-mock",
     "heyform-63429-mock",
     "hfs-97360-mock",
@@ -3900,6 +3903,7 @@ group "default" {
     "openbmcs-mock",
     "openc3-68271-mock",
     "opencart-1621-mock",
+    "opencart-21517-mock",
     "opencart-divido-21514-mock",
     "opencart-error-log-mock",
     "opencart-fckeditor-connector-mock",
@@ -4127,6 +4131,7 @@ group "default" {
     "panos-15944-mock",
     "panos-3657-mock",
     "panos-cas-mock",
+    "panos-globalprotect-version-mock",
     "panos-gp-mock",
     "panos-http-detect-mock",
     "panos-mock",
@@ -4293,6 +4298,7 @@ group "default" {
     "phpldapadmin-4074-mock",
     "phpldapadmin-4075-mock",
     "phpldapadmin-4427-mock",
+    "phpldapadmin-9101-mock",
     "phpldapadmin-mock",
     "phpldapadmin-serverid-xss-mock",
     "phplinkadmin-mock",
@@ -4564,6 +4570,7 @@ group "default" {
     "puppet-server-mock",
     "purolator-tforce-freight-mock",
     "pvr-media-reviews-mock",
+    "pwa-for-wp-mock",
     "pwsphp-mock",
     "pydantic-deep-mock",
     "pydio-mock",
@@ -6926,6 +6933,7 @@ group "default" {
     "wp-lot5397-mock",
     "wp-lot5415-mock",
     "wp-lot5426-mock",
+    "wp-lot5430-page-mock",
     "wp-lot557-2026-mock",
     "wp-lot585-2026-mock",
     "wp-lot61-mock",
@@ -13978,6 +13986,15 @@ target "chamilo-tags-sqli-mock" {
   context    = "../docker/chamilo-tags-sqli-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/chamilo-tags-sqli-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "changedetection-mock" {
+  name       = "changedetection-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/changedetection-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/changedetection-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -25480,6 +25497,15 @@ target "gocast-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "gocd-mock" {
+  name       = "gocd-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/gocd-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/gocd-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "gofound-mock" {
   name       = "gofound-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -26472,6 +26498,15 @@ target "hesk-5287-mock" {
   context    = "../docker/hesk-5287-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/hesk-5287-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "hestia-nginx-cache-mock" {
+  name       = "hestia-nginx-cache-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hestia-nginx-cache-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hestia-nginx-cache-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -42224,6 +42259,15 @@ target "opencart-1621-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "opencart-21517-mock" {
+  name       = "opencart-21517-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/opencart-21517-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/opencart-21517-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "opencart-divido-21514-mock" {
   name       = "opencart-divido-21514-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -44260,6 +44304,15 @@ target "panos-cas-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "panos-globalprotect-version-mock" {
+  name       = "panos-globalprotect-version-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/panos-globalprotect-version-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/panos-globalprotect-version-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "panos-gp-mock" {
   name       = "panos-gp-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -45744,6 +45797,15 @@ target "phpldapadmin-4427-mock" {
   context    = "../docker/phpldapadmin-4427-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phpldapadmin-4427-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phpldapadmin-9101-mock" {
+  name       = "phpldapadmin-9101-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpldapadmin-9101-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpldapadmin-9101-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -48162,6 +48224,15 @@ target "pvr-media-reviews-mock" {
   context    = "../docker/pvr-media-reviews-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/pvr-media-reviews-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "pwa-for-wp-mock" {
+  name       = "pwa-for-wp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pwa-for-wp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pwa-for-wp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -69334,6 +69405,15 @@ target "wp-lot5426-mock" {
   context    = "../docker/wp-lot5426-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-lot5426-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-lot5430-page-mock" {
+  name       = "wp-lot5430-page-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-lot5430-page-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-lot5430-page-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
