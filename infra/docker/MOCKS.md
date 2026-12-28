@@ -13357,6 +13357,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-easy-fancybox/CVE-2019-16524
 - wordpress-easy-gallery-odihost/CVE-2025-23487
 - wordpress-easy-real-estate/CVE-2024-32555
+- wordpress-easy-school-registration/CVE-2025-23740
 - wordpress-easy-wp-smtp/CVE-2020-35234
 - wordpress-easy-wp-smtp/CVE-2022-3334
 - wordpress-easy-wp-smtp/CVE-2022-42699
@@ -13911,6 +13912,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-ninja-tables/CVE-2026-124211
 - wordpress-nitropack/CVE-2023-52121
 - wordpress-noo-jobmonster-theme/CVE-2024-37928
+- wordpress-notifications-center/CVE-2025-23741
 - wordpress-notificationx/CVE-2024-1698
 - wordpress-notify-odoo/CVE-2024-56299
 - wordpress-ocean-extra/CVE-2019-16250
@@ -14091,6 +14093,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-quiz-master-next/CVE-2020-35949
 - wordpress-quiz-master-next/CVE-2020-35951
 - wordpress-rafflepress/CVE-2024-1935
+- wordpress-random-posts-mp3-player-sharebutton/CVE-2025-23744
 - wordpress-real-time-find-and-replace/CVE-2020-13641
 - wordpress-real-time-validation-for-gravity-forms/CVE-2025-48330
 - wordpress-realhomes-theme/CVE-2024-32444
@@ -14750,6 +14753,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-ultimate-recipe/CVE-2019-15836
 - wordpress-wp-ultimate-review/CVE-2024-32683
 - wordpress-wp-ultimate-review/CVE-2024-32684
+- wordpress-wp-ultimate-reviews-free/CVE-2025-23739
 - wordpress-wp-user-avatar/CVE-2021-24450
 - wordpress-wp-user-avatar/CVE-2021-24522
 - wordpress-wp-user-avatar/CVE-2021-24954
@@ -23790,6 +23794,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## pocketvj-mock
 - pocketvj/CVE-2025-63334
+
+## podamibe-twilio-mock
+- wordpress-podamibe-twilio-private-call/CVE-2025-23742
 
 ## podcast-generator-xss-mock
 - podcast-generator/podcast-generator-themes-xss

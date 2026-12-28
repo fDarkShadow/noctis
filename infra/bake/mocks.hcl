@@ -4485,6 +4485,7 @@ group "default" {
     "pmwiki-mock",
     "pnfpb-wp-mock",
     "pocketvj-mock",
+    "podamibe-twilio-mock",
     "podcast-generator-xss-mock",
     "podlove-13001-mock",
     "policyd-weight-detect-mock",
@@ -47554,6 +47555,15 @@ target "pocketvj-mock" {
   context    = "../docker/pocketvj-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/pocketvj-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "podamibe-twilio-mock" {
+  name       = "podamibe-twilio-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/podamibe-twilio-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/podamibe-twilio-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
