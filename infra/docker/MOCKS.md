@@ -10283,6 +10283,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-vcita/CVE-2024-5791
 - wordpress-verge3d/CVE-2025-48241
 - wordpress-vibebp/CVE-2024-56039
+- wordpress-video-player-youtube-vimeo/CVE-2025-48159
 - wordpress-vikappointments/CVE-2026-15918
 - wordpress-vikappointments/CVE-2026-87115
 - wordpress-vikrentcar/CVE-2024-32780
@@ -10375,6 +10376,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-smart-contracts/CVE-2025-31565
 - wordpress-wp-sms/CVE-2024-43331
 - wordpress-wp-stats-manager/CVE-2026-96267
+- wordpress-wp-tao/CVE-2025-48145
 - wordpress-wp-time-capsule/CVE-2024-38770
 - wordpress-wp-time-slots-booking-form/CVE-2024-33543
 - wordpress-wp-twitter-button/CVE-2025-39420
@@ -31979,6 +31981,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-realteo-mock
 - wordpress-realteo/CVE-2025-2232
+
+## wordpress-reflect-6205-mock
+- wordpress-cm-map-locations/CVE-2025-48151
+- wordpress-rentsyst/CVE-2025-48152
 
 ## wordpress-reflect-lot6061-mock
 - wordpress-lh-login-page/CVE-2025-23547
