@@ -18745,6 +18745,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wedesin-html-sitemap/CVE-2025-31901
 - wordpress-wpchurch/CVE-2025-31642
 
+## lot6196-wp-mock
+- wordpress-bp-messages-tool/CVE-2025-43839
+- wordpress-control-listings/CVE-2025-46234
+- wordpress-syndicate-out/CVE-2025-43836
+- wordpress-tayori/CVE-2025-46437
+- wp-total-donations/CVE-2025-43837
+
 ## lot624-2026-mock
 - branda/CVE-2025-14998
 - fts-monitoring/CVE-2025-71458
