@@ -9597,6 +9597,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-laboom-theme/CVE-2025-31632
 - wordpress-landing-page-cat/CVE-2024-0708
 - wordpress-landing-page-cat/CVE-2024-9226
+- wordpress-lead-form-builder/CVE-2024-1416
 - wordpress-leaky-paywall/CVE-2024-33594
 - wordpress-learnpress-import-export/CVE-2025-60200
 - wordpress-leira-cron-jobs/CVE-2024-8731
@@ -9608,6 +9609,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-listinghub/CVE-2025-69191
 - wordpress-listingpro/CVE-2025-64377
 - wordpress-login-with-phone-number/CVE-2024-32832
+- wordpress-login-with-phone-number/CVE-2024-34371
 - wordpress-loginpress-pro/CVE-2024-32677
 - wordpress-loginpress-pro/CVE-2025-7444
 - wordpress-lucas-string-replace/CVE-2024-8734
@@ -9860,6 +9862,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-ultimate-addons-contact-form-7/CVE-2026-100386
 - wordpress-ultimate-addons-contact-form-7/CVE-2026-82901
 - wordpress-ultimate-reviews/CVE-2024-25597
+- wordpress-ultimate-social-media-icons/CVE-2024-31435
 - wordpress-ultimate-social-media-plus/CVE-2024-32820
 - wordpress-uni-cpo/CVE-2025-10412
 - wordpress-universam/CVE-2024-54327
@@ -9891,6 +9894,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wishlist-member/CVE-2024-37111
 - wordpress-wishlist-member/CVE-2024-37113
 - wordpress-woo-additional-fees-on-checkout-wordpress/CVE-2024-12395
+- wordpress-woo-checkout-field-editor-pro/CVE-2024-8499
+- wordpress-woo-discount-rules/CVE-2024-8541
 - wordpress-woo-vehicle-parts-finder/CVE-2025-49380
 - wordpress-woocommerce-abandoned-cart-pro/CVE-2026-66682
 - wordpress-woocommerce-delivery-notes/CVE-2025-13773
