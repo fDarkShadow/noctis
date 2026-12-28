@@ -9795,7 +9795,7 @@
   "wordpress-taobaoke/CVE-2025-23492.yaml": "46f69acac44320358e235a42fcf8a8afb7fd52ce2d3391bfb7f223ea5152e205",
   "wordpress-google-transliteration/CVE-2025-23493.yaml": "7363b5dd7caeb36580140e50a4d9430f93f73e5e2489e1986cf39b9d0133448f",
   "wordpress-quizzin/CVE-2025-23494.yaml": "e9ad3d6403b73cbd52a0a988bec8edbdce9682d97505c5b09a09420930930a86",
-  "wordpress-order-searching/CVE-2025-23495.yaml": "60f7de92e2f6e714e559042cb5480db328ba5b61bb46c986aa26c1e13a6c1209",
+  "wordpress-order-searching/CVE-2025-23495.yaml": "8680818e4ba937936ad8f8ac39b6f7bf6350f17b045d16c543ce722da60384ab",
   "wordpress-site-pin/CVE-2025-22576.yaml": "08a65652985c8a205f4ece95dd38aaf7694be436fdc06868b105fd8b616c033f",
   "wordpress-scan-external-links/CVE-2025-22583.yaml": "c0c96be76ab5904fa4d8cd0d09a1298a5802071abb5e2f8f5dc1b81601fcd9bb",
   "wordpress-wpex-replace/CVE-2025-22586.yaml": "8de75405a695a8c731d44eb4256050b224880320711c16c7eb0fb4bbfa499c86",

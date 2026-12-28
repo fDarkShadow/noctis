@@ -11,7 +11,8 @@ from mocklib import serve
 VULN_MODE = os.environ.get("MOCK_MODE", "patched") == "vuln"
 PRODUCT = os.environ.get("MOCK_PRODUCT", "")
 # "": the real product; "other": another product at the same path; "catchall": one page for every path, echoing the
-# decoded request; "nopage": order search installed but no public page holds its form
+# decoded request; "nopage": order search installed but no public page holds its form; "escaped": the affected release
+# is installed but the form page escapes the value
 VARIANT = os.environ.get("MOCK_VARIANT", "")
 
 # title, header lines, description, vulnerable release, hypothetical fixed release
@@ -46,20 +47,20 @@ class Handler(BaseHTTPRequestHandler):
         if VARIANT == "catchall":
             return self._send(200, "<html><body>You asked for %s</body></html>" % unquote(self.path))
         if PRODUCT == "taobaoke":
-            if url.path != "/wp-admin/admin-ajax.php" or query.get("action") != ["TBK_api"] or VARIANT == "other":
+            if url.path != "/wp-admin/admin-ajax.php" or query.get("action") != ["TBK_api"] or VARIANT == "other" or not query.get("request"):
                 return self._send(400, "0")
             callback = query.get("callback", [""])[0]
             if not VULN_MODE:
                 callback = html.escape(callback)
             return self._send(200, "%s(null)" % callback)
-        if PRODUCT == "woocommerce-order-searching" and VARIANT == "":
+        if PRODUCT == "woocommerce-order-searching" and VARIANT in ("", "escaped"):
             if query.get("rest_route") == ["/wp/v2/pages"]:
                 link = "http://%s%s" % (self.headers.get("Host", "localhost"), FORM_PAGE)
                 # WordPress escapes the slashes in its JSON
                 return self._send(200, json.dumps([{"link": link}], separators=(",", ":")).replace("/", "\\/"), "application/json")
             if url.path == FORM_PAGE:
                 value = query.get("search_value", [""])[0].replace('"', '\\"')
-                if not VULN_MODE:
+                if not VULN_MODE or VARIANT == "escaped":
                     value = html.escape(value)
                 return self._send(200, '<form id="order_search_form" action="" >\n'
                                        '<input type="hidden" name="search_value" value="%s" /></form>' % value)
