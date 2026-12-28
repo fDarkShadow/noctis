@@ -4,7 +4,8 @@
 L6086_PRODUCT picks the plugin (university, accessibility, az, comparepress, aumenu), L6086_PREFIX the
 WordPress sub-directory. The vulnerable mode prints the request parameter with tags untouched and announces
 an affected release; the patched mode escapes it and announces a later one. L6086_NO_SINK=1 hides the
-reflecting page (version fallback only). L6086_OLD_README=1 keeps the affected readme on a patched page.
+reflecting page (version fallback only).
+L6086_RESULTS_PAGE=1 answers a ComparePress search with its results page and no widget. L6086_OLD_README=1 keeps the affected readme on a patched page.
 L6086_OTHER=1 is another plugin under the same path with the same release numbers. L6086_CATCH_ALL=1 is
 another server that echoes the decoded query on every path.
 """
@@ -22,6 +23,7 @@ NO_SINK = os.environ.get("L6086_NO_SINK") == "1"
 OLD_README = os.environ.get("L6086_OLD_README") == "1"
 OTHER = os.environ.get("L6086_OTHER") == "1"
 CATCH_ALL = os.environ.get("L6086_CATCH_ALL") == "1"
+RESULTS_PAGE = os.environ.get("L6086_RESULTS_PAGE") == "1"
 
 # slug, readme file, readme head, affected (stable tag, changelog), later (stable tag, changelog)
 SLUG, README, HEAD, AFFECTED, LATER = {
@@ -56,6 +58,16 @@ def widget(params):
             + (shown(game) if game else "Search Games...") + '" /></div>')
 
 
+def results_page(params):
+    # ComparePress replaces the whole page; WordPress curls the quotes around the title.
+    game = params.get("game", "")
+    if not game:
+        return ""
+    game = game.replace("\\", "\\\\").replace('"', '\\"')
+    return ('<div id="CP_games_results"><div id="handset_detail"><h2 class=\'title\'>Results for &#8220;'
+            + shown(game).replace('"', "&#8221;") + "&#8221; on </h2></div></div>")
+
+
 class Handler(BaseHTTPRequestHandler):
     def log_message(self, *args):
         pass
@@ -76,7 +88,8 @@ class Handler(BaseHTTPRequestHandler):
         if CATCH_ALL:
             self._send(200, "<html><body>You asked for " + unquote_plus(url.query) + "</body></html>")
         elif url.path == PREFIX + "/":
-            extra = widget(params) if PRODUCT == "comparepress" and sink else ""
+            page = results_page if RESULTS_PAGE else widget
+            extra = page(params) if PRODUCT == "comparepress" and sink else ""
             self._send(200, "<html><body><h1>Blog</h1>" + extra + "</body></html>")
         elif url.path == base + "/images/beer_default.php" and PRODUCT == "aumenu" and sink:
             color = "#" + shown(params.get("c", "ffffff"))
