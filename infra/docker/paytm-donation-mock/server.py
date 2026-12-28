@@ -25,8 +25,9 @@ ECHO = os.environ.get("PAYTM_ECHO") == "1"
 
 def readme():
     version = "2.3.1" if VULN_MODE or OLD_README else "2.3.2"
+    title = "Paytm - Donation Plugin" if version == "2.3.1" else "Paytm Payment Donation"
     head = ("=== Some Other Plugin ===\nContributors: someone" if OTHER
-            else "=== Paytm - Donation Plugin === \nContributors: integrationdevpaytm")
+            else f"=== {title} === \nContributors: integrationdevpaytm")
     return f"{head}\nStable tag: {version}\n\n== Changelog ==\n\n= {version} =\n* Fixes.\n"
 
 
