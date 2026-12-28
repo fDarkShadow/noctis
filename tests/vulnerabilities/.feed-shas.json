@@ -956,7 +956,7 @@
   "popping-content-light/CVE-2025-32115.yaml": "f18e23803f212c969fb56aa3f3f8b33dec618ace4d1c5e14c2bd6e3bdde09c97",
   "qr-master/CVE-2025-32116.yaml": "d13a7da3b89b0626da641c21c4acc1836ad8659ec3bb31b02725471d774a2d16",
   "wordpress-dsdownloadlist/CVE-2024-50507.yaml": "51337e85952e908d8910dc352806f7d481d0152635434847735ae993ad6416fe",
-  "wordpress-lbg-audio8-html5-radio-ads/CVE-2025-31925.yaml": "f25caac589919507daf7b1522c2038e7d32942e13d94b669d71aee7c1d6bfd1b",
+  "wordpress-lbg-audio8-html5-radio-ads/CVE-2025-31925.yaml": "408de5a346f8f3879f774ee1b6fac9b02d61a828ab58693bf173da88e9e31ed8",
   "wordpress-matix-popup-builder/CVE-2024-52382.yaml": "847771f9d354c119cf1110e0aee6599488f5a55d3ea791db0e6d8e36ead339e0",
   "wordpress-pegapoll/CVE-2024-50490.yaml": "8933ab611d5395f116d80e4010b267165ebf850299484230d1904b147c0c40b4",
   "wordpress-realty-workstation/CVE-2024-50489.yaml": "046b926e182084fddaabfaadfd54ec0ef8c078e86c7ed721446d922ef5e7bd53",
