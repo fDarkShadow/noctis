@@ -25383,6 +25383,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-nd-booking/CVE-2025-39526
 - wordpress-seur/CVE-2025-46474
 
+## sexbundle-lot-mock
+- wordpress-off-page-seo/CVE-2025-23554
+- wordpress-sexbundle/CVE-2025-23551
+- wordpress-texteller/CVE-2025-23552
+- wordpress-ui-slider-filter-by-price/CVE-2025-23555
+- wordpress-userbase-access-control/CVE-2025-23553
+
 ## sfs-ez-hotscripts-mock
 - sfs-ez-hotscripts/CVE-2008-6237
 
