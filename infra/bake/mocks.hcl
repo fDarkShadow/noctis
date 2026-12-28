@@ -2875,6 +2875,7 @@ group "default" {
     "kiwire-mock",
     "kiwix-1032-mock",
     "kkfileview-mock",
+    "kkwangen-antiddos-viperbar-mock",
     "klaviyo-havoc-lot4190-mock",
     "klik-socialmediawebsite-mock",
     "kloxo-mock",
@@ -6350,6 +6351,7 @@ group "default" {
     "wordpress-community-events-11995-mock",
     "wordpress-community-events-12646-mock",
     "wordpress-contact-form-by-supsystic-mock",
+    "wordpress-contact-seotools-xss-mock",
     "wordpress-content-no-cache-mock",
     "wordpress-copypress-rest-api-mock",
     "wordpress-coschool-mock",
@@ -6834,6 +6836,7 @@ group "default" {
     "wp-business-intelligence-mock",
     "wp-businessdirectory-mock",
     "wp-captivate-rabbit-mock",
+    "wp-cards-breezing-mock",
     "wp-catcat-btf-mock",
     "wp-catgrid-4117-mock",
     "wp-ccb-12529-mock",
@@ -7069,6 +7072,7 @@ group "default" {
     "wp-lot61-mock",
     "wp-lot6116-mock",
     "wp-lot6131-mock",
+    "wp-lot6147-mock",
     "wp-lot628-mock",
     "wp-lot631-mock",
     "wp-lot711-2026-mock",
@@ -7111,6 +7115,7 @@ group "default" {
     "wp-property-uploadify-upload-mock",
     "wp-proplayer-mock",
     "wp-rankology-empik-tableon-kata-bao-mock",
+    "wp-readme-apbar-mock",
     "wp-readme-uix-map-mock",
     "wp-realestate-manager-mock",
     "wp-realty-xss-mock",
@@ -33205,6 +33210,15 @@ target "kkfileview-mock" {
   context    = "../docker/kkfileview-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/kkfileview-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "kkwangen-antiddos-viperbar-mock" {
+  name       = "kkwangen-antiddos-viperbar-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/kkwangen-antiddos-viperbar-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/kkwangen-antiddos-viperbar-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -64300,6 +64314,15 @@ target "wordpress-contact-form-by-supsystic-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-contact-seotools-xss-mock" {
+  name       = "wordpress-contact-seotools-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-contact-seotools-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-contact-seotools-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-content-no-cache-mock" {
   name       = "wordpress-content-no-cache-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -68656,6 +68679,15 @@ target "wp-captivate-rabbit-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wp-cards-breezing-mock" {
+  name       = "wp-cards-breezing-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-cards-breezing-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-cards-breezing-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wp-catcat-btf-mock" {
   name       = "wp-catcat-btf-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -70771,6 +70803,15 @@ target "wp-lot6131-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wp-lot6147-mock" {
+  name       = "wp-lot6147-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-lot6147-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-lot6147-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wp-lot628-mock" {
   name       = "wp-lot628-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -71146,6 +71187,15 @@ target "wp-rankology-empik-tableon-kata-bao-mock" {
   context    = "../docker/wp-rankology-empik-tableon-kata-bao-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-rankology-empik-tableon-kata-bao-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-readme-apbar-mock" {
+  name       = "wp-readme-apbar-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-readme-apbar-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-readme-apbar-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
