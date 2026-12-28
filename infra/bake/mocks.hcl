@@ -5143,6 +5143,7 @@ group "default" {
     "siyuan-publish-access-mock",
     "skadate-blogs-xss-mock",
     "skalinks-mock",
+    "sktdonation-bsk-readme-mock",
     "skull-splitter-guestbook-mock",
     "skybox-view-mock",
     "sleekplan-slider-killer-timeline-mock",
@@ -53477,6 +53478,15 @@ target "skalinks-mock" {
   context    = "../docker/skalinks-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/skalinks-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sktdonation-bsk-readme-mock" {
+  name       = "sktdonation-bsk-readme-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sktdonation-bsk-readme-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sktdonation-bsk-readme-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

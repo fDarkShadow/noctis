@@ -26255,6 +26255,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## skalinks-mock
 - skalinks/CVE-2009-0451
 
+## sktdonation-bsk-readme-mock
+- wordpress-bsk-gravity-forms-custom-validation/CVE-2025-24545
+- wordpress-dk-white-label/CVE-2025-24541
+- wordpress-skt-donation/CVE-2025-24535
+- wordpress-thrivedesk/CVE-2025-24536
+- wordpress-wallets/CVE-2025-24544
+
 ## skull-splitter-guestbook-mock
 - skull-splitter-guestbook/skull-splitter-guestbook-html-injection-version
 
