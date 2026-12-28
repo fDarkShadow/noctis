@@ -5273,6 +5273,7 @@ group "default" {
     "sp-client-document-manager-mock",
     "sp-property-avideo-2026-mock",
     "spamass-milter-mock",
+    "spamblocker-abapayway-mock",
     "spark-mock",
     "sparkleblog-mock",
     "sparkview-mock",
@@ -54664,6 +54665,15 @@ target "spamass-milter-mock" {
   context    = "../docker/spamass-milter-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/spamass-milter-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "spamblocker-abapayway-mock" {
+  name       = "spamblocker-abapayway-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/spamblocker-abapayway-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/spamblocker-abapayway-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
