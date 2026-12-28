@@ -13105,6 +13105,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-advanced-database-cleaner/CVE-2022-2173
 - wordpress-advanced-database-cleaner/CVE-2022-46813
 - wordpress-advanced-database-cleaner/CVE-2023-49764
+- wordpress-advanced-dynamic-pricing-for-woocommerce/CVE-2025-24632
 - wordpress-advanced-post-block/CVE-2024-0908
 - wordpress-advanced-schedule-posts/CVE-2024-0249
 - wordpress-advanced-woo-search/CVE-2020-12070
@@ -13198,6 +13199,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-barcode-scanner/CVE-2026-62118
 - wordpress-bbpress/CVE-2020-13487
 - wordpress-bbpress/CVE-2020-13693
+- wordpress-beacon-by/CVE-2025-24637
 - wordpress-beaver-builder/CVE-2024-1038
 - wordpress-beaver-builder/CVE-2024-43926
 - wordpress-beaver-powerpack/CVE-2024-43330
@@ -13474,6 +13476,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-embedpress/CVE-2024-31284
 - wordpress-embedpress/CVE-2024-43328
 - wordpress-emojination-theme/CVE-2026-62014
+- wordpress-empty-tags-remover/CVE-2025-24640
 - wordpress-enable-media-replace/CVE-2022-2554
 - wordpress-enable-media-replace/CVE-2023-0255
 - wordpress-enable-media-replace/CVE-2023-4643
@@ -22961,6 +22964,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## paytef-mock
 - paytef/CVE-2025-61234
+
+## paytm-donation-mock
+- wordpress-paytm-donation/CVE-2025-24635
 
 ## pbboard-admin-lfi-mock
 - pbboard/pbboard-admin-page-lfi

@@ -4202,6 +4202,7 @@ group "default" {
     "payload-25544-mock",
     "paypal-merchant-sdk-6099-mock",
     "paytef-mock",
+    "paytm-donation-mock",
     "pbboard-admin-lfi-mock",
     "pbboard-mock",
     "pcanywhere-data-tcp-mock",
@@ -45041,6 +45042,15 @@ target "paytef-mock" {
   context    = "../docker/paytef-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/paytef-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "paytm-donation-mock" {
+  name       = "paytm-donation-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/paytm-donation-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/paytm-donation-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
