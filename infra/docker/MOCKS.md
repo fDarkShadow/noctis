@@ -18717,6 +18717,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-simply-rets/CVE-2025-31011
 - wordpress-themify-folo-theme/CVE-2025-31013
 
+## lot6168-2025-mock
+- wordpress-simple-contact-forms/CVE-2025-31615
+- wordpress-spare-theme/CVE-2025-31638
+- wordpress-ticket-help-desk-system-lite/CVE-2025-31626
+- wordpress-useinfluence/CVE-2025-31625
+- wordpress-wp-post-modules-elementor/CVE-2025-31636
+
 ## lot6169-wp-mock
 - wordpress-awesome-logos/CVE-2025-31899
 - wordpress-lexicata/CVE-2025-31900
