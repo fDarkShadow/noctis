@@ -786,6 +786,7 @@ group "default" {
     "chyrp-2744-mock",
     "chyrp-mock",
     "cilem-haber-mock",
+    "circutor-tcp2rs-mock",
     "cis-manager-mock",
     "cisco-ace-detect-mock",
     "cisco-apic-detect-mock",
@@ -6973,6 +6974,7 @@ group "default" {
     "wp-shortcode-4113-mock",
     "wp-shortcode-lot4114-mock",
     "wp-sicaptcha-5190-mock",
+    "wp-sight-helper-vat-mock",
     "wp-signup-signin-mock",
     "wp-simple-ads-manager-mock",
     "wp-simple-photo-gallery-mock",
@@ -14337,6 +14339,15 @@ target "cilem-haber-mock" {
   context    = "../docker/cilem-haber-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cilem-haber-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "circutor-tcp2rs-mock" {
+  name       = "circutor-tcp2rs-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/circutor-tcp2rs-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/circutor-tcp2rs-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -69735,6 +69746,15 @@ target "wp-sicaptcha-5190-mock" {
   context    = "../docker/wp-sicaptcha-5190-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-sicaptcha-5190-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-sight-helper-vat-mock" {
+  name       = "wp-sight-helper-vat-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-sight-helper-vat-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-sight-helper-vat-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
