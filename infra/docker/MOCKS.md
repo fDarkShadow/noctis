@@ -9428,6 +9428,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-arprice/CVE-2024-49688
 - wordpress-arprice/CVE-2024-49700
 - wordpress-assistant/CVE-2024-33538
+- wordpress-attach-gallery-posts/CVE-2025-23441
+- wordpress-author-showcase/CVE-2025-23443
 - wordpress-authorizer/CVE-2026-103752
 - wordpress-automation-web-platform/CVE-2026-14281
 - wordpress-automation-web-platform/CVE-2026-77264
@@ -9875,6 +9877,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-simple-form/CVE-2026-118235
 - wordpress-simple-page-access-restriction/CVE-2024-11295
 - wordpress-simple-retail-menus/CVE-2025-69387
+- wordpress-simple-shortcode-buttons/CVE-2025-23449
 - wordpress-simple-user-registration/CVE-2024-53810
 - wordpress-simple-user-registration/CVE-2025-4334
 - wordpress-simpleform-contact-form-submissions/CVE-2024-10884
@@ -9882,6 +9885,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-slicewp/CVE-2024-47388
 - wordpress-smartcrawl-seo/CVE-2024-3287
 - wordpress-smartseo-theme/CVE-2025-49401
+- wordpress-smooth-dynamic-slider/CVE-2025-23447
 - wordpress-smsify/CVE-2024-54324
 - wordpress-smtp-amazon-ses/CVE-2025-3434
 - wordpress-social-polls-by-opinionstage/CVE-2025-53328
@@ -28197,6 +28201,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## visionatrix-mock
 - visionatrix/CVE-2025-49126
+
+## visual-slider-mock
+- wordpress-visual-slider/CVE-2025-23448
 
 ## visual-synapse-mock
 - visual-synapse/CVE-2010-3743

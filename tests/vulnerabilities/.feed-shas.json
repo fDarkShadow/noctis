@@ -19527,5 +19527,10 @@
   "wordpress-theme-smartmag/CVE-2024-37930.yaml": "aa9b895beb5c42bcee754694d3926a289c8707e5e993d35f7c97ae26839f9b7e",
   "wordpress-ms-lms-starter-theme/CVE-2024-43990.yaml": "69c7d5e8f3d59d3ef191adc3161c59f0e4aff96fa7d0f11ceab4acdcdfb675cc",
   "cadwyn/CVE-2025-53528.yaml": "10c3f10322dc3e09a1a09aa07b0520ab8edc36f1b7e3483f328faf6d887a1704",
-  "yeswiki/CVE-2025-24017.yaml": "81a6deb2aa3b279658413dadaeeacdc7e8a34c70e1d9b63c255e87def793c3cb"
+  "yeswiki/CVE-2025-24017.yaml": "81a6deb2aa3b279658413dadaeeacdc7e8a34c70e1d9b63c255e87def793c3cb",
+  "wordpress-attach-gallery-posts/CVE-2025-23441.yaml": "861524ee847b8047f4dfcb395a9d6e20337816331a8d31e2a9aa18056a209265",
+  "wordpress-author-showcase/CVE-2025-23443.yaml": "c897f005dff1931c7d5a412f55982e0dd3420021b305ea91d48748a1fa2129b2",
+  "wordpress-simple-shortcode-buttons/CVE-2025-23449.yaml": "9d456468ca559140a5bd9a5587f74777c5e3f746944b4711b285f6db53094208",
+  "wordpress-smooth-dynamic-slider/CVE-2025-23447.yaml": "b12286f7bdb0fa004dab93c81a1659f753a2810da4db5a642d11669c9135212a",
+  "wordpress-visual-slider/CVE-2025-23448.yaml": "b41be6fdfa5bc24da8f9e11c46086c0ac573076b259994e1ac1ed2f2a106f1f5"
 }
