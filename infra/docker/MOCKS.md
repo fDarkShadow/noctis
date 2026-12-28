@@ -13356,6 +13356,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-email-subscribers/CVE-2024-4295
 - wordpress-email-subscribers/CVE-2024-6172
 - wordpress-email-subscription-popup/CVE-2024-27960
+- wordpress-emarksheet/CVE-2025-23599
 - wordpress-embedpress/CVE-2024-31274
 - wordpress-embedpress/CVE-2024-31284
 - wordpress-embedpress/CVE-2024-43328
@@ -13855,6 +13856,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-nitropack/CVE-2023-52121
 - wordpress-noo-jobmonster-theme/CVE-2024-37928
 - wordpress-notificationx/CVE-2024-1698
+- wordpress-notifikacie-sk/CVE-2025-23596
 - wordpress-notify-odoo/CVE-2024-56299
 - wordpress-ocean-extra/CVE-2019-16250
 - wordpress-ocean-extra/CVE-2021-25104
@@ -13887,6 +13889,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-oshine-modules/CVE-2024-44044
 - wordpress-oshine-modules/CVE-2024-44055
 - wordpress-otp-login/CVE-2026-8760
+- wordpress-page-health-o-meter/CVE-2025-23595
 - wordpress-page-parts/CVE-2024-11360
 - wordpress-page-scroll-to-id/CVE-2022-4449
 - wordpress-pagelayer/CVE-2020-35944
@@ -14036,6 +14039,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-real-time-validation-for-gravity-forms/CVE-2025-48330
 - wordpress-realhomes-theme/CVE-2024-32444
 - wordpress-realhomes-theme/CVE-2025-49867
+- wordpress-reciply/CVE-2025-23598
 - wordpress-reconstruction-theme/CVE-2024-52417
 - wordpress-recover-exit/CVE-2026-9662
 - wordpress-recover-wc-abandoned-cart/CVE-2025-47608
@@ -24713,6 +24717,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## riello-netman-71318-mock
 - riello-netman/CVE-2025-71318
+
+## rio-photo-gallery-wp-mock
+- wordpress-rio-photo-gallery/CVE-2025-23597
 
 ## rip-table-mock
 - general/rip-routing-table-exposed
