@@ -4,7 +4,7 @@
 PRODUCT: dictionary, wpqc, getsocial, globalgallery or ezfc. MODE: vuln (last affected version), patched (first
 version outside the CVE range). PREFIX: subdirectory WordPress is installed in. OTHER: another product under the same
 paths. SOURCE (paid plugins): readme (default), assets (home page only), both, or libs (only bundled libraries and
-files carrying the WordPress version). BLOCK: the PHP scripts answer 403. ESCAPE: the term is HTML-escaped (always in patched mode).
+files carrying the WordPress version). BLOCK: the PHP scripts answer 403 (all, or "search" for search-word.php only). ESCAPE: the term is HTML-escaped (always in patched mode).
 VERSION_OVERRIDE: version to publish instead of the MODE one.
 """
 import html
@@ -86,7 +86,7 @@ class Handler(BaseHTTPRequestHandler):
         field = {BASE + "search-word.php": "term", BASE + "show-random.php": "word_override"}.get(path)
         if PRODUCT != "dictionary" or field is None or OTHER:
             self._send(404, "Not found", "text/plain")
-        elif BLOCK:
+        elif BLOCK and (BLOCK != "search" or field == "term"):
             self._send(403, "Forbidden", "text/plain")
         else:
             word = form.get(field, [""])[0]

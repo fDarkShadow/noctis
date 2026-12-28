@@ -11,7 +11,7 @@
   "sadfile/CVE-2026-160551.yaml": "62adb488bf2afb502a1317b1e13d4928a2dc1ee10ee7068f2d8278dfc456a9b4",
   "umbrel/CVE-2024-49379.yaml": "a6c26f179ddb6e2ddf8056d219e331e9b75a9b79a3634d23cbd93ab1adff2c4e",
   "wondercms/CVE-2026-160192.yaml": "3c80fb8806602ee5b539dd3874182afce326689c09e70b53c96cc2fede6c0b58",
-  "wordpress-dictionary/CVE-2025-15697.yaml": "4537d23e4e517760831892e5053784bb112f21588c2c8a126c93536505596530",
+  "wordpress-dictionary/CVE-2025-15697.yaml": "5bf9f3e1a6ef50e87bb10a09661af11e8e4d43256dcb798e72814b47e4ed8dea",
   "wordpress-ez-form-calculator-premium/CVE-2025-22282.yaml": "b411fbc2ab0e3eb6018b3e4279874de93a89d9881cea808cff429abfa5ca4297",
   "wordpress-getsocial/CVE-2025-22283.yaml": "9cdb410c466f654b79d028bba7903a2b7783a9b10db8f584d56f38657647ef45",
   "wordpress-global-gallery/CVE-2025-22263.yaml": "8910c33bfbd34d5af1821695a58233ee5f6b6d634ccf7bcfde7a8d3b70e1f10c",
