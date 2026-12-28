@@ -25252,6 +25252,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## refbase-mock
 - refbase/CVE-2015-6007
 
+## regfields-gapp-sharebang-superedit-mock
+- wordpress-auto-login-after-registration/CVE-2025-49946
+- wordpress-extendons-registration-fields/CVE-2025-49947
+- wordpress-gappointments/CVE-2025-49951
+- wordpress-sharebang/CVE-2025-49953
+- wordpress-wp-super-edit/CVE-2025-49948
+
 ## register-plus-redux-xss-mock
 - wordpress-register-plus-redux/register-plus-redux-register-form-xss
 
