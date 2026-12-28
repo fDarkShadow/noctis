@@ -612,6 +612,7 @@ group "default" {
     "broadlight-gateway-getconf-mock",
     "broadwin-webaccess-detect-mock",
     "brocade-fabricos-detect-mock",
+    "brook-web-mock",
     "brother-1056-mock",
     "brother-48050-mock",
     "brother-debut-mock",
@@ -4073,6 +4074,7 @@ group "default" {
     "oscommerce-uninstall-lfi-mock",
     "oscommerce-unprotected-admin-mock",
     "oscss-mock",
+    "oshmi-mock",
     "ossec-authd-detect-mock",
     "ossec-wui-searchid-mock",
     "ossim-detect-mock",
@@ -4143,6 +4145,7 @@ group "default" {
     "papercut-27350-mock",
     "papercut-81578-mock",
     "papercut-mock",
+    "papercut-smtp-mock",
     "papoo-cms-index-path-xss-mock",
     "parasite-mothership-mock",
     "parse-server-30941-mock",
@@ -12818,6 +12821,15 @@ target "brocade-fabricos-detect-mock" {
   context    = "../docker/brocade-fabricos-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/brocade-fabricos-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "brook-web-mock" {
+  name       = "brook-web-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/brook-web-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/brook-web-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -43791,6 +43803,15 @@ target "oscss-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "oshmi-mock" {
+  name       = "oshmi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/oshmi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/oshmi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "ossec-authd-detect-mock" {
   name       = "ossec-authd-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -44414,6 +44435,15 @@ target "papercut-mock" {
   context    = "../docker/papercut-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/papercut-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "papercut-smtp-mock" {
+  name       = "papercut-smtp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/papercut-smtp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/papercut-smtp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
