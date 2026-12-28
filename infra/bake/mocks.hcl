@@ -7069,7 +7069,6 @@ group "default" {
     "wp-lot61-mock",
     "wp-lot6116-mock",
     "wp-lot6131-mock",
-    "wp-lot6146-mock",
     "wp-lot628-mock",
     "wp-lot631-mock",
     "wp-lot711-2026-mock",
@@ -7414,6 +7413,7 @@ group "default" {
     "zenith-tracker-mock",
     "zenml-mock",
     "zenphoto-mock",
+    "zenphotopress-gravity2pdf-mock",
     "zentao-mock",
     "zenworks-mobile-1081-mock",
     "zenworks-mobile-1082-mock",
@@ -70773,15 +70773,6 @@ target "wp-lot6131-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
-target "wp-lot6146-mock" {
-  name       = "wp-lot6146-mock-${variant}"
-  matrix     = { variant = ["vuln", "patched"] }
-  context    = "../docker/wp-lot6146-mock"
-  dockerfile = "Dockerfile.${variant}"
-  tags       = ["noctis/wp-lot6146-mock:${variant}"]
-  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
-}
-
 target "wp-lot628-mock" {
   name       = "wp-lot628-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -73868,6 +73859,15 @@ target "zenphoto-mock" {
   context    = "../docker/zenphoto-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/zenphoto-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "zenphotopress-gravity2pdf-mock" {
+  name       = "zenphotopress-gravity2pdf-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/zenphotopress-gravity2pdf-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/zenphotopress-gravity2pdf-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
