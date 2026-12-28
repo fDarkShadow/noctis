@@ -1,4 +1,9 @@
 {
+  "widgetize-pages-light/CVE-2025-22313.yaml": "2fefd87f9e04262d938cfe88d53a279f0bdc5b184fa3e4b0a9f01238bf56c91a",
+  "food-store/CVE-2025-22314.yaml": "20d33f470fe9425254d1da59ddfe541d8894328124a5feefb6dcb830d60374a0",
+  "gallery-images-ape/CVE-2025-22317.yaml": "a3010326f3b00690edaf4239adce75b31dcd26cd6aa5878f59a38310a509be9d",
+  "userpro/CVE-2025-22322.yaml": "252f4a143ab05d43776bf9be6a410ca0dd91fb66e0edcd16090dfd752de5ff88",
+  "oz-canonical/CVE-2025-22324.yaml": "c04c8cab1afe47c31b57c4df1f3a05095316adb935eb16bf10637ed83d415341",
   "wordpress-5centscdn/CVE-2025-22326.yaml": "4c9cc680c16dcb058aeb897782425064bc31de852583746bd6a93985d85af974",
   "wordpress-mg-parallax-slider/CVE-2025-22330.yaml": "a41be9c1ca54e53226add3f9ec3f30c72ef9ac290b09361ec274edb8e6794cd2",
   "wordpress-cf7save-extension/CVE-2025-22331.yaml": "0adc08fee15ef8172d3556dd6e39cb1ea8c004f3a9eb547ef68b183995e3f1d1",
