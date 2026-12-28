@@ -1183,6 +1183,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## astium-mock
 - astium/CVE-2013-10043
 
+## astro-sourcemap-mock
+- astro/CVE-2024-56159
+
 ## astroid-21628-mock
 - astroid-framework/CVE-2026-21628
 
@@ -32415,6 +32418,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-filebird-document-library/CVE-2024-37504
 - wordpress-wp-accessibility-helper/CVE-2024-37926
 - wordpress-wp2speed/CVE-2024-37924
+
+## wp-lot5411-mock
+- wordpress-floating-action-buttons/CVE-2024-56238
+- wordpress-opengraph/CVE-2024-5615
+- wordpress-piotnet-addons-for-elementor/CVE-2024-5614
+- wordpress-securesubmit/CVE-2024-56270
 
 ## wp-lot557-2026-mock
 - lms/CVE-2026-129961

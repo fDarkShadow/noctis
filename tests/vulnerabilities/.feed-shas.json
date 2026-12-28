@@ -1,4 +1,9 @@
 {
+  "astro/CVE-2024-56159.yaml": "c5dacac0d7e2a3c866571379f138a3c3002af942869d030ccf7927bb42015fa5",
+  "wordpress-floating-action-buttons/CVE-2024-56238.yaml": "8dd680f487e4227be8b01ed769a2d3cf50bb4c50f09181ede183d9ba92bca050",
+  "wordpress-opengraph/CVE-2024-5615.yaml": "e3bf0e4c77d3ee243438f98f05ea5ca33fd5add000e83f5f9308b6c14bcba9b2",
+  "wordpress-piotnet-addons-for-elementor/CVE-2024-5614.yaml": "dd55f3399bedbfad64719beef391a855a81d1403a547e2e3d2d5ead82dd2e865",
+  "wordpress-securesubmit/CVE-2024-56270.yaml": "9bedea23081afe4779ed99b36c2e0c543db28ce17a1e04ed91291fa9d691cd8d",
   "wordpress-wp-accessibility-helper/CVE-2024-37926.yaml": "ed0f7d4ceb16118c73e116f87e61dfcf069e9a21c1c4e84a30637056ee83ccfb",
   "wordpress-wp2speed/CVE-2024-37924.yaml": "4fb9ee885b9c06c76b7676e37380cdaabf9323e2802c2714acc046f2ebb48a9b",
   "wordpress-chained-quiz/CVE-2024-37921.yaml": "83760ea41efbedd0261aed2d14d90b8b16c4868d011934859c11001b4462dfd6",
