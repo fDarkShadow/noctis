@@ -793,6 +793,7 @@ group "default" {
     "chromic-pdf-mock",
     "chronoframe-mock",
     "chuanhuchatgpt-mock",
+    "church-seo-doodlez-nearest-meta-mock",
     "churchcrm-25895-mock",
     "churchcrm-39339-mock",
     "chyrp-2743-mock",
@@ -1065,6 +1066,7 @@ group "default" {
     "crestron-airmedia-detection-mock",
     "crestron-airmedia-mock",
     "crmeb-mock",
+    "crmperks-mailster-cleanup-mock",
     "crontab-ui-mock",
     "crushftp-31161-mock",
     "crushftp-mock",
@@ -1515,6 +1517,7 @@ group "default" {
     "ds3-authserver-mock",
     "dscribe-register-xss-mock",
     "dsgvo-google-web-fonts-mock",
+    "dsgvo-lot6100-mock",
     "dsx-communication-device-detect-mock",
     "dsx-communication-mock",
     "dtls-detect-mock",
@@ -2273,6 +2276,7 @@ group "default" {
     "hss-swift-footer-mock",
     "hsts-detect-mock",
     "ht-contactform-mock",
+    "ht-event-wp-xss-mock",
     "htdig-2010-mock",
     "htdig-mock",
     "html5-video-player-4534-mock",
@@ -4209,6 +4213,7 @@ group "default" {
     "payload-25544-mock",
     "paypal-merchant-sdk-6099-mock",
     "paytef-mock",
+    "paytm-donation-mock",
     "pbboard-admin-lfi-mock",
     "pbboard-mock",
     "pcanywhere-data-tcp-mock",
@@ -7049,6 +7054,7 @@ group "default" {
     "wp-lot6079-mock",
     "wp-lot6092-mock",
     "wp-lot61-mock",
+    "wp-lot6116-mock",
     "wp-lot628-mock",
     "wp-lot631-mock",
     "wp-lot711-2026-mock",
@@ -7091,6 +7097,7 @@ group "default" {
     "wp-property-uploadify-upload-mock",
     "wp-proplayer-mock",
     "wp-rankology-empik-tableon-kata-bao-mock",
+    "wp-readme-uix-map-mock",
     "wp-realestate-manager-mock",
     "wp-realty-xss-mock",
     "wp-recall-32709-mock",
@@ -14552,6 +14559,15 @@ target "chuanhuchatgpt-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "church-seo-doodlez-nearest-meta-mock" {
+  name       = "church-seo-doodlez-nearest-meta-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/church-seo-doodlez-nearest-meta-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/church-seo-doodlez-nearest-meta-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "churchcrm-25895-mock" {
   name       = "churchcrm-25895-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -16985,6 +17001,15 @@ target "crmeb-mock" {
   context    = "../docker/crmeb-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/crmeb-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "crmperks-mailster-cleanup-mock" {
+  name       = "crmperks-mailster-cleanup-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/crmperks-mailster-cleanup-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/crmperks-mailster-cleanup-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -21014,6 +21039,15 @@ target "dsgvo-google-web-fonts-mock" {
   context    = "../docker/dsgvo-google-web-fonts-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dsgvo-google-web-fonts-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dsgvo-lot6100-mock" {
+  name       = "dsgvo-lot6100-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dsgvo-lot6100-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dsgvo-lot6100-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -27800,6 +27834,15 @@ target "ht-contactform-mock" {
   context    = "../docker/ht-contactform-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ht-contactform-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ht-event-wp-xss-mock" {
+  name       = "ht-event-wp-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ht-event-wp-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ht-event-wp-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -45119,6 +45162,15 @@ target "paytef-mock" {
   context    = "../docker/paytef-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/paytef-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "paytm-donation-mock" {
+  name       = "paytm-donation-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/paytm-donation-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/paytm-donation-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -70570,6 +70622,15 @@ target "wp-lot61-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wp-lot6116-mock" {
+  name       = "wp-lot6116-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-lot6116-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-lot6116-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wp-lot628-mock" {
   name       = "wp-lot628-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -70945,6 +71006,15 @@ target "wp-rankology-empik-tableon-kata-bao-mock" {
   context    = "../docker/wp-rankology-empik-tableon-kata-bao-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-rankology-empik-tableon-kata-bao-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-readme-uix-map-mock" {
+  name       = "wp-readme-uix-map-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-readme-uix-map-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-readme-uix-map-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
