@@ -9861,6 +9861,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-file-icons/CVE-2025-27288
 - wordpress-filestack-upload/CVE-2024-11462
 - wordpress-finag-theme/CVE-2025-60237
+- wordpress-finale-lite/CVE-2025-52736
 - wordpress-fix-multiple-redirects/CVE-2025-48092
 - wordpress-flagged-content/CVE-2025-27284
 - wordpress-flashfader/CVE-2025-27279
@@ -10073,6 +10074,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-noo-jobmonster-theme/CVE-2025-5397
 - wordpress-noo-jobmonster-theme/CVE-2025-54738
 - wordpress-nuts-theme/CVE-2026-62006
+- wordpress-oik-privacy-policy/CVE-2025-52743
 - wordpress-ok-poster-group/CVE-2025-30544
 - wordpress-olivia-theme/CVE-2024-56014
 - wordpress-one-login/CVE-2025-23974
@@ -10099,6 +10101,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-peepso/CVE-2024-11447
 - wordpress-penci-bookmark-follow/CVE-2025-49909
 - wordpress-pennews/CVE-2025-64223
+- wordpress-pets/CVE-2025-52742
 - wordpress-photo-gallery/CVE-2024-33586
 - wordpress-piotnet-addons-for-elementor-pro/CVE-2024-33633
 - wordpress-piotnet-addons-for-elementor-pro/CVE-2024-33634
@@ -10111,6 +10114,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-policy-genius/CVE-2024-13219
 - wordpress-popup-builder/CVE-2026-89270
 - wordpress-popup-by-supsystic/CVE-2026-18322
+- wordpress-post-connector/CVE-2025-52741
 - wordpress-powerpress-multisite/CVE-2025-31436
 - wordpress-prague/CVE-2025-15654
 - wordpress-premmerce-search/CVE-2025-60194
@@ -10183,6 +10187,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-s2member/CVE-2025-58998
 - wordpress-s2member/CVE-2025-62023
 - wordpress-saasplate-core/CVE-2025-69309
+- wordpress-sala-theme/CVE-2025-52739
 - wordpress-scalenut/CVE-2025-68882
 - wordpress-scape-theme/CVE-2025-60213
 - wordpress-scw-seat-reservation/CVE-2024-13344
