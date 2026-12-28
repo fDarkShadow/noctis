@@ -10977,6 +10977,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - joomla/CVE-2026-73373
 - jsherp/CVE-2025-55368
 - kace/CVE-2025-32977
+- kentico/CVE-2024-12907
 - kibana/CVE-2018-17245
 - kibana/CVE-2018-17246
 - kibana/CVE-2018-3818
@@ -12763,6 +12764,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - typo3/CVE-2025-59021
 - typo3/CVE-2025-59022
 - uhotelbooking/CVE-2019-25530
+- umbrel/CVE-2024-49379
 - usebb/usebb-rss-forum-permission-bypass
 - usermin/CVE-2007-3156
 - usermin/CVE-2014-3883
@@ -30514,6 +30516,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-moving-users/CVE-2024-12637
 - wordpress-rsvp/CVE-2024-12711
 - wordpress-school-management/CVE-2024-12610
+- wordpress-school-management/CVE-2024-12611
 - wordpress-tickera/CVE-2024-12578
 
 ## wordpress-lot5342-mock

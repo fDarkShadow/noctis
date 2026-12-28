@@ -1,6 +1,8 @@
 {
   "gocd/CVE-2024-28866.yaml": "fe8556907b4320a388873aa3fbb8ec7e6da7bf96b6f52fea658733a4eb3b44a6",
+  "kentico/CVE-2024-12907.yaml": "d21f7a5f332c4b5b3ca96a49464b5e219042427629f15d37aa4bc36e345bbe00",
   "phpldapadmin/CVE-2024-9101.yaml": "44e05235cc4b397192d7472dd665d7068b5591b4e16b82a5e258505cbd8e8595",
+  "umbrel/CVE-2024-49379.yaml": "a6c26f179ddb6e2ddf8056d219e331e9b75a9b79a3634d23cbd93ab1adff2c4e",
   "wordpress-acurax-maintenance-mode/CVE-2024-35749.yaml": "f62c4e3bd50fa3456fa736b31e9da6e35e54c557f00659efee49fec1cc314c22",
   "wordpress-maintenance-redirect-animation/CVE-2024-43944.yaml": "9726cb4d1b0c6f823a62d585b32051cce7227d76502c355126db9e3994b17c79",
   "wordpress-maintenance-redirect/CVE-2024-45453.yaml": "24c2d5ec6891546356d3275ba55be333e0ed5e0c4ac0dc39f7ebaa9ad9772bdd",
@@ -16,6 +18,7 @@
   "github-enterprise/CVE-2024-6336.yaml": "3c3c80da11e8d8384411794c25351d14802c09febd7c350cb9a9b1725bb5486d",
   "wordpress-duplicator/CVE-2024-6210.yaml": "32e6fdc57f0381bdf0f9b60a28717b7ecc75dfcd1f2adcbf364248c5c731263c",
   "wordpress-give/CVE-2024-5939.yaml": "77a752145e62d29ab34085518080bf8665be46fc603dd88a98e4e42b5c98d87c",
+  "wordpress-school-management/CVE-2024-12611.yaml": "b689e3999b26a394ca24d2d285f86db92dddc6f1ba12d7281db803ebd76c6ad8",
   "wordpress-testimonial-widget/CVE-2024-7390.yaml": "7885ddeccfa0b8ed96e2150a78808c2c4a95a92b7d75d9f68038a5cef7c1e94b",
   "wordpress-ultimate-social-media-icons/CVE-2024-31435.yaml": "8b587d6e0793c06a98258d65b5114e64b35bbe6ee15c0f892145c5005a358f7d",
   "wordpress-woo-checkout-field-editor-pro/CVE-2024-8499.yaml": "e920678fabc0e988d93d1fda40531e89c79957e9482c70acbda5b867ef88df36",
