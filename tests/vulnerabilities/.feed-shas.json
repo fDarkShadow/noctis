@@ -1,16 +1,13 @@
 {
-<<<<<<< HEAD
   "wordpress-sight/CVE-2024-9025.yaml": "2403045cb75516f9606c23093896755fc4797d31d1d4ed41711ed8c1d03e9b40",
   "wordpress-wp-helper-lite/CVE-2024-9065.yaml": "6f69b8043372177ad0de4a045cc40ca74b62eb60f6b05a50bb186bfb649e64c0",
   "wordpress-eu-vat-for-woocommerce/CVE-2024-9189.yaml": "9ae6077eca392d16844d74d1e9a78fec1cae8bf7fc3e80bc8cb1b6c9f8768b93",
   "wordpress-peepso/CVE-2024-8988.yaml": "3b85bb39018d7f2a66da6ad669a94961522dc328c58698876e9ccb8c34d9d15f",
-  "circutor-tcp2rs/CVE-2024-8892.yaml": "49e45e9e59557994e1fc0dc6df93a7d9d68f778465365ce7e9689445218cc80d",
-=======
+  "circutor-tcp2rs/CVE-2024-8892.yaml": "276719342534eb93cf6d29fcfcbf729336207752ccc47aae0eb75ba99bbb6ca5",
   "openshift-console/CVE-2024-50312.yaml": "fd05df898ef0f20ecb18a0764cfbd449579d3c23764cf4391e2c3b56b2420120",
   "scoold/CVE-2024-50334.yaml": "accad45c4cf4185b3030a8663ed69caef98fc276b7aa6ae7d503d2dae553da72",
   "whatsupgold/CVE-2024-5018.yaml": "01fcf9e9ae56219ad84db461bd9ac801bcefe998ef28c3a1f58d1322b0e7059c",
   "whatsupgold/CVE-2024-5019.yaml": "7835d21b2a8534bf155d192e0c8379c16a330c6db357b51a5c4e6842023b2a22",
->>>>>>> origin/main
   "wordpress-leyka/CVE-2024-49252.yaml": "2e00966d1d0e790cf73d69223213912dd9599c504d9e22a76f3737f4bf595317",
   "wordpress-my-wp-brand/CVE-2024-49694.yaml": "2fd6a3b95f95e1017f8e5c9e4a951f3453e0228f6eb368f5929597eebfd76dca",
   "wordpress-schema-and-structured-data-for-wp/CVE-2024-49683.yaml": "91440b685c27ca1619a8f7f5964916a88601f4c87438a21dda9ee481daa52856",

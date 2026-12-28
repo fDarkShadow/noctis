@@ -1,5 +1,5 @@
 {
-  "CVE-2024-8892": {"primary":[],"secondary":[5.3]},
+  "CVE-2024-8892": {"primary":[9.1],"secondary":[5.3]},
   "CVE-2024-8988": {"primary":[],"secondary":[5.3]},
   "CVE-2024-9025": {"primary":[],"secondary":[5.3]},
   "CVE-2024-9065": {"primary":[],"secondary":[5.3]},
