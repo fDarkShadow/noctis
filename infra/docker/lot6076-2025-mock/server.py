@@ -4,7 +4,7 @@
 PRODUCT: fci, lir, clap, adsmiddle or tidy. MODE: vuln (last affected release) or patched (no plugin has a fixed
 release: clap escapes its input and lir announces a hypothetical later release; for the other three, whose checks
 read presence, the plugin has been removed). PREFIX: subdirectory WordPress is installed in. OTHER: another product
-under the same paths. CATCHALL: every path answers the same page that echoes the query escaped. AJAX (clap):
+under the same paths. FOLDER: another plugin folder name (tidy, for a manual install). CATCHALL: every path answers the same page that echoes the query escaped. AJAX (clap):
 "blocked" (a firewall answers 403 to the probe) or "inactive" (the site answers its normal page).
 """
 import html
@@ -55,7 +55,7 @@ def clap_button(post_id):
             f'<div id="wp_clap_do_{shown}" class="wp_clap_do"><a href="javascript:void(0);">Clap</a></div>')
 
 
-HOME = "<!DOCTYPE html>\n<html><head><title>Blog</title></head><body>Home</body></html>"
+HOME = "<!doctype html>\n<html><head><title>Blog</title></head><body>Home</body></html>"
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -74,6 +74,7 @@ class Handler(BaseHTTPRequestHandler):
         url = urlsplit(self.path)
         query = parse_qs(url.query)
         slug, name = SLUGS[PRODUCT]
+        slug = os.environ.get("FOLDER", slug)
         removed = not VULN and not OTHER and PRODUCT in ("fci", "adsmiddle", "tidy")
         if CATCHALL:
             self._send(200, f"<!DOCTYPE html><html><body>{html.escape(url.query)}</body></html>")
