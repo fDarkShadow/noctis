@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """MagnusBilling (CVE-2025-2609). vuln: build of 2025-03-11. patched: build of 2025-04-08.
-MOCK_VARIANT: other (another application's page with an old date)."""
+MOCK_VARIANT: other (another application's page with an old date), fix0321 (first fixed build, 2025-03-21)."""
 import html
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -34,6 +34,8 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(404, "Not found")
         title = "Billing portal" if VARIANT == "other" else "MagnusBilling"
         date = "Tue, 11 Mar 2025 23:27:00 GMT" if VULN else "Tue, 08 Apr 2025 15:35:00 GMT"
+        if VARIANT == "fix0321":
+            date = "Fri, 21 Mar 2025 19:30:00 GMT"
         body = ("<html><head><title>\n            %s\n        </title></head><body>"
                 "<script>document.getElementById('name-system')</script></body></html>" % title)
         return self._send(200, body, headers=[("Last-Modified", date)])

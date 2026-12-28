@@ -1,11 +1,9 @@
 #!/usr/bin/env python3
-"""WordPress with VR-Frases (CVE-2025-22636). vuln: 3.0.1, the quotes page echoes aut. patched: 4.1.0.
-MOCK_VARIANT: noform (4.0.1 readme, no quotes page), v402 (4.0.2: same Stable tag, ships the loader), escaped (4.0.1,
-quotes page escapes), other (another plugin's readme, no quotes page)."""
-import html
+"""WordPress with VR-Frases (CVE-2025-22636), version test. vuln: 3.0.1. patched: 4.1.0.
+MOCK_VARIANT: v401 (4.0.1, affected), v402 (4.0.2: same Stable tag, ships the loader), other (another plugin's readme)."""
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
-from urllib.parse import parse_qs, unquote, urlsplit
+from urllib.parse import urlsplit
 
 from mocklib import serve
 
@@ -31,24 +29,13 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
     def do_GET(self):
-        url = urlsplit(self.path)
-        query = parse_qs(url.query)
-        form = VARIANT == "escaped" or (VULN and VARIANT == "")
-        if url.path == "/wp-content/plugins/vr-frases/readme.txt":
+        path = urlsplit(self.path).path
+        if path == "/wp-content/plugins/vr-frases/readme.txt":
             title = "Some Other Plugin" if VARIANT == "other" else "VR-Frases"
-            tag = "4.0.1" if VARIANT in ("noform", "v402", "escaped", "other") else ("3.0.1" if VULN else "4.1.0")
+            tag = "4.0.1" if VARIANT in ("v401", "v402", "other") else ("3.0.1" if VULN else "4.1.0")
             return self._send(200, "=== %s ===\nContributors: x\nStable tag: %s\n" % (title, tag), "text/plain")
-        if url.path == "/wp-content/plugins/vr-frases/includes/vr-frases-loader.php" and VARIANT == "v402":
+        if path == "/wp-content/plugins/vr-frases/includes/vr-frases-loader.php" and VARIANT == "v402":
             return self._send(200, "")
-        if form and "rest_route" in query:
-            return self._send(200, '[{"link":"http:\\/\\/localhost\\/citas\\/"}]', "application/json")
-        if form and url.path == "/citas/":
-            author = query.get("aut", [""])[0]
-            if VARIANT == "escaped":
-                author = html.escape(author)
-            return self._send(200, '<span class="search-item">%s</span><form id="frases-searchform"></form>' % author)
-        if url.path == "/":
-            return self._send(200, '<html><body><a href="/citas/">Citas</a></body></html>')
         return self._send(404, "Not found")
 
 
