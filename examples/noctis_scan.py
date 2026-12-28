@@ -169,7 +169,7 @@ def rank(finding):
 @click.option("-t", "--target", "targets", multiple=True, metavar="HOST:PORT/SERVICE", help="Service to scan; repeatable.")
 @click.option("--api", default="http://127.0.0.1:8080", envvar="NOCTIS_API", help="noctis daemon.")
 @click.option("--tests", default="vulnerabilities/", help="Feeds to run.")
-@click.option("-c", "--concurrency", default=5, type=click.IntRange(1, 100), help="Tests run in parallel.")
+@click.option("-c", "--concurrency", default=20, type=click.IntRange(1, 100), help="Tests run in parallel.")
 @click.option("--min-qod", default=0, type=click.IntRange(0, 100), help="Hide findings below this QoD.")
 @click.option("--min-severity", default="info", type=click.Choice(list(SEVERITIES)), help="Hide findings below this severity.")
 @click.option("--json", "as_json", is_flag=True, help="Print the findings as JSON.")
