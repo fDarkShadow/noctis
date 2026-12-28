@@ -13640,7 +13640,7 @@
   "wordpress-ajs-footnotes/CVE-2025-15378.yaml": "2a0e2cddf5401a7102753fdf21e91fc9d606973f9e383ed799ef35cd5dd41a4b",
   "wordpress-name-directory/CVE-2025-15283.yaml": "34cde7de66466a73e6ddd8a00edadb5a6617710f32e447406d4bb1f6f3f699c7",
   "wordpress-wp-slimstat/CVE-2025-15057.yaml": "042d3113acd6bef49edc34b41fb947f849e80b3078615522fe4c39d8c3c8a874",
-  "wordpress-wp-slimstat/CVE-2024-9548.yaml": "5eb4e071b996500cf1812ceb7db57a74f9b510cb15cf629a1598ca138a41132f",
+  "wordpress-wp-slimstat/CVE-2024-9548.yaml": "ade6e3fa3adfda8b941a176351f2cedab79b81b90fed81668ea072017dd28983",
   "vsftpd/CVE-2021-30047.yaml": "fab3b1523a65518c9445073ecebe8a36d40f8f472ec7d1d37248f99e7f42a7b0",
   "vsftpd/CVE-2026-119568.yaml": "6154f7318245b092d6ee8c458637adeb684adde6a7f96dca04f63e2ba3212041",
   "vtables/CVE-2026-89216.yaml": "82bb6ab8c557bebd1c9106c53d2f61b72d407e60404cd59589af12cb84fe39cb",
