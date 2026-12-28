@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """WordPress mock for the Tickera, School Management, AnimateGL, RSVP and Moving Users 2024 feeds (MOCK_PRODUCT).
 
-MOCK_MODE: vuln | patched. MOCK_VARIANT: "" | other (WordPress without the plugin) | blocked (plugin
+MOCK_MODE: vuln | patched. MOCK_VARIANT: "" | noreadme (school: asset versions only) | other (WordPress without the plugin) | blocked (plugin
 requests refused, public files only) | catchall (same 200 page for everything) | open-listing (Moving
 Users export folder answers HEAD for any name). MOCK_PREFIX mounts WordPress under a sub-directory.
 """
@@ -55,9 +55,11 @@ class Handler(BaseHTTPRequestHandler):
         version = new if FIXED else old
         present = VARIANT != "other"
         blocked = VARIANT == "blocked"
+        if VARIANT == "noreadme" and PRODUCT == "school":
+            assets = ["assets/css/style.css", "assets/js/custom.js"]
 
         readme = "README.txt" if PRODUCT == "animategl" else "readme.txt"
-        if present and path == f"/wp-content/plugins/{slug}/{readme}":
+        if present and path == f"/wp-content/plugins/{slug}/{readme}" and VARIANT != "noreadme":
             return self._send(200, f"=== {title} ===\nStable tag: {version}\n", "text/plain")
         exports = "/wp-content/uploads/moving-users/"
         if present and PRODUCT == "moving-users" and path.startswith(exports) and not blocked:
