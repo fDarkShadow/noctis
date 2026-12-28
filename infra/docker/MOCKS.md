@@ -33854,11 +33854,16 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-dl-leadback/CVE-2025-26585
 - wordpress-easy-popups/CVE-2025-26774
 - wordpress-fast-flow-dashboard/CVE-2025-26868
+- wordpress-frizzly/CVE-2025-30554
 - wordpress-iamport-for-woocommerce/CVE-2025-24609
+- wordpress-kento-wp-stats/CVE-2025-30559
 - wordpress-magic-the-gathering-card-tooltips/CVE-2025-26756
 - wordpress-micropayments/CVE-2025-26579
+- wordpress-pesapal-for-woocommerce/CVE-2025-30579
 - wordpress-picture-gallery/CVE-2025-26581
+- wordpress-related-posts-via-categories/CVE-2025-30602
 - wordpress-tb-testimonials/CVE-2025-26584
+- wordpress-tidekey/CVE-2025-30563
 - wordpress-uix-page-builder/CVE-2025-24616
 - wordpress-video-share-vod/CVE-2025-26583
 - wordpress-wp-log-action/CVE-2025-24619
