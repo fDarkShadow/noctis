@@ -18,7 +18,7 @@ VARIANT = os.environ.get("MOCK_VARIANT", "")
 PRODUCTS = {
     "wp-security-audit-log": ("WP Activity Log", "5.2.2", "5.3.0"),
     "smtp-sendinblue": ("SMTP for Sendinblue - YaySMTP", "1.2", "1.3"),
-    "smtp-amazon-ses": ("SMTP for Amazon SES - YaySMTP", "1.7.1", "1.8"),
+    "smtp-amazon-ses": ("SMTP for Amazon SES - YaySMTP", "1.8", "1.9"),
     "lenix-elementor-leads-addon": ("Lenix Elementor Leads addon", "1.8.2", "1.8.3"),
     "find-and-replace-content": ("Find And Replace content for WordPress", "1.1", "1.1"),
 }
