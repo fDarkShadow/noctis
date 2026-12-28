@@ -8284,6 +8284,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-ht-contactform/CVE-2025-7341
 - wordpress-ht-contactform/CVE-2025-7360
 
+## ht-event-wp-xss-mock
+- wordpress-ht-event/CVE-2025-24624
+
 ## htdig-2010-mock
 - htdig/CVE-2002-2010
 
@@ -28038,11 +28041,15 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## tyche-ce21-readme-mock
 - wordpress-additional-product-fields-for-woocommerce/CVE-2024-9214
+- wordpress-aio-shortcodes/CVE-2025-24620
 - wordpress-arconix-faq/CVE-2024-38783
 - wordpress-arconix-shortcodes/CVE-2024-38769
+- wordpress-arconix-shortcodes/CVE-2025-24621
 - wordpress-ce21-suite/CVE-2024-10294
+- wordpress-gf-excel-import/CVE-2025-24629
 - wordpress-memberspace/CVE-2024-13727
 - wordpress-music-request-manager/CVE-2024-6019
+- wordpress-music-store/CVE-2025-24626
 - wordpress-opal-membership/CVE-2024-7649
 - wordpress-order-delivery-date-wp-ecommerce/CVE-2024-0678
 - wordpress-payment-gateway-per-product/CVE-2024-55996
