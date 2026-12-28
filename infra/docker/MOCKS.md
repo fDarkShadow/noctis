@@ -12938,6 +12938,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wirtualna-uczelnia/CVE-2026-34906
 - woocommerce-simple-auctions/CVE-2026-42635
 - wordpress-404-to-301/CVE-2021-24766
+- wordpress-5centscdn/CVE-2025-22326
 - wordpress-abc-crypto-checkout/CVE-2026-52695
 - wordpress-accordions/CVE-2020-13644
 - wordpress-accordions/CVE-2021-24283
@@ -13140,6 +13141,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-cf7-antispam/CVE-2024-27961
 - wordpress-cf7-google-sheets-connector/CVE-2024-5654
 - wordpress-cf7-redirect-thank-you-page/CVE-2024-12423
+- wordpress-cf7save-extension/CVE-2025-22331
 - wordpress-cfdb-form-notifier/CVE-2026-125310
 - wordpress-chalet-montagne-tools/CVE-2024-12586
 - wordpress-chartify/CVE-2024-47347
@@ -13160,6 +13162,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-cloak-affiliate-links/CVE-2024-1308
 - wordpress-clockinator-lite/CVE-2026-124815
 - wordpress-clothing69-theme/CVE-2026-65571
+- wordpress-cloudflare-cache-purge/CVE-2025-22332
 - wordpress-cluevo-lms/CVE-2024-11328
 - wordpress-cmp-coming-soon-maintenance/CVE-2022-0188
 - wordpress-cmp-coming-soon-maintenance/CVE-2023-2159
@@ -13707,6 +13710,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-metform/CVE-2023-0710
 - wordpress-metform/CVE-2023-1843
 - wordpress-metform/CVE-2023-2517
+- wordpress-mg-parallax-slider/CVE-2025-22330
 - wordpress-miniorange-oauth-20-server/CVE-2026-65520
 - wordpress-miniorange-otp-verification/CVE-2026-14245
 - wordpress-miniorange-saml/CVE-2026-15013
@@ -13824,6 +13828,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-one-click-ssl/CVE-2019-15828
 - wordpress-online-lesson-booking-system/CVE-2019-5972
 - wordpress-online-lesson-booking-system/CVE-2019-5973
+- wordpress-opencart-product-in-wp/CVE-2025-22335
 - wordpress-openedx-integrator/CVE-2024-52452
 - wordpress-optinmonster/CVE-2021-39325
 - wordpress-optinmonster/CVE-2021-39341
