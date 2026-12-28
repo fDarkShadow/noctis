@@ -9433,6 +9433,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - vodafone-h500s/CVE-2022-4985
 - widgetize-pages-light/CVE-2025-22313
 - wordpress-123-chat-videochat/CVE-2024-7869
+- wordpress-4-author-cheer-up-donate/CVE-2025-23670
 - wordpress-aardvark-plugin/CVE-2025-69297
 - wordpress-abelle-theme/CVE-2025-69142
 - wordpress-ach-invoice-app/CVE-2025-22364
@@ -9482,6 +9483,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-belingogeo/CVE-2025-47603
 - wordpress-bet-wc-2018-russia/CVE-2024-49637
 - wordpress-better-author-bio/CVE-2024-49229
+- wordpress-bitly-linker/CVE-2025-23674
 - wordpress-blockons/CVE-2025-14360
 - wordpress-blockons/blockons-protected-post-disclosure
 - wordpress-blogpoet-theme/CVE-2024-43998
@@ -9725,6 +9727,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-leira-cron-jobs/CVE-2024-8731
 - wordpress-leira-roles/CVE-2024-8732
 - wordpress-lh-copy-media-file/CVE-2024-9220
+- wordpress-lh-email/CVE-2025-23676
 - wordpress-lh-login-page/CVE-2025-23547
 - wordpress-lighthouse-theme/CVE-2025-58902
 - wordpress-like-on-vkontakte/CVE-2024-54424
@@ -10078,6 +10081,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-membership/CVE-2025-69193
 - wordpress-wp-migration-duplicator/CVE-2024-31254
 - wordpress-wp-migration-duplicator/CVE-2026-97197
+- wordpress-wp-opensearch/CVE-2025-23671
 - wordpress-wp-optimize-by-xtraffic/CVE-2025-28970
 - wordpress-wp-parsidate/CVE-2024-11032
 - wordpress-wp-poll/CVE-2024-39655
@@ -33229,6 +33233,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-lot6070-reflect-mock
 - wordpress-call-to-action-popup/CVE-2025-23605
 - wordpress-live-tv/CVE-2025-23608
+
+## wp-lot6079-mock
+- wordpress-instant-appointment/CVE-2025-23672
 
 ## wp-lot61-mock
 - wordpress-ecommerce-product-catalog/CVE-2026-52693

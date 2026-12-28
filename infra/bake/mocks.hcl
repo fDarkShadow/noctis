@@ -7019,6 +7019,7 @@ group "default" {
     "wp-lot6029-mock",
     "wp-lot6066-mock",
     "wp-lot6070-reflect-mock",
+    "wp-lot6079-mock",
     "wp-lot61-mock",
     "wp-lot628-mock",
     "wp-lot631-mock",
@@ -70267,6 +70268,15 @@ target "wp-lot6070-reflect-mock" {
   context    = "../docker/wp-lot6070-reflect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-lot6070-reflect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-lot6079-mock" {
+  name       = "wp-lot6079-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-lot6079-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-lot6079-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
