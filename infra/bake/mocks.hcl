@@ -7237,6 +7237,7 @@ group "default" {
     "wp-wpml-mock",
     "wp-wpstickybar-mock",
     "wp-xss-lot5303-mock",
+    "wp-xss-lot6194-mock",
     "wp-yeepdf-2026-mock",
     "wp-zingiri-6506-mock",
     "wp-zingiri-initinc-mock",
@@ -72322,6 +72323,15 @@ target "wp-xss-lot5303-mock" {
   context    = "../docker/wp-xss-lot5303-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-xss-lot5303-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-xss-lot6194-mock" {
+  name       = "wp-xss-lot6194-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-xss-lot6194-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-xss-lot6194-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
