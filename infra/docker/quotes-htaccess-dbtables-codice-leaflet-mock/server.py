@@ -3,11 +3,12 @@
 
 WP_PLUGIN  random-quotes | htaccess-login-block | db-tables-importexport | woo-codice-fiscale
            | mapfig-premium-leaflet-map-maker
-WP_MODE    vuln      affected release (Random Quotes and Codice Fiscale also reflect)
+WP_MODE    vuln      affected release (Random Quotes, Codice Fiscale and Leaflet Maps also reflect)
            version   affected release, no reflection (PHP without ext/mysql, WooCommerce off)
            noreadme  reflects, readme blocked
            escaped   affected version string, values escaped by hand
            patched   later release, values escaped
+           oldwc     Codice Fiscale beside an old WooCommerce (wc/v1 and wc/v2 only), no readme
            nowc      reflects, but the route index lists no WooCommerce namespace and there is no readme
            catchall  unrelated server echoing every value, no readme
 WP_PREFIX  optional directory the site lives under (e.g. /blog)
@@ -24,7 +25,7 @@ MODE = os.environ.get("WP_MODE", "patched")
 PREFIX = os.environ.get("WP_PREFIX", "")
 PATCHED = MODE == "patched"
 ESCAPES = MODE in ("patched", "escaped")
-REFLECTS = MODE in ("vuln", "noreadme", "escaped", "patched", "nowc")
+REFLECTS = MODE in ("vuln", "noreadme", "escaped", "patched", "nowc", "oldwc")
 
 # title, contributor, last affected release, hypothetical later release
 README = {
@@ -76,7 +77,7 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(404, "Not found")
         path = url.path[len(PREFIX):]
         plugin_dir = f"/wp-content/plugins/{PLUGIN}/"
-        if path == plugin_dir + README_FILE and MODE not in ("noreadme", "nowc"):
+        if path == plugin_dir + README_FILE and MODE not in ("noreadme", "nowc", "oldwc"):
             return self._send(200, readme(), "text/plain")
         if PLUGIN == "random-quotes" and REFLECTS and path == plugin_dir + "ajax.php":
             if query.get("mode") == "update" and "quote" in query and "id" in query:
@@ -84,12 +85,18 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(200, "")
         if PLUGIN == "woo-codice-fiscale" and REFLECTS:
             if path == "/" and query.get("rest_route") == "/":
-                wc = "" if MODE == "nowc" else ',"wc\\/v3","wc\\/store"'
+                wc = "" if MODE == "nowc" else ',"wc\\/v1","wc\\/v2"' if MODE == "oldwc" else ',"wc\\/v3","wc\\/store"'
                 return self._send(200, '{"namespaces":["oembed\\/1.0","wp\\/v2"%s]}' % wc, "application/json")
             if path == "/wp-admin/admin-ajax.php":
                 if form.get("action") == "set_woocf":
                     return self._send(200, out(form.get("country", "")))
                 return self._send(400, "0")
+        if PLUGIN == "mapfig-premium-leaflet-map-maker" and path == "/wp-admin/admin-ajax.php" and query.get("action") == "view_map":
+            # the only saved map is number 2
+            if not REFLECTS or query.get("id") != "2":
+                return self._send(200, "<html><body>Map not Found!")
+            height, width = (out(query.get(k, "500").replace('"', '\\"')) for k in ("height", "width"))
+            return self._send(200, f'<html><body><div id="map_canvas" class="col-md-12" style="height: {height}; width: {width};"></div></body></html>')
         if path != "/":
             return self._send(404, "Not found")
         return self._send(200, "<html><body>WordPress</body></html>")

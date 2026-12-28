@@ -1,5 +1,5 @@
 {
-  "wordpress-acugis-leaflet-maps/CVE-2025-27278.yaml": "eabbe98cee5e53d8678f9b06694be1ee83e61d4a6886a9c73d18e4bf51aed5b0",
+  "wordpress-acugis-leaflet-maps/CVE-2025-27278.yaml": "a793ecd8469b110064512491e241d06fda07676e8980644a6336bb6a333148de",
   "wordpress-acymailing/CVE-2025-24617.yaml": "558c2f805b18b05d41e46fef874cb7908011eca8a1c056623809871d1511e750",
   "wordpress-affiliate-tools-viet-nam/CVE-2025-23759.yaml": "e8c5e6eefec8cb98f8719eba0d4145de892870dd0bf682548fdb63c815b144ab",
   "wordpress-appreview/CVE-2025-23714.yaml": "60449e0c54136bdc633d8a22152bfb0b2f04b197cc950353e3b7f2b338a4073f",
@@ -71,7 +71,7 @@
   "wordpress-explore-pages/CVE-2025-23563.yaml": "75a57334109efe758469b1bc1a4cdb6918298e6d042435fa2195c8b186f331f6",
   "wordpress-variations-radio-buttons-for-woocommerce/CVE-2025-24551.yaml": "a16dfed5ade5a7feda18cc9d73c0b2e3926f78531084c45aa0d72b3ca3b8891e",
   "wordpress-venipak/CVE-2025-24553.yaml": "35247d2c891ceeeaf29d37b7ba5b7e4fae21aaa0d362d3ba7647e973647ada68",
-  "wordpress-woo-codice-fiscale/CVE-2025-27275.yaml": "1c50343aacb16e0cd813ad5d4f27e660da7e2ecc024d3c9bea8d4593888d5de3",
+  "wordpress-woo-codice-fiscale/CVE-2025-27275.yaml": "f3229d43d5a3196c89373ae538b41f804f5f74fdcdfb89992d87b670913c5c38",
   "wordpress-wp-fixtag/CVE-2025-23564.yaml": "58a2e447e2c762abe7e85ec867727915b014d23610bb7070a1c9aef7ec7d67e0",
   "wordpress-wibstats/CVE-2025-23565.yaml": "bbbe88f42265b9988b931db7b0b189db3b7f5ccf7d1088bcaf69db806b7b2d42",
   "wordpress-dn-sitemap-control/CVE-2025-23753.yaml": "a6fdc1b1919432b4ad07b49060ddc5282c9e03da9bb42f31d7c9e131bed15907",
