@@ -2436,6 +2436,7 @@ group "default" {
     "infoblox-netmri-mock",
     "informix-detect-mock",
     "infoticketing-mock",
+    "infugrator-formtojson-mock",
     "infusedwoo-2026-mock",
     "infusionsoft-gravityforms-mock",
     "ingate-siparator-detect-mock",
@@ -29251,6 +29252,15 @@ target "infoticketing-mock" {
   context    = "../docker/infoticketing-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/infoticketing-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "infugrator-formtojson-mock" {
+  name       = "infugrator-formtojson-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/infugrator-formtojson-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/infugrator-formtojson-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

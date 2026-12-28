@@ -9740,6 +9740,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-gf-zoho/CVE-2025-60091
 - wordpress-give/CVE-2024-5940
 - wordpress-global-dns/CVE-2025-53577
+- wordpress-go-sphinx/CVE-2025-23734
 - wordpress-goldenblatt-theme/CVE-2025-60214
 - wordpress-golo-theme/CVE-2025-4797
 - wordpress-goodlayers-core/CVE-2024-11200
@@ -9871,6 +9872,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-nest-addons/CVE-2025-54720
 - wordpress-nestbyte-core/CVE-2025-69308
 - wordpress-netgsm/CVE-2024-35672
+- wordpress-network-favorites/CVE-2025-23737
 - wordpress-new-user-approve/CVE-2025-69063
 - wordpress-newsletter/CVE-2024-30522
 - wordpress-newsmatic-theme/CVE-2026-110184
@@ -9936,6 +9938,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-propovoice/CVE-2024-43941
 - wordpress-propovoice/CVE-2024-4747
 - wordpress-propovoice/CVE-2025-8422
+- wordpress-ps-ads-pro/CVE-2025-23738
 - wordpress-puca-theme/CVE-2025-30992
 - wordpress-push-notification-for-post-and-buddypress/CVE-2024-12407
 - wordpress-putter-theme/CVE-2025-69147
@@ -15815,6 +15818,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## infoticketing-mock
 - infoticketing/CVE-2025-41002
+
+## infugrator-formtojson-mock
+- wordpress-form-to-json/CVE-2025-23736
+- wordpress-infugrator/CVE-2025-23735
 
 ## infusedwoo-2026-mock
 - wordpress-infusedwoo/CVE-2026-6510
