@@ -242,7 +242,7 @@ WordPress. A WordPress the site does not link to, in another directory or with i
 hidden, is missed.
 
 `detectors/joomla.yaml` does the same for the Joomla tests, looking in `/`, `/joomla`, `/cms`,
-`/portal`, `/shop` and `/site`. It saves little (a few percent): other products have too few
+`/portal`, `/shop`, `/site`, `/store` and `/ekrishta`. It saves little (a few percent): other products have too few
 requests of their own to be worth a detector.
 
 To go faster, narrow `tests` to the products you run. Raising `concurrency` (up to 100) helps

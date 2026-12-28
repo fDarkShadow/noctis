@@ -30,7 +30,8 @@ steps:
         if "option" in e.params && `${e.params.option}`.starts_with("com_") { paths.push("/components/com_"); }
       }
       let hit = paths.find(|p| p.contains("/components/com_") || p.contains("/media/system/")
-          || p.contains("/media/jui/"));
+          || p.contains("/media/jui/") || p.contains("/media/com_") || p.contains("/media/mod_")
+          || p.contains("/media/templates/site/"));
       if hit == () { "absent" } else { "present: the site links to " + hit }
 
   - id: linked-verdict
@@ -77,6 +78,10 @@ steps:
         - "/site/administrator/"
         - "/site/administrator/manifests/files/joomla.xml"
         - "/site/media/system/js/core.js"
+        - "/store/"
+        - "/store/administrator/"
+        - "/ekrishta/"
+        - "/ekrishta/administrator/"
         - "/installation/index.php"
         - "/joomla/installation/index.php"
 
@@ -98,7 +103,7 @@ steps:
     code: |
       let body = tolower(r.body);
       let marks = ["content=\"joomla", "joomla!", "com_login", "/components/com_", "option=com_",
-                   "/media/system/", "/media/jui/", "joomla.javascripttext"];
+                   "/media/system/", "/media/jui/", "/media/com_", "/media/mod_", "/media/templates/site/", "joomla.javascripttext"];
       if r.status != 404 && marks.some(|m| body.contains(m)) {
         "present: page " + path
       } else if r.status == 0 || r.status >= 500 || r.status == 429
