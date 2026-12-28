@@ -9727,6 +9727,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-education-theme/CVE-2026-66483
 - wordpress-ele-blog/CVE-2025-69374
 - wordpress-electio-core/CVE-2025-69306
+- wordpress-electrician-theme/CVE-2025-31055
 - wordpress-elementra-theme/CVE-2026-39529
 - wordpress-elex-dynamic-pricing/CVE-2024-12266
 - wordpress-email-subscribers/CVE-2024-5756
@@ -9823,6 +9824,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-hocwp-extensions/CVE-2024-9930-active
 - wordpress-homey-login-register/CVE-2024-11951
 - wordpress-homey-theme/CVE-2024-51800
+- wordpress-homey-theme/CVE-2025-31037
 - wordpress-hostiko-theme/CVE-2025-27014
 - wordpress-hostmev2-theme/CVE-2025-68907
 - wordpress-hot-coffee-theme/CVE-2025-69108
@@ -10022,6 +10024,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-real-spaces-theme/CVE-2025-6758
 - wordpress-realtyelite-theme/CVE-2025-52808
 - wordpress-realtyna-wpl/CVE-2024-33924
+- wordpress-redq-wishlist/CVE-2025-31061
 - wordpress-reformer-elementor/CVE-2025-49444
 - wordpress-registrationmagic/CVE-2024-29113
 - wordpress-registrationmagic/CVE-2024-33947
@@ -10040,6 +10043,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-restrict-user-access/CVE-2024-29138
 - wordpress-restricted-content/CVE-2024-11351
 - wordpress-reviewx/CVE-2024-43323
+- wordpress-revolution-video-player/CVE-2025-31058
 - wordpress-revy/CVE-2024-54214
 - wordpress-revy/CVE-2024-54215
 - wordpress-rexcoin-theme/CVE-2026-54856
@@ -10159,6 +10163,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-ultimate-social-media-icons/CVE-2024-31435
 - wordpress-ultimate-social-media-plus/CVE-2024-32820
 - wordpress-uni-cpo/CVE-2025-10412
+- wordpress-universal-video-player/CVE-2025-31057
 - wordpress-universam/CVE-2024-54327
 - wordpress-universam/CVE-2025-60238
 - wordpress-urna-theme/CVE-2025-54689
