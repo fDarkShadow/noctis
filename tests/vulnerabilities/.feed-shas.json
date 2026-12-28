@@ -1,7 +1,10 @@
 {
+  "cansnippet/CVE-2026-160552.yaml": "b252aaeca283c2416b79d7aff464a01e61a1610f11bfd8319e3747fd82de7c80",
+  "conquest-dicom/CVE-2026-160550.yaml": "9016d3972c83b63c542d2674d26507b722284d53ce95d0535d4b23279b791283",
   "gocd/CVE-2024-28866.yaml": "fe8556907b4320a388873aa3fbb8ec7e6da7bf96b6f52fea658733a4eb3b44a6",
   "kentico/CVE-2024-12907.yaml": "d21f7a5f332c4b5b3ca96a49464b5e219042427629f15d37aa4bc36e345bbe00",
   "phpldapadmin/CVE-2024-9101.yaml": "44e05235cc4b397192d7472dd665d7068b5591b4e16b82a5e258505cbd8e8595",
+  "sadfile/CVE-2026-160551.yaml": "4b73525a793df49867bebf63b5790eac2a59cf0c15933bfd2e25a6764cb12f51",
   "umbrel/CVE-2024-49379.yaml": "a6c26f179ddb6e2ddf8056d219e331e9b75a9b79a3634d23cbd93ab1adff2c4e",
   "wordpress-acurax-maintenance-mode/CVE-2024-35749.yaml": "f62c4e3bd50fa3456fa736b31e9da6e35e54c557f00659efee49fec1cc314c22",
   "wordpress-maintenance-redirect-animation/CVE-2024-43944.yaml": "9726cb4d1b0c6f823a62d585b32051cce7227d76502c355126db9e3994b17c79",
@@ -265,6 +268,7 @@
   "wordpress-wp-migrate-2-aws/CVE-2024-12408.yaml": "2a4552d6373d8e78778e423d08abe9f9fe450b2e0cd9fe04a656aa33c77533b5",
   "wordpress-yith-woocommerce-gift-cards/CVE-2024-0870.yaml": "69a90b26bc4cdf7b0c52743712e5a4dec1f4a6cbc8985ed0d08c9220b87fc68d",
   "wordpress-zynith-seo/CVE-2024-43939.yaml": "84565ff02c598919f9e137b8679b13bffbaeda55a30fe7843adc919366dc6873",
+  "zanborpanel/CVE-2026-160554.yaml": "1dcd22181c6a1053488de42cefc3e5ba8be46430a149e203563a2957d15d5f1f",
   "zenml/CVE-2024-5062.yaml": "fc00e126a71228500689d96eb37addf9fac2155327155f531b825b81d0194a21",
   "zoneminder/CVE-2024-43361.yaml": "1ab773717ef5690b373ae8dc3d7c3dcae741495349ff15b7a47f7eeedca16044",
   "afterlogic-webmail/CVE-2024-58411.yaml": "2cea486ec0720b832a1835a737af8d7f14869811a4450e2900cf306bb8006f67",
