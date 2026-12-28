@@ -5584,6 +5584,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - dromara-skyeye/CVE-2026-107779
 - dromara-skyeye/CVE-2026-107780
 
+## droptiles-contexto-wp-mock
+- wordpress-advanced-angular-contact-form/CVE-2025-23658
+- wordpress-contexto/CVE-2025-23663
+- wordpress-custom-post-edit/CVE-2025-23667
+- wordpress-glasses-for-woocommerce/CVE-2025-23668
+- wordpress-management-screen-droptiles/CVE-2025-23666
+
 ## drupal-0899-mock
 - drupal/CVE-2011-0899
 

@@ -1498,6 +1498,7 @@ group "default" {
     "drobopix-detect-mock",
     "dromara-skyeye-107781-mock",
     "dromara-skyeye-mock",
+    "droptiles-contexto-wp-mock",
     "drupal-0899-mock",
     "drupal-3704-mock",
     "drupal-3730-mock",
@@ -20844,6 +20845,15 @@ target "dromara-skyeye-mock" {
   context    = "../docker/dromara-skyeye-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dromara-skyeye-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "droptiles-contexto-wp-mock" {
+  name       = "droptiles-contexto-wp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/droptiles-contexto-wp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/droptiles-contexto-wp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
