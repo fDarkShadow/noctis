@@ -9899,6 +9899,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-go-sphinx/CVE-2025-23734
 - wordpress-goldenblatt-theme/CVE-2025-60214
 - wordpress-golo-theme/CVE-2025-4797
+- wordpress-golo-theme/CVE-2025-54724
 - wordpress-goodlayers-core/CVE-2024-11200
 - wordpress-google-font-fix/CVE-2025-30614
 - wordpress-google-map-professional/CVE-2024-13220
@@ -9996,6 +9997,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-login-with-phone-number/CVE-2024-34371
 - wordpress-loginpress-pro/CVE-2024-32677
 - wordpress-loginpress-pro/CVE-2025-7444
+- wordpress-logtik-theme/CVE-2025-57897
 - wordpress-lucas-string-replace/CVE-2024-8734
 - wordpress-macro-admin-email-data-optin-calculator/CVE-2025-26730
 - wordpress-magic-slider/CVE-2025-48094
@@ -10072,6 +10074,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-nokri-theme/CVE-2024-12824
 - wordpress-noo-jobmonster-theme/CVE-2024-37927
 - wordpress-noo-jobmonster-theme/CVE-2025-5397
+- wordpress-noo-jobmonster-theme/CVE-2025-54737
 - wordpress-noo-jobmonster-theme/CVE-2025-54738
 - wordpress-nuts-theme/CVE-2026-62006
 - wordpress-oik-privacy-policy/CVE-2025-52743
@@ -10330,6 +10333,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-vikappointments/CVE-2026-15918
 - wordpress-vikappointments/CVE-2026-87115
 - wordpress-vikrentcar/CVE-2024-32780
+- wordpress-vikrestaurants/CVE-2025-57968
 - wordpress-visit-counter/CVE-2025-49065
 - wordpress-vizeon-theme/CVE-2025-31064
 - wordpress-vk-block-patterns/CVE-2024-32826
@@ -10354,6 +10358,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-woo-checkout-field-editor-pro/CVE-2024-8499
 - wordpress-woo-discount-rules/CVE-2024-8541
 - wordpress-woo-line-notify/CVE-2025-30972
+- wordpress-woo-tour/CVE-2025-54722
 - wordpress-woo-vehicle-parts-finder/CVE-2025-49380
 - wordpress-woo-vehicle-parts-finder/CVE-2025-49911
 - wordpress-woocommerce-abandoned-cart-pro/CVE-2026-66682
