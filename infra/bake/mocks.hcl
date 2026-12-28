@@ -5195,6 +5195,7 @@ group "default" {
     "smbind-mock",
     "smc2804wbr-mock",
     "smc8024l2-mock",
+    "smio-rankie-magone-gdlr-mock",
     "smsalert-116386-mock",
     "smsalert-26988-mock",
     "smsalert-54802-mock",
@@ -7238,6 +7239,7 @@ group "default" {
     "wp-wpml-mock",
     "wp-wpstickybar-mock",
     "wp-xss-lot5303-mock",
+    "wp-xss-lot6194-mock",
     "wp-yeepdf-2026-mock",
     "wp-zingiri-6506-mock",
     "wp-zingiri-initinc-mock",
@@ -53988,6 +53990,15 @@ target "smc8024l2-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "smio-rankie-magone-gdlr-mock" {
+  name       = "smio-rankie-magone-gdlr-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/smio-rankie-magone-gdlr-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/smio-rankie-magone-gdlr-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "smsalert-116386-mock" {
   name       = "smsalert-116386-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -72332,6 +72343,15 @@ target "wp-xss-lot5303-mock" {
   context    = "../docker/wp-xss-lot5303-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-xss-lot5303-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-xss-lot6194-mock" {
+  name       = "wp-xss-lot6194-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-xss-lot6194-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-xss-lot6194-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
