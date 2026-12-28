@@ -5966,6 +5966,7 @@ group "default" {
     "watchguard-firebox-web-detect-mock",
     "watchguard-ike-mock",
     "watson-lfi-mock",
+    "watu-takings-mock",
     "wavelog-mock",
     "wavlink-sync-mock",
     "wazuh-authd-mock",
@@ -60866,6 +60867,15 @@ target "watson-lfi-mock" {
   context    = "../docker/watson-lfi-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/watson-lfi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "watu-takings-mock" {
+  name       = "watu-takings-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/watu-takings-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/watu-takings-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
