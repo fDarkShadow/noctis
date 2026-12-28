@@ -691,6 +691,7 @@ group "default" {
     "canon-lbp6030w-mock",
     "canon-mf-access-bypass-mock",
     "canon-printer-http-detect-mock",
+    "cansnippet-mock",
     "cap-collectif-mock",
     "capella-mock",
     "capgo-mock",
@@ -991,6 +992,7 @@ group "default" {
     "confluence-setup-mock",
     "confluence-ssti-mock",
     "confluence-status-list-mo-xss-mock",
+    "conquest-dicom-mock",
     "consul-10086-mock",
     "consul-mock",
     "contact-form-entries-9843-mock",
@@ -4807,6 +4809,7 @@ group "default" {
     "s3-proxy-mock",
     "s40-cms-xss-mock",
     "saas-composer-mock",
+    "sadfile-mock",
     "safenet-sas-owa-agent-detect-mock",
     "safenet-sas-owa-mock",
     "safenet-sentinel-mock",
@@ -7255,6 +7258,7 @@ group "default" {
     "zabbix-popup-bitem-sqli-mock",
     "zabbix-tcp-detect-mock",
     "zagg-theme-mock",
+    "zanborpanel-mock",
     "zavio-ip-camera-mock",
     "zavio-mock",
     "zbtlink-infosrvd-mock",
@@ -13526,6 +13530,15 @@ target "canon-printer-http-detect-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "cansnippet-mock" {
+  name       = "cansnippet-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cansnippet-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cansnippet-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "cap-collectif-mock" {
   name       = "cap-collectif-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -16206,6 +16219,15 @@ target "confluence-status-list-mo-xss-mock" {
   context    = "../docker/confluence-status-list-mo-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/confluence-status-list-mo-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "conquest-dicom-mock" {
+  name       = "conquest-dicom-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/conquest-dicom-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/conquest-dicom-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -50341,6 +50363,15 @@ target "saas-composer-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "sadfile-mock" {
+  name       = "sadfile-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sadfile-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sadfile-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "safenet-sas-owa-agent-detect-mock" {
   name       = "safenet-sas-owa-agent-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -72298,6 +72329,15 @@ target "zagg-theme-mock" {
   context    = "../docker/zagg-theme-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/zagg-theme-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "zanborpanel-mock" {
+  name       = "zanborpanel-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/zanborpanel-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/zanborpanel-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

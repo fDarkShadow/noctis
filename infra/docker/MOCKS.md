@@ -2655,6 +2655,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## canon-printer-http-detect-mock
 - canon/canon-printer-http-detect
 
+## cansnippet-mock
+- cansnippet/CVE-2026-160552
+
 ## cap-collectif-mock
 - cap-collectif/CVE-2025-47292
 
@@ -3708,6 +3711,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## confluence-status-list-mo-xss-mock
 - confluence/confluence-status-list-mo-xss
+
+## conquest-dicom-mock
+- conquest-dicom/CVE-2026-160550
 
 ## consul-10086-mock
 - consul/CVE-2024-10086
@@ -24702,6 +24708,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## saas-composer-mock
 - advantech-saas-composer/CVE-2025-52694
 
+## sadfile-mock
+- sadfile/CVE-2026-160551
+
 ## safenet-sas-owa-agent-detect-mock
 - safenet-sas/safenet-sas-owa-agent-detect
 
@@ -33827,6 +33836,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## zagg-theme-mock
 - wordpress-zagg-theme/CVE-2025-4200
+
+## zanborpanel-mock
+- zanborpanel/CVE-2026-160554
 
 ## zavio-ip-camera-mock
 - zavio/zavio-ip-camera-default-credentials
