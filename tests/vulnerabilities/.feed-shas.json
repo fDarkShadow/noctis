@@ -1,6 +1,6 @@
 {
-  "pluck/CVE-2024-9405.yaml": "ea4f93aacbe98bcaa46447fcf55a6389337d75ddeae35ab1716018c69371b3d5",
-  "wordpress-get-a-quote-for-woocommerce/CVE-2024-9430.yaml": "54aee61edef2def26934a2a8e4ca434d31ad8dba99f4160bc52bd2e0d64cc104",
+  "pluck/CVE-2024-9405.yaml": "16703745d47715b2ae1a32ac1f43d63724949a6600fdc0ea1876ceae6696af2d",
+  "wordpress-get-a-quote-for-woocommerce/CVE-2024-9430.yaml": "68194a09f7ebe579ee344b7e039a590d9b3213a30ffa9bf8c38193e353efb0cd",
   "wordpress-hide-links/CVE-2024-9578.yaml": "334de6f874c588e9574d2c54a0920078032e3adca57eaea6e661f16927d127d7",
   "openshift-console/CVE-2024-50312.yaml": "fd05df898ef0f20ecb18a0764cfbd449579d3c23764cf4391e2c3b56b2420120",
   "scoold/CVE-2024-50334.yaml": "accad45c4cf4185b3030a8663ed69caef98fc276b7aa6ae7d503d2dae553da72",
