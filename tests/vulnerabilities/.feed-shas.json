@@ -4520,7 +4520,7 @@
   "wordpress-insert-post-ads/CVE-2024-35665.yaml": "3914fa633cef3ded6c8a22d05dbb0070a3df40a2a77b7919544a786fca0c5ae3",
   "global-payments-woocommerce/CVE-2025-22767.yaml": "f5392618dce05eeb5c2dbb4cf3d8c4d9d0f6770df3c60e728bfc80069a7fb7eb",
   "wordpress-crudlab-scroll-to-top/CVE-2025-22774.yaml": "93bbb869b1405864af0713647d6820f88fb61a2e5d4417c7766bc7841b7542f5",
-  "wordpress-intelligent-importer/CVE-2025-22775.yaml": "2d0a09434c5c9a9f01741b41f25867f6265ca1487191829aa059db1d2b4af9b7",
+  "wordpress-intelligent-importer/CVE-2025-22775.yaml": "3f3eeb2aff38efac47873f6f0c750e076df8989f72d54bf916f90b29520a9c14",
   "wordpress-mapbox-for-wp-advanced/CVE-2025-22772.yaml": "5c77d24033d9457104ec33969566288fd45b7b0878573d2e2d005856d239eab5",
   "gitlab/CVE-2024-8116.yaml": "ec2caa4a6e80afb7558154ab4749391dc2ab55450f554b0b8cb6c89c8ff556a7",
   "gitlab/CVE-2021-22175.yaml": "e500250b1a230ae05b5d0a456cd4f9f89614f4cdf23f373791ae3452a527fcac",
