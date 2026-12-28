@@ -42,7 +42,7 @@ class Handler(BaseHTTPRequestHandler):
         body = self.rfile.read(length).decode("utf-8", "replace")
         if MODE == "echo":
             return self.do_GET()
-        if MODE == "other" or self.path != PREFIX + "/zhaoshang/dl_liuyan_save.php" or "name=noctis" not in body:
+        if MODE == "other" or self.path != PREFIX + "/zhaoshang/dl_liuyan_save.php" or body != "yzm=&name=noctis":
             return self._send(404, "Not found")
         self._send(200, f'''<!DOCTYPE html><div class="main" ><!DOCTYPE html><meta http-equiv='Content-Type' content='text/html; charset=utf-8'><script>alert('联系人只能用中文');parent.location="{self._referer()}";</script>''')
 
