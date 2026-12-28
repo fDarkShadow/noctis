@@ -1061,6 +1061,7 @@ group "default" {
     "crestron-airmedia-detection-mock",
     "crestron-airmedia-mock",
     "crmeb-mock",
+    "crmperks-mailster-cleanup-mock",
     "crontab-ui-mock",
     "crushftp-31161-mock",
     "crushftp-mock",
@@ -16930,6 +16931,15 @@ target "crmeb-mock" {
   context    = "../docker/crmeb-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/crmeb-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "crmperks-mailster-cleanup-mock" {
+  name       = "crmperks-mailster-cleanup-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/crmperks-mailster-cleanup-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/crmperks-mailster-cleanup-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
