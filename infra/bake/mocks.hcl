@@ -4758,6 +4758,7 @@ group "default" {
     "reos-jobs-lang-lfi-mock",
     "repairbuddy-mock",
     "repomix-web-mock",
+    "report-broken-links-mock",
     "reportico-52608-mock",
     "request-a-quote-14249-mock",
     "request-f3-msglog-mock",
@@ -50013,6 +50014,15 @@ target "repomix-web-mock" {
   context    = "../docker/repomix-web-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/repomix-web-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "report-broken-links-mock" {
+  name       = "report-broken-links-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/report-broken-links-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/report-broken-links-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
