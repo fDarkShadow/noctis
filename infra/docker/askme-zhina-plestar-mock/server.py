@@ -3,6 +3,8 @@
 
 WFR_MODE: vuln | patched | other | echo (every reply echoes the query raw, never the plugins).
 WFR_PRODUCT picks the plugin; PLESTAR_FORM=above hides the Return to Search link;
+PLESTAR_THEME=block curls the closing quote as wptexturize does; PLESTAR_PAGE=search
+publishes only a [plestardirectory-search] page;
 WFR_SUBDIR serves WordPress under that directory.
 """
 import html
@@ -16,6 +18,8 @@ MODE = os.environ.get("WFR_MODE", "patched")
 PRODUCT = os.environ.get("WFR_PRODUCT", "")
 SUBDIR = os.environ.get("WFR_SUBDIR", "")
 FORM = os.environ.get("PLESTAR_FORM", "none")
+THEME = os.environ.get("PLESTAR_THEME", "classic")
+PAGE = os.environ.get("PLESTAR_PAGE", "main")
 
 # product -> (slug, readme name, title, vulnerable version, fixed version)
 PLUGINS = {
@@ -72,7 +76,7 @@ class Handler(BaseHTTPRequestHandler):
 
         if PRODUCT == "plestar" and path == "/":
             if "rest_route" in query:
-                found = arg("search") == "plestardirectory"
+                found = arg("search") == ("[plestardirectory]" if PAGE == "main" else "[plestardirectory-search")
                 return self._send(200, '[{"id":7}]' if found else "[]", "application/json")
             if arg("page_id") == "7" and "kw" in query:
                 link = ""
@@ -83,6 +87,8 @@ class Handler(BaseHTTPRequestHandler):
                         # esc_url() drops quotes and angle brackets and prefixes a scheme.
                         ret = "http://" + "".join(c for c in ret if c not in '\\"<>')
                     link = '<p><a href="%s">Return to Search</a>.</p>' % ret
+                    if THEME == "block":
+                        link = link.replace('">Return', '&#8220;>Return')
                 return self._send(200, '<div id="pdl-search-page" class="pdl-search-page plestardirectory">\n'
                                   "<p>No listings found.</p>\n%s\n</div>" % link)
 
