@@ -1839,6 +1839,7 @@ group "default" {
     "flex-qr-update-mock",
     "flexnet-lmadmin-mock",
     "flexwatch-mock",
+    "flipbox-multimailer-mock",
     "flir-brickstream-mock",
     "flir-camera-mock",
     "flir-stream-mock",
@@ -3177,7 +3178,6 @@ group "default" {
     "lot6134-xss-mock",
     "lot6157-xss-mock",
     "lot6169-wp-mock",
-    "lot6175-xss-mock",
     "lot624-2026-mock",
     "lot654-multi-mock",
     "lot678-sqli-mock",
@@ -23965,6 +23965,15 @@ target "flexwatch-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "flipbox-multimailer-mock" {
+  name       = "flipbox-multimailer-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/flipbox-multimailer-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/flipbox-multimailer-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "flir-brickstream-mock" {
   name       = "flir-brickstream-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -35933,15 +35942,6 @@ target "lot6169-wp-mock" {
   context    = "../docker/lot6169-wp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/lot6169-wp-mock:${variant}"]
-  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
-}
-
-target "lot6175-xss-mock" {
-  name       = "lot6175-xss-mock-${variant}"
-  matrix     = { variant = ["vuln", "patched"] }
-  context    = "../docker/lot6175-xss-mock"
-  dockerfile = "Dockerfile.${variant}"
-  tags       = ["noctis/lot6175-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

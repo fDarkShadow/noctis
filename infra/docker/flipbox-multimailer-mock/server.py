@@ -5,7 +5,7 @@ from mocklib import serve
 
 # vuln: affected releases; patched: fixed releases; old: affected releases whose readme has no usable
 # Stable tag; other: other products answering under the same folders.
-MODE = os.environ.get("LOT6175_MODE", "patched")
+MODE = os.environ.get("FLIPBOX_MAILER_MODE", "patched")
 FIXED = MODE == "patched"
 PLUGINS = "/wp-content/plugins/"
 # slug: (readme file, title, fixed version, affected version)
