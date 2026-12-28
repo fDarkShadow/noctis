@@ -125,6 +125,7 @@ group "default" {
     "agora-mock",
     "agora-project-fileread-mock",
     "agora-project-mock",
+    "ahathat-mock",
     "ai-engine-mcp-mock",
     "ai-goofish-monitor-mock",
     "ai-image-alt-text-mock",
@@ -929,6 +930,7 @@ group "default" {
     "codesys-mock",
     "codesys-opcua-mock",
     "codethat-shoppingcart-mock",
+    "codimd-mock",
     "codoforum-hybridauth-mock",
     "codoforum-mock",
     "cogent-datahub-mock",
@@ -2819,6 +2821,7 @@ group "default" {
     "kiloview-encoder-mock",
     "kimai-mock",
     "king-addons-mock",
+    "kirby-mock",
     "kirki-mock",
     "kivicare-35659-mock",
     "kivicare-mock",
@@ -4179,6 +4182,7 @@ group "default" {
     "peplink-balance-webadmin-mock",
     "pepperl-iolm-mock",
     "perl-http-detect-mock",
+    "permalink-manager-8195-mock",
     "perspective-mock",
     "petite-annonce-moteur-prix-xss-mock",
     "pfile-mock",
@@ -5002,6 +5006,7 @@ group "default" {
     "silverstripe-dev-build-mock",
     "sim-mongodb-mock",
     "sim-upload-mock",
+    "simatic-rf-snmp-mock",
     "simatic-scalance-http-detect-mock",
     "simple-admin-mock",
     "simple-ads-manager-mock",
@@ -6350,6 +6355,7 @@ group "default" {
     "wordpress-insert-php-mock",
     "wordpress-instawp-connect-2667-mock",
     "wordpress-instawp-connect-4898-mock",
+    "wordpress-ipanorama-cfdb7-smartmag-mock",
     "wordpress-ipaymu-mock",
     "wordpress-issuu-panel-mock",
     "wordpress-iwantonebutton-xss-mock",
@@ -6922,6 +6928,7 @@ group "default" {
     "wp-lot5396-mock",
     "wp-lot5397-mock",
     "wp-lot5415-mock",
+    "wp-lot5426-mock",
     "wp-lot557-2026-mock",
     "wp-lot585-2026-mock",
     "wp-lot61-mock",
@@ -7064,6 +7071,7 @@ group "default" {
     "wpcom-member-mock",
     "wpdatatables-3820-mock",
     "wpdatatables-3821-mock",
+    "wpdatatables-4895-mock",
     "wpdatatables-49080-mock",
     "wpdirectorykit-2026-mock",
     "wpdirectorykit-idfield-mock",
@@ -8436,6 +8444,15 @@ target "agora-project-mock" {
   context    = "../docker/agora-project-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/agora-project-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ahathat-mock" {
+  name       = "ahathat-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ahathat-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ahathat-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -15633,6 +15650,15 @@ target "codethat-shoppingcart-mock" {
   context    = "../docker/codethat-shoppingcart-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/codethat-shoppingcart-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "codimd-mock" {
+  name       = "codimd-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/codimd-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/codimd-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -32551,6 +32577,15 @@ target "king-addons-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "kirby-mock" {
+  name       = "kirby-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/kirby-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/kirby-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "kirki-mock" {
   name       = "kirki-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -44716,6 +44751,15 @@ target "perl-http-detect-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "permalink-manager-8195-mock" {
+  name       = "permalink-manager-8195-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/permalink-manager-8195-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/permalink-manager-8195-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "perspective-mock" {
   name       = "perspective-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -52062,6 +52106,14 @@ target "sim-upload-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sim-upload-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "simatic-rf-snmp-mock" {
+  name       = "simatic-rf-snmp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/simatic-rf-snmp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/simatic-rf-snmp-mock:${variant}"]
 }
 
 target "simatic-scalance-http-detect-mock" {
@@ -64148,6 +64200,15 @@ target "wordpress-instawp-connect-4898-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-ipanorama-cfdb7-smartmag-mock" {
+  name       = "wordpress-ipanorama-cfdb7-smartmag-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-ipanorama-cfdb7-smartmag-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-ipanorama-cfdb7-smartmag-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-ipaymu-mock" {
   name       = "wordpress-ipaymu-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -69296,6 +69357,15 @@ target "wp-lot5415-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wp-lot5426-mock" {
+  name       = "wp-lot5426-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-lot5426-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-lot5426-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wp-lot557-2026-mock" {
   name       = "wp-lot557-2026-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -70571,6 +70641,15 @@ target "wpdatatables-3821-mock" {
   context    = "../docker/wpdatatables-3821-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wpdatatables-3821-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wpdatatables-4895-mock" {
+  name       = "wpdatatables-4895-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wpdatatables-4895-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wpdatatables-4895-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
