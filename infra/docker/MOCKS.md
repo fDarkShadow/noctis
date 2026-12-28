@@ -9439,7 +9439,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-authorizer/CVE-2026-103752
 - wordpress-automation-web-platform/CVE-2026-14281
 - wordpress-automation-web-platform/CVE-2026-77264
+- wordpress-aw-woocommerce-kode-pembayaran/CVE-2025-23450
 - wordpress-awesome-responsive-photo-gallery/CVE-2024-12403
+- wordpress-awesome-twitter-feeds/CVE-2025-23451
 - wordpress-backupease/CVE-2026-97241
 - wordpress-belingogeo/CVE-2025-47603
 - wordpress-bet-wc-2018-russia/CVE-2024-49637
@@ -9903,6 +9905,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-spreadsheet-price-changer/CVE-2025-48123
 - wordpress-spreadsheet-price-changer/CVE-2025-48124
 - wordpress-standard-box-sizes/CVE-2025-22318
+- wordpress-stars-smtp-mailer/CVE-2025-23453
 - wordpress-stifli-backup-tools/CVE-2026-97240
 - wordpress-store-exporter/CVE-2025-60203
 - wordpress-store-toolkit/CVE-2025-60204
@@ -32098,6 +32101,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-ecommerce-cart-messages-xss-mock
 - wordpress-wp-e-commerce/wp-e-commerce-cart-messages-xss
 
+## wp-editionguard-mock
+- wordpress-editionguard-for-woocommerce-ebook-sales-with-drm/CVE-2025-23452
+
 ## wp-email-subscribers-2876-mock
 - wordpress-email-subscribers/CVE-2024-2876
 
@@ -33148,6 +33154,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-multi-store-locator-28898-mock
 - wordpress-multi-store-locator/CVE-2025-28898
+
+## wp-nature-flipbook-mock
+- wordpress-vertical-diamond-flipbook-flash/CVE-2025-23454
 
 ## wp-newfold-mock
 - wordpress-newfold/CVE-2026-80099
