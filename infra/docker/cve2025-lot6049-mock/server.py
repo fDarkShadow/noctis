@@ -63,7 +63,7 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(200, f"loaderText: {unquote(url.query)}\n", "text/html")
         if SLUG == "ns-simple-intro-loader" and url.path == LOADER and VARIANT not in ("other", "blocked"):
             text = parse_qs(url.query).get("ns_loader_text", ["Website is ready!1"])[0]
-            if MODE != "vuln":
+            if MODE != "vuln" or VARIANT == "handpatched":
                 text = html.escape(text)
             return self._send(
                 200,
