@@ -8,13 +8,21 @@ from mocklib import serve
 
 # vuln: affected releases, the two public sinks reflect; patched: later releases, sinks escape; subdir:
 # affected, installed under /blog; other: other products in the same folders; echo: any page writes every
-# query value back; noreadme: affected sinks, readmes not served; readme: affected releases, sinks absent.
+# query value back; noreadme: affected sinks, readmes not served; readme: affected releases, sinks absent;
+# old: readmes of early releases (other titles); undotted: Dropify "Stable tag: 1". Both without sinks.
 MODE = os.environ.get("LOT6231_MODE", "patched")
 FIXED = MODE == "patched"
 PLUGINS = "/wp-content/plugins/"
 
 
 def readme(slug):
+    if MODE == "old" and slug == "photo-gallery-portfolio":
+        return "=== Photo Gallery Portfolio ===\nContributors: adamlabs\nStable tag: 1.0.0\n"
+    if MODE == "old" and slug == "wc-dropi-integration":
+        return "=== Dropi integration for WooCommerce ===\nContributors: jhaineymilevis\nStable tag: 2.9.4\n"
+    if MODE == "undotted" and slug == "wc-dropi-integration":
+        return ("=== Dropify ===\nContributors: jhaineymilevis\nStable tag: 1\n\n== Changelog ==\n"
+                "= 3.58 =\n* Update.\n= 4.0 =\n* Update.\n")
     if slug == "user-registration-aide":
         v = "1.5.3.9" if FIXED else "1.5.3.8"
         return "\ufeff=== User Registration Aide ===\nContributors: Brian Novotny\nStable tag: %s\n" % v
@@ -69,15 +77,17 @@ class Handler(BaseHTTPRequestHandler):
             if MODE != "noreadme" and len(parts) == 2 and parts[1] == "readme.txt" and readme(parts[0]):
                 return self._send(200, readme(parts[0]), "text/plain; charset=UTF-8")
             return self._send(404, "Not found")
-        if MODE != "readme" and path == "/" and arg("pagename") == "ura-account-locked-out":
+        if MODE not in ("readme", "old") and path == "/" and arg("pagename") == "ura-account-locked-out":
             return self._send(200, '<html><body><div id="account-locked-out">\n<div class="template-message">'
                                    'Your account will be unlocked in %s minutes</div>\n</div></body></html>'
                               % shown(arg("release")))
-        if MODE != "readme" and path == "/wp-admin/admin-ajax.php" \
+        if MODE not in ("readme", "old") and path == "/wp-admin/admin-ajax.php" \
                 and arg("action") == "adamlabsgallery_front_request_ajax" \
                 and arg("client_action") == "load_post_content":
             try:
-                title = str(json.loads(arg("settings"))["titl"])
+                settings = json.loads(arg("settings"))
+                # The plugin prints the title only when lbTitle is "on".
+                title = str(settings["titl"]) if settings.get("lbTitle") == "on" else ""
             except (ValueError, KeyError, TypeError):
                 return self._send(200, "")
             return self._send(200, '<div class="adamlabsgallery-lightbox-post-content" style="width: ;">'
