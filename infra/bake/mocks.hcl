@@ -793,6 +793,7 @@ group "default" {
     "chromic-pdf-mock",
     "chronoframe-mock",
     "chuanhuchatgpt-mock",
+    "church-seo-doodlez-nearest-meta-mock",
     "churchcrm-25895-mock",
     "churchcrm-39339-mock",
     "chyrp-2743-mock",
@@ -14543,6 +14544,15 @@ target "chuanhuchatgpt-mock" {
   context    = "../docker/chuanhuchatgpt-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/chuanhuchatgpt-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "church-seo-doodlez-nearest-meta-mock" {
+  name       = "church-seo-doodlez-nearest-meta-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/church-seo-doodlez-nearest-meta-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/church-seo-doodlez-nearest-meta-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
