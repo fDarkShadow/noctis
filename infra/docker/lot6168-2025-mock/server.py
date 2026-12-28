@@ -71,10 +71,13 @@ class Handler(BaseHTTPRequestHandler):
             assets = '<script src="/wp-includes/js/jquery/jquery.min.js?ver=3.7.1"></script>'
             base = PREFIX + PLUGINS + "wp-post-modules-el/assets/"
             if PRODUCT == "modules" and MODE == "vuln_assets":
-                assets += f'<link rel="stylesheet" href="{base}css/frontend.css?ver=2.5.0">'
+                assets += (f'<link rel="stylesheet" href="{base}css/frontend.css?ver=2.5.0">'
+                           f'<script src="{base}js/frontend.js?ver=2.5.0"></script>')
             if PRODUCT == "modules" and MODE == "libs":
                 assets += (f'<script src="{base}js/swiper.min.js?ver=1.2.0"></script>'
-                           f'<script src="{base}vendor/x.js?ver=2.0.1"></script>')
+                           f'<script src="{base}vendor/x.js?ver=2.0.1"></script>'
+                           f'<script src="{base}js/flexslider.min.js?ver=2.2.0"></script>'
+                           f'<script src="{base}js/counter.min.js?ver=1.5.0"></script>')
             return self._send(200, f"<html><head>{assets}</head><body>Home</body></html>")
         if path != PATH or MODE in ("other", "vuln_assets", "libs"):
             return self._send(404, "Not found")
