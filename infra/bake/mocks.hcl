@@ -3888,6 +3888,7 @@ group "default" {
     "openbmcs-mock",
     "openc3-68271-mock",
     "opencart-1621-mock",
+    "opencart-21517-mock",
     "opencart-divido-21514-mock",
     "opencart-error-log-mock",
     "opencart-fckeditor-connector-mock",
@@ -42085,6 +42086,15 @@ target "opencart-1621-mock" {
   context    = "../docker/opencart-1621-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/opencart-1621-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "opencart-21517-mock" {
+  name       = "opencart-21517-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/opencart-21517-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/opencart-21517-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

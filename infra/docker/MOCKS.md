@@ -9325,6 +9325,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-ann-theme/CVE-2026-65581
 - wordpress-anona-theme/CVE-2025-68901
 - wordpress-anona-theme/CVE-2025-68902
+- wordpress-ar-for-wordpress/CVE-2024-12300
 - wordpress-arprice/CVE-2024-49688
 - wordpress-arprice/CVE-2024-49700
 - wordpress-assistant/CVE-2024-33538
@@ -9577,6 +9578,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-mailchimp-top-bar/CVE-2024-9210
 - wordpress-mailmunch/CVE-2024-8735
 - wordpress-maintenance-page/CVE-2024-1462
+- wordpress-manutencao/CVE-2024-22139
 - wordpress-marcell/CVE-2026-62001
 - wordpress-massive-dynamic-theme/CVE-2025-26916
 - wordpress-master-addons/CVE-2024-35660
@@ -9594,6 +9596,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-memberpress/CVE-2024-11299
 - wordpress-membership-for-woocommerce/CVE-2025-54692
 - wordpress-meta-box-aio/CVE-2026-39761
+- wordpress-minimal-coming-soon-maintenance-mode/CVE-2024-1075
 - wordpress-miniorange-firebase-otp/CVE-2024-9861
 - wordpress-miniorange-firebase-otp/CVE-2024-9863
 - wordpress-miniorange-otp-verification/CVE-2026-85984
@@ -9670,6 +9673,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-policy-genius/CVE-2024-13219
 - wordpress-popup-builder/CVE-2026-89270
 - wordpress-popup-by-supsystic/CVE-2026-18322
+- wordpress-postlists/CVE-2024-10815
 - wordpress-premmerce-search/CVE-2025-60194
 - wordpress-premmerce-user-roles/CVE-2025-60193
 - wordpress-premmerce-wholesale-pricing/CVE-2025-60192
@@ -21663,6 +21667,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## opencart-1621-mock
 - opencart/CVE-2009-1621
+
+## opencart-21517-mock
+- opencart/CVE-2024-21517
 
 ## opencart-divido-21514-mock
 - opencart/CVE-2024-21514
