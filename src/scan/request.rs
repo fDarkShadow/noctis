@@ -60,6 +60,12 @@ pub struct ScanRequest {
     #[serde(default)]
     pub allow_bruteforce: bool,
 
+    /// Skip the tests of an application that is not found on a web port
+    /// (WordPress: its core, plugin and theme tests). Much faster on other
+    /// sites; a WordPress that hides all its usual marks is then missed.
+    #[serde(default)]
+    pub skip_absent_apps: bool,
+
     /// Credentials for authenticated feeds (`requires_credentials: true`).
     /// Write-only: never serialized back out (GET /scans, webhooks) and
     /// redacted in `Debug` output.

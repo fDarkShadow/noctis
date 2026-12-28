@@ -125,6 +125,7 @@ mod tests {
             filters: None,
             allow_destructive: false,
             allow_bruteforce: false,
+            skip_absent_apps: false,
             credentials: None,
             crawl: None,
         }

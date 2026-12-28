@@ -12,6 +12,7 @@ use crate::model::test_def::{Selectable, TestDef};
 use crate::oob::OobServer;
 use crate::scan::request::{Credentials, DiscoveredService};
 
+use super::app_gate::{self, AppGate};
 use super::context::Context;
 use super::greeting::{self, GreetingCache};
 use super::shared_get::{self, SharedGets};
@@ -28,6 +29,8 @@ pub struct Runner {
     /// One greeting read per port for the whole scan, shared by the tests that
     /// only listen.
     greetings: Arc<GreetingCache>,
+    /// Set when the scan skips the tests of applications that are not there.
+    app_gate: Option<AppGate>,
     /// One reply per plain GET for the whole scan.
     shared_gets: Arc<SharedGets>,
     /// The scan's HTTP clients, so requests reuse connections.
@@ -43,6 +46,7 @@ impl Runner {
             crawl: Arc::new(CrawlCache::new(CrawlConfig::default())),
             greetings: Arc::default(),
             shared_gets: Arc::default(),
+            app_gate: None,
             http_clients: Arc::default(),
         }
     }
@@ -50,6 +54,13 @@ impl Runner {
     /// Crawl limits of the scan (`crawl:` of the request; see [`CrawlConfig`]).
     pub fn with_crawl(mut self, cfg: CrawlConfig) -> Self {
         self.crawl = Arc::new(CrawlCache::new(cfg));
+        self
+    }
+
+    /// Leave out the tests of applications that are not found on a web port
+    /// (`skip_absent_apps` of the request; see [`app_gate`]).
+    pub fn with_skip_absent_apps(mut self, on: bool) -> Self {
+        self.app_gate = on.then(AppGate::default);
         self
     }
 
@@ -76,6 +87,27 @@ impl Runner {
             return Ok(Vec::new());
         }
 
+        if let (Some(gate), Some(port)) = (&self.app_gate, target_port) {
+            if matches!(target_service, "http" | "https") && app_gate::needs_wordpress(def) {
+                let host = target_host.into();
+                let origin = format!("{target_service}://{host}:{port}");
+                if !gate.has_wordpress(&self.http_clients, &origin).await {
+                    return Ok(Vec::new());
+                }
+                return self.run_test(def, host, target_port, target_service).await;
+            }
+        }
+        self.run_test(def, target_host.into(), target_port, target_service)
+            .await
+    }
+
+    async fn run_test(
+        &self,
+        def: &TestDef,
+        target_host: String,
+        target_port: Option<u16>,
+        target_service: &str,
+    ) -> Result<Vec<Finding>> {
         let mut ctx = Context::new(
             target_host,
             target_port,

@@ -211,7 +211,8 @@ impl ScanManager {
             Runner::new(oob)
                 .with_credentials(request.credentials.clone())
                 .with_crawl(request.crawl.clone().unwrap_or_default())
-                .with_services(request.services.clone()),
+                .with_services(request.services.clone())
+                .with_skip_absent_apps(request.skip_absent_apps),
         );
         let semaphore = Arc::new(Semaphore::new(request.concurrency));
         let cancel = CancellationToken::new();
@@ -379,6 +380,7 @@ mod tests {
             filters: None,
             allow_destructive: false,
             allow_bruteforce: false,
+            skip_absent_apps: false,
             credentials,
             crawl: None,
         };
@@ -419,6 +421,7 @@ mod tests {
             filters: None,
             allow_destructive: false,
             allow_bruteforce: false,
+            skip_absent_apps: false,
             credentials: None,
             crawl: None,
         };
@@ -512,6 +515,7 @@ mod tests {
             filters: None,
             allow_destructive: false,
             allow_bruteforce: false,
+            skip_absent_apps: false,
             credentials: None,
             crawl: None,
         };
