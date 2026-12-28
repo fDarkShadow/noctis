@@ -76,11 +76,12 @@ class Handler(BaseHTTPRequestHandler):
                    "text/html")
 
     def _logout(self):
-        # CVE-2025-67495: vuln hands post_logout_redirect to the client component, fixed releases do not.
+        # CVE-2025-67495: vuln hands post_logout_redirect_uri to the client component, fixed releases do not.
         # Both echo the query in the router state. "echo" is another application printing the same field.
-        value = parse_qs(urlsplit(self.path).query).get("post_logout_redirect", [""])[0]
+        # 4.0.0 to 4.0.2 only read the _uri name, so that is the one served.
+        value = parse_qs(urlsplit(self.path).query).get("post_logout_redirect_uri", [""])[0]
         prop = value if MODE in ("vuln", "echo") else "$undefined"
-        flight = "1:" + json.dumps({"query": {"post_logout_redirect": value}}, separators=(",", ":"))
+        flight = "1:" + json.dumps({"query": {"post_logout_redirect_uri": value}}, separators=(",", ":"))
         flight += json.dumps({"sessions": [], "postLogoutRedirectUri": prop}, separators=(",", ":"))
         head = "" if MODE == "echo" else '<script src="/ui/v2/login/_next/static/chunks/main.js"></script>'
         self._send(200, "<html>%s<script>self.__next_f.push([1,%s])</script></html>"
