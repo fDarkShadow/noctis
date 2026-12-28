@@ -2874,6 +2874,7 @@ group "default" {
     "kiwire-mock",
     "kiwix-1032-mock",
     "kkfileview-mock",
+    "kkwangen-antiddos-viperbar-mock",
     "klaviyo-havoc-lot4190-mock",
     "klik-socialmediawebsite-mock",
     "kloxo-mock",
@@ -3167,6 +3168,7 @@ group "default" {
     "lot6086-2025-mock",
     "lot6099-2025-mock",
     "lot6104-2025-mock",
+    "lot6134-xss-mock",
     "lot624-2026-mock",
     "lot654-multi-mock",
     "lot678-sqli-mock",
@@ -4692,6 +4694,7 @@ group "default" {
     "quixplorer-download-mock",
     "quixplorer-mock",
     "quiz-maker-6028-mock",
+    "quotes-htaccess-dbtables-codice-leaflet-mock",
     "quotes-llama-56062-mock",
     "qwen-agent-mock",
     "qwerty-cms-mock",
@@ -6552,7 +6555,7 @@ group "default" {
     "wordpress-lot609-mock",
     "wordpress-lot6123-mock",
     "wordpress-lot6125-mock",
-    "wordpress-lot6128-mock",
+    "wordpress-lot6129-mock",
     "wordpress-lot634-mock",
     "wordpress-lot638-mock",
     "wordpress-lot69-mock",
@@ -33193,6 +33196,15 @@ target "kkfileview-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "kkwangen-antiddos-viperbar-mock" {
+  name       = "kkwangen-antiddos-viperbar-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/kkwangen-antiddos-viperbar-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/kkwangen-antiddos-viperbar-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "klaviyo-havoc-lot4190-mock" {
   name       = "klaviyo-havoc-lot4190-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -35809,6 +35821,15 @@ target "lot6104-2025-mock" {
   context    = "../docker/lot6104-2025-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/lot6104-2025-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "lot6134-xss-mock" {
+  name       = "lot6134-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lot6134-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lot6134-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -49452,6 +49473,15 @@ target "quiz-maker-6028-mock" {
   context    = "../docker/quiz-maker-6028-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/quiz-maker-6028-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "quotes-htaccess-dbtables-codice-leaflet-mock" {
+  name       = "quotes-htaccess-dbtables-codice-leaflet-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/quotes-htaccess-dbtables-codice-leaflet-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/quotes-htaccess-dbtables-codice-leaflet-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -66112,12 +66142,12 @@ target "wordpress-lot6125-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
-target "wordpress-lot6128-mock" {
-  name       = "wordpress-lot6128-mock-${variant}"
+target "wordpress-lot6129-mock" {
+  name       = "wordpress-lot6129-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
-  context    = "../docker/wordpress-lot6128-mock"
+  context    = "../docker/wordpress-lot6129-mock"
   dockerfile = "Dockerfile.${variant}"
-  tags       = ["noctis/wordpress-lot6128-mock:${variant}"]
+  tags       = ["noctis/wordpress-lot6129-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
