@@ -13678,8 +13678,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-creative-mail-by-constant-contact/CVE-2026-3430
 - wordpress-crelly-slider/CVE-2019-15866
 - wordpress-crm-memberships/CVE-2025-13313
+- wordpress-croprefine/CVE-2025-52734
 - wordpress-css-addons/CVE-2025-23578
 - wordpress-css3-pricing-tables/CVE-2025-47554
+- wordpress-css3-vertical-pricing-tables/CVE-2025-52727
 - wordpress-custom-api-for-wp/CVE-2025-54048
 - wordpress-custom-css-pro/CVE-2019-5984
 - wordpress-custom-css/CVE-2024-11330
@@ -13862,6 +13864,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-fish-house-theme/CVE-2025-31631
 - wordpress-flatastic-theme/CVE-2026-66672
 - wordpress-flexible-wishlist/CVE-2024-13696
+- wordpress-flexo-counter/CVE-2025-50052
 - wordpress-flickr-slideshow-wrapper/CVE-2025-27309
 - wordpress-flickrocket/CVE-2024-12438
 - wordpress-floating-buttons-for-woocommerce/CVE-2024-52395
@@ -14290,6 +14293,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-nextgen-gallery/CVE-2023-3155
 - wordpress-nextgen-gallery/CVE-2023-3279
 - wordpress-nextgen-gallery/CVE-2023-48328
+- wordpress-nextmove-lite/CVE-2025-52735
 - wordpress-nextmove-lite/CVE-2025-68048
 - wordpress-ngg-smart-image-search/CVE-2026-73185
 - wordpress-ni-crm-lead/CVE-2024-54237
@@ -15314,6 +15318,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-xili-dictionary/CVE-2025-30840
 - wordpress-xili-dictionary/CVE-2025-52778
 - wordpress-xserver-migrator/CVE-2026-102387
+- wordpress-xsmart-theme/CVE-2025-50006
 - wordpress-xv-random-quotes/CVE-2025-31903
 - wordpress-ydn-download/CVE-2025-23541
 - wordpress-yellow-pencil-visual-theme-customizer/CVE-2024-43963
