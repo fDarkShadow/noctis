@@ -13158,6 +13158,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-blog2social/CVE-2021-24956
 - wordpress-blog2social/CVE-2022-3246
 - wordpress-blog2social/CVE-2022-3247
+- wordpress-blrt-wp-embed/CVE-2025-23507
 - wordpress-board-document-manager-from-chuhpl/CVE-2024-54238
 - wordpress-bold-page-builder/CVE-2019-15821
 - wordpress-bold-page-builder/CVE-2021-24579
@@ -13571,6 +13572,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-google-document-embedder/CVE-2016-10881
 - wordpress-google-document-embedder/CVE-2016-10882
 - wordpress-google-language-translator/CVE-2021-24594
+- wordpress-google-map-on-postpage/CVE-2025-23517
 - wordpress-googleanalytics/CVE-2021-24438
 - wordpress-googlemapper/CVE-2025-23518
 - wordpress-gotmls/CVE-2021-25101
@@ -13611,6 +13613,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-html-forms/CVE-2024-56060
 - wordpress-html5-maps/CVE-2019-5983
 - wordpress-hydra-booking/CVE-2026-28188
+- wordpress-hypercomments/CVE-2025-23509
 - wordpress-i-love-it-theme/index-path-disclosure
 - wordpress-idonate-pro/CVE-2025-30635
 - wordpress-idonate-pro/CVE-2025-30639
@@ -32333,6 +32336,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-image-viewer-mock
 - wordpress-image-viewer/CVE-2026-1294
+
+## wp-imap-razorpay-mock
+- wordpress-sale-with-razorpay/CVE-2025-23516
+- wordpress-wp-imap-auth/CVE-2025-23506
 
 ## wp-import-csv-mock
 - wordpress-import-csv/wordpress-import-csv-fichier-traversal

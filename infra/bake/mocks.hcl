@@ -6866,6 +6866,7 @@ group "default" {
     "wp-icdm-lot5068-mock",
     "wp-icons-factory-mock",
     "wp-image-viewer-mock",
+    "wp-imap-razorpay-mock",
     "wp-import-csv-mock",
     "wp-improved-sale-badges-lfi-mock",
     "wp-instant-appointment-mock",
@@ -68875,6 +68876,15 @@ target "wp-image-viewer-mock" {
   context    = "../docker/wp-image-viewer-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-image-viewer-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-imap-razorpay-mock" {
+  name       = "wp-imap-razorpay-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-imap-razorpay-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-imap-razorpay-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
