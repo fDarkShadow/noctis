@@ -15,7 +15,7 @@ PREFIX = os.environ.get("MOCK_PREFIX", "")
 
 READMES = {
     "arsocial": ("social-share-and-social-locker-arsocial", "Social Share And Social Locker - ARSocial", "1.4.1", "1.4.2"),
-    "rosters": ("team-rosters", "Team Rosters", "4.7", "4.8.2"),
+    "rosters": ("team-rosters", "Team Rosters", "4.7", "4.8.1"),
 }
 
 
@@ -37,7 +37,8 @@ class Handler(BaseHTTPRequestHandler):
         if url.path == f"{PREFIX}/wp-content/plugins/{slug}/readme.txt":
             if VARIANT == "other":
                 title = "Some Gallery"
-            self._send(200, f"=== {title} ===\nStable tag: {old if VULN else new}\n", "text/plain")
+            version = os.environ.get("MOCK_VERSION") or (old if VULN else new)
+            self._send(200, f"=== {title} ===\nStable tag: {version}\n", "text/plain")
             return
         if PRODUCT != "rosters" or VARIANT == "static" or url.path != f"{PREFIX}/":
             self._send(404, "Not found")
@@ -48,7 +49,7 @@ class Handler(BaseHTTPRequestHandler):
                        "application/xml")
         elif query.get("mstw_tr_player") == ["john-doe"]:
             raw = query.get("roster_type", [""])[0]
-            # 4.7 writes the value as WordPress received it (backslashed quote); 4.8 runs it through esc_url
+            # 4.7 and 4.8 write the value as WordPress received it (backslashed quote); 4.8.1 runs it through esc_url
             if VULN:
                 value = raw.replace('"', '\\"')
             else:
