@@ -9648,6 +9648,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-arprice/CVE-2024-49700
 - wordpress-assistant/CVE-2024-33538
 - wordpress-attach-gallery-posts/CVE-2025-23441
+- wordpress-authentication-and-xmlrpc-log-writer/CVE-2025-49037
 - wordpress-author-showcase/CVE-2025-23443
 - wordpress-authorizer/CVE-2026-103752
 - wordpress-automatic-ban-ip/CVE-2025-32632
@@ -9963,6 +9964,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-loginpress-pro/CVE-2025-7444
 - wordpress-lucas-string-replace/CVE-2024-8734
 - wordpress-macro-admin-email-data-optin-calculator/CVE-2025-26730
+- wordpress-magic-carousel/CVE-2025-49043
 - wordpress-mailchimp-forms-by-mailmunch/CVE-2024-8726
 - wordpress-mailchimp-top-bar/CVE-2024-9210
 - wordpress-mailmunch/CVE-2024-8735
@@ -10208,6 +10210,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-super-backup/CVE-2024-56067
 - wordpress-super-backup/CVE-2024-56069
 - wordpress-super-backup/CVE-2024-9290
+- wordpress-super-interactive-maps/CVE-2025-49045
 - wordpress-super-socializer/CVE-2024-9946
 - wordpress-super-store-finder/CVE-2024-43975
 - wordpress-super-store-finder/CVE-2024-43976
@@ -10316,6 +10319,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-compress/CVE-2024-47384
 - wordpress-wp-datepicker/CVE-2024-47321
 - wordpress-wp-donate/CVE-2025-32637
+- wordpress-wp-dynamic-links/CVE-2025-49038
 - wordpress-wp-e-commerce/CVE-2024-1516
 - wordpress-wp-email-debug/CVE-2025-5486
 - wordpress-wp-erp/CVE-2024-47640
@@ -10386,6 +10390,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wpmobile-app/CVE-2024-43933
 - wordpress-xagio-seo/CVE-2025-3302
 - wordpress-xili-tidy-tags/CVE-2024-9357
+- wordpress-xpromoter/CVE-2025-49046
 - wordpress-yahman-add-ons/CVE-2026-75799
 - wordpress-yahoo-boss/CVE-2025-25102
 - wordpress-yith-request-a-quote/CVE-2026-84238
