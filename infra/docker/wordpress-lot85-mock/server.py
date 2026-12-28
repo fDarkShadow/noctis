@@ -6,6 +6,7 @@ WP_MODE:    vuln | patched
 WP_VARIANT: "" | other (same paths, another product)
             | signed (nowpayments: 1.4.0 with a notification secret set)
             | version (nowpayments: notification endpoint not registered)
+WP_VERSION: announced release, overrides the default of the mode
 """
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -33,6 +34,9 @@ PRODUCT = os.environ.get("WP_PRODUCT", "w3tc")
 VULN = os.environ.get("WP_MODE", "patched") == "vuln"
 VARIANT = os.environ.get("WP_VARIANT", "")
 PATH, TEMPLATE, BAD, FIXED = PRODUCTS[PRODUCT]
+# WP_VERSION overrides the announced release.
+BAD = os.environ.get("WP_VERSION") or BAD
+FIXED = os.environ.get("WP_VERSION") or FIXED
 
 
 class Handler(BaseHTTPRequestHandler):
