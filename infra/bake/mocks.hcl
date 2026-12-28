@@ -2239,6 +2239,7 @@ group "default" {
     "horovod-mock",
     "hospital-finaluser-jobbank-mock",
     "host-php-info-mock",
+    "hostel-oppso-wbw-mock",
     "hosting-controller-mock",
     "hostinger-migrator-mock",
     "hotel-portal-xss-mock",
@@ -27541,6 +27542,15 @@ target "host-php-info-mock" {
   context    = "../docker/host-php-info-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/host-php-info-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "hostel-oppso-wbw-mock" {
+  name       = "hostel-oppso-wbw-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hostel-oppso-wbw-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hostel-oppso-wbw-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

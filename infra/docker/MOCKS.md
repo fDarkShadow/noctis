@@ -8194,6 +8194,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## host-php-info-mock
 - wordpress-host-php-info/CVE-2024-12535
 
+## hostel-oppso-wbw-mock
+- wordpress-hostel/CVE-2025-31102
+- wordpress-insert-html-here/CVE-2025-31379
+- wordpress-oppso-unit-converter/CVE-2025-31378
+- wordpress-wbw-product-table/CVE-2025-31086
+- wordpress-xili-language/CVE-2025-31085
+
 ## hosting-controller-mock
 - hosting-controller/CVE-2002-0466
 
