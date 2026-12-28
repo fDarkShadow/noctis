@@ -12865,7 +12865,6 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - qnap-qts/CVE-2026-24719
 - qnap-qts/CVE-2026-41539
 - raptive-ads/CVE-2024-13363
-- raptive-ads/CVE-2025-53319
 - rconfig/CVE-2019-16663
 - rconfig/CVE-2019-19207
 - rconfig/CVE-2019-19509
@@ -25107,6 +25106,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## raptive-debugtoggle-easypoll-mock
 - raptive-ads/CVE-2025-32554
+- raptive-ads/CVE-2025-53319
 - wordpress-wp-debug-toggle/CVE-2025-32561
 - wordpress-wp-easy-poll/CVE-2025-32562
 
