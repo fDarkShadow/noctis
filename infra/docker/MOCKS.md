@@ -33765,6 +33765,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-pages-order/CVE-2025-31445
 - wordpress-wpcleaner/CVE-2025-31446
 
+## wp-lot6178-mock
+- wordpress-dn-shipping-by-weight/CVE-2025-32535
+- wordpress-html5-video-player-with-playlist/CVE-2025-32536
+- wordpress-ux-sniff/CVE-2025-32532
+- wordpress-workbox-video-from-vimeo-youtube-plugin/CVE-2025-32534
+
 ## wp-lot628-mock
 - wordpress-academy/CVE-2025-15521
 - wordpress-acf-extended/CVE-2025-14533
