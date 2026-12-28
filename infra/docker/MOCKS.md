@@ -9467,6 +9467,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-bulk-product-sync/CVE-2025-31599
 - wordpress-business-one-page-theme/CVE-2024-37505
 - wordpress-calculator-builder/CVE-2025-26760
+- wordpress-calendi/CVE-2025-23606
+- wordpress-camoo-sms/CVE-2025-23607
 - wordpress-canva/CVE-2024-32545
 - wordpress-capella-theme/CVE-2025-15689
 - wordpress-capie-theme/CVE-2025-31060
@@ -9920,6 +9922,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-super-store-finder/CVE-2025-52720
 - wordpress-swp-portfolio/CVE-2025-69375
 - wordpress-tabulate/CVE-2024-13223
+- wordpress-tagesteller/CVE-2025-23609
 - wordpress-tainacan/CVE-2024-1435
 - wordpress-tainacan/CVE-2024-30529
 - wordpress-tainacan/CVE-2024-9221
@@ -33054,6 +33057,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-stencies/CVE-2025-22356
 - wordpress-syncfields/CVE-2025-22359
 - wordpress-target-notifications/CVE-2025-22357
+
+## wp-lot6070-reflect-mock
+- wordpress-call-to-action-popup/CVE-2025-23605
+- wordpress-live-tv/CVE-2025-23608
 
 ## wp-lot61-mock
 - wordpress-ecommerce-product-catalog/CVE-2026-52693
