@@ -925,6 +925,7 @@ group "default" {
     "cobalt-raq-mock",
     "cobalt-web-admin-mock",
     "cockpit-cms-mock",
+    "codazon-theme-mock",
     "code100x-8890-mock",
     "codeastro-attendance-mock",
     "codeastro-house-rental-mock",
@@ -1864,6 +1865,7 @@ group "default" {
     "foscam-mock",
     "fotoweb-login-xss-mock",
     "four-faith-mock",
+    "foxcms-mock",
     "foxel-mock",
     "foxweb-mock",
     "foxypress-uploadify-mock",
@@ -5813,6 +5815,7 @@ group "default" {
     "viralator-mock",
     "virtualizor-mock",
     "visa-acceptance-mock",
+    "visionatrix-mock",
     "visual-synapse-mock",
     "visualware-2043-mock",
     "vite-mock",
@@ -15636,6 +15639,15 @@ target "cockpit-cms-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "codazon-theme-mock" {
+  name       = "codazon-theme-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/codazon-theme-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/codazon-theme-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "code100x-8890-mock" {
   name       = "code100x-8890-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -24036,6 +24048,15 @@ target "four-faith-mock" {
   context    = "../docker/four-faith-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/four-faith-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "foxcms-mock" {
+  name       = "foxcms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/foxcms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/foxcms-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -59355,6 +59376,15 @@ target "visa-acceptance-mock" {
   context    = "../docker/visa-acceptance-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/visa-acceptance-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "visionatrix-mock" {
+  name       = "visionatrix-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/visionatrix-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/visionatrix-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
