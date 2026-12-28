@@ -2804,6 +2804,7 @@ group "default" {
     "kemal-range-mock",
     "kener-mock",
     "kentico-10068-mock",
+    "kentico-32370-mock",
     "kentico-mock",
     "kerberos-agent-147670-mock",
     "kerberos-agent-147675-mock",
@@ -32442,6 +32443,15 @@ target "kentico-10068-mock" {
   context    = "../docker/kentico-10068-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/kentico-10068-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "kentico-32370-mock" {
+  name       = "kentico-32370-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/kentico-32370-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/kentico-32370-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
