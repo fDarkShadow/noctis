@@ -16281,7 +16281,7 @@
   "wordpress-peprodev-ups/CVE-2025-3844.yaml": "0e7cf1c16839efe7d7aea54e8dcc01e9455f7fe40ae7b6786f67117dc6fe365c",
   "wordpress-perfmatters/CVE-2026-13251.yaml": "b2e2425c3b90528a7d5dc2bccbaf00e66e612683a3024b7133bf20a9a89e86b7",
   "wordpress-permalink-manager/CVE-2025-59010.yaml": "487b28dfdd485fee227ad29a493d75bfc3d6d7d2c64477e2810fe7b9beecd812",
-  "wordpress-permalink-manager/CVE-2024-8195.yaml": "f53f46c4645d52528b0dd122284907727f30a33e003b7a2331db80f287c75a06",
+  "wordpress-permalink-manager/CVE-2024-8195.yaml": "32bedee2a892b809ec784aa4ce999f1633c9ee733bbd3a6bd5663bb275fec55e",
   "wordpress-personal-qr-message/CVE-2026-16250-rce.yaml": "9b0a22e884d0b12ffee7858f0a18ef91b90e577ece08a39b04f3bd79fbae4a36",
   "wordpress-personal-qr-message/CVE-2026-16250.yaml": "578ee80e2b3f956ce6ea69d589e5133da7f67c9c57e3f9805d2530526ecee6f9",
   "wordpress-personalize-woocommerce-cart-page/CVE-2019-5979.yaml": "6177351658c44cf7506004de427770602aa43c8ccc71210be3082846a59287cb",
