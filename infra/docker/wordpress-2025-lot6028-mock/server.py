@@ -9,6 +9,7 @@ from mocklib import serve
 VULN = os.environ.get("MOCK_MODE", "patched") == "vuln"
 PRODUCT = os.environ.get("MOCK_PRODUCT", "")
 # "" | subdir | other (another plugin, plain WordPress) | echo (catch-all echo) | php8
+# escaped (the page escapes the keyword while the readme still announces the old version)
 VARIANT = os.environ.get("MOCK_VARIANT", "")
 PREFIX = "/blog" if VARIANT == "subdir" else ""
 
@@ -23,7 +24,7 @@ READMES = {
 
 def readme():
     _, head, old, new = READMES[PRODUCT]
-    version = old if VULN else new
+    version = old if VULN or VARIANT == "escaped" else new
     if PRODUCT == "tscomfort":
         # The real readme carries a WordPress version as its stable tag.
         return ("%s\nRequires at least: 5.6\nStable Tag: 5.6\n\n== Changelog ==\n* %s\n"
@@ -67,7 +68,7 @@ class Handler(BaseHTTPRequestHandler):
                 return self._send(200, '<html><body class="mediacatlib"><main id="main" class="site-main">\n')
             # WordPress adds slashes to request values before the plugin prints them.
             value = query.get("keyword", "").replace("\\", "\\\\").replace('"', '\\"')
-            if not VULN:
+            if not VULN or VARIANT == "escaped":
                 value = html.escape(value)
             return self._send(200, '<body class="mediacatlib"><form id="mediacat-library-search-form" method="post">'
                                    '<input type="text" name="keyword" id="keyword" value="%s"></form>' % value)
