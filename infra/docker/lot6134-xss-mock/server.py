@@ -5,9 +5,9 @@ from urllib.parse import urlsplit
 from mocklib import serve
 
 # vuln: affected releases; patched: fixed releases; asset: affected releases seen on the home page only;
-# libs: home page with bundled library versions only; other: other plugins under the same folders.
+# asset_patched: fixed releases seen on the home page only; libs: home page with bundled library versions only; other: other plugins under the same folders.
 MODE = os.environ.get("LOT6134_MODE", "patched")
-FIXED = MODE == "patched"
+FIXED = MODE in ("patched", "asset_patched")
 PLUGINS = "/wp-content/plugins/"
 ZOO = "=== Plugin Name ===\nContributors: ZooEffect\nTags: ZooEffect, 1plugin, jquery, gallery\nRequires at least: 2.0.2\n"
 READMES = {
@@ -24,7 +24,8 @@ def home():
     if MODE == "libs":
         return ('<link href="/wp-includes/css/dist/block-library/style.min.css?ver=6.5">'
                 '<script src="/wp-content/plugins/sms-alert/js/intlTelInput-jquery.min.js?ver=2.0"></script>'
-                '<script src="/wp-content/plugins/private-content/js/vendors/select2.min.js?ver=4.0.3"></script>')
+                '<script src="/wp-content/plugins/private-content/js/vendors/select2.min.js?ver=4.0.3"></script>'
+                '<link href="/wp-content/plugins/private-content/js/lightbox/style.css?ver=2.5">')
     return ('<link href="/wp-includes/css/dist/block-library/style.min.css?ver=6.5">'
             '<script src="/wp-content/plugins/sms-alert/js/otp-sms.min.js?ver=%s"></script>'
             '<script src="/wp-content/plugins/private-content/js/frontend.min.js?ver=%s"></script>'
@@ -49,7 +50,7 @@ class Handler(BaseHTTPRequestHandler):
         path = urlsplit(self.path).path
         if path == "/":
             return self._send(200, "<p>Welcome</p>" if MODE == "other" else home())
-        if path.startswith(PLUGINS) and path.endswith("/readme.txt") and MODE not in ("asset", "libs"):
+        if path.startswith(PLUGINS) and path.endswith("/readme.txt") and MODE not in ("asset", "asset_patched", "libs"):
             slug = path[len(PLUGINS):-len("/readme.txt")]
             if MODE == "other":
                 return self._send(200, "=== Another Plugin ===\nContributors: someone\nStable tag: 1.0\n", "text/plain")
