@@ -3408,6 +3408,7 @@ group "default" {
     "mirth-connect-mock",
     "misaka-111644-mock",
     "misaka-danmu-server-mock",
+    "misskey-quiz-audit-mock",
     "mitel-awc-vcs-mock",
     "mitel-enterprise-manager-detect-mock",
     "mitsubishi-g50-mock",
@@ -37809,6 +37810,15 @@ target "misaka-danmu-server-mock" {
   context    = "../docker/misaka-danmu-server-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/misaka-danmu-server-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "misskey-quiz-audit-mock" {
+  name       = "misskey-quiz-audit-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/misskey-quiz-audit-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/misskey-quiz-audit-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

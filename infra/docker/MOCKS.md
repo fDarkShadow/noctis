@@ -18991,6 +18991,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## misaka-danmu-server-mock
 - misaka-danmu-server/CVE-2026-111643
 
+## misskey-quiz-audit-mock
+- misskey/CVE-2024-52592
+- wordpress-ai-quiz/CVE-2024-53708
+- wordpress-church-admin/CVE-2024-53795
+- wordpress-content-audit-exporter/CVE-2024-53768
+- wordpress-sprout-invoices/CVE-2024-53819
+
 ## mitel-awc-vcs-mock
 - mitel-awc/mitel-awc-vcs-command-execution
 
