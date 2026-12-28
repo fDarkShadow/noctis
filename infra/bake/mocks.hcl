@@ -40,6 +40,7 @@ group "default" {
     "acemanager-mock",
     "acer-wave7-mock",
     "acf-export-include-mock",
+    "acg-utm-lot6126-mock",
     "achecker-34523-mock",
     "achecker-4501-mock",
     "achievo-detect-mock",
@@ -7820,6 +7821,15 @@ target "acf-export-include-mock" {
   context    = "../docker/acf-export-include-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/acf-export-include-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "acg-utm-lot6126-mock" {
+  name       = "acg-utm-lot6126-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/acg-utm-lot6126-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/acg-utm-lot6126-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

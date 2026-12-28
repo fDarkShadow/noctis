@@ -121,6 +121,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## acf-export-include-mock
 - wordpress-advanced-custom-fields/CVE-2012-10025
 
+## acg-utm-lot6126-mock
+- wordpress-altcoin-payment-gateway/CVE-2025-26541
+- wordpress-cf7-utm-tracking/CVE-2025-26544
+- wordpress-cookies-pro/CVE-2025-26546
+- wordpress-random-image-selector/CVE-2025-26548
+- wordpress-zalo-live-chat/CVE-2025-26542
+
 ## achecker-34523-mock
 - achecker/CVE-2024-34523
 
