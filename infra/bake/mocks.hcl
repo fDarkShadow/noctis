@@ -614,6 +614,7 @@ group "default" {
     "brother-detect-mock",
     "brother-mock",
     "brother-telnet-mock",
+    "brother-wsd-5406-mock",
     "brotli-decoder-mock",
     "browsercrm-mock",
     "brpc-auth-mock",
@@ -6656,6 +6657,7 @@ group "default" {
     "wp-2026-lot625-mock",
     "wp-2click-xing-url-xss-mock",
     "wp-5082-versions-mock",
+    "wp-5406-mock",
     "wp-adivaha-mock",
     "wp-admin-screen-lot5238-mock",
     "wp-adrotate-mock",
@@ -12787,6 +12789,15 @@ target "brother-telnet-mock" {
   context    = "../docker/brother-telnet-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/brother-telnet-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "brother-wsd-5406-mock" {
+  name       = "brother-wsd-5406-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/brother-wsd-5406-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/brother-wsd-5406-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -66870,6 +66881,15 @@ target "wp-5082-versions-mock" {
   context    = "../docker/wp-5082-versions-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-5082-versions-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-5406-mock" {
+  name       = "wp-5406-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-5406-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-5406-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
