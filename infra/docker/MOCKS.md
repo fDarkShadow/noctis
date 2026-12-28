@@ -13151,6 +13151,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-beaver-builder/CVE-2024-1038
 - wordpress-beaver-builder/CVE-2024-43926
 - wordpress-beaver-powerpack/CVE-2024-43330
+- wordpress-best-css-compiler/CVE-2025-23588
 - wordpress-better-find-and-replace/CVE-2024-39636
 - wordpress-better-font-awesome/CVE-2022-37405
 - wordpress-better-font-awesome/CVE-2022-4512
@@ -13287,6 +13288,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-contact-list/CVE-2024-34821
 - wordpress-contact-manager/CVE-2025-1028
 - wordpress-contact-manager/CVE-2025-68853
+- wordpress-contentoptin/CVE-2025-23589
 - wordpress-contest-gallery/CVE-2024-11103
 - wordpress-contest-gallery/CVE-2025-1513
 - wordpress-contest-gallery/CVE-2025-7725
@@ -14705,6 +14707,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-phpmyadmin-extension/CVE-2026-135191
 - wordpress-wp-piwik/CVE-2015-9405
 - wordpress-wp-piwik/CVE-2023-33211
+- wordpress-wp-post-category-notifications/CVE-2025-23586
 - wordpress-wp-pricing-table/CVE-2024-13628
 - wordpress-wp-ptviewer/CVE-2025-23438
 - wordpress-wp-recall/CVE-2024-1175
@@ -33218,6 +33221,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-stencies/CVE-2025-22356
 - wordpress-syncfields/CVE-2025-22359
 - wordpress-target-notifications/CVE-2025-22357
+
+## wp-lot6066-mock
+- wordpress-all-in-one-login/CVE-2025-23587
+- wordpress-googl-url-shorter/CVE-2025-23585
 
 ## wp-lot6070-reflect-mock
 - wordpress-call-to-action-popup/CVE-2025-23605
