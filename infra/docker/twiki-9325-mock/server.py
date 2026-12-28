@@ -4,6 +4,7 @@
 Modes (TWIKI_9325_MODE):
   vuln     the view script writes the raw query string into the page.
   echo     reflector: view raw AND every other path echoes the query (TN: witness).
+  notwiki  the view path writes the raw query into a page that is not a TWiki page.
   patched  query string HTML-encoded.
 TWIKI_9325_BASE (default /twiki/bin): script directory.
 """
@@ -32,7 +33,9 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         u = urllib.parse.urlsplit(self.path)
         raw = urllib.parse.unquote(u.query)
-        if u.path == BASE + "/view/Main/TWikiPreferences":
+        if u.path == BASE + "/view/Main/TWikiPreferences" and MODE == "notwiki":
+            self._send(200, "<html><body>" + raw + "</body></html>")
+        elif u.path == BASE + "/view/Main/TWikiPreferences":
             shown = raw if MODE in ("vuln", "echo") else html.escape(raw)
             self._send(200, "<html><head><title>TWikiPreferences - TWiki</title><style>/* %s */</style></head>"
                        "<body><div>Powered by TWiki</div></body></html>" % shown)
