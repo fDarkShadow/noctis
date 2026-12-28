@@ -30596,6 +30596,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-pma-mod-mock
 - wordpress/CVE-2012-5469
 
+## wordpress-podlove-tickera-slots-mock
+- wordpress-podlove-web-player/CVE-2024-35710
+- wordpress-tickera/CVE-2024-35729
+- wordpress-woocommerce-dropshipping/CVE-2024-35748
+- wordpress-wp-time-slots-booking-form/CVE-2024-35735
+- wordpress-yikes-inc-easy-mailchimp-extender/CVE-2024-35742
+
 ## wordpress-pods-115511-mock
 - wordpress-pods/CVE-2026-115511
 
