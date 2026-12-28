@@ -2,7 +2,8 @@
 """Stand-in for the four targets of lot 5162, chosen by LOT_PRODUCT.
 
 LOT_MODE: "" (the product), "other" (another product at the same paths), "catchall" (every path gets the same
-success reply), "echo" (the query is echoed back), "blocked" (ajax answers 403).
+success reply), "echo" (the query is echoed back), "blocked" (ajax answers 403), "array" (openhab: the hidden
+configuration path answers a JSON array).
 """
 import os
 import re
@@ -48,6 +49,8 @@ class Handler(BaseHTTPRequestHandler):
                 return self._send(200, '{"version":"8","runtimeInfo":{"version":"%s"},"links":[]}'
                                   % ("4.2.0" if VULN else "4.2.1"), "application/json")
             if path == "/rest/cv/config/hidden":
+                if MODE == "array":
+                    return self._send(200, "[]", "application/json")
                 if VULN or other:
                     return self._send(200, '{"influx":{"password":"noctis-mock-secret"}}', "application/json")
                 return self._send(401, '{"error":{"message":"Authentication required","http-code":401}}',
