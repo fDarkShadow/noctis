@@ -23,7 +23,7 @@ PLUGINS = "/wp-content/plugins/"
 READMES = {
     "school": ("school-management", "School Management", "92.0.0", "93.0.0"),
     "usermeta": ("user-meta", "User Meta - User Profile Builder and User management plugin", "3.1.2", "3.1.3"),
-    "bmi": ("bmi-adultkid-calculator", "BMI Adult & Kid Calculator", "1.2.2", "1.2.4"),
+    "bmi": ("bmi-adultkid-calculator", "BMI Adult & Kid Calculator", "1.2.3", "1.2.4"),
 }
 
 
