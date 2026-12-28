@@ -23344,6 +23344,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## plone-gpg-services-mock
 - plone/plone-formgen-gpg-services-command-injection
 
+## pluck-albums-mock
+- pluck/CVE-2024-9405
+
 ## plugin-xss-lot5099-mock
 - wordpress-church-admin/CVE-2024-50438
 - wordpress-jigoshop-exporter/CVE-2024-50519
@@ -29834,6 +29837,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-geotagged-media-mock
 - wordpress-geotagged-media/CVE-2024-51694
 
+## wordpress-get-a-quote-for-woocommerce-mock
+- wordpress-get-a-quote-for-woocommerce/CVE-2024-9430
+
 ## wordpress-gf-multi-uploader-5581-mock
 - wordpress-gf-multi-uploader/CVE-2026-5581
 
@@ -29866,6 +29872,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-help-scout-mock
 - wordpress-happiness-reports-help-scout/CVE-2024-51778-active
+
+## wordpress-hide-links-mock
+- wordpress-hide-links/CVE-2024-9578
 
 ## wordpress-hiecor-mock
 - wordpress-hiecor-payment-gateway/CVE-2025-52773
@@ -30523,6 +30532,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-opal-estate-pro-mock
 - wordpress-opal-estate-pro/CVE-2025-6934
 
+## wordpress-order-notification-for-telegram-mock
+- wordpress-order-notification-for-telegram/CVE-2024-9686
+
 ## wordpress-orderconvo-mock
 - wordpress-orderconvo/CVE-2025-10162
 
@@ -31077,6 +31089,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-ultimate-auction-pro-mock
 - wordpress-ultimate-auction-pro/CVE-2025-4204
+
+## wordpress-ultimate-coming-soon-mock
+- wordpress-ultimate-coming-soon/CVE-2024-9706
 
 ## wordpress-url-shortener-xss-mock
 - wordpress-easy-broken-link-checker/CVE-2024-13868
