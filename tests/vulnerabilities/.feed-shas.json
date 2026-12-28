@@ -1,9 +1,9 @@
 {
-  "2clickportal/CVE-2024-5961.yaml": "0fb5a29b2e0299306968e0829552e23e4186254f34d4d99f8ab3e2fb98d4eea6",
-  "dlibra/CVE-2024-7124.yaml": "b1fe381c8480ed704d77cdbfddea9d336806ac9fe89a55c7004ec0ca34d4fe98",
+  "2clickportal/CVE-2024-5961.yaml": "be8015e981d9fb844b2f64ef840efd62e48bd1f43a0824094ea2b1671fd67f1f",
+  "dlibra/CVE-2024-7124.yaml": "6fc84ddb28226eb07245f30da0ada28f6053945dc2d6521badae5f995f91f23e",
   "lgsl/CVE-2024-56517.yaml": "f636b235f18f00253582f982b1ecef195d86c9b4a13af5df426c00f438a49b9a",
-  "totalagility/CVE-2024-7874.yaml": "7e3ab311042c6897981110c5382f8fd00e5a7cb5bffcb523cabea8c9a8a3c051",
-  "totalagility/CVE-2024-7875.yaml": "a262bc76350e2c979a0709c64b97f75fa5bd255831df88b67305ed5b545f176c",
+  "totalagility/CVE-2024-7874.yaml": "485e529ddf2ac80e72533efb7308b8404fc316aa7fd149603bdbd13b3938097c",
+  "totalagility/CVE-2024-7875.yaml": "74e751f6e4d53f16eb035f2e8dcbfffed1d84717f42814969ec8986c4ea14d5f",
   "wordpress-mollie-payments/CVE-2024-6448.yaml": "64f7a9262df4c985642176366f6185e72ee27423d98602f45ae01d3a0f46cc20",
   "github-enterprise/CVE-2024-6336.yaml": "3c3c80da11e8d8384411794c25351d14802c09febd7c350cb9a9b1725bb5486d",
   "wordpress-duplicator/CVE-2024-6210.yaml": "32e6fdc57f0381bdf0f9b60a28717b7ecc75dfcd1f2adcbf364248c5c731263c",
