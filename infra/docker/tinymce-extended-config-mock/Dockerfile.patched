@@ -1,0 +1,3 @@
+FROM noctis/py-mock-base:latest
+COPY server.py screenshot-1.png /app/
+ENV TMEC_MODE=patched
