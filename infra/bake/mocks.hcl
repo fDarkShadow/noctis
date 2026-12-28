@@ -332,6 +332,7 @@ group "default" {
     "arris-docsis-snmp-mock",
     "arris-muhttpd-mock",
     "arsc-mock",
+    "arsocial-rosters-xss-mock",
     "artemis-mock",
     "artica-2053-mock",
     "artica-2054-mock",
@@ -747,6 +748,7 @@ group "default" {
     "cgimail-mock",
     "cgit-2117-mock",
     "cgiwebupdate-mock",
+    "cgm-event-calendar-nanosupport-mock",
     "chama-mock",
     "chamilo-28430-mock",
     "chamilo-45144-mock",
@@ -3174,6 +3176,7 @@ group "default" {
     "lot6104-2025-mock",
     "lot6134-xss-mock",
     "lot6157-xss-mock",
+    "lot6169-wp-mock",
     "lot6175-xss-mock",
     "lot624-2026-mock",
     "lot654-multi-mock",
@@ -4225,6 +4228,7 @@ group "default" {
     "payload-105844-mock",
     "payload-25544-mock",
     "paypal-merchant-sdk-6099-mock",
+    "payphone-gateway-mock",
     "paytef-mock",
     "paytm-donation-mock",
     "pbboard-admin-lfi-mock",
@@ -10469,6 +10473,15 @@ target "arsc-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "arsocial-rosters-xss-mock" {
+  name       = "arsocial-rosters-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/arsocial-rosters-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/arsocial-rosters-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "artemis-mock" {
   name       = "artemis-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -14186,6 +14199,15 @@ target "cgiwebupdate-mock" {
   context    = "../docker/cgiwebupdate-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cgiwebupdate-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cgm-event-calendar-nanosupport-mock" {
+  name       = "cgm-event-calendar-nanosupport-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cgm-event-calendar-nanosupport-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cgm-event-calendar-nanosupport-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -35905,6 +35927,15 @@ target "lot6157-xss-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "lot6169-wp-mock" {
+  name       = "lot6169-wp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lot6169-wp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lot6169-wp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "lot6175-xss-mock" {
   name       = "lot6175-xss-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -45308,6 +45339,15 @@ target "paypal-merchant-sdk-6099-mock" {
   context    = "../docker/paypal-merchant-sdk-6099-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/paypal-merchant-sdk-6099-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "payphone-gateway-mock" {
+  name       = "payphone-gateway-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/payphone-gateway-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/payphone-gateway-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
