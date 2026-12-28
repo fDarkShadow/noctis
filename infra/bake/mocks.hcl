@@ -2837,6 +2837,7 @@ group "default" {
     "kivo-rehub-lot4164-mock",
     "kiwi-syslog-mock",
     "kiwifs-mock",
+    "kiwire-mock",
     "kiwix-1032-mock",
     "kkfileview-mock",
     "klaviyo-havoc-lot4190-mock",
@@ -4626,6 +4627,7 @@ group "default" {
     "quick-cms-mock",
     "quick-playground-mock",
     "quick-polls-mock",
+    "quickcreator-mock",
     "quickphp-45626-mock",
     "quickphp-traversal-mock",
     "quicksand-polls-2024-wp-mock",
@@ -6026,6 +6028,7 @@ group "default" {
     "weiphp-mock",
     "wekan-mock",
     "weknora-mock",
+    "welcart-settlement-mock",
     "welotec-egos-mock",
     "wepresent-rdfs-mock",
     "wepresent-wipg-detect-mock",
@@ -32741,6 +32744,15 @@ target "kiwifs-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "kiwire-mock" {
+  name       = "kiwire-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/kiwire-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/kiwire-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "kiwix-1032-mock" {
   name       = "kiwix-1032-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -48742,6 +48754,15 @@ target "quick-polls-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "quickcreator-mock" {
+  name       = "quickcreator-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/quickcreator-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/quickcreator-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "quickphp-45626-mock" {
   name       = "quickphp-45626-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -61258,6 +61279,15 @@ target "weknora-mock" {
   context    = "../docker/weknora-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/weknora-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "welcart-settlement-mock" {
+  name       = "welcart-settlement-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/welcart-settlement-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/welcart-settlement-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
