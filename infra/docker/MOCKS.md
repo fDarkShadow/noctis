@@ -1101,6 +1101,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - arsc/CVE-2011-2181
 - arsc/CVE-2011-2470
 
+## arsocial-rosters-xss-mock
+- team-rosters/CVE-2025-31905
+- wordpress-arsocial/CVE-2025-31902
+
 ## artemis-mock
 - artemis/CVE-2026-27446
 
@@ -14626,6 +14630,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-tabs-responsive/CVE-2018-5312
 - wordpress-tawkto-live-chat/CVE-2021-24914
 - wordpress-tc-custom-javascript/CVE-2020-14063
+- wordpress-team-display/CVE-2025-31907
 - wordpress-team-showcase-ultimate/CVE-2024-51763
 - wordpress-techone-theme/CVE-2026-62094
 - wordpress-teleadmin/CVE-2024-51709
@@ -14716,6 +14721,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-uncanny-toolkit/CVE-2026-107127
 - wordpress-under-construction-page/CVE-2023-0831
 - wordpress-under-construction-page/CVE-2023-0832
+- wordpress-universal-video-player/CVE-2025-31917
 - wordpress-unlimited-timeline/CVE-2025-27008
 - wordpress-unyson/CVE-2022-2219
 - wordpress-updraftplus/CVE-2021-24423
@@ -15154,6 +15160,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wpyog-documents/CVE-2025-27292
 - wordpress-xili-dictionary/CVE-2025-30840
 - wordpress-xserver-migrator/CVE-2026-102387
+- wordpress-xv-random-quotes/CVE-2025-31903
 - wordpress-ydn-download/CVE-2025-23541
 - wordpress-yellow-pencil-visual-theme-customizer/CVE-2024-43963
 - wordpress-yellow-pencil-visual-theme-customizer/CVE-2024-47348
