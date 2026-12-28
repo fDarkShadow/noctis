@@ -5094,6 +5094,7 @@ group "default" {
     "skalinks-mock",
     "skull-splitter-guestbook-mock",
     "skybox-view-mock",
+    "sleekplan-slider-killer-timeline-mock",
     "slider-future-mock",
     "slideshow-gallery-xss-mock",
     "slp-tcp-detect-mock",
@@ -52944,6 +52945,15 @@ target "skybox-view-mock" {
   context    = "../docker/skybox-view-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/skybox-view-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sleekplan-slider-killer-timeline-mock" {
+  name       = "sleekplan-slider-killer-timeline-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sleekplan-slider-killer-timeline-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sleekplan-slider-killer-timeline-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
