@@ -8,7 +8,7 @@
   "wordpress-catch-duplicate-switcher/CVE-2025-23619.yaml": "b2508a5d84fd391b3da6215543b73470389377b07d7d5791c9271fbdd2a0624f",
   "wordpress-causes/CVE-2025-23621.yaml": "6538864de75bc8a6119b8ccdf5b32f543418e59948831f7a389a42ae4d68af17",
   "wordpress-implied-cookie-consent/CVE-2025-25113.yaml": "7696fa5f23d492b200851f03f217c25822bcca2fa94304346444c7652e7c4ae1",
-  "wordpress-shalom-world-plus/CVE-2025-25108.yaml": "01aa6a2e8459bdb8885f4d84c985bf8e67d5d97eb72a9fb3271d4611fcecf67c",
+  "wordpress-shalom-world-plus/CVE-2025-25108.yaml": "bf77a8c398a658a2eea2c3e02a1a3ef3f9811256556ca8afbc233e31014282a3",
   "wordpress-tiki-time/CVE-2025-23986.yaml": "16be1bc95cf445474f3257c958ac807665682760d8c1f712b4a7537e01bd62cb",
   "wordpress-tijaji/CVE-2025-23983.yaml": "f1d365c81f81b453599e825b558fee100f8f9c9945e0362097a61b5d78181a85",
   "wordpress-fare-calculator/CVE-2025-23982.yaml": "2c1cf8a483824fe2664f16c7c52111ffd49b04fac503e2a73f24caf4877f3075",
