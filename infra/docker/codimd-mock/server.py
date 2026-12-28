@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """CodiMD mock: every reply carries the CodiMD-Version header (CVE-2024-38353).
 
-CODIMD_MODE: vuln (2.5.3) | patched (2.5.4).
+CODIMD_MODE: vuln (2.5.3) | patched (2.6.2, a later release that refuses anonymous uploads).
 CODIMD_MODE patched also refuses anonymous uploads (the version is a later one, no real release does it yet).
 MOCK_MODE: (empty) | current (2.6.1) | subpath (served under /codimd) | fork (1.x community fork) | other (not CodiMD)
 """
