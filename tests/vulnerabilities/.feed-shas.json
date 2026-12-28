@@ -22,7 +22,7 @@
   "wordpress-getsocial/CVE-2025-22283.yaml": "9cdb410c466f654b79d028bba7903a2b7783a9b10db8f584d56f38657647ef45",
   "wordpress-global-gallery/CVE-2025-22263.yaml": "8910c33bfbd34d5af1821695a58233ee5f6b6d634ccf7bcfde7a8d3b70e1f10c",
   "wordpress-stencies/CVE-2025-22356.yaml": "b4e163cd0ca057a11fb221a6fd015fc1ef792688c19397996f0a2464c39d4a3e",
-  "wordpress-syncfields/CVE-2025-22359.yaml": "0b25e58e8429af7a5ba03b4fa9d143cfa63428cd2cd38da8ca11482a07e9fae2",
+  "wordpress-syncfields/CVE-2025-22359.yaml": "581f2a554d7bc996e7ec7f38973b35a256ea0b1609e656b4df71906547e8e398",
   "wordpress-target-notifications/CVE-2025-22357.yaml": "fb1404b302ef27b5ee8d959d2a3cc7f679cefb9458167d4327bfe2c5c22ae369",
   "wordpress-wp-query-creator/CVE-2025-22264.yaml": "0899189f16c8ef41fccc44a4906a0c1d2e5b7cef987dfc510669dd4446e9bfb7",
   "wordpress-acurax-maintenance-mode/CVE-2024-35749.yaml": "f62c4e3bd50fa3456fa736b31e9da6e35e54c557f00659efee49fec1cc314c22",

@@ -41,8 +41,6 @@ class Handler(BaseHTTPRequestHandler):
         base = "/blog" if VARIANT == "subdir" else ""
         url = urlsplit(self.path)
         query = parse_qs(url.query)
-        if VARIANT == "echo":
-            return self._send(200, f"<title>{title} -</title> you asked for {unquote(self.path)}", "text/html")
         if url.path == f"{base}/wp-content/plugins/{slug}/readme.txt":
             version = old if VULN else new
             if VARIANT == "other":
@@ -50,7 +48,14 @@ class Handler(BaseHTTPRequestHandler):
             if PRODUCT == "adv":
                 log = "= 1.0.0 =\n* First.\n\n" + f"= {version} =\n* Fixes.\n"
                 return self._send(200, f"=== {title} ===\r\nStable tag: truk\r\n\r\n== Changelog ==\r\n\r\n" + log)
+            if PRODUCT == "syncfields":
+                old_log = "== Changelog ==\n- Version 2.1: Compatibility.\n- Version 2.0: Compatibility.\n"
+                if VULN:
+                    return self._send(200, f"=== {title} ===\nStable tag: trunk\n\n" + old_log)
+                return self._send(200, f"=== {title} ===\nStable tag: {version}\n\n" + old_log)
             return self._send(200, f"\ufeff=== {title} ===\nContributors: mock\nStable tag: {version}\n")
+        if VARIANT == "echo":
+            return self._send(200, f"<title>{title} -</title> you asked for {unquote(self.path)}", "text/html")
         if VARIANT in ("noreflect", "other"):
             return self._send(404, "Not found")
         if PRODUCT == "bvd" and url.path == f"{base}/wp-admin/admin-ajax.php":
