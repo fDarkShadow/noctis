@@ -6798,6 +6798,7 @@ group "default" {
     "wp-db-backup-4029-mock",
     "wp-delete-handlers-2025-mock",
     "wp-dhtmlxspreadsheet-page-xss-mock",
+    "wp-direct-file-xss-mock",
     "wp-directory-kit-mock",
     "wp-directorybox-mock",
     "wp-dokan-mock",
@@ -68254,6 +68255,15 @@ target "wp-dhtmlxspreadsheet-page-xss-mock" {
   context    = "../docker/wp-dhtmlxspreadsheet-page-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-dhtmlxspreadsheet-page-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-direct-file-xss-mock" {
+  name       = "wp-direct-file-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-direct-file-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-direct-file-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
