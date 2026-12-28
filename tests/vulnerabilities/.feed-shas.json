@@ -57,7 +57,7 @@
   "wordpress-gutenify/CVE-2024-35165.yaml": "5af2fe1ed1388ae81cd78f1ce1394a84c6ac4d167fe5df9399aa40ff4e918b54",
   "wordpress-wp-accessibility-helper/CVE-2024-37926.yaml": "ed0f7d4ceb16118c73e116f87e61dfcf069e9a21c1c4e84a30637056ee83ccfb",
   "wordpress-wp-sendfox/CVE-2024-49284.yaml": "e0bd0f7dac798034e211238c784bdf2c882b9dd177c6be8c4bac867d2884cb18",
-  "wordpress-wp-test-email/CVE-2025-2325.yaml": "841a53bf0fd9de886581b19915483b89202bbf37fd2a531059468359d84c9282",
+  "wordpress-wp-test-email/CVE-2025-2325.yaml": "e511c55db3af4a7be2200c977014bf41c87c0ca31174bf358f28fa4b22366e4c",
   "wordpress-wp2speed/CVE-2024-37924.yaml": "4fb9ee885b9c06c76b7676e37380cdaabf9323e2802c2714acc046f2ebb48a9b",
   "wordpress-chained-quiz/CVE-2024-37921.yaml": "83760ea41efbedd0261aed2d14d90b8b16c4868d011934859c11001b4462dfd6",
   "wordpress-filebird-document-library/CVE-2024-37504.yaml": "c4219f8468379bf348d94c7f86f6a83be4b6ce7c8605ee20436c29c9b7d534c3",
