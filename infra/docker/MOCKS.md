@@ -28974,6 +28974,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## watson-lfi-mock
 - watson-management-console/watson-management-console-lfi
 
+## watu-takings-mock
+- wordpress-watu/CVE-2025-30844
+
 ## wavelog-mock
 - wavelog/CVE-2026-55508
 
@@ -31426,9 +31429,6 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-simple-email-subscriber/CVE-2025-27354
 - wordpress-vice-versa/CVE-2025-27350
 - wordpress-wumii-related-posts/CVE-2025-27352
-
-## wordpress-lot6153-mock
-- wordpress-watu/CVE-2025-30844
 
 ## wordpress-lot6158-mock
 - wordpress-firedrum-email-marketing/CVE-2025-31018
