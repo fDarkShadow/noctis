@@ -686,6 +686,7 @@ group "default" {
     "campsite-mock",
     "campus-leenkme-ucat-wp-mock",
     "camunda-setup-mock",
+    "canalplan-cartography-readme-mock",
     "candid-mock",
     "canon-11692-mock",
     "canon-12111-mock",
@@ -13560,6 +13561,15 @@ target "camunda-setup-mock" {
   context    = "../docker/camunda-setup-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/camunda-setup-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "canalplan-cartography-readme-mock" {
+  name       = "canalplan-cartography-readme-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/canalplan-cartography-readme-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/canalplan-cartography-readme-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

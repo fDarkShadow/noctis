@@ -2643,6 +2643,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## camunda-setup-mock
 - camunda/CVE-2026-77226
 
+## canalplan-cartography-readme-mock
+- wordpress-canalplan-ac/CVE-2025-23616
+- wordpress-pixobe-cartography/CVE-2025-23612
+- wordpress-ultimate-events/CVE-2025-23610
+- wordpress-wh-cache-and-security/CVE-2025-23611
+- wordpress-wp-additional-logins/CVE-2025-23614
+
 ## candid-mock
 - candid/CVE-2010-4978
 - candid/CVE-2010-4979
