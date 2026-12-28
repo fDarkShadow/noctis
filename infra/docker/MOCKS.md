@@ -7380,6 +7380,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - gocast/CVE-2024-28892
 - gocast/CVE-2024-29224
 
+## gocd-mock
+- gocd/CVE-2024-28866
+
 ## gofound-mock
 - gofound/CVE-2026-120444
 
@@ -22957,6 +22960,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## phpldapadmin-4427-mock
 - phpldapadmin/CVE-2009-4427
+
+## phpldapadmin-9101-mock
+- phpldapadmin/CVE-2024-9101
 
 ## phpldapadmin-mock
 - phpldapadmin/phpldapadmin-welcome-custom-page-inclusion
