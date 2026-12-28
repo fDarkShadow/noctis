@@ -3186,6 +3186,7 @@ group "default" {
     "maccms-mock",
     "machform-detect-mock",
     "machform-mock",
+    "macme-woo-cobwebo-mock",
     "macos-ds-store-mock",
     "macosx-finder-mock",
     "madara-mock",
@@ -35918,6 +35919,15 @@ target "machform-mock" {
   context    = "../docker/machform-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/machform-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "macme-woo-cobwebo-mock" {
+  name       = "macme-woo-cobwebo-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/macme-woo-cobwebo-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/macme-woo-cobwebo-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
