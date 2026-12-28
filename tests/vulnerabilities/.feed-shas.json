@@ -76,7 +76,7 @@
   "wordpress-epermissions/CVE-2025-23635.yaml": "9ab80f2bbe94b070d735803e7f9d60b4f7e11997fbcb8afca5e7510f31c4a820",
   "wordpress-my-favorite-cars/CVE-2025-23636.yaml": "4e8cca9cd1d3145166b9f14bf5040ce9b71dbf141c98a5c7dd048e3275c66899",
   "wordpress-xintaoke/CVE-2025-23637.yaml": "1115d9367b1b17102633dc4dcc0e2b49508236e735a4530fa810f53f46f783a7",
-  "wordpress-frontend-post-submission/CVE-2025-23638.yaml": "d51a895f5faff4c5388ce0d4c1578fbb55a7027398bd36f58530f20a64105b3a",
+  "wordpress-frontend-post-submission/CVE-2025-23638.yaml": "c2f134c89b6832d478cc865a225b34b0524218445f3803ef93a5e40c43d5a571",
   "wordpress-readme-creator/CVE-2025-23643.yaml": "a18924b546eeb3f6a65422b946633070e92e05a970ec516dcf41351b8684202c",
   "wordpress-relevanssi-live-ajax-search/CVE-2024-7573.yaml": "9670d41bfd2e32bd679a7a9debe1fe0be9af40e575f9eacfcc3746be7b413964",
   "wordpress-mollie-payments/CVE-2024-6448.yaml": "64f7a9262df4c985642176366f6185e72ee27423d98602f45ae01d3a0f46cc20",
