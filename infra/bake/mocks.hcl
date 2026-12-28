@@ -1515,6 +1515,7 @@ group "default" {
     "ds3-authserver-mock",
     "dscribe-register-xss-mock",
     "dsgvo-google-web-fonts-mock",
+    "dsgvo-lot6100-mock",
     "dsx-communication-device-detect-mock",
     "dsx-communication-mock",
     "dtls-detect-mock",
@@ -21013,6 +21014,15 @@ target "dsgvo-google-web-fonts-mock" {
   context    = "../docker/dsgvo-google-web-fonts-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dsgvo-google-web-fonts-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dsgvo-lot6100-mock" {
+  name       = "dsgvo-lot6100-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dsgvo-lot6100-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dsgvo-lot6100-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
