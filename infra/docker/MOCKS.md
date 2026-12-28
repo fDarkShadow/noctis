@@ -13365,6 +13365,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-envira-gallery-lite/CVE-2020-35582
 - wordpress-envira-gallery-lite/CVE-2020-9334
 - wordpress-envira-gallery-lite/CVE-2021-24126
+- wordpress-essay-wizard-wpcres/CVE-2025-23468
 - wordpress-essential-addons-for-elementor-lite/CVE-2021-24255
 - wordpress-essential-addons-for-elementor-lite/CVE-2022-0320
 - wordpress-essential-addons-for-elementor-lite/CVE-2022-0683
@@ -13472,6 +13473,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-funnel-builder/CVE-2025-26979
 - wordpress-funnel-builder/CVE-2026-42381
 - wordpress-funnelforms-free/CVE-2024-7447
+- wordpress-fwd-slider/CVE-2025-23462
 - wordpress-fwdevp/CVE-2025-28955
 - wordpress-fx-private-site/CVE-2024-0906
 - wordpress-gallery-photo-gallery/CVE-2024-29919
@@ -14289,6 +14291,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-tutor-pro/CVE-2026-0953
 - wordpress-tutor-pro/CVE-2026-22332
 - wordpress-twchat/CVE-2024-11374
+- wordpress-twitter-news-feed/CVE-2025-23464
 - wordpress-twitter-real-time-search-scrolling/CVE-2024-51716
 - wordpress-two-factor-authentication/CVE-2018-20231
 - wordpress-uk-cookie-consent/CVE-2018-10310
@@ -14364,6 +14367,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-users-customers-import-export-for-wp-woocommerce/CVE-2020-12074
 - wordpress-userswp/CVE-2024-6477
 - wordpress-uw-freelancer/CVE-2024-51706
+- wordpress-vampire-character/CVE-2025-23465
 - wordpress-vavo-core/CVE-2026-28570
 - wordpress-vcita/CVE-2026-95513
 - wordpress-verdure-core/CVE-2026-66671
@@ -25726,6 +25730,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## sit-mock
 - support-incident-tracker/CVE-2011-5073
+
+## site-editor-gmap-mock
+- wordpress-site-editor-google-map/CVE-2025-23466
 
 ## site2nite-boat-classifieds-mock
 - site2nite-boat-classifieds/site2nite-boat-classifieds-id-sqli
