@@ -17822,7 +17822,7 @@
   "wordpress-safesnap/CVE-2026-41559.yaml": "ee95c020656436e27dc98f60afa67b0de9ec785618532d88c666955e070180a8",
   "wordpress-sagepay-server-gateway-for-woocommerce/CVE-2018-5316.yaml": "2d081c9dc5ec59d69f00035039d43cb3f2bf4c12ee84fe821a89b56daa7d1752",
   "wordpress-sakolawp/CVE-2024-12470.yaml": "66b8714338e84c1e2d0574135e9f80c948304a2742f33d1480122953e87c9690",
-  "wordpress-sala-theme/CVE-2025-4606.yaml": "1c021e1238b7a8841087e0a289827e2db4b7cb0fb3c15d556181bcb43e972226",
+  "wordpress-sala-theme/CVE-2025-4606.yaml": "1e5fa6a7b14bdd2d3625e7aecbd5c32ab07c67edf8f7eee70ab8ec304a1471ce",
   "wordpress-sala-theme/CVE-2025-52803.yaml": "0dd7626cf6506acc5e3c06a31b330dcb78aee91b23756c1f20beb321e2b78f67",
   "wordpress-sala-theme/CVE-2025-54709.yaml": "525791f999246037fcf2bcba75c7f6bd97d1704edec54a46024c7a8dc97fccd1",
   "wordpress-salesking/CVE-2024-22157.yaml": "12fbdee89422af71307b928e5329f9875fef86470ec00dd77e7a3baa4f0dcfa9",
