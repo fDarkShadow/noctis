@@ -2741,6 +2741,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cartweaver-adminhelp-lfi-mock
 - cartweaver/cartweaver-adminhelp-lfi
 
+## carzine-tikitime-mock
+- wordpress-carzine/CVE-2025-23981
+- wordpress-dynamic-url-seo/CVE-2024-52470
+- wordpress-fare-calculator/CVE-2025-23982
+- wordpress-tijaji/CVE-2025-23983
+- wordpress-tiki-time/CVE-2025-23986
+
 ## casdoor-mock
 - casdoor/CVE-2024-41658
 
