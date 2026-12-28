@@ -7241,6 +7241,7 @@ group "default" {
     "wpstorecart-84099-mock",
     "wpswings-49265-mock",
     "wpticket-15011-mock",
+    "wptobe-signinup-mock",
     "wptouch-path-disclosure-mock",
     "wptouch-redirect-mock",
     "wptwhatsapp-39411-mock",
@@ -72324,6 +72325,15 @@ target "wpticket-15011-mock" {
   context    = "../docker/wpticket-15011-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wpticket-15011-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wptobe-signinup-mock" {
+  name       = "wptobe-signinup-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wptobe-signinup-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wptobe-signinup-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
