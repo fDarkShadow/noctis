@@ -1758,6 +1758,7 @@ group "default" {
     "facesentry-ssh-mock",
     "facilcms-albums-mock",
     "factorytalk-view-mock",
+    "fadeslider-emailattach-mock",
     "fake-identd-mock",
     "falkordb-browser-mock",
     "famd-mock",
@@ -23258,6 +23259,15 @@ target "factorytalk-view-mock" {
   context    = "../docker/factorytalk-view-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/factorytalk-view-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "fadeslider-emailattach-mock" {
+  name       = "fadeslider-emailattach-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/fadeslider-emailattach-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/fadeslider-emailattach-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

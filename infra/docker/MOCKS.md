@@ -6511,6 +6511,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## factorytalk-view-mock
 - factorytalk-view/CVE-2024-45824
 
+## fadeslider-emailattach-mock
+- wordpress-email-attachment-by-order-status-products/CVE-2025-49957
+- wordpress-fade-slider/CVE-2025-49956
+
 ## fake-identd-mock
 - general/fake-identd
 
@@ -9791,6 +9795,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-electrician-theme/CVE-2025-31055
 - wordpress-elementra-theme/CVE-2026-39529
 - wordpress-elex-dynamic-pricing/CVE-2024-12266
+- wordpress-email-attachment-by-order-status-products/CVE-2025-49957
 - wordpress-email-subscribers/CVE-2024-5756
 - wordpress-emallshop-theme/CVE-2026-39443
 - wordpress-emberlyn-theme/CVE-2025-53431
@@ -9824,6 +9829,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-export-customers-data/CVE-2024-12405
 - wordpress-export-woocommerce/CVE-2024-43127
 - wordpress-export-woocommerce/CVE-2024-9377
+- wordpress-fade-slider/CVE-2025-49956
 - wordpress-faith-hope-theme/CVE-2025-52768
 - wordpress-fami-sales-popup/CVE-2025-25141
 - wordpress-famous-grid-gallery/CVE-2025-27004
@@ -10148,6 +10154,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-rexcoin-theme/CVE-2026-54856
 - wordpress-risk-warning-bar/CVE-2024-49638
 - wordpress-robokassa/CVE-2024-47395
+- wordpress-robokassa/CVE-2025-49958
 - wordpress-rsvpmaker/CVE-2025-31552
 - wordpress-s2member/CVE-2025-58998
 - wordpress-s2member/CVE-2025-62023
@@ -10327,6 +10334,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-bookmarks/CVE-2025-31431
 - wordpress-wp-businessdirectory/CVE-2025-32630
 - wordpress-wp-cardealer/CVE-2025-13764
+- wordpress-wp-click-track/CVE-2025-49954
 - wordpress-wp-compress/CVE-2024-47384
 - wordpress-wp-datepicker/CVE-2024-47321
 - wordpress-wp-donate/CVE-2025-32637
@@ -10374,6 +10382,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-scraper-extendons/CVE-2025-69131
 - wordpress-wp-seopress/CVE-2024-9225
 - wordpress-wp-smart-contracts/CVE-2025-31565
+- wordpress-wp-smart-flexslider/CVE-2025-49955
 - wordpress-wp-sms/CVE-2024-43331
 - wordpress-wp-stats-manager/CVE-2026-96267
 - wordpress-wp-tao/CVE-2025-48145
