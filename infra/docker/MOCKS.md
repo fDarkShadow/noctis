@@ -18074,6 +18074,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - servicenow/CVE-2026-138442
 - sonicwall-sma1000/CVE-2026-152654
 
+## lot6016-mock
+- wordpress-brevo-woocommerce/CVE-2025-14436
+- wordpress-cleantalk-security/CVE-2025-13604
+- wordpress-kadence-woocommerce-email-designer/CVE-2025-13387
+- wordpress-unlimited-elements/CVE-2025-13692
+- wordpress-wp-slimstat/CVE-2025-14151
+
 ## lot608-2026-mock
 - career-section/CVE-2025-14868
 - synway-smg/CVE-2025-71284
