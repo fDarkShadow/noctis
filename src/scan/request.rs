@@ -60,6 +60,12 @@ pub struct ScanRequest {
     #[serde(default)]
     pub allow_bruteforce: bool,
 
+    /// Detector files or directories (resolved like `tests`, e.g. `detectors/`):
+    /// each one skips the tests it gates on the ports where it finds nothing.
+    /// Empty (the default): every test runs.
+    #[serde(default)]
+    pub detectors: Vec<String>,
+
     /// Credentials for authenticated feeds (`requires_credentials: true`).
     /// Write-only: never serialized back out (GET /scans, webhooks) and
     /// redacted in `Debug` output.
@@ -278,6 +284,7 @@ mod tests {
             severity: Severity::Info,
             confidence_base: 0.7,
             tags: vec![],
+            gates: Vec::new(),
             author: None,
             version: None,
             references: vec![],

@@ -166,6 +166,8 @@ impl ScanManager {
                 }
             });
             match loaded {
+                // A detector only selects tests: it is never one, even under `tests`.
+                Ok(Some(def)) if !def.gates.is_empty() => {}
                 Ok(Some(def)) => {
                     defs_count += 1;
                     // Expand to one task per matched (port, service_name).
@@ -211,7 +213,8 @@ impl ScanManager {
             Runner::new(oob)
                 .with_credentials(request.credentials.clone())
                 .with_crawl(request.crawl.clone().unwrap_or_default())
-                .with_services(request.services.clone()),
+                .with_services(request.services.clone())
+                .with_detectors(self.load_detectors(&request.detectors)),
         );
         let semaphore = Arc::new(Semaphore::new(request.concurrency));
         let cancel = CancellationToken::new();
@@ -291,6 +294,22 @@ impl ScanManager {
 
         tracing::info!(scan = %id, status = ?summary.status, findings = summary.findings_count, "scan finished");
         Ok(())
+    }
+
+    /// A detector only saves time: one that does not load is left out, and the
+    /// tests it would have gated all run.
+    fn load_detectors(&self, patterns: &[String]) -> Vec<Arc<TestDef>> {
+        let load = || -> Result<Vec<Arc<TestDef>>> {
+            let mut detectors = Vec::new();
+            for path in loader::resolve_test_paths(patterns, self.feeds_dir.as_deref())? {
+                detectors.extend(self.feeds.load_if(&path, |_| true)?);
+            }
+            Ok(detectors)
+        };
+        load().unwrap_or_else(|e| {
+            tracing::warn!(error = %e, "detectors not loaded: no test is skipped");
+            Vec::new()
+        })
     }
 
     async fn resolve_oob(&self, cfg: &Option<OobConfig>) -> Result<Option<Arc<OobServer>>> {
@@ -379,6 +398,7 @@ mod tests {
             filters: None,
             allow_destructive: false,
             allow_bruteforce: false,
+            detectors: Vec::new(),
             credentials,
             crawl: None,
         };
@@ -419,6 +439,7 @@ mod tests {
             filters: None,
             allow_destructive: false,
             allow_bruteforce: false,
+            detectors: Vec::new(),
             credentials: None,
             crawl: None,
         };
@@ -512,6 +533,7 @@ mod tests {
             filters: None,
             allow_destructive: false,
             allow_bruteforce: false,
+            detectors: Vec::new(),
             credentials: None,
             crawl: None,
         };

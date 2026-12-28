@@ -228,7 +228,10 @@ def check_condition_templates(paths: list[str]) -> list[str]:
 
 
 def common_paths() -> list[str]:
-    return sorted(glob.glob(os.path.join(REPO_ROOT, "tests", "common", "*.yaml")))
+    return sorted(
+        glob.glob(os.path.join(REPO_ROOT, "tests", "common", "*.yaml"))
+        + glob.glob(os.path.join(REPO_ROOT, "tests", "detectors", "*.yaml"))
+    )
 
 
 # `filters.exclude_categories` is an exact-string match, so a synonym escapes it.
