@@ -79,11 +79,19 @@ class Handler(BaseHTTPRequestHandler):
             script, param, page = SCRIPTS[SLUG]
             if url.path == f"{BASE}/{script}":
                 value = parse_qs(url.query).get(param, [""])[0]
-                if MODE != "vuln" or VARIANT == "handpatched":
+                if VARIANT == "oldmarkup":
+                    page = page.replace("formobject.postID", "formobject.jobID")
+                if VARIANT == "intval":
+                    value = "0"
+                elif MODE != "vuln" or VARIANT == "handpatched":
                     value = html.escape(value)
                 return self._send(200, page.replace("{v}", value), "text/html; charset=UTF-8")
         if url.path != f"{BASE}/{NAME}":
             return self._send(404, "Not found")
+        if VARIANT == "oldname":
+            return self._send(200, "=== Plugin Name ===\nContributors: mauriciourrego\nStable tag: 2.0.0\n")
+        if VARIANT == "othername":
+            return self._send(200, "=== Plugin Name ===\nContributors: someone\nStable tag: 2.0.0\n")
         if VARIANT == "other":
             return self._send(200, "=== Another Plugin ===\nStable tag: 1.0.0\n")
         self._send(200, AFFECTED if MODE == "vuln" else LATER)
