@@ -32695,6 +32695,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-store-locator-le/CVE-2024-43258
 - wordpress-tag-groups/CVE-2024-43237
 
+## wp-lot5411-mock
+- wordpress-floating-action-buttons/CVE-2024-56238
+- wordpress-opengraph/CVE-2024-5615
+- wordpress-piotnet-addons-for-elementor/CVE-2024-5614
+- wordpress-securesubmit/CVE-2024-56270
+
 ## wp-lot5415-mock
 - wordpress-html5-video-player/CVE-2024-7727
 - wordpress-if-menu/CVE-2024-7894
@@ -32712,12 +32718,6 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-manutencao/CVE-2024-22139
 - wordpress-minimal-coming-soon-maintenance-mode/CVE-2024-1075
 - wordpress-postlists/CVE-2024-10815
-
-## wp-lot5411-mock
-- wordpress-floating-action-buttons/CVE-2024-56238
-- wordpress-opengraph/CVE-2024-5615
-- wordpress-piotnet-addons-for-elementor/CVE-2024-5614
-- wordpress-securesubmit/CVE-2024-56270
 
 ## wp-lot557-2026-mock
 - lms/CVE-2026-129961

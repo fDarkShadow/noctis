@@ -6930,15 +6930,12 @@ group "default" {
     "wp-lot5375-mock",
     "wp-lot5376-mock",
     "wp-lot5390-mock",
-<<<<<<< HEAD
-    "wp-lot5411-mock",
-=======
     "wp-lot5396-mock",
     "wp-lot5397-mock",
+    "wp-lot5411-mock",
     "wp-lot5415-mock",
     "wp-lot5426-mock",
     "wp-lot5430-page-mock",
->>>>>>> origin/main
     "wp-lot557-2026-mock",
     "wp-lot585-2026-mock",
     "wp-lot61-mock",
@@ -69386,14 +69383,6 @@ target "wp-lot5390-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
-<<<<<<< HEAD
-target "wp-lot5411-mock" {
-  name       = "wp-lot5411-mock-${variant}"
-  matrix     = { variant = ["vuln", "patched"] }
-  context    = "../docker/wp-lot5411-mock"
-  dockerfile = "Dockerfile.${variant}"
-  tags       = ["noctis/wp-lot5411-mock:${variant}"]
-=======
 target "wp-lot5396-mock" {
   name       = "wp-lot5396-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -69409,6 +69398,15 @@ target "wp-lot5397-mock" {
   context    = "../docker/wp-lot5397-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-lot5397-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-lot5411-mock" {
+  name       = "wp-lot5411-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-lot5411-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-lot5411-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -69436,7 +69434,6 @@ target "wp-lot5430-page-mock" {
   context    = "../docker/wp-lot5430-page-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-lot5430-page-mock:${variant}"]
->>>>>>> origin/main
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
