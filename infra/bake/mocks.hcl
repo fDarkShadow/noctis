@@ -4141,6 +4141,7 @@ group "default" {
     "packeteer-version-mock",
     "pacsgear-mock",
     "pad-cms-photo-mock",
+    "pafacile-scribd-xss-mock",
     "page-layout-builder-1000141-mock",
     "pagekit-8069-mock",
     "pagekit-mock",
@@ -44468,6 +44469,15 @@ target "pad-cms-photo-mock" {
   context    = "../docker/pad-cms-photo-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/pad-cms-photo-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "pafacile-scribd-xss-mock" {
+  name       = "pafacile-scribd-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pafacile-scribd-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pafacile-scribd-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
