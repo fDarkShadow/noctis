@@ -1,4 +1,9 @@
 {
+  "wordpress-yahoo-webplayer/CVE-2025-53215.yaml": "348f086f1cd4e6d0e3647d178efa9e7f6bfe9d87641add9b3d7184c1374794e1",
+  "wordpress-xmasb-quotes/CVE-2025-53220.yaml": "b8b94eaac7f3183be4d22ebfa7b28cb92ba4c3d857983f5b6f2642d16205a9c5",
+  "wordpress-theme-switcher-reloaded/CVE-2025-53223.yaml": "054a2c27b6a10ed2816d0db49bb2f3690ac784c31a180eca7b2cc3574424149e",
+  "wordpress-tagdiv-opt-in-builder/CVE-2025-53222.yaml": "c4b9b04152a2c5d519eaeeedbd2dbd3aa77e5c1cfcec21d62c4db494fb408648",
+  "wordpress-nextgen-gallery-search/CVE-2025-53224.yaml": "02b335b0a20877609547be7afc48a0f7721f0e75d352b9815c8207dc4277fbc7",
   "wordpress-adminquickbar/CVE-2025-39464.yaml": "2aa1afd5b4d3d3ba2e8f11938f20a36736da7236072b9a2ee7d7e98149026d84",
   "wordpress-bbpress2-shortcode-whitelist/CVE-2025-39432.yaml": "09b0454063261ae84c8a6793129abde56a2009c8b3137f43c153ad2b68452ec4",
   "wordpress-crowdfunding-for-woocommerce/CVE-2025-32628.yaml": "eae11e520469401e2eb03fa72d4c577d4b0a81576b50fcf3f8460a12ea629114",

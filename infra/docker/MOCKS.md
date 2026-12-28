@@ -34542,6 +34542,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-team-showcase-cm/CVE-2025-49247
 - wordpress-ultimate-reviews/CVE-2025-49266
 
+## wp-xss-lot6228-mock
+- wordpress-nextgen-gallery-search/CVE-2025-53224
+- wordpress-tagdiv-opt-in-builder/CVE-2025-53222
+- wordpress-theme-switcher-reloaded/CVE-2025-53223
+- wordpress-xmasb-quotes/CVE-2025-53220
+- wordpress-yahoo-webplayer/CVE-2025-53215
+
 ## wp-yeepdf-2026-mock
 - wordpress-pdf-for-contact-form-7/CVE-2026-145205
 - wordpress-pdf-for-ninja-forms/CVE-2026-144942
