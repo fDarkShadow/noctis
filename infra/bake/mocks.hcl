@@ -2268,6 +2268,7 @@ group "default" {
     "hss-swift-footer-mock",
     "hsts-detect-mock",
     "ht-contactform-mock",
+    "ht-event-wp-xss-mock",
     "htdig-2010-mock",
     "htdig-mock",
     "html5-video-player-4534-mock",
@@ -27739,6 +27740,15 @@ target "ht-contactform-mock" {
   context    = "../docker/ht-contactform-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ht-contactform-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ht-event-wp-xss-mock" {
+  name       = "ht-event-wp-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ht-event-wp-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ht-event-wp-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
