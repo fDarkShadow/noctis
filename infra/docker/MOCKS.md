@@ -13159,6 +13159,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-astra-sites/CVE-2022-46851
 - wordpress-astra-sites/CVE-2023-41804
 - wordpress-atarim-visual-collaboration/CVE-2024-2793
+- wordpress-atarim-visual-collaboration/CVE-2025-24570
 - wordpress-auto-affiliate-links/CVE-2026-7330
 - wordpress-auto-coupons/CVE-2024-35733
 - wordpress-automate-hub/CVE-2024-11377
@@ -13376,6 +13377,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-custom-sidebars/CVE-2017-18511
 - wordpress-custom-widget-creator/CVE-2025-23750
 - wordpress-customily/CVE-2024-1774
+- wordpress-customize-my-account-for-woocommerce/CVE-2025-24592
 - wordpress-cyr3lat/CVE-2022-4290
 - wordpress-daily-image/CVE-2024-51776
 - wordpress-dashing-memberships/CVE-2024-51760
@@ -13750,6 +13752,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-kuteshop-theme/CVE-2026-62115
 - wordpress-kv-send-email-from-admin/CVE-2025-23525
 - wordpress-landing-page-builder/CVE-2024-34752
+- wordpress-landing-page-cat/CVE-2025-24576
 - wordpress-latepoint/CVE-2024-8911
 - wordpress-latepoint/CVE-2024-8943
 - wordpress-latepoint/CVE-2025-7038
@@ -14260,6 +14263,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-shapepress-dsgvo/CVE-2019-15777
 - wordpress-shield-security/CVE-2024-22163
 - wordpress-shield-security/CVE-2024-7313
+- wordpress-shipment-tracker-for-woocommerce/CVE-2025-24586
 - wordpress-shiprocket/CVE-2025-68051
 - wordpress-shiptimize-for-woocommerce/CVE-2024-54235
 - wordpress-shopp-arrange/CVE-2025-23752
@@ -14866,6 +14870,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-visitors-tracker/CVE-2024-35737
 - wordpress-wp-visual-adverts/CVE-2024-51707
 - wordpress-wp-whatsapp-chat/CVE-2022-2361
+- wordpress-wp2leads/CVE-2025-24565
 - wordpress-wpbruiser/CVE-2026-65556
 - wordpress-wpc-name-your-price/CVE-2025-12115
 - wordpress-wpcargo/CVE-2026-12713
@@ -25657,6 +25662,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## shinobi-82448-mock
 - shinobi/CVE-2026-82448
+
+## shipment-tracker-24586-mock
+- wordpress-shipment-tracker-for-woocommerce/CVE-2025-24586
 
 ## shopper-mock
 - wordpress-shopper/CVE-2025-31534
