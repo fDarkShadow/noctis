@@ -15773,6 +15773,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## infoticketing-mock
 - infoticketing/CVE-2025-41002
 
+## infugrator-formtojson-mock
+- wordpress-form-to-json/CVE-2025-23736
+- wordpress-infugrator/CVE-2025-23735
+
 ## infusedwoo-2026-mock
 - wordpress-infusedwoo/CVE-2026-6510
 - wordpress-infusedwoo/CVE-2026-6512
@@ -33338,10 +33342,6 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-lot6079-mock
 - wordpress-instant-appointment/CVE-2025-23672
-
-## wp-lot6088-mock
-- wordpress-form-to-json/CVE-2025-23736
-- wordpress-infugrator/CVE-2025-23735
 
 ## wp-lot6092-mock
 - wordpress-affiliate-tools-viet-nam/CVE-2025-23759

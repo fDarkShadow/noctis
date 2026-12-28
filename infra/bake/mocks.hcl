@@ -2432,6 +2432,7 @@ group "default" {
     "infoblox-netmri-mock",
     "informix-detect-mock",
     "infoticketing-mock",
+    "infugrator-formtojson-mock",
     "infusedwoo-2026-mock",
     "infusionsoft-gravityforms-mock",
     "ingate-siparator-detect-mock",
@@ -7033,7 +7034,6 @@ group "default" {
     "wp-lot6066-mock",
     "wp-lot6070-reflect-mock",
     "wp-lot6079-mock",
-    "wp-lot6088-mock",
     "wp-lot6092-mock",
     "wp-lot61-mock",
     "wp-lot628-mock",
@@ -29209,6 +29209,15 @@ target "infoticketing-mock" {
   context    = "../docker/infoticketing-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/infoticketing-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "infugrator-formtojson-mock" {
+  name       = "infugrator-formtojson-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/infugrator-formtojson-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/infugrator-formtojson-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -70410,15 +70419,6 @@ target "wp-lot6079-mock" {
   context    = "../docker/wp-lot6079-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-lot6079-mock:${variant}"]
-  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
-}
-
-target "wp-lot6088-mock" {
-  name       = "wp-lot6088-mock-${variant}"
-  matrix     = { variant = ["vuln", "patched"] }
-  context    = "../docker/wp-lot6088-mock"
-  dockerfile = "Dockerfile.${variant}"
-  tags       = ["noctis/wp-lot6088-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
