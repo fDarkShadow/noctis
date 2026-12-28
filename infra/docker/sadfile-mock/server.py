@@ -10,7 +10,7 @@ from mocklib import serve   # provided by noctis/py-mock-base
 
 MODE = os.environ.get("SADFILE_MODE", "patched")
 JSON = '{"status":200,"message":"success","data":[{"id":"1","name":"local"}]}'
-NOTICE = ("<br />\n<b>Warning</b>:  Undefined array key \"user\" in "
+NOTICE = ("<br />\n<b>Notice</b>:  Undefined index: user in "
           "<b>/var/www/html/function/function.php</b> on line <b>14</b><br />\n")
 
 
