@@ -31258,6 +31258,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-midtrans-mock
 - wordpress-midtrans-woocommerce/CVE-2026-39758
 
+## wordpress-mirror-download-bet-mock
+- wordpress-content-mirror/CVE-2025-23769
+- wordpress-easy-bet/CVE-2025-23787
+- wordpress-email-to-download/CVE-2025-23786
+
 ## wordpress-missing-authz-lot5156-mock
 - wordpress-bookingpress/CVE-2024-34799
 - wordpress-jw-player/CVE-2024-33931
