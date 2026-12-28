@@ -1,7 +1,7 @@
 {
   "wordpress-5centscdn/CVE-2025-22326.yaml": "4c9cc680c16dcb058aeb897782425064bc31de852583746bd6a93985d85af974",
   "wordpress-alt-report/CVE-2025-23432.yaml": "90bd35845daa42da3f2be6701e5a811ee4ad713db27be16d9ed8031276c86ef1",
-  "wordpress-header-images-rotator/CVE-2025-23437.yaml": "a6115b81840fa66976584af59384c156e22f29a2f8a699f4dcb6af50a750fc62",
+  "wordpress-header-images-rotator/CVE-2025-23437.yaml": "ec1ab134527f64f2f256754dc74ab7c00bc5e7081a0ab0313afabda19b5f407f",
   "wordpress-mg-parallax-slider/CVE-2025-22330.yaml": "a41be9c1ca54e53226add3f9ec3f30c72ef9ac290b09361ec274edb8e6794cd2",
   "wordpress-cf7save-extension/CVE-2025-22331.yaml": "0adc08fee15ef8172d3556dd6e39cb1ea8c004f3a9eb547ef68b183995e3f1d1",
   "wordpress-cloudflare-cache-purge/CVE-2025-22332.yaml": "a58edb4ad931733e014d376d9445a762de624ef99e0d6b9cb262fa9ca7ab5fae",
@@ -28,7 +28,7 @@
   "wordpress-global-gallery/CVE-2025-22263.yaml": "8910c33bfbd34d5af1821695a58233ee5f6b6d634ccf7bcfde7a8d3b70e1f10c",
   "wordpress-tinymce-extended-config/CVE-2025-23439.yaml": "ca81de62b9a7ea2f290ec85ae8006e372314cf9a4c063370f216c65a0f71d2a1",
   "wordpress-vcos/CVE-2025-23433.yaml": "a3197d04ad57c4a7015b32e2ff2c627f85a7a4248a25cdb155f1946a50c5c3ad",
-  "wordpress-wp-ptviewer/CVE-2025-23438.yaml": "404fe01306f416a17aaa81266e5283ee82307e793556a88ee0651faa929256c2",
+  "wordpress-wp-ptviewer/CVE-2025-23438.yaml": "1ddb66fcce7d2f7c6faf5e962a5c00aa418393b967cbd7ed6cfdf54ccd0dee34",
   "wordpress-wp-query-creator/CVE-2025-22264.yaml": "0899189f16c8ef41fccc44a4906a0c1d2e5b7cef987dfc510669dd4446e9bfb7",
   "wordpress-acurax-maintenance-mode/CVE-2024-35749.yaml": "f62c4e3bd50fa3456fa736b31e9da6e35e54c557f00659efee49fec1cc314c22",
   "wordpress-eform/CVE-2025-1294.yaml": "9b3c0517f01435a94a1c9d93abdd2040beb505801d1c6df680557515e345027a",

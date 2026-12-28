@@ -2,7 +2,7 @@
 """WordPress TinyMCE Extended Config mock (CVE-2025-23439).
 
 The plugin ships no readme.txt: the feed identifies release 0.1.0 by the bytes of its
-screenshot-1.png. TMEC_MODE=vuln serves that file (from the official 0.1.0 package, GPL);
+screenshot-1.png. TMEC_MODE=vuln serves that file (from the official wordpress.org 0.1.0 package);
 patched serves a different PNG at the same path. TMEC_PREFIX moves WordPress to a subdirectory.
 """
 import os
