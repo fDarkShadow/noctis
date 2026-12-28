@@ -18660,6 +18660,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-simply-rets/CVE-2025-31011
 - wordpress-themify-folo-theme/CVE-2025-31013
 
+## lot6174-nomupay-mock
+- wordpress-course-booking-system/CVE-2025-32508
+- wordpress-make-email-customizer/CVE-2025-32511
+- wordpress-nomupay/CVE-2025-32513
+- wordpress-revamp-crm/CVE-2025-32512
+- wordpress-wc-estimate-quote/CVE-2025-32514
+
 ## lot624-2026-mock
 - branda/CVE-2025-14998
 - fts-monitoring/CVE-2025-71458

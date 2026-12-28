@@ -3173,6 +3173,7 @@ group "default" {
     "lot6104-2025-mock",
     "lot6134-xss-mock",
     "lot6157-xss-mock",
+    "lot6174-nomupay-mock",
     "lot624-2026-mock",
     "lot654-multi-mock",
     "lot678-sqli-mock",
@@ -35887,6 +35888,15 @@ target "lot6157-xss-mock" {
   context    = "../docker/lot6157-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/lot6157-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "lot6174-nomupay-mock" {
+  name       = "lot6174-nomupay-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lot6174-nomupay-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lot6174-nomupay-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
