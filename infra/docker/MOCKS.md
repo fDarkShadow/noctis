@@ -33448,6 +33448,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-infunding/CVE-2025-23768
 - wordpress-pootle-button/CVE-2025-23758
 
+## wp-lot6097-mock
+- wordpress-bauernregeln/CVE-2025-23838
+- wordpress-custom-coming-soon/CVE-2025-23836
+- wordpress-legal-plus/CVE-2025-23835
+- wordpress-one-backend-language/CVE-2025-23837
+- wordpress-sticky-chat-button/CVE-2025-23839
+
 ## wp-lot61-mock
 - wordpress-ecommerce-product-catalog/CVE-2026-52693
 - wordpress-fastdup/CVE-2026-52703
