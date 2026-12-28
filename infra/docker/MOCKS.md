@@ -25833,6 +25833,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## skybox-view-mock
 - skybox-view/CVE-2014-2084
 
+## sleekplan-slider-killer-timeline-mock
+- wordpress-flexo-slider/CVE-2025-23472
+- wordpress-history-timeline/CVE-2025-23475
+- wordpress-killer-theme-options/CVE-2025-23473
+- wordpress-live-dashboard/CVE-2025-23474
+- wordpress-sleekplan/CVE-2025-23469
+
 ## slider-future-mock
 - wordpress-slider-future/CVE-2026-1405
 
