@@ -11205,6 +11205,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - idoit/CVE-2019-25581
 - infility-global/CVE-2024-12723
 - infility-global/CVE-2025-15268
+- infility-global/CVE-2025-52774
 - infility-global/CVE-2025-68865
 - interinfo-dreammaker/CVE-2024-11978
 - interinfo-dreammaker/CVE-2024-11979
@@ -14385,6 +14386,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-parcel-pro/CVE-2024-9383
 - wordpress-password-protected/CVE-2023-32580
 - wordpress-passwordfree/CVE-2026-86704
+- wordpress-pay-with-contact-form-7/CVE-2025-52777
 - wordpress-payu-india/CVE-2024-12264
 - wordpress-pdf-invoicing-for-woocommerce/CVE-2024-11361
 - wordpress-peachpay-for-woocommerce/CVE-2024-11362
@@ -14895,6 +14897,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-verdure-core/CVE-2026-66671
 - wordpress-verge3d/CVE-2025-22709
 - wordpress-viala-theme/CVE-2024-44029
+- wordpress-video-list-manager/CVE-2025-52776
 - wordpress-vikrentitems/CVE-2026-88926
 - wordpress-visualizer/CVE-2019-16931
 - wordpress-visualizer/CVE-2019-16932
@@ -15305,6 +15308,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wpyog-documents/CVE-2025-27292
 - wordpress-wsanalytics/CVE-2025-48097
 - wordpress-xili-dictionary/CVE-2025-30840
+- wordpress-xili-dictionary/CVE-2025-52778
 - wordpress-xserver-migrator/CVE-2026-102387
 - wordpress-xv-random-quotes/CVE-2025-31903
 - wordpress-ydn-download/CVE-2025-23541
@@ -31771,6 +31775,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-redi-restaurant-reservation/CVE-2025-48286
 - wordpress-upstore-theme/CVE-2025-48296
 - wordpress-wc-myparcel-belgium/CVE-2025-48279
+
+## wordpress-lot6219-mock
+- wordpress-bbp-move-topics/CVE-2025-49959
+- wordpress-bbpress-notify-nospam/CVE-2025-49962
+- wordpress-learnpress-import-export/CVE-2025-49992
+- wordpress-simple-stripe-checkout/CVE-2025-49963
+- wordpress-tagdiv-composer/CVE-2025-50001
 
 ## wordpress-lot634-mock
 - wordpress-listee/CVE-2025-12981
