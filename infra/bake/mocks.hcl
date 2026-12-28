@@ -4787,6 +4787,7 @@ group "default" {
     "riello-netman-204-detect-mock",
     "riello-netman-204-mock",
     "riello-netman-71318-mock",
+    "rio-photo-gallery-wp-mock",
     "rip-table-mock",
     "rips-scanner-mock",
     "risearch-mock",
@@ -50253,6 +50254,15 @@ target "riello-netman-71318-mock" {
   context    = "../docker/riello-netman-71318-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/riello-netman-71318-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "rio-photo-gallery-wp-mock" {
+  name       = "rio-photo-gallery-wp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/rio-photo-gallery-wp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/rio-photo-gallery-wp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
