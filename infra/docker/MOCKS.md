@@ -8343,6 +8343,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - confluence/CVE-2026-21577
 - confluence/CVE-2026-21579
 - controlid-idsecure/CVE-2025-49852
+- crafty-controller/CVE-2025-14701
 - cups/CVE-2008-5183
 - cups/CVE-2008-5184
 - cups/CVE-2009-0163
@@ -9365,6 +9366,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-addify-registration-fields/CVE-2025-60207
 - wordpress-addison-theme/CVE-2025-60216
 - wordpress-ads-pro/CVE-2024-13322
+- wordpress-adsmonetizer/CVE-2025-15643
 - wordpress-advanced-local-pickup/CVE-2024-32814
 - wordpress-advanced-posts-listing/CVE-2026-39796
 - wordpress-aeroscroll-gallery/CVE-2025-49451
@@ -9547,6 +9549,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-filestack-upload/CVE-2024-11462
 - wordpress-finag-theme/CVE-2025-60237
 - wordpress-flex-store-users/CVE-2025-13619
+- wordpress-flo-forms/CVE-2025-13159
 - wordpress-food-drop-theme/CVE-2025-69125
 - wordpress-form-block/CVE-2025-54693
 - wordpress-form-data-collector/CVE-2024-11461
@@ -9740,6 +9743,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-policy-genius/CVE-2024-13219
 - wordpress-popup-builder/CVE-2026-89270
 - wordpress-popup-by-supsystic/CVE-2026-18322
+- wordpress-prague/CVE-2025-15654
 - wordpress-premmerce-search/CVE-2025-60194
 - wordpress-premmerce-user-roles/CVE-2025-60193
 - wordpress-premmerce-wholesale-pricing/CVE-2025-60192
@@ -9763,6 +9767,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-rapid-cache/CVE-2024-12314
 - wordpress-rate-my-post/CVE-2024-32823
 - wordpress-rccp-free/CVE-2025-7955
+- wordpress-real-estate-pro/CVE-2025-13504
 - wordpress-real-estate-pro/CVE-2025-69192
 - wordpress-real-spaces-theme/CVE-2025-6758
 - wordpress-realtyelite-theme/CVE-2025-52808
