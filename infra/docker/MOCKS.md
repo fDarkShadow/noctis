@@ -7411,6 +7411,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ghostscripter-amazon-shop-xss-mock
 - ghostscripter-amazon-shop/ghostscripter-amazon-shop-search-xss
 
+## ghostwriter-dportfolio-mock
+- wordpress-dportfolio/CVE-2025-24534
+- wordpress-estatebud/CVE-2025-23994
+- wordpress-ghostwriter-theme/CVE-2025-23988
+- wordpress-tantyyellow-theme/CVE-2025-23995
+- wordpress-ultralight-theme/CVE-2025-23998
+
 ## gift-cards-lite-11423-mock
 - wordpress-gift-cards-lite/CVE-2024-11423
 
@@ -31257,6 +31264,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-midtrans-mock
 - wordpress-midtrans-woocommerce/CVE-2026-39758
+
+## wordpress-mirror-download-bet-mock
+- wordpress-content-mirror/CVE-2025-23769
+- wordpress-easy-bet/CVE-2025-23787
+- wordpress-email-to-download/CVE-2025-23786
 
 ## wordpress-missing-authz-lot5156-mock
 - wordpress-bookingpress/CVE-2024-34799
