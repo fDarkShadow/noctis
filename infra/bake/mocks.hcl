@@ -5533,6 +5533,7 @@ group "default" {
     "tinycontrol-lk3-mock",
     "tinycontrol-lk3-webui-mock",
     "tinyice-mock",
+    "tinymce-extended-config-mock",
     "tinymce-mock",
     "tinyproxy-mock",
     "tinyweb-mock",
@@ -56860,6 +56861,15 @@ target "tinyice-mock" {
   context    = "../docker/tinyice-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/tinyice-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "tinymce-extended-config-mock" {
+  name       = "tinymce-extended-config-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tinymce-extended-config-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tinymce-extended-config-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

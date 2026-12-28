@@ -13012,6 +13012,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-all-in-one-wp-migration/CVE-2021-24216
 - wordpress-all-in-one-wp-migration/CVE-2024-8852
 - wordpress-all-in-one-wp-migration/CVE-2026-19949
+- wordpress-alt-report/CVE-2025-23432
 - wordpress-ambient-theme/CVE-2026-66566
 - wordpress-analytics-cat/CVE-2024-12072
 - wordpress-anarkali/CVE-2025-47474
@@ -13513,6 +13514,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-header-footer-code-manager/CVE-2022-0710
 - wordpress-header-footer-code-manager/CVE-2022-0899
 - wordpress-header-footer-code-manager/CVE-2023-39989
+- wordpress-header-images-rotator/CVE-2025-23437
 - wordpress-histudy/CVE-2025-48089
 - wordpress-homey-theme/CVE-2024-12281
 - wordpress-homey-theme/CVE-2025-0749
@@ -14325,6 +14327,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-uw-freelancer/CVE-2024-51706
 - wordpress-vavo-core/CVE-2026-28570
 - wordpress-vcita/CVE-2026-95513
+- wordpress-vcos/CVE-2025-23433
 - wordpress-verdure-core/CVE-2026-66671
 - wordpress-viala-theme/CVE-2024-44029
 - wordpress-vikrentitems/CVE-2026-88926
@@ -14564,6 +14567,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-piwik/CVE-2015-9405
 - wordpress-wp-piwik/CVE-2023-33211
 - wordpress-wp-pricing-table/CVE-2024-13628
+- wordpress-wp-ptviewer/CVE-2025-23438
 - wordpress-wp-recall/CVE-2024-1175
 - wordpress-wp-recall/CVE-2024-8292
 - wordpress-wp-reset/CVE-2021-24424
@@ -27185,6 +27189,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## tinyice-mock
 - tinyice/CVE-2026-45327
+
+## tinymce-extended-config-mock
+- wordpress-tinymce-extended-config/CVE-2025-23439
 
 ## tinymce-mock
 - tinymce/CVE-2024-21908
