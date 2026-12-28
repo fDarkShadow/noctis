@@ -6871,6 +6871,7 @@ group "default" {
     "wp-count-per-day-notes-mock",
     "wp-cp-multiview-calendar-mock",
     "wp-crmperks-2026-mock",
+    "wp-crowdfunding-xss-mock",
     "wp-css-compress-lfi-mock",
     "wp-cta-4661-mock",
     "wp-custom-field-list-widget-lfi-mock",
@@ -69013,6 +69014,15 @@ target "wp-crmperks-2026-mock" {
   context    = "../docker/wp-crmperks-2026-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-crmperks-2026-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-crowdfunding-xss-mock" {
+  name       = "wp-crowdfunding-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-crowdfunding-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-crowdfunding-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
