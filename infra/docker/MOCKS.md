@@ -9780,6 +9780,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-formula-theme/CVE-2024-5638
 - wordpress-foxiz-theme/CVE-2024-37260
 - wordpress-front-end-only-users/CVE-2025-2005
+- wordpress-fs-poster/CVE-2025-30962
 - wordpress-full-customer/CVE-2024-9211
 - wordpress-full-customer/CVE-2025-26757
 - wordpress-funnel-builder/CVE-2025-54750
@@ -9866,6 +9867,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-lighthouse-theme/CVE-2025-58902
 - wordpress-like-on-vkontakte/CVE-2024-54424
 - wordpress-line-agency-theme/CVE-2025-69175
+- wordpress-listingeasy-theme/CVE-2025-30955
 - wordpress-listinghub/CVE-2025-69191
 - wordpress-listingpro/CVE-2025-64377
 - wordpress-login-with-phone-number/CVE-2024-32832
@@ -10187,6 +10189,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-woo-additional-fees-on-checkout-wordpress/CVE-2024-12395
 - wordpress-woo-checkout-field-editor-pro/CVE-2024-8499
 - wordpress-woo-discount-rules/CVE-2024-8541
+- wordpress-woo-line-notify/CVE-2025-30972
 - wordpress-woo-vehicle-parts-finder/CVE-2025-49380
 - wordpress-woocommerce-abandoned-cart-pro/CVE-2026-66682
 - wordpress-woocommerce-delivery-notes/CVE-2025-13773
@@ -30365,6 +30368,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-contact-form-by-supsystic-mock
 - wordpress-contact-form-by-supsystic/CVE-2026-4257
+
+## wordpress-contact-seotools-xss-mock
+- wordpress-easy-contact/CVE-2025-30970
+- wordpress-seo-automatic-seo-tools/CVE-2025-30984
 
 ## wordpress-content-no-cache-mock
 - wordpress-content-no-cache/CVE-2025-28993
