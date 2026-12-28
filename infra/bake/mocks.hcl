@@ -6337,6 +6337,7 @@ group "default" {
     "wordpress-cloudflare-image-resizing-mock",
     "wordpress-cloudsafe365-mock",
     "wordpress-codiqa-consultaid-patiotime-tuturn-mock",
+    "wordpress-collapse-preorder-discord-mock",
     "wordpress-community-events-11995-mock",
     "wordpress-community-events-12646-mock",
     "wordpress-contact-form-by-supsystic-mock",
@@ -64166,6 +64167,15 @@ target "wordpress-codiqa-consultaid-patiotime-tuturn-mock" {
   context    = "../docker/wordpress-codiqa-consultaid-patiotime-tuturn-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-codiqa-consultaid-patiotime-tuturn-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-collapse-preorder-discord-mock" {
+  name       = "wordpress-collapse-preorder-discord-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-collapse-preorder-discord-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-collapse-preorder-discord-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

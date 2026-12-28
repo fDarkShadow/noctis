@@ -30283,6 +30283,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-patiotime/CVE-2025-67995
 - wordpress-tuturn/CVE-2025-64236
 
+## wordpress-collapse-preorder-discord-mock
+- wordpress-badr-naver-syndication/CVE-2025-26552
+- wordpress-bootstrap-collapse/CVE-2025-26551
+- wordpress-debug-bar-extender/CVE-2025-26555
+- wordpress-wc-pre-order/CVE-2025-26553
+- wordpress-wp-discord-post/CVE-2025-26554
+
 ## wordpress-community-events-11995-mock
 - wordpress-community-events/CVE-2025-11995
 
