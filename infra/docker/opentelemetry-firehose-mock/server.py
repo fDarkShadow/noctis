@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # OpenTelemetry Collector awsfirehosereceiver: access key check of 0.107.0 (vuln) and 0.108.0 (patched).
-# OTEL_MODE: vuln | patched | nokey (vulnerable build, no access key configured) | otherkey (refuses all).
+# OTEL_MODE: vuln | patched | vuln_nokey (0.107.0, no key configured) | patched_nokey (0.108.0, no key).
 import json
 import os
 import time
@@ -32,7 +32,9 @@ class Handler(BaseHTTPRequestHandler):
         given = self.headers.get("X-Amz-Firehose-Access-Key", "")
         if MODE == "vuln":
             refused = given != "" and given != KEY
-        elif MODE == "nokey":
+        elif MODE == "vuln_nokey":
+            refused = given != ""
+        elif MODE == "patched_nokey":
             refused = False
         else:
             refused = given != KEY
