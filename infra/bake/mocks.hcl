@@ -1132,6 +1132,7 @@ group "default" {
     "cve-2025-lot606-mock",
     "cve-2025-lot610-mock",
     "cve-2025-lot6120-mock",
+    "cve-2025-lot6144-mock",
     "cve-2025-lot618-mock",
     "cve-2025-lot619-mock",
     "cve-2025-lot620-mock",
@@ -17605,6 +17606,15 @@ target "cve-2025-lot6120-mock" {
   context    = "../docker/cve-2025-lot6120-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cve-2025-lot6120-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cve-2025-lot6144-mock" {
+  name       = "cve-2025-lot6144-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cve-2025-lot6144-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cve-2025-lot6144-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
