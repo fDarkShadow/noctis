@@ -2028,6 +2028,7 @@ group "default" {
     "goanywhere-license-mock",
     "goanywhere-mock",
     "gocast-mock",
+    "gocd-mock",
     "gofound-mock",
     "gogs-25242-mock",
     "golabi-cms-lfi-mock",
@@ -4294,6 +4295,7 @@ group "default" {
     "phpldapadmin-4074-mock",
     "phpldapadmin-4075-mock",
     "phpldapadmin-4427-mock",
+    "phpldapadmin-9101-mock",
     "phpldapadmin-mock",
     "phpldapadmin-serverid-xss-mock",
     "phplinkadmin-mock",
@@ -25482,6 +25484,15 @@ target "gocast-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "gocd-mock" {
+  name       = "gocd-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/gocd-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/gocd-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "gofound-mock" {
   name       = "gofound-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -45755,6 +45766,15 @@ target "phpldapadmin-4427-mock" {
   context    = "../docker/phpldapadmin-4427-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phpldapadmin-4427-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phpldapadmin-9101-mock" {
+  name       = "phpldapadmin-9101-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpldapadmin-9101-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpldapadmin-9101-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

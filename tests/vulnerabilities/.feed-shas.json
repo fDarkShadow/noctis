@@ -1,4 +1,6 @@
 {
+  "gocd/CVE-2024-28866.yaml": "fe8556907b4320a388873aa3fbb8ec7e6da7bf96b6f52fea658733a4eb3b44a6",
+  "phpldapadmin/CVE-2024-9101.yaml": "44e05235cc4b397192d7472dd665d7068b5591b4e16b82a5e258505cbd8e8595",
   "wordpress-acurax-maintenance-mode/CVE-2024-35749.yaml": "f62c4e3bd50fa3456fa736b31e9da6e35e54c557f00659efee49fec1cc314c22",
   "wordpress-maintenance-redirect-animation/CVE-2024-43944.yaml": "9726cb4d1b0c6f823a62d585b32051cce7227d76502c355126db9e3994b17c79",
   "wordpress-maintenance-redirect/CVE-2024-45453.yaml": "24c2d5ec6891546356d3275ba55be333e0ed5e0c4ac0dc39f7ebaa9ad9772bdd",
