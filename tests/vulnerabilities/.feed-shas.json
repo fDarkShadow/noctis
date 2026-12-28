@@ -4560,7 +4560,7 @@
   "wordpress-networker-theme/CVE-2024-2962.yaml": "5f481baad3a641572b0eac3694a0beea590177d5ea68e2c946c4c5a517b8dba5",
   "wordpress-wp-members/CVE-2024-2920.yaml": "7e64fc86bb7daa79e6da326d5b78dc1f64f7511f4a97df4a2ea3d1ef988da69c",
   "wordpress-custom-page-extensions/CVE-2025-23888.yaml": "497d240b001fd7124ce3bd96bf699e58275fb52701c9f887bd18610d82292c7d",
-  "wordpress-foogallery-captions/CVE-2025-23889.yaml": "9616bb723d2d94d046dfe659fe42cdd0b5c242f511b17727d3b14133d9ac7999",
+  "wordpress-foogallery-captions/CVE-2025-23889.yaml": "d99e4e46bd6e46362125a291ba2952acb03440d7862140fe4f20121e1324a123",
   "wordpress-local-shipping-labels/CVE-2025-23903.yaml": "220d007801d8c1ad3a82c46b3a4b5eb5901b454d028b998199ca5ead4c8505ba",
   "wordpress-rebrand-fluent-forms/CVE-2025-23904.yaml": "4f83abe4286954a9c668114ac96e56f89e05141370d2a3c01e740a3cf759f629",
   "wordpress-wp-flickr-press/CVE-2025-23894.yaml": "fd8f3872fa15501baba65f6d1310c6e2878682ac08a73ef1c97d1e2f8b20455e",
