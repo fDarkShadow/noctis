@@ -4108,6 +4108,7 @@ group "default" {
     "owncloud-5666-mock",
     "owncloud-datadir-mock",
     "owncloud-graphapi-mock",
+    "oz-canonical-mock",
     "ozeki-sms-gateway-mock",
     "p1-wimax-modem-login-mock",
     "p4-search-jdwp-mock",
@@ -44110,6 +44111,15 @@ target "owncloud-graphapi-mock" {
   context    = "../docker/owncloud-graphapi-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/owncloud-graphapi-mock:${variant}"]
+}
+
+target "oz-canonical-mock" {
+  name       = "oz-canonical-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/oz-canonical-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/oz-canonical-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "ozeki-sms-gateway-mock" {

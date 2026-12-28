@@ -8551,6 +8551,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - flowise/CVE-2026-70636
 - flowise/CVE-2026-71962
 - flowise/CVE-2026-73485
+- food-store/CVE-2025-22314
 - foreman/CVE-2016-3728
 - foreman/CVE-2016-4451
 - foreman/CVE-2016-4475
@@ -8561,6 +8562,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - foreman/CVE-2016-8639
 - formtools/CVE-2024-22637
 - frontaccounting/frontaccounting-before-2-3rc3-xss
+- gallery-images-ape/CVE-2025-22317
 - gallery/CVE-2005-2734
 - gallery/CVE-2006-0330
 - gallery/CVE-2006-0587
@@ -9357,8 +9359,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - userpro/CVE-2024-56210
 - userpro/CVE-2024-56214
 - userpro/CVE-2025-22311
+- userpro/CVE-2025-22322
 - vilo/CVE-2024-40088
 - vodafone-h500s/CVE-2022-4985
+- widgetize-pages-light/CVE-2025-22313
 - wordpress-123-chat-videochat/CVE-2024-7869
 - wordpress-aardvark-plugin/CVE-2025-69297
 - wordpress-abelle-theme/CVE-2025-69142
@@ -22415,6 +22419,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## owncloud-graphapi-mock
 - owncloud-graphapi/CVE-2023-49103
+
+## oz-canonical-mock
+- oz-canonical/CVE-2025-22324
 
 ## ozeki-sms-gateway-mock
 - ozeki-sms-gateway/CVE-2023-7327

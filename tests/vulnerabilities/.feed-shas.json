@@ -1,4 +1,9 @@
 {
+  "widgetize-pages-light/CVE-2025-22313.yaml": "2fefd87f9e04262d938cfe88d53a279f0bdc5b184fa3e4b0a9f01238bf56c91a",
+  "food-store/CVE-2025-22314.yaml": "20d33f470fe9425254d1da59ddfe541d8894328124a5feefb6dcb830d60374a0",
+  "gallery-images-ape/CVE-2025-22317.yaml": "a3010326f3b00690edaf4239adce75b31dcd26cd6aa5878f59a38310a509be9d",
+  "userpro/CVE-2025-22322.yaml": "252f4a143ab05d43776bf9be6a410ca0dd91fb66e0edcd16090dfd752de5ff88",
+  "oz-canonical/CVE-2025-22324.yaml": "c04c8cab1afe47c31b57c4df1f3a05095316adb935eb16bf10637ed83d415341",
   "moodle/CVE-2025-26530.yaml": "4561fea6350da8a29f367800ce1724b022a8f546b1974e5cbb3d2bb4649377f2",
   "brook-web/CVE-2026-160555.yaml": "48fbad74fda1100f81a40ee30dd1933f1048cfc0a348057db4cadb74bf81290b",
   "cansnippet/CVE-2026-160552.yaml": "b252aaeca283c2416b79d7aff464a01e61a1610f11bfd8319e3747fd82de7c80",
