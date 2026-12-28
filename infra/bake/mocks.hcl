@@ -2005,6 +2005,7 @@ group "default" {
     "gfi-archiver-mock",
     "gforge-mock",
     "ghostscripter-amazon-shop-xss-mock",
+    "ghostwriter-dportfolio-mock",
     "gift-cards-lite-11423-mock",
     "gigs-6901-mock",
     "github-enterprise-mock",
@@ -25378,6 +25379,15 @@ target "ghostscripter-amazon-shop-xss-mock" {
   context    = "../docker/ghostscripter-amazon-shop-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ghostscripter-amazon-shop-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ghostwriter-dportfolio-mock" {
+  name       = "ghostwriter-dportfolio-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ghostwriter-dportfolio-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ghostwriter-dportfolio-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
