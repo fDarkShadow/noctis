@@ -6440,6 +6440,7 @@ group "default" {
     "wordpress-newsletter-subscription-xss-mock",
     "wordpress-newsletters-consent-mock",
     "wordpress-ngg-52832-mock",
+    "wordpress-nitropack-43922-mock",
     "wordpress-nmedia-uploader-53132-mock",
     "wordpress-nospampti-mock",
     "wordpress-notification-master-mock",
@@ -64923,6 +64924,15 @@ target "wordpress-ngg-52832-mock" {
   context    = "../docker/wordpress-ngg-52832-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-ngg-52832-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-nitropack-43922-mock" {
+  name       = "wordpress-nitropack-43922-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-nitropack-43922-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-nitropack-43922-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
