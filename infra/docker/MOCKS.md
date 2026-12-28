@@ -9563,6 +9563,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-envolve-plugin/CVE-2024-11615
 - wordpress-envolve-plugin/CVE-2024-11617
 - wordpress-enzio-theme/CVE-2025-31912
+- wordpress-epermissions/CVE-2025-23635
 - wordpress-especio-theme/CVE-2025-69124
 - wordpress-essential-widgets/CVE-2026-142685
 - wordpress-event-monster/event-monster-visitor-list-exposure
@@ -9744,6 +9745,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-ms-lms-starter-theme/CVE-2024-43990
 - wordpress-music-request-manager/CVE-2024-6018
 - wordpress-muzicon-theme/CVE-2026-62005
+- wordpress-my-favorite-cars/CVE-2025-23636
 - wordpress-mycurator/CVE-2024-29139
 - wordpress-myour/CVE-2025-67615
 - wordpress-myshopkit-popup-smartbar-slidein/CVE-2024-1436
@@ -9825,6 +9827,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-rapid-cache/CVE-2024-12314
 - wordpress-rate-my-post/CVE-2024-32823
 - wordpress-rccp-free/CVE-2025-7955
+- wordpress-readme-creator/CVE-2025-23643
 - wordpress-real-estate-pro/CVE-2025-13504
 - wordpress-real-estate-pro/CVE-2025-69192
 - wordpress-real-spaces-theme/CVE-2025-6758
@@ -30263,6 +30266,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-foxypress-upload-mock
 - wordpress/wordpress-foxypress-uploadify-upload
 
+## wordpress-frontend-post-submission-mock
+- wordpress-frontend-post-submission/CVE-2025-23638
+
 ## wordpress-fundengine-mock
 - wordpress-fundengine/CVE-2026-32470
 
@@ -31774,6 +31780,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-xili-language-lang-xss-mock
 - wordpress-xili-language/wordpress-xili-language-lang-xss
+
+## wordpress-xintaoke-mock
+- wordpress-xintaoke/CVE-2025-23637
 
 ## wordpress-xss-lot5130-mock
 - wordpress-html-forms/CVE-2024-56060
