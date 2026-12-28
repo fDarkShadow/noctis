@@ -3,7 +3,8 @@
 
 DOLICONNECT_MODE=vuln prints redirect_to raw (quotes backslashed, as WordPress does with request data); patched strips tags.
 DOLICONNECT_VARIANT: "" plain permalinks, "pretty", "subdir" (/blog), "nolink" (no account page link, readme only),
-"reflector" (another page echoes the input, no Doliconnect form). DOLICONNECT_README is the announced version ("" = none).
+"reflector" (another page echoes the input, no Doliconnect form),
+"throttled" (the account page answers once, then 429). DOLICONNECT_README is the announced version ("" = none).
 """
 import os
 import re
@@ -16,6 +17,7 @@ VULN_MODE = os.environ.get("DOLICONNECT_MODE", "patched") == "vuln"
 VARIANT = os.environ.get("DOLICONNECT_VARIANT", "")
 README = os.environ.get("DOLICONNECT_README", "9.3.2" if VULN_MODE else "9.4.2")
 BASE = "/blog" if VARIANT == "subdir" else ""
+SERVED = []
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -40,7 +42,10 @@ class Handler(BaseHTTPRequestHandler):
             link = BASE + account + ("?action=fpw" if VARIANT == "pretty" else "?page_id=4&#038;action=fpw")
             self._send(200, '<a class="wp-login-lost-password" href="http://%s%s">Lost your password?</a>'
                        % (self.headers.get("Host", "localhost"), link))
+        elif url.path == BASE + account and VARIANT == "throttled" and SERVED:
+            self._send(429, "Too many requests", "text/plain")
         elif url.path == BASE + account and VARIANT != "nolink":
+            SERVED.append(1)
             value = query.get("redirect_to", [""])[0]
             if VULN_MODE:
                 value = value.replace("\\", "\\\\").replace('"', '\\"').replace("'", "\\'")
