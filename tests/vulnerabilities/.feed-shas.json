@@ -16,7 +16,7 @@
   "wordpress-email-to-download/CVE-2025-23786.yaml": "4a849afa98bb65c1919f4c17879345afba61aca51a298cc88c5f7c38d655d94f",
   "wordpress-fontsampler/CVE-2025-27337.yaml": "2bb01cb5a4407d2046f7cb7b917bd9875e2f5374f8a226d241e643dcdb41dc6d",
   "wordpress-iamport-for-woocommerce/CVE-2025-24609.yaml": "bfdf9220428b04dda781538220789df84616ce60d5575542d335a30f5942a5d2",
-  "wordpress-list-urls/CVE-2025-27338.yaml": "8277249b39bf5d01dccd9e2f6b9e0e0b830ed8b407fd49db683030f021441239",
+  "wordpress-list-urls/CVE-2025-27338.yaml": "655e44174da56467872c7341722098e54170ca7dfe4757bb6cfc3ad639dab9fe",
   "wordpress-protected-wp-login/CVE-2025-27333.yaml": "320bb8015ab714db9edb93daa19ffc1b158ebd8f653b5505eed50353a0c3ba9b",
   "wordpress-tiki-time/CVE-2025-23986.yaml": "16be1bc95cf445474f3257c958ac807665682760d8c1f712b4a7537e01bd62cb",
   "wordpress-tijaji/CVE-2025-23983.yaml": "f1d365c81f81b453599e825b558fee100f8f9c9945e0362097a61b5d78181a85",
