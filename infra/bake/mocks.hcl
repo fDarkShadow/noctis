@@ -5034,6 +5034,7 @@ group "default" {
     "shibboleth-sp-mock",
     "shiftcontroller-mock",
     "shinobi-82448-mock",
+    "shipment-tracker-24586-mock",
     "shopper-mock",
     "shopplus-mock",
     "shopzilla-search-xss-mock",
@@ -52480,6 +52481,15 @@ target "shinobi-82448-mock" {
   context    = "../docker/shinobi-82448-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/shinobi-82448-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "shipment-tracker-24586-mock" {
+  name       = "shipment-tracker-24586-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/shipment-tracker-24586-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/shipment-tracker-24586-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
