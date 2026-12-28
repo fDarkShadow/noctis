@@ -1,4 +1,9 @@
 {
+  "wordpress-display-post-meta/CVE-2025-26575.yaml": "b30ec37aa48cc2032223cf9fdf02d82783320bf3f19b1eb262f46ddd768fb08a",
+  "wordpress-gnupress/CVE-2025-26565.yaml": "9bf0249036e8f4aa223c015c9859b8e7951da77fbb111770bed8c4c5eb4a2b4b",
+  "wordpress-in-stock-mailer-for-woocommerce/CVE-2025-26566.yaml": "cb52340f562cb08d973015423ce189c919bb8c23b9a44584c084b4f8bdbbf32a",
+  "wordpress-rizzi-guestbook/CVE-2025-26573.yaml": "ba513a9cdf57cd425fbcc42ad099803d6d2cb3ce812ed70d9377bbedbc64ad9e",
+  "wordpress-wp-simple-slideshow/CVE-2025-26576.yaml": "b65f2d5a0c48a7d625b6772d58b437cc21e9c9a4a182389d72a4124c473e02f5",
   "wordpress-acymailing/CVE-2025-24617.yaml": "558c2f805b18b05d41e46fef874cb7908011eca8a1c056623809871d1511e750",
   "wordpress-advance-wp-query-search-filter/CVE-2025-26743.yaml": "84f24b8d99a88a3de4a55824c4627ba3fdbe8d706421f68eb3a29151c44f68d4",
   "wordpress-affiliate-tools-viet-nam/CVE-2025-23759.yaml": "e8c5e6eefec8cb98f8719eba0d4145de892870dd0bf682548fdb63c815b144ab",
