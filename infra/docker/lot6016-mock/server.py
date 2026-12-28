@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # Mock for the WordPress tests of lot 6016. LOT_PRODUCT picks the plugin, LOT_MODE vuln|patched the release.
 # LOT_HANDLER: "other" (another product's readme), "catchall" (the same answer for every address),
-# "noreadme" (readme.txt hidden), "nocallback" (Brevo: callback address blocked).
+# "noreadme" (readme.txt hidden), "nocallback" (Brevo: callback address blocked), "premium" (premium folder only).
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from urllib.parse import parse_qs, urlsplit
@@ -53,7 +53,8 @@ class Handler(BaseHTTPRequestHandler):
                 return self._send(200, '{"status":false}', "application/json")
             return self._send(200, f"<html><body>{TITLE} version {VERSION}</body></html>")
         url = urlsplit(self.path)
-        if url.path == f"/wp-content/plugins/{SLUG}/readme.txt" and HANDLER != "noreadme":
+        slug = "unlimited-elements-pro" if HANDLER == "premium" else SLUG
+        if url.path == f"/wp-content/plugins/{slug}/readme.txt" and HANDLER != "noreadme":
             return self._send(200, readme("Another Product" if HANDLER == "other" else TITLE))
         page = parse_qs(url.query).get("pagename")
         if (PRODUCT == "brevo" and VULN and HANDLER not in ("nocallback", "other") and url.path == "/"
