@@ -54,9 +54,15 @@ pub struct Key {
 type Fetched = (Instant, Option<Arc<HttpResult>>);
 type Cell = Arc<OnceCell<Fetched>>;
 
+struct Cells {
+    map: HashMap<Key, Cell>,
+    /// When expired replies were last dropped.
+    swept: Instant,
+}
+
 /// The scan's shared replies.
 pub struct SharedGets {
-    cells: Mutex<HashMap<Key, Cell>>,
+    cells: Mutex<Cells>,
     kept: AtomicUsize,
     ttl: Duration,
 }
@@ -70,7 +76,10 @@ impl Default for SharedGets {
 impl SharedGets {
     fn with_ttl(ttl: Duration) -> Self {
         Self {
-            cells: Mutex::default(),
+            cells: Mutex::new(Cells {
+                map: HashMap::new(),
+                swept: Instant::now(),
+            }),
             kept: AtomicUsize::new(0),
             ttl,
         }
@@ -108,15 +117,31 @@ impl SharedGets {
     }
 
     /// The cell of `key`, a fresh one when the last reply has expired.
+    /// Expired replies of other URLs are dropped once per lifetime, so they
+    /// neither stay in memory nor count against [`MAX_TOTAL`].
     fn cell(&self, key: Key) -> Cell {
-        let size = key.url.len();
         let mut cells = self.cells.lock().unwrap_or_else(PoisonError::into_inner);
-        let cell = cells.entry(key).or_default();
+        if cells.swept.elapsed() >= self.ttl {
+            cells.swept = Instant::now();
+            cells.map.retain(|key, cell| {
+                let Some((at, reply)) = cell.get() else {
+                    return true;
+                };
+                let expired = at.elapsed() >= self.ttl;
+                if let (true, Some(reply)) = (expired, reply) {
+                    self.kept
+                        .fetch_sub(reply.body.len() + key.url.len(), Ordering::Relaxed);
+                }
+                !expired
+            });
+        }
+        let url_len = key.url.len();
+        let cell = cells.map.entry(key).or_default();
         if let Some((at, reply)) = cell.get() {
             if at.elapsed() >= self.ttl {
                 if let Some(reply) = reply {
                     self.kept
-                        .fetch_sub(reply.body.len() + size, Ordering::Relaxed);
+                        .fetch_sub(reply.body.len() + url_len, Ordering::Relaxed);
                 }
                 *cell = Cell::default();
             }
@@ -395,6 +420,21 @@ mod tests {
     async fn concurrent_callers_wait_for_one_fetch_and_failures_are_not_shared() {
         assert_eq!(ask(&SharedGets::default(), true).await, 1);
         assert_eq!(ask(&SharedGets::default(), false).await, 3);
+    }
+
+    #[tokio::test]
+    async fn expired_replies_of_other_urls_are_dropped() {
+        let shared = SharedGets::with_ttl(Duration::from_millis(30));
+        let _ = shared.get_or_fetch(key(), || async { Ok(reply()) }).await;
+        assert!(shared.kept.load(Ordering::SeqCst) > 0);
+        tokio::time::sleep(Duration::from_millis(40)).await;
+        let other = Key {
+            url: "http://h/other".into(),
+            ..key()
+        };
+        let _ = shared.cell(other);
+        assert_eq!(shared.kept.load(Ordering::SeqCst), 0);
+        assert_eq!(shared.cells.lock().unwrap().map.len(), 1);
     }
 
     #[tokio::test]
