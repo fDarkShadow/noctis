@@ -406,6 +406,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - agora-project/CVE-2026-63146
 - agora-project/CVE-2026-63163
 
+## ahathat-mock
+- wordpress-ahathat/CVE-2024-12595
+
 ## ai-engine-mcp-mock
 - wordpress-ai-engine/CVE-2025-11749
 
@@ -16804,6 +16807,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - king-addons/CVE-2025-6327
 - king-addons/CVE-2025-8489
 
+## kirby-mock
+- kirby/CVE-2024-26481
+
 ## kirki-mock
 - kirki/CVE-2026-8206
 
@@ -33124,6 +33130,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wpadverts/CVE-2026-11801
 
 ## wpb-show-core-mock
+- wordpress-wpb-show-core/CVE-2024-1292
 - wordpress-wpb-show-core/CVE-2024-1956
 
 ## wpbookingly-mock
@@ -33146,6 +33153,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wpdatatables-3821-mock
 - wordpress-wpdatatables/CVE-2024-3821
+
+## wpdatatables-4895-mock
+- wordpress-wpdatatables/CVE-2024-4895
 
 ## wpdatatables-49080-mock
 - wordpress-wpdatatables/CVE-2026-49080
