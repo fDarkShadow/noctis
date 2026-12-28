@@ -11068,6 +11068,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - listing-hub-cms/CVE-2019-25730
 - logmytrip/CVE-2026-16572
 - lollms/CVE-2024-1511
+- ltl-freight-quotes/CVE-2025-5303
 - mailoptin/CVE-2026-109515
 - maxkb/CVE-2026-44847
 - meddream-pacs/CVE-2018-25372
@@ -13155,6 +13156,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-contact-manager/CVE-2025-68853
 - wordpress-contest-gallery/CVE-2024-11103
 - wordpress-contest-gallery/CVE-2025-1513
+- wordpress-contest-gallery/CVE-2025-7725
 - wordpress-contest-gallery/CVE-2026-3180
 - wordpress-contest-gallery/CVE-2026-40771
 - wordpress-contest-gallery/CVE-2026-8912
@@ -14201,6 +14203,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-two-factor-authentication/CVE-2018-20231
 - wordpress-uk-cookie-consent/CVE-2018-10310
 - wordpress-uk-cookie-consent/CVE-2024-35692
+- wordpress-ultimate-addons-contact-form-7/CVE-2025-6212
 - wordpress-ultimate-addons-for-elementor-forms/CVE-2026-124814
 - wordpress-ultimate-addons-for-gutenberg/CVE-2023-49833
 - wordpress-ultimate-faqs/CVE-2019-15643
@@ -14260,6 +14263,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-upunzipper/CVE-2024-35744
 - wordpress-usc-e-shop/CVE-2025-27130
 - wordpress-use-any-font/CVE-2021-24977
+- wordpress-use-your-drive/CVE-2025-7050
 - wordpress-user-forms/CVE-2026-115234
 - wordpress-user-password-reset/CVE-2024-51714
 - wordpress-user-referral-free/CVE-2024-56037
@@ -14414,6 +14418,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-content-copy-protector/CVE-2021-24188
 - wordpress-wp-content-copy-protector/CVE-2022-23983
 - wordpress-wp-content-copy-protector/CVE-2023-36678
+- wordpress-wp-content-security/CVE-2025-4579
 - wordpress-wp-crm-system/CVE-2024-55991
 - wordpress-wp-data-access/CVE-2024-12428
 - wordpress-wp-data-access/CVE-2026-42665
