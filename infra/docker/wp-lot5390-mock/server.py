@@ -69,6 +69,11 @@ class Handler(BaseHTTPRequestHandler):
             return self._files(payload)
         if PRODUCT == "wp2speed" and route == "/hw/list_components" and VULN:
             return self._json(200, {"theme": "twentytwentyfour", "plugin": "akismet,wp2speed", "domain": "localhost"})
+        if PRODUCT == "wp2speed" and route == "/hw/find_attachment":
+            if VULN and parse_qs(url.query).get("token") == ["hw837939@code140390"]:
+                return self._json(200, {"urls": [], "count": 0})
+            return self._json(401, {"code": "rest_forbidden", "message": "Sorry, you are not allowed to do that.",
+                                    "data": {"status": 401}})
         if route:
             return self._no_route()
         return self._send(200, "<html><body>WordPress</body></html>")
