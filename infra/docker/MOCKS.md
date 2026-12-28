@@ -33853,6 +33853,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-seotheme-mock
 - wordpress-seotheme/CVE-2023-54352
 
+## wp-sevenstars-ofiz-forms-mock
+- wordpress-enable-media-replace/CVE-2025-31081
+- wordpress-html-forms/CVE-2025-31080
+- wordpress-ofiz-theme/CVE-2025-31072
+- wordpress-seven-stars-theme/CVE-2025-31067
+- wordpress-small-package-quotes-wwe/CVE-2025-31078
+
 ## wp-shop-styling-mock
 - wordpress/CVE-2013-0724
 

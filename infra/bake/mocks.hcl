@@ -7131,6 +7131,7 @@ group "default" {
     "wp-sds-mock",
     "wp-sendpress-2026-mock",
     "wp-seotheme-mock",
+    "wp-sevenstars-ofiz-forms-mock",
     "wp-shop-styling-mock",
     "wp-shop-widgets-mock",
     "wp-shortcode-4113-mock",
@@ -71325,6 +71326,15 @@ target "wp-seotheme-mock" {
   context    = "../docker/wp-seotheme-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-seotheme-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-sevenstars-ofiz-forms-mock" {
+  name       = "wp-sevenstars-ofiz-forms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-sevenstars-ofiz-forms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-sevenstars-ofiz-forms-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
