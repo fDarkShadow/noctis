@@ -34024,13 +34024,18 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-search-reflect-mock
 - wordpress-at-internet-smarttag/CVE-2025-32506
 - wordpress-awesome-event-booking/CVE-2025-31416
+- wordpress-awsa-shipping/CVE-2025-32604
 - wordpress-email-shortcode/CVE-2025-32507
 - wordpress-gravel-theme/CVE-2025-31418
 - wordpress-link-shield/CVE-2025-32503
+- wordpress-memberpress-discord/CVE-2025-32605
 - wordpress-more-mime-type-filters/CVE-2025-31394
+- wordpress-movylo-widget/CVE-2025-32608
 - wordpress-sequel/CVE-2025-31389
 - wordpress-silvasoft-boekhouden/CVE-2025-32504
+- wordpress-verowa-connect/CVE-2025-32609
 - wordpress-videos/CVE-2025-31384
+- wordpress-wooms/CVE-2025-32602
 - wordpress-wp-secure/CVE-2025-32490
 
 ## wp-sendpress-2026-mock
