@@ -6728,6 +6728,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - folio/CVE-2024-23685
 - folio/CVE-2024-23687
 
+## fomo-rdp-broadcast-xss-mock
+- wordpress-fomo-payment-gateway-for-woocommerce/CVE-2025-23543
+- wordpress-rdp-linkedin-login/CVE-2025-23542
+- wordpress-wp-social-broadcast/CVE-2025-23545
+
 ## fonality-trixbox-mock
 - fonality-trixbox/CVE-2014-5110
 - fonality-trixbox/CVE-2014-5112
@@ -14251,6 +14256,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-sportspress/CVE-2024-1178
 - wordpress-sprout-invoices/CVE-2025-64227
 - wordpress-staff-training/CVE-2026-65541
+- wordpress-statpresscn/CVE-2025-23544
 - wordpress-stm-megamenu/CVE-2024-35677
 - wordpress-stockholm-core/CVE-2024-34553
 - wordpress-stops-core-theme-and-plugin-updates/CVE-2019-15650
@@ -14793,6 +14799,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wpvivid-backuprestore/CVE-2023-5121
 - wordpress-wpvivid-backuprestore/CVE-2023-5576
 - wordpress-xserver-migrator/CVE-2026-102387
+- wordpress-ydn-download/CVE-2025-23541
 - wordpress-yellow-pencil-visual-theme-customizer/CVE-2024-43963
 - wordpress-yellow-pencil-visual-theme-customizer/CVE-2024-47348
 - wordpress-yet-another-related-posts-plugin/CVE-2022-45374
