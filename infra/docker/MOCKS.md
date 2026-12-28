@@ -13324,6 +13324,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-ect-homepage-products/CVE-2024-13225
 - wordpress-edubin-theme/CVE-2024-39637
 - wordpress-edukart-pro/CVE-2025-13559
+- wordpress-eelv-newsletter/CVE-2025-23602
 - wordpress-eewee-admincustom/CVE-2024-51780
 - wordpress-elasticpress/CVE-2026-116518
 - wordpress-elated-membership/CVE-2025-13613
@@ -13545,6 +13546,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-groundhogg/CVE-2024-37264
 - wordpress-groundhogg/CVE-2024-56289
 - wordpress-groundhogg/CVE-2026-104385
+- wordpress-group-category-creator/CVE-2025-23603
 - wordpress-gunslinger-theme/CVE-2026-62018
 - wordpress-haaken/CVE-2026-104747
 - wordpress-happiness-reports-help-scout/CVE-2024-51778
@@ -14047,6 +14049,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-redux-framework/CVE-2021-38314
 - wordpress-related-youtube-videos/CVE-2019-5980
 - wordpress-relevanssi/CVE-2017-1000038
+- wordpress-reloaded-rezdy/CVE-2025-23604
 - wordpress-remove-footer-credit/CVE-2021-24446
 - wordpress-remove-footer-credit/CVE-2021-25050
 - wordpress-reprizo-theme/CVE-2026-22326
@@ -29355,6 +29358,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-quizzin/CVE-2025-23494
 - wordpress-taobaoke/CVE-2025-23492
 - wordpress-vstemplate-creator/CVE-2025-23491
+
+## wordpress-2025-lot6069-mock
+- wordpress-send-booking-invites-to-friends/CVE-2025-23600
+- wordpress-tab-my-content/CVE-2025-23601
 
 ## wordpress-2026-lot112-mock
 - bit-integrations/CVE-2026-15006
