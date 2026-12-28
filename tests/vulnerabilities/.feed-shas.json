@@ -10,7 +10,7 @@
   "wordpress-eu-dsgvo-helper/CVE-2025-23866.yaml": "634232d24f3d2623dc17d396daa6e04f702038ad035eee06c37e8bf399281510",
   "wordpress-featured-page-widget/CVE-2025-22569.yaml": "89c9d09e7066a7ffeb4169e4945893d9e3e73fe85812edefc4d510209ead60e4",
   "wordpress-felan-framework/CVE-2025-22741.yaml": "fe3bbf9208af2131fc51f093618cae9e6aa9d09ad67e26870c177b11722d294b",
-  "wordpress-file-search/CVE-2025-23867.yaml": "309748a058d61f455d79d1c178d93317d29cadfa8b2afe18eaf8796ab56be3ab",
+  "wordpress-file-search/CVE-2025-23867.yaml": "fe8fc37ee2fa90ebe20ec3f3cd0c660a47f6dd22d2ef9433cedf26da2ec41285",
   "wordpress-gallerio/CVE-2025-23629.yaml": "3d3afefb8b02a00a1535863e337f64c7dc3614364363c4a7e78670c630223bca",
   "wordpress-geodigs/CVE-2025-23628.yaml": "017a96955d8637fabb0eed2fb61c4f6ca66b29bf7d5b1465ef30f7f7805fe182",
   "wordpress-inline-tweets/CVE-2025-22570.yaml": "9f8b8e167c14146ab007565373bd01d769daa1be502167f98a0197d296368c95",
