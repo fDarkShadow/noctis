@@ -1,7 +1,12 @@
 {
+  "wordpress-all-in-one-wp-migration/CVE-2024-8852.yaml": "778cb31bd92b2ffccb6dc20ce3086eed742bad5aeb219ff661e6497006833dae",
+  "wordpress-ba-book-everything/CVE-2024-8794.yaml": "dd7080000bb8970fe598ea2d2e89510c20a034ff3ade748ed6d0581ad38bb6a3",
+  "wordpress-jnews-theme/CVE-2024-8682.yaml": "59acb023e8ad7b4aede42e4c7cb1e6533b1042ce63580f14757dabb892e366d0",
   "wordpress-moreconvert-wishlist/CVE-2024-34813.yaml": "0422b57e8c0d4f6b10cfa2371a2399d1bac5ec5cbb72c0fcb7804d70e0f6077e",
   "wordpress-moreconvert-wishlist/CVE-2024-34819.yaml": "283596650cc6e4b30081e795afc1f66b3d37daca27c9023d0526e71638482914",
   "wordpress-contact-list/CVE-2024-34821.yaml": "23f0aaa25f19d5065f0d11746f2a424741310534407b3ab2b5f0fe90d6425cff",
+  "wordpress-quform/CVE-2024-8756.yaml": "28de6faae412d36ed879e162f5d48e9f5fa9914eaea304c2fd09dd9994863b7d",
+  "wordpress-revolut-gateway/CVE-2024-8678.yaml": "5a3f38e9cd2ad3d81cf02f98906af1c393b222f1ba77a91426ae7ae5ce95ac85",
   "wordpress-wemail/CVE-2024-34822.yaml": "193e6defe866e81b309c1d39209b32f17e929bd7212e0f4417464e3fa6d58100",
   "wordpress-gutenify/CVE-2024-35165.yaml": "5af2fe1ed1388ae81cd78f1ce1394a84c6ac4d167fe5df9399aa40ff4e918b54",
   "wordpress-wp-accessibility-helper/CVE-2024-37926.yaml": "ed0f7d4ceb16118c73e116f87e61dfcf069e9a21c1c4e84a30637056ee83ccfb",
