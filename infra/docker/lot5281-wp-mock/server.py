@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Mock for five WordPress plugin feeds. PRODUCT picks the plugin, LAB_MODE is vuln or patched.
 Variants: OTHER=1 (the slug serves another plugin's readme), NO_PROBE=1 (the reflection is unavailable:
-Booking Calendar asks for a nonce, amCharts preview is not served), OLD=1 (early release readme: Simple
+Booking Calendar asks for a nonce, amCharts preview is not served), NO_PRINT=1 (amCharts preview answers without the posted script), OLD=1 (early release readme: Simple
 Calendar under its former name, MM-Breaking News without its shortcode)."""
 import os
 import re
@@ -69,7 +69,7 @@ class Handler(BaseHTTPRequestHandler):
                 ident = re.sub(r"<[^>]*>", "", ident)
             return self._send(200, '<script type="text/javascript">wpbc_timeline_obj["%s"] = {};</script>' % ident)
         if PRODUCT == "amcharts" and url.path == "/" and url.query == "amcharts_preview=1" and not NO_PROBE:
-            if VULN:
+            if VULN and os.environ.get("NO_PRINT") != "1":
                 return self._send(200, "<html><body>%s<script>\n      %s    </script></body></html>"
                                   % (value("amcharts_html"), value("amcharts_javascript")))
             return self._send(200, "<html><body><h1>Home</h1></body></html>")
