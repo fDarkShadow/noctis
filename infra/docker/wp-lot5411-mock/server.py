@@ -2,7 +2,7 @@
 """WordPress plugin mock for lot 5411: Piotnet Addons, Open Graph, Floating Action Buttons, WP SecureSubmit.
 
 LOT_PRODUCT picks the plugin, MOCK_MODE=vuln|patched its release,
-LOT_VARIANT=subdir|noproof|plain|catchall|other.
+LOT_VARIANT=subdir|noproof|plain|noreadme|old|catchall|other.
 """
 import json
 import os
@@ -28,6 +28,8 @@ SLUG, TITLE, OLD, NEW = PLUGINS.get(PRODUCT, ("none", "None", "1.0", "1.1"))
 
 def readme():
     tag = OLD if VULN else NEW
+    if VARIANT == "old":
+        tag = "1.5.17"
     if PRODUCT == "securesubmit":
         return f"=== {TITLE} ===\nStable tag: trunk\n\n== Changelog ==\n= {tag} =\n* Release\n\n= 1.5.0 =\n"
     return f"=== {TITLE} ===\nContributors: mock\nStable tag: {tag}\n"
@@ -72,7 +74,7 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(404, "Not found")
         path = url.path[len(PREFIX):]
         query = parse_qs(url.query)
-        if path == f"/wp-content/plugins/{SLUG}/readme.txt":
+        if path == f"/wp-content/plugins/{SLUG}/readme.txt" and VARIANT != "noreadme":
             return self._send(200, readme())
         if path == "/" and "rest_route" in query:
             return self._rest(query["rest_route"][0], query)
