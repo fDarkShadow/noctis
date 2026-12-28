@@ -289,6 +289,7 @@ group "default" {
     "apphp-microblog-mock",
     "apple-tv-airplay-detect-mock",
     "apple-tv-detect-mock",
+    "applicantpro-lockets-gallery-mock",
     "appointments-flickr-regmagic-mock",
     "apppresser-orderlimit-snap-mock",
     "apprain-mock",
@@ -711,6 +712,7 @@ group "default" {
     "cart32-mock",
     "cartheme-lot2287-mock",
     "cartweaver-adminhelp-lfi-mock",
+    "carzine-tikitime-mock",
     "casdoor-mock",
     "case-theme-user-mock",
     "casgate-mock",
@@ -1044,6 +1046,7 @@ group "default" {
     "cpassman-downloadfile-mock",
     "cpassman-index-language-lfi-mock",
     "cpassman-uploadify-mock",
+    "cpe-foogallery-flickr-mock",
     "cpp-http-server-mock",
     "cradlepoint-detect-mock",
     "craft-vcard-mock",
@@ -10027,6 +10030,15 @@ target "apple-tv-detect-mock" {
   tags       = ["noctis/apple-tv-detect-mock:${variant}"]
 }
 
+target "applicantpro-lockets-gallery-mock" {
+  name       = "applicantpro-lockets-gallery-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/applicantpro-lockets-gallery-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/applicantpro-lockets-gallery-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "appointments-flickr-regmagic-mock" {
   name       = "appointments-flickr-regmagic-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -13808,6 +13820,15 @@ target "cartweaver-adminhelp-lfi-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "carzine-tikitime-mock" {
+  name       = "carzine-tikitime-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/carzine-tikitime-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/carzine-tikitime-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "casdoor-mock" {
   name       = "casdoor-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -16782,6 +16803,15 @@ target "cpassman-uploadify-mock" {
   context    = "../docker/cpassman-uploadify-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cpassman-uploadify-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cpe-foogallery-flickr-mock" {
+  name       = "cpe-foogallery-flickr-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cpe-foogallery-flickr-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cpe-foogallery-flickr-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
