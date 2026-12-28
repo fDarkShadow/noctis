@@ -241,6 +241,10 @@ four web tests in ten. It reads the scan's web crawl, then looks in `/`, `/wordp
 WordPress. A WordPress the site does not link to, in another directory or with its usual marks
 hidden, is missed.
 
+`detectors/joomla.yaml` does the same for the Joomla tests, looking in `/`, `/joomla`, `/cms`,
+`/portal`, `/shop`, `/site`, `/store` and `/ekrishta`. It saves little (a few percent): other products have too few
+requests of their own to be worth a detector.
+
 To go faster, narrow `tests` to the products you run. Raising `concurrency` (up to 100) helps
 most against slow targets; on this local one it saved little.
 The server indexes the feeds on the first scan that reads them (about 2 s for the whole
