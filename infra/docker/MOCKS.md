@@ -19250,6 +19250,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-members/CVE-2024-11008
 - wordpress-simple-membership/CVE-2024-11088
 
+## memberspace-mock
+- wordpress-memberspace/CVE-2024-13727
+
 ## memcached-mock
 - general/memcached-udp-exposed
 
