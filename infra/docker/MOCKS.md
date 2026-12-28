@@ -25267,6 +25267,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## register-plus-redux-xss-mock
 - wordpress-register-plus-redux/register-plus-redux-register-form-xss
 
+## registration-aide-gallery-mock
+- wordpress-dropify/CVE-2025-53286
+- wordpress-photo-gallery-portfolio/CVE-2025-53240
+- wordpress-theme-blvd-widget-areas/CVE-2025-53289
+- wordpress-user-registration-aide/CVE-2025-53239
+- wordpress-wp-logo-changer/CVE-2025-53245
+
 ## registration-form-woocommerce-54807-mock
 - wordpress-registration-form-for-woocommerce/CVE-2026-54807
 
