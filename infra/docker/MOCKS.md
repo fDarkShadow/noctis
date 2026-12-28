@@ -292,6 +292,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## adobe-coldfusion-detect-mock
 - coldfusion/adobe-coldfusion-detect
 
+## adobe-connect-43567-mock
+- adobe-connect/CVE-2025-43567
+
 ## adpeeps-mock
 - adpeeps/CVE-2009-4939
 - adpeeps/CVE-2009-4943
@@ -6344,6 +6347,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - family-connections/CVE-2011-5130
 
 ## fanvil-x210-mock
+- fanvil/CVE-2025-64054
 - fanvil/CVE-2025-64055
 
 ## faqmanager-mock
