@@ -6818,6 +6818,7 @@ group "default" {
     "wp-flash-album-gallery-mock",
     "wp-flex-qr-mock",
     "wp-flexolio-thumb-xss-mock",
+    "wp-footer-reflect-mock",
     "wp-forms-connector-mock",
     "wp-forum-server-1047-mock",
     "wp-fotawp-mock",
@@ -68419,6 +68420,15 @@ target "wp-flexolio-thumb-xss-mock" {
   context    = "../docker/wp-flexolio-thumb-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-flexolio-thumb-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-footer-reflect-mock" {
+  name       = "wp-footer-reflect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-footer-reflect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-footer-reflect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
