@@ -1839,6 +1839,7 @@ group "default" {
     "flex-qr-update-mock",
     "flexnet-lmadmin-mock",
     "flexwatch-mock",
+    "flipbox-multimailer-mock",
     "flir-brickstream-mock",
     "flir-camera-mock",
     "flir-stream-mock",
@@ -3822,6 +3823,7 @@ group "default" {
     "nodesforum-mock",
     "noindex-mc4wp-wp-2024-mock",
     "nominas-mock",
+    "nomupay-revamp-mock",
     "noptin-newspack-mock",
     "nordex-nc2-5408-mock",
     "norman-security-suite-detect-mock",
@@ -23966,6 +23968,15 @@ target "flexwatch-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "flipbox-multimailer-mock" {
+  name       = "flipbox-multimailer-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/flipbox-multimailer-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/flipbox-multimailer-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "flir-brickstream-mock" {
   name       = "flir-brickstream-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -41703,6 +41714,15 @@ target "nominas-mock" {
   context    = "../docker/nominas-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/nominas-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "nomupay-revamp-mock" {
+  name       = "nomupay-revamp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/nomupay-revamp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/nomupay-revamp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
