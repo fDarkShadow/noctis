@@ -1003,7 +1003,7 @@
   "wordpress-wp-notcaptcha/CVE-2025-23840.yaml": "ee9f4f886e2270637f07371754883e70cc46f01f6134ebec6bee55033942ccaf",
   "wordpress-primer-mydata/CVE-2025-30924.yaml": "ed0dc5050977026dad3d052f8daf6d6f7c6bf0c00b9ada3104b1ddb1a5a26c60",
   "wordpress-secure-copy-content-protection/CVE-2025-30905.yaml": "6eb5ec58085739d0fbfc8a514cc528f62a4d9e4b24a383571e9dfc70ccd4d695",
-  "wordpress-sku-for-woocommerce/CVE-2025-30917.yaml": "32505a8a87131b552aded3820eefeeae469d3540739209dacab3f1599f325c54",
+  "wordpress-sku-for-woocommerce/CVE-2025-30917.yaml": "6401a495f91c48401cc2f27a25b0da033732b9af7ae519228b289350c28970f6",
   "wordpress-wc-checkout-getnet/CVE-2025-30906.yaml": "2bd5c2276de84c44dc2522ffc777b669fd5366587845ff65a528cdf3e680b372",
   "wordpress-wp-access-areas/CVE-2025-30913.yaml": "c3c4b9648a4e6863bddeb9ec0592f6663b6171de0df5d2c5cf812a082987cc65",
   "acti/CVE-2017-3184.yaml": "f22195258eb2435818dda8a966a87efb7433c7d69c217473acc604373e27ec4c",
