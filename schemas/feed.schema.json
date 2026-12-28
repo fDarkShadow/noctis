@@ -36,11 +36,6 @@
       "default": 0.75,
       "description": "Starting confidence before any step runs. Keep low (0.15–0.30) when detection is indirect."
     },
-    "gates_except": {
-      "type": "array",
-      "items": { "type": "string" },
-      "description": "Detectors only: a test carrying one of these tags runs even when `gates` would skip it."
-    },
     "gates": {
       "type": "array",
       "items": { "type": "string" },

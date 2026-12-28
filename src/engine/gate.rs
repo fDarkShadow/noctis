@@ -5,8 +5,7 @@
 //! request) runs it once per port, before the first test carrying one of those
 //! tags. No finding means "not there": those tests are skipped on that port.
 //! What to look for, and what to make of a port that hides, is all written in
-//! the detector; the engine knows no application. `gates_except:` names the tags
-//! of tests that run anyway, those that also target something else.
+//! the detector; the engine knows no application.
 
 use std::collections::HashMap;
 use std::sync::{Arc, Mutex, PoisonError};
@@ -42,7 +41,6 @@ impl Gate {
         self.detectors.iter().filter(move |d| {
             (d.services.is_empty() || d.services.iter().any(|s| s == service))
                 && d.gates.iter().any(|tag| def.tags.contains(tag))
-                && !d.gates_except.iter().any(|tag| def.tags.contains(tag))
         })
     }
 

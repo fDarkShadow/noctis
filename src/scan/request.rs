@@ -285,7 +285,6 @@ mod tests {
             confidence_base: 0.7,
             tags: vec![],
             gates: Vec::new(),
-            gates_except: Vec::new(),
             author: None,
             version: None,
             references: vec![],

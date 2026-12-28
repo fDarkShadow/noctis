@@ -518,8 +518,8 @@ Unit tests (`src/crawl/tests.rs`) run it against a local axum site, end to end t
 ### Detectors (`tests/detectors/`)
 A detector is an ordinary YAML test with `gates: [tag, …]` (`src/engine/gate.rs`). When the
 request lists it in `detectors`, it runs once per port and the tests carrying one of those tags
-are skipped where it reports no finding (its findings are never part of the results); tests also
-carrying a `gates_except:` tag run anyway. Anything
+are skipped where it reports no finding (its findings are never part of the results). So a test
+carries a gated tag only when it cannot find anything without that product. Anything
 about a product belongs in the detector file, not in the engine. A detector must report a
 finding when it cannot tell (no reply, 5xx, 429…).
 

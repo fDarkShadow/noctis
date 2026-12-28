@@ -104,7 +104,13 @@ impl Runner {
             let found = *answer
                 .get_or_init(|| async {
                     let run = self.run_test(detector, host.to_string(), Some(port), service);
-                    let found = run.await.map_or(true, |findings| !findings.is_empty());
+                    let found = match run.await {
+                        Ok(findings) => !findings.is_empty(),
+                        Err(e) => {
+                            warn!(detector = %detector.name, error = %e, "detector error");
+                            true
+                        }
+                    };
                     if !found {
                         warn!(
                             detector = %detector.name,
@@ -351,7 +357,6 @@ mod tests {
             confidence_base: 0.5,
             tags: vec![],
             gates: Vec::new(),
-            gates_except: Vec::new(),
             author: None,
             version: None,
             references: vec![],
@@ -734,7 +739,6 @@ mod gate_tests {
     fn pair() -> (TestDef, TestDef) {
         let detector = def("uid: 00000000-0000-4000-8000-000000000001\n\
              gates: [app]\n\
-             gates_except: [elsewhere]\n\
              steps:\n\
              - {id: g, action: http_request, port: '{{port}}', path: /, store_as: r}\n\
              - {id: m, action: match, source: r.body, pattern: mark, \
@@ -773,10 +777,7 @@ mod gate_tests {
         other.tags.clear();
         other.steps[0].path = Some("/other".into());
         let runner = Runner::new(None).with_detectors(vec![Arc::new(detector)]);
-        let mut excepted = other.clone();
-        excepted.tags = vec!["app".into(), "elsewhere".into()];
-        excepted.steps[0].path = Some("/excepted".into());
-        for def in [&test, &test, &other, &excepted] {
+        for def in [&test, &test, &other] {
             let findings = runner
                 .run(def, "127.0.0.1", Some(port), "http")
                 .await
@@ -790,10 +791,7 @@ mod gate_tests {
     #[tokio::test]
     async fn gated_tests_run_only_where_the_detector_finds_something() {
         // One look at `/`; the two gated runs share the same probe reply.
-        assert_eq!(
-            asked("a mark").await,
-            ["/", "/probe", "/other", "/excepted"]
-        );
-        assert_eq!(asked("plain").await, ["/", "/other", "/excepted"]);
+        assert_eq!(asked("a mark").await, ["/", "/probe", "/other"]);
+        assert_eq!(asked("plain").await, ["/", "/other"]);
     }
 }
