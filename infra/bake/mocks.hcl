@@ -7228,6 +7228,7 @@ group "default" {
     "wp-w3tc-5032-mock",
     "wp-w3tc-9282-mock",
     "wp-w3tc-9501-mock",
+    "wp-wdf-arigato-xss-mock",
     "wp-weak-xss-5200-mock",
     "wp-webengage-4574-mock",
     "wp-woof-news-jau-mock",
@@ -72240,6 +72241,15 @@ target "wp-w3tc-9501-mock" {
   context    = "../docker/wp-w3tc-9501-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-w3tc-9501-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-wdf-arigato-xss-mock" {
+  name       = "wp-wdf-arigato-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-wdf-arigato-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-wdf-arigato-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

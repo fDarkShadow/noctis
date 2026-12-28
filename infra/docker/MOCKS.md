@@ -10120,6 +10120,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-rehub-framework/CVE-2025-14358
 - wordpress-rehub/CVE-2025-7366
 - wordpress-relais-2fa/CVE-2024-10245
+- wordpress-remote-images-grabber/CVE-2025-43832
 - wordpress-responsive-coming-soon/CVE-2024-1136
 - wordpress-responsive-lightbox/CVE-2024-43924
 - wordpress-responsive-lightbox/CVE-2025-15386
@@ -10318,6 +10319,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-donate/CVE-2025-32637
 - wordpress-wp-e-commerce/CVE-2024-1516
 - wordpress-wp-email-debug/CVE-2025-5486
+- wordpress-wp-email-delivery/CVE-2025-39539
 - wordpress-wp-erp/CVE-2024-47640
 - wordpress-wp-estore/CVE-2024-6072
 - wordpress-wp-estore/CVE-2024-6073
@@ -34392,6 +34394,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-w3tc-9501-mock
 - wordpress-w3-total-cache/CVE-2025-9501
+
+## wp-wdf-arigato-xss-mock
+- wordpress-bft-autoresponder/CVE-2025-39594
+- wordpress-web-directory-free/CVE-2025-39567
 
 ## wp-weak-xss-5200-mock
 - wordpress-customize-my-account-for-woocommerce/CVE-2024-10837
