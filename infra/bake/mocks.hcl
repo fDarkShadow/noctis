@@ -1081,6 +1081,7 @@ group "default" {
     "cslu-mock",
     "csnews-mock",
     "csp-mysql-user-manager-mock",
+    "css-live-mock",
     "ctek-skyrouter-mock",
     "ctrlpanel-34234-mock",
     "cua-computer-server-mock",
@@ -5041,6 +5042,7 @@ group "default" {
     "shiftcontroller-mock",
     "shinobi-82448-mock",
     "shipment-tracker-24586-mock",
+    "shipmozo-tracking-mock",
     "shopper-mock",
     "shopplus-mock",
     "shopzilla-search-xss-mock",
@@ -17135,6 +17137,15 @@ target "csp-mysql-user-manager-mock" {
   context    = "../docker/csp-mysql-user-manager-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/csp-mysql-user-manager-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "css-live-mock" {
+  name       = "css-live-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/css-live-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/css-live-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -52553,6 +52564,15 @@ target "shipment-tracker-24586-mock" {
   context    = "../docker/shipment-tracker-24586-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/shipment-tracker-24586-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "shipmozo-tracking-mock" {
+  name       = "shipmozo-tracking-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/shipmozo-tracking-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/shipmozo-tracking-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

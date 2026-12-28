@@ -4046,6 +4046,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## csp-mysql-user-manager-mock
 - csp-mysql-user-manager/CVE-2014-1466
 
+## css-live-mock
+- wordpress-css-live/CVE-2025-27295
+
 ## ctek-skyrouter-mock
 - ctek-skyrouter/CVE-2011-5010
 
@@ -14162,6 +14165,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-photo-gallery/CVE-2022-1394
 - wordpress-photo-gallery/CVE-2022-4058
 - wordpress-photo-gallery/CVE-2023-1427
+- wordpress-photo-image-gallery/CVE-2025-27291
 - wordpress-picu/CVE-2026-104406
 - wordpress-pie-forms/CVE-2024-11436
 - wordpress-pie-forms/CVE-2025-12528
@@ -14974,6 +14978,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-user-avatar/CVE-2024-2861
 - wordpress-wp-user-avatar/CVE-2024-2867
 - wordpress-wp-user-avatar/CVE-2024-3210
+- wordpress-wp-video-posts/CVE-2025-27308
 - wordpress-wp-visitors-tracker/CVE-2024-35737
 - wordpress-wp-visual-adverts/CVE-2024-51707
 - wordpress-wp-whatsapp-chat/CVE-2022-2361
@@ -15021,6 +15026,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wpvivid-backuprestore/CVE-2023-5120
 - wordpress-wpvivid-backuprestore/CVE-2023-5121
 - wordpress-wpvivid-backuprestore/CVE-2023-5576
+- wordpress-wpyog-documents/CVE-2025-27292
 - wordpress-xserver-migrator/CVE-2026-102387
 - wordpress-ydn-download/CVE-2025-23541
 - wordpress-yellow-pencil-visual-theme-customizer/CVE-2024-43963
@@ -25801,6 +25807,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## shipment-tracker-24586-mock
 - wordpress-shipment-tracker-for-woocommerce/CVE-2025-24586
+
+## shipmozo-tracking-mock
+- wordpress-webparex/CVE-2025-27293
 
 ## shopper-mock
 - wordpress-shopper/CVE-2025-31534
