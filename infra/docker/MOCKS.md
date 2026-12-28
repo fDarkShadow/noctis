@@ -2968,6 +2968,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cilem-haber-mock
 - cilem-haber/cilem-haber-database-disclosure
 
+## circutor-tcp2rs-mock
+- circutor-tcp2rs/CVE-2024-8892
+
 ## cis-manager-mock
 - cis-manager/CVE-2014-2847
 - cis-manager/CVE-2014-3749
@@ -32726,6 +32729,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-sicaptcha-5190-mock
 - wordpress/CVE-2014-5190
+
+## wp-sight-helper-vat-mock
+- wordpress-eu-vat-for-woocommerce/CVE-2024-9189
+- wordpress-peepso/CVE-2024-8988
+- wordpress-sight/CVE-2024-9025
+- wordpress-wp-helper-lite/CVE-2024-9065
 
 ## wp-signup-signin-mock
 - wordpress-signup-signin/CVE-2026-12417
