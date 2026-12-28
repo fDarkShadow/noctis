@@ -9645,6 +9645,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-anything-popup/CVE-2025-39397
 - wordpress-appointment-buddy/CVE-2025-25099
 - wordpress-arconix-faq/CVE-2025-32531
+- wordpress-arconix-shortcodes/CVE-2025-47673
 - wordpress-arprice/CVE-2024-49688
 - wordpress-arprice/CVE-2024-49700
 - wordpress-assistant/CVE-2024-33538
@@ -9852,6 +9853,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-form-data-collector/CVE-2024-11461
 - wordpress-formidable/CVE-2024-11188
 - wordpress-formidable/CVE-2024-23522
+- wordpress-formlift/CVE-2025-47654
 - wordpress-formula-theme/CVE-2024-5638
 - wordpress-foxiz-theme/CVE-2024-37260
 - wordpress-front-end-only-users/CVE-2025-2005
@@ -9859,6 +9861,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-full-customer/CVE-2024-9211
 - wordpress-full-customer/CVE-2025-26757
 - wordpress-funnel-builder/CVE-2025-54750
+- wordpress-funnelcockpit/CVE-2025-47678
 - wordpress-gable-theme/CVE-2025-69395
 - wordpress-gat-theme/CVE-2025-69145
 - wordpress-gauge-theme/CVE-2025-69298
@@ -9943,6 +9946,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-lbg-audio5-html5-shoutcast-sticky/CVE-2025-48168
 - wordpress-lbg-audio8-html5-radio-ads/CVE-2025-31925
 - wordpress-lbg-audio8-html5-radio-ads/CVE-2025-48163
+- wordpress-lbg-fullscreen-fullwidth-slider/CVE-2025-47666
 - wordpress-lbg-universal-video-player-addon-visual-composer/CVE-2025-48170
 - wordpress-lbg-vp2-html5-bottom/CVE-2025-27005
 - wordpress-lbg-vp2-html5-rightside/CVE-2025-32123
@@ -10403,6 +10407,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wpmobile-app/CVE-2024-43933
 - wordpress-xagio-seo/CVE-2025-3302
 - wordpress-xili-tidy-tags/CVE-2024-9357
+- wordpress-xili-tidy-tags/CVE-2025-47680
 - wordpress-yahman-add-ons/CVE-2026-75799
 - wordpress-yahoo-boss/CVE-2025-25102
 - wordpress-yith-request-a-quote/CVE-2026-84238
