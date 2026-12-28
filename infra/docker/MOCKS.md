@@ -31588,6 +31588,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-license-envato/CVE-2025-32566
 - wordpress-stop-registration-spam/CVE-2025-32564
 
+## wordpress-lot6199-mock
+- wordpress-b2i-investor-tools/CVE-2025-47458
+- wordpress-category-widget/CVE-2025-46515
+- wordpress-mycustomwidget/CVE-2025-46526
+- wordpress-section-widget/CVE-2025-46537
+- wordpress-wp-auto-spinner/CVE-2025-46500
+
 ## wordpress-lot634-mock
 - wordpress-listee/CVE-2025-12981
 - wordpress-tutor-lms/CVE-2025-13673
