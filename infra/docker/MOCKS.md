@@ -1348,6 +1348,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## autobangumi-mock
 - autobangumi/CVE-2026-58466
 
+## autoglot-venipak-mock
+- wordpress-autoglot/CVE-2025-24548
+- wordpress-awcode-toolkit/CVE-2025-24554
+- wordpress-variations-radio-buttons-for-woocommerce/CVE-2025-24551
+- wordpress-venipak/CVE-2025-24553
+- wordpress-z-inventory-manager/CVE-2025-24557
+
 ## autogpt-mock
 - autogpt/CVE-2026-130169
 
