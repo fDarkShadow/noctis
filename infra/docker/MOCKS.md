@@ -4862,6 +4862,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dewes-mock
 - twilight-cms/CVE-2013-4900
 
+## dezdy-blu-mock
+- wordpress-blu-logistics/CVE-2025-23591
+- wordpress-dezdy-mcommerce/CVE-2025-23590
+- wordpress-dforms/CVE-2025-23592
+- wordpress-emailpress/CVE-2025-23593
+- wordpress-location-piker/CVE-2025-23594
+
 ## dgraph-alpha-mock
 - dgraph/CVE-2026-40173
 - dgraph/CVE-2026-54061

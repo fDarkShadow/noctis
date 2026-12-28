@@ -1284,6 +1284,7 @@ group "default" {
     "devoybb-mock",
     "devpi-web-mock",
     "dewes-mock",
+    "dezdy-blu-mock",
     "dgraph-alpha-mock",
     "dgraph-debugvars-mock",
     "dgraph-zero-mock",
@@ -18904,6 +18905,15 @@ target "dewes-mock" {
   context    = "../docker/dewes-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dewes-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dezdy-blu-mock" {
+  name       = "dezdy-blu-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dezdy-blu-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dezdy-blu-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
