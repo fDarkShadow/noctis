@@ -26589,6 +26589,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## smc8024l2-mock
 - smc-networks/CVE-2012-2974
 
+## smio-rankie-magone-gdlr-mock
+- wordpress-goodlayers-hostel/CVE-2025-39502
+- wordpress-goodlayers-hotel/CVE-2025-39505
+- wordpress-magone-theme/CVE-2025-39488
+- wordpress-rankie/CVE-2025-39487
+- wordpress-smart-notification/CVE-2025-39478
+
 ## smsalert-116386-mock
 - wordpress-sms-alert/CVE-2026-116386
 

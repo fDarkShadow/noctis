@@ -5195,6 +5195,7 @@ group "default" {
     "smbind-mock",
     "smc2804wbr-mock",
     "smc8024l2-mock",
+    "smio-rankie-magone-gdlr-mock",
     "smsalert-116386-mock",
     "smsalert-26988-mock",
     "smsalert-54802-mock",
@@ -53985,6 +53986,15 @@ target "smc8024l2-mock" {
   context    = "../docker/smc8024l2-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/smc8024l2-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "smio-rankie-magone-gdlr-mock" {
+  name       = "smio-rankie-magone-gdlr-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/smio-rankie-magone-gdlr-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/smio-rankie-magone-gdlr-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
