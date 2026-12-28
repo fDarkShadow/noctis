@@ -738,6 +738,7 @@ group "default" {
     "chamilo-mock",
     "chamilo-pens-mock",
     "chamilo-tags-sqli-mock",
+    "changedetection-mock",
     "chanjet-crm-mock",
     "chaos-mesh-59360-mock",
     "chaos-mesh-mock",
@@ -2129,6 +2130,7 @@ group "default" {
     "hermes-webui-terminal-mock",
     "hero-framework-login-xss-mock",
     "hesk-5287-mock",
+    "hestia-nginx-cache-mock",
     "hexpm-129514-mock",
     "heyform-63429-mock",
     "hfs-97360-mock",
@@ -4113,6 +4115,7 @@ group "default" {
     "panos-15944-mock",
     "panos-3657-mock",
     "panos-cas-mock",
+    "panos-globalprotect-version-mock",
     "panos-gp-mock",
     "panos-http-detect-mock",
     "panos-mock",
@@ -4548,6 +4551,7 @@ group "default" {
     "puppet-server-mock",
     "purolator-tforce-freight-mock",
     "pvr-media-reviews-mock",
+    "pwa-for-wp-mock",
     "pwsphp-mock",
     "pydantic-deep-mock",
     "pydio-mock",
@@ -13902,6 +13906,15 @@ target "chamilo-tags-sqli-mock" {
   context    = "../docker/chamilo-tags-sqli-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/chamilo-tags-sqli-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "changedetection-mock" {
+  name       = "changedetection-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/changedetection-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/changedetection-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -26351,6 +26364,15 @@ target "hesk-5287-mock" {
   context    = "../docker/hesk-5287-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/hesk-5287-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "hestia-nginx-cache-mock" {
+  name       = "hestia-nginx-cache-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hestia-nginx-cache-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hestia-nginx-cache-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -44103,6 +44125,15 @@ target "panos-cas-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "panos-globalprotect-version-mock" {
+  name       = "panos-globalprotect-version-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/panos-globalprotect-version-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/panos-globalprotect-version-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "panos-gp-mock" {
   name       = "panos-gp-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -47987,6 +48018,15 @@ target "pvr-media-reviews-mock" {
   context    = "../docker/pvr-media-reviews-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/pvr-media-reviews-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "pwa-for-wp-mock" {
+  name       = "pwa-for-wp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pwa-for-wp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pwa-for-wp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

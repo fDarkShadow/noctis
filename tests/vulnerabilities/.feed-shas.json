@@ -1,4 +1,9 @@
 {
+  "changedetection/CVE-2024-34061.yaml": "aec3baa3e9b91451a03dc6f4fad41016b27689437a60f5fe4949f6bd40fd9a15",
+  "panos/CVE-2024-0010.yaml": "26a4878e19ffa8c4a76134d53dd5b87a77e6ffbb199dee7724f7c4dbd68b77aa",
+  "wordpress-hestia-nginx-cache/CVE-2024-56236.yaml": "22512fb65f7a68d0248a42205c1ce66b311a8bd91c95e34aba28b5d5a4bca481",
+  "wordpress-profilegrid/CVE-2024-49273.yaml": "60853121d78f3240d0ac52069e11c5361ab4178ce94f11931ada14a520e91b32",
+  "wordpress-pwa-for-wp/CVE-2024-47318.yaml": "2b0b783daaf20066216852a141d6b97b2cd8b83110cd9843bc43c867698803bf",
   "wordpress-mollie-payments/CVE-2024-6448.yaml": "64f7a9262df4c985642176366f6185e72ee27423d98602f45ae01d3a0f46cc20",
   "github-enterprise/CVE-2024-6336.yaml": "3c3c80da11e8d8384411794c25351d14802c09febd7c350cb9a9b1725bb5486d",
   "wordpress-duplicator/CVE-2024-6210.yaml": "32e6fdc57f0381bdf0f9b60a28717b7ecc75dfcd1f2adcbf364248c5c731263c",
