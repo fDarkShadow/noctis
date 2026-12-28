@@ -29919,6 +29919,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-instawp-connect-4898-mock
 - wordpress-instawp-connect/CVE-2024-4898
 
+## wordpress-ipanorama-cfdb7-smartmag-mock
+- wordpress-contact-form-cfdb7/CVE-2024-3870
+- wordpress-ipanorama-360/CVE-2024-38690
+- wordpress-theme-smartmag/CVE-2024-37930
+
 ## wordpress-ipaymu-mock
 - wordpress-ipaymu-for-woocommerce/CVE-2026-0656
 
@@ -32515,11 +32520,6 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-filebird-document-library/CVE-2024-37504
 - wordpress-wp-accessibility-helper/CVE-2024-37926
 - wordpress-wp2speed/CVE-2024-37924
-
-## wp-lot5391-mock
-- wordpress-contact-form-cfdb7/CVE-2024-3870
-- wordpress-ipanorama-360/CVE-2024-38690
-- wordpress-theme-smartmag/CVE-2024-37930
 
 ## wp-lot5397-mock
 - wordpress-clover-online-orders/CVE-2024-43253

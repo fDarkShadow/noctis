@@ -6333,6 +6333,7 @@ group "default" {
     "wordpress-insert-php-mock",
     "wordpress-instawp-connect-2667-mock",
     "wordpress-instawp-connect-4898-mock",
+    "wordpress-ipanorama-cfdb7-smartmag-mock",
     "wordpress-ipaymu-mock",
     "wordpress-issuu-panel-mock",
     "wordpress-iwantonebutton-xss-mock",
@@ -6896,7 +6897,6 @@ group "default" {
     "wp-lot5375-mock",
     "wp-lot5376-mock",
     "wp-lot5390-mock",
-    "wp-lot5391-mock",
     "wp-lot5397-mock",
     "wp-lot557-2026-mock",
     "wp-lot585-2026-mock",
@@ -63968,6 +63968,15 @@ target "wordpress-instawp-connect-4898-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-ipanorama-cfdb7-smartmag-mock" {
+  name       = "wordpress-ipanorama-cfdb7-smartmag-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-ipanorama-cfdb7-smartmag-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-ipanorama-cfdb7-smartmag-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-ipaymu-mock" {
   name       = "wordpress-ipaymu-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -69032,15 +69041,6 @@ target "wp-lot5390-mock" {
   context    = "../docker/wp-lot5390-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-lot5390-mock:${variant}"]
-  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
-}
-
-target "wp-lot5391-mock" {
-  name       = "wp-lot5391-mock-${variant}"
-  matrix     = { variant = ["vuln", "patched"] }
-  context    = "../docker/wp-lot5391-mock"
-  dockerfile = "Dockerfile.${variant}"
-  tags       = ["noctis/wp-lot5391-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
