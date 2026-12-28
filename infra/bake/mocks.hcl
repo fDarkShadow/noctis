@@ -2253,6 +2253,7 @@ group "default" {
     "hpkp-hsts-on-http-mock",
     "hpux-ftpd-mock",
     "hserver-mock",
+    "hss-swift-footer-mock",
     "hsts-detect-mock",
     "ht-contactform-mock",
     "htdig-2010-mock",
@@ -6829,7 +6830,6 @@ group "default" {
     "wp-flash-album-gallery-mock",
     "wp-flex-qr-mock",
     "wp-flexolio-thumb-xss-mock",
-    "wp-footer-reflect-mock",
     "wp-forms-connector-mock",
     "wp-forum-server-1047-mock",
     "wp-fotawp-mock",
@@ -27563,6 +27563,15 @@ target "hserver-mock" {
   context    = "../docker/hserver-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/hserver-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "hss-swift-footer-mock" {
+  name       = "hss-swift-footer-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hss-swift-footer-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hss-swift-footer-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -68530,15 +68539,6 @@ target "wp-flexolio-thumb-xss-mock" {
   context    = "../docker/wp-flexolio-thumb-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-flexolio-thumb-xss-mock:${variant}"]
-  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
-}
-
-target "wp-footer-reflect-mock" {
-  name       = "wp-footer-reflect-mock-${variant}"
-  matrix     = { variant = ["vuln", "patched"] }
-  context    = "../docker/wp-footer-reflect-mock"
-  dockerfile = "Dockerfile.${variant}"
-  tags       = ["noctis/wp-footer-reflect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
