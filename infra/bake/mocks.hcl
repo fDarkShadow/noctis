@@ -459,6 +459,7 @@ group "default" {
     "ays-newsletter-api-wp-mock",
     "azon-dominator-mock",
     "aztek-forum-2725-mock",
+    "azure-offload-tree-lms-mock",
     "b2epms-sqli-mock",
     "b2evolution-callplugin-mock",
     "b2evolution-title-sqli-mock",
@@ -11461,6 +11462,15 @@ target "aztek-forum-2725-mock" {
   context    = "../docker/aztek-forum-2725-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/aztek-forum-2725-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "azure-offload-tree-lms-mock" {
+  name       = "azure-offload-tree-lms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/azure-offload-tree-lms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/azure-offload-tree-lms-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

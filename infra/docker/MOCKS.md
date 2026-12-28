@@ -1553,6 +1553,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## aztek-forum-2725-mock
 - aztek-forum/CVE-2004-2725
 
+## azure-offload-tree-lms-mock
+- wordpress-f4-tree/CVE-2025-22499
+- wordpress-improve-my-city/CVE-2025-22501
+- wordpress-lucidlms/CVE-2025-22498
+- wordpress-opentracker-analytics/CVE-2025-22361
+- wordpress-wp-azure-offload/CVE-2025-22360
+
 ## b2epms-sqli-mock
 - b2epms/post-msg-phone-sqli
 
