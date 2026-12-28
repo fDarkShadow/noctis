@@ -6179,6 +6179,7 @@ group "default" {
     "wordpress-119977-mock",
     "wordpress-1233-mock",
     "wordpress-1409-mock",
+    "wordpress-17track-list-urls-mock",
     "wordpress-2024-lot4119-mock",
     "wordpress-2024-lot4125-mock",
     "wordpress-2024-lot4184-mock",
@@ -62746,6 +62747,15 @@ target "wordpress-1409-mock" {
   context    = "../docker/wordpress-1409-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-1409-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-17track-list-urls-mock" {
+  name       = "wordpress-17track-list-urls-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-17track-list-urls-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-17track-list-urls-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
