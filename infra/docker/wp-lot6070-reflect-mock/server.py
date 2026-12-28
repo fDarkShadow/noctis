@@ -13,6 +13,8 @@ from mocklib import serve
 
 VULN = os.environ.get("MOCK_MODE", "patched") == "vuln"
 PRODUCT = os.environ.get("MOCK_PRODUCT", "")
+# LIVE TV on PHP 8: open.php fails after its output, so the reflecting page comes with a 500.
+STATUS = int(os.environ.get("MOCK_STATUS", "200"))
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -42,7 +44,7 @@ class Handler(BaseHTTPRequestHandler):
                 self._send(400, "0")
         elif PRODUCT == "live-tv" and url.path == "/wp-content/plugins/live-tv/open.php":
             src = value("url")
-            self._send(200, '<html><head><title>Live TV</title></head><body>'
+            self._send(STATUS, '<html><head><title>Live TV</title></head><body>'
                             '<a href="https://www.facebook.com/sharer/sharer.php?app_id=184484190795&u=' + src + '">'
                             '<iframe width="100%" height="80%" src="' + src + '"></iframe></body></html>')
         else:

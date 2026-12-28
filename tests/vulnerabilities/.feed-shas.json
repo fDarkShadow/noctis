@@ -4,7 +4,7 @@
   "wordpress-camoo-sms/CVE-2025-23607.yaml": "6a7d0e370da6669a3b3845ef9a316756e3d184fa43f7f34f8fe81462af7e0d56",
   "wordpress-featured-page-widget/CVE-2025-22569.yaml": "89c9d09e7066a7ffeb4169e4945893d9e3e73fe85812edefc4d510209ead60e4",
   "wordpress-inline-tweets/CVE-2025-22570.yaml": "9f8b8e167c14146ab007565373bd01d769daa1be502167f98a0197d296368c95",
-  "wordpress-live-tv/CVE-2025-23608.yaml": "dfddbf0526b9bc8a01527cb6a895db12cf214df708e96c63e96251bd2db08269",
+  "wordpress-live-tv/CVE-2025-23608.yaml": "c6edafd94d2d2fec16398e39d43d31392d709db3e4a731fde70d39dab9520803",
   "wordpress-post-and-page-reactions/CVE-2025-22568.yaml": "5732571d7dd15a20108f27e528a3294d4dc9b881cdab67982593bc195012c0e4",
   "wordpress-tagesteller/CVE-2025-23609.yaml": "aadf486351a7aef6f9bd862de021db2e4eea72fb692cc73f199ccb1600b03630",
   "wordpress-trustist-reviewer/CVE-2025-22567.yaml": "016ce1b7b67aa62c237479094a980794871ac2444c837421bdf24132c2c8edf7",
