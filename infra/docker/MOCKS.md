@@ -7405,6 +7405,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## gocd-mock
 - gocd/CVE-2024-28866
 
+## godoxy-mock
+- godoxy/CVE-2026-160570
+
 ## gofound-mock
 - gofound/CVE-2026-120444
 
@@ -16020,6 +16023,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## jetformbuilder-12793-mock
 - jetformbuilder/CVE-2026-12793
+
+## jethost-total-care-mock
+- wordpress-jethost-total-care/CVE-2026-132068
 
 ## jetmenu-26953-mock
 - wordpress-jet-menu/CVE-2025-26953
@@ -28927,6 +28933,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## woltlab-info-db-mock
 - woltlab-burning-board/info-db-fileid-sqli
+
+## wondercms-createdb-mock
+- wondercms/CVE-2026-160192
 
 ## wondercms-detect-mock
 - wondercms/wondercms-detect

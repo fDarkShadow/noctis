@@ -2031,6 +2031,7 @@ group "default" {
     "goanywhere-mock",
     "gocast-mock",
     "gocd-mock",
+    "godoxy-mock",
     "gofound-mock",
     "gogs-25242-mock",
     "golabi-cms-lfi-mock",
@@ -2573,6 +2574,7 @@ group "default" {
     "jetengine-4352-mock",
     "jetengine-56068-mock",
     "jetformbuilder-12793-mock",
+    "jethost-total-care-mock",
     "jetmenu-26953-mock",
     "jetpopup-26944-mock",
     "jetsmartfilters-56067-mock",
@@ -6081,6 +6083,7 @@ group "default" {
     "wolfstack-mock",
     "woltlab-hilfsmittel-sqli-mock",
     "woltlab-info-db-mock",
+    "wondercms-createdb-mock",
     "wondercms-detect-mock",
     "wondercms-page-lfi-mock",
     "wonderdesk-1788-mock",
@@ -25517,6 +25520,15 @@ target "gocd-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "godoxy-mock" {
+  name       = "godoxy-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/godoxy-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/godoxy-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "gofound-mock" {
   name       = "gofound-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -30358,6 +30370,15 @@ target "jetformbuilder-12793-mock" {
   context    = "../docker/jetformbuilder-12793-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/jetformbuilder-12793-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "jethost-total-care-mock" {
+  name       = "jethost-total-care-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/jethost-total-care-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/jethost-total-care-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -61739,6 +61760,15 @@ target "woltlab-info-db-mock" {
   context    = "../docker/woltlab-info-db-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/woltlab-info-db-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wondercms-createdb-mock" {
+  name       = "wondercms-createdb-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wondercms-createdb-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wondercms-createdb-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
