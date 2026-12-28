@@ -21939,6 +21939,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## nominas-mock
 - nominas/CVE-2018-25194
 
+## nomupay-revamp-mock
+- wordpress-course-booking-system/CVE-2025-32508
+- wordpress-make-email-customizer/CVE-2025-32511
+- wordpress-nomupay/CVE-2025-32513
+- wordpress-revamp-crm/CVE-2025-32512
+- wordpress-wc-estimate-quote/CVE-2025-32514
+
 ## noptin-newspack-mock
 - wordpress-crm-perks-forms/CVE-2024-37463
 - wordpress-newsmatic-theme/CVE-2024-37468
