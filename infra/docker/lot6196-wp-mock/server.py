@@ -24,7 +24,7 @@ def readme(slug):
         return ("=== Total Donations ===\nStable tag: 4.3\n\n== Changelog ==\n\n= [%s] - 2020-07-24 =\n\n"
                 "* Update.\n\n= [3.0.1] - 2020-07-01 =\n" % version)
     title, affected, fixed = {
-        "bp-messages-tool": ("BP Messages Tool", "2.2", "2.3"),
+        "bp-messages-tool": ("BP Messages Tool", "2.2", "2.5"),
         "control-listings": ("Control Listings - Classifieds Ads Directory Portal Manager", "1.0.4.1", "1.0.7"),
         "tayori": ("Tayori Form Plugin", "1.2.9", "1.2.10"),
     }[slug]

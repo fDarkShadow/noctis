@@ -19524,7 +19524,7 @@
   "wp-symposium/CVE-2015-6522.yaml": "1d1aa6bc7989a499856e060b611813a5e07752717c1733d1b567a855d9e78293",
   "wordpress-syndicate-out/CVE-2025-43836.yaml": "71676f2cf8ddb5e7fa6b2149256c10797533ddbece5e1e30dd9b5324c8a08e72",
   "wp-total-donations/CVE-2025-43837.yaml": "db899c905e747eeeb02de94d85e9f65a9f4159c756a56d01a53448955a16fb29",
-  "wordpress-bp-messages-tool/CVE-2025-43839.yaml": "412b65b9cb99649753df61a5fc87491c6f4d4f48af7c9364e73aabf478708043",
+  "wordpress-bp-messages-tool/CVE-2025-43839.yaml": "d274a6e85939066ef0255c2d57ba1ba329ffe3b3fc9b4f7aacfcecda9e24e70d",
   "wordpress-control-listings/CVE-2025-46234.yaml": "6165728ae5346cb62b981dfa56c9d0377496473a56f372f5716ec30053ddcd9c",
   "wordpress-tayori/CVE-2025-46437.yaml": "2d37a1c5af01afe1213f76236cdfbad2597be5eebd0e17ef6012071eecca4bf0",
   "wp-total-donations/CVE-2026-73390.yaml": "60452cc5e7185f5499a07e1917ceee051f6cbb3ccc241f676591441fba4ad11e",
