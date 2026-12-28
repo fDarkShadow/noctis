@@ -4176,6 +4176,7 @@ group "default" {
     "peplink-balance-webadmin-mock",
     "pepperl-iolm-mock",
     "perl-http-detect-mock",
+    "permalink-manager-8195-mock",
     "perspective-mock",
     "petite-annonce-moteur-prix-xss-mock",
     "pfile-mock",
@@ -44682,6 +44683,15 @@ target "perl-http-detect-mock" {
   context    = "../docker/perl-http-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/perl-http-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "permalink-manager-8195-mock" {
+  name       = "permalink-manager-8195-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/permalink-manager-8195-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/permalink-manager-8195-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

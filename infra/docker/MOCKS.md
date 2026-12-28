@@ -13634,6 +13634,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-mw-wp-form/CVE-2026-5436
 - wordpress-mxchat/CVE-2026-110662
 - wordpress-my-calendar/CVE-2019-15713
+- wordpress-mycred/CVE-2024-8658
 - wordpress-narnoo-commerce-manager/CVE-2024-51708
 - wordpress-networker-theme/CVE-2024-2962
 - wordpress-news-list/CVE-2024-13630
@@ -13869,6 +13870,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-psw-login-registration/CVE-2025-4607
 - wordpress-pushbiz/CVE-2024-13629
 - wordpress-pz-linkcard/CVE-2024-0672
+- wordpress-qa-heatmap-analytics/CVE-2024-8513
 - wordpress-quform/CVE-2024-8756
 - wordpress-quick-event-manager/CVE-2023-23491
 - wordpress-quick-pagepost-redirect-plugin/CVE-2023-25063
@@ -14053,6 +14055,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-spare-theme/CVE-2025-31919
 - wordpress-speedycache/CVE-2023-49746
 - wordpress-spice-starter-sites/CVE-2024-44003
+- wordpress-spice-starter-sites/CVE-2024-8430
 - wordpress-spike-theme/CVE-2025-69168
 - wordpress-splash-connector/CVE-2024-11368
 - wordpress-sportspress/CVE-2024-1178
@@ -22609,6 +22612,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## perl-http-detect-mock
 - perl/perl-http-detect
+
+## permalink-manager-8195-mock
+- wordpress-permalink-manager/CVE-2024-8195
 
 ## perspective-mock
 - perspective/CVE-2026-67195
