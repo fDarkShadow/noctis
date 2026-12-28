@@ -5036,6 +5036,7 @@ group "default" {
     "simple-invoices-4932-mock",
     "simple-job-board-ajax-mock",
     "simple-job-script-mock",
+    "simple-locator-mock",
     "simple-media-directory-wp-mock",
     "simple-payment-lfi-mock",
     "simple-search-mock",
@@ -52399,6 +52400,15 @@ target "simple-job-script-mock" {
   context    = "../docker/simple-job-script-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/simple-job-script-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "simple-locator-mock" {
+  name       = "simple-locator-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/simple-locator-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/simple-locator-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
