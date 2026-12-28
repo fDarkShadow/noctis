@@ -29908,6 +29908,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-blog-floating-button-mock
 - wordpress-blog-floating-button/CVE-2026-131841
 
+## wordpress-blogger-image-import-mock
+- wordpress-blogger-image-import/CVE-2025-23689
+
 ## wordpress-bonuspressx-xss-mock
 - wordpress-bonuspressx/wordpress-bonuspressx-ar-submit-xss
 
@@ -30284,6 +30287,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-essential-real-estate-mock
 - wordpress-essential-real-estate/CVE-2025-30849
 
+## wordpress-event-countdown-timer-mock
+- wordpress-event-countdown-timer/CVE-2025-23699
+
 ## wordpress-event-ticket-scanner-mock
 - wordpress-event-tickets-with-ticket-scanner/CVE-2025-68015
 
@@ -30441,6 +30447,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-hippoo-mock
 - wordpress-hippoo/CVE-2026-49065
+
+## wordpress-hyp3rl0cal-city-search-mock
+- wordpress-hyp3rl0cal-city-search/CVE-2025-23695
 
 ## wordpress-iframe-admin-pages-mock
 - wordpress-iframe-admin-pages/iframe-admin-pages-url-xss
@@ -31184,6 +31193,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-pma-mod-mock
 - wordpress/CVE-2012-5469
 
+## wordpress-podclankova-inzerce-mock
+- wordpress-podclankova-inzerce/CVE-2025-23697
+
 ## wordpress-podlove-tickera-slots-mock
 - wordpress-podlove-web-player/CVE-2024-35710
 - wordpress-tickera/CVE-2024-35729
@@ -31430,6 +31442,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-stageshow-mock
 - wordpress/CVE-2015-5461
+
+## wordpress-staging-cdn-mock
+- wordpress-staging-cdn/CVE-2025-23696
 
 ## wordpress-store-locator-plus-mock
 - wordpress/wordpress-store-locator-plus-downloadcsv-sqli
