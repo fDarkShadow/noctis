@@ -5683,6 +5683,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - joomla-easydiscuss/CVE-2026-155584
 - joomla-easydiscuss/CVE-2026-156692
 
+## easyfilter-placement-passwordless-mock
+- wordpress-easy-code-placement/CVE-2025-23790
+- wordpress-easy-filter/CVE-2025-23788
+- wordpress-mass-messaging-in-buddypress/CVE-2025-23798
+- wordpress-passwordless-wp/CVE-2025-23792
+
 ## easyform-entry-report-mock
 - wordpress-easy-form/CVE-2025-66117
 
