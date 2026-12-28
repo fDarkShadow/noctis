@@ -6471,6 +6471,7 @@ group "default" {
     "wordpress-platformly-13904-mock",
     "wordpress-plugins-587-mock",
     "wordpress-pma-mod-mock",
+    "wordpress-podlove-tickera-slots-mock",
     "wordpress-pods-115511-mock",
     "wordpress-pods-ajax-mock",
     "wordpress-pollin-totalcontest-mock",
@@ -65203,6 +65204,15 @@ target "wordpress-pma-mod-mock" {
   context    = "../docker/wordpress-pma-mod-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-pma-mod-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-podlove-tickera-slots-mock" {
+  name       = "wordpress-podlove-tickera-slots-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-podlove-tickera-slots-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-podlove-tickera-slots-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
