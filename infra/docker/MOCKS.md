@@ -18353,6 +18353,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - career-section/CVE-2025-14868
 - synway-smg/CVE-2025-71284
 
+## lot6099-2025-mock
+- wordpress-coronavirus-data-widgets/CVE-2025-23851
+- wordpress-first-comment-redirect/CVE-2025-23852
+- wordpress-mojo-under-construction/CVE-2025-23850
+- wordpress-nofollow-free/CVE-2025-23853
+- wordpress-spiderdisplay/CVE-2025-23855
+
 ## lot624-2026-mock
 - branda/CVE-2025-14998
 - fts-monitoring/CVE-2025-71458
