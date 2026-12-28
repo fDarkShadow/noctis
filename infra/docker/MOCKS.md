@@ -34451,6 +34451,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-ortto/CVE-2024-52482
 - wordpress-wc-recently-viewed-products/CVE-2024-52484
 
+## xss6145-wp-mock
+- wordpress-custom-top-bar/CVE-2025-28895
+- wordpress-driving-directions/CVE-2025-28903
+- wordpress-featured-posts-grid/CVE-2025-28905
+- wordpress-lightview-plus/CVE-2025-28890
+- wordpress-wp-event-ticketing/CVE-2025-28899
+
 ## xstore-3326-mock
 - wordpress-xstore/CVE-2026-3326
 

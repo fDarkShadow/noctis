@@ -7319,6 +7319,7 @@ group "default" {
     "xss-lot5248-mock",
     "xss-lot5302-mock",
     "xss-readme-lot5114-mock",
+    "xss6145-wp-mock",
     "xstore-3326-mock",
     "xstore-33552-mock",
     "xstore-4165-mock",
@@ -73005,6 +73006,15 @@ target "xss-readme-lot5114-mock" {
   context    = "../docker/xss-readme-lot5114-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/xss-readme-lot5114-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "xss6145-wp-mock" {
+  name       = "xss6145-wp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/xss6145-wp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/xss6145-wp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
