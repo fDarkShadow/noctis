@@ -25252,6 +25252,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## scripteen-image-hosting-mock
 - scripteen-image-hosting/CVE-2009-4987
 
+## scrolltop-paystack-candidate-mock
+- wordpress-add-custom-content-after-post/CVE-2025-23652
+- wordpress-cf7-paystack-add-on/CVE-2025-23655
+- wordpress-form-to-online-booking/CVE-2025-23653
+- wordpress-scroll-to-top-builder/CVE-2025-23651
+- wordpress-to-candidate-salesforce/CVE-2025-23657
+
 ## scrutinizer-mock
 - scrutinizer/CVE-2012-2962
 - scrutinizer/scrutinizer-uploader-file-upload
