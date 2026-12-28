@@ -1833,6 +1833,7 @@ group "default" {
     "fog-getfiles-mock",
     "fog-server-sqli-mock",
     "folio-mock",
+    "fomo-rdp-broadcast-xss-mock",
     "fonality-trixbox-mock",
     "foosun-dotnetcms-mock",
     "foreman-7012-mock",
@@ -23791,6 +23792,15 @@ target "folio-mock" {
   context    = "../docker/folio-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/folio-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "fomo-rdp-broadcast-xss-mock" {
+  name       = "fomo-rdp-broadcast-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/fomo-rdp-broadcast-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/fomo-rdp-broadcast-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
