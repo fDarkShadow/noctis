@@ -3,6 +3,7 @@ use indexmap::IndexMap;
 use crate::checks::http::HttpVersion;
 use crate::engine::context::Context;
 use crate::engine::finding::{handle_outcome, to_json};
+use crate::engine::shared_get::Key;
 use crate::error::Result;
 use crate::expr;
 use crate::model::step::Step;
@@ -68,7 +69,31 @@ pub async fn run(step: &Step, def: &TestDef, ctx: &mut Context) -> Result<bool> 
     // Never log a credential that a feed templated into the URL.
     let logged_url = ctx.redact(&url);
 
-    match checker.run(method, &url, &headers, body.as_deref()).await {
+    // A plain read from a test that has only read so far may be another test's
+    // reply (see `engine::shared_get`).
+    let plain = matches!(method, "GET" | "HEAD")
+        && headers.is_empty()
+        && body.is_none()
+        && !url.contains('?');
+    ctx.acted |= !plain;
+    let first_read = ctx.requested.insert(format!("{method} {url}"));
+    let send = || checker.run(method, &url, &headers, body.as_deref());
+    let reply = match &ctx.shared_gets {
+        Some(shared) if !ctx.acted && first_read => {
+            let key = Key {
+                method: method.to_string(),
+                url: url.clone(),
+                follow_redirects: step.follow_redirects.unwrap_or(true),
+                tls_insecure: step.tls_insecure,
+                timeout_secs: step.timeout_secs,
+                version,
+            };
+            shared.get_or_fetch(key, send).await
+        }
+        _ => send().await,
+    };
+
+    match reply {
         Ok(resp) => {
             tracing::debug!(
                 step = %step.id,
