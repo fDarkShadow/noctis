@@ -1,7 +1,7 @@
 {
   "wordpress-eleforms/CVE-2024-6626.yaml": "6c83d86bfc7d3d49322db764c1dd3961c3fe738f76e5d821abbe66df579d8ba6",
-  "wordpress-funnelforms-free/CVE-2024-7447.yaml": "ac52bcd15872aafefe900709a6c91995863adca504ab9435eaef8378594ba543",
-  "wordpress-ivory-search/CVE-2024-6835.yaml": "d02e8c5e4cf22c8ea59b50b29d44ac59bcaf067472a8f40ac3cfece42e3c7390",
+  "wordpress-funnelforms-free/CVE-2024-7447.yaml": "5d0789a31575daf0c1335f9013a3b1289ee9a87aabe83fe898093fa59cbff7af",
+  "wordpress-ivory-search/CVE-2024-6835.yaml": "03ff45590991d4eaa2e8a6f261c6003033da42c0f08ecb22ff153065d0e2243a",
   "wordpress-leyka/CVE-2024-49252.yaml": "2e00966d1d0e790cf73d69223213912dd9599c504d9e22a76f3737f4bf595317",
   "wordpress-maxbuttons/CVE-2024-6499.yaml": "a52c5ac0c78301e17d7460d6c222ef7f6c1bcb7265f3f8a7dcbe9f01db8590a1",
   "wordpress-my-wp-brand/CVE-2024-49694.yaml": "2fd6a3b95f95e1017f8e5c9e4a951f3453e0228f6eb368f5929597eebfd76dca",
@@ -9,7 +9,7 @@
   "wordpress-moreconvert-wishlist/CVE-2024-34813.yaml": "0422b57e8c0d4f6b10cfa2371a2399d1bac5ec5cbb72c0fcb7804d70e0f6077e",
   "wordpress-moreconvert-wishlist/CVE-2024-34819.yaml": "283596650cc6e4b30081e795afc1f66b3d37daca27c9023d0526e71638482914",
   "wordpress-contact-list/CVE-2024-34821.yaml": "23f0aaa25f19d5065f0d11746f2a424741310534407b3ab2b5f0fe90d6425cff",
-  "wordpress-testimonial-widget/CVE-2024-7390.yaml": "6c294a89d61ba55ed2ff6ee4fb4a0d12ccd2cb5584a4c5dae4a9ff0512e88f12",
+  "wordpress-testimonial-widget/CVE-2024-7390.yaml": "7885ddeccfa0b8ed96e2150a78808c2c4a95a92b7d75d9f68038a5cef7c1e94b",
   "wordpress-wemail/CVE-2024-34822.yaml": "193e6defe866e81b309c1d39209b32f17e929bd7212e0f4417464e3fa6d58100",
   "wordpress-gutenify/CVE-2024-35165.yaml": "5af2fe1ed1388ae81cd78f1ce1394a84c6ac4d167fe5df9399aa40ff4e918b54",
   "wordpress-wp-accessibility-helper/CVE-2024-37926.yaml": "ed0f7d4ceb16118c73e116f87e61dfcf069e9a21c1c4e84a30637056ee83ccfb",
