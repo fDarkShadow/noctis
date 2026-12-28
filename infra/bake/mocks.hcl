@@ -4268,6 +4268,7 @@ group "default" {
     "phoniebox-mock",
     "phormer-mock",
     "phorum-4561-mock",
+    "photoexpress-teleport-lot6143-mock",
     "photopost-mock",
     "photosmash-action-xss-mock",
     "photoview-mock",
@@ -45682,6 +45683,15 @@ target "phorum-4561-mock" {
   context    = "../docker/phorum-4561-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phorum-4561-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "photoexpress-teleport-lot6143-mock" {
+  name       = "photoexpress-teleport-lot6143-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/photoexpress-teleport-lot6143-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/photoexpress-teleport-lot6143-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

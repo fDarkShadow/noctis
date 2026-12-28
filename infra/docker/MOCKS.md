@@ -23339,6 +23339,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## phorum-4561-mock
 - phorum/CVE-2011-4561
 
+## photoexpress-teleport-lot6143-mock
+- wordpress-arrow-maps/CVE-2025-28858
+- wordpress-colorful-tag-cloud/CVE-2025-28865
+- wordpress-photo-express-for-google/CVE-2025-27361
+- wordpress-teleport/CVE-2025-28855
+
 ## photopost-mock
 - photopost/CVE-2005-0273
 - photopost/CVE-2005-0274
