@@ -20417,5 +20417,10 @@
   "wordpress-drone-theme/CVE-2025-49249.yaml": "a6bb6bfba16b227d8d0d587bd1214408256a92efea7d41d4d7ac0cb0a554d24b",
   "wordpress-ultimate-reviews/CVE-2025-49266.yaml": "01c40a6f922867818114cfb5d74dba99d496e8f1d3ec0a76ffd3b97e33deee9e",
   "wordpress-neom-blog/CVE-2025-49274.yaml": "b11b04d4cc174e618b8fa272517ec34c11b0e5a429109d9e5771cd93d58409a3",
-  "wordpress-off-canvas-sidebars/CVE-2025-49290.yaml": "223b875dd8d966a82af4b6cac296924001ec69ce400abf74c0699efb768acd74"
+  "wordpress-off-canvas-sidebars/CVE-2025-49290.yaml": "223b875dd8d966a82af4b6cac296924001ec69ce400abf74c0699efb768acd74",
+  "support-board/CVE-2025-54027.yaml": "18c0032ebfd724be685575b4a9ad0b3679f3ef6a4700c4bea174fec49004e8b8",
+  "wordpress-wemusic-theme/CVE-2025-53585.yaml": "fb5e6dda800bdc61c4d96339a79224747c25cbe1394cdd6fcfb1c03f88081a12",
+  "wordpress-real-estate-manager-pro/CVE-2025-54032.yaml": "694e17fbccb9be33917bebc2c3355c3c802b042c5cc0789f0c64ad7f3ff4f61b",
+  "wordpress-elite-video-player/CVE-2025-54044.yaml": "ab5a9ed3d7ccd0051afd4b6c495ee59e921ecba292d24cbd1222b5413738bdee",
+  "wordpress-captcha-eu/CVE-2025-53579.yaml": "3641e29fcdab7b33b7dc2e6eafb5c746d52ef5d67a44a402548358c10cbba228"
 }
