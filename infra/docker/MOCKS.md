@@ -33734,6 +33734,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wpdatatables-49080-mock
 - wordpress-wpdatatables/CVE-2026-49080
 
+## wpdevtool-lot-mock
+- wordpress-gallerio/CVE-2025-23629
+- wordpress-geodigs/CVE-2025-23628
+- wordpress-kumihimo/CVE-2025-23626
+- wordpress-unique-ux/CVE-2025-23625
+- wordpress-wpdevtool/CVE-2025-23624
+
 ## wpdirectorykit-2026-mock
 - wordpress-wpdirectorykit/CVE-2026-27538
 - wordpress-wpdirectorykit/CVE-2026-28001
