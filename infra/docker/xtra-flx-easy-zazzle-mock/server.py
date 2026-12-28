@@ -22,8 +22,8 @@ PLUGINS = {
             ["2.2 - 20-February-2023", "2.1 - 12-May-2022"], "2.3"),
     "easy": ("easy-filtering", "README.txt", "=== Easy Filtering===", "4.3", "4.3",
              ["2.5.0", "2.4.1", "2.4.0"], "2.6.0"),
-    "zazzle": ("sc-simple-zazzle", "readme.txt", "=== SC Simple Zazzle ===  ", "1.1.6  ", "2.0.0  ",
-               ["1.1.6  ", "1.1.2  "], "2.0.0  "),
+    "zazzle": ("sc-simple-zazzle", "readme.txt", "=== SC Simple Zazzle ===  ", "2.0.0  ", "2.0.1  ",
+               ["2.0.0  ", "1.1.6  "], "2.0.1  "),
 }
 
 
