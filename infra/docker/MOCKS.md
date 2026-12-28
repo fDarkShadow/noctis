@@ -24635,6 +24635,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-quiz-maker/CVE-2024-6028
 - wordpress-quiz-maker/CVE-2024-6028-active
 
+## quotes-htaccess-dbtables-codice-leaflet-mock
+- wordpress-acugis-leaflet-maps/CVE-2025-27278
+- wordpress-db-tables-importexport/CVE-2025-27271
+- wordpress-htaccess-login-block/CVE-2025-27269
+- wordpress-random-quotes/CVE-2025-27267
+- wordpress-woo-codice-fiscale/CVE-2025-27275
+
 ## quotes-llama-56062-mock
 - wordpress-quotes-llama/CVE-2026-56062
 
