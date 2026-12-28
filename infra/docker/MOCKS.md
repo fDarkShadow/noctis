@@ -13377,6 +13377,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-devkit-pro/CVE-2026-14378
 - wordpress-digital-publications-by-supsystic/CVE-2024-33910
 - wordpress-distance-based-shipping-calculator/CVE-2024-56301
+- wordpress-dn-sitemap-control/CVE-2025-23753
 - wordpress-doccure-core/CVE-2025-8900
 - wordpress-doccure-core/CVE-2025-9113
 - wordpress-doctreat/CVE-2026-39770
@@ -13739,6 +13740,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-latepoint/CVE-2024-8943
 - wordpress-latepoint/CVE-2025-7038
 - wordpress-latepoint/CVE-2026-92966
+- wordpress-lawpress/CVE-2025-23756
 - wordpress-lazy-blocks/CVE-2024-12878
 - wordpress-leadin/CVE-2022-1239
 - wordpress-learnpress/CVE-2018-16173
@@ -14399,6 +14401,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-the-events-calendar/CVE-2024-8275
 - wordpress-the-events-calendar/CVE-2025-9807
 - wordpress-the-hospital-theme/CVE-2025-60231
+- wordpress-the-loops/CVE-2025-23754
 - wordpress-theatre/CVE-2024-11371
 - wordpress-thegov-core/CVE-2026-34893
 - wordpress-theme-radcliffe-2/CVE-2024-35685
@@ -22760,6 +22763,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - pad-cms/CVE-2025-7063
 - pad-cms/CVE-2025-7065
 - pad-cms/CVE-2025-8120
+
+## pafacile-scribd-xss-mock
+- wordpress-pafacile/CVE-2025-23755
+- wordpress-zd-scribd-ipaper/CVE-2025-23757
 
 ## page-layout-builder-1000141-mock
 - wordpress/CVE-2016-1000141
