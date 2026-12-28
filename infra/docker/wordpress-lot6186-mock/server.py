@@ -4,7 +4,8 @@
 # tags are those of the official packages; where no fixed release exists the patched readme is an invented next
 # release. The TBC redirect form, the Clinked login form and its REST page are shaped on the official packages run
 # on a real WordPress (magic quotes add a backslash before a posted quote).
-# MOCK_MODE: vuln, vuln_page (Clinked: form on another page), vuln_noform (readme only), patched, other (another
+# MOCK_MODE: vuln, vuln_page (Clinked: form on another page), vuln_noform (readme only),
+# vuln_noreadme (TBC: readme blocked), patched, other (another
 # product) or reflector (every request is echoed raw).
 import json
 import os
@@ -78,7 +79,7 @@ class Handler(BaseHTTPRequestHandler):
         query = parse_qs(url.query)
         if MODE == "other":
             return self._send(200 if path == "/" else 404, "<html><body>Another site</body></html>")
-        if path == PLUGINS + SLUG + "/readme.txt":
+        if path == PLUGINS + SLUG + "/readme.txt" and MODE != "vuln_noreadme":
             return self._send(200, FIXED if MODE == "patched" else VULN, "text/plain")
         if PRODUCT == "tbc" and path == "/" and query.get("wc-api") == ["redirect_to_payment_form"] and MODE != "vuln_noform":
             return self._send(200, redirect_form(query.get("transaction_id", [""])[0]))
