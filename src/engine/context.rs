@@ -71,6 +71,17 @@ pub struct Context {
     /// read one (see [`crate::engine::greeting::only_listens`]).
     pub greetings: Option<Arc<crate::engine::greeting::GreetingCache>>,
 
+    /// The scan's shared replies to plain GETs, unset for a test that times its
+    /// requests (see [`crate::engine::shared_get`]).
+    pub shared_gets: Option<Arc<crate::engine::shared_get::SharedGets>>,
+
+    /// Set once the test has done more than plain GETs: from then on it reads
+    /// for itself.
+    pub acted: bool,
+
+    /// URLs this test has requested: a second read of one goes out again.
+    pub requested: std::collections::HashSet<String>,
+
     /// The scan's HTTP clients, shared so connections are reused.
     pub http_clients: Arc<crate::checks::http::HttpClients>,
 
@@ -134,6 +145,9 @@ impl Context {
             connections: HashMap::new(),
             crawl: None,
             greetings: None,
+            shared_gets: None,
+            acted: false,
+            requested: Default::default(),
             http_clients: Arc::default(),
             secrets: Vec::new(),
             secret_re: None,
