@@ -4919,6 +4919,7 @@ group "default" {
     "screen-sftdab-userlist-mock",
     "screenconnect-mock",
     "scripteen-image-hosting-mock",
+    "scrolltop-paystack-candidate-mock",
     "scrutinizer-mock",
     "sdmc-ne6037-mock",
     "seacms-29275-mock",
@@ -51410,6 +51411,15 @@ target "scripteen-image-hosting-mock" {
   context    = "../docker/scripteen-image-hosting-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/scripteen-image-hosting-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "scrolltop-paystack-candidate-mock" {
+  name       = "scrolltop-paystack-candidate-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/scrolltop-paystack-candidate-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/scrolltop-paystack-candidate-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
