@@ -7138,6 +7138,7 @@ group "default" {
     "wpdatatables-3821-mock",
     "wpdatatables-4895-mock",
     "wpdatatables-49080-mock",
+    "wpdevtool-lot-mock",
     "wpdirectorykit-2026-mock",
     "wpdirectorykit-idfield-mock",
     "wpdm-61948-mock",
@@ -71311,6 +71312,15 @@ target "wpdatatables-49080-mock" {
   context    = "../docker/wpdatatables-49080-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wpdatatables-49080-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wpdevtool-lot-mock" {
+  name       = "wpdevtool-lot-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wpdevtool-lot-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wpdevtool-lot-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
