@@ -5359,6 +5359,7 @@ group "default" {
     "storecalc-traversal-mock",
     "storeengine-mock",
     "storeloc-kudos-newsletter-mock",
+    "storyform-udesign-toast-mock",
     "strapi-2026-mock",
     "stream-club-forms-mock",
     "streamit-plugin-mock",
@@ -55467,6 +55468,15 @@ target "storeloc-kudos-newsletter-mock" {
   context    = "../docker/storeloc-kudos-newsletter-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/storeloc-kudos-newsletter-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "storyform-udesign-toast-mock" {
+  name       = "storyform-udesign-toast-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/storyform-udesign-toast-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/storyform-udesign-toast-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
