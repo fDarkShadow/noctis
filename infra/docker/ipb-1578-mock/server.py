@@ -7,6 +7,8 @@ from mocklib import serve
 
 VULN_MODE = os.environ.get("MOCK_MODE", "patched") == "vuln"
 DIR = os.environ.get("MOCK_DIR", "/forum")
+# "elsewhere": the Referer is echoed raw, but outside the hidden "referer" field.
+VARIANT = os.environ.get("MOCK_VARIANT", "")
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -23,7 +25,9 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         u = urlsplit(self.path)
-        if u.path == DIR + "/index.php":
+        if u.path == DIR + "/index.php" and VARIANT == "elsewhere":
+            self._send(200, "<html><body><p>%s</p></body></html>" % self.headers.get("Referer", ""))
+        elif u.path == DIR + "/index.php":
             v = self.headers.get("Referer", "")
             shown = v if VULN_MODE else escape(v)
             self._send(200, "<html><body><form><input type='hidden' name='referer' value='%s'></form></body></html>" % shown)
