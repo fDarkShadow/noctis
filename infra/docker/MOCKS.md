@@ -9685,6 +9685,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-filestack-upload/CVE-2024-11462
 - wordpress-finag-theme/CVE-2025-60237
 - wordpress-flex-store-users/CVE-2025-13619
+- wordpress-flexible-blogtitle/CVE-2025-23846
 - wordpress-flo-forms/CVE-2025-13159
 - wordpress-food-drop-theme/CVE-2025-69125
 - wordpress-form-block/CVE-2025-54693
@@ -9736,6 +9737,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-icegram/CVE-2024-43272
 - wordpress-if-so/CVE-2024-34820
 - wordpress-image-source-control/CVE-2024-13515
+- wordpress-imagemeta/CVE-2025-23845
 - wordpress-images-optimizer/CVE-2025-25163
 - wordpress-immotoolbox-connect/CVE-2024-54335
 - wordpress-import-users-from-csv-with-meta/CVE-2024-22151
@@ -9980,6 +9982,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-simple-user-registration/CVE-2024-53810
 - wordpress-simple-user-registration/CVE-2025-4334
 - wordpress-simpleform-contact-form-submissions/CVE-2024-10884
+- wordpress-site-launcher/CVE-2025-23847
 - wordpress-site-reviews/CVE-2025-1232
 - wordpress-slicewp/CVE-2024-47388
 - wordpress-smartcrawl-seo/CVE-2024-3287
@@ -10114,6 +10117,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-file-upload/CVE-2024-7301
 - wordpress-wp-full-stripe-free/CVE-2026-62073
 - wordpress-wp-google-maps/CVE-2025-11307
+- wordpress-wp-hr-manager/CVE-2025-23843
 - wordpress-wp-job-board-pro/CVE-2024-12213
 - wordpress-wp-jobsearch/CVE-2024-47394
 - wordpress-wp-jobsearch/CVE-2025-62025
@@ -10124,6 +10128,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-membership/CVE-2025-69193
 - wordpress-wp-migration-duplicator/CVE-2024-31254
 - wordpress-wp-migration-duplicator/CVE-2026-97197
+- wordpress-wp-notcaptcha/CVE-2025-23840
 - wordpress-wp-opensearch/CVE-2025-23671
 - wordpress-wp-optimize-by-xtraffic/CVE-2025-28970
 - wordpress-wp-parsidate/CVE-2024-11032
