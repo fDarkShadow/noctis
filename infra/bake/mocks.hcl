@@ -2875,6 +2875,7 @@ group "default" {
     "kiwire-mock",
     "kiwix-1032-mock",
     "kkfileview-mock",
+    "kkwangen-antiddos-viperbar-mock",
     "klaviyo-havoc-lot4190-mock",
     "klik-socialmediawebsite-mock",
     "kloxo-mock",
@@ -33206,6 +33207,15 @@ target "kkfileview-mock" {
   context    = "../docker/kkfileview-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/kkfileview-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "kkwangen-antiddos-viperbar-mock" {
+  name       = "kkwangen-antiddos-viperbar-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/kkwangen-antiddos-viperbar-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/kkwangen-antiddos-viperbar-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

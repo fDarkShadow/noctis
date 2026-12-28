@@ -17346,6 +17346,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## kkfileview-mock
 - kkfileview/CVE-2026-95140
 
+## kkwangen-antiddos-viperbar-mock
+- wordpress-gnucommerce/CVE-2025-26564
+- wordpress-rocket-wp-mobile/CVE-2025-26563
+- wordpress-viperbar/CVE-2025-26557
+- wordpress-wp-contact-form-iii/CVE-2025-26560
+- wordpress-wpantiddos/CVE-2025-26556
+
 ## klaviyo-havoc-lot4190-mock
 - havoc/CVE-2024-41570
 - havoc/CVE-2024-41570-active
