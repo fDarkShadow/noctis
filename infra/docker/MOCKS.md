@@ -13246,6 +13246,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-flatastic-theme/CVE-2026-66672
 - wordpress-flexible-wishlist/CVE-2024-13696
 - wordpress-flickrocket/CVE-2024-12438
+- wordpress-floating-buttons-for-woocommerce/CVE-2024-52395
 - wordpress-flozen-theme/CVE-2025-49071
 - wordpress-fluent-affiliate/CVE-2026-39789
 - wordpress-fluent-boards/CVE-2025-39551
@@ -13430,6 +13431,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-jigoshop-store-toolkit/CVE-2024-51712
 - wordpress-job-board-light/CVE-2024-43243
 - wordpress-jobboardwp/CVE-2024-10880
+- wordpress-jobify/CVE-2024-52480
 - wordpress-js-support-ticket/CVE-2024-31273
 - wordpress-js-support-ticket/CVE-2026-2511
 - wordpress-js-support-ticket/CVE-2026-48886
@@ -13745,6 +13747,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-picu/CVE-2026-104406
 - wordpress-pie-forms/CVE-2024-11436
 - wordpress-pie-forms/CVE-2025-12528
+- wordpress-pie-register-premium/CVE-2024-52391
 - wordpress-pie-register-premium/CVE-2024-53821
 - wordpress-pie-register-premium/CVE-2024-53822
 - wordpress-pie-register-premium/CVE-2026-84999
@@ -17914,6 +17917,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-masterstudy-elementor-widgets/CVE-2024-37269
 - wordpress-metform/CVE-2024-4266
 - wordpress-trustedlogin-vendor/CVE-2024-37270
+
+## lot5409-cms-mock
+- wordpress-arforms-form-builder/CVE-2024-54223
+- wordpress-gou-wc-account-tabs/CVE-2024-54310
+- wordpress-pixproof/CVE-2024-54417
+- wordpress-vimeography/CVE-2024-54366
+- wordpress-wpcasa/CVE-2024-53826
 
 ## lot558-2026-mock
 - dagu/CVE-2026-126752
@@ -30593,6 +30603,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-pma-mod-mock
 - wordpress/CVE-2012-5469
+
+## wordpress-podlove-tickera-slots-mock
+- wordpress-podlove-web-player/CVE-2024-35710
+- wordpress-tickera/CVE-2024-35729
+- wordpress-woocommerce-dropshipping/CVE-2024-35748
+- wordpress-wp-time-slots-booking-form/CVE-2024-35735
+- wordpress-yikes-inc-easy-mailchimp-extender/CVE-2024-35742
 
 ## wordpress-pods-115511-mock
 - wordpress-pods/CVE-2026-115511
