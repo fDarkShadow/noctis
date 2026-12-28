@@ -33033,6 +33033,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-chaplin-theme/CVE-2026-74021
 - wordpress-koji-theme/CVE-2026-74020
 
+## wp-logoslider-cf7db-mock
+- fonts-manager-custom-fonts/CVE-2025-31578
+- wordpress-auto-scroll-for-reading/CVE-2025-31594
+- wordpress-contact-form-vcard-generator/CVE-2025-31582
+- wordpress-pepro-cf7-database/CVE-2025-31573
+- wordpress-the-logo-slider/CVE-2025-31571
+
 ## wp-lot114-2026-mock
 - link-library/CVE-2026-16532
 - logmytrip/CVE-2026-16572
