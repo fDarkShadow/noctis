@@ -16,6 +16,7 @@ MODE = os.environ.get("CMC_MODE", "patched")
 PRODUCT = os.environ.get("CMC_PRODUCT", "")
 SUBDIR = os.environ.get("CMC_SUBDIR", "")
 PAGE = os.environ.get("CMC_PAGE", "main")
+VERSION = os.environ.get("CMC_VERSION", "")  # overrides the announced version
 
 # product -> (slug, readme title, vulnerable version, fixed version)
 PLUGINS = {
@@ -69,7 +70,7 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(200, "<html><body>WordPress</body></html>")
         slug, _, old, new = PLUGINS[PRODUCT]
         if path == "/wp-content/plugins/%s/readme.txt" % slug:
-            return self._send(200, readme(PRODUCT, old if MODE == "vuln" else new), "text/plain")
+            return self._send(200, readme(PRODUCT, VERSION or (old if MODE == "vuln" else new)), "text/plain")
         # WordPress magic quotes add a backslash, which does not close anything in HTML.
         raw = lambda s: s.replace('"', '\\"') if MODE == "vuln" else html.escape(s, quote=True)
         if path == "/" and "rest_route" in query:
