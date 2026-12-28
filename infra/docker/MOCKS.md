@@ -6809,6 +6809,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## flexwatch-mock
 - flexwatch/CVE-2003-1160
 
+## flipbox-multimailer-mock
+- wordpress-cool-flipbox/CVE-2025-32521
+- wordpress-health-server-condition/CVE-2025-32520
+- wordpress-related-videos-jw-player/CVE-2025-32516
+- wordpress-scand-multi-mailer/CVE-2025-32517
+- wordpress-terminal-africa/CVE-2025-32515
+
 ## flir-brickstream-mock
 - flir-brickstream/CVE-2018-3813
 
