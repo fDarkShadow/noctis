@@ -4,11 +4,13 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from urllib.parse import parse_qs
 from mocklib import serve   # provided by noctis/py-mock-base
 
-# vuln | patched | other | catchall | subdir | blocked | inactive
+# vuln | patched | rebuilt | other | catchall | subdir
 MODE = os.environ.get("M11994_MODE", "patched")
 BASE = "/blog" if MODE == "subdir" else ""
 README = BASE + "/wp-content/plugins/email-subscription-with-secure-captcha/readme.txt"
+# "rebuilt" is the fixed 1.3 package: same number, readme with "Requires PHP".
 VERSION = "1.3.1" if MODE == "patched" else "1.3"
+EXTRA = "Requires PHP: 5.6\n" if MODE in ("patched", "rebuilt") else ""
 TITLE = "=== Another Plugin ===" if MODE == "other" else "===== Easy Email Subscription =========="
 
 
@@ -27,7 +29,7 @@ class Handler(BaseHTTPRequestHandler):
         if MODE == "catchall":
             return self._send(200, "<html><body>Welcome</body></html>", "text/html")
         if self.path.split("?")[0] == README:
-            return self._send(200, TITLE + "\nContributors: x\nStable Tag: " + VERSION + "\n\nText.\n")
+            return self._send(200, TITLE + "\nContributors: x\nStable Tag: " + VERSION + "\n" + EXTRA + "\nText.\n")
         self._send(404, "Not found")
 
 
