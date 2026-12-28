@@ -39,7 +39,7 @@ def home():
     elif MODE == "libs":
         asset = f"<script src='{base}/includes/js/select2/select2.min.js?ver=4.0.13'></script>"
     elif MODE == "corever":
-        asset = (f"<script src='{PREFIX}/wp-includes/js/jquery.js?ver=5.2.1'></script>"
+        asset = (f"<script src='{PREFIX}/wp-includes/js/wp-embed.min.js?ver=5.2.1'></script>"
                  f"<link rel='stylesheet' href='{base}/includes/css/style-public.css?ver=5.2.1'>")
     return f"<!DOCTYPE html><html><head><title>Home</title>{asset}</head><body><p>Home</p></body></html>"
 

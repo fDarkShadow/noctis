@@ -58,7 +58,7 @@ class Handler(BaseHTTPRequestHandler):
         if path == f"/wp-content/plugins/{slug}/readme.txt" and installed and MODE in ("readme", "other"):
             return self._send(200, f"=== {title} ===\nStable tag: {version}\n", "text/plain")
         if path == "/":
-            tags = f'<script src="/wp-includes/js/jquery/jquery.min.js?ver={WP}"></script>'
+            tags = f'<script src="/wp-includes/js/wp-embed.min.js?ver={WP}"></script>'
             if installed:
                 base = f"{PREFIX}/wp-content/plugins/{slug}"
                 tags += f'<script src="{base}/includes/js/select2.min.js?ver=1.0.0"></script>'
