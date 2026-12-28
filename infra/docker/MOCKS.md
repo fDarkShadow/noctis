@@ -7472,6 +7472,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-golo-theme/CVE-2024-12876
 - wordpress-paid-member-subscriptions/CVE-2024-12919
 
+## goodlayers-blocks-mock
+- wordpress-goodlayers-blocks/CVE-2025-23521
+
 ## google-adk-4810-mock
 - google-adk/CVE-2026-4810
 
@@ -13529,6 +13532,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-glossy/CVE-2024-13325
 - wordpress-godam/CVE-2026-14282
 - wordpress-good-homes-theme/CVE-2026-62017
+- wordpress-goodlayers-blocks/CVE-2025-23521
 - wordpress-google-analyticator/CVE-2015-4697
 - wordpress-google-analyticator/CVE-2022-3425
 - wordpress-google-document-embedder/CVE-2016-10880
@@ -13536,6 +13540,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-google-document-embedder/CVE-2016-10882
 - wordpress-google-language-translator/CVE-2021-24594
 - wordpress-googleanalytics/CVE-2021-24438
+- wordpress-googlemapper/CVE-2025-23518
 - wordpress-gotmls/CVE-2021-25101
 - wordpress-gotmls/CVE-2022-2599
 - wordpress-gravityforms/CVE-2025-12352
@@ -13559,7 +13564,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-header-footer-code-manager/CVE-2022-0899
 - wordpress-header-footer-code-manager/CVE-2023-39989
 - wordpress-header-images-rotator/CVE-2025-23437
+- wordpress-heartland-management-terminal/CVE-2025-23520
 - wordpress-histudy/CVE-2025-48089
+- wordpress-hm-portfolio/CVE-2025-23522
 - wordpress-homey-theme/CVE-2024-12281
 - wordpress-homey-theme/CVE-2025-0749
 - wordpress-homey-theme/CVE-2025-52834

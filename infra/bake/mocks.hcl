@@ -2047,6 +2047,7 @@ group "default" {
     "golabi-cms-lfi-mock",
     "gollem-3447-mock",
     "golo-civi-altair-pms-mock",
+    "goodlayers-blocks-mock",
     "google-adk-4810-mock",
     "google-adk-mock",
     "google-doc-embedder-4915-mock",
@@ -25720,6 +25721,15 @@ target "golo-civi-altair-pms-mock" {
   context    = "../docker/golo-civi-altair-pms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/golo-civi-altair-pms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "goodlayers-blocks-mock" {
+  name       = "goodlayers-blocks-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/goodlayers-blocks-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/goodlayers-blocks-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
