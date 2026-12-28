@@ -6521,6 +6521,7 @@ group "default" {
     "wordpress-mobilechief-captcha-xss-mock",
     "wordpress-motors-6806-mock",
     "wordpress-multi-purpose-mail-form-mock",
+    "wordpress-multilang-contact-form-mock",
     "wordpress-music-store-welcart-mock",
     "wordpress-my-auctions-12850-mock",
     "wordpress-my-wp-brand-mock",
@@ -65767,6 +65768,15 @@ target "wordpress-multi-purpose-mail-form-mock" {
   context    = "../docker/wordpress-multi-purpose-mail-form-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-multi-purpose-mail-form-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-multilang-contact-form-mock" {
+  name       = "wordpress-multilang-contact-form-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-multilang-contact-form-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-multilang-contact-form-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
