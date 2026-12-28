@@ -5072,6 +5072,7 @@ group "default" {
     "sit-feedback-xss-mock",
     "sit-kb-start-sqli-mock",
     "sit-mock",
+    "site-editor-gmap-mock",
     "site2nite-boat-classifieds-mock",
     "sitecom-telnet-mock",
     "sitecom-wlm3500-backdoor-mock",
@@ -5803,6 +5804,7 @@ group "default" {
     "versa-concerto-mock",
     "vertrigoserv-5102-mock",
     "vertx-static-mock",
+    "vgallery-reactions-xss-wp-mock",
     "viart-cms-version-mock",
     "viart-shop-lfi-mock",
     "viart-shop-mock",
@@ -52760,6 +52762,15 @@ target "sit-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "site-editor-gmap-mock" {
+  name       = "site-editor-gmap-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/site-editor-gmap-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/site-editor-gmap-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "site2nite-boat-classifieds-mock" {
   name       = "site2nite-boat-classifieds-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -59300,6 +59311,15 @@ target "vertx-static-mock" {
   context    = "../docker/vertx-static-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/vertx-static-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "vgallery-reactions-xss-wp-mock" {
+  name       = "vgallery-reactions-xss-wp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vgallery-reactions-xss-wp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vgallery-reactions-xss-wp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
