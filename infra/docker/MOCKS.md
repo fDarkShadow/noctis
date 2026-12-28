@@ -10619,6 +10619,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - fuint/CVE-2026-110128
 - geutebruck-gcam/CVE-2025-12463
 - ghostfolio/CVE-2026-59708
+- github-enterprise/CVE-2024-6336
 - github-enterprise/CVE-2026-17556
 - github-enterprise/CVE-2026-9312
 - gitlab/CVE-2026-97229
@@ -13138,6 +13139,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-drag-and-drop-multiple-file-upload-contact-form-7/CVE-2026-5718
 - wordpress-duplicate-page/CVE-2021-24681
 - wordpress-duplicate-wp-page-post/CVE-2022-2152
+- wordpress-duplicator/CVE-2024-6210
 - wordpress-dyn-business-panel/CVE-2024-13055
 - wordpress-easy-appointments/CVE-2026-2262
 - wordpress-easy-fancybox/CVE-2019-16524
@@ -14326,6 +14328,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-duplicate-page/CVE-2022-2093
 - wordpress-wp-duplicate/CVE-2026-123751
 - wordpress-wp-e-commerce/CVE-2024-1514
+- wordpress-wp-easy-pay/CVE-2024-5861
 - wordpress-wp-easycart/CVE-2024-35667
 - wordpress-wp-editor/CVE-2016-10885
 - wordpress-wp-editor/CVE-2016-10886
@@ -31710,6 +31713,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-geo-mashup-4062-mock
 - wordpress-geo-mashup/CVE-2026-4062
 
+## wp-give-5939-mock
+- wordpress-give/CVE-2024-5939
+
 ## wp-google-maps-10692-mock
 - wordpress/CVE-2019-10692
 
@@ -32598,6 +32604,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-mobile-pack-5337-mock
 - wordpress/CVE-2014-5337
+
+## wp-mollie-6448-mock
+- wordpress-mollie-payments/CVE-2024-6448
 
 ## wp-mortgage-tickets-locator-mock
 - wordpress-1003-mortgage-application/CVE-2025-22592
