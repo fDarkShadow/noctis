@@ -6904,6 +6904,7 @@ group "default" {
     "wp-dzs-videogallery-9094-mock",
     "wp-easycart-4942-mock",
     "wp-easypost-4524-mock",
+    "wp-ec-authorizenet-xss-mock",
     "wp-ecommerce-cart-messages-xss-mock",
     "wp-editionguard-mock",
     "wp-email-subscribers-2876-mock",
@@ -7223,6 +7224,7 @@ group "default" {
     "wp-videowhisper-1905-mock",
     "wp-videowhisper-4569-mock",
     "wp-viewheadline-sqli-mock",
+    "wp-visual-builder-xss-mock",
     "wp-vwpresent-4570-mock",
     "wp-w3-total-cache-8724-mock",
     "wp-w3tc-12006-mock",
@@ -69330,6 +69332,15 @@ target "wp-easypost-4524-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wp-ec-authorizenet-xss-mock" {
+  name       = "wp-ec-authorizenet-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-ec-authorizenet-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-ec-authorizenet-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wp-ecommerce-cart-messages-xss-mock" {
   name       = "wp-ecommerce-cart-messages-xss-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -72198,6 +72209,15 @@ target "wp-viewheadline-sqli-mock" {
   context    = "../docker/wp-viewheadline-sqli-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-viewheadline-sqli-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-visual-builder-xss-mock" {
+  name       = "wp-visual-builder-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-visual-builder-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-visual-builder-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

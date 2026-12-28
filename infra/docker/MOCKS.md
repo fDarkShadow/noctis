@@ -9766,6 +9766,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-drag-and-drop-elementor/CVE-2026-124218
 - wordpress-drone-media-theme/CVE-2026-66482
 - wordpress-drop-uploader-cf7/CVE-2025-53283
+- wordpress-dropdown-content/CVE-2025-46478
 - wordpress-dsk/CVE-2025-24761
 - wordpress-dzs-restaurantmenu/CVE-2025-29014
 - wordpress-dzs-videogallery/CVE-2025-32300
@@ -10062,6 +10063,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-passster/CVE-2024-11282
 - wordpress-password-protect-page/CVE-2024-11280
 - wordpress-patron-button-and-widgets-by-codebard/CVE-2024-33928
+- wordpress-paypal-express-checkout/CVE-2025-46499
 - wordpress-pdf-for-woocommerce/CVE-2026-109220
 - wordpress-pdf-image-generator/CVE-2024-9241
 - wordpress-pedalo-connector/CVE-2024-9822
@@ -10295,6 +10297,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-webriti-custom-login-page/CVE-2024-51634
 - wordpress-weforms/CVE-2024-30512
 - wordpress-widget-google-reviews/CVE-2025-12499
+- wordpress-widgetkit-pro/CVE-2025-46494
 - wordpress-widgets-controller/CVE-2024-25926
 - wordpress-windsor-theme/CVE-2026-66563
 - wordpress-wireless-butler/CVE-2025-26997
@@ -32895,6 +32898,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-easypost-4524-mock
 - wordpress/CVE-2014-4524
 
+## wp-ec-authorizenet-xss-mock
+- wordpress-ec-authorizenet/CVE-2025-46487
+
 ## wp-ecommerce-cart-messages-xss-mock
 - wordpress-wp-e-commerce/wp-e-commerce-cart-messages-xss
 
@@ -34393,6 +34399,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-viewheadline-sqli-mock
 - wordpress/wp-viewheadline-id-sql-injection
+
+## wp-visual-builder-xss-mock
+- wordpress-visual-builder/CVE-2025-46488
 
 ## wp-vwpresent-4570-mock
 - wordpress/CVE-2014-4570
