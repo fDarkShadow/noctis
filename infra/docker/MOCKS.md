@@ -26829,6 +26829,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## spamass-milter-mock
 - spamass-milter/CVE-2010-1132
 
+## spamblocker-abapayway-mock
+- wordpress-aba-payway/CVE-2025-32586
+- wordpress-cf7-manual-spam-blocker/CVE-2025-32581
+- wordpress-credova-financial/CVE-2025-32588
+- wordpress-web2application/CVE-2025-32590
+- wordpress-wp-autokeyword/CVE-2025-32582
+
 ## spark-mock
 - general/spark-master-exposed
 
