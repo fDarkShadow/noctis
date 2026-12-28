@@ -66,7 +66,7 @@
   "wordpress-pafacile/CVE-2025-23755.yaml": "eb059e6dd6e3d2f08b2e31392aceb60310129006ae0ccca80096fee0f64b7b3d",
   "wordpress-lawpress/CVE-2025-23756.yaml": "e891164d6db55be84011d35eed9f151b47a5036db98436901fd2c6989d052f3e",
   "wordpress-wpcrm/CVE-2025-24774.yaml": "fcd42edc0dfa05d77acd7e7c70082d5c7629c093f0b3982e8dfd90055e244753",
-  "wordpress-wpjobboard/CVE-2025-24781.yaml": "332fbc418162ac52b6b29ec7dda94cc1d4cb3c34f5790f403b3a95427fdb19e7",
+  "wordpress-wpjobboard/CVE-2025-24781.yaml": "000d5336255121d292a23392ffd550a4967b3f0c1734abca161da45e5ff125a4",
   "wordpress-z-inventory-manager/CVE-2025-24557.yaml": "acde09222d5ed4cdb330f03cae42749470caf28de514d9e89445125ef332c82d",
   "wordpress-zd-scribd-ipaper/CVE-2025-23757.yaml": "5c8228f495eb84d988692189ce0dec02d10e963144c15ef60c865385799ef738",
   "wordpress-wp-login-attempt-log/CVE-2025-23568.yaml": "1a628e96c6fd99f38cec7bed6c9fcb1d3ad067594e02afb63440c9cfff8efb4a",
