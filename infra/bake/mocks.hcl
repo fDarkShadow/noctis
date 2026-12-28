@@ -2239,6 +2239,7 @@ group "default" {
     "horovod-mock",
     "hospital-finaluser-jobbank-mock",
     "host-php-info-mock",
+    "hostel-oppso-wbw-mock",
     "hosting-controller-mock",
     "hostinger-migrator-mock",
     "hotel-portal-xss-mock",
@@ -7082,7 +7083,6 @@ group "default" {
     "wp-lot6131-mock",
     "wp-lot6147-mock",
     "wp-lot6155-mock",
-    "wp-lot6161-mock",
     "wp-lot628-mock",
     "wp-lot631-mock",
     "wp-lot711-2026-mock",
@@ -27539,6 +27539,15 @@ target "host-php-info-mock" {
   context    = "../docker/host-php-info-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/host-php-info-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "hostel-oppso-wbw-mock" {
+  name       = "hostel-oppso-wbw-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hostel-oppso-wbw-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hostel-oppso-wbw-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -70905,15 +70914,6 @@ target "wp-lot6155-mock" {
   context    = "../docker/wp-lot6155-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-lot6155-mock:${variant}"]
-  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
-}
-
-target "wp-lot6161-mock" {
-  name       = "wp-lot6161-mock-${variant}"
-  matrix     = { variant = ["vuln", "patched"] }
-  context    = "../docker/wp-lot6161-mock"
-  dockerfile = "Dockerfile.${variant}"
-  tags       = ["noctis/wp-lot6161-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
