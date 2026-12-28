@@ -4,8 +4,8 @@
 NITRO_MODE: vuln      1.16.7 with NITROPACK_AJAX_SHORTCODES: processes data[] shortcodes anonymously
             disabled  1.16.7 without the constant: admin-ajax answers "0"
             patched   1.16.8 with the constant: ignores data[] and answers "Invalid shortcode input"
-            echo      catch-all that repeats the request body in a success reply (must not be reported)
-NITRO_README_VERSION overrides the announced release; NITRO_PREFIX serves the site under a directory.
+            echo      catch-all that repeats the decoded request in a success reply (must not be reported)
+NITRO_HIDE_README=1 answers 404 on the readme; NITRO_README_VERSION overrides the announced release; NITRO_PREFIX serves the site under a directory.
 """
 import base64
 import json
@@ -35,7 +35,7 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(data)
 
     def do_GET(self):
-        if self.path == PREFIX + "/wp-content/plugins/nitropack/readme.txt":
+        if self.path == PREFIX + "/wp-content/plugins/nitropack/readme.txt" and os.environ.get("NITRO_HIDE_README") != "1":
             self._send(200, README, "text/plain")
         else:
             self._send(404, "Not found", "text/plain")
@@ -46,7 +46,8 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(404, "Not found", "text/plain")
         form = parse_qs(raw)
         if MODE == "echo":
-            return self._send(200, json.dumps({"success": True, "data": {"request": raw}}))
+            seen = [base64.b64decode(i).decode("utf-8", "replace") for i in form.get("data[]", [])]
+            return self._send(200, json.dumps({"success": True, "data": {"request": raw, "decoded": seen}}))
         if form.get("action") != ["nitro_shortcode_ajax"] or MODE == "disabled":
             return self._send(400, "0", "text/html")
         items = form.get("data[]")
