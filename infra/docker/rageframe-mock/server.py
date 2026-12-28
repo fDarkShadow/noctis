@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""RageFrame2 image cropper (CVE-2024-30879). RAGEFRAME_MODE: vuln, patched (boxId escaped), merchant (only the
+"""RageFrame2 image cropper (CVE-2024-30879, CVE-2024-30883). RAGEFRAME_MODE: vuln, patched (boxId escaped), merchant (only the
 merchant application, through index.php), echo (another page that echoes boxId), other."""
 import html
 import os
@@ -30,14 +30,16 @@ class Handler(BaseHTTPRequestHandler):
         if MODE == "other" or url.path != prefix + "/cropper/crop":
             return self._send(404, "Not found")
         box = query.get("boxId", [""])[0]
+        ratio = query.get("aspectRatio", [""])[0]
         if MODE == "patched":
-            box = "".join("\\u%04x" % ord(c) if c in "<>\"'&" else c for c in box)
+            box, ratio = ("".join("\\u%04x" % ord(c) if c in "<>\"'&" else c for c in v) for v in (box, ratio))
         if MODE == "echo":
-            return self._send(200, f'<script>var boxId = "{box}";</script>')
+            return self._send(200, f'<script>var boxId = "{box}"; var aspectRatio = "{ratio}";</script>')
         self._send(200, f"""<div class="modal-body"><img id="tailoringImg"></div>
         <script>
             var boxId = "{box}";
             var multiple = "";
+            var aspectRatio = "{ratio}";
             $('#tailoringImg').cropper({{}});
             $(document).trigger('cropper-upload-' + boxId, []);
         </script>

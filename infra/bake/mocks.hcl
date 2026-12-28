@@ -7309,6 +7309,7 @@ group "default" {
     "zyxel-router-http-detect-mock",
     "zyxel-zynos-telnet-mock",
     "zyxel-zywall-default-mock",
+    "zzcms-reflected-2024-mock",
   ]
 }
 
@@ -72737,5 +72738,14 @@ target "zyxel-zywall-default-mock" {
   context    = "../docker/zyxel-zywall-default-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/zyxel-zywall-default-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "zzcms-reflected-2024-mock" {
+  name       = "zzcms-reflected-2024-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/zzcms-reflected-2024-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/zzcms-reflected-2024-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }

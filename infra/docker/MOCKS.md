@@ -13649,6 +13649,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-ninja-forms/CVE-2023-38393
 - wordpress-ninja-forms/CVE-2023-4109
 - wordpress-ninja-forms/CVE-2023-5530
+- wordpress-ninja-forms/CVE-2024-3866
 - wordpress-ninja-forms/CVE-2024-7354
 - wordpress-ninja-forms/CVE-2025-9083
 - wordpress-ninja-forms/CVE-2026-1239
@@ -24037,6 +24038,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## rageframe-mock
 - rageframe/CVE-2024-30879
+- rageframe/CVE-2024-30883
 
 ## ragflow-mock
 - ragflow/CVE-2025-69286
@@ -33923,3 +33925,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## zyxel-zywall-default-mock
 - zyxel/zywall-default-password
+
+## zzcms-reflected-2024-mock
+- zzcms/CVE-2024-43005
+- zzcms/CVE-2024-43009
