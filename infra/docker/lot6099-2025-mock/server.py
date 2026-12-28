@@ -13,10 +13,10 @@ PREFIX = os.environ.get("PREFIX", "")
 PRODUCTS = {
     "mojo": ("mojo-under-construction", "Mojo Under Construction", "mojowill",
              'Easily create a "Coming Soon" page for your WordPress site.', "trunk", "1.1.2", "1.1.3",
-             "= {v} =\n* Change\n\n= 1.0.0 =\n* First forked version, takes original plugin at v1.13.\n"),
+             "= 1.0.0 =\n* First forked version, takes original plugin at v1.13.\n\n= {v} =\n* Change\n"),
     "corona": ("coronavirus-data-widgets", "Coronavirus (COVID-19) Outbreak Data Widgets", "khushwantsidhu",
                "Coronavirus Tracker plugin shortcodes.", "trunk", "1.1.1", "1.1.2",
-               "= Version {v} | 02/07/2020 =\n* Change\n\n**Version 1.0**\n--Initial Release---\n"),
+               "**Version 1.0**\n--Initial Release---\n\n= Version {v} | 02/07/2020 =\n* Change\n"),
     "fcr": ("first-comment-redirect", "First Comment Redirect", "robin90",
             "Redirects commenter to your desired page.", "{v}", "1.0.3", "1.0.4", "= 1.0 =\n* Initial Public Release\n"),
     "nofollow": ("nofollow-free", "Plugin Name", "michelem",
@@ -42,7 +42,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         slug, header, who, summary, tag, affected, later, log = PRODUCTS[PRODUCT]
         version = affected if VULN else later
-        readme = (f"=== {header} ===\nContributors: {who}\nStable tag: {tag.format(v=version)}\n\n{summary}\n\n"
+        readme = (f"\ufeff=== {header} ===\nContributors: {who}\nStable tag: {tag.format(v=version)}\n\n{summary}\n\n"
                   f"== Description ==\n\n{summary}\n\n== Changelog ==\n\n{log.format(v=version)}\n== Screenshots ==\n1. Page\n")
         if os.environ.get("CATCHALL"):
             # answers every path with the same HTML page quoting the readme
