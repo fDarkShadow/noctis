@@ -1,4 +1,7 @@
 {
+  "wordpress-acurax-maintenance-mode/CVE-2024-35749.yaml": "cac9b9302cc3116f6896208630026b8c186b4ac3b164d0decba03a879b0f1067",
+  "wordpress-maintenance-redirect-animation/CVE-2024-43944.yaml": "1e5dfc5eef0532518758792c9885a33c2bac3cc4c6e166ad8873588ce5afb4f3",
+  "wordpress-maintenance-redirect/CVE-2024-45453.yaml": "e77dd2d53832739802851ca9bf00fe0c9b1bf9b205c9753fca94fc25a3b58c6e",
   "wordpress-mollie-payments/CVE-2024-6448.yaml": "64f7a9262df4c985642176366f6185e72ee27423d98602f45ae01d3a0f46cc20",
   "github-enterprise/CVE-2024-6336.yaml": "3c3c80da11e8d8384411794c25351d14802c09febd7c350cb9a9b1725bb5486d",
   "wordpress-duplicator/CVE-2024-6210.yaml": "32e6fdc57f0381bdf0f9b60a28717b7ecc75dfcd1f2adcbf364248c5c731263c",
