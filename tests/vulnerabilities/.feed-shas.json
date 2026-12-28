@@ -19324,7 +19324,8 @@
   "opentelemetry-collector/CVE-2024-45043.yaml": "32f62335f91597495ffe7eb6ecc695c3bd98c401e6459424d8c620db02d118e5",
   "sunshine-photo-cart/CVE-2024-44038.yaml": "23662b4ab6939eba672500ae8480ad14c6ac028c3b83f4fc720fa7aa9c89f62e",
   "wordpress-contact-form-7-campaign-monitor-extension/CVE-2024-44019.yaml": "042f621909fc886c942dc64343107b740b6691a1ae645cd8d8f0651e012d2519",
-  "codimd/CVE-2024-38353.yaml": "67a9b53d1f9efbffda537c1cc4243663e1798bbf413d4c545d0b192229dc663a",
+  "codimd/CVE-2024-38353.yaml": "fa2cb9c1e881bf01324f903524cd2287b05eff78b3ce5b554aa0963398e3e00f",
+  "codimd/codimd-anonymous-image-upload.yaml": "07e716fea9834c86f6922f51deec7392771151eb737b8a5d593c560f63dff0d9",
   "wordpress-theme-smartmag/CVE-2024-37930.yaml": "aa9b895beb5c42bcee754694d3926a289c8707e5e993d35f7c97ae26839f9b7e",
   "wordpress-ms-lms-starter-theme/CVE-2024-43990.yaml": "69c7d5e8f3d59d3ef191adc3161c59f0e4aff96fa7d0f11ceab4acdcdfb675cc"
 }
