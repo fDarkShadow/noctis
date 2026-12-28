@@ -4453,6 +4453,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-social2blog/CVE-2025-23461
 - wordpress-wp-ad-management/CVE-2025-23458
 
+## cve2025-lot6080-mock
+- wordpress-fp-rss-category-excluder/CVE-2025-23679
+- wordpress-localgrid/CVE-2025-23678
+- wordpress-narnoo-shortcodes/CVE-2025-23680
+- wordpress-preloader-quotes/CVE-2025-23682
+- wordpress-redirection-plus/CVE-2025-23681
+
 ## cve2025-lot6083-mock
 - wordpress-jet-skinner-buddypress/CVE-2025-23706
 - wordpress-lime-developer-login/CVE-2025-23701
