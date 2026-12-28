@@ -711,6 +711,7 @@ group "default" {
     "cart32-mock",
     "cartheme-lot2287-mock",
     "cartweaver-adminhelp-lfi-mock",
+    "carzine-tikitime-mock",
     "casdoor-mock",
     "case-theme-user-mock",
     "casgate-mock",
@@ -7034,6 +7035,7 @@ group "default" {
     "wp-lot6066-mock",
     "wp-lot6070-reflect-mock",
     "wp-lot6079-mock",
+    "wp-lot6092-mock",
     "wp-lot61-mock",
     "wp-lot628-mock",
     "wp-lot631-mock",
@@ -13805,6 +13807,15 @@ target "cartweaver-adminhelp-lfi-mock" {
   context    = "../docker/cartweaver-adminhelp-lfi-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cartweaver-adminhelp-lfi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "carzine-tikitime-mock" {
+  name       = "carzine-tikitime-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/carzine-tikitime-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/carzine-tikitime-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -70418,6 +70429,15 @@ target "wp-lot6079-mock" {
   context    = "../docker/wp-lot6079-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-lot6079-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-lot6092-mock" {
+  name       = "wp-lot6092-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-lot6092-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-lot6092-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
