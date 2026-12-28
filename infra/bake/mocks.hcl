@@ -341,6 +341,7 @@ group "default" {
     "asaancart-mock",
     "asbru-cms-mock",
     "asbru-detect-mock",
+    "askme-zhina-plestar-mock",
     "asp-cms-mdb-mock",
     "asp-dev-xm-forum-1008-mock",
     "asp-inline-calendar-mock",
@@ -1157,6 +1158,7 @@ group "default" {
     "cve2025-lot2239-mock",
     "cve2025-lot6040-mock",
     "cve2025-lot6049-mock",
+    "cve2025-lot6080-mock",
     "cve2025-lot6083-mock",
     "cve2026-lot468-mock",
     "cvs-pserver-mock",
@@ -1530,6 +1532,7 @@ group "default" {
     "easycafe-mock",
     "easycart-directorist-socializer-wp-mock",
     "easydiscuss-mock",
+    "easyfilter-placement-passwordless-mock",
     "easyform-entry-report-mock",
     "easyio-bacnet-injection-mock",
     "easyio-signin-mock",
@@ -1622,6 +1625,7 @@ group "default" {
     "eniture-carrier-editions-mock",
     "eniture-carrier-quotes-mock",
     "eniture-usps-rules-mock",
+    "enmasse-quoteme-mock",
     "enquiry-59512-mock",
     "enrollment-system-mock",
     "enswitch-mock",
@@ -4145,6 +4149,7 @@ group "default" {
     "packeteer-version-mock",
     "pacsgear-mock",
     "pad-cms-photo-mock",
+    "pafacile-scribd-xss-mock",
     "page-layout-builder-1000141-mock",
     "pagekit-8069-mock",
     "pagekit-mock",
@@ -10477,6 +10482,15 @@ target "asbru-detect-mock" {
   context    = "../docker/asbru-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/asbru-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "askme-zhina-plestar-mock" {
+  name       = "askme-zhina-plestar-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/askme-zhina-plestar-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/askme-zhina-plestar-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -17793,6 +17807,15 @@ target "cve2025-lot6049-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "cve2025-lot6080-mock" {
+  name       = "cve2025-lot6080-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cve2025-lot6080-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cve2025-lot6080-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "cve2025-lot6083-mock" {
   name       = "cve2025-lot6083-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -21128,6 +21151,15 @@ target "easydiscuss-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "easyfilter-placement-passwordless-mock" {
+  name       = "easyfilter-placement-passwordless-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/easyfilter-placement-passwordless-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/easyfilter-placement-passwordless-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "easyform-entry-report-mock" {
   name       = "easyform-entry-report-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -21948,6 +21980,15 @@ target "eniture-usps-rules-mock" {
   context    = "../docker/eniture-usps-rules-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/eniture-usps-rules-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "enmasse-quoteme-mock" {
+  name       = "enmasse-quoteme-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/enmasse-quoteme-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/enmasse-quoteme-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -44522,6 +44563,15 @@ target "pad-cms-photo-mock" {
   context    = "../docker/pad-cms-photo-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/pad-cms-photo-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "pafacile-scribd-xss-mock" {
+  name       = "pafacile-scribd-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pafacile-scribd-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pafacile-scribd-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
