@@ -9471,6 +9471,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-crawlomatic/CVE-2025-4389
 - wordpress-creative-mail/CVE-2026-3985
 - wordpress-curcy/CVE-2024-13320
+- wordpress-custom-database-tables/CVE-2025-22539
 - wordpress-custom-field-finder/CVE-2024-33641
 - wordpress-customer-area/CVE-2025-60201
 - wordpress-debounce-email-validator/CVE-2024-11463
@@ -9616,6 +9617,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-ip2location-country-blocker/CVE-2024-22294
 - wordpress-jcarousel/CVE-2024-54437
 - wordpress-jet-search/CVE-2025-49931
+- wordpress-jk-html-to-pdf/CVE-2025-22547
 - wordpress-jp-students-result-premium/CVE-2025-31916
 - wordpress-jquery-archive-list-widget/CVE-2025-54726
 - wordpress-kalium-theme/CVE-2025-49926
@@ -9630,6 +9632,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-laboom-theme/CVE-2025-31632
 - wordpress-landing-page-cat/CVE-2024-0708
 - wordpress-landing-page-cat/CVE-2024-9226
+- wordpress-ldap-login-password-and-role-manager/CVE-2025-22548
 - wordpress-lead-form-builder/CVE-2024-1416
 - wordpress-leaky-paywall/CVE-2024-33594
 - wordpress-learnpress-import-export/CVE-2025-60200
@@ -9753,6 +9756,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-premmerce-wholesale-pricing/CVE-2025-60192
 - wordpress-premmerce-wishlist/CVE-2025-60191
 - wordpress-preservation-theme/CVE-2026-54859
+- wordpress-pretty-url/CVE-2025-22564
 - wordpress-printy-theme/CVE-2026-54858
 - wordpress-privatecontent/CVE-2025-26966
 - wordpress-privatecontent/CVE-2025-47627
@@ -29164,6 +29168,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-eximious-magazine-theme/CVE-2025-53248
 - wordpress-exit-game-theme/CVE-2025-53429
 - wordpress-jannah-theme/CVE-2025-53334
+
+## wordpress-2025-lot6032-mock
+- wordpress-vooplayer/CVE-2025-22565
 
 ## wordpress-2026-lot112-mock
 - bit-integrations/CVE-2026-15006
