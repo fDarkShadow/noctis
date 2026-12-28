@@ -6354,6 +6354,7 @@ group "default" {
     "wordpress-dirtrav-mock",
     "wordpress-document-embedder-mock",
     "wordpress-don-teconce-shinetheme-core-mock",
+    "wordpress-download-codes-mock",
     "wordpress-duoshuo-mock",
     "wordpress-duplicator-installer-mock",
     "wordpress-dyapress-mock",
@@ -64286,6 +64287,15 @@ target "wordpress-don-teconce-shinetheme-core-mock" {
   context    = "../docker/wordpress-don-teconce-shinetheme-core-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-don-teconce-shinetheme-core-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-download-codes-mock" {
+  name       = "wordpress-download-codes-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-download-codes-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-download-codes-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
