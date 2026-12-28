@@ -7142,6 +7142,7 @@ group "default" {
     "wp-safe-search-4518-mock",
     "wp-saveto-wishlist-mock",
     "wp-sds-mock",
+    "wp-search-reflect-mock",
     "wp-sendpress-2026-mock",
     "wp-seotheme-mock",
     "wp-sevenstars-ofiz-forms-mock",
@@ -71441,6 +71442,15 @@ target "wp-sds-mock" {
   context    = "../docker/wp-sds-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-sds-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-search-reflect-mock" {
+  name       = "wp-search-reflect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-search-reflect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-search-reflect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
