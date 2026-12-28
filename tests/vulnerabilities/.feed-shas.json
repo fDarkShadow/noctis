@@ -13,7 +13,7 @@
   "wordpress-limit-max-ips-per-user/CVE-2025-31455.yaml": "f44deedfba7e313b7b3c9398ebac06684bc0d6bcaf5b044d19a9632e2c277a8f",
   "wordpress-magic-the-gathering-card-tooltips/CVE-2025-26756.yaml": "4a6e0b0b66f21f9ac004c0e70359ebdf926314cd8859934cbc692208b4d8d184",
   "wordpress-mobile-smart/CVE-2025-31021.yaml": "3e571e131c3fd3776bb0fe9a0403adc0bd77ebe515bbf07c9282d7a1860519fc",
-  "wordpress-nanosupport/CVE-2025-31461.yaml": "0a506f3568ef176dc60ab10370fb3374141912dcbf2ae4b9e4f454f4abc74b16",
+  "wordpress-nanosupport/CVE-2025-31461.yaml": "5edc66bb1b8cbae48f0c0a45bb45cb5beb5a547b3d49fb486a3c279df5a8db45",
   "wordpress-replymail/CVE-2025-31029.yaml": "bd2878056c3a0d9e704c05cf4112776327bee541d02ae55e032382198966aca9",
   "wordpress-rizzi-guestbook/CVE-2025-26573.yaml": "ba513a9cdf57cd425fbcc42ad099803d6d2cb3ce812ed70d9377bbedbc64ad9e",
   "wordpress-wp-hide-categories/CVE-2025-31028.yaml": "abf3b57a54903c2d71e356ba1542627abe97d823d763033e1319ce45aadc6d2a",

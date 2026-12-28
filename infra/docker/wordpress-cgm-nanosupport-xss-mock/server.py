@@ -2,7 +2,8 @@
 """WordPress with CGM Event Calendar (CVE-2025-31462) or NanoSupport (CVE-2025-31461).
 WPX_MODE vuln|patched (patched escapes the output; its readme announces a later release).
 WPX_PRODUCT cgm|nano. WPX_PREFIX: subdirectory. WPX_VARIANT: "noform" (the page is not reachable, readme only)
-or "other" (unrelated site that echoes its input).
+"postblocked" (the form
+is served but the POST is refused, as by a firewall) or "other" (unrelated site that echoes its input).
 """
 import html
 import json
@@ -85,6 +86,10 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         length = int(self.headers.get("Content-Length") or 0)
+        if VARIANT == "postblocked":
+            self.rfile.read(length)
+            self._send(403, "Forbidden")
+            return
         self._handle(parse_qs(self.rfile.read(length).decode("utf-8", "replace")))
 
 
