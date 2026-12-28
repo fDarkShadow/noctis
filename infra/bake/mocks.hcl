@@ -747,6 +747,7 @@ group "default" {
     "cgimail-mock",
     "cgit-2117-mock",
     "cgiwebupdate-mock",
+    "cgm-event-calendar-nanosupport-mock",
     "chama-mock",
     "chamilo-28430-mock",
     "chamilo-45144-mock",
@@ -5966,6 +5967,7 @@ group "default" {
     "watchguard-firebox-web-detect-mock",
     "watchguard-ike-mock",
     "watson-lfi-mock",
+    "watu-takings-mock",
     "wavelog-mock",
     "wavlink-sync-mock",
     "wazuh-authd-mock",
@@ -6340,7 +6342,6 @@ group "default" {
     "wordpress-cf7-salesforce-mock",
     "wordpress-cf7-upload-mock",
     "wordpress-cf7integrations-6445-mock",
-    "wordpress-cgm-nanosupport-xss-mock",
     "wordpress-charitable-73994-mock",
     "wordpress-charitable-8791-mock",
     "wordpress-chartify-mock",
@@ -7083,6 +7084,7 @@ group "default" {
     "wp-lot6131-mock",
     "wp-lot6147-mock",
     "wp-lot6155-mock",
+    "wp-lot6164-mock",
     "wp-lot628-mock",
     "wp-lot631-mock",
     "wp-lot711-2026-mock",
@@ -14182,6 +14184,15 @@ target "cgiwebupdate-mock" {
   context    = "../docker/cgiwebupdate-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cgiwebupdate-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cgm-event-calendar-nanosupport-mock" {
+  name       = "cgm-event-calendar-nanosupport-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cgm-event-calendar-nanosupport-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cgm-event-calendar-nanosupport-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -60869,6 +60880,15 @@ target "watson-lfi-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "watu-takings-mock" {
+  name       = "watu-takings-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/watu-takings-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/watu-takings-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wavelog-mock" {
   name       = "wavelog-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -64227,15 +64247,6 @@ target "wordpress-cf7integrations-6445-mock" {
   context    = "../docker/wordpress-cf7integrations-6445-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-cf7integrations-6445-mock:${variant}"]
-  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
-}
-
-target "wordpress-cgm-nanosupport-xss-mock" {
-  name       = "wordpress-cgm-nanosupport-xss-mock-${variant}"
-  matrix     = { variant = ["vuln", "patched"] }
-  context    = "../docker/wordpress-cgm-nanosupport-xss-mock"
-  dockerfile = "Dockerfile.${variant}"
-  tags       = ["noctis/wordpress-cgm-nanosupport-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -70914,6 +70925,15 @@ target "wp-lot6155-mock" {
   context    = "../docker/wp-lot6155-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-lot6155-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-lot6164-mock" {
+  name       = "wp-lot6164-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-lot6164-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-lot6164-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
