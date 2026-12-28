@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """BuddyForms, User Rights Access Manager and Relevanssi readmes. LOT5308_MODE: vuln, patched,
-other (another product's readmes), catchall (same answer to everything)."""
+other (another product's readmes), stale-tag (Relevanssi 4.23.0), catchall (same answer to everything)."""
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from urllib.parse import urlsplit
@@ -17,12 +17,19 @@ PLUGINS = {
 CATCHALL = "".join("=== %s ===\r\nStable tag: trunk\r\n" % p[0] for p in PLUGINS.values())
 
 
+# readme of the Relevanssi 4.23.0 package: the Stable tag is mistyped
+STALE_TAG = ("=== Relevanssi - A Better Search ===\r\nStable tag: 4.2.30\r\n\r\n"
+             "== Changelog ==\r\n= 4.23.0 =\r\n* Fixes.\r\n")
+
+
 def readme(path):
     for slug, (name, vuln, fixed) in PLUGINS.items():
         if path != "/wp-content/plugins/%s/readme.txt" % slug:
             continue
         if MODE == "other":
             name = "Another Plugin"
+        if MODE == "stale-tag" and slug == "relevanssi":
+            return STALE_TAG
         return "=== %s ===\r\nStable tag: %s\r\n" % (name, fixed if MODE == "patched" else vuln)
     return None
 
