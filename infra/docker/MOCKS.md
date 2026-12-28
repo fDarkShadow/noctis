@@ -33610,9 +33610,16 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-rankology-seo/CVE-2025-32491
 - wordpress-tableon/CVE-2025-32569
 
+## wp-readme-apbar-mock
+- wordpress-alphabetic-pagination/CVE-2025-26751
+
 ## wp-readme-uix-map-mock
+- wordpress-acf-link-picker-field/CVE-2025-26746
 - wordpress-acymailing/CVE-2025-24617
+- wordpress-easy-popups/CVE-2025-26774
+- wordpress-fast-flow-dashboard/CVE-2025-26868
 - wordpress-iamport-for-woocommerce/CVE-2025-24609
+- wordpress-magic-the-gathering-card-tooltips/CVE-2025-26756
 - wordpress-uix-page-builder/CVE-2025-24616
 - wordpress-wp-log-action/CVE-2025-24619
 
