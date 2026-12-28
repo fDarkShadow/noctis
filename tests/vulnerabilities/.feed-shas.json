@@ -6744,7 +6744,7 @@
   "joomla/CVE-2026-48896.yaml": "cf2ce54314bcfc5a5e379466fc8316f6d04b9adbe9904e569a335af36c028978",
   "wordpress-document-management-system/CVE-2025-46448.yaml": "272a2c33a081ce775f6579aa2da57b0265c03d242e88a2bbf25dc4cbe288199e",
   "wordpress-kstats-reloaded/CVE-2025-46440.yaml": "e1e91c6694d00d3bc511ef2ad82790ca46ea2843470f529c30f7cfef1ccc9d07",
-  "wordpress-libro-de-reclamaciones/CVE-2025-46446.yaml": "8679da3a547d13c8e8c4c708e482384ea1428a6b55acbab7bed312d6c3ea4fa2",
+  "wordpress-libro-de-reclamaciones/CVE-2025-46446.yaml": "153fde4749b7e97db5d248821938807f277406c28712d8886520ff4771e95e5d",
   "wordpress-theme-blvd-sliders/CVE-2025-46456.yaml": "89e40c809ce6e23e8d05600835288aa548ba70e43cb4478f108acb54881c386f",
   "wordpress-wowhead-tooltips/CVE-2025-46449.yaml": "a1ede09e26e0128262458b4e82105be8149596e8b2390f0f30c4adcc79564ce9",
   "joomla/CVE-2026-48897.yaml": "9c288fa196396f5e11e22e27f02e949f20d9f1f9acfb64cbd4d9c0fb07500741",
