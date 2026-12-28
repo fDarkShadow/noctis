@@ -984,7 +984,7 @@
   "wordpress-about-author/CVE-2025-30808.yaml": "f4d8d63fb86424662c431ff1d60e19e619a44fd63efe254886ddba27b8f693a1",
   "wordpress-wp2leads/CVE-2025-30827.yaml": "ede123d4d537b823144b52a0fa89442c0e5852b7faa21f9782f7046bc8395de0",
   "wordpress-woo-fattureincloud/CVE-2025-30837.yaml": "96b12c17ec0aa526b1752b46a8a7d1d29a882cf4edc86ab1a1f93b2f0010496f",
-  "wordpress-xili-dictionary/CVE-2025-30840.yaml": "581dd02cb4b24ca7eabaea61da609dbea965139cd107c6e3c7a51e5d069d5e56",
+  "wordpress-xili-dictionary/CVE-2025-30840.yaml": "eeafd228416bddde9e5ee936420be70257c2b82545d135d53502c92027ddbc7e",
   "wordpress-watu/CVE-2025-30844.yaml": "edf69b50f6d0a9ff5784b22d282b806e3f4c10264295453a53047d10c23413c9",
   "acti/CVE-2017-3184.yaml": "f22195258eb2435818dda8a966a87efb7433c7d69c217473acc604373e27ec4c",
   "wordpress-enfold-theme/CVE-2024-13693.yaml": "8d53715261822249f1fd35e992be32c2778e9d96cbf443b2428b51119c0ad23a",
