@@ -4779,6 +4779,7 @@ group "default" {
     "redv-signage-mock",
     "redvector-136168-mock",
     "refbase-mock",
+    "regfields-gapp-sharebang-superedit-mock",
     "register-plus-redux-xss-mock",
     "registration-form-woocommerce-54807-mock",
     "regresshion-mock",
@@ -50280,6 +50281,15 @@ target "refbase-mock" {
   context    = "../docker/refbase-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/refbase-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "regfields-gapp-sharebang-superedit-mock" {
+  name       = "regfields-gapp-sharebang-superedit-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/regfields-gapp-sharebang-superedit-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/regfields-gapp-sharebang-superedit-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
