@@ -5454,6 +5454,7 @@ group "default" {
     "terramaster-mock",
     "terramaster-upload-mock",
     "terrascan-mock",
+    "testimonial-visitor-sensor-wp-mock",
     "testlink-7668-mock",
     "testlink-sqli-mock",
     "tetrinet-detect-mock",
@@ -5506,6 +5507,7 @@ group "default" {
     "tikiwiki-4551-mock",
     "tikiwiki-4602-mock",
     "tikiwiki-flv-stream-mock",
+    "tileserver-php-mock",
     "timelive-filedownload-mock",
     "timetics-wp-mock",
     "timetrax-mock",
@@ -56132,6 +56134,15 @@ target "terrascan-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "testimonial-visitor-sensor-wp-mock" {
+  name       = "testimonial-visitor-sensor-wp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/testimonial-visitor-sensor-wp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/testimonial-visitor-sensor-wp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "testlink-7668-mock" {
   name       = "testlink-7668-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -56595,6 +56606,15 @@ target "tikiwiki-flv-stream-mock" {
   context    = "../docker/tikiwiki-flv-stream-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/tikiwiki-flv-stream-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "tileserver-php-mock" {
+  name       = "tileserver-php-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tileserver-php-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tileserver-php-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
