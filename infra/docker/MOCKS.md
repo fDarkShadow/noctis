@@ -4502,6 +4502,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-your-lightbox/CVE-2025-23704
 - wordpress-zielke-project-gallery/CVE-2025-23705
 
+## cve2025-lot6122-mock
+- wordpress-callback-request/CVE-2025-25129
+- wordpress-contact-us-by-lord-linus/CVE-2025-25127
+- wordpress-fb-status-updater/CVE-2025-25124
+- wordpress-woo-oscommerce-sync/CVE-2025-25119
+- wordpress-wpoptin/CVE-2025-25118
+
 ## cve2026-lot468-mock
 - chartbrew/CVE-2026-65980
 - mailu/CVE-2026-85751
