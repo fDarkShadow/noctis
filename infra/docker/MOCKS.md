@@ -26678,6 +26678,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## smtp-vrfy-expn-mock
 - general/smtp-vrfy-expn
 
+## smu-dofollow-eform-mock
+- wordpress-cf7-editor-button/CVE-2025-48345
+- wordpress-eform/CVE-2025-48333
+- wordpress-real-time-validation-for-gravity-forms/CVE-2025-48329
+- wordpress-simple-link-directory-pro/CVE-2025-48297
+- wordpress-smu-manual-dofollow/CVE-2025-49031
+
 ## snapstream-pvs-mock
 - snapstream-pvs/CVE-2001-1108
 

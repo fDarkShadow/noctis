@@ -5208,6 +5208,7 @@ group "default" {
     "smtp-starttls-detect-mock",
     "smtp-starttls-mock",
     "smtp-vrfy-expn-mock",
+    "smu-dofollow-eform-mock",
     "snapstream-pvs-mock",
     "sneeit-framework-mock",
     "snif-path-xss-mock",
@@ -54113,6 +54114,15 @@ target "smtp-vrfy-expn-mock" {
   context    = "../docker/smtp-vrfy-expn-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/smtp-vrfy-expn-mock:${variant}"]
+}
+
+target "smu-dofollow-eform-mock" {
+  name       = "smu-dofollow-eform-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/smu-dofollow-eform-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/smu-dofollow-eform-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "snapstream-pvs-mock" {
