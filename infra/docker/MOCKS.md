@@ -7746,6 +7746,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## hcl-domino-detect-mock
 - lotus-domino/hcl-domino-http-detect
 
+## hcl-inotes-0248-mock
+- lotus-domino/CVE-2025-0248
+
 ## headlessx-redis-mock
 - headlessx/CVE-2026-156301
 
@@ -18322,6 +18325,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## magnolia-4621-mock
 - magnolia/CVE-2013-4621
 
+## magnusbilling-2609-mock
+- magnusbilling/CVE-2025-2609
+
 ## maian-gallery-mock
 - maian-gallery/maian-gallery-search-type-sqli
 
@@ -23435,6 +23441,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## plane-30244-mock
 - plane/CVE-2026-30244
 
+## plane-62716-mock
+- plane/CVE-2025-62716
+
 ## planet-ip-camera-mock
 - planet/planet-ip-camera-default-credentials
 
@@ -24713,6 +24722,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## s3-bucket-listing-mock
 - general/s3-bucket-public-listing
+
+## s3-proxy-27088-mock
+- s3-proxy/CVE-2025-27088
 
 ## s3-proxy-mock
 - s3-proxy/CVE-2026-42882
@@ -31332,6 +31344,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-vidshop-products-mock
 - wordpress-vidshop/CVE-2026-130055
+
+## wordpress-vr-frases-22636-mock
+- wordpress-vr-frases/CVE-2025-22636
 
 ## wordpress-vr-frases-quintet-mock
 - wordpress-activity-o-meter/CVE-2024-13668
