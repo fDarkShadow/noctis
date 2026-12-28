@@ -8,8 +8,9 @@ from mocklib import serve
 
 # AEC_MODE: vuln (catalogue page at /?page_id=4, unescaped), patched (escaped), vuln_front (catalogue on the
 # home page, no readme), version (affected readme, no catalogue page), echo (query echoed outside the catalogue),
-# other (another plugin in the folder).
+# other (another plugin in the folder), once (only the first catalogue probe is answered, later ones get 403).
 MODE = os.environ.get("AEC_MODE", "patched")
+PROBES = []
 
 
 def catalogue(period):
@@ -46,10 +47,13 @@ class Handler(BaseHTTPRequestHandler):
         if MODE == "echo":
             return self._send(200, "<p>data-action=\"courses-catalogue-with-filters\"</p><p>%s</p>" % period)
         if query.get("rest_route") == ["/wp/v2/search"]:
-            if MODE not in ("vuln", "patched"):
+            if MODE not in ("vuln", "patched", "once"):
                 return self._send(200, "[]", "application/json")
             link = "http://%s/?page_id=4" % self.headers.get("Host", "wp.test")
             return self._send(200, json.dumps([{"url": link}], separators=(",", ":")).replace("/", "\\/"), "application/json")
+        if MODE == "once" and query.get("page_id") == ["4"]:
+            PROBES.append(period)
+            return self._send(200, catalogue(period)) if len(PROBES) == 1 else self._send(403, "Forbidden")
         if MODE == "vuln_front" or (MODE in ("vuln", "patched") and query.get("page_id") == ["4"]):
             return self._send(200, catalogue(period))
         self._send(200, "<p>Welcome</p>")
