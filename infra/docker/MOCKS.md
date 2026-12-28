@@ -2404,6 +2404,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## brocade-fabricos-detect-mock
 - brocade-fabricos/brocade-fabricos-detect
 
+## brook-web-mock
+- brook-web/CVE-2026-160555
+
 ## brother-1056-mock
 - brother/CVE-2015-1056
 
@@ -22294,6 +22297,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## oscss-mock
 - oscss/CVE-2011-4713
 
+## oshmi-mock
+- oshmi/CVE-2026-160558
+
 ## ossec-authd-detect-mock
 - ossec-authd/ossec-authd-detect
 
@@ -22520,6 +22526,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## papercut-mock
 - papercut/CVE-2023-27351
+
+## papercut-smtp-mock
+- papercut-smtp/CVE-2026-160657
 
 ## papoo-cms-index-path-xss-mock
 - papoo/papoo-cms-index-path-xss
