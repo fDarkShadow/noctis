@@ -18549,6 +18549,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## machform-mock
 - machform/CVE-2018-6410
 
+## macme-woo-cobwebo-mock
+- wordpress-admin-menu-organizer/CVE-2025-23686
+- wordpress-cobwebo-url/CVE-2025-23688
+- wordpress-macme/CVE-2025-23683
+- wordpress-romancart-on-wordpress/CVE-2025-23685
+- wordpress-woo-store-mode/CVE-2025-23687
+
 ## macos-ds-store-mock
 - macos-x/macos-finder-ds-store-exposure
 
