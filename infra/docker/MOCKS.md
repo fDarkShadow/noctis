@@ -9806,6 +9806,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-relais-2fa/CVE-2024-10245
 - wordpress-responsive-coming-soon/CVE-2024-1136
 - wordpress-responsive-lightbox/CVE-2024-43924
+- wordpress-responsive-lightbox/CVE-2025-15386
 - wordpress-restaurant-reservations/CVE-2024-33596
 - wordpress-restaurant-reservations/CVE-2025-68044
 - wordpress-restaurantconnect-reswidget/CVE-2024-48023
@@ -9853,6 +9854,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-simple-user-registration/CVE-2024-53810
 - wordpress-simple-user-registration/CVE-2025-4334
 - wordpress-simpleform-contact-form-submissions/CVE-2024-10884
+- wordpress-site-reviews/CVE-2025-1232
 - wordpress-slicewp/CVE-2024-47388
 - wordpress-smartcrawl-seo/CVE-2024-3287
 - wordpress-smartseo-theme/CVE-2025-49401
@@ -9982,6 +9984,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-file-upload/CVE-2024-11635
 - wordpress-wp-file-upload/CVE-2024-7301
 - wordpress-wp-full-stripe-free/CVE-2026-62073
+- wordpress-wp-google-maps/CVE-2025-11307
 - wordpress-wp-job-board-pro/CVE-2024-12213
 - wordpress-wp-jobsearch/CVE-2024-47394
 - wordpress-wp-jobsearch/CVE-2025-62025
