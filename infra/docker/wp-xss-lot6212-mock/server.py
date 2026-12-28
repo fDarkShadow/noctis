@@ -50,6 +50,8 @@ def home():
         head += '<link href="%s/css/normalize.css?ver=3.0.2">' % base
         head += '<script src="%s/vendor/team-showcase.js?ver=2.0.1"></script>' % base
         head += '<link href="%s/css/team-showcase.min.css?ver=6.8.1">' % base
+        # a file enqueued with a fixed number is not a release
+        head += '<script src="%s/js/tshowcase.js?ver=1.0"></script>' % base
         if VARIANT == "assets":
             head += '<link href="%s/css/tshowcase.css?ver=%s">' % (base, VERSION)
     return "<html><head>%s</head><body><p>Home</p></body></html>" % head
