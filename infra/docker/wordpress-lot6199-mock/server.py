@@ -64,6 +64,8 @@ class Handler(BaseHTTPRequestHandler):
         if VARIANT == "nopost":
             return self._send(403, "Forbidden")
         form = parse_qs(raw)
+        if VARIANT == "other":
+            return self._send(404, "Not found")
         if SLUG != "b2i-investor-tools" or url.path != f"{PREFIX}/" or "bizid" not in form:
             return self._send(404, "Not found")
         page = "text/html; charset=UTF-8"
