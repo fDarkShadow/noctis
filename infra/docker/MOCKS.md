@@ -31408,6 +31408,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-cubewp-forms/CVE-2024-51651
 - wordpress-posti-shipping/CVE-2024-50512
 
+## wp-acl-lot5410-mock
+- wordpress-jetpack-debug-tools/CVE-2024-56006
+- wordpress-pickplugins-job-board-manager/CVE-2024-55993
+- wordpress-xml-multilanguage-sitemap-generator/CVE-2024-55999
+
 ## wp-adivaha-mock
 - wordpress-adivaha/CVE-2023-54359
 
