@@ -34,10 +34,14 @@ def asset(path, ver):
 def home():
     if MODE == "noreadme":
         tags = [asset("u-design-core/assets/js/jquery.min.js", "3.7.1"),
+                asset("u-design-core/assets/css/frontend.css", "6.4.2"),
                 asset("u-design-core/assets/js/u-design-core.js", "4.14.0")]
     elif MODE == "libs":
         tags = [asset("u-design-core/assets/js/swiper.min.js", "3.4.2"),
                 asset("u-design-core/assets/vendor/thing/thing.js", "1.2.3"),
+                asset("u-design-core/assets/css/aos.css", "2.3.4"),
+                asset("u-design-core/assets/js/tilt.jquery.min.js", "1.2.1"),
+                asset("u-design-core/assets/js/lightgallery.min.js", "1.6.12"),
                 asset("u-design-core/assets/css/frontend.css", "6.4.2")]
         tags.insert(0, '<meta name="generator" content="WordPress 6.4.2">')
     else:
