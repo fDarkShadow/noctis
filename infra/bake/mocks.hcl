@@ -3167,6 +3167,7 @@ group "default" {
     "lot6086-2025-mock",
     "lot6099-2025-mock",
     "lot6104-2025-mock",
+    "lot6134-xss-mock",
     "lot624-2026-mock",
     "lot654-multi-mock",
     "lot678-sqli-mock",
@@ -4692,6 +4693,7 @@ group "default" {
     "quixplorer-download-mock",
     "quixplorer-mock",
     "quiz-maker-6028-mock",
+    "quotes-htaccess-dbtables-codice-leaflet-mock",
     "quotes-llama-56062-mock",
     "qwen-agent-mock",
     "qwerty-cms-mock",
@@ -35813,6 +35815,15 @@ target "lot6104-2025-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "lot6134-xss-mock" {
+  name       = "lot6134-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lot6134-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lot6134-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "lot624-2026-mock" {
   name       = "lot624-2026-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -49453,6 +49464,15 @@ target "quiz-maker-6028-mock" {
   context    = "../docker/quiz-maker-6028-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/quiz-maker-6028-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "quotes-htaccess-dbtables-codice-leaflet-mock" {
+  name       = "quotes-htaccess-dbtables-codice-leaflet-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/quotes-htaccess-dbtables-codice-leaflet-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/quotes-htaccess-dbtables-codice-leaflet-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
