@@ -1,7 +1,7 @@
 {
   "wordpress-affiliate-tools-viet-nam/CVE-2025-23759.yaml": "e8c5e6eefec8cb98f8719eba0d4145de892870dd0bf682548fdb63c815b144ab",
   "wordpress-appreview/CVE-2025-23714.yaml": "60449e0c54136bdc633d8a22152bfb0b2f04b197cc950353e3b7f2b338a4073f",
-  "wordpress-bsk-gravity-forms-custom-validation/CVE-2025-24545.yaml": "8a8f4f04bc50b56418ee4c9ea2406bc848edf1f6fa0d8b45812f6299e2acef59",
+  "wordpress-bsk-gravity-forms-custom-validation/CVE-2025-24545.yaml": "df3e96371d187fe3a096ebdfa82a84a20112b6ad4a073637cfd5bb56eb74dd6b",
   "wordpress-captchelfie/CVE-2025-23620.yaml": "6a4b6533ae0f5e5c5429c9b95e78069fcfc2df1625d07154b7dd1cc9c2ef1fc1",
   "wordpress-catch-duplicate-switcher/CVE-2025-23619.yaml": "b2508a5d84fd391b3da6215543b73470389377b07d7d5791c9271fbdd2a0624f",
   "wordpress-causes/CVE-2025-23621.yaml": "6538864de75bc8a6119b8ccdf5b32f543418e59948831f7a389a42ae4d68af17",
@@ -52,7 +52,7 @@
   "oz-canonical/CVE-2025-22324.yaml": "c04c8cab1afe47c31b57c4df1f3a05095316adb935eb16bf10637ed83d415341",
   "wordpress-push-envoy/CVE-2025-23556.yaml": "b326040be6fb015a9c967d53fd5f57b9c1b3dfab44c1b4e07a87d289f82ce939",
   "wordpress-explore-pages/CVE-2025-23563.yaml": "75a57334109efe758469b1bc1a4cdb6918298e6d042435fa2195c8b186f331f6",
-  "wordpress-wallets/CVE-2025-24544.yaml": "5f1e51422f1d227b38935c0b257257f1832a32ca76940288b5054adf042d0e27",
+  "wordpress-wallets/CVE-2025-24544.yaml": "d6397cad3c30fadf901e18cab104c0e89f37300d41aead93c23b714a40fce2ab",
   "wordpress-wp-fixtag/CVE-2025-23564.yaml": "58a2e447e2c762abe7e85ec867727915b014d23610bb7070a1c9aef7ec7d67e0",
   "wordpress-wibstats/CVE-2025-23565.yaml": "bbbe88f42265b9988b931db7b0b189db3b7f5ccf7d1088bcaf69db806b7b2d42",
   "wordpress-dn-sitemap-control/CVE-2025-23753.yaml": "a6fdc1b1919432b4ad07b49060ddc5282c9e03da9bb42f31d7c9e131bed15907",

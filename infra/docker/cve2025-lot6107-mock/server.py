@@ -6,6 +6,7 @@ MOCK_MODE  vuln (default), patched (fixed release, values stripped), absent (plu
            echo (catch-all that prints the query without any product marker),
            nopage (skt only: vulnerable release, no page holds the donation form)
 MOCK_PREFIX optional directory WordPress lives under
+MOCK_TITLE  optional readme title (BSK releases up to 1.4 carry the former plugin name)
 """
 import json
 import os
@@ -26,6 +27,7 @@ APP = os.environ.get("MOCK_APP", "skt")
 MODE = os.environ.get("MOCK_MODE", "vuln")
 PREFIX = os.environ.get("MOCK_PREFIX", "")
 SLUG, TITLE, VULN, FIXED = APPS[APP]
+TITLE = os.environ.get("MOCK_TITLE", TITLE)
 
 
 class Handler(BaseHTTPRequestHandler):
