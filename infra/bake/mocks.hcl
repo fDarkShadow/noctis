@@ -5157,6 +5157,7 @@ group "default" {
     "snowfox-cms-mock",
     "so-vits-svc-mock",
     "soappy-3242-mock",
+    "social-links-cubepm-introjs-mock",
     "social-web-suite-8352-mock",
     "social-web-suite-mock",
     "socks-proxy-detect-mock",
@@ -53526,6 +53527,15 @@ target "soappy-3242-mock" {
   context    = "../docker/soappy-3242-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/soappy-3242-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "social-links-cubepm-introjs-mock" {
+  name       = "social-links-cubepm-introjs-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/social-links-cubepm-introjs-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/social-links-cubepm-introjs-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
