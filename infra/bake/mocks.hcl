@@ -2011,6 +2011,7 @@ group "default" {
     "gfi-archiver-mock",
     "gforge-mock",
     "ghostscripter-amazon-shop-xss-mock",
+    "ghostwriter-dportfolio-mock",
     "gift-cards-lite-11423-mock",
     "gigs-6901-mock",
     "github-enterprise-mock",
@@ -5035,6 +5036,7 @@ group "default" {
     "shibboleth-sp-mock",
     "shiftcontroller-mock",
     "shinobi-82448-mock",
+    "shipment-tracker-24586-mock",
     "shopper-mock",
     "shopplus-mock",
     "shopzilla-search-xss-mock",
@@ -6549,6 +6551,7 @@ group "default" {
     "wordpress-material-dashboard-6079-mock",
     "wordpress-melhor-envio-13820-mock",
     "wordpress-midtrans-mock",
+    "wordpress-mirror-download-bet-mock",
     "wordpress-missing-authz-lot5156-mock",
     "wordpress-mobilechief-captcha-xss-mock",
     "wordpress-motors-6806-mock",
@@ -25448,6 +25451,15 @@ target "ghostscripter-amazon-shop-xss-mock" {
   context    = "../docker/ghostscripter-amazon-shop-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ghostscripter-amazon-shop-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ghostwriter-dportfolio-mock" {
+  name       = "ghostwriter-dportfolio-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ghostwriter-dportfolio-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ghostwriter-dportfolio-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -52492,6 +52504,15 @@ target "shinobi-82448-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "shipment-tracker-24586-mock" {
+  name       = "shipment-tracker-24586-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/shipment-tracker-24586-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/shipment-tracker-24586-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "shopper-mock" {
   name       = "shopper-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -66063,6 +66084,15 @@ target "wordpress-midtrans-mock" {
   context    = "../docker/wordpress-midtrans-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-midtrans-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-mirror-download-bet-mock" {
+  name       = "wordpress-mirror-download-bet-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-mirror-download-bet-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-mirror-download-bet-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
