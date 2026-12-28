@@ -13458,6 +13458,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-as-password-field/CVE-2025-14996
 - wordpress-asgard/CVE-2024-12715
 - wordpress-asgaros-forum/CVE-2024-22284
+- wordpress-assistant/CVE-2025-53307
 - wordpress-astra-sites/CVE-2021-42360
 - wordpress-astra-sites/CVE-2022-46851
 - wordpress-astra-sites/CVE-2023-41804
@@ -14001,6 +14002,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-gt3-photo-video-gallery/CVE-2025-24707
 - wordpress-gunslinger-theme/CVE-2026-62018
 - wordpress-guten-free-options/CVE-2025-23813
+- wordpress-gutenify/CVE-2025-53324
 - wordpress-gwolle-gb/CVE-2025-24710
 - wordpress-haaken/CVE-2026-104747
 - wordpress-happiness-reports-help-scout/CVE-2024-51778
@@ -14083,6 +14085,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-kadence-woocommerce-email-designer/CVE-2022-3335
 - wordpress-kadence-woocommerce-email-designer/CVE-2023-47186
 - wordpress-kadence-woocommerce-email-designer/CVE-2026-28005
+- wordpress-kalium-theme/CVE-2025-53349
 - wordpress-kbx-pro/CVE-2025-60232
 - wordpress-kintpv-connect/CVE-2024-56233
 - wordpress-klarna-payments/CVE-2024-30477
@@ -15008,6 +15011,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-woocommerce/CVE-2020-29156
 - wordpress-woocommerce/CVE-2022-2099
 - wordpress-woocommerce/CVE-2023-52222
+- wordpress-wooenvato/CVE-2025-53297
 - wordpress-woolentor-addons/CVE-2023-0231
 - wordpress-woolentor-addons/CVE-2023-0232
 - wordpress-woosales/CVE-2025-30631
@@ -25131,6 +25135,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## raptive-debugtoggle-easypoll-mock
 - raptive-ads/CVE-2025-32554
+- raptive-ads/CVE-2025-53319
 - wordpress-wp-debug-toggle/CVE-2025-32561
 - wordpress-wp-easy-poll/CVE-2025-32562
 
