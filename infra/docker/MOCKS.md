@@ -9799,6 +9799,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-goldenblatt-theme/CVE-2025-60214
 - wordpress-golo-theme/CVE-2025-4797
 - wordpress-goodlayers-core/CVE-2024-11200
+- wordpress-google-font-fix/CVE-2025-30614
 - wordpress-google-map-professional/CVE-2024-13220
 - wordpress-goza-theme/CVE-2025-10134
 - wordpress-goza-theme/CVE-2025-10690
@@ -9853,7 +9854,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-laboom-theme/CVE-2025-31632
 - wordpress-landing-page-cat/CVE-2024-0708
 - wordpress-landing-page-cat/CVE-2024-9226
+- wordpress-latest-custom-post-type-updates/CVE-2025-30616
 - wordpress-lbg-vp2-html5-bottom/CVE-2025-27005
+- wordpress-lbg_vp_youtube_vimeo_addon_visual_composer/CVE-2025-30626
 - wordpress-ldap-login-password-and-role-manager/CVE-2025-22548
 - wordpress-lead-form-builder/CVE-2024-1416
 - wordpress-leaky-paywall/CVE-2024-33594
@@ -10001,6 +10004,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-puca-theme/CVE-2025-30992
 - wordpress-push-notification-for-post-and-buddypress/CVE-2024-12407
 - wordpress-putter-theme/CVE-2025-69147
+- wordpress-quick-localization/CVE-2025-30607
 - wordpress-quirky-theme/CVE-2026-54857
 - wordpress-racquet-theme/CVE-2025-69369
 - wordpress-rafflepress/CVE-2024-32827
@@ -34181,6 +34185,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wpticket-15011-mock
 - wordpress-wp-ticket/CVE-2026-15011
+
+## wptobe-signinup-mock
+- wordpress-wptobe-signinup/CVE-2025-30611
 
 ## wptouch-path-disclosure-mock
 - wordpress/wptouch-path-disclosure
