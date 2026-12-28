@@ -461,7 +461,7 @@
   "wordpress-wp-members/CVE-2024-9231.yaml": "ea2c8632151973d8b3084441d8be447fa2367c7f480d57b1178ff9fb456f080a",
   "wordpress-wp-migrate-2-aws/CVE-2024-12408.yaml": "2a4552d6373d8e78778e423d08abe9f9fe450b2e0cd9fe04a656aa33c77533b5",
   "wordpress-yith-woocommerce-gift-cards/CVE-2024-0870.yaml": "69a90b26bc4cdf7b0c52743712e5a4dec1f4a6cbc8985ed0d08c9220b87fc68d",
-  "wordpress-zenphotopress/CVE-2025-28924.yaml": "1fa7a2406273f8d6073b5e9b8a3b1ece9b73356d5c2f6b3d6481838fb88f08ea",
+  "wordpress-zenphotopress/CVE-2025-28924.yaml": "89afb10a0bde24592eb05c4eb79710c669a6870dc37fcb226f8db3de02813a34",
   "wordpress-zynith-seo/CVE-2024-43939.yaml": "84565ff02c598919f9e137b8679b13bffbaeda55a30fe7843adc919366dc6873",
   "zanborpanel/CVE-2026-160554.yaml": "1dcd22181c6a1053488de42cefc3e5ba8be46430a149e203563a2957d15d5f1f",
   "zenml/CVE-2024-5062.yaml": "fc00e126a71228500689d96eb37addf9fac2155327155f531b825b81d0194a21",
