@@ -1,7 +1,7 @@
 {
   "wordpress-acymailing/CVE-2025-24617.yaml": "558c2f805b18b05d41e46fef874cb7908011eca8a1c056623809871d1511e750",
   "wordpress-advance-wp-query-search-filter/CVE-2025-26743.yaml": "84f24b8d99a88a3de4a55824c4627ba3fdbe8d706421f68eb3a29151c44f68d4",
-  "wordpress-wp-cards/CVE-2025-30547.yaml": "a0ddf8116525f85855692fac619220471d9d68274174e64f757b8b4d61efe875",
+  "wordpress-wp-cards/CVE-2025-30547.yaml": "eed05be5e9a4768e240bada38be35eca3f4ab26e60baf9385ab5f6d411c5c9d0",
   "wordpress-breezing-forms/CVE-2025-30520.yaml": "527528baf86a5ed121a6e0b8939a48c7314fde2da823a33cb19950f28f242ebd",
   "wordpress-ok-poster-group/CVE-2025-30544.yaml": "943f9713b68dfe199ddc637abb48b4dfc0a0b0bdc4d34ddfde7856e2d881d596",
   "wordpress-advanced-post-search/CVE-2025-30548.yaml": "5b5c79624def481d8f6520e5252158d4bfd32bd1918dd06031eea62b22588e83",

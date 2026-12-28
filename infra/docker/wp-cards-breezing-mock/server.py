@@ -3,6 +3,7 @@
 
 MOCK_PRODUCT: cards | breezing. WCB_MODE=vuln reflects the input the way the plugin does (slashed by WordPress,
 not HTML-escaped), patched escapes it. MOCK_SINK=absent serves the pages without the card or form frame.
+MOCK_ESCAPE=unslashed (patched only) removes WordPress's backslashes before escaping.
 MOCK_STABLE: announced Stable tag. MOCK_TITLE replaces the product name in the readme.
 """
 import html
@@ -30,6 +31,8 @@ def readme():
 
 
 def slashed(value):
+    if os.environ.get("MOCK_ESCAPE", "") == "unslashed" and not VULN:
+        return html.escape(value)
     value = value.replace("\\", "\\\\").replace('"', '\\"').replace("'", "\\'")
     return value if VULN else html.escape(value)
 
