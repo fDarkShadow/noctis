@@ -20367,5 +20367,10 @@
   "wordpress-custom-coming-soon/CVE-2025-23836.yaml": "5417934347dfed067845aa29eb7415042f1eee8325c25f26ff5d7938cf578190",
   "wordpress-legal-plus/CVE-2025-23835.yaml": "4f2abb9367305777f7c0a8ac971ccebe5c8860c67cc5ae0252236a28e02a8819",
   "wordpress-one-backend-language/CVE-2025-23837.yaml": "3484b823399aa4264c05da63dcd3d07899624d45e865877d395ee24bed9f91c1",
-  "wordpress-sticky-chat-button/CVE-2025-23839.yaml": "1778a30ac4ac0aa7c6763175fddab1d9aaae19553840641b7bfeeea1e64003d4"
+  "wordpress-sticky-chat-button/CVE-2025-23839.yaml": "1778a30ac4ac0aa7c6763175fddab1d9aaae19553840641b7bfeeea1e64003d4",
+  "wordpress-team-showcase-cm/CVE-2025-49247.yaml": "1f89affeaa05fd2ea497ee7482f149934390f30842c496f23721d5db88ab66d6",
+  "wordpress-drone-theme/CVE-2025-49249.yaml": "a6bb6bfba16b227d8d0d587bd1214408256a92efea7d41d4d7ac0cb0a554d24b",
+  "wordpress-ultimate-reviews/CVE-2025-49266.yaml": "01c40a6f922867818114cfb5d74dba99d496e8f1d3ec0a76ffd3b97e33deee9e",
+  "wordpress-neom-blog/CVE-2025-49274.yaml": "b11b04d4cc174e618b8fa272517ec34c11b0e5a429109d9e5771cd93d58409a3",
+  "wordpress-off-canvas-sidebars/CVE-2025-49290.yaml": "223b875dd8d966a82af4b6cac296924001ec69ce400abf74c0699efb768acd74"
 }
