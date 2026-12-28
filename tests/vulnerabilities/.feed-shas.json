@@ -1,6 +1,6 @@
 {
   "forticlientems/CVE-2024-32119.yaml": "1603d0153600655a66453882f29712bc348bcf974cf04c8e0530e14f245cf477",
-  "juniper-junos/CVE-2024-30391.yaml": "4cc44d4d4d4e70c3c16fdf893d2354ef2d4eb39ab22c1a2865904b4406869ae8",
+  "juniper-junos/CVE-2024-30391.yaml": "40e85758df4ec0b0c4d41bc8e22b27c492ff8ce276cb7fce75a2d0a7a0c6d872",
   "wordpress-better-messages/CVE-2024-13697.yaml": "5c10b3296c34d9132a3322bbb6a6ef9b381c481c1ed580a22817ec02c421b218",
   "wordpress-mollie-payments/CVE-2024-6448.yaml": "64f7a9262df4c985642176366f6185e72ee27423d98602f45ae01d3a0f46cc20",
   "github-enterprise/CVE-2024-6336.yaml": "3c3c80da11e8d8384411794c25351d14802c09febd7c350cb9a9b1725bb5486d",
