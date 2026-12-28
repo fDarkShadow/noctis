@@ -3515,6 +3515,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## codimd-mock
 - codimd/CVE-2024-38353
+- codimd/codimd-anonymous-image-upload
 
 ## codoforum-hybridauth-mock
 - codoforum/codoforum-hybridauth-install-xss
