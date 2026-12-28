@@ -1,0 +1,122 @@
+# Looked at once per web port when a scan asks for detectors: without a Joomla, the
+# tests tagged `joomla` cannot find anything. Same construction as wordpress.yaml:
+# the scan's web crawl first, then the usual directories. Its finding only opens the
+# gate, it is not part of the scan's results.
+uid: 9b7e2f14-3c86-4d0a-a1f5-6e2b8c4d7a93
+name: "Joomla presence"
+description: "Looks for the marks of a Joomla (component links, media/system scripts, administrator login, core manifest, installer) in the pages a crawl reaches and in the usual directories. A port that does not answer, or hides behind an authentication, throttling or server error, counts as present."
+severity: info
+gates: [joomla]
+# Tag a test `joomla` only when it cannot find anything without a Joomla.
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: crawl
+    action: http_crawl
+    port: "{{port}}"
+    store_as: crawl
+
+  - id: read-crawl
+    action: script
+    store_as: linked
+    code: |
+      let paths = crawl.assets;
+      for list in [crawl.pages, crawl.dirs, crawl.endpoints] {
+        for e in list { paths.push(e.path); }
+      }
+      for e in crawl.endpoints {
+        if "option" in e.params && `${e.params.option}`.starts_with("com_") { paths.push("/components/com_"); }
+      }
+      let hit = paths.find(|p| p.contains("/components/com_") || p.contains("/media/system/")
+          || p.contains("/media/jui/"));
+      if hit == () { "absent" } else { "present: the site links to " + hit }
+
+  - id: linked-verdict
+    action: match
+    source: linked
+    pattern: "^present"
+    on_match:
+      finding:
+        title: "Joomla present"
+        description: "The site links to a Joomla."
+        remediation: "None: this only selects the tests to run."
+        qod: 50
+        evidence: "{{linked}}"
+      stop: true
+
+  - id: reset
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: "", headers: {}}
+    loop:
+      var: path
+      over:
+        - "/"
+        - "/administrator/"
+        - "/administrator/manifests/files/joomla.xml"
+        - "/media/system/js/core.js"
+        - "/joomla/"
+        - "/joomla/administrator/"
+        - "/joomla/administrator/manifests/files/joomla.xml"
+        - "/joomla/media/system/js/core.js"
+        - "/cms/"
+        - "/cms/administrator/"
+        - "/cms/administrator/manifests/files/joomla.xml"
+        - "/cms/media/system/js/core.js"
+        - "/portal/"
+        - "/portal/administrator/"
+        - "/portal/administrator/manifests/files/joomla.xml"
+        - "/portal/media/system/js/core.js"
+        - "/shop/"
+        - "/shop/administrator/"
+        - "/shop/administrator/manifests/files/joomla.xml"
+        - "/shop/media/system/js/core.js"
+        - "/site/"
+        - "/site/administrator/"
+        - "/site/administrator/manifests/files/joomla.xml"
+        - "/site/media/system/js/core.js"
+        - "/installation/index.php"
+        - "/joomla/installation/index.php"
+
+  - id: ask
+    action: http_request
+    method: GET
+    path: "{{path}}"
+    port: "{{port}}"
+    tls_insecure: true
+    timeout_secs: 10
+    store_as: r
+
+  # status 0: the request got no reply. A 404 may echo the path asked for, so its body
+  # does not count. installer pages are often forbidden on their own: a 401/403 on a
+  # .php path hides nothing else.
+  - id: judge
+    action: script
+    store_as: seen
+    code: |
+      let body = tolower(r.body);
+      let marks = ["content=\"joomla", "joomla!", "com_login", "/components/com_", "option=com_",
+                   "/media/system/", "/media/jui/", "joomla.javascripttext"];
+      if r.status != 404 && marks.some(|m| body.contains(m)) {
+        "present: page " + path
+      } else if r.status == 0 || r.status >= 500 || r.status == 429
+          || ((r.status == 401 || r.status == 403) && !path.ends_with(".php")) {
+        "present: no clear answer on " + path
+      } else {
+        "absent"
+      }
+
+  - id: verdict
+    action: match
+    source: seen
+    pattern: "^present"
+    on_match:
+      finding:
+        title: "Joomla present"
+        description: "A Joomla is, or may be, served on this port."
+        remediation: "None: this only selects the tests to run."
+        qod: 50
+        evidence: "{{seen}}"
+      stop: true
