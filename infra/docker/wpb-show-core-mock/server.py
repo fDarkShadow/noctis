@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Mock of the wpb-show-core subscribe.php reflection (CVE-2024-1956).
+"""Mock of the wpb-show-core reflections: subscribe.php (CVE-2024-1956) and jplayer_twitter_ver_1.php (CVE-2024-1292).
 
 WPB_MODE: vuln (countries echoed raw), subdir (same under /blog), patched (escaped),
 catchall (every path echoes the field), textplain (raw echo served as text/plain).
@@ -7,7 +7,7 @@ catchall (every path echoes the field), textplain (raw echo served as text/plain
 import html
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
-from urllib.parse import parse_qs
+from urllib.parse import parse_qs, urlsplit
 
 from mocklib import serve
 
@@ -15,6 +15,7 @@ MODE = os.environ.get("WPB_MODE", "patched")
 PATH = "/wp-content/plugins/wpb-show-core/auto-suggest-categories/subscribe.php"
 if MODE == "subdir":
     PATH = "/blog" + PATH
+PLAYER = PATH.replace("auto-suggest-categories/subscribe.php", "modules/jplayer_new/jplayer_twitter_ver_1.php")
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -41,7 +42,16 @@ class Handler(BaseHTTPRequestHandler):
         self._send(200, f'<input type="hidden" name="countries" value="{value}">', ct)
 
     def do_GET(self):
-        self._send(404, "Not found")
+        # CVE-2024-1292: the audio player page writes its query values back.
+        url = urlsplit(self.path)
+        if url.path != PLAYER and MODE != "catchall":
+            return self._send(404, "Not found")
+        query = parse_qs(url.query)
+        name, slug = (query.get(k, [""])[0] for k in ("podcastName", "podcastSlug"))
+        if MODE == "patched":
+            name, slug = html.escape(name, quote=True), html.escape(slug, quote=True)
+        ct = "text/plain" if MODE == "textplain" else "text/html; charset=UTF-8"
+        self._send(200, f'<div data-slug="{slug}">{name}</div>', ct)
 
 
 if __name__ == "__main__":
