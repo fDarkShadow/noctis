@@ -3030,6 +3030,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## chuanhuchatgpt-mock
 - chuanhuchatgpt/CVE-2024-2217
 
+## church-seo-doodlez-nearest-meta-mock
+- wordpress-meta-accelerator/CVE-2025-25164
+- wordpress-uncomplicated-seo/CVE-2025-25158
+- wordpress-wp-church-center/CVE-2025-25157
+- wordpress-wp-find-your-nearest/CVE-2025-25161
+- wordpress-wpdoodlez/CVE-2025-25159
+
 ## churchcrm-25895-mock
 - churchcrm/CVE-2024-25895
 
