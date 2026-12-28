@@ -22,7 +22,7 @@
   "wordpress-pesapal-for-woocommerce/CVE-2025-30579.yaml": "fccf2abe447eb3ed18f1a4e3e8f6c924172c02ce4e945d22a348569a48a92b0f",
   "wordpress-related-posts-via-categories/CVE-2025-30602.yaml": "312b853d32dab9caafc7bfcd3132a8b06c83b773226dc39e0a1873fc405de297",
   "wordpress-sidebartabs/CVE-2025-26587.yaml": "a68520423ebfe0a625c00c39d7d0e7df22dbc31636556226355016576b40e3df",
-  "wordpress-tidekey/CVE-2025-30563.yaml": "5f13ce83ba6f16e5543d2064936e92cfb5ba1d65353f20b87b6379d66e13aa2e",
+  "wordpress-tidekey/CVE-2025-30563.yaml": "c688408cd44fad2f0440e9367a15606173320ea2b7d0bdad835feebd623ba96c",
   "wordpress-tiki-time/CVE-2025-23986.yaml": "16be1bc95cf445474f3257c958ac807665682760d8c1f712b4a7537e01bd62cb",
   "wordpress-tijaji/CVE-2025-23983.yaml": "f1d365c81f81b453599e825b558fee100f8f9c9945e0362097a61b5d78181a85",
   "wordpress-fare-calculator/CVE-2025-23982.yaml": "2c1cf8a483824fe2664f16c7c52111ffd49b04fac503e2a73f24caf4877f3075",
