@@ -223,6 +223,11 @@ remote target, where more of the time is spent waiting for replies, including st
 (10 s by default) against services that don't answer the way a test expects. Every web port
 adds a run of the web tests.
 
+Within one scan, the reply to a plain `GET` (no body, custom header or query string) is shared
+by the tests that have only read so far, so the home page or a plugin's `readme.txt` is fetched
+once rather than by every test that looks at it. Replies that set a cookie, server errors and
+`429` are fetched again each time.
+
 To go faster, narrow `tests` to the products you run. Raising `concurrency` (up to 100) helps
 most against slow targets; on this local one it saved little.
 The server indexes the feeds on the first scan that reads them (about 2 s for the whole

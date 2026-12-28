@@ -291,6 +291,14 @@ resp.body_md5    string          ‚Üê MD5 (lowercase hex) of the RAW body bytes ‚
                                    (`body` is lossy UTF-8, so `md5(resp.body)` is wrong for binary files)
 ```
 
+**Shared GETs** (`src/engine/shared_get.rs`): a `GET` / `HEAD` step with no `body:`,
+`headers:` or query string may be answered with the reply another test of the scan got for
+that URL. This stops as soon as the test does anything else (POST, custom header, query,
+socket step, `sleep`, `wait_oob`), on a second read of the same URL, and for a feed that reads
+`.duration_ms`. Replies with `Set-Cookie`, status 5xx / 408 / 429, and failures are never
+shared. A test that must see a change made outside its own steps has to send a header or a
+query string. Tests that count the requests a server receives must account for it.
+
 All `http_request` steps of a scan with the same `follow_redirects` / `tls_insecure` /
 `timeout_secs` / `http_version` share one client, so kept-alive connections are reused across
 tests (idle ones are dropped after 1 s; no cookie store). A check that needs a connection of
