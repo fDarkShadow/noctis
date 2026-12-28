@@ -25,6 +25,7 @@ All notable changes to noctis are documented here.
 
 - **feeds:** 2,914 new tests since 1.2.0, for a total of 19,359 tests covering 18,168 CVEs (most are not listed one by one below)
 - **oob:** Accept OOB callbacks under `/printers/<token>` for issued tokens (#21094)
+- **engine:** `udp_probe` steps sharing a `source_port` take turns instead of falling back to an ephemeral port (#18132)
 - **tests:** Biagiotti Membership, ARForms, Store Locator CVE-2024 (lot 4017) (#17509)
 - **feeds:** Five 2024 WordPress plugin CVEs (lot 4010) (#17524)
 - **feeds:** Add CVE-2024-24578, -29895, -30247 and -3605 tests (#17604)
