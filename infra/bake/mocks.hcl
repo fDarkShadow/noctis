@@ -2137,6 +2137,7 @@ group "default" {
     "hawki-25976-mock",
     "haxcms-mock",
     "hcl-domino-detect-mock",
+    "hcl-inotes-0248-mock",
     "headlessx-redis-mock",
     "healthd-detect-mock",
     "heateor-loginizer-swift-mock",
@@ -3190,6 +3191,7 @@ group "default" {
     "magmi-download-file-mock",
     "magmi-mock",
     "magnolia-4621-mock",
+    "magnusbilling-2609-mock",
     "maian-gallery-mock",
     "mailcow-41959-mock",
     "mailenable-0389-mock",
@@ -4436,6 +4438,7 @@ group "default" {
     "plain-http-on-tls-mock",
     "planaday-lot5216-mock",
     "plane-30244-mock",
+    "plane-62716-mock",
     "planet-ip-camera-mock",
     "planet-uni-nms-mock",
     "planet-wgs-switch-mock",
@@ -4819,6 +4822,7 @@ group "default" {
     "rvr-tex-mock",
     "rvx-bulk-mock",
     "s3-bucket-listing-mock",
+    "s3-proxy-27088-mock",
     "s3-proxy-mock",
     "s40-cms-xss-mock",
     "saas-composer-mock",
@@ -6651,6 +6655,7 @@ group "default" {
     "wordpress-videowall-xss-mock",
     "wordpress-vidshop-filemanager-mock",
     "wordpress-vidshop-products-mock",
+    "wordpress-vr-frases-22636-mock",
     "wordpress-vr-frases-quintet-mock",
     "wordpress-watchtowerhq-mock",
     "wordpress-wc-sudan-payment-gateway-mock",
@@ -26491,6 +26496,15 @@ target "hcl-domino-detect-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "hcl-inotes-0248-mock" {
+  name       = "hcl-inotes-0248-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hcl-inotes-0248-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hcl-inotes-0248-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "headlessx-redis-mock" {
   name       = "headlessx-redis-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -35908,6 +35922,15 @@ target "magnolia-4621-mock" {
   context    = "../docker/magnolia-4621-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/magnolia-4621-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "magnusbilling-2609-mock" {
+  name       = "magnusbilling-2609-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/magnusbilling-2609-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/magnusbilling-2609-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -47065,6 +47088,15 @@ target "plane-30244-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "plane-62716-mock" {
+  name       = "plane-62716-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/plane-62716-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/plane-62716-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "planet-ip-camera-mock" {
   name       = "planet-ip-camera-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -50469,6 +50501,15 @@ target "s3-bucket-listing-mock" {
   context    = "../docker/s3-bucket-listing-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/s3-bucket-listing-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "s3-proxy-27088-mock" {
+  name       = "s3-proxy-27088-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/s3-proxy-27088-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/s3-proxy-27088-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -66892,6 +66933,15 @@ target "wordpress-vidshop-products-mock" {
   context    = "../docker/wordpress-vidshop-products-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-vidshop-products-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-vr-frases-22636-mock" {
+  name       = "wordpress-vr-frases-22636-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-vr-frases-22636-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-vr-frases-22636-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
