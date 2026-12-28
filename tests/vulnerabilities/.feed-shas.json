@@ -7106,7 +7106,7 @@
   "wordpress-countdown-with-background/CVE-2025-27002.yaml": "d3cf639b9e796e817979f636606b1a59b8546574e5964ed1498dc869e7c43cd9",
   "wordpress-famous-grid-gallery/CVE-2025-27004.yaml": "f075a69d78a58311515d023ffdda1f5bad3a0ef304fd5e88a5d4ccdcbc809882",
   "wordpress-lbg-vp2-html5-bottom/CVE-2025-27005.yaml": "06309c6d7ba3e4544144307f44951fb140d12abd460adca32f111f8b3ad1cfcf",
-  "wordpress-lbg-vp2-html5-rightside/CVE-2025-32123.yaml": "fe98408f3c950a6a125e12306374c9be0ef2f3adf31170681ddcd12476f909e7",
+  "wordpress-lbg-vp2-html5-rightside/CVE-2025-32123.yaml": "5fb32f80eb4e39f4f5727e0c5320fed428ae6576a42874edec9fc832698e0767",
   "wordpress-hostiko-theme/CVE-2025-27014.yaml": "85f32c1f3e5c46ab51c1e5c6cc4d2fe26b45c017eb73ea207c0d38a76dbfb664",
   "wordpress-hydro-theme/CVE-2025-31428.yaml": "ea45c64e79b243951834de8426cd49f9ba2fd008431006157d0322b90cc920ed",
   "wordpress-wp-bookmarks/CVE-2025-31431.yaml": "35a6349315ef36ae74e5b07a073b8f31ae3fb3b10a4b62aa9570e095edc1d9b8",
