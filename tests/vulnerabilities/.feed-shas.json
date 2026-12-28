@@ -1,6 +1,11 @@
 {
   "wordpress-crowdfunding-for-woocommerce/CVE-2025-32628.yaml": "eae11e520469401e2eb03fa72d4c577d4b0a81576b50fcf3f8460a12ea629114",
   "wordpress-wp-businessdirectory/CVE-2025-32630.yaml": "e8b5fd8a924deaf84b46f295204ac2fee014e32072a60acb2571dad2ea49a56e",
+  "infility-global/CVE-2025-47652.yaml": "6517237015d6b32c1233c0aa0b6d75cb12a0fcc0c543e4fab37c2abecfc158a0",
+  "wordpress-bmi-adultkid-calculator/CVE-2025-47618.yaml": "7d982b353bfa05b6221d3583ac83161b08edae50ae2933e3978288579d1e1859",
+  "wordpress-school-management/CVE-2025-47574.yaml": "c1fd434197b1bf50a232b1a093005b790870d84fee4a2b5395ed0b1fb34f7556",
+  "wordpress-school-management/CVE-2025-47613.yaml": "13c5b79c38c3e779d6c98d822118ddf46c9132e3e36647d179ac5ff197e1643e",
+  "wordpress-user-meta/CVE-2025-47611.yaml": "e67163a2a240d480a35777ca997a5e063cb69b0e2f9ddfc2620d83058c394b88",
   "wordpress-automatic-ban-ip/CVE-2025-32632.yaml": "1c2cf3a8ab65a19c43b32958568b623a562de51247070366fa5ca5ab98c98ff3",
   "wordpress-contest-code-checker/CVE-2025-32634.yaml": "c79af75a3d0732829bbd7c764dbc3937cec4a94e09dcace4376ca33e92ba0a0e",
   "wordpress-wp-donate/CVE-2025-32637.yaml": "382128c26d911e55c7df3306966083147e8d08c3a0e80207d7f331b4f774002a",
