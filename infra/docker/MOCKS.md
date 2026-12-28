@@ -9987,6 +9987,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-lh-login-page/CVE-2025-23547
 - wordpress-lighthouse-theme/CVE-2025-58902
 - wordpress-like-on-vkontakte/CVE-2024-54424
+- wordpress-likert-survey-master/CVE-2025-53426
 - wordpress-limit-max-ips-per-user/CVE-2025-31455
 - wordpress-line-agency-theme/CVE-2025-69175
 - wordpress-listingeasy-theme/CVE-2025-30955
@@ -10298,6 +10299,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-traveler-theme/CVE-2025-26898
 - wordpress-traveler-theme/CVE-2025-52714
 - wordpress-traveler-theme/CVE-2025-64373
+- wordpress-triss-theme/CVE-2025-53423
 - wordpress-tutor-lms/CVE-2024-3553
 - wordpress-udesign-theme/CVE-2024-4077
 - wordpress-ultimate-addons-contact-form-7/CVE-2026-100386
@@ -34318,6 +34320,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-sendpress-2026-mock
 - wordpress-sendpress/CVE-2026-92988
 - wordpress-sendpress/CVE-2026-93855
+
+## wp-seo-pyramid-mock
+- wordpress-seo-pyramid/CVE-2025-53427
 
 ## wp-seotheme-mock
 - wordpress-seotheme/CVE-2023-54352
