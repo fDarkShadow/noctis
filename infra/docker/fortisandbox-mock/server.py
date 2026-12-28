@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""FortiSandbox JSON-RPC mock (CVE-2026-25089 / CVE-2026-26083). Modes: vuln (4.4.8), v5 (5.0.3),\nfixed_old (4.4.9 still answering), patched (session refused), other (another product)."""
+"""FortiSandbox JSON-RPC mock (CVE-2026-25089 / CVE-2026-26083). Modes: vuln (4.4.8), v5 (5.0.3),\nfixed_old (4.4.9 still answering),\nv447 / v448 / v502 (CVE-2025-52436 boundaries), patched (session refused), other (another product)."""
 import json
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -20,7 +20,8 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
     VERSIONS = {"vuln": "v4.4.8,build0412,251007 (GA)", "v5": "v5.0.3,build0110 (GA)",
-                "fixed_old": "v4.4.9,build0420 (GA)"}
+                "fixed_old": "v4.4.9,build0420 (GA)",
+                "v447": "v4.4.7,build0405 (GA)", "v448": "v4.4.8,build0412 (GA)", "v502": "v5.0.2,build0100 (GA)"}
 
     def do_POST(self):
         self.rfile.read(int(self.headers.get("Content-Length") or 0))
