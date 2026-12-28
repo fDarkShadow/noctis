@@ -728,6 +728,7 @@ group "default" {
     "cf-auth-proxy-mock",
     "cf7-math-captcha-phlox-kbucket-mock",
     "cforms-wolf-wpzoom-mock",
+    "cgc-ip-bypass-mock",
     "cgi-irc-0050-mock",
     "cgiemail-cgicso-xss-mock",
     "cgiemail-mock",
@@ -13842,6 +13843,15 @@ target "cforms-wolf-wpzoom-mock" {
   context    = "../docker/cforms-wolf-wpzoom-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cforms-wolf-wpzoom-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cgc-ip-bypass-mock" {
+  name       = "cgc-ip-bypass-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cgc-ip-bypass-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cgc-ip-bypass-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
