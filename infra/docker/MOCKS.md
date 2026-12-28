@@ -9674,6 +9674,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-awesome-responsive-photo-gallery/CVE-2024-12403
 - wordpress-awesome-twitter-feeds/CVE-2025-23451
 - wordpress-backupease/CVE-2026-97241
+- wordpress-bbpress-simple-advert-units/CVE-2025-53228
 - wordpress-bbpress2-shortcode-whitelist/CVE-2025-39432
 - wordpress-belingogeo/CVE-2025-47603
 - wordpress-bet-wc-2018-russia/CVE-2024-49637
@@ -9737,6 +9738,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-cnvrse/CVE-2025-69394
 - wordpress-colorlib-coming-soon/CVE-2024-1473
 - wordpress-coming-soon-maintenance-mode/CVE-2024-1475
+- wordpress-comments-capcha-box/CVE-2025-53226
 - wordpress-configure-smtp/CVE-2024-27192
 - wordpress-connector-civicrm-mcrestface/CVE-2025-32551
 - wordpress-contact-form-7-campaign-monitor-extension/CVE-2024-44019
@@ -9790,6 +9792,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-dzs-restaurantmenu/CVE-2025-29014
 - wordpress-dzs-videogallery/CVE-2025-32300
 - wordpress-dzs-videogallery/CVE-2025-47552
+- wordpress-e-boekhouden/CVE-2025-53225
 - wordpress-e2pdf/CVE-2024-37415
 - wordpress-easy-code-snippets/CVE-2024-11464
 - wordpress-easy-custom-auto-excerpt/CVE-2024-3312
@@ -9798,6 +9801,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-easy-pixels/CVE-2024-5479
 - wordpress-easy-set-favicon/CVE-2024-33645
 - wordpress-easy-social-share-buttons-brianbrey/CVE-2024-8729
+- wordpress-easy-taxonomy-images/CVE-2025-53231
 - wordpress-easyeat-theme/CVE-2025-53433
 - wordpress-easyjobs/CVE-2024-43997
 - wordpress-ebook-store/CVE-2025-7437
@@ -10183,6 +10187,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-risk-warning-bar/CVE-2024-49638
 - wordpress-robokassa/CVE-2024-47395
 - wordpress-robokassa/CVE-2025-49958
+- wordpress-rockon-theme/CVE-2025-53229
 - wordpress-rsvpmaker/CVE-2025-31552
 - wordpress-s2member/CVE-2025-58998
 - wordpress-s2member/CVE-2025-62023
