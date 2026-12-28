@@ -9649,6 +9649,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-copypress-theme/CVE-2025-69118
 - wordpress-copyscape-premium/CVE-2024-47644
 - wordpress-corbesier-theme/CVE-2025-69119
+- wordpress-countdown-with-background/CVE-2025-27002
 - wordpress-country-blocker/CVE-2024-11459
 - wordpress-couponxxl-theme/CVE-2025-60220
 - wordpress-crawlomatic/CVE-2025-4389
@@ -9733,6 +9734,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-export-woocommerce/CVE-2024-9377
 - wordpress-faith-hope-theme/CVE-2025-52768
 - wordpress-fami-sales-popup/CVE-2025-25141
+- wordpress-famous-grid-gallery/CVE-2025-27004
 - wordpress-fancy-product-designer/CVE-2025-12570
 - wordpress-fantastic-elasticsearch/CVE-2024-13221
 - wordpress-faq-builder-ays/CVE-2024-11458
@@ -9792,6 +9794,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-hocwp-extensions/CVE-2024-9930-active
 - wordpress-homey-login-register/CVE-2024-11951
 - wordpress-homey-theme/CVE-2024-51800
+- wordpress-hostiko-theme/CVE-2025-27014
 - wordpress-hostmev2-theme/CVE-2025-68907
 - wordpress-hot-coffee-theme/CVE-2025-69108
 - wordpress-icdsoft-reseller-store/CVE-2024-54320
@@ -9827,6 +9830,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-laboom-theme/CVE-2025-31632
 - wordpress-landing-page-cat/CVE-2024-0708
 - wordpress-landing-page-cat/CVE-2024-9226
+- wordpress-lbg-vp2-html5-bottom/CVE-2025-27005
 - wordpress-ldap-login-password-and-role-manager/CVE-2025-22548
 - wordpress-lead-form-builder/CVE-2024-1416
 - wordpress-leaky-paywall/CVE-2024-33594
@@ -10150,6 +10154,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-widget-google-reviews/CVE-2025-12499
 - wordpress-widgets-controller/CVE-2024-25926
 - wordpress-windsor-theme/CVE-2026-66563
+- wordpress-wireless-butler/CVE-2025-26997
 - wordpress-wise-chat/CVE-2025-3774
 - wordpress-wishlist-member/CVE-2024-37110
 - wordpress-wishlist-member/CVE-2024-37111
