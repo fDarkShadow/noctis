@@ -28611,6 +28611,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-nuss-theme/CVE-2025-52804
 - wordpress-sala-theme/CVE-2025-52803
 
+## uxsniff-shipping-video-mock
+- wordpress-dn-shipping-by-weight/CVE-2025-32535
+- wordpress-html5-video-player-with-playlist/CVE-2025-32536
+- wordpress-ux-sniff/CVE-2025-32532
+- wordpress-workbox-video-from-vimeo-youtube-plugin/CVE-2025-32534
+
 ## uz801-mock
 - elinktek-uz801/CVE-2026-105104
 

@@ -5816,6 +5816,7 @@ group "default" {
     "usvn-4719-mock",
     "uvdesk-mock",
     "uxper-leyka-maya-youtube-mock",
+    "uxsniff-shipping-video-mock",
     "uz801-mock",
     "v-webmail-mock",
     "vacron-mock",
@@ -59539,6 +59540,15 @@ target "uxper-leyka-maya-youtube-mock" {
   context    = "../docker/uxper-leyka-maya-youtube-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/uxper-leyka-maya-youtube-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "uxsniff-shipping-video-mock" {
+  name       = "uxsniff-shipping-video-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/uxsniff-shipping-video-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/uxsniff-shipping-video-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
