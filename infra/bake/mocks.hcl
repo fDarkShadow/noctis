@@ -6928,6 +6928,7 @@ group "default" {
     "wp-frontend-file-delete-mock",
     "wp-fsml-lfi-mock",
     "wp-gametabs-4531-mock",
+    "wp-gbgallery-cart66-affiliatelinks-mock",
     "wp-gde-mock",
     "wp-geo-mashup-4062-mock",
     "wp-give-5939-mock",
@@ -69533,6 +69534,15 @@ target "wp-gametabs-4531-mock" {
   context    = "../docker/wp-gametabs-4531-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-gametabs-4531-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-gbgallery-cart66-affiliatelinks-mock" {
+  name       = "wp-gbgallery-cart66-affiliatelinks-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-gbgallery-cart66-affiliatelinks-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-gbgallery-cart66-affiliatelinks-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
