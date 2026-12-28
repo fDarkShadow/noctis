@@ -279,6 +279,14 @@
           (expected ≥ {{ expected_qod }})
       when: expected_result == 'vulnerable' and expected_qod | int > 0
 
+    # Optional upper bound: proves a stronger branch did not fire (e.g. a proof that must not succeed).
+    - name: Assert QoD stays at or below expected_max_qod
+      ansible.builtin.assert:
+        that:
+          - (scan_findings.json | map(attribute='qod') | list | max) <= expected_max_qod
+        fail_msg: "A finding exceeds expected_max_qod={{ expected_max_qod }}"
+      when: expected_result == 'vulnerable' and expected_max_qod is defined
+
     - name: "{{ cve_id }} — Assert TRUE NEGATIVE"
       ansible.builtin.assert:
         that: findings_count | int == 0

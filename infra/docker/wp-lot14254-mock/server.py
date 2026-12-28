@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # Lot 14254 WordPress mock. LOT14254_APP = acfe | findall | tiare | dtlms.
 # vuln / patched via LOT14254_MODE. LOT14254_VARIANT: noform, otherplugin, nomember,
-# noreadme, libsonly, mixed, echo.
+# noreadme, libsonly, mixed, echo, nodump (acfe: the render call answers 200 without any dump).
 import os
 import re
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -79,6 +79,9 @@ class Handler(BaseHTTPRequestHandler):
         if (APP == "acfe" and self.path == "/wp-admin/admin-ajax.php"
                 and form.get("action") == ["acfe/form/render_form_ajax"] and form.get("nonce") == [NONCE]):
             name = form.get("form[name]", [""])[0]
+            if VARIANT == "nodump":
+                self._send(200, '<form class="acfe-form"></form>')
+                return
             if VULN and form.get("form[render]") == ["var_dump"] and re.fullmatch(r"[0-9a-f-]{1,64}", name):
                 self._send(200, '<form class="acfe-form">array(2) {\n  ["ID"]=>\n  int(0)\n  ["name"]=>\n  string(%d) "%s"\n}\n</form>' % (len(name), name))
                 return
