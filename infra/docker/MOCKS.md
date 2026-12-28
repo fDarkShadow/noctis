@@ -5843,6 +5843,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## elemata-cms-sqli-mock
 - elemata/elemata-cms-id-sql-injection
 
+## elex-statistics-reviews-karazal-listinghub-mock
+- karazal/CVE-2025-46657
+- wordpress-elex-helpdesk/CVE-2025-9343
+- wordpress-listinghub/CVE-2025-12551
+- wordpress-wp-customer-reviews/CVE-2025-14452
+- wordpress-wp-statistics/CVE-2025-9816
+
 ## elfinder-26960-mock
 - elfinder/CVE-2022-26960
 

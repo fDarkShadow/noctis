@@ -1587,6 +1587,7 @@ group "default" {
     "electrolink-mock",
     "eleforms-testimonial-funnelforms-wp-mock",
     "elemata-cms-sqli-mock",
+    "elex-statistics-reviews-karazal-listinghub-mock",
     "elfinder-26960-mock",
     "elite-bulletin-board-mock",
     "elitecms-mock",
@@ -21552,6 +21553,15 @@ target "elemata-cms-sqli-mock" {
   context    = "../docker/elemata-cms-sqli-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/elemata-cms-sqli-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "elex-statistics-reviews-karazal-listinghub-mock" {
+  name       = "elex-statistics-reviews-karazal-listinghub-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/elex-statistics-reviews-karazal-listinghub-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/elex-statistics-reviews-karazal-listinghub-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
