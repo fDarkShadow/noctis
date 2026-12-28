@@ -18609,6 +18609,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-sms-alert/CVE-2025-26984
 - wordpress-zooeffect/CVE-2025-26954
 
+## lot6157-xss-mock
+- wordpress-activity-reactions-buddypress/CVE-2025-31006
+- wordpress-billplz-cf7/CVE-2025-31007
+- wordpress-elite-video-player/CVE-2025-30988
+- wordpress-simply-rets/CVE-2025-31011
+- wordpress-themify-folo-theme/CVE-2025-31013
+
 ## lot624-2026-mock
 - branda/CVE-2025-14998
 - fts-monitoring/CVE-2025-71458
