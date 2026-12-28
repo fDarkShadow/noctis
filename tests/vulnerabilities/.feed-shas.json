@@ -5,7 +5,7 @@
   "wordpress-cbx-accounting/CVE-2025-23622.yaml": "b30425b5a5e12b09a70db6fac820ea12ea0ff45ddc6b8171e405f05723245332",
   "wordpress-cf7-ccavenue/CVE-2025-23623.yaml": "12ff3388626c5faa1b094fe4d04ae1bddbd3096b7e314c8d6d4d5cdde1c52f35",
   "wordpress-content-mirror/CVE-2025-23769.yaml": "25f40c6ac777a08479d92a2ef2d485216908e9c5e22d113f2f5d8ee8500a09f8",
-  "wordpress-easy-bet/CVE-2025-23787.yaml": "57ea555a041c2bc86841cba2c4844fb1a74a670f919cba4717775ddf3ac7dacc",
+  "wordpress-easy-bet/CVE-2025-23787.yaml": "23e21dea14613c552b0f987382ea0949e95bea7a8a10377334c00ea64dca68d6",
   "wordpress-email-to-download/CVE-2025-23786.yaml": "4a849afa98bb65c1919f4c17879345afba61aca51a298cc88c5f7c38d655d94f",
   "wordpress-emarksheet/CVE-2025-23599.yaml": "1037fdfe20894eb913ca9d15bd19b8bfd7d19e54404b5f4813f67aa898b4674e",
   "wordpress-featured-page-widget/CVE-2025-22569.yaml": "89c9d09e7066a7ffeb4169e4945893d9e3e73fe85812edefc4d510209ead60e4",
