@@ -2,7 +2,8 @@
 """WordPress mock for Photo Express for Google, Teleport, Arrow Maps and WP Colorful Tag Cloud.
 
 MOCK_PRODUCT picks the plugin. MOCK_MODE: vuln, patched, other (another plugin's readme at the same
-path), inactive (photo express: files present, the hook does not run), reflector (every URL echoes
+path), inactive (photo express: files present, the hook does not run),
+dropprobe (photo express: the probe request is closed without a reply), reflector (every URL echoes
 the error parameter, no plugin installed). MOCK_PREFIX moves WordPress to a subdirectory.
 """
 import html
@@ -66,6 +67,9 @@ class Handler(BaseHTTPRequestHandler):
                 text = stable("Another Plugin", "Something else.", "0.1")
             return self._send(200, text, "text/plain")
         if PRODUCT == "photoexpress" and path == "/wp-admin/admin-post.php":
+            if MODE == "dropprobe":
+                self.close_connection = True
+                return None
             if MODE == "vuln":
                 return self._send(200, error)
             if MODE == "patched":
