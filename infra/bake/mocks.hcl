@@ -3652,6 +3652,7 @@ group "default" {
     "myscada-mypro-47407-mock",
     "myserver-2516-mock",
     "myserver-mock",
+    "myshouts-58916-mock",
     "mysql-enterprise-monitor-detect-mock",
     "mysql-mock",
     "mysql-starttls-detect-mock",
@@ -40218,6 +40219,15 @@ target "myserver-mock" {
   context    = "../docker/myserver-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/myserver-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "myshouts-58916-mock" {
+  name       = "myshouts-58916-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/myshouts-58916-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/myshouts-58916-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

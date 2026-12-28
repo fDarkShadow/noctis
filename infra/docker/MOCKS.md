@@ -13446,6 +13446,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-anonymous-restricted-content/CVE-2024-0909
 - wordpress-anotte-theme/CVE-2025-49436
 - wordpress-anual-archive/CVE-2023-0178
+- wordpress-ap-honeypot/CVE-2025-58855
 - wordpress-apppresser/CVE-2026-121852
 - wordpress-ar-for-woocommerce/CVE-2026-14352
 - wordpress-ar-for-wordpress/CVE-2026-14327
@@ -13459,6 +13460,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-atarim-visual-collaboration/CVE-2024-2793
 - wordpress-atarim-visual-collaboration/CVE-2025-24570
 - wordpress-atarim-visual-collaboration/CVE-2025-26993
+- wordpress-auction-feed/CVE-2025-58671
 - wordpress-auto-affiliate-links/CVE-2026-7330
 - wordpress-auto-coupons/CVE-2024-35733
 - wordpress-automate-hub/CVE-2024-11377
@@ -13647,6 +13649,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-contact-manager/CVE-2025-1028
 - wordpress-contact-manager/CVE-2025-68853
 - wordpress-content-manager-light/CVE-2025-24771
+- wordpress-content-table/CVE-2025-58857
 - wordpress-contentoptin/CVE-2025-23589
 - wordpress-contest-gallery/CVE-2024-11103
 - wordpress-contest-gallery/CVE-2025-1513
@@ -14043,6 +14046,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-inline-tweets/CVE-2025-22570
 - wordpress-instant-appointment/CVE-2026-15282
 - wordpress-instawp-connect/CVE-2026-114428
+- wordpress-institutions-directory/CVE-2025-58638
 - wordpress-integrio-core/CVE-2026-34894
 - wordpress-interactive-geo-maps/CVE-2025-32525
 - wordpress-interactive-uk-map/CVE-2024-56267
@@ -20411,6 +20415,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## myserver-mock
 - myserver/myserver-dirlist-xss
+
+## myshouts-58916-mock
+- wordpress-myshouts-shoutbox/CVE-2025-58916
 
 ## mysql-enterprise-monitor-detect-mock
 - mysql-enterprise-monitor/mysql-enterprise-monitor-detect
