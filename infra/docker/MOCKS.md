@@ -9939,7 +9939,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-landing-page-cat/CVE-2024-0708
 - wordpress-landing-page-cat/CVE-2024-9226
 - wordpress-latest-custom-post-type-updates/CVE-2025-30616
+- wordpress-lbg-audio5-html5-shoutcast-sticky/CVE-2025-48168
 - wordpress-lbg-audio8-html5-radio-ads/CVE-2025-31925
+- wordpress-lbg-audio8-html5-radio-ads/CVE-2025-48163
+- wordpress-lbg-universal-video-player-addon-visual-composer/CVE-2025-48170
 - wordpress-lbg-vp2-html5-bottom/CVE-2025-27005
 - wordpress-lbg-vp2-html5-rightside/CVE-2025-32123
 - wordpress-lbg_vp_youtube_vimeo_addon_visual_composer/CVE-2025-30626
@@ -10172,6 +10175,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-sign-up-sheets/CVE-2024-6020
 - wordpress-sign-up-sheets/CVE-2025-49393
 - wordpress-simple-al-slider/CVE-2024-5729
+- wordpress-simple-business-directory-pro/CVE-2025-48162
 - wordpress-simple-file-list/CVE-2025-54021
 - wordpress-simple-form/CVE-2026-118235
 - wordpress-simple-membership-custom-messages/CVE-2025-24660
@@ -10275,6 +10279,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-vavo-core/CVE-2026-28570
 - wordpress-vayu-blocks/CVE-2024-10124
 - wordpress-vcita/CVE-2024-5791
+- wordpress-verge3d/CVE-2025-48241
 - wordpress-vibebp/CVE-2024-56039
 - wordpress-vikappointments/CVE-2026-15918
 - wordpress-vikappointments/CVE-2026-87115
