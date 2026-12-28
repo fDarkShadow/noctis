@@ -3500,6 +3500,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cockpit-cms-mock
 - cockpit-cms/CVE-2026-58467
 
+## codazon-theme-mock
+- codazon-themes/CVE-2025-60991
+
 ## code100x-8890-mock
 - code100x/CVE-2026-8890
 
@@ -6811,6 +6814,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - fortios/CVE-2015-7361
 
 ## fortisandbox-mock
+- fortisandbox/CVE-2025-52436
 - fortisandbox/CVE-2026-25089
 - fortisandbox/CVE-2026-26083
 
@@ -6834,6 +6838,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## four-faith-mock
 - four-faith/CVE-2024-9644
+
+## foxcms-mock
+- foxcms/CVE-2025-55422
 
 ## foxel-mock
 - foxel/CVE-2026-121555
@@ -16928,6 +16935,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## koha-lateissues-mock
 - koha/CVE-2025-22954
+- koha/CVE-2025-52360
 
 ## koha-mock
 - koha/CVE-2011-4715
@@ -28032,6 +28040,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## visa-acceptance-mock
 - wordpress-visa-acceptance-solutions/CVE-2026-3461
+
+## visionatrix-mock
+- visionatrix/CVE-2025-49126
 
 ## visual-synapse-mock
 - visual-synapse/CVE-2010-3743
