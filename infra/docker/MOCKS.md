@@ -5606,6 +5606,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dsgvo-google-web-fonts-mock
 - wordpress-dsgvo-google-web-fonts-gdpr/CVE-2026-3535
 
+## dsgvo-lot6100-mock
+- wordpress-custom-users-order/CVE-2025-23858
+- wordpress-essential-wp-real-estate/CVE-2025-23857
+- wordpress-eu-dsgvo-helper/CVE-2025-23866
+- wordpress-file-search/CVE-2025-23867
+- wordpress-wp-block-pack/CVE-2025-23874
+
 ## dsx-communication-device-detect-mock
 - dsx/dsx-communication-device-detect
 
