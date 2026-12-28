@@ -4919,6 +4919,7 @@ group "default" {
     "seagate-personal-cloud-sqli-mock",
     "seagate-personal-cloud-users-mock",
     "seagull-mock",
+    "search-heading-themes-mock",
     "search-network-query-xss-mock",
     "searchblox-3597-mock",
     "seaweedfs-mock",
@@ -51384,6 +51385,15 @@ target "seagull-mock" {
   context    = "../docker/seagull-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/seagull-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "search-heading-themes-mock" {
+  name       = "search-heading-themes-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/search-heading-themes-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/search-heading-themes-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

@@ -13641,6 +13641,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-lifterlms/CVE-2020-6008
 - wordpress-lifterlms/CVE-2024-0377
 - wordpress-lifterlms/CVE-2024-13619
+- wordpress-lijit-search/CVE-2025-22778
 - wordpress-limit-login-attempts-reloaded/CVE-2023-5525
 - wordpress-link-whisper/CVE-2024-27992
 - wordpress-link-whisper/CVE-2025-11262
@@ -14489,6 +14490,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-booking-system/CVE-2019-12239
 - wordpress-wp-bulk-delete/CVE-2024-47352
 - wordpress-wp-bulk-sms/CVE-2024-11434
+- wordpress-wp-bulletin-board/CVE-2025-22776
 - wordpress-wp-central/CVE-2020-9043
 - wordpress-wp-cerber/CVE-2022-0429
 - wordpress-wp-cerber/CVE-2022-2939
@@ -25144,6 +25146,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## seagull-mock
 - seagull/CVE-2010-3212
+
+## search-heading-themes-mock
+- wordpress-moseter-theme/CVE-2025-22790
+- wordpress-offset-writing-theme/CVE-2025-22791
+- wordpress-polka-dots-theme/CVE-2025-22789
 
 ## search-network-query-xss-mock
 - search-network/search-network-query-xss
