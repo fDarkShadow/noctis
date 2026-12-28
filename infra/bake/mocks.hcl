@@ -607,6 +607,7 @@ group "default" {
     "bpsearch-fvplayer-xss-mock",
     "brainkeeper-corp-search-xss-mock",
     "breach-3587-mock",
+    "breadcrumbs-pipes-alike-mock",
     "breakcalendar-version-mock",
     "breeze-pdfinvoices-seopress-aidwp-mock",
     "brekeke-pbx-mock",
@@ -2875,6 +2876,7 @@ group "default" {
     "kiwire-mock",
     "kiwix-1032-mock",
     "kkfileview-mock",
+    "kkwangen-antiddos-viperbar-mock",
     "klaviyo-havoc-lot4190-mock",
     "klik-socialmediawebsite-mock",
     "kloxo-mock",
@@ -7069,7 +7071,7 @@ group "default" {
     "wp-lot61-mock",
     "wp-lot6116-mock",
     "wp-lot6131-mock",
-    "wp-lot6148-mock",
+    "wp-lot6147-mock",
     "wp-lot628-mock",
     "wp-lot631-mock",
     "wp-lot711-2026-mock",
@@ -12908,6 +12910,15 @@ target "breach-3587-mock" {
   context    = "../docker/breach-3587-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/breach-3587-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "breadcrumbs-pipes-alike-mock" {
+  name       = "breadcrumbs-pipes-alike-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/breadcrumbs-pipes-alike-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/breadcrumbs-pipes-alike-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -33207,6 +33218,15 @@ target "kkfileview-mock" {
   context    = "../docker/kkfileview-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/kkfileview-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "kkwangen-antiddos-viperbar-mock" {
+  name       = "kkwangen-antiddos-viperbar-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/kkwangen-antiddos-viperbar-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/kkwangen-antiddos-viperbar-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -70773,12 +70793,12 @@ target "wp-lot6131-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
-target "wp-lot6148-mock" {
-  name       = "wp-lot6148-mock-${variant}"
+target "wp-lot6147-mock" {
+  name       = "wp-lot6147-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
-  context    = "../docker/wp-lot6148-mock"
+  context    = "../docker/wp-lot6147-mock"
   dockerfile = "Dockerfile.${variant}"
-  tags       = ["noctis/wp-lot6148-mock:${variant}"]
+  tags       = ["noctis/wp-lot6147-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

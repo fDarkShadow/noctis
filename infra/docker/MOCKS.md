@@ -2406,6 +2406,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## breach-3587-mock
 - general/CVE-2013-3587
 
+## breadcrumbs-pipes-alike-mock
+- wordpress-alike/CVE-2025-28975
+- wordpress-dzs-wootable/CVE-2025-28999
+- wordpress-front-editor/CVE-2025-28988
+- wordpress-sb-breadcrumbs/CVE-2025-28978
+- wordpress-wp-pipes/CVE-2025-28977
+
 ## breakcalendar-version-mock
 - breakcalendar/breakcalendar-xss-version
 
@@ -17345,6 +17352,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## kkfileview-mock
 - kkfileview/CVE-2026-95140
+
+## kkwangen-antiddos-viperbar-mock
+- wordpress-gnucommerce/CVE-2025-26564
+- wordpress-rocket-wp-mobile/CVE-2025-26563
+- wordpress-viperbar/CVE-2025-26557
+- wordpress-wp-contact-form-iii/CVE-2025-26560
+- wordpress-wpantiddos/CVE-2025-26556
 
 ## klaviyo-havoc-lot4190-mock
 - havoc/CVE-2024-41570
@@ -33637,12 +33651,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-sidebartabs/CVE-2025-26587
 - wordpress-ttt-crop/CVE-2025-26588
 
-## wp-lot6148-mock
-- wordpress-alike/CVE-2025-28975
-- wordpress-dzs-wootable/CVE-2025-28999
-- wordpress-front-editor/CVE-2025-28988
-- wordpress-sb-breadcrumbs/CVE-2025-28978
-- wordpress-wp-pipes/CVE-2025-28977
+## wp-lot6147-mock
+- wordpress-backwp/CVE-2025-28956
+- wordpress-evangelische-termine/CVE-2025-28960
+- wordpress-fancybox-plus/CVE-2025-28935
+- wordpress-simple-post-series/CVE-2025-28934
+- wordpress-wp-wall/CVE-2025-28968
 
 ## wp-lot628-mock
 - wordpress-academy/CVE-2025-15521
