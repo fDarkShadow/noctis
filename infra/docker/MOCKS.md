@@ -9676,6 +9676,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-bitly-linker/CVE-2025-23674
 - wordpress-blockons/CVE-2025-14360
 - wordpress-blockons/blockons-protected-post-disclosure
+- wordpress-blog-designer-pro/CVE-2025-47694
+- wordpress-blog-designer-pro/CVE-2025-47696
 - wordpress-blogpoet-theme/CVE-2024-43998
 - wordpress-booking-activities/CVE-2026-97248
 - wordpress-bookingpress-pro/CVE-2026-68566
@@ -9851,6 +9853,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-file-icons/CVE-2025-27288
 - wordpress-filestack-upload/CVE-2024-11462
 - wordpress-finag-theme/CVE-2025-60237
+- wordpress-fix-multiple-redirects/CVE-2025-48092
 - wordpress-flagged-content/CVE-2025-27284
 - wordpress-flashfader/CVE-2025-27279
 - wordpress-flatnews-theme/CVE-2025-32305
@@ -9984,6 +9987,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-loginpress-pro/CVE-2025-7444
 - wordpress-lucas-string-replace/CVE-2024-8734
 - wordpress-macro-admin-email-data-optin-calculator/CVE-2025-26730
+- wordpress-magic-slider/CVE-2025-48094
 - wordpress-mailchimp-forms-by-mailmunch/CVE-2024-8726
 - wordpress-mailchimp-top-bar/CVE-2024-9210
 - wordpress-mailmunch/CVE-2024-8735
@@ -10297,6 +10301,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-vcita/CVE-2024-5791
 - wordpress-verge3d/CVE-2025-48241
 - wordpress-vibebp/CVE-2024-56039
+- wordpress-video-blogster-lite/CVE-2025-47689
 - wordpress-video-player-youtube-vimeo/CVE-2025-48159
 - wordpress-vikappointments/CVE-2026-15918
 - wordpress-vikappointments/CVE-2026-87115
@@ -19804,6 +19809,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## miniorange-estate-blanka-mock
 - wordpress-blanka-theme/CVE-2025-48090
+- wordpress-blog-designer-pro/CVE-2025-47694
 - wordpress-blog-designer-pro/CVE-2025-47696
 - wordpress-essential-real-estate/CVE-2025-48126
 - wordpress-miniorange-discord-integration/CVE-2025-47672
@@ -23359,6 +23365,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - passwords-manager/CVE-2024-12613
 - qanything/CVE-2024-12864
 - wp-extended/CVE-2024-13184
+
+## password-only-login-mock
+- wordpress-password-only-login/CVE-2025-48093
 
 ## password-protect-mock
 - password-protect/CVE-2004-1647
