@@ -4785,6 +4785,7 @@ group "default" {
     "redvector-136168-mock",
     "refbase-mock",
     "register-plus-redux-xss-mock",
+    "registration-aide-gallery-mock",
     "registration-form-woocommerce-54807-mock",
     "regresshion-mock",
     "remote-api-mock",
@@ -50343,6 +50344,15 @@ target "register-plus-redux-xss-mock" {
   context    = "../docker/register-plus-redux-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/register-plus-redux-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "registration-aide-gallery-mock" {
+  name       = "registration-aide-gallery-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/registration-aide-gallery-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/registration-aide-gallery-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
