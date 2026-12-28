@@ -31296,6 +31296,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-migrate-post/CVE-2025-25170
 - wordpress-staff-directory-pro/CVE-2025-25165
 
+## wordpress-lot6142-mock
+- wordpress-booking-ultra-pro/CVE-2025-27345
+- wordpress-rebuild-permalinks/CVE-2025-27346
+- wordpress-simple-email-subscriber/CVE-2025-27354
+- wordpress-vice-versa/CVE-2025-27350
+- wordpress-wumii-related-posts/CVE-2025-27352
+
 ## wordpress-lot634-mock
 - wordpress-listee/CVE-2025-12981
 - wordpress-tutor-lms/CVE-2025-13673

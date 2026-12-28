@@ -1,5 +1,10 @@
 {
   "wordpress-acymailing/CVE-2025-24617.yaml": "558c2f805b18b05d41e46fef874cb7908011eca8a1c056623809871d1511e750",
+  "wordpress-booking-ultra-pro/CVE-2025-27345.yaml": "54074c0f69f50a057d9e66db288909e130bac1c60bc37ae278be76d572de9afd",
+  "wordpress-rebuild-permalinks/CVE-2025-27346.yaml": "15721d1fdae5d1aec0036b4703345268c67b0f660bcceda4ca1adb959c493953",
+  "wordpress-vice-versa/CVE-2025-27350.yaml": "fa1a7e08f1ea01569c38d547a4aec31bb366d713e8c587423a949439ebe57b21",
+  "wordpress-wumii-related-posts/CVE-2025-27352.yaml": "a6da9bc7ed6a5babb94f010f90cda67862942c0e0b3a834f37fb6772be7f7c75",
+  "wordpress-simple-email-subscriber/CVE-2025-27354.yaml": "0368325ba0b8186f97a86f745a18048dfb0856b5cfa49ef9fa0ca9a0305c24ab",
   "wordpress-affiliate-tools-viet-nam/CVE-2025-23759.yaml": "e8c5e6eefec8cb98f8719eba0d4145de892870dd0bf682548fdb63c815b144ab",
   "wordpress-albumreviewer/CVE-2025-25070.yaml": "a6080899febfe21bbaa2ea9ff63bb3baf3f54509f60e5184d187557893f9796a",
   "wordpress-appreview/CVE-2025-23714.yaml": "60449e0c54136bdc633d8a22152bfb0b2f04b197cc950353e3b7f2b338a4073f",
