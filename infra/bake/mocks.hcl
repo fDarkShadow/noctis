@@ -2258,6 +2258,7 @@ group "default" {
     "hpkp-hsts-on-http-mock",
     "hpux-ftpd-mock",
     "hserver-mock",
+    "hss-swift-footer-mock",
     "hsts-detect-mock",
     "ht-contactform-mock",
     "htdig-2010-mock",
@@ -27621,6 +27622,15 @@ target "hserver-mock" {
   context    = "../docker/hserver-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/hserver-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "hss-swift-footer-mock" {
+  name       = "hss-swift-footer-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hss-swift-footer-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hss-swift-footer-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
