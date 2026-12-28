@@ -25967,6 +25967,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## soappy-3242-mock
 - soappy/CVE-2014-3242
 
+## social-links-cubepm-introjs-mock
+- wordpress-cubepm/CVE-2025-23574
+- wordpress-dx-sales-crm/CVE-2025-23575
+- wordpress-internal-links-generator/CVE-2025-23571
+- wordpress-intro-js-tours/CVE-2025-23576
+- wordpress-social-links/CVE-2025-23570
+
 ## social-web-suite-8352-mock
 - social-web-suite/CVE-2024-8352
 
