@@ -39,7 +39,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def _form(self, value):
         # "closed": registration disabled, WordPress redirects away from the form
-        if VARIANT == "closed":
+        if VARIANT in ("closed", "closed_noheader"):
             return self._send(302, "", location=f"{PREFIX}/wp-login.php?registration=disabled")
         if VARIANT == "other":
             field = ""
@@ -62,6 +62,8 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(404, "Not found")
         if VARIANT == "other":
             return self._send(200, "=== Another Plugin ===\nStable tag: 1.0.0\n")
+        if VARIANT == "closed_noheader":
+            return self._send(200, "Stop Registration Spam\nStable tag: 1.22\n" if MODE == "vuln" else LATER)
         return self._send(200, AFFECTED if MODE == "vuln" else LATER)
 
     def do_POST(self):
