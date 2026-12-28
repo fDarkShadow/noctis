@@ -332,6 +332,7 @@ group "default" {
     "arris-docsis-snmp-mock",
     "arris-muhttpd-mock",
     "arsc-mock",
+    "arsocial-rosters-xss-mock",
     "artemis-mock",
     "artica-2053-mock",
     "artica-2054-mock",
@@ -10455,6 +10456,15 @@ target "arsc-mock" {
   context    = "../docker/arsc-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/arsc-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "arsocial-rosters-xss-mock" {
+  name       = "arsocial-rosters-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/arsocial-rosters-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/arsocial-rosters-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
