@@ -600,6 +600,7 @@ group "default" {
     "brainkeeper-corp-search-xss-mock",
     "breach-3587-mock",
     "breakcalendar-version-mock",
+    "breeze-pdfinvoices-seopress-aidwp-mock",
     "brekeke-pbx-mock",
     "brewthology-mock",
     "brickcom-camera-detect-mock",
@@ -737,6 +738,7 @@ group "default" {
     "chamilo-45144-mock",
     "chamilo-cstudio-mock",
     "chamilo-mock",
+    "chamilo-openid-mock",
     "chamilo-pens-mock",
     "chamilo-tags-sqli-mock",
     "chanjet-crm-mock",
@@ -12671,6 +12673,15 @@ target "breakcalendar-version-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "breeze-pdfinvoices-seopress-aidwp-mock" {
+  name       = "breeze-pdfinvoices-seopress-aidwp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/breeze-pdfinvoices-seopress-aidwp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/breeze-pdfinvoices-seopress-aidwp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "brekeke-pbx-mock" {
   name       = "brekeke-pbx-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -13897,6 +13908,15 @@ target "chamilo-mock" {
   context    = "../docker/chamilo-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/chamilo-mock:${variant}"]
+}
+
+target "chamilo-openid-mock" {
+  name       = "chamilo-openid-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/chamilo-openid-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/chamilo-openid-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "chamilo-pens-mock" {
