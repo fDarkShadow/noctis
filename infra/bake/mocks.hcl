@@ -7294,6 +7294,7 @@ group "default" {
     "xstore-4165-mock",
     "xstore-price-sqli-mock",
     "xtel-detect-mock",
+    "xtra-flx-easy-zazzle-mock",
     "xtreamerpro-traversal-mock",
     "xuezhuli-filesharing-mock",
     "xuezhuli-filesharing-web-detect-mock",
@@ -72749,6 +72750,15 @@ target "xtel-detect-mock" {
   context    = "../docker/xtel-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/xtel-detect-mock:${variant}"]
+}
+
+target "xtra-flx-easy-zazzle-mock" {
+  name       = "xtra-flx-easy-zazzle-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/xtra-flx-easy-zazzle-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/xtra-flx-easy-zazzle-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "xtreamerpro-traversal-mock" {
