@@ -10556,5 +10556,7 @@
   "CVE-2024-6288": {"primary":[],"secondary":[4.7]},
   "CVE-2026-160555": {"primary":[9.8],"secondary":[]},
   "CVE-2026-160558": {"primary":[7.5],"secondary":[]},
-  "CVE-2026-160657": {"primary":[9.8],"secondary":[]}
+  "CVE-2026-160657": {"primary":[9.8],"secondary":[]},
+  "CVE-2025-24017": {"primary":[6.1],"secondary":[7.6]},
+  "CVE-2025-53528": {"primary":[],"secondary":[7.6]}
 }
