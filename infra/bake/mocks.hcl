@@ -6583,6 +6583,7 @@ group "default" {
     "wordpress-readabler-dinatur-mock",
     "wordpress-real3d-flipbook-32694-mock",
     "wordpress-realteo-mock",
+    "wordpress-reflect-lot6061-mock",
     "wordpress-register-plus-4402-mock",
     "wordpress-register-plus-redux-path-disclosure-mock",
     "wordpress-registrationmagic-15403-mock",
@@ -66320,6 +66321,15 @@ target "wordpress-realteo-mock" {
   context    = "../docker/wordpress-realteo-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-realteo-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-reflect-lot6061-mock" {
+  name       = "wordpress-reflect-lot6061-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-reflect-lot6061-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-reflect-lot6061-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
