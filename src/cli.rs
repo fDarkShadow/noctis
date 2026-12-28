@@ -1,4 +1,5 @@
-use std::path::PathBuf;
+use std::net::SocketAddr;
+use std::path::{Path, PathBuf};
 
 use clap::builder::StyledStr;
 use clap::{Parser, Subcommand};
@@ -17,6 +18,12 @@ const BANNER: &str = concat!(
     r"|_| |_|\___/ \___|\__|_|___/   v",
     env!("CARGO_PKG_VERSION"),
 );
+
+/// What `noctis serve` prints on stderr once it listens, whatever the log level.
+pub fn serve_banner(addr: SocketAddr, feeds_dir: Option<&Path>) -> String {
+    let feeds_dir = feeds_dir.map_or_else(|| "none".to_string(), |d| d.display().to_string());
+    format!("{BANNER}\n\nListening on http://{addr}\nFeeds directory: {feeds_dir}")
+}
 
 /// Where to report bugs, request features, contribute and give feedback.
 pub const COMMUNITY_LINKS: [(&str, &str); 4] = [
@@ -174,6 +181,16 @@ mod tests {
                 "help line over 80 columns: {line:?}"
             );
         }
+    }
+
+    #[test]
+    fn serve_banner_shows_address_and_feeds_directory() {
+        let addr: SocketAddr = "0.0.0.0:8080".parse().unwrap();
+        let out = serve_banner(addr, Some(Path::new("/srv/feeds")));
+        assert!(out.starts_with(BANNER));
+        assert!(out.contains("Listening on http://0.0.0.0:8080\n"));
+        assert!(out.ends_with("Feeds directory: /srv/feeds"));
+        assert!(serve_banner(addr, None).ends_with("Feeds directory: none"));
     }
 
     #[test]
