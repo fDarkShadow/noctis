@@ -34915,6 +34915,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## zenphoto-mock
 - zenphoto/CVE-2012-0993
 
+## zenphotopress-gravity2pdf-mock
+- wordpress-are-you-robot-recaptcha/CVE-2025-28928
+- wordpress-custom-smilies/CVE-2025-28917
+- wordpress-gravity-2-pdf/CVE-2025-28911
+- wordpress-spatialmatch-idx/CVE-2025-28921
+- wordpress-zenphotopress/CVE-2025-28924
+
 ## zentao-mock
 - zentao/CVE-2022-4984
 

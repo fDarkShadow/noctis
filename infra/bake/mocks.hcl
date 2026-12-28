@@ -7424,6 +7424,7 @@ group "default" {
     "zenith-tracker-mock",
     "zenml-mock",
     "zenphoto-mock",
+    "zenphotopress-gravity2pdf-mock",
     "zentao-mock",
     "zenworks-mobile-1081-mock",
     "zenworks-mobile-1082-mock",
@@ -73968,6 +73969,15 @@ target "zenphoto-mock" {
   context    = "../docker/zenphoto-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/zenphoto-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "zenphotopress-gravity2pdf-mock" {
+  name       = "zenphotopress-gravity2pdf-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/zenphotopress-gravity2pdf-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/zenphotopress-gravity2pdf-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
