@@ -469,6 +469,7 @@ group "default" {
     "b2epms-sqli-mock",
     "b2evolution-callplugin-mock",
     "b2evolution-title-sqli-mock",
+    "b2i-section-widget-mock",
     "b3log-solo-mock",
     "ba-systems-mock",
     "babygekko-mock",
@@ -1680,6 +1681,7 @@ group "default" {
     "eusurvey-authz-mock",
     "evaria-ecms-poll-config-traversal-mock",
     "event-horizon-mock",
+    "eventin-image-proxy-mock",
     "eventlog-16900-mock",
     "events-calendar-sqli-mock",
     "events-manager-11260-mock",
@@ -6587,6 +6589,7 @@ group "default" {
     "wordpress-lot6158-mock",
     "wordpress-lot6182-mock",
     "wordpress-lot6186-mock",
+    "wordpress-lot6207-mock",
     "wordpress-lot634-mock",
     "wordpress-lot638-mock",
     "wordpress-lot69-mock",
@@ -7107,6 +7110,7 @@ group "default" {
     "wp-lot6147-mock",
     "wp-lot6155-mock",
     "wp-lot6164-mock",
+    "wp-lot6201-mock",
     "wp-lot628-mock",
     "wp-lot631-mock",
     "wp-lot711-2026-mock",
@@ -11717,6 +11721,15 @@ target "b2evolution-title-sqli-mock" {
   context    = "../docker/b2evolution-title-sqli-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/b2evolution-title-sqli-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "b2i-section-widget-mock" {
+  name       = "b2i-section-widget-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/b2i-section-widget-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/b2i-section-widget-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -22558,6 +22571,15 @@ target "event-horizon-mock" {
   context    = "../docker/event-horizon-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/event-horizon-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "eventin-image-proxy-mock" {
+  name       = "eventin-image-proxy-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/eventin-image-proxy-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/eventin-image-proxy-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -66480,6 +66502,15 @@ target "wordpress-lot6186-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-lot6207-mock" {
+  name       = "wordpress-lot6207-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-lot6207-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-lot6207-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-lot634-mock" {
   name       = "wordpress-lot634-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -71157,6 +71188,15 @@ target "wp-lot6164-mock" {
   context    = "../docker/wp-lot6164-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-lot6164-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-lot6201-mock" {
+  name       = "wp-lot6201-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-lot6201-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-lot6201-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
