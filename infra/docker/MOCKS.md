@@ -2407,6 +2407,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## brother-telnet-mock
 - brother/brother-telnet-default-password
 
+## brother-wsd-5406-mock
+- brother/CVE-2024-51977
+- brother/CVE-2024-51980
+- brother/CVE-2024-51981
+
 ## brotli-decoder-mock
 - node-brotli/CVE-2026-111497
 
@@ -31380,6 +31385,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-share-this-image/CVE-2024-47326
 - wordpress-wp-timeline/CVE-2024-47322
 - wordpress-ws-form/CVE-2024-47320
+
+## wp-5406-mock
+- wordpress-cubewp-forms/CVE-2024-51651
+- wordpress-posti-shipping/CVE-2024-50512
 
 ## wp-adivaha-mock
 - wordpress-adivaha/CVE-2023-54359
