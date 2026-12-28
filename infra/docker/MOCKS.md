@@ -13060,6 +13060,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-auxin-elements/CVE-2026-89095
 - wordpress-awesome-shortcodes/CVE-2024-54209
 - wordpress-awp-classifieds/CVE-2026-59550
+- wordpress-azurecurve-floating-featured-image/CVE-2025-23482
 - wordpress-ba-book-everything/CVE-2024-47360
 - wordpress-ba-book-everything/CVE-2024-8794
 - wordpress-ba-plus/CVE-2024-22286
@@ -13700,6 +13701,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-mdtf/CVE-2026-54845
 - wordpress-media-from-ftp/CVE-2018-5310
 - wordpress-medicenter-theme/CVE-2025-54014
+- wordpress-melascrivi/CVE-2025-23479
 - wordpress-memberpress/CVE-2024-1412
 - wordpress-memberpress/CVE-2024-43956
 - wordpress-memberpress/CVE-2024-5024
@@ -13789,6 +13791,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-ni-woocommerce-order-export/CVE-2024-54231
 - wordpress-ni-woocommerce-product-editor/CVE-2024-54236
 - wordpress-ni-woocommerce-product-enquiry/CVE-2025-31580
+- wordpress-ni-woocommerce-sales-report-email/CVE-2025-23481
 - wordpress-ninja-forms-uploads/CVE-2024-1596
 - wordpress-ninja-forms/CVE-2018-19287
 - wordpress-ninja-forms/CVE-2018-19796
@@ -24032,6 +24035,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## pvr-media-reviews-mock
 - wordpress-pvr-media-reviews/CVE-2026-128900
+
+## pvs-predictwhen-mock
+- wordpress-photo-video-store/CVE-2025-23478
+- wordpress-predict-when/CVE-2025-23484
 
 ## pwa-for-wp-mock
 - wordpress-pwa-for-wp/CVE-2024-47318

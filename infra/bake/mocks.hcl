@@ -4593,6 +4593,7 @@ group "default" {
     "puppet-server-mock",
     "purolator-tforce-freight-mock",
     "pvr-media-reviews-mock",
+    "pvs-predictwhen-mock",
     "pwa-for-wp-mock",
     "pwsphp-mock",
     "pydantic-deep-mock",
@@ -48477,6 +48478,15 @@ target "pvr-media-reviews-mock" {
   context    = "../docker/pvr-media-reviews-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/pvr-media-reviews-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "pvs-predictwhen-mock" {
+  name       = "pvs-predictwhen-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pvs-predictwhen-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pvs-predictwhen-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
