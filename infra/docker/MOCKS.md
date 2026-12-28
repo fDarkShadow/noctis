@@ -35004,6 +35004,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-quick-learn/CVE-2024-52441
 - wordpress-xpresslane/CVE-2024-52440
 
+## xpromoter-magic-carousel-mock
+- wordpress-authentication-and-xmlrpc-log-writer/CVE-2025-49037
+- wordpress-magic-carousel/CVE-2025-49043
+- wordpress-super-interactive-maps/CVE-2025-49045
+- wordpress-wp-dynamic-links/CVE-2025-49038
+- wordpress-xpromoter/CVE-2025-49046
+
 ## xrms-mock
 - xrms/CVE-2008-3664
 
