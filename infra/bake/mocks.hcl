@@ -1587,6 +1587,7 @@ group "default" {
     "electrolink-mock",
     "eleforms-testimonial-funnelforms-wp-mock",
     "elemata-cms-sqli-mock",
+    "elex-statistics-reviews-karazal-listinghub-mock",
     "elfinder-26960-mock",
     "elite-bulletin-board-mock",
     "elitecms-mock",
@@ -2837,6 +2838,7 @@ group "default" {
     "kivo-rehub-lot4164-mock",
     "kiwi-syslog-mock",
     "kiwifs-mock",
+    "kiwire-mock",
     "kiwix-1032-mock",
     "kkfileview-mock",
     "klaviyo-havoc-lot4190-mock",
@@ -3477,6 +3479,7 @@ group "default" {
     "montonio-connection-mock",
     "moodle-1711-mock",
     "moodle-1978-mock",
+    "moodle-26530-mock",
     "moodle-h5p-template-mock",
     "moodle-mock",
     "moodle-phpcoverage-home-xss-mock",
@@ -4625,6 +4628,7 @@ group "default" {
     "quick-cms-mock",
     "quick-playground-mock",
     "quick-polls-mock",
+    "quickcreator-mock",
     "quickphp-45626-mock",
     "quickphp-traversal-mock",
     "quicksand-polls-2024-wp-mock",
@@ -5451,6 +5455,7 @@ group "default" {
     "terramaster-mock",
     "terramaster-upload-mock",
     "terrascan-mock",
+    "testimonial-visitor-sensor-wp-mock",
     "testlink-7668-mock",
     "testlink-sqli-mock",
     "tetrinet-detect-mock",
@@ -5503,6 +5508,7 @@ group "default" {
     "tikiwiki-4551-mock",
     "tikiwiki-4602-mock",
     "tikiwiki-flv-stream-mock",
+    "tileserver-php-mock",
     "timelive-filedownload-mock",
     "timetics-wp-mock",
     "timetrax-mock",
@@ -6025,6 +6031,7 @@ group "default" {
     "weiphp-mock",
     "wekan-mock",
     "weknora-mock",
+    "welcart-settlement-mock",
     "welotec-egos-mock",
     "wepresent-rdfs-mock",
     "wepresent-wipg-detect-mock",
@@ -21556,6 +21563,15 @@ target "elemata-cms-sqli-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "elex-statistics-reviews-karazal-listinghub-mock" {
+  name       = "elex-statistics-reviews-karazal-listinghub-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/elex-statistics-reviews-karazal-listinghub-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/elex-statistics-reviews-karazal-listinghub-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "elfinder-26960-mock" {
   name       = "elfinder-26960-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -32740,6 +32756,15 @@ target "kiwifs-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "kiwire-mock" {
+  name       = "kiwire-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/kiwire-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/kiwire-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "kiwix-1032-mock" {
   name       = "kiwix-1032-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -38467,6 +38492,15 @@ target "moodle-1978-mock" {
   context    = "../docker/moodle-1978-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/moodle-1978-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "moodle-26530-mock" {
+  name       = "moodle-26530-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/moodle-26530-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/moodle-26530-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -48732,6 +48766,15 @@ target "quick-polls-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "quickcreator-mock" {
+  name       = "quickcreator-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/quickcreator-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/quickcreator-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "quickphp-45626-mock" {
   name       = "quickphp-45626-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -56101,6 +56144,15 @@ target "terrascan-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "testimonial-visitor-sensor-wp-mock" {
+  name       = "testimonial-visitor-sensor-wp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/testimonial-visitor-sensor-wp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/testimonial-visitor-sensor-wp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "testlink-7668-mock" {
   name       = "testlink-7668-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -56564,6 +56616,15 @@ target "tikiwiki-flv-stream-mock" {
   context    = "../docker/tikiwiki-flv-stream-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/tikiwiki-flv-stream-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "tileserver-php-mock" {
+  name       = "tileserver-php-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tileserver-php-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tileserver-php-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -61248,6 +61309,15 @@ target "weknora-mock" {
   context    = "../docker/weknora-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/weknora-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "welcart-settlement-mock" {
+  name       = "welcart-settlement-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/welcart-settlement-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/welcart-settlement-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
