@@ -469,6 +469,7 @@ group "default" {
     "b2epms-sqli-mock",
     "b2evolution-callplugin-mock",
     "b2evolution-title-sqli-mock",
+    "b2i-section-widget-mock",
     "b3log-solo-mock",
     "ba-systems-mock",
     "babygekko-mock",
@@ -11718,6 +11719,15 @@ target "b2evolution-title-sqli-mock" {
   context    = "../docker/b2evolution-title-sqli-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/b2evolution-title-sqli-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "b2i-section-widget-mock" {
+  name       = "b2i-section-widget-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/b2i-section-widget-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/b2i-section-widget-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

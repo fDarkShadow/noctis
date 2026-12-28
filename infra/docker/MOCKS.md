@@ -1604,6 +1604,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## b2evolution-title-sqli-mock
 - b2evolution/b2evolution-title-sqli
 
+## b2i-section-widget-mock
+- wordpress-b2i-investor-tools/CVE-2025-47458
+- wordpress-category-widget/CVE-2025-46515
+- wordpress-mycustomwidget/CVE-2025-46526
+- wordpress-section-widget/CVE-2025-46537
+- wordpress-wp-auto-spinner/CVE-2025-46500
+
 ## b3log-solo-mock
 - b3log-solo/CVE-2026-130081
 
