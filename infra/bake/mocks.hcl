@@ -3193,6 +3193,7 @@ group "default" {
     "maccms-mock",
     "machform-detect-mock",
     "machform-mock",
+    "macme-woo-cobwebo-mock",
     "macos-ds-store-mock",
     "macosx-finder-mock",
     "madara-mock",
@@ -6176,6 +6177,7 @@ group "default" {
     "wordpress-2025-lot6034-mock",
     "wordpress-2025-lot6035-mock",
     "wordpress-2025-lot6054-mock",
+    "wordpress-2025-lot6069-mock",
     "wordpress-2026-lot112-mock",
     "wordpress-2026-lot128-mock",
     "wordpress-2026-lot139-mock",
@@ -36005,6 +36007,15 @@ target "machform-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "macme-woo-cobwebo-mock" {
+  name       = "macme-woo-cobwebo-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/macme-woo-cobwebo-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/macme-woo-cobwebo-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "macos-ds-store-mock" {
   name       = "macos-ds-store-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -62684,6 +62695,15 @@ target "wordpress-2025-lot6054-mock" {
   context    = "../docker/wordpress-2025-lot6054-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-2025-lot6054-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-2025-lot6069-mock" {
+  name       = "wordpress-2025-lot6069-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-2025-lot6069-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-2025-lot6069-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
