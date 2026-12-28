@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """ZITADEL mock: SCIM API (CVE-2026-32130), Login V2 session cookie
 (CVE-2026-109373), SAML attribute query (CVE-2026-155593) and Login V2 forwarded
-host (CVE-2025-67494)."""
+host (CVE-2025-67494) and logout redirect (CVE-2025-67495)."""
 import json
 import os
 import urllib.request
@@ -75,7 +75,20 @@ class Handler(BaseHTTPRequestHandler):
                    r'<script>self.__next_f.push([1,"0:{\"b\":\"%s\"}"])</script></html>' % build,
                    "text/html")
 
+    def _logout(self):
+        # CVE-2025-67495: vuln hands post_logout_redirect to the client component, fixed releases do not.
+        # Both echo the query in the router state. "echo" is another application printing the same field.
+        value = parse_qs(urlsplit(self.path).query).get("post_logout_redirect", [""])[0]
+        prop = value if MODE in ("vuln", "echo") else "$undefined"
+        flight = "1:" + json.dumps({"query": {"post_logout_redirect": value}}, separators=(",", ":"))
+        flight += json.dumps({"sessions": [], "postLogoutRedirectUri": prop}, separators=(",", ":"))
+        head = "" if MODE == "echo" else '<script src="/ui/v2/login/_next/static/chunks/main.js"></script>'
+        self._send(200, "<html>%s<script>self.__next_f.push([1,%s])</script></html>"
+                   % (head, json.dumps(flight).replace("<", "\\u003c")), "text/html")
+
     def do_GET(self):
+        if self.path.split("?", 1)[0] == "/ui/v2/login/logout":
+            return self._logout()
         if self.path.split("?", 1)[0] == "/ui/v2/login/loginname":
             return self._loginname()
         if self.path.startswith("/ui/v2/login/"):
