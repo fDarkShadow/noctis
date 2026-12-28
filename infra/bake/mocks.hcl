@@ -737,6 +737,7 @@ group "default" {
     "centreon-mock",
     "centrestack-mock",
     "ceragon-fibeair-mock",
+    "cerato-enzy-nexforms-mock",
     "certain-simplepress-affiliate-mock",
     "cetil-logon-xss-mock",
     "cf-auth-proxy-mock",
@@ -14132,6 +14133,15 @@ target "ceragon-fibeair-mock" {
   context    = "../docker/ceragon-fibeair-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ceragon-fibeair-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cerato-enzy-nexforms-mock" {
+  name       = "cerato-enzy-nexforms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cerato-enzy-nexforms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cerato-enzy-nexforms-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
