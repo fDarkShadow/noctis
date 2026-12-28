@@ -1587,6 +1587,7 @@ group "default" {
     "electrolink-mock",
     "eleforms-testimonial-funnelforms-wp-mock",
     "elemata-cms-sqli-mock",
+    "elex-statistics-reviews-karazal-listinghub-mock",
     "elfinder-26960-mock",
     "elite-bulletin-board-mock",
     "elitecms-mock",
@@ -3476,6 +3477,7 @@ group "default" {
     "montonio-connection-mock",
     "moodle-1711-mock",
     "moodle-1978-mock",
+    "moodle-26530-mock",
     "moodle-h5p-template-mock",
     "moodle-mock",
     "moodle-phpcoverage-home-xss-mock",
@@ -21560,6 +21562,15 @@ target "elemata-cms-sqli-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "elex-statistics-reviews-karazal-listinghub-mock" {
+  name       = "elex-statistics-reviews-karazal-listinghub-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/elex-statistics-reviews-karazal-listinghub-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/elex-statistics-reviews-karazal-listinghub-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "elfinder-26960-mock" {
   name       = "elfinder-26960-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -38462,6 +38473,15 @@ target "moodle-1978-mock" {
   context    = "../docker/moodle-1978-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/moodle-1978-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "moodle-26530-mock" {
+  name       = "moodle-26530-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/moodle-26530-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/moodle-26530-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
