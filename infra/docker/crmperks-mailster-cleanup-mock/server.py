@@ -53,6 +53,8 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         url = urlsplit(self.path)
         if MODE == "echo":
+            if "rest_route" in url.query:
+                return self._send(200, '[{"id":7}]', "application/json")
             return self._send(200, "<html><a href=\"%s\">%s</a></html>" % (unquote(url.query), unquote(self.path)))
         path = url.path
         if SUBDIR:
