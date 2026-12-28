@@ -1680,6 +1680,7 @@ group "default" {
     "eusurvey-authz-mock",
     "evaria-ecms-poll-config-traversal-mock",
     "event-horizon-mock",
+    "eventin-image-proxy-mock",
     "eventlog-16900-mock",
     "events-calendar-sqli-mock",
     "events-manager-11260-mock",
@@ -22554,6 +22555,15 @@ target "event-horizon-mock" {
   context    = "../docker/event-horizon-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/event-horizon-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "eventin-image-proxy-mock" {
+  name       = "eventin-image-proxy-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/eventin-image-proxy-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/eventin-image-proxy-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

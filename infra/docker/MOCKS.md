@@ -6255,6 +6255,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - event-horizon/CVE-2010-2854
 - event-horizon/CVE-2010-2855
 
+## eventin-image-proxy-mock
+- wordpress-eventin/CVE-2025-49321
+
 ## eventlog-16900-mock
 - manageengine/CVE-2026-16900
 
@@ -13756,7 +13759,6 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-event-tickets-manager-for-woocommerce/CVE-2026-34898
 - wordpress-event-tickets/CVE-2025-30794
 - wordpress-eventin/CVE-2025-14657
-- wordpress-eventin/CVE-2025-49321
 - wordpress-events-made-easy/CVE-2023-28660
 - wordpress-events-manager/CVE-2018-0576
 - wordpress-events-manager/CVE-2023-48326
