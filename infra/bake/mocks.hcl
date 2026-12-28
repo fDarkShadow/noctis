@@ -5069,6 +5069,7 @@ group "default" {
     "sit-feedback-xss-mock",
     "sit-kb-start-sqli-mock",
     "sit-mock",
+    "site-editor-gmap-mock",
     "site2nite-boat-classifieds-mock",
     "sitecom-telnet-mock",
     "sitecom-wlm3500-backdoor-mock",
@@ -52718,6 +52719,15 @@ target "sit-mock" {
   context    = "../docker/sit-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sit-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "site-editor-gmap-mock" {
+  name       = "site-editor-gmap-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/site-editor-gmap-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/site-editor-gmap-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
