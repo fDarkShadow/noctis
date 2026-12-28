@@ -4549,6 +4549,7 @@ group "default" {
     "presto-player-mock",
     "pretty-link-mock",
     "pricealert-lyrics-atlas-mock",
+    "pricing-eventer-mywhite-mock",
     "prime-cms-mock",
     "primefaces-1000486-mock",
     "print-invoice-56060-mock",
@@ -48106,6 +48107,15 @@ target "pricealert-lyrics-atlas-mock" {
   context    = "../docker/pricealert-lyrics-atlas-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/pricealert-lyrics-atlas-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "pricing-eventer-mywhite-mock" {
+  name       = "pricing-eventer-mywhite-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pricing-eventer-mywhite-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pricing-eventer-mywhite-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

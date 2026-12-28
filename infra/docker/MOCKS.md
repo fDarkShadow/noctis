@@ -23953,6 +23953,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-price-alert-woocommerce/CVE-2024-52469
 - wordpress-weather-atlas/CVE-2024-52472
 
+## pricing-eventer-mywhite-mock
+- wordpress-eventer/CVE-2025-22635
+- wordpress-my-white-theme/CVE-2025-22678
+- wordpress-pickplugins-job-board-manager/CVE-2025-22679
+- wordpress-stylish-google-sheet-reader/CVE-2025-22651
+- wordpress-woocommerce-product-pricing/CVE-2025-22632
+
 ## prime-cms-mock
 - prime-cms/CVE-2026-129941
 
