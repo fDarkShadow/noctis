@@ -29,6 +29,14 @@ pub async fn execute_step(
         }
     }
 
+    // Anything that is not reading (`http_request` judges its own requests).
+    if !matches!(
+        step.action.as_str(),
+        "http_request" | "http_crawl" | "tls_check" | "match" | "script" | "set_var" | "tcp_close"
+    ) {
+        ctx.acted = true;
+    }
+
     match step.action.as_str() {
         "http_request" => http::run(step, def, ctx).await,
         "http_crawl" => crawl::run(step, def, ctx).await,
