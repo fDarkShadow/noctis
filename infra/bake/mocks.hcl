@@ -4976,6 +4976,7 @@ group "default" {
     "servu-mock",
     "setseed-mock",
     "seur-nasa-hotel-booking-wp-mock",
+    "sexbundle-lot-mock",
     "sfs-ez-hotscripts-mock",
     "sftdab-usermanager-pswd-mock",
     "sgallery-mock",
@@ -51897,6 +51898,15 @@ target "seur-nasa-hotel-booking-wp-mock" {
   context    = "../docker/seur-nasa-hotel-booking-wp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/seur-nasa-hotel-booking-wp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sexbundle-lot-mock" {
+  name       = "sexbundle-lot-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sexbundle-lot-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sexbundle-lot-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
