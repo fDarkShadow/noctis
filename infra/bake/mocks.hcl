@@ -5804,6 +5804,7 @@ group "default" {
     "versa-concerto-mock",
     "vertrigoserv-5102-mock",
     "vertx-static-mock",
+    "vgallery-reactions-xss-wp-mock",
     "viart-cms-version-mock",
     "viart-shop-lfi-mock",
     "viart-shop-mock",
@@ -59308,6 +59309,15 @@ target "vertx-static-mock" {
   context    = "../docker/vertx-static-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/vertx-static-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "vgallery-reactions-xss-wp-mock" {
+  name       = "vgallery-reactions-xss-wp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vgallery-reactions-xss-wp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vgallery-reactions-xss-wp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
