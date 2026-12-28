@@ -5584,6 +5584,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - dromara-skyeye/CVE-2026-107779
 - dromara-skyeye/CVE-2026-107780
 
+## droptiles-contexto-wp-mock
+- wordpress-advanced-angular-contact-form/CVE-2025-23658
+- wordpress-contexto/CVE-2025-23663
+- wordpress-custom-post-edit/CVE-2025-23667
+- wordpress-glasses-for-woocommerce/CVE-2025-23668
+- wordpress-management-screen-droptiles/CVE-2025-23666
+
 ## drupal-0899-mock
 - drupal/CVE-2011-0899
 
@@ -34238,6 +34245,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## xtel-detect-mock
 - xtel/xtel-detect
+
+## xtra-flx-easy-zazzle-mock
+- wordpress-easy-filtering/CVE-2025-23732
+- wordpress-flx-dashboard-groups/CVE-2025-23730
+- wordpress-sc-simple-zazzle/CVE-2025-23733
+- wordpress-tax-report-for-woocommerce/CVE-2025-23731
+- wordpress-xtra-settings/CVE-2025-23729
 
 ## xtreamerpro-traversal-mock
 - xtreamer/xtreamerpro-download-directory-traversal

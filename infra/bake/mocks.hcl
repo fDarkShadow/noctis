@@ -1498,6 +1498,7 @@ group "default" {
     "drobopix-detect-mock",
     "dromara-skyeye-107781-mock",
     "dromara-skyeye-mock",
+    "droptiles-contexto-wp-mock",
     "drupal-0899-mock",
     "drupal-3704-mock",
     "drupal-3730-mock",
@@ -7295,6 +7296,7 @@ group "default" {
     "xstore-4165-mock",
     "xstore-price-sqli-mock",
     "xtel-detect-mock",
+    "xtra-flx-easy-zazzle-mock",
     "xtreamerpro-traversal-mock",
     "xuezhuli-filesharing-mock",
     "xuezhuli-filesharing-web-detect-mock",
@@ -20844,6 +20846,15 @@ target "dromara-skyeye-mock" {
   context    = "../docker/dromara-skyeye-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dromara-skyeye-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "droptiles-contexto-wp-mock" {
+  name       = "droptiles-contexto-wp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/droptiles-contexto-wp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/droptiles-contexto-wp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -72759,6 +72770,15 @@ target "xtel-detect-mock" {
   context    = "../docker/xtel-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/xtel-detect-mock:${variant}"]
+}
+
+target "xtra-flx-easy-zazzle-mock" {
+  name       = "xtra-flx-easy-zazzle-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/xtra-flx-easy-zazzle-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/xtra-flx-easy-zazzle-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "xtreamerpro-traversal-mock" {
