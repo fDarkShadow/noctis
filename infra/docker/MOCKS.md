@@ -6721,6 +6721,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - forticlientems/CVE-2026-21643
 
 ## forticlientems-33508-mock
+- forticlientems/CVE-2024-32119
 - forticlientems/CVE-2024-33508
 
 ## forticlientems-35616-mock
@@ -16581,6 +16582,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## junos-snmp-version-mock
 - juniper-junos/CVE-2024-21619
+- juniper-junos/CVE-2024-30391
 - juniper-junos/CVE-2024-39537
 - juniper-junos/CVE-2024-39565
 - juniper-junos/CVE-2026-101955
@@ -29740,6 +29742,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wordlift/CVE-2024-12176
 
 ## wordpress-cve-2024-lot5370-mock
+- wordpress-better-messages/CVE-2024-13697
 - wordpress-better-messages/CVE-2024-32802
 - wordpress-easy-property-listings/CVE-2024-32799
 - wordpress-fg-joomla-to-wordpress/CVE-2024-32788
