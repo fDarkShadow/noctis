@@ -7255,6 +7255,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## gitlab-detect-mock
 - gitlab/gitlab-detect
 
+## gitlab-graphql-8116-mock
+- gitlab/CVE-2024-8116
+
 ## gitlab-mock
 - gitlab/CVE-2021-22205
 
@@ -32559,6 +32562,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-mediavine-create/CVE-2024-43264
 - wordpress-store-locator-le/CVE-2024-43258
 - wordpress-tag-groups/CVE-2024-43237
+
+## wp-lot5415-mock
+- wordpress-html5-video-player/CVE-2024-7727
+- wordpress-if-menu/CVE-2024-7894
+- wordpress-relevanssi-live-ajax-search/CVE-2024-7573
+- wordpress-relevanssi/CVE-2024-7630
 
 ## wp-lot557-2026-mock
 - lms/CVE-2026-129961
