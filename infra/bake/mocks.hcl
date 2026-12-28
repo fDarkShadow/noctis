@@ -125,6 +125,7 @@ group "default" {
     "agora-mock",
     "agora-project-fileread-mock",
     "agora-project-mock",
+    "ahathat-mock",
     "ai-engine-mcp-mock",
     "ai-goofish-monitor-mock",
     "ai-image-alt-text-mock",
@@ -2809,6 +2810,7 @@ group "default" {
     "kiloview-encoder-mock",
     "kimai-mock",
     "king-addons-mock",
+    "kirby-mock",
     "kirki-mock",
     "kivicare-35659-mock",
     "kivicare-mock",
@@ -7034,6 +7036,7 @@ group "default" {
     "wpcom-member-mock",
     "wpdatatables-3820-mock",
     "wpdatatables-3821-mock",
+    "wpdatatables-4895-mock",
     "wpdatatables-49080-mock",
     "wpdirectorykit-2026-mock",
     "wpdirectorykit-idfield-mock",
@@ -8406,6 +8409,15 @@ target "agora-project-mock" {
   context    = "../docker/agora-project-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/agora-project-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ahathat-mock" {
+  name       = "ahathat-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ahathat-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ahathat-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -32428,6 +32440,15 @@ target "king-addons-mock" {
   context    = "../docker/king-addons-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/king-addons-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "kirby-mock" {
+  name       = "kirby-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/kirby-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/kirby-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -70271,6 +70292,15 @@ target "wpdatatables-3821-mock" {
   context    = "../docker/wpdatatables-3821-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wpdatatables-3821-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wpdatatables-4895-mock" {
+  name       = "wpdatatables-4895-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wpdatatables-4895-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wpdatatables-4895-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
