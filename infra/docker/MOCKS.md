@@ -9331,6 +9331,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-action-network/CVE-2024-12394
 - wordpress-action-network/CVE-2024-25921
 - wordpress-acurax-maintenance-mode/CVE-2024-1476
+- wordpress-acurax-maintenance-mode/CVE-2024-35749
 - wordpress-add-categories-post-footer/CVE-2024-49239
 - wordpress-addify-registration-fields/CVE-2025-60207
 - wordpress-addison-theme/CVE-2025-60216
@@ -9611,6 +9612,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-mailchimp-top-bar/CVE-2024-9210
 - wordpress-mailmunch/CVE-2024-8735
 - wordpress-maintenance-page/CVE-2024-1462
+- wordpress-maintenance-redirect-animation/CVE-2024-43944
+- wordpress-maintenance-redirect/CVE-2024-45453
 - wordpress-marcell/CVE-2026-62001
 - wordpress-massive-dynamic-theme/CVE-2025-26916
 - wordpress-master-addons/CVE-2024-35660

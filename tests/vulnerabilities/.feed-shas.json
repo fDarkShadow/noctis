@@ -1,4 +1,7 @@
 {
+  "wordpress-acurax-maintenance-mode/CVE-2024-35749.yaml": "f62c4e3bd50fa3456fa736b31e9da6e35e54c557f00659efee49fec1cc314c22",
+  "wordpress-maintenance-redirect-animation/CVE-2024-43944.yaml": "9726cb4d1b0c6f823a62d585b32051cce7227d76502c355126db9e3994b17c79",
+  "wordpress-maintenance-redirect/CVE-2024-45453.yaml": "24c2d5ec6891546356d3275ba55be333e0ed5e0c4ac0dc39f7ebaa9ad9772bdd",
   "wordpress-eleforms/CVE-2024-6626.yaml": "6c83d86bfc7d3d49322db764c1dd3961c3fe738f76e5d821abbe66df579d8ba6",
   "wordpress-funnelforms-free/CVE-2024-7447.yaml": "5d0789a31575daf0c1335f9013a3b1289ee9a87aabe83fe898093fa59cbff7af",
   "wordpress-if-menu/CVE-2024-7894.yaml": "bcdd15efa6dcf744a5a4d94f13d60de8624418ba696736d69d7f9e08c2f80185",
