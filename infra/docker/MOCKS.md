@@ -13441,6 +13441,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-bbpress/CVE-2020-13487
 - wordpress-bbpress/CVE-2020-13693
 - wordpress-beacon-by/CVE-2025-24637
+- wordpress-beautiful-cookie-consent/CVE-2025-49866
 - wordpress-beaver-builder/CVE-2024-1038
 - wordpress-beaver-builder/CVE-2024-43926
 - wordpress-beaver-powerpack/CVE-2024-43330
@@ -13712,6 +13713,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-elementor/CVE-2023-48777
 - wordpress-elementor/CVE-2025-8081
 - wordpress-elementskit-lite/CVE-2021-24258
+- wordpress-elessi/CVE-2025-49873
 - wordpress-email-address-encoder/CVE-2023-48765
 - wordpress-email-subscribers/CVE-2019-13569
 - wordpress-email-subscribers/CVE-2019-19980
@@ -14265,6 +14267,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-notificationx/CVE-2024-1698
 - wordpress-notifikacie-sk/CVE-2025-23596
 - wordpress-notify-odoo/CVE-2024-56299
+- wordpress-nuss-theme/CVE-2025-49893
 - wordpress-ocean-extra/CVE-2019-16250
 - wordpress-ocean-extra/CVE-2021-25104
 - wordpress-ocean-extra/CVE-2022-3374
@@ -14447,6 +14450,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-quiz-master-next/CVE-2020-35951
 - wordpress-rafflepress/CVE-2024-1935
 - wordpress-random-posts-mp3-player-sharebutton/CVE-2025-23744
+- wordpress-range-slider-gravity-forms/CVE-2025-49905
 - wordpress-real-sidebar/CVE-2025-23535
 - wordpress-real-time-find-and-replace/CVE-2020-13641
 - wordpress-real-time-validation-for-gravity-forms/CVE-2025-48330
@@ -15213,6 +15217,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wpmobile-app/CVE-2024-47349
 - wordpress-wppizza/CVE-2024-35766
 - wordpress-wppizza/CVE-2025-26991
+- wordpress-wprently/CVE-2025-49904
 - wordpress-wps-hide-login/CVE-2019-15823
 - wordpress-wps-hide-login/CVE-2019-15824
 - wordpress-wps-hide-login/CVE-2019-15825
