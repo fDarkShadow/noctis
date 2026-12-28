@@ -399,6 +399,7 @@ group "default" {
     "authorizer-mock",
     "autoagent-mock",
     "autobangumi-mock",
+    "autoglot-venipak-mock",
     "autogpt-mock",
     "automad-mock",
     "automation360-mock",
@@ -11000,6 +11001,15 @@ target "autobangumi-mock" {
   context    = "../docker/autobangumi-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/autobangumi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "autoglot-venipak-mock" {
+  name       = "autoglot-venipak-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/autoglot-venipak-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/autoglot-venipak-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
