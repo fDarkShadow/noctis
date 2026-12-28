@@ -1529,6 +1529,7 @@ group "default" {
     "easycafe-mock",
     "easycart-directorist-socializer-wp-mock",
     "easydiscuss-mock",
+    "easyfilter-placement-passwordless-mock",
     "easyform-entry-report-mock",
     "easyio-bacnet-injection-mock",
     "easyio-signin-mock",
@@ -21107,6 +21108,15 @@ target "easydiscuss-mock" {
   context    = "../docker/easydiscuss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/easydiscuss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "easyfilter-placement-passwordless-mock" {
+  name       = "easyfilter-placement-passwordless-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/easyfilter-placement-passwordless-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/easyfilter-placement-passwordless-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
