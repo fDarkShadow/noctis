@@ -4223,6 +4223,7 @@ group "default" {
     "payload-105844-mock",
     "payload-25544-mock",
     "paypal-merchant-sdk-6099-mock",
+    "payphone-gateway-mock",
     "paytef-mock",
     "paytm-donation-mock",
     "pbboard-admin-lfi-mock",
@@ -45285,6 +45286,15 @@ target "paypal-merchant-sdk-6099-mock" {
   context    = "../docker/paypal-merchant-sdk-6099-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/paypal-merchant-sdk-6099-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "payphone-gateway-mock" {
+  name       = "payphone-gateway-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/payphone-gateway-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/payphone-gateway-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

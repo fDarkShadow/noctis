@@ -13881,6 +13881,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-instant-appointment/CVE-2026-15282
 - wordpress-instawp-connect/CVE-2026-114428
 - wordpress-integrio-core/CVE-2026-34894
+- wordpress-interactive-geo-maps/CVE-2025-32525
 - wordpress-interactive-uk-map/CVE-2024-56267
 - wordpress-intothedark-theme/CVE-2024-43958
 - wordpress-intuitive-custom-post-order/CVE-2022-4385
@@ -13955,6 +13956,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-lh-add-media-from-url/CVE-2024-7090
 - wordpress-library-bookshelves/CVE-2024-52453
 - wordpress-library-viewer/CVE-2026-127049
+- wordpress-license-manager-for-woocommerce/CVE-2025-32522
 - wordpress-lifterlms/CVE-2019-15896
 - wordpress-lifterlms/CVE-2020-6008
 - wordpress-lifterlms/CVE-2024-0377
@@ -14090,6 +14092,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-my-calendar/CVE-2019-15713
 - wordpress-mycbgenie-clickbank-storefront/CVE-2025-23524
 - wordpress-mycred/CVE-2024-8658
+- wordpress-myworks-quickbooks-sync/CVE-2025-32524
 - wordpress-name-directory/CVE-2025-15283
 - wordpress-narnoo-commerce-manager/CVE-2024-51708
 - wordpress-networker-theme/CVE-2024-2962
@@ -15138,6 +15141,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-youtube-embed-plus/CVE-2017-1000224
 - wordpress-youtube-showcase/CVE-2024-3268
 - wordpress-youzify/CVE-2024-2864
+- wordpress-zephyr-project-manager/CVE-2025-32526
 - wordpress-zigaform-calculator/CVE-2025-26994
 - wordpress-zigaform-form-builder-lite/CVE-2025-26989
 - wordpress-zilom-theme/CVE-2024-43334
@@ -23206,6 +23210,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## paypal-merchant-sdk-6099-mock
 - paypal-merchant-sdk/CVE-2017-6099
+
+## payphone-gateway-mock
+- wordpress-payphone-gateway/CVE-2025-32523
 
 ## paytef-mock
 - paytef/CVE-2025-61234
