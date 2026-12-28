@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # Mock of the WordPress plugins of CVE-2025-31571 (The Logo Slider), -31573 (PeproDev CF7 Database), -31578 (Fonts
 # Manager), -31582 (Contact Form vCard Generator) and -31594 (Auto scroll for reading). MOCK_PRODUCT picks one.
-# Titles, stable tags and headings are those of the official packages; the "patched" releases are invented, as no
+# Titles and stable tags are those of the official packages; headings and "patched" releases are invented, as no
 # fix is listed. MOCK_MODE: vuln or patched. MOCK_VARIANT: other (another plugin). MOCK_PREFIX: sub-directory.
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
