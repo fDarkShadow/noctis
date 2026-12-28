@@ -13459,6 +13459,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-custom-sidebars/CVE-2017-18511
 - wordpress-custom-widget-creator/CVE-2025-23750
 - wordpress-customily/CVE-2024-1774
+- wordpress-customize-my-account-for-woocommerce/CVE-2024-10837
 - wordpress-customize-my-account-for-woocommerce/CVE-2025-24592
 - wordpress-cyr3lat/CVE-2022-4290
 - wordpress-daily-image/CVE-2024-51776
