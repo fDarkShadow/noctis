@@ -9627,6 +9627,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-anona-theme/CVE-2025-68901
 - wordpress-anona-theme/CVE-2025-68902
 - wordpress-appointment-buddy/CVE-2025-25099
+- wordpress-arconix-faq/CVE-2025-32531
 - wordpress-arprice/CVE-2024-49688
 - wordpress-arprice/CVE-2024-49700
 - wordpress-assistant/CVE-2024-33538
@@ -9876,6 +9877,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-hostmev2-theme/CVE-2025-68907
 - wordpress-hot-coffee-theme/CVE-2025-69108
 - wordpress-hydro-theme/CVE-2025-31428
+- wordpress-ical-feeds/CVE-2025-32528
 - wordpress-icdsoft-reseller-store/CVE-2024-54320
 - wordpress-icegram/CVE-2024-39625
 - wordpress-icegram/CVE-2024-43272
@@ -9894,6 +9896,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-invico-theme/CVE-2025-31427
 - wordpress-invoice-payment-for-woocommerce/CVE-2024-54328
 - wordpress-ioncube-tester-plus/CVE-2025-69411
+- wordpress-ione360-configurator/CVE-2025-32529
 - wordpress-ip2location-country-blocker/CVE-2024-22294
 - wordpress-jcarousel/CVE-2024-54437
 - wordpress-jet-search/CVE-2025-49931
@@ -10215,6 +10218,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-tmm-content-composer/CVE-2025-53299
 - wordpress-topper-pack/CVE-2025-68841
 - wordpress-tourfic-pro/CVE-2026-39774
+- wordpress-tp-gallery-slider/CVE-2025-32527
 - wordpress-trackship-for-woocommerce/CVE-2024-32678
 - wordpress-traffic-manager/CVE-2024-7485
 - wordpress-traveler-theme/CVE-2025-1771
@@ -10250,6 +10254,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-vizeon-theme/CVE-2025-31064
 - wordpress-vk-block-patterns/CVE-2024-32826
 - wordpress-waitlist-woocommerce/CVE-2024-8724
+- wordpress-wallet-system-for-woocommerce/CVE-2025-32530
 - wordpress-wanium-theme/CVE-2025-69136
 - wordpress-wbw-product-table/CVE-2024-13234
 - wordpress-wc-pagaleve/CVE-2025-48287
