@@ -29664,6 +29664,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-patiotime/CVE-2025-67995
 - wordpress-tuturn/CVE-2025-64236
 
+## wordpress-community-events-11995-mock
+- wordpress-community-events/CVE-2025-11995
+
 ## wordpress-community-events-12646-mock
 - wordpress-community-events/CVE-2025-12646
 
@@ -29882,6 +29885,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-easy-digital-downloads-2302-mock
 - wordpress-easy-digital-downloads/CVE-2024-2302
 
+## wordpress-easy-email-subscription-11994-mock
+- wordpress-easy-email-subscription/CVE-2025-11994
+
 ## wordpress-easy-form-builder-mock
 - wordpress-easy-form-builder/CVE-2025-54678
 - wordpress-easy-form-builder/CVE-2026-13439
@@ -29968,6 +29974,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-fluent-forms-mock
 - wordpress-fluent-forms/CVE-2024-2771
+
+## wordpress-footnotes-made-easy-11733-mock
+- wordpress-footnotes-made-easy/CVE-2025-11733
 
 ## wordpress-formidable-charts-mock
 - wordpress-formidable-charts/CVE-2026-15990
@@ -30976,6 +30985,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-simple-payment/CVE-2025-6688
 - wordpress-simple-payment/CVE-2026-81767
 
+## wordpress-simple-user-registration-12160-mock
+- wordpress-simple-user-registration/CVE-2025-12160
+
 ## wordpress-simplified-mock
 - wordpress-simplified/CVE-2025-22654
 - wordpress-simplified/CVE-2025-22654-upload
@@ -31415,6 +31427,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-wp-visual-adverts-mock
 - wordpress-wp-visual-adverts/CVE-2024-51707
+
+## wordpress-wpbookit-12135-mock
+- wordpress-wpbookit/CVE-2025-12135
 
 ## wordpress-wpc-product-options-mock
 - wordpress-wpc-product-options/CVE-2026-49061
