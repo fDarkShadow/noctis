@@ -5531,6 +5531,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dolibarr-sall-sqli-mock
 - dolibarr/CVE-2011-4802
 
+## doliconnect-redirect-mock
+- wordpress-doliconnect/CVE-2025-53574
+
 ## dolphin-44620-mock
 - dolphin/dolphin-gzip-loader-traversal
 
@@ -9820,6 +9823,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-envolve-plugin/CVE-2024-11617
 - wordpress-enzio-theme/CVE-2025-31912
 - wordpress-epermissions/CVE-2025-23635
+- wordpress-epic-review/CVE-2025-53573
 - wordpress-especio-theme/CVE-2025-69124
 - wordpress-essential-widgets/CVE-2026-142685
 - wordpress-event-monster/event-monster-visitor-list-exposure
@@ -9971,6 +9975,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-lbg-audio8-html5-radio-ads/CVE-2025-31925
 - wordpress-lbg-audio8-html5-radio-ads/CVE-2025-48163
 - wordpress-lbg-fullscreen-fullwidth-slider/CVE-2025-47666
+- wordpress-lbg-radio-player-addon-visual-composer/CVE-2025-53564
 - wordpress-lbg-universal-video-player-addon-visual-composer/CVE-2025-48170
 - wordpress-lbg-vp2-html5-bottom/CVE-2025-27005
 - wordpress-lbg-vp2-html5-rightside/CVE-2025-32123
@@ -10124,6 +10129,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-preservation-theme/CVE-2026-54859
 - wordpress-pressroom-theme/CVE-2025-32311
 - wordpress-pretty-url/CVE-2025-22564
+- wordpress-primer-mydata/CVE-2025-53575
 - wordpress-printy-theme/CVE-2026-54858
 - wordpress-privatecontent/CVE-2025-26966
 - wordpress-privatecontent/CVE-2025-47627

@@ -1463,6 +1463,7 @@ group "default" {
     "dolibarr-document-xss-mock",
     "dolibarr-mock",
     "dolibarr-sall-sqli-mock",
+    "doliconnect-redirect-mock",
     "dolphin-44620-mock",
     "dolphin-auth-bypass-mock",
     "dolphin-custom-rss-mock",
@@ -20627,6 +20628,15 @@ target "dolibarr-sall-sqli-mock" {
   context    = "../docker/dolibarr-sall-sqli-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dolibarr-sall-sqli-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "doliconnect-redirect-mock" {
+  name       = "doliconnect-redirect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/doliconnect-redirect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/doliconnect-redirect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
