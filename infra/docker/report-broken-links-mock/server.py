@@ -4,6 +4,7 @@
 vuln:    the front page writes the request target into the plugin's inline script, as sent.
 patched: the same script with the address escaped, and a readme announcing a later release.
 RBL_MODE=readme  escaped front page, readme of an affected release (version fallback).
+RBL_MODE=static  vulnerable, static front page: unknown arguments are redirected away, the search page is not.
 RBL_MODE=other   the query is written back raw by a script that is not the plugin's.
 """
 import os
@@ -32,6 +33,11 @@ class Handler(BaseHTTPRequestHandler):
         if path == "/wp-content/plugins/report-broken-links/readme.txt" and MODE != "other":
             ver = "2.7.0" if MODE == "patched" else "2.6.0"
             self._send(200, f"=== Links/Problem Reporter ===\nStable tag: {ver}\n\n== Changelog ==\n\n= {ver} 13/08/2013 =\n* change\n", "text/plain")
+        elif path == "/" and MODE == "static" and "s=noctis" not in self.path:
+            self.send_response(301)
+            self.send_header("Location", "/")
+            self.send_header("Content-Length", "0")
+            self.end_headers()
         elif path == "/":
             # WordPress adds slashes to $_SERVER: quotes come back escaped, angle brackets do not.
             link = self.path.replace("\\", "\\\\").replace("'", "\\'").replace('"', '\\"')
