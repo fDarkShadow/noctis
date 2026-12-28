@@ -18238,6 +18238,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-translation-pro/CVE-2025-23498
 - wordpress-wp-fpo/CVE-2025-23496
 
+## lot6072-2025-mock
+- wordpress-captchelfie/CVE-2025-23620
+- wordpress-catch-duplicate-switcher/CVE-2025-23619
+- wordpress-causes/CVE-2025-23621
+- wordpress-cbx-accounting/CVE-2025-23622
+- wordpress-cf7-ccavenue/CVE-2025-23623
+
 ## lot608-2026-mock
 - career-section/CVE-2025-14868
 - synway-smg/CVE-2025-71284
