@@ -8088,6 +8088,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## hive-saml-mock
 - apache-hive/CVE-2026-53561
 
+## hive-spark-excel-tourmaster-wproject-mock
+- hive-support/CVE-2025-32666
+- spark-gf-failed-submissions/CVE-2025-32670
+- wordpress-product-excel-importer-bulk-edit/CVE-2025-32674
+- wordpress-tourmaster/CVE-2025-32923
+- wordpress-wproject-theme/CVE-2025-39365
+
 ## hlr-kel-arp-fpd-sslw-mock
 - wordpress-arprice/CVE-2024-49655
 - wordpress-fancy-product-designer/CVE-2024-51818

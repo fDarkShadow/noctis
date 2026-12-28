@@ -2206,6 +2206,7 @@ group "default" {
     "history-log-by-click5-mock",
     "hitpay-zephyr-lot4182-mock",
     "hive-saml-mock",
+    "hive-spark-excel-tourmaster-wproject-mock",
     "hlr-kel-arp-fpd-sslw-mock",
     "hms-jquery-upload-mock",
     "hnap-detect-mock",
@@ -27261,6 +27262,15 @@ target "hive-saml-mock" {
   context    = "../docker/hive-saml-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/hive-saml-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "hive-spark-excel-tourmaster-wproject-mock" {
+  name       = "hive-spark-excel-tourmaster-wproject-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hive-spark-excel-tourmaster-wproject-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hive-spark-excel-tourmaster-wproject-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
