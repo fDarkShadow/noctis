@@ -13173,6 +13173,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-404-to-301/CVE-2021-24766
 - wordpress-5centscdn/CVE-2025-22326
 - wordpress-abc-crypto-checkout/CVE-2026-52695
+- wordpress-about-author/CVE-2025-30808
 - wordpress-accordions/CVE-2020-13644
 - wordpress-accordions/CVE-2021-24283
 - wordpress-acerola-theme/CVE-2025-31927
@@ -14724,6 +14725,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wonderm00ns-simple-facebook-open-graph-tags/CVE-2018-0579
 - wordpress-woo-bulk-price-update/CVE-2023-28665
 - wordpress-woo-checkout-field-editor-pro/CVE-2022-3490
+- wordpress-woo-fattureincloud/CVE-2025-30837
 - wordpress-woo-gutenberg-products-block/CVE-2023-47777
 - wordpress-woo-order-export-lite/CVE-2018-11525
 - wordpress-woo-order-export-lite/CVE-2020-11727
@@ -15024,6 +15026,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp24-domain-check/CVE-2025-24602
 - wordpress-wp2appir/CVE-2025-23811
 - wordpress-wp2leads/CVE-2025-24565
+- wordpress-wp2leads/CVE-2025-30827
 - wordpress-wpbruiser/CVE-2026-65556
 - wordpress-wpc-name-your-price/CVE-2025-12115
 - wordpress-wpcargo/CVE-2026-12713
@@ -15067,6 +15070,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wpvivid-backuprestore/CVE-2023-5120
 - wordpress-wpvivid-backuprestore/CVE-2023-5121
 - wordpress-wpvivid-backuprestore/CVE-2023-5576
+- wordpress-xili-dictionary/CVE-2025-30840
 - wordpress-xserver-migrator/CVE-2026-102387
 - wordpress-ydn-download/CVE-2025-23541
 - wordpress-yellow-pencil-visual-theme-customizer/CVE-2024-43963
@@ -31350,6 +31354,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-in-stock-mailer-for-woocommerce/CVE-2025-26566
 - wordpress-rizzi-guestbook/CVE-2025-26573
 - wordpress-wp-simple-slideshow/CVE-2025-26576
+
+## wordpress-lot6153-mock
+- wordpress-watu/CVE-2025-30844
 
 ## wordpress-lot634-mock
 - wordpress-listee/CVE-2025-12981
