@@ -42,9 +42,11 @@ def home():
         body = "Welcome"
     elif VARIANT == "mention":
         head = '<link rel="stylesheet" href="/wp-includes/css/dist/block-library/style.min.css?ver=6.8">'
+        head += (f'<!-- <link href="{folder}old.css"> --><link rel="prefetch" href="{folder}next.css">'
+                 f"<script>var s='<link href=\\\"{folder}in-string.css\\\">';</script>")
         body = f'Never expose {folder} <a href="{folder}">listing</a>'
     else:
-        head = f'<script src="http://blog.example{folder}{PRODUCT}.js?ver=6.8"></script>'
+        head = f'<link rel=stylesheet href={folder}{PRODUCT}.css?ver=6.8>'
         body = "Welcome"
     return f"<!DOCTYPE html><html><head>{head}</head><body>{body}</body></html>"
 
