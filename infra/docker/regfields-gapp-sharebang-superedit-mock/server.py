@@ -28,7 +28,7 @@ TITLES = {
     "sharebang": "ShareBang - Ultimate Social Share Buttons",
 }
 ASSETS = {
-    "extendons-registration-fields": "assets/js/front.js",
+    "extendons-registration-fields": "assets/js/registration-fields.js",
     "gAppointments": "assets/js/gappointments.js",
     "sharebang": "assets/css/sharebang.css",
 }
@@ -52,8 +52,9 @@ def home():
     if VARIANT == "libs":
         return page("Welcome", f'<script src="{folder}assets/js/jquery.magnific-popup.min.js?ver=1.1.0"></script>'
                                f'<link rel="stylesheet" href="{folder}assets/vendor/front.css?ver=1.0.0">')
-    ver = "6.8" if VARIANT == "" and PRODUCT == "wp-super-edit" else VERSION
-    return page("Welcome", f'<script src="{folder}{ASSETS[PRODUCT]}?ver={ver}"></script>')
+    # a generic file with an old hard-coded version comes first: it must not decide
+    return page("Welcome", f'<script src="{folder}assets/js/script.js?ver=1.0.0"></script>'
+                           f'<script src="{folder}{ASSETS[PRODUCT]}?ver={VERSION}"></script>')
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -76,7 +77,10 @@ class Handler(BaseHTTPRequestHandler):
         query = parse_qs(url.query)
         if url.path == f"{BASE}/wp-content/plugins/{PRODUCT}/readme.txt" and VARIANT not in ("noreadme", "libs"):
             title = "Another Plugin" if VARIANT == "other" else TITLES[PRODUCT]
-            self._send(200, f"=== {title} ===\nContributors: vendor\nStable tag: {VERSION}\n", "text/plain")
+            head, about = title, ""
+            if PRODUCT == "wp-super-edit" and VARIANT != "other":
+                head, about = "Plugin Name", f"\n{title} gives control of the WordPress visual editor.\n"
+            self._send(200, f"=== {head} ===\nContributors: vendor\nStable tag: {VERSION}\n{about}", "text/plain")
         elif url.path == f"{BASE}/" and query.get("rest_route") == ["/wp/v2/pages"]:
             found = []
             if self.has_form():
