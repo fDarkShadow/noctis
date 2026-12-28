@@ -9663,6 +9663,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-bulk-noindex-nofollow/CVE-2025-31537
 - wordpress-bulk-product-sync/CVE-2025-31599
 - wordpress-business-one-page-theme/CVE-2024-37505
+- wordpress-butcher-theme/CVE-2025-32285
 - wordpress-calculator-builder/CVE-2025-26760
 - wordpress-calendi/CVE-2025-23606
 - wordpress-camoo-sms/CVE-2025-23607
@@ -9740,6 +9741,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-drop-uploader-cf7/CVE-2025-53283
 - wordpress-dsk/CVE-2025-24761
 - wordpress-dzs-restaurantmenu/CVE-2025-29014
+- wordpress-dzs-videogallery/CVE-2025-32300
 - wordpress-dzs-videogallery/CVE-2025-47552
 - wordpress-e2pdf/CVE-2024-37415
 - wordpress-easy-code-snippets/CVE-2024-11464
@@ -9811,6 +9813,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-finag-theme/CVE-2025-60237
 - wordpress-flagged-content/CVE-2025-27284
 - wordpress-flashfader/CVE-2025-27279
+- wordpress-flatnews-theme/CVE-2025-32305
 - wordpress-flex-store-users/CVE-2025-13619
 - wordpress-flexible-blogtitle/CVE-2025-23846
 - wordpress-flickr-photostream/CVE-2025-31467
@@ -9905,6 +9908,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-landing-page-cat/CVE-2024-9226
 - wordpress-latest-custom-post-type-updates/CVE-2025-30616
 - wordpress-lbg-vp2-html5-bottom/CVE-2025-27005
+- wordpress-lbg-vp2-html5-rightside/CVE-2025-32123
 - wordpress-lbg_vp_youtube_vimeo_addon_visual_composer/CVE-2025-30626
 - wordpress-ldap-login-password-and-role-manager/CVE-2025-22548
 - wordpress-lead-form-builder/CVE-2024-1416
@@ -10044,6 +10048,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-premmerce-wholesale-pricing/CVE-2025-60192
 - wordpress-premmerce-wishlist/CVE-2025-60191
 - wordpress-preservation-theme/CVE-2026-54859
+- wordpress-pressroom-theme/CVE-2025-32311
 - wordpress-pretty-url/CVE-2025-22564
 - wordpress-printy-theme/CVE-2026-54858
 - wordpress-privatecontent/CVE-2025-26966
