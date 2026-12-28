@@ -2908,6 +2908,7 @@ group "default" {
     "krayin-mock",
     "kronos-telnet-mock",
     "ksenia-lares-mock",
+    "kstats-wowhead-mock",
     "ktransformers-sched-mock",
     "kuang2-mock",
     "kubeflow-pipelines-mock",
@@ -33532,6 +33533,15 @@ target "ksenia-lares-mock" {
   context    = "../docker/ksenia-lares-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ksenia-lares-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "kstats-wowhead-mock" {
+  name       = "kstats-wowhead-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/kstats-wowhead-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/kstats-wowhead-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

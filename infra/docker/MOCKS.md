@@ -17552,6 +17552,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ksenia-lares-mock
 - ksenia-lares/CVE-2025-15111
 
+## kstats-wowhead-mock
+- wordpress-document-management-system/CVE-2025-46448
+- wordpress-kstats-reloaded/CVE-2025-46440
+- wordpress-libro-de-reclamaciones/CVE-2025-46446
+- wordpress-theme-blvd-sliders/CVE-2025-46456
+- wordpress-wowhead-tooltips/CVE-2025-46449
+
 ## ktransformers-sched-mock
 - ktransformers/CVE-2026-63767
 
