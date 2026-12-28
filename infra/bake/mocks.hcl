@@ -6333,6 +6333,7 @@ group "default" {
     "wordpress-cf7-salesforce-mock",
     "wordpress-cf7-upload-mock",
     "wordpress-cf7integrations-6445-mock",
+    "wordpress-cgm-nanosupport-xss-mock",
     "wordpress-charitable-73994-mock",
     "wordpress-charitable-8791-mock",
     "wordpress-chartify-mock",
@@ -64148,6 +64149,15 @@ target "wordpress-cf7integrations-6445-mock" {
   context    = "../docker/wordpress-cf7integrations-6445-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-cf7integrations-6445-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-cgm-nanosupport-xss-mock" {
+  name       = "wordpress-cgm-nanosupport-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-cgm-nanosupport-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-cgm-nanosupport-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
