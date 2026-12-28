@@ -289,6 +289,7 @@ group "default" {
     "apphp-microblog-mock",
     "apple-tv-airplay-detect-mock",
     "apple-tv-detect-mock",
+    "applicantpro-lockets-gallery-mock",
     "appointments-flickr-regmagic-mock",
     "apppresser-orderlimit-snap-mock",
     "apprain-mock",
@@ -10027,6 +10028,15 @@ target "apple-tv-detect-mock" {
   context    = "../docker/apple-tv-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/apple-tv-detect-mock:${variant}"]
+}
+
+target "applicantpro-lockets-gallery-mock" {
+  name       = "applicantpro-lockets-gallery-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/applicantpro-lockets-gallery-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/applicantpro-lockets-gallery-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "appointments-flickr-regmagic-mock" {
