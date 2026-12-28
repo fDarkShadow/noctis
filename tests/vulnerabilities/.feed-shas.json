@@ -378,7 +378,7 @@
   "wordpress-inline-related-posts/CVE-2024-5626.yaml": "7d6bb1dd7351472ca7b2ee5d1498e74c53cc39ee4b5d59c2b5efb10dab91a25d",
   "wordpress-landing-page-cat/CVE-2024-0708.yaml": "de6d338cde72dc05280b503dca8117d108e905d3d249f7a94ac469b477fe0c2a",
   "wordpress-loggedin/CVE-2024-9228.yaml": "2b89866cbb3b41910b67e3984f79534eaddf21dd96c1ca51a98b8f2416ea8103",
-  "wordpress-custom-store-locator/CVE-2025-24676.yaml": "9c111fb73e6ae80fe4559fda402f4ebba1991b66b8dd76dc1552892af7b7f4a9",
+  "wordpress-custom-store-locator/CVE-2025-24676.yaml": "5ad22eff6f1d9d125a82c2f984df14ddba7570c28ecd93aaf24b8e3988158deb",
   "wordpress-media-downloader/CVE-2025-24684.yaml": "a957270663a95a16f189a9f7abf2c44ceb93c5cacd304a4564a667325a038da0",
   "wordpress-simple-membership-custom-messages/CVE-2025-24660.yaml": "fe0e301f565e9d8722ff2e27d06bb15aa54c869b21a2fc80bd632846cce1ec6b",
   "wordpress-term-taxonomy-converter/CVE-2025-24670.yaml": "25b60a8ad204f6eb54046ef87ceb7cc2d67c7f0f5fca7310954cdb74330a7234",
