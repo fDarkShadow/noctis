@@ -8,7 +8,7 @@ from mocklib import serve
 # vuln: affected releases, plugins running; patched: fixed releases that escape; subdir: affected,
 # installed under /blog; other: other products in the same folders; echo: any page writes every query
 # value back; inactive: affected files on disk, plugins not running; unconfigured: plugins running
-# without the settings they need to print anything.
+# without the settings they need to print anything; local_fix: affected versions whose code escapes.
 MODE = os.environ.get("LOT6210_MODE", "patched")
 FIXED = MODE == "patched"
 PLUGINS = "/wp-content/plugins/"
@@ -48,7 +48,7 @@ def login(query):
     if token and MODE not in ("unconfigured", "inactive"):
         # wp-login.php runs after WordPress added its magic quotes.
         value = magic_quotes(token[0])
-        if FIXED:
+        if FIXED or MODE == "local_fix":
             value = escape(value)
         box = ('<label><input type="checkbox" name="duoshuo_access_token" value="%s" checked="checked" /> '
                '注册后和多说帐号绑定</label>' % value)
@@ -58,7 +58,7 @@ def login(query):
 def search(query):
     # The plugin answers while it is loaded, before magic quotes.
     value = query["ss_seo_keyword"][0]
-    if FIXED:
+    if FIXED or MODE == "local_fix":
         value = escape(value)
     return ('<div id="ss_search_wrap"><p style="color:red">No results were found for <strong>%s</strong></p></div>'
             % value)
