@@ -1,7 +1,7 @@
 {
   "wordpress-content-glass-button/CVE-2025-23632.yaml": "f9bbe4dc84ce9488d4568844256841464035590a227360af9505a7585c1ef5fa",
   "wordpress-content-planner/CVE-2025-23631.yaml": "92295a222d2a51d963680fcf24a460307ef13a12f4726db8a2c58f91138bc0a1",
-  "wordpress-cyber-new-slider/CVE-2025-23630.yaml": "bd1a51cb88d6c0bc5a0850126e27e51e838adf55328d7d25d0b59289ca02aad2",
+  "wordpress-cyber-new-slider/CVE-2025-23630.yaml": "e02b0381d76cc5cc06a72d27a6c9002cf86965ad07b8d8013bfa631cbf843b3c",
   "wordpress-database-audit/CVE-2025-23633.yaml": "e23f55a97bb8de2b55abbca7342c123bcdb4d6056b7b5c927d925084fb7fc1a7",
   "wordpress-featured-page-widget/CVE-2025-22569.yaml": "89c9d09e7066a7ffeb4169e4945893d9e3e73fe85812edefc4d510209ead60e4",
   "wordpress-inline-tweets/CVE-2025-22570.yaml": "9f8b8e167c14146ab007565373bd01d769daa1be502167f98a0197d296368c95",
@@ -352,7 +352,7 @@
   "wordpress-wp-members/CVE-2024-9231.yaml": "ea2c8632151973d8b3084441d8be447fa2367c7f480d57b1178ff9fb456f080a",
   "wordpress-wp-migrate-2-aws/CVE-2024-12408.yaml": "2a4552d6373d8e78778e423d08abe9f9fe450b2e0cd9fe04a656aa33c77533b5",
   "wordpress-yith-woocommerce-gift-cards/CVE-2024-0870.yaml": "69a90b26bc4cdf7b0c52743712e5a4dec1f4a6cbc8985ed0d08c9220b87fc68d",
-  "wordpress-youmax-channel-embeds-for-youtube-businesses/CVE-2025-23634.yaml": "fcb09d88fa51ea5f923f2abe5cef78d74a49bad8292600bb041f078d9199ae4d",
+  "wordpress-youmax-channel-embeds-for-youtube-businesses/CVE-2025-23634.yaml": "9534ff3b9ba2765836f45b73d5d1e7bd6d8d4046d6b65783d11d5aeb981549d0",
   "wordpress-zynith-seo/CVE-2024-43939.yaml": "84565ff02c598919f9e137b8679b13bffbaeda55a30fe7843adc919366dc6873",
   "zanborpanel/CVE-2026-160554.yaml": "1dcd22181c6a1053488de42cefc3e5ba8be46430a149e203563a2957d15d5f1f",
   "zenml/CVE-2024-5062.yaml": "fc00e126a71228500689d96eb37addf9fac2155327155f531b825b81d0194a21",
