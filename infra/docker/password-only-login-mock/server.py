@@ -2,7 +2,7 @@
 """WordPress home page calling Password only login's pol_showform(), plus the plugin readme.
 
 POL_MODE: vuln (redirect_to printed as WordPress slashes it, unescaped), patched (escaped, later readme),
-noform (affected readme, no form on the home page), echo (reflects the parameter outside any plugin form).
+noform (affected readme, no form on the home page), escaped (affected readme, form that escapes the parameter), echo (reflects the parameter outside any plugin form).
 """
 import html
 import os
@@ -40,7 +40,7 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(200, f'<input name="redirect_to" value="{value}" />')
         if MODE == "noform":
             return self._send(200, "<html><body>Blog</body></html>")
-        if MODE == "patched":
+        if MODE in ("patched", "escaped"):
             value = html.escape(value)
         self._send(200, '<form name="form" method="POST" action="/">\n<div class="pol_form">\n'
                         f'<input type="hidden" name="redirect_to" value="{value}" />\n</div>\n</form>\n')

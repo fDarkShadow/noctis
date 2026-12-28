@@ -9656,6 +9656,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-bitly-linker/CVE-2025-23674
 - wordpress-blockons/CVE-2025-14360
 - wordpress-blockons/blockons-protected-post-disclosure
+- wordpress-blog-designer-pro/CVE-2025-47694
+- wordpress-blog-designer-pro/CVE-2025-47696
 - wordpress-blogpoet-theme/CVE-2024-43998
 - wordpress-booking-activities/CVE-2026-97248
 - wordpress-bookingpress-pro/CVE-2026-68566
