@@ -13315,6 +13315,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-clothing69-theme/CVE-2026-65571
 - wordpress-cloudflare-cache-purge/CVE-2025-22332
 - wordpress-cluevo-lms/CVE-2024-11328
+- wordpress-cm-pop-up-banners/CVE-2025-24694
 - wordpress-cmc-migrate/CVE-2025-23746
 - wordpress-cmp-coming-soon-maintenance/CVE-2022-0188
 - wordpress-cmp-coming-soon-maintenance/CVE-2023-2159
@@ -13678,6 +13679,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-groundhogg/CVE-2024-56289
 - wordpress-groundhogg/CVE-2026-104385
 - wordpress-group-category-creator/CVE-2025-23603
+- wordpress-gt3-photo-video-gallery/CVE-2025-24707
 - wordpress-gunslinger-theme/CVE-2026-62018
 - wordpress-guten-free-options/CVE-2025-23813
 - wordpress-haaken/CVE-2026-104747
@@ -14197,6 +14199,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-redux-converter/CVE-2025-23427
 - wordpress-redux-framework/CVE-2021-38312
 - wordpress-redux-framework/CVE-2021-38314
+- wordpress-registrationmagic/CVE-2025-24686
 - wordpress-related-youtube-videos/CVE-2019-5980
 - wordpress-relevanssi/CVE-2017-1000038
 - wordpress-reloaded-rezdy/CVE-2025-23604
@@ -14714,6 +14717,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-editor/CVE-2016-10886
 - wordpress-wp-erp/CVE-2024-0609
 - wordpress-wp-etracker/CVE-2024-34431
+- wordpress-wp-event-aggregator/CVE-2025-24700
 - wordpress-wp-event-manager/CVE-2025-2800
 - wordpress-wp-extra-file-types/CVE-2021-24936
 - wordpress-wp-fastest-cache/CVE-2015-4089
@@ -14773,6 +14777,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-jobsearch/CVE-2024-8615
 - wordpress-wp-login-attempt-log/CVE-2025-23568
 - wordpress-wp-mail-catcher/CVE-2024-47339
+- wordpress-wp-mailster/CVE-2025-24688
 - wordpress-wp-maintenance-mode/CVE-2018-20154
 - wordpress-wp-maintenance-mode/CVE-2018-20155
 - wordpress-wp-maintenance-mode/CVE-2018-20156
