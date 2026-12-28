@@ -4738,6 +4738,7 @@ group "default" {
     "rails-mock",
     "rainloop-mock",
     "raja-guestbook-lfi-mock",
+    "raptive-debugtoggle-easypoll-mock",
     "raptor-fw-detect-mock",
     "raritan-poweriq-detect-mock",
     "raritan-poweriq-mock",
@@ -49904,6 +49905,15 @@ target "raja-guestbook-lfi-mock" {
   context    = "../docker/raja-guestbook-lfi-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/raja-guestbook-lfi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "raptive-debugtoggle-easypoll-mock" {
+  name       = "raptive-debugtoggle-easypoll-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/raptive-debugtoggle-easypoll-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/raptive-debugtoggle-easypoll-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
