@@ -1,4 +1,8 @@
 {
+  "wordpress-amber/CVE-2025-22754.yaml": "3332a93b924a73eaed803c8f56b68dba0183b2be1fc624a3e375f7a21f8f20a2",
+  "wordpress-gsheetconnector-forminator/CVE-2025-22752.yaml": "7afd8eda8fca0f0088b12e039312c2c65da07d1802392f057a67c83d1d5b18f2",
+  "wordpress-partners/CVE-2025-22751.yaml": "7179267f62a2826c96ae1c009539117e0e7bb7a719489aa2663bea9ab9bf4c17",
+  "wordpress-post-carousel-slider/CVE-2025-22750.yaml": "5c5c0077e7588253262fdad6f813709bf2f6a4575a27a0a2ca484e02c6b959fb",
   "moodle/CVE-2025-26530.yaml": "4561fea6350da8a29f367800ce1724b022a8f546b1974e5cbb3d2bb4649377f2",
   "brook-web/CVE-2026-160555.yaml": "48fbad74fda1100f81a40ee30dd1933f1048cfc0a348057db4cadb74bf81290b",
   "cansnippet/CVE-2026-160552.yaml": "b252aaeca283c2416b79d7aff464a01e61a1610f11bfd8319e3747fd82de7c80",
@@ -13039,7 +13043,7 @@
   "team-rosters/CVE-2024-52439.yaml": "164ea1e5b57730a9f3f686b54692799c9808a9d5c11eee2be917aec8c99bafe9",
   "wordpress-system-dashboard/CVE-2024-12299.yaml": "a6c20ec064772213e97e594a4419b89e76fbe397c3bf70c89b901053346de16d",
   "team-rosters/CVE-2024-12320.yaml": "463c5e3eee5865ee37ae5bcb3b83b15be939c93d9c6f30a49a5d7c4d4f7103bb",
-  "turbosmtp/CVE-2024-12323.yaml": "50857db253fd7aeaf8d0b15a1cd678689c7e6b7c6d7908d10180ee4a1ca767ff",
+  "turbosmtp/CVE-2024-12323.yaml": "a3238de9b46f18ee7f8f1300d6889ec9f6fc6953fdc9272905515992b23ce17c",
   "unilevel-mlm-plan/CVE-2024-12324.yaml": "3091ada5f86f4b7cf127934590450ed2958b3b25627c94ae4d127010a4c9a4aa",
   "waymark/CVE-2024-12325.yaml": "0e75877121fc1b4c9b3877fe9cfaec314d756de19e5ec00237ceced10fb478ab",
   "teamcity/CVE-2023-42793.yaml": "e5db0a5a9a45481611b3e4d9e192858afaac71eeb07870522d32eb5daf93110f",
