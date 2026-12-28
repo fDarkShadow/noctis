@@ -7,7 +7,7 @@
   "wordpress-captchelfie/CVE-2025-23620.yaml": "6a4b6533ae0f5e5c5429c9b95e78069fcfc2df1625d07154b7dd1cc9c2ef1fc1",
   "wordpress-catch-duplicate-switcher/CVE-2025-23619.yaml": "b2508a5d84fd391b3da6215543b73470389377b07d7d5791c9271fbdd2a0624f",
   "wordpress-causes/CVE-2025-23621.yaml": "6538864de75bc8a6119b8ccdf5b32f543418e59948831f7a389a42ae4d68af17",
-  "wordpress-iamport-for-woocommerce/CVE-2025-24609.yaml": "739efdf5898c7a4f26681cd57d82ff563b426a5ac723134b3f510f2e93b4d7d6",
+  "wordpress-iamport-for-woocommerce/CVE-2025-24609.yaml": "bfdf9220428b04dda781538220789df84616ce60d5575542d335a30f5942a5d2",
   "wordpress-tiki-time/CVE-2025-23986.yaml": "16be1bc95cf445474f3257c958ac807665682760d8c1f712b4a7537e01bd62cb",
   "wordpress-tijaji/CVE-2025-23983.yaml": "f1d365c81f81b453599e825b558fee100f8f9c9945e0362097a61b5d78181a85",
   "wordpress-fare-calculator/CVE-2025-23982.yaml": "2c1cf8a483824fe2664f16c7c52111ffd49b04fac503e2a73f24caf4877f3075",
