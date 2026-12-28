@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """OpenShift console mock: start page and /locales/resource.json (CVE-2026-75887).
+CONSOLE_RELEASE sets the releaseVersion of the start page (CVE-2024-50312).
 
 vuln    lng and ns are joined into the file path, so '..' is resolved
 patched values with a path separator or a dot segment answer 400
@@ -13,11 +14,13 @@ from urllib.parse import parse_qs, urlsplit
 from mocklib import serve
 
 VULN = os.environ.get("CONSOLE_MODE", "patched") == "vuln"
+# Cluster release shown in SERVER_FLAGS (CVE-2024-50312).
+RELEASE = os.environ.get("CONSOLE_RELEASE", "")
 FILES = {"/static/locales/en/public.json": '{\n  "None": "None",\n  "unknown": "unknown"\n}\n'}
 INDEX = (
     "<!DOCTYPE html><html><head><title>Red Hat OpenShift</title></head><body><script>"
-    'window.SERVER_FLAGS = {"consoleVersion":"v6.0.6-noctis","releaseVersion":""};'
-    "</script></body></html>"
+    'window.SERVER_FLAGS = {"consoleVersion":"v6.0.6-noctis","releaseVersion":"%s"};' % RELEASE
+    + "</script></body></html>"
 )
 
 

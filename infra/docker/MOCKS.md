@@ -21840,6 +21840,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - openremote/CVE-2026-66013-active
 
 ## openshift-console-mock
+- openshift-console/CVE-2024-50312
 - openshift-console/CVE-2026-75887
 
 ## openshift-oauth-proxy-mock
@@ -24788,6 +24789,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## scm-files-mock
 - general/scm-files-accessible-http
+
+## scoold-mock
+- scoold/CVE-2024-50334
 
 ## scottcart-mock
 - scottcart/CVE-2024-50492
@@ -28612,6 +28616,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## whatsupgold-appjson-mock
 - whatsupgold/CVE-2024-5012
+- whatsupgold/CVE-2024-5018
+- whatsupgold/CVE-2024-5019
 
 ## whatsupgold-maincfgret-mock
 - whatsupgold/CVE-2004-0798
@@ -31258,6 +31264,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-wptouch-4779-mock
 - wordpress/CVE-2010-4779
+
+## wordpress-wpupper-share-buttons-mock
+- wordpress-wpupper-share-buttons/CVE-2024-4997
 
 ## wordpress-ws-form-13509-mock
 - wordpress-ws-form/CVE-2024-13509
