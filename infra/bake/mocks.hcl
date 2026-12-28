@@ -6954,6 +6954,7 @@ group "default" {
     "wp-light-post-lfi-mock",
     "wp-linkedin-lite-lfi-mock",
     "wp-loadmore-theme-mock",
+    "wp-logoslider-cf7db-mock",
     "wp-lot114-2026-mock",
     "wp-lot132-2026-mock",
     "wp-lot138-mock",
@@ -69745,6 +69746,15 @@ target "wp-loadmore-theme-mock" {
   context    = "../docker/wp-loadmore-theme-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-loadmore-theme-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-logoslider-cf7db-mock" {
+  name       = "wp-logoslider-cf7db-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-logoslider-cf7db-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-logoslider-cf7db-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
