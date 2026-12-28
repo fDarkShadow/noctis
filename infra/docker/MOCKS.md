@@ -9706,6 +9706,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-e2pdf/CVE-2024-37415
 - wordpress-easy-code-snippets/CVE-2024-11464
 - wordpress-easy-custom-auto-excerpt/CVE-2024-3312
+- wordpress-easy-form/CVE-2025-27285
 - wordpress-easy-load-more/CVE-2024-8728
 - wordpress-easy-pixels/CVE-2024-5479
 - wordpress-easy-set-favicon/CVE-2024-33645
@@ -9765,8 +9766,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-featured-posts-custom-groups/CVE-2024-48032
 - wordpress-feedpress-generator/CVE-2024-11457
 - wordpress-feedwordpress/CVE-2024-0839
+- wordpress-file-icons/CVE-2025-27288
 - wordpress-filestack-upload/CVE-2024-11462
 - wordpress-finag-theme/CVE-2025-60237
+- wordpress-flagged-content/CVE-2025-27284
+- wordpress-flashfader/CVE-2025-27279
 - wordpress-flex-store-users/CVE-2025-13619
 - wordpress-flexible-blogtitle/CVE-2025-23846
 - wordpress-flo-forms/CVE-2025-13159
@@ -10025,6 +10029,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-restaurant-reservations/CVE-2024-33596
 - wordpress-restaurant-reservations/CVE-2025-68044
 - wordpress-restaurantconnect-reswidget/CVE-2024-48023
+- wordpress-restrict-taxonomies/CVE-2025-27289
 - wordpress-restrict-user-access/CVE-2024-0687
 - wordpress-restrict-user-access/CVE-2024-29138
 - wordpress-restricted-content/CVE-2024-11351
