@@ -60,11 +60,11 @@ pub struct ScanRequest {
     #[serde(default)]
     pub allow_bruteforce: bool,
 
-    /// Skip the tests of an application that is not found on a web port
-    /// (WordPress: its core, plugin and theme tests). Much faster on other
-    /// sites; a WordPress that hides all its usual marks is then missed.
+    /// Detector files or directories (resolved like `tests`, e.g. `detectors/`):
+    /// each one skips the tests it gates on the ports where it finds nothing.
+    /// Empty (the default): every test runs.
     #[serde(default)]
-    pub skip_absent_apps: bool,
+    pub detectors: Vec<String>,
 
     /// Credentials for authenticated feeds (`requires_credentials: true`).
     /// Write-only: never serialized back out (GET /scans, webhooks) and
@@ -284,6 +284,8 @@ mod tests {
             severity: Severity::Info,
             confidence_base: 0.7,
             tags: vec![],
+            gates: Vec::new(),
+            gates_except: Vec::new(),
             author: None,
             version: None,
             references: vec![],

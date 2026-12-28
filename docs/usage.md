@@ -101,7 +101,7 @@ To drive the API from a pipeline, see [vulnerability scanning in CI/CD](vulnerab
 | `webhook_url` | *(optional)* URL notified when the scan completes |
 | `filters` | *(optional)* exclude by `exclude_uids`, `exclude_cve`, `exclude_categories`, `exclude_tags`. Categories are a closed list — e.g. `hardening` (TLS / headers / legacy protocols), `default-credentials` (login attempts), `exposure`; see [categories](writing-feeds.html#categories) |
 | `allow_destructive` | *(optional, default `false`)* run feeds tagged `destructive` — tests that write to or change the target (file upload, persistent injection, mail relay…). Skipped otherwise; see [destructive tests](#destructive-tests) |
-| `skip_absent_apps` | *(optional, default `false`)* skip the WordPress tests on a web port where no WordPress is found; see [performance](#performance) |
+| `detectors` | *(optional, default none)* detector files or directories, e.g. `["detectors/"]`: skip the tests they gate on ports where they find nothing; see [performance](#performance) |
 | `allow_bruteforce` | *(optional, default `false`)* run feeds tagged `bruteforce` (password guessing); see [brute force tests](#brute-force-tests) |
 | `oob` | *(optional)* `enabled`, `host`, `port` — per-scan OOB callback server |
 | `credentials` | *(optional)* `username`, `password`, `token` for authenticated feeds — see below |
@@ -230,12 +230,16 @@ for up to a minute by the tests that have only read so far, so the home page or 
 from what it reads (a login token, a nonce) always fetches its own, and replies that set a
 cookie, ask for authentication or are errors other than `404` are never shared.
 
-About four web tests in ten are WordPress core, plugin or theme tests. With
-`"skip_absent_apps": true` (`--skip-absent-apps` in the example script), noctis first looks for a
-WordPress on each web port (at `/`, `/wordpress`, `/blog`, `/wp` and `/shop`, where those tests
-look) and skips them when there is none. A port that does not answer clearly keeps them. A
-WordPress that hides its usual marks (`wp-content` and `wp-includes` paths, login page,
-`xmlrpc.php`, core stylesheets) is then missed.
+A *detector* skips the tests of something that is not there. It is an ordinary test with a
+`gates:` list of tags: with `"detectors": ["detectors/"]` in the request (`--skip-absent-apps`
+in the example script), each detector runs once per port, and the tests carrying one of its
+tags are skipped where it reports nothing. Its own finding is not part of the results.
+
+The shipped `detectors/wordpress.yaml` covers the WordPress core, plugin and theme tests, about
+four web tests in ten. It reads the scan's web crawl, then looks in `/`, `/wordpress`, `/blog`,
+`/wp`, `/shop`, `/cms` and `/site`, and counts a port that does not answer clearly as having
+WordPress. A WordPress the site does not link to, in another directory or with its usual marks
+hidden, is missed.
 
 To go faster, narrow `tests` to the products you run. Raising `concurrency` (up to 100) helps
 most against slow targets; on this local one it saved little.

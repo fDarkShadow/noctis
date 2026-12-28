@@ -1,0 +1,125 @@
+# Looked at once per web port when a scan asks for detectors: without a WordPress,
+# the tests tagged `wordpress` cannot find anything. It reads the scan's web crawl, so
+# that an installation the site links to is found wherever it is, then looks in the
+# usual directories, and reports a finding when one is, or may be, there. Such a finding only opens the gate, it is not part of the scan's results.
+uid: 1d0c6a7e-5b0e-4a53-9a59-7f3a1c2d9b41
+name: "WordPress presence"
+description: "Looks for the marks of a WordPress (wp-content and wp-includes paths, login page, XML-RPC endpoint, core stylesheet) in the pages a crawl reaches and in the usual directories. A port that does not answer, or hides behind an authentication, throttling or server error, counts as present."
+severity: info
+gates: [wordpress]
+# These also target something that is not a WordPress (Joomla, Drupal, a Bitnami
+# chart, a PHP library or product installed on its own).
+gates_except: [joomla, drupal, bitnami, phpmailer, support-board]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: crawl
+    action: http_crawl
+    port: "{{port}}"
+    store_as: crawl
+
+  - id: read-crawl
+    action: script
+    store_as: linked
+    code: |
+      let paths = crawl.assets;
+      for list in [crawl.pages, crawl.dirs, crawl.endpoints] {
+        for e in list { paths.push(e.path); }
+      }
+      let hit = paths.find(|p| p.contains("/wp-content/") || p.contains("/wp-includes/"));
+      if hit == () { "absent" } else { "present: the site links to " + hit }
+
+  - id: linked-verdict
+    action: match
+    source: linked
+    pattern: "^present"
+    on_match:
+      finding:
+        title: "WordPress present"
+        description: "The site links to a WordPress."
+        remediation: "None: this only selects the tests to run."
+        qod: 50
+        evidence: "{{linked}}"
+      stop: true
+
+  - id: reset
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: "", headers: {}}
+    loop:
+      var: path
+      over:
+        - "/"
+        - "/wp-login.php"
+        - "/wp-includes/css/dashicons.min.css"
+        - "/xmlrpc.php"
+        - "/wordpress/"
+        - "/wordpress/wp-login.php"
+        - "/wordpress/wp-includes/css/dashicons.min.css"
+        - "/wordpress/xmlrpc.php"
+        - "/blog/"
+        - "/blog/wp-login.php"
+        - "/blog/wp-includes/css/dashicons.min.css"
+        - "/blog/xmlrpc.php"
+        - "/wp/"
+        - "/wp/wp-login.php"
+        - "/wp/wp-includes/css/dashicons.min.css"
+        - "/wp/xmlrpc.php"
+        - "/shop/"
+        - "/shop/wp-login.php"
+        - "/shop/wp-includes/css/dashicons.min.css"
+        - "/shop/xmlrpc.php"
+        - "/site/"
+        - "/site/wp-login.php"
+        - "/site/wp-includes/css/dashicons.min.css"
+        - "/site/xmlrpc.php"
+        - "/cms/"
+        - "/cms/wp-login.php"
+        - "/cms/wp-includes/css/dashicons.min.css"
+        - "/cms/xmlrpc.php"
+
+  - id: ask
+    action: http_request
+    method: GET
+    path: "{{path}}"
+    port: "{{port}}"
+    tls_insecure: true
+    timeout_secs: 10
+    store_as: r
+
+  # status 0: the request got no reply. A 404 may echo the path asked for, which
+  # holds a mark itself, so only its headers count. xmlrpc.php and wp-login.php are
+  # often forbidden on their own: a 401/403 there hides nothing else.
+  - id: judge
+    action: script
+    store_as: seen
+    code: |
+      let h = r.headers;
+      let body = tolower(r.body);
+      let marks = ["/wp-content/", "/wp-includes/", "wp-submit", "content=\"wordpress",
+                   "xml-rpc server accepts post requests only", "dashicons", "api.w.org"];
+      if "x-pingback" in h || ("link" in h && h.link.contains("api.w.org")) {
+        "present: headers of " + path
+      } else if r.status != 404 && marks.some(|m| body.contains(m)) {
+        "present: page " + path
+      } else if r.status == 0 || r.status >= 500 || r.status == 429
+          || ((r.status == 401 || r.status == 403) && !path.ends_with(".php")) {
+        "present: no clear answer on " + path
+      } else {
+        "absent"
+      }
+
+  - id: verdict
+    action: match
+    source: seen
+    pattern: "^present"
+    on_match:
+      finding:
+        title: "WordPress present"
+        description: "A WordPress is, or may be, served on this port."
+        remediation: "None: this only selects the tests to run."
+        qod: 50
+        evidence: "{{seen}}"
+      stop: true

@@ -1,7 +1,7 @@
 pub mod actions;
-pub mod app_gate;
 pub mod context;
 pub mod finding;
+pub mod gate;
 pub mod greeting;
 pub mod runner;
 pub mod shared_get;

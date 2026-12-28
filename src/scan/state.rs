@@ -125,7 +125,7 @@ mod tests {
             filters: None,
             allow_destructive: false,
             allow_bruteforce: false,
-            skip_absent_apps: false,
+            detectors: Vec::new(),
             credentials: None,
             crawl: None,
         }

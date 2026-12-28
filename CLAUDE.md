@@ -515,6 +515,14 @@ crawl.assets     [ path ]   crawl.external [ url ]   crawl.complete bool   crawl
 ```
 Unit tests (`src/crawl/tests.rs`) run it against a local axum site, end to end through the runner.
 
+### Detectors (`tests/detectors/`)
+A detector is an ordinary YAML test with `gates: [tag, …]` (`src/engine/gate.rs`). When the
+request lists it in `detectors`, it runs once per port and the tests carrying one of those tags
+are skipped where it reports no finding (its findings are never part of the results); tests also
+carrying a `gates_except:` tag run anyway. Anything
+about a product belongs in the detector file, not in the engine. A detector must report a
+finding when it cannot tell (no reply, 5xx, 429…).
+
 ### `sleep` — pause between steps
 `action: sleep` with `duration_ms: <n>` (async in the runner, capped at 60000). No stored result.
 Use it for write-then-read propagation gaps. (`var_name`/`var_value` belong to `set_var`, not here.)
