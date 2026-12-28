@@ -4,7 +4,7 @@
 PRODUCT: adinserter, hesabfa, wpbase, tuaug4 or sponsered. MODE: vuln (last affected release) or patched (first release
 outside the CVE range; Tuaug4 has none, so its patched mode is a fixed 1.5 that escapes the term). PREFIX: subdirectory
 WordPress is installed in. OTHER: another product under the same paths. SEARCH=off: the theme is installed but not
-active (tuaug4). CATCHALL: every path answers the same page that echoes the query escaped.
+active (tuaug4). STALE: the WP BASE readme has "Stable tag: trunk". CATCHALL: every path answers the same page that echoes the query escaped.
 """
 import html
 import os
@@ -19,6 +19,7 @@ PREFIX = os.environ.get("PREFIX", "")
 OTHER = os.environ.get("OTHER")
 SEARCH = os.environ.get("SEARCH") != "off"
 CATCHALL = os.environ.get("CATCHALL")
+STALE = os.environ.get("STALE")
 
 # product: (slug, readme file, readme title, last affected, first outside the range)
 PLUGINS = {
@@ -37,7 +38,11 @@ def readme():
         title = "Bookstore"
     # the patched Ad Inserter readme keeps an old Stable tag: the changelog heading must win
     tag = last if PRODUCT == "adinserter" else version
-    return f"=== {title} ===\nContributors: someone\nStable tag: {tag}\n\n== Changelog ==\n\n= {version} =\n* Changes\n"
+    # WP BASE writes its changelog headings "= V5.0.0 December 19, 2024 ="
+    heading = f"V{version} December 19, 2024" if PRODUCT == "wpbase" else version
+    if PRODUCT == "wpbase" and STALE:
+        tag = "trunk"
+    return f"=== {title} ===\nContributors: someone\nStable tag: {tag}\n\n== Changelog ==\n\n= {heading} =\n* Changes\n"
 
 
 def search(term):
