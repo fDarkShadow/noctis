@@ -1155,6 +1155,7 @@ group "default" {
     "cve2025-lot2233-mock",
     "cve2025-lot2239-mock",
     "cve2025-lot6040-mock",
+    "cve2025-lot6049-mock",
     "cve2026-lot468-mock",
     "cvs-pserver-mock",
     "cvsweb-detect-mock",
@@ -1834,6 +1835,7 @@ group "default" {
     "fog-getfiles-mock",
     "fog-server-sqli-mock",
     "folio-mock",
+    "fomo-rdp-broadcast-xss-mock",
     "fonality-trixbox-mock",
     "foosun-dotnetcms-mock",
     "foreman-7012-mock",
@@ -2047,6 +2049,7 @@ group "default" {
     "golabi-cms-lfi-mock",
     "gollem-3447-mock",
     "golo-civi-altair-pms-mock",
+    "goodlayers-blocks-mock",
     "google-adk-4810-mock",
     "google-adk-mock",
     "google-doc-embedder-4915-mock",
@@ -4548,6 +4551,7 @@ group "default" {
     "presto-player-mock",
     "pretty-link-mock",
     "pricealert-lyrics-atlas-mock",
+    "pricing-eventer-mywhite-mock",
     "prime-cms-mock",
     "primefaces-1000486-mock",
     "print-invoice-56060-mock",
@@ -5154,6 +5158,7 @@ group "default" {
     "snowfox-cms-mock",
     "so-vits-svc-mock",
     "soappy-3242-mock",
+    "social-links-cubepm-introjs-mock",
     "social-web-suite-8352-mock",
     "social-web-suite-mock",
     "socks-proxy-detect-mock",
@@ -6516,6 +6521,7 @@ group "default" {
     "wordpress-mobilechief-captcha-xss-mock",
     "wordpress-motors-6806-mock",
     "wordpress-multi-purpose-mail-form-mock",
+    "wordpress-multilang-contact-form-mock",
     "wordpress-music-store-welcart-mock",
     "wordpress-my-auctions-12850-mock",
     "wordpress-my-wp-brand-mock",
@@ -6582,6 +6588,7 @@ group "default" {
     "wordpress-readabler-dinatur-mock",
     "wordpress-real3d-flipbook-32694-mock",
     "wordpress-realteo-mock",
+    "wordpress-reflect-lot6061-mock",
     "wordpress-register-plus-4402-mock",
     "wordpress-register-plus-redux-path-disclosure-mock",
     "wordpress-registrationmagic-15403-mock",
@@ -17745,6 +17752,15 @@ target "cve2025-lot6040-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "cve2025-lot6049-mock" {
+  name       = "cve2025-lot6049-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cve2025-lot6049-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cve2025-lot6049-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "cve2026-lot468-mock" {
   name       = "cve2026-lot468-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -23818,6 +23834,15 @@ target "folio-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "fomo-rdp-broadcast-xss-mock" {
+  name       = "fomo-rdp-broadcast-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/fomo-rdp-broadcast-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/fomo-rdp-broadcast-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "fonality-trixbox-mock" {
   name       = "fonality-trixbox-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -25721,6 +25746,15 @@ target "golo-civi-altair-pms-mock" {
   context    = "../docker/golo-civi-altair-pms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/golo-civi-altair-pms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "goodlayers-blocks-mock" {
+  name       = "goodlayers-blocks-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/goodlayers-blocks-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/goodlayers-blocks-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -48099,6 +48133,15 @@ target "pricealert-lyrics-atlas-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "pricing-eventer-mywhite-mock" {
+  name       = "pricing-eventer-mywhite-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pricing-eventer-mywhite-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pricing-eventer-mywhite-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "prime-cms-mock" {
   name       = "prime-cms-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -53496,6 +53539,15 @@ target "soappy-3242-mock" {
   context    = "../docker/soappy-3242-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/soappy-3242-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "social-links-cubepm-introjs-mock" {
+  name       = "social-links-cubepm-introjs-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/social-links-cubepm-introjs-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/social-links-cubepm-introjs-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -65720,6 +65772,15 @@ target "wordpress-multi-purpose-mail-form-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-multilang-contact-form-mock" {
+  name       = "wordpress-multilang-contact-form-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-multilang-contact-form-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-multilang-contact-form-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-music-store-welcart-mock" {
   name       = "wordpress-music-store-welcart-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -66311,6 +66372,15 @@ target "wordpress-realteo-mock" {
   context    = "../docker/wordpress-realteo-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-realteo-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-reflect-lot6061-mock" {
+  name       = "wordpress-reflect-lot6061-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-reflect-lot6061-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-reflect-lot6061-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
