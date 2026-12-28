@@ -13465,6 +13465,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-duplicator/CVE-2024-6210
 - wordpress-dyn-business-panel/CVE-2024-13055
 - wordpress-easy-appointments/CVE-2026-2262
+- wordpress-easy-automatic-newsletter/CVE-2025-23879
 - wordpress-easy-fancybox/CVE-2019-16524
 - wordpress-easy-gallery-odihost/CVE-2025-23487
 - wordpress-easy-real-estate/CVE-2024-32555
@@ -13845,6 +13846,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-litespeed-cache/CVE-2024-44000
 - wordpress-litespeed-cache/CVE-2024-47374
 - wordpress-litespeed-cache/CVE-2024-50550
+- wordpress-lj-custom-menu-links/CVE-2025-23881
 - wordpress-lms-theme/CVE-2025-52833
 - wordpress-loco-translate/CVE-2021-24721
 - wordpress-loggedin/CVE-2024-9228
@@ -13931,6 +13933,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-miniorange-saml/CVE-2026-15013
 - wordpress-miniorange-social-login/CVE-2024-11087
 - wordpress-miniorange-social-login/CVE-2026-12761
+- wordpress-mj-contact-us/CVE-2025-23885
 - wordpress-ml-slider/CVE-2025-26763
 - wordpress-mobile-dj-manager/CVE-2025-22714
 - wordpress-modern-events-calendar-lite/CVE-2020-9459
@@ -14414,6 +14417,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-stockholm-core/CVE-2024-34553
 - wordpress-stops-core-theme-and-plugin-updates/CVE-2019-15650
 - wordpress-store-credit-for-woocommerce/CVE-2024-11369
+- wordpress-stray-quotes/CVE-2025-23883
 - wordpress-striking-theme/CVE-2024-37267
 - wordpress-string-locator/CVE-2022-0493
 - wordpress-string-locator/CVE-2022-2434
@@ -30417,6 +30421,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-traveler-code/CVE-2025-22699
 - wordpress-uroan-core/CVE-2025-69365
 - wordpress-wolmart-core/CVE-2025-69337
+
+## wordpress-download-codes-mock
+- wordpress-wp-download-codes/CVE-2025-23882
 
 ## wordpress-duoshuo-mock
 - wordpress-duoshuo/CVE-2026-14482
