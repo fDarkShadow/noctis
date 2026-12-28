@@ -7,7 +7,7 @@
   "wordpress-emu2-email-users/CVE-2025-52750.yaml": "9535b39619611b605a4802371979d6f8a39f6065b6d63f7e493366c73597a29a",
   "wordpress-formulario-contacto-salesup/CVE-2025-48143.yaml": "7cd2645bcd796647231af858aa8d2ae1e1b634851c4c1924b869d3e085650229",
   "wordpress-penci-bookmark-follow/CVE-2025-49909.yaml": "d4aaee2f2d11243efef198cd36963bee5afcb86f493960899745bedc678ffa94",
-  "wordpress-restaurante-theme/CVE-2025-52746.yaml": "7cc923be437fd99811482524c74c531f95d5e6de8b12105f5ccf3ee42f825dfc",
+  "wordpress-restaurante-theme/CVE-2025-52746.yaml": "e722552bb31ab32f09d297921c0c69305c05562c43b0b11fee89a01be80a1ad0",
   "wordpress-shortcode-generator/CVE-2025-49945.yaml": "c7b832ee285d0de10e2995c608858007cc40055006fdc56695a36316c18cc2af",
   "wordpress-survey-maker/CVE-2025-48098.yaml": "e86735f7ecf00fd1c5d407fc5409f8be71bee985cf0519c94e739a12d066b9a0",
   "wordpress-themebox-theme/CVE-2025-52747.yaml": "313fa48cdc800c79698405275af3378953005dc19f35e1f989eb2a2d7ba4fb8e",
