@@ -6792,6 +6792,7 @@ group "default" {
     "wp-easycart-4942-mock",
     "wp-easypost-4524-mock",
     "wp-ecommerce-cart-messages-xss-mock",
+    "wp-editionguard-mock",
     "wp-email-subscribers-2876-mock",
     "wp-email-subscribers-mock",
     "wp-embed-shortcode-mock",
@@ -6993,6 +6994,7 @@ group "default" {
     "wp-mortgage-tickets-locator-mock",
     "wp-moxa-lot560-mock",
     "wp-multi-store-locator-28898-mock",
+    "wp-nature-flipbook-mock",
     "wp-newfold-mock",
     "wp-nextcart-mock",
     "wp-nmedia-conversation-3577-mock",
@@ -68180,6 +68182,15 @@ target "wp-ecommerce-cart-messages-xss-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wp-editionguard-mock" {
+  name       = "wp-editionguard-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-editionguard-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-editionguard-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wp-email-subscribers-2876-mock" {
   name       = "wp-email-subscribers-2876-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -69986,6 +69997,15 @@ target "wp-multi-store-locator-28898-mock" {
   context    = "../docker/wp-multi-store-locator-28898-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-multi-store-locator-28898-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-nature-flipbook-mock" {
+  name       = "wp-nature-flipbook-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-nature-flipbook-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-nature-flipbook-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
