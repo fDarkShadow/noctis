@@ -9579,6 +9579,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-ads-pro/CVE-2024-13322
 - wordpress-adsmonetizer/CVE-2025-15643
 - wordpress-advanced-local-pickup/CVE-2024-32814
+- wordpress-advanced-post-search/CVE-2025-30548
 - wordpress-advanced-posts-listing/CVE-2026-39796
 - wordpress-aeroscroll-gallery/CVE-2025-49451
 - wordpress-affiliate-pro/CVE-2024-9289
@@ -9713,6 +9714,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-drone-media-theme/CVE-2026-66482
 - wordpress-drop-uploader-cf7/CVE-2025-53283
 - wordpress-dsk/CVE-2025-24761
+- wordpress-dzs-restaurantmenu/CVE-2025-29014
 - wordpress-dzs-videogallery/CVE-2025-47552
 - wordpress-e2pdf/CVE-2024-37415
 - wordpress-easy-code-snippets/CVE-2024-11464
@@ -9956,6 +9958,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-noo-jobmonster-theme/CVE-2025-5397
 - wordpress-noo-jobmonster-theme/CVE-2025-54738
 - wordpress-nuts-theme/CVE-2026-62006
+- wordpress-ok-poster-group/CVE-2025-30544
 - wordpress-olivia-theme/CVE-2024-56014
 - wordpress-one-login/CVE-2025-23974
 - wordpress-opt-in-hound/CVE-2024-9267
@@ -32474,6 +32477,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-subscribe-to-download/CVE-2025-60224
 - wordpress-whiterabbit-theme/CVE-2025-60226
 
+## wp-cards-breezing-mock
+- wordpress-breezing-forms/CVE-2025-30520
+- wordpress-wp-cards/CVE-2025-30547
+
 ## wp-catcat-btf-mock
 - wordpress-beautiful-taxonomy-filters/CVE-2024-12270
 - wordpress-collapsing-categories/CVE-2024-12025
@@ -33787,10 +33794,17 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-rankology-seo/CVE-2025-32491
 - wordpress-tableon/CVE-2025-32569
 
+## wp-readme-apbar-mock
+- wordpress-alphabetic-pagination/CVE-2025-26751
+
 ## wp-readme-uix-map-mock
+- wordpress-acf-link-picker-field/CVE-2025-26746
 - wordpress-acymailing/CVE-2025-24617
 - wordpress-dl-leadback/CVE-2025-26585
+- wordpress-easy-popups/CVE-2025-26774
+- wordpress-fast-flow-dashboard/CVE-2025-26868
 - wordpress-iamport-for-woocommerce/CVE-2025-24609
+- wordpress-magic-the-gathering-card-tooltips/CVE-2025-26756
 - wordpress-micropayments/CVE-2025-26579
 - wordpress-picture-gallery/CVE-2025-26581
 - wordpress-tb-testimonials/CVE-2025-26584
