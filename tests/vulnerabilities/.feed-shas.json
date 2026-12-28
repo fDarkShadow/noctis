@@ -6476,7 +6476,7 @@
   "karazal/CVE-2025-46657.yaml": "9fb16bbc4be4a2446564309fbf7370097cf356c94ad9c633fad92d19ad5c7535",
   "wordpress-f4-tree/CVE-2025-22499.yaml": "3cc2c72a26c3b00f09a247fcd62ccea3f17b90484e187392f76a0d84c89394e8",
   "wordpress-improve-my-city/CVE-2025-22501.yaml": "d23d46e4891c97dd7278421a922b1b336d5565f3468c6d894dadb128a5de76f5",
-  "wordpress-lucidlms/CVE-2025-22498.yaml": "46615e0b2d91f76ccafce532c8d21a76764d8f420c429738c490886c274edc94",
+  "wordpress-lucidlms/CVE-2025-22498.yaml": "0ca1483b3d761d9c3bbe691a01672608d112c74fa7ae4c8529e1d6bf779bef63",
   "wordpress-opentracker-analytics/CVE-2025-22361.yaml": "02c2e45d64d6e88d15cfbfe3137635d151bcd360c8fd57ce40207e68d1af2ded",
   "wordpress-wp-azure-offload/CVE-2025-22360.yaml": "b282943f4df3811ea02149ac1626f01aeba82dbf04fbeac6599309f5a571e53c",
   "kanboard/default-credentials.yaml": "42e943b2317f01586824ad45d966a69b51731dc0318d3073729bdde54dfb2295",
