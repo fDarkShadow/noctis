@@ -45,6 +45,8 @@ class Handler(BaseHTTPRequestHandler):
             name = unquote_plus(name)
             if MODE == "patched":
                 name = re.sub(r"[<>\"']", "", name)
+            else:
+                name = name.replace("</script", "</\\u0073cript")  # WordPress 7
             params.append(name + "=" + value)
         params.append("ap=a")
         link = "/?" + "&".join(params)
