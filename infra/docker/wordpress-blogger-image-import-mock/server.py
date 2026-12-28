@@ -12,7 +12,7 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from mocklib import serve
 
 MODE = os.environ.get("BII_MODE", "patched")
-VERSION = os.environ.get("BII_VERSION", "2.1" if MODE == "vuln" else "2.0")
+VERSION = os.environ.get("BII_VERSION", "2.1" if MODE == "vuln" else "2.2")
 PREFIX = os.environ.get("BII_PREFIX", "")
 PRODUCT = os.environ.get("BII_PRODUCT", "Blogger Image Import")
 README = f"=== {PRODUCT} ===\nStable tag: trunk\n\n== Changelog ==\n\n= {VERSION} =\n* release\n\n= 1.2 =\n* older\n"
