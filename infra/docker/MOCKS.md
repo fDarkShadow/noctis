@@ -13585,6 +13585,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-crelly-slider/CVE-2019-15866
 - wordpress-crm-memberships/CVE-2025-13313
 - wordpress-css-addons/CVE-2025-23578
+- wordpress-css3-pricing-tables/CVE-2025-47554
 - wordpress-custom-api-for-wp/CVE-2025-54048
 - wordpress-custom-css-pro/CVE-2019-5984
 - wordpress-custom-css/CVE-2024-11330
@@ -14875,6 +14876,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-woocommerce-pdf-invoices-packing-slips/CVE-2024-3045
 - wordpress-woocommerce-pdf-invoices-packing-slips/CVE-2024-3047
 - wordpress-woocommerce-photo-reviews/CVE-2024-8277
+- wordpress-woocommerce-photo-reviews/CVE-2025-47570
 - wordpress-woocommerce-point-of-sale/CVE-2024-11281
 - wordpress-woocommerce-pos/CVE-2026-52711
 - wordpress-woocommerce-products-filter/CVE-2021-25085
@@ -31613,6 +31615,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-lot85-mock
 - wordpress-audrey-theme/CVE-2026-42382
 - wordpress-ecommerce-product-catalog/CVE-2026-57360
+- wordpress-moreconvert-wishlist/CVE-2025-47487
 - wordpress-moreconvert-wishlist/CVE-2026-57356
 - wordpress-nowpayments-for-woocommerce/CVE-2026-39448
 - wordpress-w3-total-cache/CVE-2026-57623
@@ -34257,6 +34260,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-time-capsule-mock
 - wordpress-wp-time-capsule/CVE-2020-37255
 - wordpress-wp-time-capsule/CVE-2020-37255-login
+- wordpress-wp-time-capsule/CVE-2025-47477
 - wordpress-wp-time-capsule/CVE-2026-107236
 
 ## wp-time-clock-mock
@@ -35278,6 +35282,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## zoomsounds-wp-mock
 - wordpress-zoomsounds/CVE-2024-13777
 - wordpress-zoomsounds/CVE-2025-3431
+- wordpress-zoomsounds/CVE-2025-47566
 - wordpress-zoomsounds/CVE-2025-47568
 
 ## zope-error-page-path-disclosure-mock
