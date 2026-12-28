@@ -5826,6 +5826,7 @@ group "default" {
     "virtualizor-mock",
     "visa-acceptance-mock",
     "visionatrix-mock",
+    "visual-slider-mock",
     "visual-synapse-mock",
     "visualware-2043-mock",
     "vite-mock",
@@ -59494,6 +59495,15 @@ target "visionatrix-mock" {
   context    = "../docker/visionatrix-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/visionatrix-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "visual-slider-mock" {
+  name       = "visual-slider-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/visual-slider-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/visual-slider-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
