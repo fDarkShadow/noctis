@@ -7377,6 +7377,7 @@ group "default" {
     "xplode-search-xss-mock",
     "xpolog-center-detect-mock",
     "xpresslane-wawp-mock",
+    "xpromoter-magic-carousel-mock",
     "xrms-mock",
     "xspringboot-gestsup-rqq-mock",
     "xss-lot5215-mock",
@@ -73593,6 +73594,15 @@ target "xpresslane-wawp-mock" {
   context    = "../docker/xpresslane-wawp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/xpresslane-wawp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "xpromoter-magic-carousel-mock" {
+  name       = "xpromoter-magic-carousel-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/xpromoter-magic-carousel-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/xpromoter-magic-carousel-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
