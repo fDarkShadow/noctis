@@ -2406,6 +2406,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## breach-3587-mock
 - general/CVE-2013-3587
 
+## breadcrumbs-pipes-alike-mock
+- wordpress-alike/CVE-2025-28975
+- wordpress-dzs-wootable/CVE-2025-28999
+- wordpress-front-editor/CVE-2025-28988
+- wordpress-sb-breadcrumbs/CVE-2025-28978
+- wordpress-wp-pipes/CVE-2025-28977
+
 ## breakcalendar-version-mock
 - breakcalendar/breakcalendar-xss-version
 
