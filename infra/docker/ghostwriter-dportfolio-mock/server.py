@@ -87,7 +87,7 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(404, "Not found")
         asset = ""
         if VIEW == "assets":
-            asset = f"{root}{own}?ver={version}"
+            asset = f"{root}{own}?ver={old if PRODUCT == 'dportfolio' else version}"
         elif VIEW == "libraries":
             asset = f"{root}{library}?ver=1.0"
         self._send(200, f"<html><head><link href='{PREFIX}{asset}' rel='stylesheet'></head></html>")
