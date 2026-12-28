@@ -19,6 +19,9 @@ noctis feeds update     # install the feed set of this binary's release
 noctis feeds path       # print the feeds directory
 ```
 
+At startup `noctis serve` prints its banner, the listening address and the feeds directory on
+stderr. Log messages below WARN stay hidden unless you add `-v`.
+
 ### Feeds directory
 
 The engine and the detection feeds ship separately: `cargo install noctis` installs the engine,
