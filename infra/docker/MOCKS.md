@@ -4869,6 +4869,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dewes-mock
 - twilight-cms/CVE-2013-4900
 
+## dezdy-blu-mock
+- wordpress-blu-logistics/CVE-2025-23591
+- wordpress-dezdy-mcommerce/CVE-2025-23590
+- wordpress-dforms/CVE-2025-23592
+- wordpress-emailpress/CVE-2025-23593
+- wordpress-location-piker/CVE-2025-23594
+
 ## dgraph-alpha-mock
 - dgraph/CVE-2026-40173
 - dgraph/CVE-2026-54061
@@ -6209,6 +6216,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## expinion-mms-mock
 - expinion-mms/CVE-2010-4896
+
+## explara-membership-mock
+- wordpress-explara-membership/CVE-2025-23583
 
 ## exponent-cms-3295-mock
 - exponent-cms/CVE-2013-3295
@@ -8171,6 +8181,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## hserver-mock
 - hserver/CVE-2012-5100
+
+## hss-swift-footer-mock
+- wordpress-hss-embed-streaming-video/CVE-2025-23523
+- wordpress-swift-calendar/CVE-2025-23526
 
 ## hsts-detect-mock
 - general/hsts-detect
@@ -13140,6 +13154,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-bit-form-pro/CVE-2024-43248
 - wordpress-bitcoin-lightning-publisher/CVE-2024-12100
 - wordpress-bizapp/CVE-2024-11378
+- wordpress-bizlibrary/CVE-2025-23580
 - wordpress-bizuno-accounting/CVE-2026-107644
 - wordpress-block-controller/CVE-2024-54208
 - wordpress-block-editor-bootstrap-blocks/CVE-2024-11402
@@ -13154,6 +13169,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-blog2social/CVE-2021-24956
 - wordpress-blog2social/CVE-2022-3246
 - wordpress-blog2social/CVE-2022-3247
+- wordpress-blrt-wp-embed/CVE-2025-23507
 - wordpress-board-document-manager-from-chuhpl/CVE-2024-54238
 - wordpress-bold-page-builder/CVE-2019-15821
 - wordpress-bold-page-builder/CVE-2021-24579
@@ -13191,6 +13207,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-browser-update-notify/CVE-2025-23490
 - wordpress-bsk-forms-blacklist/CVE-2024-43233
 - wordpress-buddyforms/CVE-2024-1170
+- wordpress-bulk-categories-assign/CVE-2025-23582
 - wordpress-bulk-me-now/CVE-2024-12638
 - wordpress-burst-statistics/CVE-2023-5761
 - wordpress-calculated-fields-form/CVE-2020-7228
@@ -13288,6 +13305,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-creative-mail-by-constant-contact/CVE-2026-3430
 - wordpress-crelly-slider/CVE-2019-15866
 - wordpress-crm-memberships/CVE-2025-13313
+- wordpress-css-addons/CVE-2025-23578
 - wordpress-custom-api-for-wp/CVE-2025-54048
 - wordpress-custom-css-pro/CVE-2019-5984
 - wordpress-custom-css/CVE-2024-11330
@@ -13565,6 +13583,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-google-document-embedder/CVE-2016-10881
 - wordpress-google-document-embedder/CVE-2016-10882
 - wordpress-google-language-translator/CVE-2021-24594
+- wordpress-google-map-on-postpage/CVE-2025-23517
 - wordpress-googleanalytics/CVE-2021-24438
 - wordpress-googlemapper/CVE-2025-23518
 - wordpress-gotmls/CVE-2021-25101
@@ -13605,6 +13624,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-html-forms/CVE-2024-56060
 - wordpress-html5-maps/CVE-2019-5983
 - wordpress-hydra-booking/CVE-2026-28188
+- wordpress-hypercomments/CVE-2025-23509
 - wordpress-i-love-it-theme/index-path-disclosure
 - wordpress-idonate-pro/CVE-2025-30635
 - wordpress-idonate-pro/CVE-2025-30639
@@ -13666,6 +13686,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-ksher-payment/CVE-2024-56001
 - wordpress-kute-boutique-theme/CVE-2026-62099
 - wordpress-kuteshop-theme/CVE-2026-62115
+- wordpress-kv-send-email-from-admin/CVE-2025-23525
 - wordpress-landing-page-builder/CVE-2024-34752
 - wordpress-latepoint/CVE-2024-8911
 - wordpress-latepoint/CVE-2024-8943
@@ -13825,6 +13846,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-mw-wp-form/CVE-2026-5436
 - wordpress-mxchat/CVE-2026-110662
 - wordpress-my-calendar/CVE-2019-15713
+- wordpress-mycbgenie-clickbank-storefront/CVE-2025-23524
 - wordpress-mycred/CVE-2024-8658
 - wordpress-name-directory/CVE-2025-15283
 - wordpress-narnoo-commerce-manager/CVE-2024-51708
@@ -13985,6 +14007,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-pie-register-premium/CVE-2026-84999
 - wordpress-pie-register-social-site/CVE-2024-11293
 - wordpress-pilotpress/CVE-2024-23524
+- wordpress-pin-locations-on-map/CVE-2025-23584
 - wordpress-piotnet-addons-for-elementor-pro/CVE-2026-28192
 - wordpress-piotnet-addons-for-elementor-pro/CVE-2026-4885
 - wordpress-pixelyoursite/CVE-2018-0578
@@ -14123,6 +14146,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-royal-elementor-addons/CVE-2024-32786
 - wordpress-royal-elementor-addons/CVE-2024-56226
 - wordpress-rs-survey/CVE-2025-23485
+- wordpress-rsvpmaker-volunteer-roles/CVE-2025-23531
 - wordpress-rt18-extensions/CVE-2025-32288
 - wordpress-s2member/CVE-2024-0899
 - wordpress-s2member/CVE-2024-11376
@@ -18288,6 +18312,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-simple-content-construction-kit/CVE-2025-23500
 - wordpress-translation-pro/CVE-2025-23498
 - wordpress-wp-fpo/CVE-2025-23496
+
+## lot6072-2025-mock
+- wordpress-captchelfie/CVE-2025-23620
+- wordpress-catch-duplicate-switcher/CVE-2025-23619
+- wordpress-causes/CVE-2025-23621
+- wordpress-cbx-accounting/CVE-2025-23622
+- wordpress-cf7-ccavenue/CVE-2025-23623
 
 ## lot608-2026-mock
 - career-section/CVE-2025-14868
@@ -32326,6 +32357,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-image-viewer-mock
 - wordpress-image-viewer/CVE-2026-1294
+
+## wp-imap-razorpay-mock
+- wordpress-sale-with-razorpay/CVE-2025-23516
+- wordpress-wp-imap-auth/CVE-2025-23506
 
 ## wp-import-csv-mock
 - wordpress-import-csv/wordpress-import-csv-fichier-traversal
