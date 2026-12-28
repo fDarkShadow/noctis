@@ -6,7 +6,7 @@ from urllib.parse import parse_qs
 
 from mocklib import serve
 
-# vuln | patched | catchall | noreadme | libsonly | stalecache
+# vuln | patched | catchall | noreadme | libsonly | stalecache | nosuccess (the sort action answers 200 without the success marker)
 MODE = os.environ.get("WPLOT406_MODE", "patched")
 VULN = MODE != "patched"
 # stalecache: patched readme, home page still cached with the old asset URLs
@@ -67,6 +67,8 @@ class Handler(BaseHTTPRequestHandler):
             self._send(404, "Not found")
         elif MODE == "catchall":
             self._send(200, "success")
+        elif MODE == "nosuccess" and action == SORT:
+            self._send(200, "<html><body>Please log in</body></html>", "text/html")
         elif action == SORT and VULN and form.get("sortingorder") == [""]:
             # PHP 8 with display_errors warns about the empty list before answering.
             warning = "<br />\n<b>Warning</b>:  foreach() argument must be of type array|object, string given in <b>functions.php</b><br />\n"
