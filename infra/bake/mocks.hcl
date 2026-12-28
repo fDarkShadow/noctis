@@ -4738,6 +4738,7 @@ group "default" {
     "rails-mock",
     "rainloop-mock",
     "raja-guestbook-lfi-mock",
+    "raptive-debugtoggle-easypoll-mock",
     "raptor-fw-detect-mock",
     "raritan-poweriq-detect-mock",
     "raritan-poweriq-mock",
@@ -6578,7 +6579,6 @@ group "default" {
     "wordpress-lot6129-mock",
     "wordpress-lot6142-mock",
     "wordpress-lot6158-mock",
-    "wordpress-lot6181-mock",
     "wordpress-lot634-mock",
     "wordpress-lot638-mock",
     "wordpress-lot69-mock",
@@ -49903,6 +49903,15 @@ target "raja-guestbook-lfi-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "raptive-debugtoggle-easypoll-mock" {
+  name       = "raptive-debugtoggle-easypoll-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/raptive-debugtoggle-easypoll-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/raptive-debugtoggle-easypoll-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "raptor-fw-detect-mock" {
   name       = "raptor-fw-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -66381,15 +66390,6 @@ target "wordpress-lot6158-mock" {
   context    = "../docker/wordpress-lot6158-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-lot6158-mock:${variant}"]
-  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
-}
-
-target "wordpress-lot6181-mock" {
-  name       = "wordpress-lot6181-mock-${variant}"
-  matrix     = { variant = ["vuln", "patched"] }
-  context    = "../docker/wordpress-lot6181-mock"
-  dockerfile = "Dockerfile.${variant}"
-  tags       = ["noctis/wordpress-lot6181-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

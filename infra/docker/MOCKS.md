@@ -24977,6 +24977,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## raja-guestbook-lfi-mock
 - raja-natarajan-guestbook/raja-natarajan-guestbook-lang-local-file-inclusion
 
+## raptive-debugtoggle-easypoll-mock
+- raptive-ads/CVE-2025-32554
+- wordpress-wp-debug-toggle/CVE-2025-32561
+- wordpress-wp-easy-poll/CVE-2025-32562
+
 ## raptor-fw-detect-mock
 - raptor-fw/raptor-fw-detect
 
@@ -31571,11 +31576,6 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-mobile-smart/CVE-2025-31021
 - wordpress-replymail/CVE-2025-31029
 - wordpress-wp-hide-categories/CVE-2025-31028
-
-## wordpress-lot6181-mock
-- raptive-ads/CVE-2025-32554
-- wordpress-wp-debug-toggle/CVE-2025-32561
-- wordpress-wp-easy-poll/CVE-2025-32562
 
 ## wordpress-lot634-mock
 - wordpress-listee/CVE-2025-12981
