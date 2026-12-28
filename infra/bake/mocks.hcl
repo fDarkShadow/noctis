@@ -1689,6 +1689,7 @@ group "default" {
     "expedition-mock",
     "expedition-sqli-mock",
     "expinion-mms-mock",
+    "explara-membership-mock",
     "exponent-cms-3295-mock",
     "exponent-cms-44095-mock",
     "exponent-cms-5879-mock",
@@ -22523,6 +22524,15 @@ target "expinion-mms-mock" {
   context    = "../docker/expinion-mms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/expinion-mms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "explara-membership-mock" {
+  name       = "explara-membership-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/explara-membership-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/explara-membership-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
