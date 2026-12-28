@@ -44,6 +44,9 @@ class Handler(BaseHTTPRequestHandler):
         if PRODUCT in PLUGINS:
             path, vuln, fixed = PLUGINS[PRODUCT]
             if urlsplit(self.path).path == path:
+                if VARIANT == "other" and PRODUCT in ("track", "fontsampler"):
+                    # generic title without the product marker
+                    return self._send(200, "=== Plugin Name ===\nStable tag: 0.1\n")
                 if VARIANT == "other":
                     return self._send(200, "=== Some Other Plugin ===\nStable tag: 0.1\n\n= 0.1 =\n")
                 return self._send(200, vuln if VULN else fixed)
@@ -56,7 +59,9 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(404, "Not found")
         if VARIANT == "other":
             # no plugin: a page that echoes the whole request body, outside any debug output
-            return self._send(200, "<p>" + raw + " " + form.get("_wpnonce", [""])[0] + "</p>",
+            return self._send(200, "<p>" + raw + " " + form.get("_wpnonce", [""])[0] + "</p>"
+                              # an application dumping its whole POST array
+                              + f'["_wpnonce"]=> string({len(form.get("_wpnonce", [""])[0])}) "{form.get("_wpnonce", [""])[0]}"',
                               "text/html; charset=UTF-8")
         if "wp_list_urls_download" not in form or "action" not in form:
             return self._send(400, "0", "text/html; charset=UTF-8")
