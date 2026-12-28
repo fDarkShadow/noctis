@@ -20,11 +20,17 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         page = "<!doctype html><title>Papercut SMTP</title><app-root></app-root>"
         ips = '"availableIPs":["Any","127.0.0.1"]'
-        if self.path == "/api/settings" and MODE == "vuln":
+        mode = MODE
+        if mode == "vuln_hostcheck":
+            # like 8.0.0 - 8.1.0 reached through a public DNS name: only "localhost" passes here
+            if self.headers.get("Host", "").split(":")[0] != "localhost":
+                return self._send(403, "Papercut doesn't answer to this host name.", "text/plain")
+            mode = "vuln"
+        if self.path == "/api/settings" and mode == "vuln":
             return self._send(200, '{"smtpIP":"Any","smtpPort":2525,"mcpEnabled":false,%s}' % ips, "application/json")
-        if self.path == "/api/settings" and MODE == "patched":
+        if self.path == "/api/settings" and mode == "patched":
             return self._send(200, '{"smtpIP":"Any","smtpPort":2525,"mcpEnabled":false,"invokeProcessRuleEnabled":false,%s}' % ips, "application/json")
-        if self.path == "/api/rules" and MODE in ("vuln", "patched"):
+        if self.path == "/api/rules" and mode in ("vuln", "patched"):
             return self._send(200, '[{"type":"Relay","smtpPassword":"NOCTIS_SECRET"}]', "application/json")
         # 7.x and unrelated single-page apps answer every path with their index
         self._send(200, page)
