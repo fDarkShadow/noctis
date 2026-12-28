@@ -30724,6 +30724,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-smtp-sendgrid/CVE-2025-0918
 - wordpress-yaysmtp/CVE-2025-0916
 
+## wordpress-lot6011-mock
+- wordpress-find-and-replace-content/CVE-2025-10313
+- wordpress-lenix-elementor-leads-addon/CVE-2025-1039
+- wordpress-smtp-amazon-ses/CVE-2025-0957
+- wordpress-smtp-sendinblue/CVE-2025-0953
+- wordpress-wp-security-audit-log/CVE-2025-0924
+
 ## wordpress-lot609-mock
 - wordpress-age-restriction/CVE-2025-49403
 - wordpress-geya-theme/CVE-2025-58924
