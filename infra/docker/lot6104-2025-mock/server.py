@@ -5,7 +5,7 @@ PRODUCT: saveimport, googleplus, pasargad, specfit or flashy. MODE: vuln (affect
 10.0.22; saveimport: a hypothetical 0.8, no fixed release exists; the three others escape the reflected value).
 PREFIX: subdirectory WordPress is installed in. OTHER: another product under the same paths. CATCHALL: every path
 answers a page echoing the decoded query raw. PROBE: "blocked" (a firewall answers 403 to the probe) or "inactive"
-(flashy installed but another theme draws the pages).
+(flashy installed but another theme draws the pages). RELEASE: "old" (pasargad 2.5.1 markup, specfit 3.0.9 README).
 """
 import html
 import os
@@ -20,6 +20,7 @@ PREFIX = os.environ.get("PREFIX", "")
 OTHER = os.environ.get("OTHER")
 CATCHALL = os.environ.get("CATCHALL")
 PROBE = os.environ.get("PROBE")
+OLD = os.environ.get("RELEASE") == "old"
 
 PLUGINS = "/wp-content/plugins"
 SIMPLE = f"{PLUGINS}/google-plus-google/includes/google-api-php-client/examples/plus/simple.php"
@@ -46,8 +47,11 @@ def version_file():
     if PRODUCT == "googleplus":
         return "=== Google Plus ===\nContributors: Ajitae\nStable tag: 1.0.3\n"
     if PRODUCT == "pasargad":
-        return "=== a Gateway for Pasargad Bank on WooCommerce ===\nContributors: AlaFalaki\nStable tag: 2.5.2\n"
+        tag = "2.5.1" if OLD else "2.5.2"
+        return f"=== a Gateway for Pasargad Bank on WooCommerce ===\nContributors: AlaFalaki\nStable tag: {tag}\n"
     if PRODUCT == "specfit":
+        if OLD:
+            return "# SpecFit-Virtual Try On Woocommerce\nContributors: dugudlabs\nStable tag: 3.0.9\n"
         tag = "10.0.21" if VULN else "10.0.22"
         return ("\ufeff=== SpecFit | Try & Shop \u2013 AI Virtual Try-On for WooCommerce ===\n"
                 f"Contributors: dugudlabs\nStable tag: {tag}\n")
@@ -105,8 +109,9 @@ class Handler(BaseHTTPRequestHandler):
             self._send(200, page(f"<h1>\n\tSearch Results for &#8216;{term}&#8216;\n</h1>", theme))
         elif PRODUCT == "pasargad" and "pasargad_bwg_message" in query and not OTHER:
             css = html.escape(query.get("pasargad_bwg_class", ""))
-            self._send(200, page(f'<div class="{css}">{reflected(query["pasargad_bwg_message"])}<br />'
-                                 "\u0634\u0645\u0627\u0631\u0647: 0</div><p>Home</p>"))
+            tail = "" if OLD else "<br />\u0634\u0645\u0627\u0631\u0647: 0"
+            self._send(200, page(f'<div class="{css}">{reflected(query["pasargad_bwg_message"])}{tail}</div>'
+                                 "<p>Home</p>"))
         else:
             self._send(200, page("Home"))
 
