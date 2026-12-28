@@ -13481,6 +13481,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-ect-homepage-products/CVE-2024-13225
 - wordpress-edubin-theme/CVE-2024-39637
 - wordpress-edukart-pro/CVE-2025-13559
+- wordpress-edwiser-bridge/CVE-2025-24593
 - wordpress-eelv-newsletter/CVE-2025-23602
 - wordpress-eewee-admincustom/CVE-2024-51780
 - wordpress-elasticpress/CVE-2026-116518
@@ -13648,6 +13649,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-gamic-theme/CVE-2026-62016
 - wordpress-gamipress/CVE-2026-59538
 - wordpress-gantry/CVE-2024-9382
+- wordpress-gd-mail-queue/CVE-2025-24608
 - wordpress-gdpr-cookie-compliance/CVE-2023-4013
 - wordpress-gdpr-cookie-consent/CVE-2024-4869
 - wordpress-gdpr-cookie-consent/CVE-2026-75865
@@ -13979,6 +13981,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-newsletters-lite/CVE-2024-32953
 - wordpress-newsletters-lite/CVE-2024-47346
 - wordpress-newsletters-lite/CVE-2025-2009
+- wordpress-newsletters-lite/CVE-2025-24599
 - wordpress-newstatpress/CVE-2015-9311
 - wordpress-newstatpress/CVE-2015-9312
 - wordpress-newstatpress/CVE-2015-9313
@@ -14812,6 +14815,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-jobsearch/CVE-2024-8615
 - wordpress-wp-login-attempt-log/CVE-2025-23568
 - wordpress-wp-mail-catcher/CVE-2024-47339
+- wordpress-wp-mailster/CVE-2025-24598
 - wordpress-wp-maintenance-mode/CVE-2018-20154
 - wordpress-wp-maintenance-mode/CVE-2018-20155
 - wordpress-wp-maintenance-mode/CVE-2018-20156
@@ -14929,6 +14933,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-visitors-tracker/CVE-2024-35737
 - wordpress-wp-visual-adverts/CVE-2024-51707
 - wordpress-wp-whatsapp-chat/CVE-2022-2361
+- wordpress-wp24-domain-check/CVE-2025-24602
 - wordpress-wp2appir/CVE-2025-23811
 - wordpress-wp2leads/CVE-2025-24565
 - wordpress-wpbruiser/CVE-2026-65556
