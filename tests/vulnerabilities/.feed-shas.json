@@ -1,4 +1,9 @@
 {
+  "wordpress-5centscdn/CVE-2025-22326.yaml": "4c9cc680c16dcb058aeb897782425064bc31de852583746bd6a93985d85af974",
+  "wordpress-mg-parallax-slider/CVE-2025-22330.yaml": "a41be9c1ca54e53226add3f9ec3f30c72ef9ac290b09361ec274edb8e6794cd2",
+  "wordpress-cf7save-extension/CVE-2025-22331.yaml": "0adc08fee15ef8172d3556dd6e39cb1ea8c004f3a9eb547ef68b183995e3f1d1",
+  "wordpress-cloudflare-cache-purge/CVE-2025-22332.yaml": "a58edb4ad931733e014d376d9445a762de624ef99e0d6b9cb262fa9ca7ab5fae",
+  "wordpress-opencart-product-in-wp/CVE-2025-22335.yaml": "f42d72a81de6cdfe07de701151a84c9a290668154aab1b3b504bfa181a12c044",
   "moodle/CVE-2025-26530.yaml": "4561fea6350da8a29f367800ce1724b022a8f546b1974e5cbb3d2bb4649377f2",
   "brook-web/CVE-2026-160555.yaml": "48fbad74fda1100f81a40ee30dd1933f1048cfc0a348057db4cadb74bf81290b",
   "cansnippet/CVE-2026-160552.yaml": "b252aaeca283c2416b79d7aff464a01e61a1610f11bfd8319e3747fd82de7c80",
