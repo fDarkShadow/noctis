@@ -92,8 +92,8 @@ steps:
       let w = if type_of(wi.banner) == "string" { wi.banner } else { "" };
       let pat_p = "root:[^:\\r\\n]*:0:[01]:";
       let pat_w = "(?i)\\[(font|extension|file)s\\]";
-      let ctl_hit = type_of(eregmatch(pat_p, c)) == "array" && eregmatch(pat_p, c).len() > 0
-        || type_of(eregmatch(pat_w, c)) == "array" && eregmatch(pat_w, c).len() > 0;
+      let ctl_hit = eregmatch(pat_p, c).len() > 0
+        || eregmatch(pat_w, c).len() > 0;
       let pm = eregmatch(pat_p, p);
       let wm = eregmatch(pat_w, w);
       if ctl_hit { "" }

@@ -1,0 +1,9 @@
+- name: "codimd codimd-anonymous-image-upload"
+  hosts: codimd_anonymous_image_upload
+  gather_facts: false
+  vars:
+    cve_id: "codimd-anonymous-image-upload"
+    expected_cves: [CVE-2024-38353]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/codimd/codimd-anonymous-image-upload.yaml"
+  roles:
+    - common_docker
