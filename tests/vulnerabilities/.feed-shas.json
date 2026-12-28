@@ -1,5 +1,9 @@
 {
   "wordpress-crowdfunding-for-woocommerce/CVE-2025-32628.yaml": "eae11e520469401e2eb03fa72d4c577d4b0a81576b50fcf3f8460a12ea629114",
+  "wordpress-dot-htmlphpxml-etc-pages/CVE-2025-48112.yaml": "77240538ff1315505b4b43bf79040b15babc00d08fb3031c8a84cb5a6fb42a7e",
+  "wordpress-formulario-contacto-salesup/CVE-2025-48143.yaml": "7cd2645bcd796647231af858aa8d2ae1e1b634851c4c1924b869d3e085650229",
+  "wordpress-survey-maker/CVE-2025-48098.yaml": "e86735f7ecf00fd1c5d407fc5409f8be71bee985cf0519c94e739a12d066b9a0",
+  "wordpress-uncode-theme/CVE-2025-48107.yaml": "705282cdcc63d90420d4c41b4fdc35f07c5f9cb7994d75d666b579d05dd39638",
   "wordpress-wp-businessdirectory/CVE-2025-32630.yaml": "e8b5fd8a924deaf84b46f295204ac2fee014e32072a60acb2571dad2ea49a56e",
   "wordpress-automatic-ban-ip/CVE-2025-32632.yaml": "1c2cf3a8ab65a19c43b32958568b623a562de51247070366fa5ca5ab98c98ff3",
   "wordpress-contest-code-checker/CVE-2025-32634.yaml": "c79af75a3d0732829bbd7c764dbc3937cec4a94e09dcace4376ca33e92ba0a0e",
@@ -158,6 +162,7 @@
   "wordpress-wpcrm/CVE-2025-24774.yaml": "fcd42edc0dfa05d77acd7e7c70082d5c7629c093f0b3982e8dfd90055e244753",
   "wordpress-wpjobboard/CVE-2025-24781.yaml": "000d5336255121d292a23392ffd550a4967b3f0c1734abca161da45e5ff125a4",
   "wordpress-wppizza/CVE-2025-26991.yaml": "52af5c12533452806eec2dae8fe8c2c89ca98e08aeaf83544f0d4ce42919cb2e",
+  "wordpress-wsanalytics/CVE-2025-48097.yaml": "1db524ce4fd6f56bc9ffc0222531b0f77fb65b8412734e41fc95123eacb24723",
   "wordpress-z-inventory-manager/CVE-2025-24557.yaml": "acde09222d5ed4cdb330f03cae42749470caf28de514d9e89445125ef332c82d",
   "wordpress-zd-scribd-ipaper/CVE-2025-23757.yaml": "5c8228f495eb84d988692189ce0dec02d10e963144c15ef60c865385799ef738",
   "wordpress-wp-login-attempt-log/CVE-2025-23568.yaml": "1a628e96c6fd99f38cec7bed6c9fcb1d3ad067594e02afb63440c9cfff8efb4a",
