@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """WordPress mock for Yahoo! WebPlayer, XmasB Quotes, Theme Switcher Reloaded, NextGEN Gallery Search and
-tagDiv Opt-In Builder (MOCK_PRODUCT). MOCK_VARIANT: other (another product under the same path), noasset
+tagDiv Opt-In Builder (MOCK_PRODUCT). MOCK_VARIANT: other (another product under the same path), oldname
+(Yahoo! plugin 1.x readme), noasset
 (Newspaper theme whose home page does not load the Opt-In Builder)."""
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -32,6 +33,8 @@ def files():
     version = old if VULN else new
     if OTHER:
         title = "Another Plugin"
+    if VARIANT == "oldname":
+        title, version = "Yahoo! Media Player", "1.3"
     readme = "=== %s ===\r\nStable tag: %s\r\n\r\n== Changelog ==\r\n\r\n= %s =\r\n* Update\r\n" % (title, version, version)
     return {"/wp-content/plugins/%s/readme.txt" % slug: (readme, "text/plain")}
 
