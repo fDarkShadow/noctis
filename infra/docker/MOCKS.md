@@ -17907,6 +17907,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-metform/CVE-2024-4266
 - wordpress-trustedlogin-vendor/CVE-2024-37270
 
+## lot5421-xss-mock
+- 2clickportal/CVE-2024-5961
+- dlibra/CVE-2024-7124
+- lgsl/CVE-2024-56517
+- totalagility/CVE-2024-7874
+- totalagility/CVE-2024-7875
+
 ## lot558-2026-mock
 - dagu/CVE-2026-126752
 - dialoqbase/CVE-2026-63189
