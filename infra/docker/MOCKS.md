@@ -16884,6 +16884,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## kiwifs-mock
 - kiwifs/CVE-2026-149209
 
+## kiwire-mock
+- kiwire/CVE-2025-11189
+
 ## kiwix-1032-mock
 - kiwix/CVE-2015-1032
 
@@ -24094,6 +24097,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## quick-polls-mock
 - quick-polls/CVE-2011-1099
 
+## quickcreator-mock
+- quickcreator/CVE-2025-11504
+
 ## quickphp-45626-mock
 - quickphp/quickphp-trailing-dot-source-disclosure
 
@@ -28741,6 +28747,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## weknora-mock
 - weknora/CVE-2026-30860
 - weknora/CVE-2026-30861
+
+## welcart-settlement-mock
+- wordpress-welcart/CVE-2025-0511
 
 ## welotec-egos-mock
 - welotec-egos/CVE-2025-41702
