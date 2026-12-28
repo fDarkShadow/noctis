@@ -14902,7 +14902,7 @@
   "wordpress-social2blog/CVE-2025-23461.yaml": "06a7aca74733bd48e67809142f5133e3247068d831912875c828a874f8ba2c54",
   "wordpress-interactive-geo-maps/CVE-2025-32525.yaml": "29c4bf186cf61abe9bd99851f3683cd6f27ddb222a61e9085e5747d3ccc64c69",
   "wordpress-license-manager-for-woocommerce/CVE-2025-32522.yaml": "f06e398f627bcfca7e1dc3bfc04d2d67476314aa8571a9318c1283d266b488dc",
-  "wordpress-myworks-quickbooks-sync/CVE-2025-32524.yaml": "634264540206532acaa4c0ac63a5cdec75a56ca7f94050def70b41bf8a0c07cf",
+  "wordpress-myworks-quickbooks-sync/CVE-2025-32524.yaml": "8264cda8b89f35e8ec119819686ca72f688c88df4c2ab12ad9498a323297f102",
   "wordpress-payphone-gateway/CVE-2025-32523.yaml": "9fe14ca075ebafed953dcc91ff80a240c02afe14d3053776daacf6913983c8ec",
   "wordpress-zephyr-project-manager/CVE-2025-32526.yaml": "770c6af696bf5b0694769c2ec939b4e04508c65cacce51221d34e355f030d060",
   "wordpress-appointments/CVE-2017-20206.yaml": "52f8dee7c16b86902abfe9a5c21012f2567c6f5ba438bbcb87bb42842236de7f",
