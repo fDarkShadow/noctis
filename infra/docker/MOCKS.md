@@ -9951,6 +9951,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-file-upload/CVE-2024-11635
 - wordpress-wp-file-upload/CVE-2024-7301
 - wordpress-wp-full-stripe-free/CVE-2026-62073
+- wordpress-wp-google-maps/CVE-2025-11307
 - wordpress-wp-job-board-pro/CVE-2024-12213
 - wordpress-wp-jobsearch/CVE-2024-47394
 - wordpress-wp-jobsearch/CVE-2025-62025
@@ -31899,9 +31900,6 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-google-maps-10692-mock
 - wordpress/CVE-2019-10692
-
-## wp-google-maps-11307-mock
-- wordpress-wp-google-maps/CVE-2025-11307
 
 ## wp-hash-form-9417-mock
 - wordpress-hash-form/CVE-2024-9417
