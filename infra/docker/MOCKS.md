@@ -18796,6 +18796,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-tayori/CVE-2025-46437
 - wp-total-donations/CVE-2025-43837
 
+## lot6210-wp-mock
+- wordpress-duoshuo/CVE-2025-49056
+- wordpress-soundst-seo-search/CVE-2025-49058
+- wordpress-time-sheets/CVE-2025-49054
+- wordpress-wp-jscrollpane/CVE-2025-49062
+- wordpress-wp-voting/CVE-2025-49057
+
 ## lot624-2026-mock
 - branda/CVE-2025-14998
 - fts-monitoring/CVE-2025-71458
