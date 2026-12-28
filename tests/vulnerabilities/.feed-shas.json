@@ -1067,7 +1067,7 @@
   "anythingllm/CVE-2024-6842.yaml": "a1344b304ee84478d2428b36e241f77453c6f069ab68a29e80d7fc017241f89f",
   "aomei-cyber-backup/CVE-2025-8611.yaml": "8d7aa457276f5dbaa38369ea04e5832ff3c3971c333218fe934cee38e99e883a",
   "ap-page-builder/CVE-2024-6648.yaml": "6112e286c8d897a7ba8308cdc2978d088cfed05b697474ffb59e5a15ba8703e7",
-  "wordpress-customizable-captcha-contact-us/CVE-2025-23503.yaml": "74888ea832f80af1146f354a478cb5958b5cb5e3ad28fe620b4dcefacc056a51",
+  "wordpress-customizable-captcha-contact-us/CVE-2025-23503.yaml": "aa54facd1251931ad386ede117eed1665314f15ab9c44c286660c3b6e3d8c5d3",
   "wordpress-pit-login-welcome/CVE-2025-23505.yaml": "1784668959934064552ee93da4f7b08f3964270c563fa074835b554bc658ea73",
   "wordpress-simple-content-construction-kit/CVE-2025-23500.yaml": "ccf3132dbb98a3a0badacd4f1fd018d62b2c947d5cdc62d6d64e8f7d204df4bc",
   "wordpress-translation-pro/CVE-2025-23498.yaml": "4ccf2f83f02817bfbc1aa7a992982f5fddb23794f5f38dd604680e51e240ac53",

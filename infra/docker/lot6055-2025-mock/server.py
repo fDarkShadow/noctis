@@ -4,7 +4,7 @@
 PRODUCT: wpfpo, translationpro, scck, captcha or pitlogin. MODE: vuln (last affected release) or patched (no plugin
 has a fixed release, so a hypothetical later one that escapes its input). PREFIX: subdirectory WordPress is installed
 in. OTHER: another product under the same paths. CATCHALL: every path answers the same page that echoes the query
-escaped. AJAX (captcha): "blocked" (a firewall answers 403 to the form request) or "inactive" (admin-ajax answers "0").
+escaped. AJAX (captcha): "blocked" (a firewall answers 403 to the form request) or "inactive" (admin-ajax answers "0"). FIRST (captcha): release 0.1, whose readme has an empty "Stable tag:".
 """
 import html
 import os
@@ -19,6 +19,7 @@ PREFIX = os.environ.get("PREFIX", "")
 OTHER = os.environ.get("OTHER")
 CATCHALL = os.environ.get("CATCHALL")
 AJAX = os.environ.get("AJAX")
+FIRST = os.environ.get("FIRST")
 
 SLUGS = {
     "wpfpo": ("wp-fpo", "readme.txt"),
@@ -48,7 +49,7 @@ def readme():
                 f"{newer}= 1.0.3 =\n* Meta fields\n\n= 1.0.2 =\n* List\n\n== Upgrade Notice ==\n\n= 1.0.4 =\n* Tested upto 4.5.3\n")
     if PRODUCT == "captcha":
         title = "Bookstore" if OTHER else ("Customizable Captcha and Contact us")
-        tag = "0.7" if VULN else "1.0.3"
+        tag = "" if FIRST else "0.7" if VULN else "0.8"
         return f"=== {title} ===\nContributors: Sreekanth Dayanand\nStable tag: {tag}\n"
     who = "someone" if OTHER else "bihosh"
     newer = "" if VULN else "= Version: 1.1.6 =\n* Escape output\n\n"
