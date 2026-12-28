@@ -5,6 +5,7 @@ WP_PLUGIN  wp-church-center | uncomplicated-seo | wpdoodlez | wp-find-your-neare
 WP_MODE    vuln      affected release (Church Center and Find Your Nearest also reflect)
            version   affected release, no card archive / no search form
            noreadme  reflects, readme.txt blocked
+           oldfooter Church Center 1.0 to 1.2 footer markup, readme.txt blocked
            patched   later release, values escaped
            catchall  unrelated server echoing every value, no readme
 WP_PREFIX  optional directory the site lives under (e.g. /blog)
@@ -20,7 +21,7 @@ PLUGIN = os.environ.get("WP_PLUGIN", "wp-church-center")
 MODE = os.environ.get("WP_MODE", "patched")
 PREFIX = os.environ.get("WP_PREFIX", "")
 PATCHED = MODE == "patched"
-REFLECTS = MODE in ("vuln", "noreadme", "patched")
+REFLECTS = MODE in ("vuln", "noreadme", "oldfooter", "patched")
 
 # title, contributor, last affected release, hypothetical later release
 README = {
@@ -66,13 +67,15 @@ class Handler(BaseHTTPRequestHandler):
         if not url.path.startswith(PREFIX + "/"):
             return self._send(404, "Not found")
         path = url.path[len(PREFIX):]
-        if path == f"/wp-content/plugins/{PLUGIN}/readme.txt" and MODE != "noreadme":
+        if path == f"/wp-content/plugins/{PLUGIN}/readme.txt" and MODE not in ("noreadme", "oldfooter"):
             return self._send(200, readme(), "text/plain")
         if path != "/":
             return self._send(404, "Not found")
         if PLUGIN == "wp-church-center" and REFLECTS and query.get("post_type") == "card":
             layout = as_wordpress(query.get("layout", "list"))
-            return self._send(200, f'<html><body><div class="cardHolder"></div>\n  <div class="wpccFooter {layout}">\n'
+            css = f"{PREFIX}/wp-content/plugins/{PLUGIN}/templates/wpcc_style.css"
+            footer = "footer" if MODE == "oldfooter" else "wpccFooter"
+            return self._send(200, f'<html><head><link rel="stylesheet" href="{css}"></head><body><div class="cardHolder"></div>\n  <div class="{footer} {layout}">\n'
                                    "  <p>(c) Church</p>\n  </div></body></html>")
         if PLUGIN == "wp-find-your-nearest" and REFLECTS:
             form_html = (f'<form id="form1" name="form1" method="post" action="http://wp.example{PREFIX}/?page_id=4">'
