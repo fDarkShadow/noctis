@@ -2,7 +2,6 @@
 # TileServer-php WMTS GetTile error for an unknown layer.
 # MOCK_VARIANT: "" | subdir (installed under /tileserver) | echo (another server repeating its query)
 # | text (same message served as text/plain).
-import html
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from urllib.parse import parse_qs, urlsplit
@@ -32,7 +31,9 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(404, f'Not found: "{layer}"')
         base = "/tileserver" if VARIANT == "subdir" else ""
         if url.path == f"{base}/wmts" and query.get("request") == ["gettile"]:
-            shown = layer if VULN else html.escape(layer)
+            if not VULN:
+                return self._send(400, "Server: Parameter validation failed.")
+            shown = layer
             ct = "text/plain" if VARIANT == "text" else "text/html; charset=UTF-8"
             return self._send(404, f'Server: Unknown or not specified dataset "{shown}"', ct)
         self._send(404, "Not found")
