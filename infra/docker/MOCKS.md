@@ -2406,6 +2406,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## breach-3587-mock
 - general/CVE-2013-3587
 
+## breadcrumbs-pipes-alike-mock
+- wordpress-alike/CVE-2025-28975
+- wordpress-dzs-wootable/CVE-2025-28999
+- wordpress-front-editor/CVE-2025-28988
+- wordpress-sb-breadcrumbs/CVE-2025-28978
+- wordpress-wp-pipes/CVE-2025-28977
+
 ## breakcalendar-version-mock
 - breakcalendar/breakcalendar-xss-version
 
@@ -9719,6 +9726,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-e2pdf/CVE-2024-37415
 - wordpress-easy-code-snippets/CVE-2024-11464
 - wordpress-easy-custom-auto-excerpt/CVE-2024-3312
+- wordpress-easy-form/CVE-2025-27285
 - wordpress-easy-load-more/CVE-2024-8728
 - wordpress-easy-pixels/CVE-2024-5479
 - wordpress-easy-set-favicon/CVE-2024-33645
@@ -9779,8 +9787,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-featured-posts-custom-groups/CVE-2024-48032
 - wordpress-feedpress-generator/CVE-2024-11457
 - wordpress-feedwordpress/CVE-2024-0839
+- wordpress-file-icons/CVE-2025-27288
 - wordpress-filestack-upload/CVE-2024-11462
 - wordpress-finag-theme/CVE-2025-60237
+- wordpress-flagged-content/CVE-2025-27284
+- wordpress-flashfader/CVE-2025-27279
 - wordpress-flex-store-users/CVE-2025-13619
 - wordpress-flexible-blogtitle/CVE-2025-23846
 - wordpress-flo-forms/CVE-2025-13159
@@ -10051,6 +10062,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-restaurant-reservations/CVE-2024-33596
 - wordpress-restaurant-reservations/CVE-2025-68044
 - wordpress-restaurantconnect-reswidget/CVE-2024-48023
+- wordpress-restrict-taxonomies/CVE-2025-27289
 - wordpress-restrict-user-access/CVE-2024-0687
 - wordpress-restrict-user-access/CVE-2024-29138
 - wordpress-restricted-content/CVE-2024-11351
@@ -33854,11 +33866,16 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-dl-leadback/CVE-2025-26585
 - wordpress-easy-popups/CVE-2025-26774
 - wordpress-fast-flow-dashboard/CVE-2025-26868
+- wordpress-frizzly/CVE-2025-30554
 - wordpress-iamport-for-woocommerce/CVE-2025-24609
+- wordpress-kento-wp-stats/CVE-2025-30559
 - wordpress-magic-the-gathering-card-tooltips/CVE-2025-26756
 - wordpress-micropayments/CVE-2025-26579
+- wordpress-pesapal-for-woocommerce/CVE-2025-30579
 - wordpress-picture-gallery/CVE-2025-26581
+- wordpress-related-posts-via-categories/CVE-2025-30602
 - wordpress-tb-testimonials/CVE-2025-26584
+- wordpress-tidekey/CVE-2025-30563
 - wordpress-uix-page-builder/CVE-2025-24616
 - wordpress-video-share-vod/CVE-2025-26583
 - wordpress-wp-log-action/CVE-2025-24619
@@ -33926,6 +33943,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-seotheme-mock
 - wordpress-seotheme/CVE-2023-54352
+
+## wp-sevenstars-ofiz-forms-mock
+- wordpress-enable-media-replace/CVE-2025-31081
+- wordpress-html-forms/CVE-2025-31080
+- wordpress-ofiz-theme/CVE-2025-31072
+- wordpress-seven-stars-theme/CVE-2025-31067
+- wordpress-small-package-quotes-wwe/CVE-2025-31078
 
 ## wp-shop-styling-mock
 - wordpress/CVE-2013-0724
@@ -34897,6 +34921,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## zenphoto-mock
 - zenphoto/CVE-2012-0993
+
+## zenphotopress-gravity2pdf-mock
+- wordpress-are-you-robot-recaptcha/CVE-2025-28928
+- wordpress-custom-smilies/CVE-2025-28917
+- wordpress-gravity-2-pdf/CVE-2025-28911
+- wordpress-spatialmatch-idx/CVE-2025-28921
+- wordpress-zenphotopress/CVE-2025-28924
 
 ## zentao-mock
 - zentao/CVE-2022-4984

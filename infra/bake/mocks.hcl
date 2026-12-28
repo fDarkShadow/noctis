@@ -607,6 +607,7 @@ group "default" {
     "bpsearch-fvplayer-xss-mock",
     "brainkeeper-corp-search-xss-mock",
     "breach-3587-mock",
+    "breadcrumbs-pipes-alike-mock",
     "breakcalendar-version-mock",
     "breeze-pdfinvoices-seopress-aidwp-mock",
     "brekeke-pbx-mock",
@@ -7141,6 +7142,7 @@ group "default" {
     "wp-sds-mock",
     "wp-sendpress-2026-mock",
     "wp-seotheme-mock",
+    "wp-sevenstars-ofiz-forms-mock",
     "wp-shop-styling-mock",
     "wp-shop-widgets-mock",
     "wp-shortcode-4113-mock",
@@ -7423,6 +7425,7 @@ group "default" {
     "zenith-tracker-mock",
     "zenml-mock",
     "zenphoto-mock",
+    "zenphotopress-gravity2pdf-mock",
     "zentao-mock",
     "zenworks-mobile-1081-mock",
     "zenworks-mobile-1082-mock",
@@ -12917,6 +12920,15 @@ target "breach-3587-mock" {
   context    = "../docker/breach-3587-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/breach-3587-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "breadcrumbs-pipes-alike-mock" {
+  name       = "breadcrumbs-pipes-alike-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/breadcrumbs-pipes-alike-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/breadcrumbs-pipes-alike-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -71430,6 +71442,15 @@ target "wp-seotheme-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wp-sevenstars-ofiz-forms-mock" {
+  name       = "wp-sevenstars-ofiz-forms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-sevenstars-ofiz-forms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-sevenstars-ofiz-forms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wp-shop-styling-mock" {
   name       = "wp-shop-styling-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -73958,6 +73979,15 @@ target "zenphoto-mock" {
   context    = "../docker/zenphoto-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/zenphoto-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "zenphotopress-gravity2pdf-mock" {
+  name       = "zenphotopress-gravity2pdf-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/zenphotopress-gravity2pdf-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/zenphotopress-gravity2pdf-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
