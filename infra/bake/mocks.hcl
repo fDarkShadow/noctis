@@ -3172,6 +3172,7 @@ group "default" {
     "lot6099-2025-mock",
     "lot6104-2025-mock",
     "lot6134-xss-mock",
+    "lot6157-xss-mock",
     "lot624-2026-mock",
     "lot654-multi-mock",
     "lot678-sqli-mock",
@@ -35877,6 +35878,15 @@ target "lot6134-xss-mock" {
   context    = "../docker/lot6134-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/lot6134-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "lot6157-xss-mock" {
+  name       = "lot6157-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lot6157-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lot6157-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
