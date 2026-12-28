@@ -13311,6 +13311,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-better-font-awesome/CVE-2022-37405
 - wordpress-better-font-awesome/CVE-2022-4512
 - wordpress-better-search-replace/CVE-2022-2593
+- wordpress-better-wlm-api/CVE-2025-30798
 - wordpress-biolife-theme/CVE-2026-62096
 - wordpress-bit-assist/CVE-2025-30834
 - wordpress-bit-form-pro/CVE-2024-43248
@@ -13617,6 +13618,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-essential-blocks/CVE-2023-4386
 - wordpress-essential-blocks/CVE-2023-4402
 - wordpress-event-tickets-manager-for-woocommerce/CVE-2026-34898
+- wordpress-event-tickets/CVE-2025-30794
 - wordpress-eventin/CVE-2025-14657
 - wordpress-events-made-easy/CVE-2023-28660
 - wordpress-events-manager/CVE-2018-0576
@@ -14655,6 +14657,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-users-customers-import-export-for-wp-woocommerce/CVE-2020-12074
 - wordpress-userswp/CVE-2024-6477
 - wordpress-uw-freelancer/CVE-2024-51706
+- wordpress-v-form/CVE-2025-30778
 - wordpress-vampire-character/CVE-2025-23465
 - wordpress-vavo-core/CVE-2026-28570
 - wordpress-vcita/CVE-2026-95513
@@ -14763,6 +14766,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-woocommerce/CVE-2023-52222
 - wordpress-woolentor-addons/CVE-2023-0231
 - wordpress-woolentor-addons/CVE-2023-0232
+- wordpress-woosales/CVE-2025-30631
 - wordpress-wordfence/CVE-2014-4932
 - wordpress-wordfence/CVE-2022-3144
 - wordpress-wordpress-database-reset/CVE-2020-7047
@@ -15253,6 +15257,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress/CVE-2026-119082
 - wordpress/CVE-2026-60137
 - wordpress/CVE-2026-63030
+- wp-extended/CVE-2025-30796
 - xwiki/CVE-2020-13654
 - xwiki/CVE-2020-15171
 - xwiki/CVE-2020-15252
