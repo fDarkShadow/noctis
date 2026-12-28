@@ -6467,7 +6467,7 @@
   "wordpress-notify-odoo/CVE-2024-56299.yaml": "64696616573699455226f5eb8785214a5ff663abbe1e671f23b040d6ee734119",
   "wordpress-custom-database-tables/CVE-2025-22539.yaml": "78a5365565bf008aa9dc27670ad0a6e4ef8647ac39644a3c05cd4697d11ace11",
   "wordpress-jk-html-to-pdf/CVE-2025-22547.yaml": "184541ea3e331b8b92ff971e9570e1e1c37164762097fde6d2ea20b36673bcbb",
-  "wordpress-ldap-login-password-and-role-manager/CVE-2025-22548.yaml": "6325342c724bdb684dadbaef6b7cbadd0ec750063bc5dc5cf9562a437d4fca79",
+  "wordpress-ldap-login-password-and-role-manager/CVE-2025-22548.yaml": "4b9442a2971ce36393e7d04ea96ef69282f90c1da869005c19eb1c7abbf61576",
   "wordpress-pretty-url/CVE-2025-22564.yaml": "6ea25a6714dbcd3a366917e8cce64c7fc1cf6a0fb843097870bd105aeff53c27",
   "wordpress-vooplayer/CVE-2025-22565.yaml": "0d09d7813e14a0c0e6b81ef7e56254b380c63866ac88828f90ea2ed238f6f52c",
   "wordpress-pz-linkcard/CVE-2024-0672.yaml": "6f56423562f96f9fb7db9ad2f1b9a615aadb0570c771dd2419fbad5b5fb90e3e",
