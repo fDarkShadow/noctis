@@ -1556,6 +1556,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## aztek-forum-2725-mock
 - aztek-forum/CVE-2004-2725
 
+## azure-offload-tree-lms-mock
+- wordpress-f4-tree/CVE-2025-22499
+- wordpress-improve-my-city/CVE-2025-22501
+- wordpress-lucidlms/CVE-2025-22498
+- wordpress-opentracker-analytics/CVE-2025-22361
+- wordpress-wp-azure-offload/CVE-2025-22360
+
 ## b2epms-sqli-mock
 - b2epms/post-msg-phone-sqli
 
@@ -8569,6 +8576,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - flowise/CVE-2026-70636
 - flowise/CVE-2026-71962
 - flowise/CVE-2026-73485
+- food-store/CVE-2025-22314
 - foreman/CVE-2016-3728
 - foreman/CVE-2016-4451
 - foreman/CVE-2016-4475
@@ -8579,6 +8587,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - foreman/CVE-2016-8639
 - formtools/CVE-2024-22637
 - frontaccounting/frontaccounting-before-2-3rc3-xss
+- gallery-images-ape/CVE-2025-22317
 - gallery/CVE-2005-2734
 - gallery/CVE-2006-0330
 - gallery/CVE-2006-0587
@@ -9375,8 +9384,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - userpro/CVE-2024-56210
 - userpro/CVE-2024-56214
 - userpro/CVE-2025-22311
+- userpro/CVE-2025-22322
 - vilo/CVE-2024-40088
 - vodafone-h500s/CVE-2022-4985
+- widgetize-pages-light/CVE-2025-22313
 - wordpress-123-chat-videochat/CVE-2024-7869
 - wordpress-aardvark-plugin/CVE-2025-69297
 - wordpress-abelle-theme/CVE-2025-69142
@@ -14589,6 +14600,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-slimstat/CVE-2023-40676
 - wordpress-wp-slimstat/CVE-2023-4597
 - wordpress-wp-slimstat/CVE-2023-4598
+- wordpress-wp-slimstat/CVE-2024-9548
 - wordpress-wp-slimstat/CVE-2025-15057
 - wordpress-wp-smart-import/CVE-2022-40209
 - wordpress-wp-smart-import/CVE-2024-12701
@@ -18143,6 +18155,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - lantronix/CVE-2026-147700
 - servicenow/CVE-2026-138442
 - sonicwall-sma1000/CVE-2026-152654
+
+## lot6016-mock
+- wordpress-brevo-woocommerce/CVE-2025-14436
+- wordpress-cleantalk-security/CVE-2025-13604
+- wordpress-kadence-woocommerce-email-designer/CVE-2025-13387
+- wordpress-unlimited-elements/CVE-2025-13692
+- wordpress-wp-slimstat/CVE-2025-14151
 
 ## lot6017-versions-mock
 - formgent/CVE-2025-15028
@@ -22490,6 +22509,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## owncloud-graphapi-mock
 - owncloud-graphapi/CVE-2023-49103
+
+## oz-canonical-mock
+- oz-canonical/CVE-2025-22324
 
 ## ozeki-sms-gateway-mock
 - ozeki-sms-gateway/CVE-2023-7327
@@ -32921,6 +32943,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-infocob-crm-forms/CVE-2026-130636
 - wordpress-locateandfilter/CVE-2026-116625
 - wordpress-shibboleth/CVE-2026-121719
+
+## wp-lot6029-mock
+- wordpress-advertising-management/CVE-2025-22358
+- wordpress-bvd-easy-gallery-manager/CVE-2025-22353
+- wordpress-stencies/CVE-2025-22356
+- wordpress-syncfields/CVE-2025-22359
+- wordpress-target-notifications/CVE-2025-22357
 
 ## wp-lot61-mock
 - wordpress-ecommerce-product-catalog/CVE-2026-52693
