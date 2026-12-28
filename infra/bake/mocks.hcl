@@ -3900,6 +3900,7 @@ group "default" {
     "openbmcs-mock",
     "openc3-68271-mock",
     "opencart-1621-mock",
+    "opencart-21517-mock",
     "opencart-divido-21514-mock",
     "opencart-error-log-mock",
     "opencart-fckeditor-connector-mock",
@@ -6926,6 +6927,7 @@ group "default" {
     "wp-lot5397-mock",
     "wp-lot5415-mock",
     "wp-lot5426-mock",
+    "wp-lot5430-page-mock",
     "wp-lot557-2026-mock",
     "wp-lot585-2026-mock",
     "wp-lot61-mock",
@@ -42224,6 +42226,15 @@ target "opencart-1621-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "opencart-21517-mock" {
+  name       = "opencart-21517-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/opencart-21517-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/opencart-21517-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "opencart-divido-21514-mock" {
   name       = "opencart-divido-21514-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -69334,6 +69345,15 @@ target "wp-lot5426-mock" {
   context    = "../docker/wp-lot5426-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-lot5426-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-lot5430-page-mock" {
+  name       = "wp-lot5430-page-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-lot5430-page-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-lot5430-page-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

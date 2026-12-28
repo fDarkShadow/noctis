@@ -21744,6 +21744,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## opencart-1621-mock
 - opencart/CVE-2009-1621
 
+## opencart-21517-mock
+- opencart/CVE-2024-21517
+
 ## opencart-divido-21514-mock
 - opencart/CVE-2024-21514
 
@@ -32681,6 +32684,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-sully/CVE-2024-5032
 - wordpress-ultimate-classified-listings/CVE-2024-5883
 - wordpress-widget4call/CVE-2024-5727
+
+## wp-lot5430-page-mock
+- wordpress-ar-for-wordpress/CVE-2024-12300
+- wordpress-manutencao/CVE-2024-22139
+- wordpress-minimal-coming-soon-maintenance-mode/CVE-2024-1075
+- wordpress-postlists/CVE-2024-10815
 
 ## wp-lot557-2026-mock
 - lms/CVE-2026-129961
