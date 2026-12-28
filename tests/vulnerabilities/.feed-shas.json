@@ -1,7 +1,12 @@
 {
+  "wordpress-advanced-angular-contact-form/CVE-2025-23658.yaml": "c121e5b1334324083d6f14df982e9994c96862997c0dc88db9e6e2e8693d28f5",
+  "wordpress-contexto/CVE-2025-23663.yaml": "eda078248c9853fc67513b9e2914f158f98b91a5de863e122d3bf058309933df",
+  "wordpress-custom-post-edit/CVE-2025-23667.yaml": "31a5cc9f3abc892a593328bd938ad12263045d360eed0a3ead787f6495beb5bb",
   "wordpress-featured-page-widget/CVE-2025-22569.yaml": "89c9d09e7066a7ffeb4169e4945893d9e3e73fe85812edefc4d510209ead60e4",
+  "wordpress-glasses-for-woocommerce/CVE-2025-23668.yaml": "cda7f55c8025cecddeee5e64cac1290a4cbfd204f7e95d074d875c302ce02cf7",
   "wordpress-inline-tweets/CVE-2025-22570.yaml": "9f8b8e167c14146ab007565373bd01d769daa1be502167f98a0197d296368c95",
   "wordpress-lh-login-page/CVE-2025-23547.yaml": "d2e8c009d52179e737845ea321f3fd2d270796a11700a66cfc0c7de20f24169f",
+  "wordpress-management-screen-droptiles/CVE-2025-23666.yaml": "9c79969ee16f6c2e0954ea364377eaa44339ee210bb69b39cb987b90ff295445",
   "wordpress-maniac-seo/CVE-2025-23549.yaml": "89af963648672b13f632756811ec656052ae173a11a9a7c97fb99763d348f615",
   "wordpress-post-and-page-reactions/CVE-2025-22568.yaml": "5732571d7dd15a20108f27e528a3294d4dc9b881cdab67982593bc195012c0e4",
   "wordpress-product-puller/CVE-2025-23550.yaml": "bf73f5a9f4d3b8e00932e0a786c83de139ed74488949724a7ca386c8b6fa2d94",
