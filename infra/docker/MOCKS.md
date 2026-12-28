@@ -12955,6 +12955,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-ajax-content-filter/CVE-2024-51717
 - wordpress-ajax-login-registration-modal/CVE-2024-8874
 - wordpress-ajax-search-lite/CVE-2026-16258
+- wordpress-ajs-footnotes/CVE-2025-15378
 - wordpress-aklamator-infeed/CVE-2024-12731
 - wordpress-ali2woo-lite/CVE-2024-37211
 - wordpress-alisha-williams-theme/CVE-2026-65572
@@ -13153,6 +13154,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-contact-manager/CVE-2025-1028
 - wordpress-contact-manager/CVE-2025-68853
 - wordpress-contest-gallery/CVE-2024-11103
+- wordpress-contest-gallery/CVE-2025-1513
 - wordpress-contest-gallery/CVE-2026-3180
 - wordpress-contest-gallery/CVE-2026-40771
 - wordpress-contest-gallery/CVE-2026-8912
@@ -13401,6 +13403,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-gdpr-cookie-compliance/CVE-2023-4013
 - wordpress-gdpr-cookie-consent/CVE-2024-4869
 - wordpress-gdpr-cookie-consent/CVE-2026-75865
+- wordpress-geeky-bot/CVE-2025-15266
 - wordpress-geo-controller/CVE-2026-78286
 - wordpress-geo-mashup/CVE-2026-4060
 - wordpress-geo-my-wp/CVE-2024-47327
@@ -13688,6 +13691,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-mxchat/CVE-2026-110662
 - wordpress-my-calendar/CVE-2019-15713
 - wordpress-mycred/CVE-2024-8658
+- wordpress-name-directory/CVE-2025-15283
 - wordpress-narnoo-commerce-manager/CVE-2024-51708
 - wordpress-networker-theme/CVE-2024-2962
 - wordpress-news-list/CVE-2024-13630
@@ -14525,6 +14529,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-slimstat/CVE-2023-40676
 - wordpress-wp-slimstat/CVE-2023-4597
 - wordpress-wp-slimstat/CVE-2023-4598
+- wordpress-wp-slimstat/CVE-2025-15057
 - wordpress-wp-smart-import/CVE-2022-40209
 - wordpress-wp-smart-import/CVE-2024-12701
 - wordpress-wp-smart-import/CVE-2025-47453
