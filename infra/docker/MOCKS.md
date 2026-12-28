@@ -13032,6 +13032,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-all-in-one-wp-migration/CVE-2021-24216
 - wordpress-all-in-one-wp-migration/CVE-2024-8852
 - wordpress-all-in-one-wp-migration/CVE-2026-19949
+- wordpress-altima-lookbook-free/CVE-2025-23429
 - wordpress-ambient-theme/CVE-2026-66566
 - wordpress-analytics-cat/CVE-2024-12072
 - wordpress-anarkali/CVE-2025-47474
@@ -13347,6 +13348,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-enable-media-replace/CVE-2023-0255
 - wordpress-enable-media-replace/CVE-2023-4643
 - wordpress-enfold-theme/CVE-2024-37199
+- wordpress-envato-affiliater/CVE-2025-23431
 - wordpress-envira-gallery-lite/CVE-2020-35581
 - wordpress-envira-gallery-lite/CVE-2020-35582
 - wordpress-envira-gallery-lite/CVE-2020-9334
@@ -13688,6 +13690,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-maps-marker-pro/CVE-2026-73183
 - wordpress-mapsvg/CVE-2025-47558
 - wordpress-mapsvg/CVE-2025-54669
+- wordpress-marekkis-watermark/CVE-2025-23425
 - wordpress-mas-companies-wp-job-manager/CVE-2024-9206
 - wordpress-master-slider/CVE-2024-32600
 - wordpress-master-slider/CVE-2024-37222
@@ -13999,6 +14002,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-pushbiz/CVE-2024-13629
 - wordpress-pz-linkcard/CVE-2024-0672
 - wordpress-qa-heatmap-analytics/CVE-2024-8513
+- wordpress-qmean/CVE-2025-23428
 - wordpress-quform/CVE-2024-8756
 - wordpress-quick-event-manager/CVE-2023-23491
 - wordpress-quick-pagepost-redirect-plugin/CVE-2023-25063
@@ -14015,6 +14019,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-recover-wc-abandoned-cart/CVE-2025-47608
 - wordpress-redi-restaurant-reservation/CVE-2024-9240
 - wordpress-redsys-gateway-light/CVE-2026-40741
+- wordpress-redux-converter/CVE-2025-23427
 - wordpress-redux-framework/CVE-2021-38312
 - wordpress-redux-framework/CVE-2021-38314
 - wordpress-related-youtube-videos/CVE-2019-5980
