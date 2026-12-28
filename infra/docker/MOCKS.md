@@ -10174,6 +10174,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-restropress/CVE-2025-32553
 - wordpress-reviewx/CVE-2024-43323
 - wordpress-revolution-video-player/CVE-2025-31058
+- wordpress-revolution-video-player/CVE-2025-53212
 - wordpress-revy/CVE-2024-54214
 - wordpress-revy/CVE-2024-54215
 - wordpress-rexcoin-theme/CVE-2026-54856
