@@ -13141,6 +13141,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-broken-link-checker/CVE-2022-2438
 - wordpress-broken-link-checker/CVE-2022-3922
 - wordpress-broken-link-checker/CVE-2024-8981
+- wordpress-browser-update-notify/CVE-2025-23490
 - wordpress-bsk-forms-blacklist/CVE-2024-43233
 - wordpress-buddyforms/CVE-2024-1170
 - wordpress-bulk-me-now/CVE-2024-12638
@@ -13296,6 +13297,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-dyn-business-panel/CVE-2024-13055
 - wordpress-easy-appointments/CVE-2026-2262
 - wordpress-easy-fancybox/CVE-2019-16524
+- wordpress-easy-gallery-odihost/CVE-2025-23487
 - wordpress-easy-real-estate/CVE-2024-32555
 - wordpress-easy-wp-smtp/CVE-2020-35234
 - wordpress-easy-wp-smtp/CVE-2022-3334
@@ -14034,6 +14036,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-revivenews-theme/CVE-2024-43974
 - wordpress-revolut-gateway/CVE-2024-8678
 - wordpress-rightway-theme/CVE-2026-22330
+- wordpress-rng-refresh/CVE-2025-23488
 - wordpress-royal-elementor-addons/CVE-2022-4102
 - wordpress-royal-elementor-addons/CVE-2022-4103
 - wordpress-royal-elementor-addons/CVE-2022-4700
@@ -14051,6 +14054,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-royal-elementor-addons/CVE-2023-3709
 - wordpress-royal-elementor-addons/CVE-2024-32786
 - wordpress-royal-elementor-addons/CVE-2024-56226
+- wordpress-rs-survey/CVE-2025-23485
 - wordpress-rt18-extensions/CVE-2025-32288
 - wordpress-s2member/CVE-2024-0899
 - wordpress-s2member/CVE-2024-11376
@@ -14470,6 +14474,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-all-import/CVE-2022-2711
 - wordpress-wp-all-import/CVE-2022-3418
 - wordpress-wp-all-import/CVE-2022-36386
+- wordpress-wp-announcements/CVE-2025-23489
 - wordpress-wp-appbox/CVE-2024-12710
 - wordpress-wp-armour-extended/CVE-2024-43948
 - wordpress-wp-armour/CVE-2024-29091
