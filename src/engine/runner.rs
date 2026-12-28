@@ -14,6 +14,7 @@ use crate::scan::request::{Credentials, DiscoveredService};
 
 use super::context::Context;
 use super::greeting::{self, GreetingCache};
+use super::shared_get::{self, SharedGets};
 use super::step::execute_step;
 
 pub struct Runner {
@@ -27,6 +28,8 @@ pub struct Runner {
     /// One greeting read per port for the whole scan, shared by the tests that
     /// only listen.
     greetings: Arc<GreetingCache>,
+    /// One reply per plain GET for the whole scan.
+    shared_gets: Arc<SharedGets>,
     /// The scan's HTTP clients, so requests reuse connections.
     http_clients: Arc<HttpClients>,
 }
@@ -39,6 +42,7 @@ impl Runner {
             services: Arc::new(Vec::new()),
             crawl: Arc::new(CrawlCache::new(CrawlConfig::default())),
             greetings: Arc::default(),
+            shared_gets: Arc::default(),
             http_clients: Arc::default(),
         }
     }
@@ -85,6 +89,9 @@ impl Runner {
             ctx.greetings = Some(self.greetings.clone());
         }
         ctx.http_clients = self.http_clients.clone();
+        if shared_get::may_share(def) {
+            ctx.shared_gets = Some(self.shared_gets.clone());
+        }
         ctx.seed_vars(&def.vars);
 
         info!(test = %def.uid, name = %def.name, target = %ctx.target_label(), "starting test");
