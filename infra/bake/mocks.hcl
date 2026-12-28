@@ -928,6 +928,7 @@ group "default" {
     "codesys-mock",
     "codesys-opcua-mock",
     "codethat-shoppingcart-mock",
+    "codimd-mock",
     "codoforum-hybridauth-mock",
     "codoforum-mock",
     "cogent-datahub-mock",
@@ -4999,6 +5000,7 @@ group "default" {
     "silverstripe-dev-build-mock",
     "sim-mongodb-mock",
     "sim-upload-mock",
+    "simatic-rf-snmp-mock",
     "simatic-scalance-http-detect-mock",
     "simple-admin-mock",
     "simple-ads-manager-mock",
@@ -6347,6 +6349,7 @@ group "default" {
     "wordpress-insert-php-mock",
     "wordpress-instawp-connect-2667-mock",
     "wordpress-instawp-connect-4898-mock",
+    "wordpress-ipanorama-cfdb7-smartmag-mock",
     "wordpress-ipaymu-mock",
     "wordpress-issuu-panel-mock",
     "wordpress-iwantonebutton-xss-mock",
@@ -15621,6 +15624,15 @@ target "codethat-shoppingcart-mock" {
   context    = "../docker/codethat-shoppingcart-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/codethat-shoppingcart-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "codimd-mock" {
+  name       = "codimd-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/codimd-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/codimd-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -52034,6 +52046,14 @@ target "sim-upload-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "simatic-rf-snmp-mock" {
+  name       = "simatic-rf-snmp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/simatic-rf-snmp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/simatic-rf-snmp-mock:${variant}"]
+}
+
 target "simatic-scalance-http-detect-mock" {
   name       = "simatic-scalance-http-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -64115,6 +64135,15 @@ target "wordpress-instawp-connect-4898-mock" {
   context    = "../docker/wordpress-instawp-connect-4898-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-instawp-connect-4898-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-ipanorama-cfdb7-smartmag-mock" {
+  name       = "wordpress-ipanorama-cfdb7-smartmag-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-ipanorama-cfdb7-smartmag-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-ipanorama-cfdb7-smartmag-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

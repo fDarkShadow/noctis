@@ -649,6 +649,7 @@
   "wordpress-robo-gallery/CVE-2024-34382.yaml": "b4c8f53a01f1a8a0f1af6d4203965a71e760ab3730fd5f8781af2815ada82e02",
   "wordpress-post-grid-master/CVE-2024-34372.yaml": "e63c6470fd462ded7bbdc6d3dc6b934f0630ddeda61d47741487292ddd54a7b6",
   "wordpress-mooberry-book-manager/CVE-2024-34368.yaml": "3f8abdef5a8109160ef17269ab54fa813576e40df4cccdcabc4b4d1bb49e1d41",
+  "wordpress-ipanorama-360/CVE-2024-38690.yaml": "2568d76ca933f4205930ed28ad9d104b8cb774be70a9a98a2f3f27b0abeb4e7d",
   "wordpress-ipanorama-360/CVE-2024-33941.yaml": "94cfc375c13b116e2f572b3f84c3f310997bce6ea3a126ded0a7300f224c80d5",
   "wordpress-moveto/CVE-2024-25911.yaml": "1eb64a22547bdaddd01ac8c943348c22f769e50bd58d6e00d94d9b71f1c34338",
   "wordpress-multivendorx/CVE-2024-24703.yaml": "7aed71ac667d17b0454533d99f0f85473feed700d13a08cc72433795509912fe",
@@ -12355,6 +12356,7 @@
   "siemens-scalance/CVE-2013-5709.yaml": "1b43836566f080bc31535e2c32ac5c7242c68d90f0705199aef3ca81d3f1d6b2",
   "siemens-scalance/siemens-scalance-http-default-credentials.yaml": "4a17e1f80c2b6d8363a42202894cdecb458cf7cfa27b99d58b9a700c6998f86e",
   "siemens-scalance/simatic-scalance-http-detect.yaml": "9bbb217942bd5c8ee18c2e1928e12a37b46c59ffec283bedafbd871e298fff7b",
+  "siemens-simatic/CVE-2024-37991.yaml": "1fafbf3dd279b4216ca7ab063797512feed4c14cbba85aae50d6aafddd9d16ce",
   "siemens-simatic/siemens-simatic-s7-cotp-detect.yaml": "ca73f885a120de79340f1f3fcd2115e154102c31b878ae0725a6e059ecbe0eb7",
   "siemens-simatic/siemens-simatic-s7-http-detect.yaml": "03f5ea328f48dd76bfcc86dd5b6f705e1c64364969368218832fc871f3c66cbf",
   "siemens-simatic/simatic-cp-detect.yaml": "5573bbebe1003ddb8627953c261c52928bf0e6e3833d08f8037bbc73bbb1b085",
@@ -14557,6 +14559,7 @@
   "wordpress-contact-form-7/CVE-2026-114432.yaml": "7c5efd19d35e8d4cbe1952542704b74260508f391c124e20cfb57d1c0cf96081",
   "wordpress-contact-form-builder/CVE-2019-11557.yaml": "7d5fc374425863877be68aff1a9b0fb0dcc58e9fcba4b63285e60825bcf705cf",
   "wordpress-contact-form-by-supsystic/CVE-2026-4257.yaml": "8787712490c75608a14973481ab14952119595626ff2f4be5647910014202362",
+  "wordpress-contact-form-cfdb7/CVE-2024-3870.yaml": "ee2550b8ccb4e110299a74967c78e962608956ebd09252728e68b76e40a03c98",
   "wordpress-contact-form-cfdb7/CVE-2021-36885.yaml": "53ff12b2f9e4126feff4752feb46d68d6936b578daae7af4e9bce9ec15557b29",
   "wordpress-contact-form-cfdb7/CVE-2025-4665.yaml": "d1834e4533cddac0fa3e0cfc82f5556dbc7b07c2c0454c20389c172292da7bd3",
   "wordpress-contact-form-entries/CVE-2025-7384.yaml": "026e7937bc5dca8566c48488e278fea16742289bc245f767308d874afef57cb3",
@@ -19289,5 +19292,7 @@
   "opentelemetry-collector/CVE-2024-45043.yaml": "32f62335f91597495ffe7eb6ecc695c3bd98c401e6459424d8c620db02d118e5",
   "sunshine-photo-cart/CVE-2024-44038.yaml": "23662b4ab6939eba672500ae8480ad14c6ac028c3b83f4fc720fa7aa9c89f62e",
   "wordpress-contact-form-7-campaign-monitor-extension/CVE-2024-44019.yaml": "042f621909fc886c942dc64343107b740b6691a1ae645cd8d8f0651e012d2519",
+  "codimd/CVE-2024-38353.yaml": "67a9b53d1f9efbffda537c1cc4243663e1798bbf413d4c545d0b192229dc663a",
+  "wordpress-theme-smartmag/CVE-2024-37930.yaml": "aa9b895beb5c42bcee754694d3926a289c8707e5e993d35f7c97ae26839f9b7e",
   "wordpress-ms-lms-starter-theme/CVE-2024-43990.yaml": "69c7d5e8f3d59d3ef191adc3161c59f0e4aff96fa7d0f11ceab4acdcdfb675cc"
 }
