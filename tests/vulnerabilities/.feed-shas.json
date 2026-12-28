@@ -19705,5 +19705,10 @@
   "wordpress-author-showcase/CVE-2025-23443.yaml": "c897f005dff1931c7d5a412f55982e0dd3420021b305ea91d48748a1fa2129b2",
   "wordpress-simple-shortcode-buttons/CVE-2025-23449.yaml": "9d456468ca559140a5bd9a5587f74777c5e3f746944b4711b285f6db53094208",
   "wordpress-smooth-dynamic-slider/CVE-2025-23447.yaml": "b12286f7bdb0fa004dab93c81a1659f753a2810da4db5a642d11669c9135212a",
-  "wordpress-visual-slider/CVE-2025-23448.yaml": "b41be6fdfa5bc24da8f9e11c46086c0ac573076b259994e1ac1ed2f2a106f1f5"
+  "wordpress-visual-slider/CVE-2025-23448.yaml": "b41be6fdfa5bc24da8f9e11c46086c0ac573076b259994e1ac1ed2f2a106f1f5",
+  "wordpress-jet-skinner-buddypress/CVE-2025-23706.yaml": "c1d1486692e1c54a1b546137c1ab80a6b13c1b90622ffed1635f095be5876981",
+  "wordpress-lime-developer-login/CVE-2025-23701.yaml": "05aabf9b9ddd261c568df7b81fca548697057560c7d10777015da5d4aec6d6cb",
+  "wordpress-ycyclista/CVE-2025-23700.yaml": "674180725da267f070f5787b7abc5ab5f493dd3f4784d1d45966ca9a923fbabb",
+  "wordpress-your-lightbox/CVE-2025-23704.yaml": "dd5aabdc78ac7613af85c239c81c01141d7e41a3db008e0ca6758d4e2801e6da",
+  "wordpress-zielke-project-gallery/CVE-2025-23705.yaml": "942631ad035e05fd2a8b890f8aff2763b19ddafdd6855a1da7be5ea944353507"
 }
