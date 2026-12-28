@@ -81,21 +81,18 @@ async fn serve(args: cli::ServeArgs) {
 
     let feeds_dir = feeds::resolve_dir(args.feeds_dir);
     match &feeds_dir {
-        Some(d) if d.is_dir() => tracing::info!(dir = %d.display(), "feeds directory"),
-        Some(d) => tracing::warn!(
+        Some(d) if !d.is_dir() => tracing::warn!(
             dir = %d.display(),
             "feeds directory missing: run `noctis feeds update`, or give scan requests paths to feeds"
         ),
-        None => {}
+        _ => {}
     }
-    let manager = ScanManager::new(oob_server, feeds_dir);
+    let manager = ScanManager::new(oob_server, feeds_dir.clone());
     let app = api::router(manager);
 
     let addr: SocketAddr = format!("{}:{}", args.host, args.port)
         .parse()
         .expect("invalid listen address");
-
-    tracing::info!(addr = %addr, "noctis daemon listening");
 
     let listener = tokio::net::TcpListener::bind(addr)
         .await
@@ -103,6 +100,12 @@ async fn serve(args: cli::ServeArgs) {
             eprintln!("failed to bind {addr}: {e}");
             std::process::exit(1);
         });
+
+    // Printed after the bind, so it never announces a port that is already taken.
+    eprintln!(
+        "{}",
+        cli::serve_banner(listener.local_addr().unwrap_or(addr), feeds_dir.as_deref())
+    );
 
     axum::serve(listener, app)
         .await
