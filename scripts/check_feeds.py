@@ -802,13 +802,14 @@ def check_eregmatch_array_guard(paths: list[str]) -> list[str]:
                 )
             for var in sorted(set(_EREGMATCH_VAR_RE.findall(src))):
                 v = re.escape(var)
-                if re.search(rf"\btype_of\s*\(\s*{v}\s*\)\s*[!=]=", src) and not re.search(
-                    rf"\b{v}\s*\.\s*(len|is_empty)\s*\(", src
-                ):
+                # Fine only when the length is tested right there:
+                # `type_of(m) == "array" && m.len() ...` / `!= "array" || m.len() ...`.
+                bare = rf"""\btype_of\s*\(\s*{v}\s*\)\s*(==\s*"array"(?!\s*&&\s*{v}\.len\()|!=\s*"array"(?!\s*\|\|\s*{v}\.len\())"""
+                if re.search(bare, src):
                     errors.append(
-                        f"{rel}: `{key}:` tests `type_of({var})`, but `{var}` comes from "
+                        f"{rel}: `{key}:` tests `type_of({var})` alone, but `{var}` comes from "
                         f"`eregmatch`, which returns an array even without a match: "
-                        f"use `{var}.len() > 0`"
+                        f"test `{var}.len()`"
                     )
     return errors
 
