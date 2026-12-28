@@ -636,7 +636,7 @@
   "celk-saude/CVE-2024-48761.yaml": "cced1a23844d527b38c18350669bcc34d120a43745711635da42c5a0b2502775",
   "kerio-control/CVE-2024-52875.yaml": "b0294c6ef0923f07769adf06b328aea8da9a3a5e73abecf502a81c6282a94b99",
   "phoniebox/CVE-2024-3798.yaml": "0f2e616e3da38881d87b3cb5bcdee78a203eeba3e105e6ad2aeff007d4f907f5",
-  "wordpress-adsmonetizer/CVE-2024-1437.yaml": "cc271def3261feb97b097a8aa7a8473e40d248ba1e5a104ff686ff41dd4251bd",
+  "wordpress-adsmonetizer/CVE-2024-1437.yaml": "2053e01e36698b8ceb5410d4baeaa8b2efb262135e4ed72c7c8dd7f6f414bce2",
   "wordpress-biteship/CVE-2024-24866.yaml": "35fc7b3a5b82e555beb97834fadd987765ef5700cd7c7c3df289a0c19e7d83f4",
   "wordpress-block-editor-bootstrap-blocks/CVE-2024-11402.yaml": "ddadd6bb85063994545a0cc0b7d6f16f76725e6e99a9de0069d207c0564892f9",
   "wordpress-brizy/CVE-2024-2087.yaml": "ac3ab0622346c00eb79d971c8171db676c36c224345a04d6fa163674b1ffb0d0",
