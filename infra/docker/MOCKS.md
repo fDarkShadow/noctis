@@ -13594,6 +13594,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-contest-gallery/CVE-2026-8912
 - wordpress-convertkit/CVE-2024-31245
 - wordpress-cookie-notice-consent/CVE-2025-10496
+- wordpress-cookie-notice-consent/CVE-2025-49390
 - wordpress-cookie-notice/CVE-2023-24400
 - wordpress-cornerstone-archetyped/CVE-2024-32570
 - wordpress-cornerstone/CVE-2024-28002
@@ -13682,6 +13683,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-easy-wp-smtp/CVE-2022-42699
 - wordpress-easy-wp-smtp/CVE-2022-45829
 - wordpress-easy-wp-smtp/CVE-2022-45833
+- wordpress-echo-rss/CVE-2025-49312
 - wordpress-ecoblue-theme/CVE-2026-22338
 - wordpress-ect-homepage-products/CVE-2024-13225
 - wordpress-edubin-theme/CVE-2024-39637
@@ -13754,6 +13756,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-event-tickets-manager-for-woocommerce/CVE-2026-34898
 - wordpress-event-tickets/CVE-2025-30794
 - wordpress-eventin/CVE-2025-14657
+- wordpress-eventin/CVE-2025-49321
 - wordpress-events-made-easy/CVE-2023-28660
 - wordpress-events-manager/CVE-2018-0576
 - wordpress-events-manager/CVE-2023-48326
@@ -13955,6 +13958,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-i-love-it-theme/index-path-disclosure
 - wordpress-idonate-pro/CVE-2025-30635
 - wordpress-idonate-pro/CVE-2025-30639
+- wordpress-iframe-block/CVE-2025-49411
 - wordpress-iframe/CVE-2020-12696
 - wordpress-igniteup/CVE-2019-17235
 - wordpress-igniteup/CVE-2019-17236
@@ -15177,6 +15181,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp2appir/CVE-2025-23811
 - wordpress-wp2leads/CVE-2025-24565
 - wordpress-wp2leads/CVE-2025-30827
+- wordpress-wp2leads/CVE-2025-49316
 - wordpress-wpbruiser/CVE-2026-65556
 - wordpress-wpc-name-your-price/CVE-2025-12115
 - wordpress-wpcargo/CVE-2026-12713
