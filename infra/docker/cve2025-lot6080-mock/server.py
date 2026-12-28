@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Mock of five WordPress plugins (lot 6080): their readme files, the Narnoo Operator page viewer and
+# Mock of five WordPress plugins (lot 6080): their readme files, the Narnoo Operator page viewer the REDIRECTION PLUS options view and
 # a page carrying the LocalGrid city directory (MOCK_PRODUCT selects one plugin).
 import html
 import json
@@ -34,6 +34,7 @@ SLUG = os.environ.get("MOCK_PRODUCT", "localgrid")
 VARIANT = os.environ.get("MOCK_VARIANT", "")
 AFFECTED, LATER = PRODUCTS[SLUG]
 BASE = f"/wp-content/plugins/{SLUG}"
+OPTIONS = "/wp-content/plugins/redirection-plus/checker-options-page-view.php"
 VIEWER = f"{BASE}/libs/narnoo_flip_book/pages/content.php"
 FIXED = MODE != "vuln" or VARIANT == "handpatched"
 
@@ -69,6 +70,14 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(
                 200, f'<section id="fb5-deeplinking"></section>\n{pages}', "text/html; charset=UTF-8"
             )
+        if SLUG == "redirection-plus" and url.path == OPTIONS and live:
+            tab = query.get("rpp_tab", [""])[0]
+            if FIXED:
+                tab = html.escape(tab)
+            # the real script dies on its first WordPress call, after printing the value
+            return self._send(
+                500, f'<input type="hidden" id="rpp_global_url_tab" value="{tab}" />', "text/html; charset=UTF-8"
+            )
         if SLUG == "localgrid" and live:
             host = self.headers.get("Host", "127.0.0.1")
             if query.get("rest_route") == ["/wp/v2/pages"]:
@@ -79,9 +88,10 @@ class Handler(BaseHTTPRequestHandler):
                 location = query.get("location", [""])[0]
                 if FIXED:
                     location = html.escape(location)
+                attr = ' id="h"' if VARIANT == "decorated" else ""
                 return self._send(
                     200,
-                    f'<link href="{BASE}/style/style.css"><h2>{location}</h2><br/>',
+                    f'<link href="{BASE}/style/style.css"><h2{attr}>{location}</h2><br/>',
                     "text/html; charset=UTF-8",
                 )
         if url.path != f"{BASE}/readme.txt":
