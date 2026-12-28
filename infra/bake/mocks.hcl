@@ -1043,6 +1043,7 @@ group "default" {
     "cpassman-downloadfile-mock",
     "cpassman-index-language-lfi-mock",
     "cpassman-uploadify-mock",
+    "cpe-foogallery-flickr-mock",
     "cpp-http-server-mock",
     "cradlepoint-detect-mock",
     "craft-vcard-mock",
@@ -16762,6 +16763,15 @@ target "cpassman-uploadify-mock" {
   context    = "../docker/cpassman-uploadify-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cpassman-uploadify-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cpe-foogallery-flickr-mock" {
+  name       = "cpe-foogallery-flickr-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cpe-foogallery-flickr-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cpe-foogallery-flickr-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

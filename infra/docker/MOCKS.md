@@ -3898,6 +3898,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cpassman-uploadify-mock
 - cpassman/cpassman-uploadify-code-execution
 
+## cpe-foogallery-flickr-mock
+- wordpress-custom-page-extensions/CVE-2025-23888
+- wordpress-foogallery-captions/CVE-2025-23889
+- wordpress-local-shipping-labels/CVE-2025-23903
+- wordpress-rebrand-fluent-forms/CVE-2025-23904
+- wordpress-wp-flickr-press/CVE-2025-23894
+
 ## cpp-http-server-mock
 - cpp-http-server/CVE-2026-24469
 
