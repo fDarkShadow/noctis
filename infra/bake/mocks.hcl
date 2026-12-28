@@ -332,6 +332,7 @@ group "default" {
     "arris-docsis-snmp-mock",
     "arris-muhttpd-mock",
     "arsc-mock",
+    "arsocial-rosters-xss-mock",
     "artemis-mock",
     "artica-2053-mock",
     "artica-2054-mock",
@@ -3175,6 +3176,7 @@ group "default" {
     "lot6104-2025-mock",
     "lot6134-xss-mock",
     "lot6157-xss-mock",
+    "lot6168-2025-mock",
     "lot6169-wp-mock",
     "lot624-2026-mock",
     "lot654-multi-mock",
@@ -6965,6 +6967,7 @@ group "default" {
     "wp-light-post-lfi-mock",
     "wp-linkedin-lite-lfi-mock",
     "wp-loadmore-theme-mock",
+    "wp-logoslider-cf7db-mock",
     "wp-lot114-2026-mock",
     "wp-lot132-2026-mock",
     "wp-lot138-mock",
@@ -10469,6 +10472,15 @@ target "arsc-mock" {
   context    = "../docker/arsc-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/arsc-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "arsocial-rosters-xss-mock" {
+  name       = "arsocial-rosters-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/arsocial-rosters-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/arsocial-rosters-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -35914,6 +35926,15 @@ target "lot6157-xss-mock" {
   context    = "../docker/lot6157-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/lot6157-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "lot6168-2025-mock" {
+  name       = "lot6168-2025-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lot6168-2025-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lot6168-2025-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -69859,6 +69880,15 @@ target "wp-loadmore-theme-mock" {
   context    = "../docker/wp-loadmore-theme-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-loadmore-theme-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-logoslider-cf7db-mock" {
+  name       = "wp-logoslider-cf7db-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-logoslider-cf7db-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-logoslider-cf7db-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
