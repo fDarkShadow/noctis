@@ -9849,6 +9849,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-mdtf/CVE-2025-54707
 - wordpress-medcity-theme/CVE-2025-58963
 - wordpress-media-downloader/CVE-2024-54322
+- wordpress-media-downloader/CVE-2025-24684
 - wordpress-medinik-core/CVE-2025-69307
 - wordpress-member-access/CVE-2024-11290
 - wordpress-memberful/CVE-2024-11294
@@ -10023,6 +10024,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-simple-al-slider/CVE-2024-5729
 - wordpress-simple-file-list/CVE-2025-54021
 - wordpress-simple-form/CVE-2026-118235
+- wordpress-simple-membership-custom-messages/CVE-2025-24660
 - wordpress-simple-page-access-restriction/CVE-2024-11295
 - wordpress-simple-retail-menus/CVE-2025-69387
 - wordpress-simple-shortcode-buttons/CVE-2025-23449
@@ -10076,6 +10078,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-tax-service-hdm/CVE-2024-54261
 - wordpress-team-showcase/CVE-2024-44002
 - wordpress-templately/CVE-2024-47308
+- wordpress-term-taxonomy-converter/CVE-2025-24670
 - wordpress-terms-descriptions/CVE-2024-9374
 - wordpress-tf-woo-product-grid/CVE-2025-59007
 - wordpress-thanh-toan-qr/CVE-2024-8914
@@ -10177,6 +10180,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-membership/CVE-2025-69193
 - wordpress-wp-migration-duplicator/CVE-2024-31254
 - wordpress-wp-migration-duplicator/CVE-2026-97197
+- wordpress-wp-multi-store-locator/CVE-2025-24680
 - wordpress-wp-notcaptcha/CVE-2025-23840
 - wordpress-wp-opensearch/CVE-2025-23671
 - wordpress-wp-optimize-by-xtraffic/CVE-2025-28970
@@ -33466,6 +33470,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-gptranslate/CVE-2026-49776
 - wordpress-inpost-gallery/CVE-2026-39574
 - wordpress-woocommerce-digital-signature/CVE-2026-52694
+
+## wp-lot6116-mock
+- wordpress-custom-store-locator/CVE-2025-24676
 
 ## wp-lot628-mock
 - wordpress-academy/CVE-2025-15521
