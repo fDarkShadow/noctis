@@ -13637,6 +13637,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-easy-automatic-newsletter/CVE-2025-23879
 - wordpress-easy-fancybox/CVE-2019-16524
 - wordpress-easy-gallery-odihost/CVE-2025-23487
+- wordpress-easy-post-duplicator/CVE-2025-32538
 - wordpress-easy-real-estate/CVE-2024-32555
 - wordpress-easy-school-registration/CVE-2025-23740
 - wordpress-easy-wp-smtp/CVE-2020-35234
@@ -14031,6 +14032,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-litespeed-cache/CVE-2024-50550
 - wordpress-lj-custom-menu-links/CVE-2025-23881
 - wordpress-lms-theme/CVE-2025-52833
+- wordpress-lock-your-updates/CVE-2025-32537
 - wordpress-loco-translate/CVE-2021-24721
 - wordpress-loggedin/CVE-2024-9228
 - wordpress-login-or-logout-menu-item/CVE-2019-15820
@@ -14606,6 +14608,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-stockholm-core/CVE-2024-34553
 - wordpress-stops-core-theme-and-plugin-updates/CVE-2019-15650
 - wordpress-store-credit-for-woocommerce/CVE-2024-11369
+- wordpress-store-exporter/CVE-2025-32539
 - wordpress-stray-quotes/CVE-2025-23883
 - wordpress-striking-theme/CVE-2024-37267
 - wordpress-string-locator/CVE-2022-0493
@@ -14829,6 +14832,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-woo-checkout-field-editor-pro/CVE-2022-3490
 - wordpress-woo-fattureincloud/CVE-2025-30837
 - wordpress-woo-gutenberg-products-block/CVE-2023-47777
+- wordpress-woo-mis-report/CVE-2025-32541
 - wordpress-woo-order-export-lite/CVE-2018-11525
 - wordpress-woo-order-export-lite/CVE-2020-11727
 - wordpress-woo-order-export-lite/CVE-2022-35275
