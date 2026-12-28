@@ -1,6 +1,10 @@
 {
+  "wordpress-4-author-cheer-up-donate/CVE-2025-23670.yaml": "96be23a98425148bb9b04e6d4da0793a267deeaa697d17e4dde8b31e0bbd7749",
+  "wordpress-bitly-linker/CVE-2025-23674.yaml": "9454eea5a7709d880585ae6c623c1c99e95c773b0e54fb992f48a3b86ce56505",
   "wordpress-featured-page-widget/CVE-2025-22569.yaml": "89c9d09e7066a7ffeb4169e4945893d9e3e73fe85812edefc4d510209ead60e4",
   "wordpress-inline-tweets/CVE-2025-22570.yaml": "9f8b8e167c14146ab007565373bd01d769daa1be502167f98a0197d296368c95",
+  "wordpress-instant-appointment/CVE-2025-23672.yaml": "20e4e5b2d5314197523b14b2035cf5b6fc08a40ac102d694200a5acb0bc4bdf8",
+  "wordpress-lh-email/CVE-2025-23676.yaml": "7b7f76fbb23ed506ae5ff69249d264e8b5470317a512ed5bcfeb4f983c2addb8",
   "wordpress-lh-login-page/CVE-2025-23547.yaml": "d2e8c009d52179e737845ea321f3fd2d270796a11700a66cfc0c7de20f24169f",
   "wordpress-maniac-seo/CVE-2025-23549.yaml": "89af963648672b13f632756811ec656052ae173a11a9a7c97fb99763d348f615",
   "wordpress-post-and-page-reactions/CVE-2025-22568.yaml": "5732571d7dd15a20108f27e528a3294d4dc9b881cdab67982593bc195012c0e4",
@@ -60,6 +64,7 @@
   "wordpress-tinymce-extended-config/CVE-2025-23439.yaml": "ca81de62b9a7ea2f290ec85ae8006e372314cf9a4c063370f216c65a0f71d2a1",
   "wordpress-vcos/CVE-2025-23433.yaml": "a3197d04ad57c4a7015b32e2ff2c627f85a7a4248a25cdb155f1946a50c5c3ad",
   "wordpress-wp-headmaster/CVE-2025-22755.yaml": "11ffded7db3882829a7fc3d60f98413b816bc3ca353cc5b1be4028adcf31bf6a",
+  "wordpress-wp-opensearch/CVE-2025-23671.yaml": "4c388572194749012d9059af1373889e51b1fd4bfda173f906023ef1f4c0aabf",
   "wordpress-wp-order-by/CVE-2025-22765.yaml": "67afbaedeea50b259f7a210efeba69636448972ac555b618d6191aefb942ed7a",
   "wordpress-wp-post-corrector/CVE-2025-22764.yaml": "3ba3228a49477184b7b3c24db8899153e343ec322df19a34b96375020cccb842",
   "wordpress-wp-ptviewer/CVE-2025-23438.yaml": "1ddb66fcce7d2f7c6faf5e962a5c00aa418393b967cbd7ed6cfdf54ccd0dee34",
