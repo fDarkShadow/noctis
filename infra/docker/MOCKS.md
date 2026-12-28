@@ -26858,6 +26858,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - terrascan/CVE-2026-47356
 - terrascan/CVE-2026-47356-callback
 
+## testimonial-visitor-sensor-wp-mock
+- wordpress-sensorpress/CVE-2025-49409
+- wordpress-tc-testimonial/CVE-2025-49410
+- wordpress-wp-stats-manager/CVE-2025-49400
+
 ## testlink-7668-mock
 - testlink/CVE-2018-7668
 
@@ -27036,6 +27041,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## tikiwiki-flv-stream-mock
 - tikiwiki/tiki-flv-stream-config-disclosure
+
+## tileserver-php-mock
+- tileserver-php/CVE-2025-44136
 
 ## timelive-filedownload-mock
 - timelive/timelive-filedownload-web-config-disclosure
