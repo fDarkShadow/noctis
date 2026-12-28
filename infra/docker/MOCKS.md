@@ -13346,6 +13346,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-fat-services-booking/CVE-2024-54220
 - wordpress-favicon-by-realfavicongenerator/CVE-2022-0471
 - wordpress-favicon-rotator/CVE-2024-28001
+- wordpress-featured-page-widget/CVE-2025-22569
 - wordpress-fediverse-embeds/CVE-2024-52476
 - wordpress-fg-drupal-to-wp/CVE-2024-31247
 - wordpress-fifthsegment-whitelist/CVE-2024-49643
@@ -13519,6 +13520,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-import-users-from-csv-with-meta/CVE-2019-15328
 - wordpress-import-users-from-csv-with-meta/CVE-2019-15329
 - wordpress-injection-guard/CVE-2026-3368
+- wordpress-inline-tweets/CVE-2025-22570
 - wordpress-instant-appointment/CVE-2026-15282
 - wordpress-instawp-connect/CVE-2026-114428
 - wordpress-integrio-core/CVE-2026-34894
@@ -14217,6 +14219,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-translatepress-multilingual/CVE-2022-3141
 - wordpress-traveler-theme/CVE-2024-11912
 - wordpress-tripetto/CVE-2024-10260
+- wordpress-trustist-reviewer/CVE-2025-22567
 - wordpress-tutor-lms-migration-tool/CVE-2024-1798
 - wordpress-tutor-pro/CVE-2026-0953
 - wordpress-tutor-pro/CVE-2026-22332
@@ -28007,6 +28010,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## vertx-static-mock
 - vertx/CVE-2025-11965
+
+## vgallery-reactions-xss-wp-mock
+- wordpress-post-and-page-reactions/CVE-2025-22568
+- wordpress-ultimate-gallery/CVE-2025-22566
 
 ## viart-cms-version-mock
 - viart-shop/viart-cms-3-6-admin-articles-xss

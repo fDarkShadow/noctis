@@ -1,4 +1,9 @@
 {
+  "wordpress-featured-page-widget/CVE-2025-22569.yaml": "89c9d09e7066a7ffeb4169e4945893d9e3e73fe85812edefc4d510209ead60e4",
+  "wordpress-inline-tweets/CVE-2025-22570.yaml": "9f8b8e167c14146ab007565373bd01d769daa1be502167f98a0197d296368c95",
+  "wordpress-post-and-page-reactions/CVE-2025-22568.yaml": "91c99d27bb61817467bdc89ba495905c2646f09c7ee191c0615f9c4fcaf66411",
+  "wordpress-trustist-reviewer/CVE-2025-22567.yaml": "016ce1b7b67aa62c237479094a980794871ac2444c837421bdf24132c2c8edf7",
+  "wordpress-ultimate-gallery/CVE-2025-22566.yaml": "246e3fa0b5f81e7bd83a6597802fcc4d3cecb1edbc07e683dd0ae4c916436c7f",
   "moodle/CVE-2025-26530.yaml": "4561fea6350da8a29f367800ce1724b022a8f546b1974e5cbb3d2bb4649377f2",
   "brook-web/CVE-2026-160555.yaml": "48fbad74fda1100f81a40ee30dd1933f1048cfc0a348057db4cadb74bf81290b",
   "cansnippet/CVE-2026-160552.yaml": "b252aaeca283c2416b79d7aff464a01e61a1610f11bfd8319e3747fd82de7c80",
