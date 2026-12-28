@@ -31,7 +31,7 @@ class Handler(BaseHTTPRequestHandler):
             version = "2.3.0" if MODE == "patched" else "2.2.1"
             return self._send(200, f"=== Accordion FAQ ===\nContributors: pressapps\nStable tag: {version}\n", "text/plain")
         if path == "/":
-            libs = f'<script src="{A}js/jquery.cookie.js?ver=1.4.1"></script><link href="{A}css/font-awesome.min.css?ver=2.1.0">'
+            libs = f'<script src="{A}js/js.cookie.min.js?ver=2.1.4"></script><link href="{A}css/font-awesome.min.css?ver=2.1.0">'
             own = f'<link href="{A}css/paaf-public.css?ver=2.2.0"><script src="{A}js/paaf-public.js?ver=2.2.0"></script>'
             if MODE == "assets":
                 return self._send(200, CORE + libs + own)
