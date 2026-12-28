@@ -25,8 +25,8 @@ READMES = {
 def readme(slug):
     _, title, affected, fixed = READMES[slug]
     version = fixed if FIXED else affected
-    if slug == "make-email-customizer-for-woocommerce":
-        # The real readme's Stable tag is unrelated to the plugin version.
+    if slug in ("make-email-customizer-for-woocommerce", "revampcrm-woocommerce"):
+        # The real readmes can carry a Stable tag that is not the plugin version.
         return "=== %s ===\nStable tag: 4.8\n\n== Changelog ==\n\n= %s =\n\n* Update.\n\n= 1.0.0 =\n" % (title, version)
     return "=== %s ===\nStable tag: %s\n" % (title, version)
 
