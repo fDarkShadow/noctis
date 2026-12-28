@@ -5812,6 +5812,7 @@ group "default" {
     "usvn-4719-mock",
     "uvdesk-mock",
     "uxper-leyka-maya-youtube-mock",
+    "uxsniff-shipping-video-mock",
     "uz801-mock",
     "v-webmail-mock",
     "vacron-mock",
@@ -7090,7 +7091,6 @@ group "default" {
     "wp-lot6147-mock",
     "wp-lot6155-mock",
     "wp-lot6164-mock",
-    "wp-lot6178-mock",
     "wp-lot628-mock",
     "wp-lot631-mock",
     "wp-lot711-2026-mock",
@@ -59499,6 +59499,15 @@ target "uxper-leyka-maya-youtube-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "uxsniff-shipping-video-mock" {
+  name       = "uxsniff-shipping-video-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/uxsniff-shipping-video-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/uxsniff-shipping-video-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "uz801-mock" {
   name       = "uz801-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -70985,15 +70994,6 @@ target "wp-lot6164-mock" {
   context    = "../docker/wp-lot6164-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-lot6164-mock:${variant}"]
-  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
-}
-
-target "wp-lot6178-mock" {
-  name       = "wp-lot6178-mock-${variant}"
-  matrix     = { variant = ["vuln", "patched"] }
-  context    = "../docker/wp-lot6178-mock"
-  dockerfile = "Dockerfile.${variant}"
-  tags       = ["noctis/wp-lot6178-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
