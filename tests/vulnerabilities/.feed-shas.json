@@ -1,9 +1,9 @@
 {
-  "changedetection/CVE-2024-34061.yaml": "aec3baa3e9b91451a03dc6f4fad41016b27689437a60f5fe4949f6bd40fd9a15",
-  "panos/CVE-2024-0010.yaml": "26a4878e19ffa8c4a76134d53dd5b87a77e6ffbb199dee7724f7c4dbd68b77aa",
+  "changedetection/CVE-2024-34061.yaml": "82e6621d0219f8dfd302db2a09326c1c7bdfe7b28540c12776c427cc5817db09",
+  "panos/CVE-2024-0010.yaml": "a186665316caa9e736ad2c9637f5275b1306e0121cc48bb8055c9ab98ec10225",
   "wordpress-hestia-nginx-cache/CVE-2024-56236.yaml": "22512fb65f7a68d0248a42205c1ce66b311a8bd91c95e34aba28b5d5a4bca481",
-  "wordpress-profilegrid/CVE-2024-49273.yaml": "60853121d78f3240d0ac52069e11c5361ab4178ce94f11931ada14a520e91b32",
-  "wordpress-pwa-for-wp/CVE-2024-47318.yaml": "2b0b783daaf20066216852a141d6b97b2cd8b83110cd9843bc43c867698803bf",
+  "wordpress-profilegrid/CVE-2024-49273.yaml": "e170996b7849bd0989137cc7be35906f4327a2d6251a36a173517170d5e5c09e",
+  "wordpress-pwa-for-wp/CVE-2024-47318.yaml": "81f7452fc5a6974e34e4cee82bbf151850d265db5fde4e6c3bf4497a3954b36b",
   "wordpress-eleforms/CVE-2024-6626.yaml": "6c83d86bfc7d3d49322db764c1dd3961c3fe738f76e5d821abbe66df579d8ba6",
   "wordpress-funnelforms-free/CVE-2024-7447.yaml": "5d0789a31575daf0c1335f9013a3b1289ee9a87aabe83fe898093fa59cbff7af",
   "wordpress-if-menu/CVE-2024-7894.yaml": "bcdd15efa6dcf744a5a4d94f13d60de8624418ba696736d69d7f9e08c2f80185",
