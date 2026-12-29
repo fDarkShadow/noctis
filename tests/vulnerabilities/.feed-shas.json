@@ -1,6 +1,6 @@
 {
   "slims/CVE-2025-65233.yaml": "e35749bd26ba8a455a5a4879ff642743eefc0b28dad38304cdf9aabd35ae0de7",
-  "tbszip/CVE-2025-65465.yaml": "a8b7631d7fbd55b1fbcbde9dfd0ceaa643d5dd032f80754ace335ac87504beeb",
+  "tbszip/CVE-2025-65465.yaml": "74d9e3dbc70c1e1d1d1cc88bca2bfc2ca6036d21cea918b3d549846380057993",
   "fuguhub/CVE-2025-65790.yaml": "30747ac62cf76e388c997e8ecfad88dedc3715330e4b9faf8eacca96ff51b0de",
   "quick-cart/CVE-2025-67683.yaml": "664d6a15ab1ff2504c2da440b0ce7189454a99cd7d2f79e658db32431afe7419",
   "quick-cms/CVE-2025-54175.yaml": "d359731e656bed6e12af7757146dc0dfbf96dfb7bcb3be35fed0130433e671b0",

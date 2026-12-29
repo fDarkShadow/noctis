@@ -35,7 +35,11 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         url = urlsplit(self.path)
         if url.path == "/":
-            return self._send(200, '<html><body><a href="/get.php?zip=docs.zip&amp;file=readme.txt">readme</a></body></html>')
+            return self._send(200, '<html><body><a href="/get.php?zip=docs.zip&amp;file=readme.txt">readme</a><form action="/admin.php"><input type="hidden" name="action" value="delete"><input name="id" value="5"><input type="submit"></form></body></html>')
+        if url.path == "/admin.php" and "noctis" in url.query:
+            # Replaying a state-changing form must not happen: a finding here would show on a patched host.
+            return self._send(200, '<strong>clsTbsZip ERROR with the zip archive:</strong> File "'
+                              + unquote(url.query) + '"')
         if url.path != "/get.php":
             return self._send(404, "Not found")
         name = (parse_qs(url.query).get("file") or [""])[0]
