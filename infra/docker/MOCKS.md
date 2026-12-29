@@ -3951,6 +3951,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cors-anywhere-mock
 - cors-anywhere/CVE-2020-36851
 
+## cost-calculator-builder-62049-mock
+- wordpress-cost-calculator-builder/CVE-2025-62049
+
 ## cost-calculator-builder-pro-mock
 - wordpress-cost-calculator-builder-pro/CVE-2026-14900
 
@@ -10230,6 +10233,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-masteriyo/CVE-2025-53209
 - wordpress-masterstudy-lms-pro/CVE-2025-64213
 - wordpress-masterstudy-lms-pro/CVE-2025-64214
+- wordpress-masterstudy-lms-pro/CVE-2025-64215
 - wordpress-masterstudy-lms/CVE-2024-2106
 - wordpress-material-dashboard/CVE-2025-31097
 - wordpress-mbe-eship/CVE-2024-38742
@@ -14579,6 +14583,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-master-slider/CVE-2024-32600
 - wordpress-master-slider/CVE-2024-37222
 - wordpress-masterstudy-lms-pro/CVE-2025-64214
+- wordpress-masterstudy-lms-pro/CVE-2025-64215
 - wordpress-masterstudy-lms/CVE-2024-1512
 - wordpress-masterstudy-theme/CVE-2025-64209
 - wordpress-maxbuttons/CVE-2022-36346
@@ -19976,6 +19981,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## mcp-python-interpreter-mock
 - mcp-python-interpreter/CVE-2026-155815
+
+## mcp-server-data-exploration-mock
+- mcp-server-data-exploration/CVE-2025-63603
 
 ## mcp-toolbox-115487-mock
 - mcp-toolbox/CVE-2026-115487
@@ -29156,6 +29164,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ukrposhta-lexicata-liferay-mock
 - liferay/CVE-2024-11993
+- liferay/CVE-2025-62250
 - wordpress-lexicata/CVE-2024-12069
 - wordpress-woo-ukrposhta/CVE-2024-12049
 - wordpress-wp-media-optimizer-webp/CVE-2024-12060

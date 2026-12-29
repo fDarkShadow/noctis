@@ -1044,6 +1044,7 @@ group "default" {
     "corehttp-mock",
     "coreshop-mock",
     "cors-anywhere-mock",
+    "cost-calculator-builder-62049-mock",
     "cost-calculator-builder-pro-mock",
     "cost-calculator-pro-11939-mock",
     "cotonti-91939-mock",
@@ -3389,6 +3390,7 @@ group "default" {
     "mcp-memory-service-mock",
     "mcp-memory-sse-mock",
     "mcp-python-interpreter-mock",
+    "mcp-server-data-exploration-mock",
     "mcp-toolbox-115487-mock",
     "mcp-toolbox-93328-mock",
     "mcp-toolbox-mock",
@@ -16953,6 +16955,15 @@ target "cors-anywhere-mock" {
   context    = "../docker/cors-anywhere-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cors-anywhere-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cost-calculator-builder-62049-mock" {
+  name       = "cost-calculator-builder-62049-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cost-calculator-builder-62049-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cost-calculator-builder-62049-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -37946,6 +37957,15 @@ target "mcp-python-interpreter-mock" {
   context    = "../docker/mcp-python-interpreter-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mcp-python-interpreter-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mcp-server-data-exploration-mock" {
+  name       = "mcp-server-data-exploration-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mcp-server-data-exploration-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mcp-server-data-exploration-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

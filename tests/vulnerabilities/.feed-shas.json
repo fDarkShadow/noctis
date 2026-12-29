@@ -1,4 +1,6 @@
 {
+  "liferay/CVE-2025-62250.yaml": "eafe51b6e39f6873d03c36dd4c89f8a2c0235cbe3169673307202c8fe37db132",
+  "mcp-server-data-exploration/CVE-2025-63603.yaml": "5279d9b713b4cf46e7721c0e51d5aa90f513fb644bd9b10dcc6b966c847ef8de",
   "tenda-rx2-pro/CVE-2025-46631.yaml": "263fa6b59bb9e1a2dc82e47cb56d472a7a81c3fbebb769a388f782abb37ac53d",
   "tenda-rx2-pro/CVE-2025-46630.yaml": "5ecb8204eecc63131758c460d79ee2d2fa772fcd6112aaef6497972f420d74fa",
   "airpointer/CVE-2025-4633.yaml": "efe308c63f798e02c812eb839f62981439a5f1991b4c58639051fb45c2ace263",
@@ -9,8 +11,10 @@
   "wordpress-aio-time-clock-lite/CVE-2025-11758.yaml": "8ce8b6632117c896f68605917ed8fd5b94a1b2188739cb0008093600bf0f2c7c",
   "wordpress-aruba-hispeed-cache/CVE-2025-11725.yaml": "aecd278bad9b61e9e21129880846d7a49461e308f296bcc2c47aa0188fb3cc2c",
   "wordpress-awesome-support/CVE-2025-12641.yaml": "765c3e9590df6b831397e05c731e6bb6a591e3a601b9f6579418391676df7cbd",
+  "wordpress-cost-calculator-builder/CVE-2025-62049.yaml": "d7557a73cf37a742327534bca63bc606f115edafa09734cf2304b4bde5126b53",
   "wordpress-emi-calculator/CVE-2025-22265.yaml": "9f697009df6832d7847fd2e1fe6c04f53f149be5065a47b13e0c66a553d756ad",
   "wordpress-learnpress/CVE-2025-11372.yaml": "3d03935e626cc7e7b471a36f3cbb6f5cebc8c4c39ed6a876eb2b9ca6f1a697fc",
+  "wordpress-masterstudy-lms-pro/CVE-2025-64215.yaml": "71fec3b9cef4a15a1911fa86d771bde37d160b85c8e2d0dbf3973d10bb314731",
   "wordpress-pallet-packaging/CVE-2025-22285.yaml": "c05482de76a2585257ab5f4cb6f0da689eff1d2404278acdf7edb5682ef13524",
   "ltl-freight-quotes-unishippers/CVE-2025-22289.yaml": "2ad59496c4d88216cb7792c1c9d7b8074ff3af70499057346ac392c0e75b812b",
   "wordpress-awesome-event-booking/CVE-2025-22668.yaml": "4b82e3c2d67ab8ceafdcfcfd5fb9db9c16e1cb684d79dff6884299aa7a5bec00",
