@@ -1,9 +1,7 @@
 #!/usr/bin/env python3
 """Quick.Cart public pages (CVE-2025-67683). Modes: vuln, patched, other."""
 import os
-from html import escape
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-from urllib.parse import parse_qs, urlparse
 
 from mocklib import serve
 

@@ -1,9 +1,7 @@
 #!/usr/bin/env python3
 """Quick.CMS public pages (CVE-2025-54175/54540/55175). Modes: vuln, patched, ext, ext_patched, other."""
 import os
-from html import escape
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-from urllib.parse import parse_qs, urlparse
 
 from mocklib import serve
 
