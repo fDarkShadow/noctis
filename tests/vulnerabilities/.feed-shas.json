@@ -1,7 +1,7 @@
 {
-  "kelio-visio/CVE-2025-1175.yaml": "fafc8ae733f90166ab98f6ab11e8e00867eedab8c36d67c48495ed5e4fa40df8",
-  "wordpress-echbay-admin-security/CVE-2025-11885.yaml": "6b8435393f93c6e3de0e1f79337099b933f51d7eb9fff9b847a402dab76f1e48",
-  "wordpress-vnpay-for-woocommerce/CVE-2025-12017.yaml": "0c319b4b45a3b31c01786cfd37e073008d6e736416c1cb7768d16dbdc2861656",
+  "kelio-visio/CVE-2025-1175.yaml": "ad789d89a6630cbbc3252dc20e0ff23c00b418d36fc0586fe6e352c8a58f9609",
+  "wordpress-echbay-admin-security/CVE-2025-11885.yaml": "ed0578ec656b58625ef36fe0113780ab620ece5ec71fd0c51c9c053c4e65ead9",
+  "wordpress-vnpay-for-woocommerce/CVE-2025-12017.yaml": "c5e8468b8aeffaa929980f9b04a49da38e8c618fe9b5120231c734ca784f0679",
   "caido/CVE-2025-53834.yaml": "595a31841eed5eda7079df233c75ee115ebf781393f36c1cca54f73769a70119",
   "ibm-doors-web-access/CVE-2025-0152.yaml": "75ee294baa5dc7a567774490d097babefc737c7b42c229da3aaaef8f58d983cc",
   "wordpress-ai-engine/CVE-2025-8268.yaml": "7d831089357c870fd434d648dc4160e0d5948e644b35a8d219786143948a5131",

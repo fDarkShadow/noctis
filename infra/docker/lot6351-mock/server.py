@@ -3,6 +3,7 @@
 
 LOT6351_MODE  "vuln" echoes the posted value raw, "patched" escapes it, "other" is another product with the
               same paths, "catchall" echoes every request body and query raw with no product page,
+              "errorpage" (Kelio) echoes the username on an error page without the form,
               "nopage" (VNPAY) has the plugin but no page with the shortcode,
               "shortcode" (VNPAY) puts it on a page only the REST search knows, "subdir" serves under /wordpress
 """
@@ -56,11 +57,12 @@ class Handler(BaseHTTPRequestHandler):
             self._send(200, unquote(body))
         elif MODE == "other":
             self._send(200, "<html><body><form><input name=\"username\"></form></body></html>")
+        elif path == "/PageLoginVisio.do" and MODE == "errorpage":
+            self._send(403, "Blocked request: " + form.get("username", [""])[0])
         elif path == "/PageLoginVisio.do":
             self._send(200, KELIO_FORM % value(form.get("username", [""])[0]))
         elif path == "/wp-login.php" and "_ebnonce" in form:
-            # WordPress adds a backslash before quotes in $_POST
-            self._send(200, ECHBAY_FORM % value(form["_ebnonce"][0].replace('"', '\\"')))
+            self._send(200, ECHBAY_FORM % value(form["_ebnonce"][0]))
         else:
             self._send(404, "Not found")
 
