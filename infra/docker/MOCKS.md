@@ -19246,6 +19246,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-grandrestaurant-theme/CVE-2025-67922
 - wordpress-import-from-yml/CVE-2025-64232
 
+## lot6267-mock
+- wordpress-artale-theme/CVE-2025-69152
+- wordpress-grandcarrental-theme/CVE-2025-69151
+- wordpress-spalab-theme/CVE-2025-69154
+- wordpress-sweetdate-core/CVE-2025-69140
+- wordpress-trendytravel-theme/CVE-2025-69153
+
 ## lot6274-xss-mock
 - wordpress-ahachat-messenger-marketing/CVE-2025-14316
 - wordpress-library-viewer/CVE-2025-15396
@@ -34549,6 +34556,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-nps-computy/CVE-2025-67984
 - wordpress-user-extra-fields/CVE-2025-67991
 - wordpress-wp-mail/CVE-2025-68008
+
+## wp-lot6265-mock
+- wordpress-arlo-theme/CVE-2025-69082
+- wordpress-gt3-photo-video-gallery/CVE-2025-69084
+- wordpress-hotel-listing/CVE-2025-69056
+- wordpress-super-logos-showcase/CVE-2025-69054
 
 ## wp-lot628-mock
 - wordpress-academy/CVE-2025-15521
