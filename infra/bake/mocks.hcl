@@ -6307,6 +6307,7 @@ group "default" {
     "woo-product-filter-8416-mock",
     "woo-product-filter-mock",
     "woocommerce-blocks-mock",
+    "wooexim-shopbuilder-mock",
     "woolentor-lfi-mock",
     "woosa-ai-14301-mock",
     "woozone-mock",
@@ -64108,6 +64109,15 @@ target "woocommerce-blocks-mock" {
   context    = "../docker/woocommerce-blocks-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/woocommerce-blocks-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wooexim-shopbuilder-mock" {
+  name       = "wooexim-shopbuilder-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wooexim-shopbuilder-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wooexim-shopbuilder-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
