@@ -3,7 +3,8 @@
 (CVE-2025-48271) or CryptoCloud (CVE-2025-48147).
 
 MOCK_PLUGIN: push, leadinfo or cryptocloud. MOCK_MODE: vuln, patched (the route refuses
-anonymous callers, newer readme), readme (no route reachable, old readme), catchall (every
+anonymous callers, newer readme), bypass (push 2.0.4: /wp-json/ refuses, ?rest_route=
+runs), guarded (push 2.0.4: both forms refuse), readme204 (push 2.0.4 readme only), readme (no route reachable, old readme), catchall (every
 request answers an empty 200). MOCK_PREFIX: directory WordPress lives under.
 """
 import json
@@ -17,7 +18,7 @@ MODE = os.environ.get("MOCK_MODE", "patched")
 PREFIX = os.environ.get("MOCK_PREFIX", "")
 READMES = {
     "push": ("push-notification-mobile-and-web-app/README.txt",
-             "=== Push notification for Mobile and Web app ===\nStable tag: {}\n", "2.0.3", "2.0.4"),
+             "=== Push notification for Mobile and Web app ===\nStable tag: {}\n", "2.0.3", "2.0.5"),
     "leadinfo": ("leadinfo/readme.txt", "=== Leadinfo  ===\r\nStable tag: {}\r\n", "1.1", "2.1.5"),
     "cryptocloud": ("cryptocloud-crypto-payment-gateway/readme.txt",
                     "=== CryptoCloud - Crypto Payment Gateway ===\r\nStable tag:{}\r\n", "2.1.2", "3.0.1"),
@@ -55,11 +56,16 @@ class Handler(BaseHTTPRequestHandler):
         route = self._route()
         path, text, old, new = READMES[PLUGIN]
         if route == f"/wp-content/plugins/{path}":
-            return self._send(200, text.format(new if MODE == "patched" else old), "text/plain")
-        if PLUGIN == "push" and route == "/wp-json/push-notify/v1/get-user-tokens":
-            if MODE == "vuln":
+            version = new if MODE == "patched" else old
+            if PLUGIN == "push" and MODE in ("bypass", "guarded", "readme204"):
+                version = "2.0.4"
+            return self._send(200, text.format(version), "text/plain")
+        pretty = route == "/wp-json/push-notify/v1/get-user-tokens"
+        plain = route == "/?rest_route=/push-notify/v1/get-user-tokens"
+        if PLUGIN == "push" and (pretty or plain):
+            if MODE == "vuln" or (MODE == "bypass" and plain):
                 return self._rest_error(400, "get_user_token", "User ID not provider.")
-            if MODE == "patched":
+            if MODE in ("patched", "guarded", "bypass"):
                 return self._rest_error(401, "rest_forbidden", "API Key required.")
         self._rest_error(404, "rest_no_route", "No route was found matching the URL and request method.")
 
