@@ -35118,6 +35118,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wpswings-49265-mock
 - wordpress-membership-for-woocommerce/CVE-2025-49265
 
+## wpt-lot6268-mock
+- wordpress-aardvark-theme/CVE-2025-69296
+- wordpress-designthemes-core-features/CVE-2025-69302
+- wordpress-fitnesszone-theme/CVE-2025-69155
+- wordpress-kidszone-theme/CVE-2025-69156
+- wordpress-tableon/CVE-2025-69316
+
 ## wpticket-15011-mock
 - wordpress-wp-ticket/CVE-2026-15011
 
