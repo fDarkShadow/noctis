@@ -59,7 +59,8 @@ class Handler(BaseHTTPRequestHandler):
         if path == f"/wp-content/plugins/{slug}/readme.txt" and installed and MODE not in ("asset", "libs", "corever"):
             return self._send(200, f"=== {title} ===\nStable tag: {version}\n", "text/plain")
         if path == "/":
-            tags = '<script src="/wp-includes/js/jquery/jquery.min.js?ver=3.7.1"></script>'
+            tags = ('<script src="/wp-includes/js/%s?ver=3.7.1"></script>'
+                    % ("wp-embed.min.js" if MODE == "corever" else "jquery/jquery.min.js"))
             if installed:
                 base = f"{PREFIX}/wp-content/plugins/{slug}"
                 tags += f'<script src="{base}/vendor/select2.min.js?ver=4.0.13"></script>'
