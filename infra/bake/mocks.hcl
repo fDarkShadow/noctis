@@ -3451,7 +3451,9 @@ group "default" {
     "mec-11349-mock",
     "meddream-25374-mock",
     "meddream-44000-mock",
+    "meddream-53707-mock",
     "meddream-lot6389-mock",
+    "meddream-lot6393-mock",
     "media-in-spot-page-lfi-mock",
     "mediacrush-mock",
     "mediahouse-statistics-server-mock",
@@ -4531,6 +4533,7 @@ group "default" {
     "phpnuxbill-mock",
     "phpok-mock",
     "phportfolio-mock",
+    "phppgadmin-mock",
     "phpraincheck-mock",
     "phprecipebook-mock",
     "phproxy-2604-mock",
@@ -4578,6 +4581,7 @@ group "default" {
     "pie-register-34077-mock",
     "pie-register-7377-mock",
     "pie-register-social-mock",
+    "pihole-404-xss-mock",
     "pihole-dns-detect-mock",
     "pimax-rpc-mock",
     "pimpmylog-mock",
@@ -4803,6 +4807,8 @@ group "default" {
     "quest-dr-series-default-credentials-mock",
     "quest-kace-11138-mock",
     "quest-kace-4046-mock",
+    "quick-cart-mock",
+    "quick-cms-2025-mock",
     "quick-cms-mock",
     "quick-playground-mock",
     "quick-polls-mock",
@@ -38616,12 +38622,30 @@ target "meddream-44000-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "meddream-53707-mock" {
+  name       = "meddream-53707-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/meddream-53707-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/meddream-53707-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "meddream-lot6389-mock" {
   name       = "meddream-lot6389-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
   context    = "../docker/meddream-lot6389-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/meddream-lot6389-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "meddream-lot6393-mock" {
+  name       = "meddream-lot6393-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/meddream-lot6393-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/meddream-lot6393-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -48280,6 +48304,15 @@ target "phportfolio-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "phppgadmin-mock" {
+  name       = "phppgadmin-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phppgadmin-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phppgadmin-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "phpraincheck-mock" {
   name       = "phpraincheck-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -48699,6 +48732,15 @@ target "pie-register-social-mock" {
   context    = "../docker/pie-register-social-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/pie-register-social-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "pihole-404-xss-mock" {
+  name       = "pihole-404-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pihole-404-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pihole-404-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -50701,6 +50743,24 @@ target "quest-kace-4046-mock" {
   context    = "../docker/quest-kace-4046-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/quest-kace-4046-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "quick-cart-mock" {
+  name       = "quick-cart-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/quick-cart-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/quick-cart-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "quick-cms-2025-mock" {
+  name       = "quick-cms-2025-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/quick-cms-2025-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/quick-cms-2025-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
