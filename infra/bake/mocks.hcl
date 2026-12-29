@@ -234,6 +234,7 @@ group "default" {
     "annuaire-0899-mock",
     "anodyne-simm-mock",
     "anon-proxy-server-anon-mock",
+    "anon-proxy-server-mock",
     "anonymous-admin-action-mock",
     "ansibleforms-mock",
     "answerbook2-0548-mock",
@@ -2126,6 +2127,7 @@ group "default" {
     "goshs-mock",
     "gosmart-mock",
     "gotenberg-2026-mock",
+    "governalia-mock",
     "gozen-forms-mock",
     "gpac-mock",
     "gpt-crawler-mock",
@@ -4801,6 +4803,7 @@ group "default" {
     "quicksilver-forums-detect-mock",
     "quicksilver-forums-mock",
     "quirky-gita-themerex-mock",
+    "quiter-gateway-mock",
     "quixplorer-download-mock",
     "quixplorer-mock",
     "quiz-maker-6028-mock",
@@ -5503,6 +5506,7 @@ group "default" {
     "sugarcrm-mock",
     "suggestarr-113703-mock",
     "suitecrm-export-mock",
+    "suitecrm-referer-mock",
     "sulu-mock",
     "sun-cobalt-adaptive-firewall-exposed-mock",
     "sun-directory-server-detect-mock",
@@ -9794,6 +9798,15 @@ target "anon-proxy-server-anon-mock" {
   context    = "../docker/anon-proxy-server-anon-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/anon-proxy-server-anon-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "anon-proxy-server-mock" {
+  name       = "anon-proxy-server-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/anon-proxy-server-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/anon-proxy-server-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -26733,6 +26746,15 @@ target "gotenberg-2026-mock" {
   context    = "../docker/gotenberg-2026-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/gotenberg-2026-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "governalia-mock" {
+  name       = "governalia-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/governalia-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/governalia-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -50668,6 +50690,15 @@ target "quirky-gita-themerex-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "quiter-gateway-mock" {
+  name       = "quiter-gateway-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/quiter-gateway-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/quiter-gateway-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "quixplorer-download-mock" {
   name       = "quixplorer-download-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -56931,6 +56962,15 @@ target "suitecrm-export-mock" {
   context    = "../docker/suitecrm-export-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/suitecrm-export-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "suitecrm-referer-mock" {
+  name       = "suitecrm-referer-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/suitecrm-referer-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/suitecrm-referer-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
