@@ -13699,6 +13699,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - team-password-manager/CVE-2026-84699
 - teamcity/CVE-2024-31137
 - teamcity/CVE-2024-56349
+- teamcity/CVE-2025-68165
+- teamcity/CVE-2025-68268
 - teamcity/CVE-2026-63077
 - teampass/CVE-2015-7562
 - teampass/CVE-2015-7563
