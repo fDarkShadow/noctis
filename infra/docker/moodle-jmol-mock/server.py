@@ -11,6 +11,7 @@ PATH = "/filter/jmol/js/jsmol/php/jsmol.php"
 FILES = {
     "file:///etc/passwd": "root:x:0:0:root:/root:/bin/bash\nwww-data:x:33:33:www-data:/var/www:/usr/sbin/nologin\n",
     "file:///c:/windows/win.ini": "; for 16-bit app support\r\n[fonts]\r\n[extensions]\r\n",
+    "php://filter/resource=jsmol.php": "<?php\n  $myerror = \"jsmol.php unrecognized call: $call\";\n",
 }
 
 
@@ -43,10 +44,15 @@ class Handler(BaseHTTPRequestHandler):
             self._send(404, "Not found", "text/plain")
         elif q.get("call") == "getRawDataFromDatabase":
             # The real script returns an empty body for a file it cannot open.
-            wanted = "win.ini" if MODE == "windows_vuln" else "passwd"
             query = q.get("query", "")
+            wanted = {"windows_vuln": "win.ini", "basedir_vuln": "resource=jsmol.php"}.get(MODE, "passwd")
             body = "" if MODE == "no_read" or wanted not in query else FILES.get(query, "")
+            if MODE == "any_query":
+                # Answers passwd whatever is asked for, next to the real error message.
+                body = FILES["file:///etc/passwd"]
             self._send(200, body, "text/plain; charset=x-user-defined")
+        elif q.get("call") != "saveFile" and MODE == "no_marker":
+            self._send(200, "unknown request")
         elif q.get("call") != "saveFile":
             self._send(200, "jsmol.php unrecognized call: " + html.escape(q.get("call", "")))
         elif MODE == "escaped":
