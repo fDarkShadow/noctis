@@ -1725,6 +1725,7 @@ group "default" {
     "events-manager-11260-mock",
     "events-manager-118203-mock",
     "events-manager-6970-mock",
+    "events-manager-6975-mock",
     "eventum-forgot-password-xss-mock",
     "eventum-login-xss-mock",
     "everest-backup-10028-mock",
@@ -1994,6 +1995,7 @@ group "default" {
     "ftplocate-flsearch-xss-mock",
     "ftpxq-mock",
     "fudforum-mock",
+    "fuguhub-mock",
     "fujifilm-printer-http-detect-mock",
     "fujitsu-kvm-default-credentials-mock",
     "fullcliente-vform-mock",
@@ -3049,6 +3051,7 @@ group "default" {
     "lexmark-snf-13771-mock",
     "lfi-opml-wp-mock",
     "lg-smart-ip-default-credentials-mock",
+    "librechat-66452-mock",
     "librechat-realchar-uvp-mock",
     "librecrawl-mock",
     "librenms-mock",
@@ -3132,6 +3135,7 @@ group "default" {
     "lmtp-detect-mock",
     "loadmaster-mock",
     "lobe-chat-mock",
+    "localstack-mock",
     "localweb2000-mock",
     "log1-cms-mock",
     "log2space-mock",
@@ -3713,6 +3717,7 @@ group "default" {
     "my-dealer-cms-mock",
     "my-little-forum-email-xss-mock",
     "my-reading-library-mock",
+    "my-reservation-system-mock",
     "myauth3-gateway-mock",
     "mybackup-mock",
     "mybb-1840-mock",
@@ -5299,6 +5304,7 @@ group "default" {
     "slider-future-mock",
     "slider-onepay-wp-mock",
     "slideshow-gallery-xss-mock",
+    "slims-mock",
     "slp-tcp-detect-mock",
     "slp-udp-detect-mock",
     "smallftpd-mock",
@@ -5628,6 +5634,7 @@ group "default" {
     "tbea-tlogger-mock",
     "tbea-tlogger-ssh-mock",
     "tbk-dvr-mock",
+    "tbszip-mock",
     "tc-ecommerce-mock",
     "tcexam-mock",
     "tcman-gim-40664-mock",
@@ -5650,6 +5657,7 @@ group "default" {
     "teamspeak3-udp-detect-mock",
     "tec-78006-mock",
     "techboard-syac-mock",
+    "techstore-mock",
     "tecomat-foxtrot-mock",
     "teekai-2055-mock",
     "telaen-mock",
@@ -23178,6 +23186,15 @@ target "events-manager-6970-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "events-manager-6975-mock" {
+  name       = "events-manager-6975-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/events-manager-6975-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/events-manager-6975-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "eventum-forgot-password-xss-mock" {
   name       = "eventum-forgot-password-xss-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -25579,6 +25596,15 @@ target "fudforum-mock" {
   context    = "../docker/fudforum-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/fudforum-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "fuguhub-mock" {
+  name       = "fuguhub-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/fuguhub-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/fuguhub-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -35021,6 +35047,15 @@ target "lg-smart-ip-default-credentials-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "librechat-66452-mock" {
+  name       = "librechat-66452-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/librechat-66452-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/librechat-66452-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "librechat-realchar-uvp-mock" {
   name       = "librechat-realchar-uvp-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -35762,6 +35797,15 @@ target "lobe-chat-mock" {
   context    = "../docker/lobe-chat-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/lobe-chat-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "localstack-mock" {
+  name       = "localstack-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/localstack-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/localstack-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -40967,6 +41011,15 @@ target "my-reading-library-mock" {
   context    = "../docker/my-reading-library-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/my-reading-library-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "my-reservation-system-mock" {
+  name       = "my-reservation-system-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/my-reservation-system-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/my-reservation-system-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -55145,6 +55198,15 @@ target "slideshow-gallery-xss-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "slims-mock" {
+  name       = "slims-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/slims-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/slims-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "slp-tcp-detect-mock" {
   name       = "slp-tcp-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -58081,6 +58143,15 @@ target "tbk-dvr-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "tbszip-mock" {
+  name       = "tbszip-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tbszip-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tbszip-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "tc-ecommerce-mock" {
   name       = "tc-ecommerce-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -58275,6 +58346,15 @@ target "techboard-syac-mock" {
   context    = "../docker/techboard-syac-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/techboard-syac-mock:${variant}"]
+}
+
+target "techstore-mock" {
+  name       = "techstore-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/techstore-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/techstore-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "tecomat-foxtrot-mock" {

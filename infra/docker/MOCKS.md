@@ -3324,11 +3324,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - cisco-rv/CVE-2019-1653
 
 ## cisco-sdwan-mock
+- cisco-sdwan/CVE-2025-20157
 - cisco-sdwan/CVE-2026-20127
 - cisco-sdwan/CVE-2026-20182
 
 ## cisco-sip-phone-mock
 - cisco-ip-phone/CVE-2024-20445
+- cisco-ip-phone/CVE-2025-20336
 
 ## cisco-small-business-router-detect-mock
 - cisco-rv/cisco-small-business-router-detect
@@ -6475,6 +6477,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## events-manager-6970-mock
 - wordpress-events-manager/CVE-2025-6970
 
+## events-manager-6975-mock
+- wordpress-events-manager/CVE-2025-6975
+
 ## eventum-forgot-password-xss-mock
 - eventum/eventum-forgot-password-xss
 
@@ -7437,6 +7442,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## fudforum-mock
 - fudforum/CVE-2024-30951
+
+## fuguhub-mock
+- fuguhub/CVE-2025-65790
 
 ## fujifilm-printer-http-detect-mock
 - fujifilm-printer/fujifilm-printer-http-detect
@@ -9232,6 +9240,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - grafana/CVE-2026-33382
 - grafana/CVE-2026-8595
 - grafana/CVE-2026-8609
+- grav/CVE-2025-66309
 - hashtech/CVE-2025-65276
 - hestiacp/CVE-2026-43633
 - hestiacp/CVE-2026-43634
@@ -9784,6 +9793,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - moodle/moodle-1-9-8-multiple
 - nautobot/CVE-2024-32979
 - nerves-hub/CVE-2026-119446
+- nicegui/CVE-2025-66469
 - ofbiz/CVE-2025-54466
 - ofbiz/CVE-2025-61623
 - olive-demo-import/CVE-2024-38749
@@ -9797,6 +9807,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - phormer/CVE-2024-34749
 - pictshare/CVE-2026-104051
 - pligg/multiple-vulnerabilities-1-1-4
+- pluxml/CVE-2025-70128
 - popping-content-light/CVE-2025-32115
 - privatebin/CVE-2024-39899
 - punbb/img-tag-xss-version
@@ -10210,6 +10221,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-full-customer/CVE-2025-26757
 - wordpress-funnel-builder/CVE-2025-54750
 - wordpress-funnelcockpit/CVE-2025-47678
+- wordpress-funnelcockpit/CVE-2025-6588
 - wordpress-fwdmsp/CVE-2024-10803
 - wordpress-fwduvp/CVE-2024-10804
 - wordpress-fwduvp/CVE-2025-49430
@@ -10526,6 +10538,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-privatecontent/CVE-2026-84255
 - wordpress-product-puller/CVE-2025-23550
 - wordpress-profilegrid/CVE-2025-4957
+- wordpress-profilegrid/CVE-2025-6977
 - wordpress-profilepress-pro/CVE-2024-9947
 - wordpress-propertyhive/CVE-2024-27985
 - wordpress-propovoice/CVE-2024-43350
@@ -18632,6 +18645,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## lg-smart-ip-default-credentials-mock
 - lg-smart-ip/smart-ip-default-credentials
 
+## librechat-66452-mock
+- librechat/CVE-2025-66452
+
 ## librechat-realchar-uvp-mock
 - librechat/CVE-2024-11169
 - realchar/CVE-2024-10051
@@ -18912,6 +18928,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## lobe-chat-mock
 - lobe-chat/CVE-2024-32965
+
+## localstack-mock
+- localstack/CVE-2025-69723
 
 ## localweb2000-mock
 - localweb2000/localweb2000-multiple-vulns
@@ -21182,6 +21201,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## my-reading-library-mock
 - wordpress-my-reading-library/CVE-2024-49318
+
+## my-reservation-system-mock
+- wordpress-my-reservation-system/CVE-2025-7022
 
 ## myauth3-gateway-mock
 - myauth3/myauth3-gateway-pass-sqli
@@ -27628,6 +27650,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## slideshow-gallery-xss-mock
 - wordpress-slideshow-gallery/slideshow-jquery-gallery-randomid-xss
 
+## slims-mock
+- slims/CVE-2025-65233
+
 ## slp-tcp-detect-mock
 - general/slp-tcp-detect
 
@@ -28727,6 +28752,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - tbk-dvr/CVE-2018-9995
 - tbk-dvr/CVE-2024-3721
 
+## tbszip-mock
+- tbszip/CVE-2025-65465
+
 ## tc-ecommerce-mock
 - wordpress-tc-ecommerce/CVE-2024-13726
 
@@ -28797,6 +28825,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## techboard-syac-mock
 - techboard-syac/backdoor-7339
+
+## techstore-mock
+- techstore/CVE-2025-66845
 
 ## tecomat-foxtrot-mock
 - tecomat-foxtrot/tecomat-foxtrot-default-credentials
