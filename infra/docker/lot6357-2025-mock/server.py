@@ -3,7 +3,8 @@
 
 PRODUCT: cosign, clik, nouri, wdk or jabber. MODE: vuln (affected release) or patched (wdk announces 1.4.6;
 the other four have no fixed release, so the plugin has been removed). PREFIX: subdirectory WordPress is
-installed in. OTHER: another plugin's readme under the same path. CATCHALL: every path answers the same page
+installed in. FOLDER: another plugin folder name (clik,
+manual install). OTHER: another plugin's readme under the same path. CATCHALL: every path answers the same page
 that echoes the path escaped. NOEXEC (nouri): the server does not run .phtml files.
 """
 import html
@@ -49,7 +50,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         path = unquote(urlsplit(self.path).path)
         slug, name, readme = PLUGINS[PRODUCT]
-        base = f"{PREFIX}/wp-content/plugins/{slug}"
+        base = f"{PREFIX}/wp-content/plugins/{os.environ.get('FOLDER', slug)}"
         removed = not VULN and not OTHER and PRODUCT != "wdk"
         template = f"{base}/templates/options.phtml"
         if CATCHALL:

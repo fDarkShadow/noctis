@@ -1,8 +1,8 @@
 {
   "wordpress-cosign-sso/CVE-2025-13512.yaml": "a7b28c826de2e6eb218777cf940762d1db0ee3d68b009298425a66dc05e6b9a0",
-  "wordpress-clikstats/CVE-2025-13513.yaml": "2eca531ce0f79c84f188eb9df0419e30cb9d6bee3158f2eb6416daec54c76869",
-  "wordpress-newsletters-from-rss-to-email-newsletters-using-nourish/CVE-2025-13515.yaml": "07906a44396f9b16ef9834d554f0d7e6fbcdbb3c23cd91685bb1d55db2b40ac9",
-  "wordpress-wpdirectorykit/CVE-2025-13525.yaml": "84ff5eb7eb7931c08458dec0debabcd1202d4ac573d0f6b4cbec4c2b4bb83e01",
+  "wordpress-clikstats/CVE-2025-13513.yaml": "8e3804e9aab9101898de388a70dc5fdbeb6852716ddab0cad24b2d99fc70ced6",
+  "wordpress-newsletters-from-rss-to-email-newsletters-using-nourish/CVE-2025-13515.yaml": "64e6c1bbb6a5caf645afe3eda2887656965eba6a46558f8b343cc58450f6d29f",
+  "wordpress-wpdirectorykit/CVE-2025-13525.yaml": "9e43a9366275510f8db43435023584020250081abfd4f74711153355945baf6c",
   "wordpress-jabberbenachrichtigung/CVE-2025-13622.yaml": "74b52537d33c06769439cb81eb2b3d3bcf105d036611513eb9a5c038cac1b7b3",
   "liferay/CVE-2025-43742.yaml": "207a3b47c88d9f14bb3e99c039b57bc332e035560eab8c360433c9a9264db6c4",
   "liferay/CVE-2025-43735.yaml": "6ff00f740fb6dc7d1d27ad99a08d1b4ae720b791ac13b8ff1a5c5725f8ac51ae",
