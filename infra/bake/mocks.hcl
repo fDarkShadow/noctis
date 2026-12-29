@@ -364,6 +364,7 @@ group "default" {
     "asterisk-2536-mock",
     "asterisk-guest-mock",
     "astium-mock",
+    "astro-arcade-mcp-mock",
     "astro-sourcemap-mock",
     "astroid-21628-mock",
     "astronrpa-gateway-mock",
@@ -3225,7 +3226,6 @@ group "default" {
     "lot6281-mock",
     "lot6287-mock",
     "lot6305-wp-mock",
-    "lot6317-mock",
     "lot654-multi-mock",
     "lot678-sqli-mock",
     "lot682-sqli-mock",
@@ -10870,6 +10870,15 @@ target "astium-mock" {
   context    = "../docker/astium-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/astium-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "astro-arcade-mcp-mock" {
+  name       = "astro-arcade-mcp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/astro-arcade-mcp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/astro-arcade-mcp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -36481,15 +36490,6 @@ target "lot6305-wp-mock" {
   context    = "../docker/lot6305-wp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/lot6305-wp-mock:${variant}"]
-  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
-}
-
-target "lot6317-mock" {
-  name       = "lot6317-mock-${variant}"
-  matrix     = { variant = ["vuln", "patched"] }
-  context    = "../docker/lot6317-mock"
-  dockerfile = "Dockerfile.${variant}"
-  tags       = ["noctis/lot6317-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

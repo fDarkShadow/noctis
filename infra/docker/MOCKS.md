@@ -1243,6 +1243,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## astium-mock
 - astium/CVE-2013-10043
 
+## astro-arcade-mcp-mock
+- arcade-mcp/CVE-2025-66454
+- astro/CVE-2025-66202
+- evershop/CVE-2025-67427
+- wordpress-give/CVE-2025-66533
+- wordpress-konte-theme/CVE-2025-67547
+
 ## astro-sourcemap-mock
 - astro/CVE-2024-56159
 
@@ -19423,13 +19430,6 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-profiler-what-slowing-down/CVE-2025-48339
 - wordpress-visual-header/CVE-2025-48275
 - wordpress-wish-list-for-woocommerce/CVE-2025-49319
-
-## lot6317-mock
-- arcade-mcp/CVE-2025-66454
-- astro/CVE-2025-66202
-- evershop/CVE-2025-67427
-- wordpress-give/CVE-2025-66533
-- wordpress-konte-theme/CVE-2025-67547
 
 ## lot654-multi-mock
 - joomla-balbooa-forms/CVE-2021-47930
