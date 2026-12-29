@@ -19460,11 +19460,6 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-global-gallery/CVE-2025-52721
 - wordpress-wikipedia-preview/CVE-2025-52738
 
-## lot6316-wp-mock
-- wordpress-instawp-connect/CVE-2025-66068
-- wordpress-stockie-extra/CVE-2025-64225
-- wordpress-wp-social-reviews/CVE-2025-64375
-
 ## lot654-multi-mock
 - joomla-balbooa-forms/CVE-2021-47930
 - opencart-tmd-vendor-system/CVE-2021-47928
@@ -22614,6 +22609,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ninja-forms-1239-mock
 - wordpress-ninja-forms/CVE-2026-1239
+
+## ninja-instawp-stockie-mock
+- wordpress-instawp-connect/CVE-2025-66068
+- wordpress-stockie-extra/CVE-2025-64225
+- wordpress-wp-social-reviews/CVE-2025-64375
 
 ## nisd-mock
 - solaris/CVE-1999-0008

@@ -4,7 +4,7 @@ import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from mocklib import serve
 
-VULN = os.environ.get("LOT6316_MODE", "patched") == "vuln"
+VULN = os.environ.get("NIS_MODE", "patched") == "vuln"
 PRODUCT = os.environ.get("MOCK_PRODUCT", "")
 MODE = os.environ.get("MOCK_MODE", "")
 

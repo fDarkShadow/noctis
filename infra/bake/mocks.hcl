@@ -3230,7 +3230,6 @@ group "default" {
     "lot6287-mock",
     "lot6305-wp-mock",
     "lot6308-mock",
-    "lot6316-wp-mock",
     "lot654-multi-mock",
     "lot678-sqli-mock",
     "lot682-sqli-mock",
@@ -3861,6 +3860,7 @@ group "default" {
     "ni-grpc-device-mock",
     "niagara-fox-detect-mock",
     "ninja-forms-1239-mock",
+    "ninja-instawp-stockie-mock",
     "nisd-mock",
     "niteserver-ftp-mock",
     "nitroshare-mock",
@@ -36538,15 +36538,6 @@ target "lot6308-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
-target "lot6316-wp-mock" {
-  name       = "lot6316-wp-mock-${variant}"
-  matrix     = { variant = ["vuln", "patched"] }
-  context    = "../docker/lot6316-wp-mock"
-  dockerfile = "Dockerfile.${variant}"
-  tags       = ["noctis/lot6316-wp-mock:${variant}"]
-  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
-}
-
 target "lot654-multi-mock" {
   name       = "lot654-multi-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -42178,6 +42169,15 @@ target "ninja-forms-1239-mock" {
   context    = "../docker/ninja-forms-1239-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ninja-forms-1239-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ninja-instawp-stockie-mock" {
+  name       = "ninja-instawp-stockie-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ninja-instawp-stockie-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ninja-instawp-stockie-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
