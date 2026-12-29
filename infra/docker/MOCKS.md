@@ -6627,6 +6627,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - fastify-http-proxy/CVE-2026-85124
 
 ## fastx-mock
+- fastx/CVE-2025-57563
 - fastx/CVE-2025-57618
 
 ## fatpipe-mock
@@ -18605,6 +18606,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## log1-cms-mock
 - log1-cms/CVE-2011-4825
 
+## log2space-mock
+- log2space/CVE-2025-56450
+
 ## log4shell-45046-mock
 - log4shell/CVE-2021-45046
 
@@ -20827,6 +20831,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## mybloggie-mock
 - mybloggie/CVE-2005-1500
+
+## myclub-mock
+- myclub/CVE-2025-57423
 
 ## mycred-mock
 - wordpress-mycred/CVE-2024-43354
@@ -26797,6 +26804,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## siklu-etherhaul-mock
 - siklu-etherhaul/CVE-2025-57174
+- siklu-etherhaul/CVE-2025-57176
 
 ## silex-sitemap-xss-mock
 - silex/silex-sitemap-id-site-xss

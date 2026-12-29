@@ -3085,6 +3085,7 @@ group "default" {
     "lobe-chat-mock",
     "localweb2000-mock",
     "log1-cms-mock",
+    "log2space-mock",
     "log4shell-45046-mock",
     "log4shell-mock",
     "loganalyzer-19877-mock",
@@ -3663,6 +3664,7 @@ group "default" {
     "mybb-sid-sqli-mock",
     "mybb-tags-xss-mock",
     "mybloggie-mock",
+    "myclub-mock",
     "mycred-mock",
     "myeasybackup-mock",
     "myevent-mock",
@@ -35201,6 +35203,15 @@ target "log1-cms-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "log2space-mock" {
+  name       = "log2space-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/log2space-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/log2space-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "log4shell-45046-mock" {
   name       = "log4shell-45046-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -40376,6 +40387,15 @@ target "mybloggie-mock" {
   context    = "../docker/mybloggie-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mybloggie-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "myclub-mock" {
+  name       = "myclub-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/myclub-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/myclub-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
