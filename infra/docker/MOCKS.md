@@ -768,6 +768,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - andsoft-etms/CVE-2025-59749
 - andsoft-etms/CVE-2025-59750
 - andsoft-etms/CVE-2025-59751
+- andsoft-etms/CVE-2025-59752
+- andsoft-etms/CVE-2025-59753
+- andsoft-etms/CVE-2025-59754
+- andsoft-etms/CVE-2025-59755
+- andsoft-etms/CVE-2025-59756
 - andsoft-etms/CVE-2025-59757
 - andsoft-etms/CVE-2025-59758
 - andsoft-etms/CVE-2025-59759
