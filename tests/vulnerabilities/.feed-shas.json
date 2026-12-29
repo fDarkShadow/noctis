@@ -1,6 +1,10 @@
 {
   "eroom/CVE-2025-49919.yaml": "08dfb66b4c8231a275128470e2623b47c1ccedc3aa833ed4349c1aebfbbb1cc7",
+  "sap-netweaver/CVE-2025-31325.yaml": "922449f26fd0e0805b9322dc536a4174347cd5d6abf683dcfeadb3804a5a9629",
+  "wordpress-affiliate-links-manager/CVE-2025-27273.yaml": "65cf9052b122586b743c4d812c0b4a9ebd8ad66d1681f88fefcf1308efe71b17",
   "wordpress-appexperts/CVE-2025-53218.yaml": "51ce608c71dd1f31d94b67d81cedb5ca7f88c18cfa6bd073f9d81a265a85ec38",
+  "wordpress-ideapush/CVE-2025-24607.yaml": "2464896201aabad73deadb44d99bcbddebdb5a3d4b49528390e0f79f3933b254",
+  "wordpress-srbtranslatin/CVE-2025-31421.yaml": "9884852c2beed7abff9f61ea9f913a6052284395e73b6321419f8d26b8444066",
   "wordpress-wp-gmail-smtp/CVE-2025-53232.yaml": "3764d887c0a35db68153f5d0825e3a276bf39bdade0424828a7442b489415167",
   "grav/CVE-2025-66309.yaml": "ade329ca1d7e0f89b9841b5de4757aef65340601f56aaa8b8b63f552ec7cad0c",
   "librechat/CVE-2025-66452.yaml": "13d810153d5539f009113d4ac59f6c1ceb54a103be1e756528e25a18d332f2d6",
@@ -37,6 +41,7 @@
   "wordpress-managefy/CVE-2025-10744.yaml": "866919d10e3dbb87cbf5828db4c33b70634db555360bd013f0c39673a727b4ee",
   "wordpress-qwizcards/CVE-2025-6174.yaml": "1bbcb8ba4894bd9f11b03d806ed6fb11e4aac8be6055d5475990ef3010d669bf",
   "wordpress-trinity-audio/CVE-2025-9952.yaml": "e437d5e18a52ec72c7bef42508e5ac6a095fdaf2267907f695288d44c0038652",
+  "wordpress-wp-less/CVE-2025-31550.yaml": "bf97a2203b077d4605eac3917af441bd31687dc61549942973b3f12527a57b2e",
   "wordpress-wp-rss-aggregator/CVE-2025-14375.yaml": "ad44bc19c228cbec807ab0180893ba1e03c47214dfa5314e2a23d564381c6726",
   "wordpress-hblpay-payment-gateway-for-woocommerce/CVE-2025-14875.yaml": "33f454952d11a8ecc0f549e9df01250ef513cd004ac85fff64d09669fddd4b04",
   "wordpress-smart-maintenance-mode/CVE-2025-1490.yaml": "954b6af1081952f1e959fab62cfde23be221715a652e65527e8cef038c4148f7",

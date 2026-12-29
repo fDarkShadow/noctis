@@ -7159,6 +7159,7 @@ group "default" {
     "wp-html5avmanager-upload-mock",
     "wp-icdm-lot5068-mock",
     "wp-icons-factory-mock",
+    "wp-ideapush-srbtranslatin-wpless-sap-docu-mock",
     "wp-image-viewer-mock",
     "wp-imap-razorpay-mock",
     "wp-import-csv-mock",
@@ -71857,6 +71858,15 @@ target "wp-icons-factory-mock" {
   context    = "../docker/wp-icons-factory-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-icons-factory-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-ideapush-srbtranslatin-wpless-sap-docu-mock" {
+  name       = "wp-ideapush-srbtranslatin-wpless-sap-docu-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-ideapush-srbtranslatin-wpless-sap-docu-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-ideapush-srbtranslatin-wpless-sap-docu-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
