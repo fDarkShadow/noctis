@@ -1,9 +1,9 @@
 {
-  "cisco-ios-xe/CVE-2025-20240.yaml": "db7d904f10d82c7a8589ec5e20f6b948a96c08b96be98526b0d2c6a1bcd5cf7e",
+  "cisco-ios-xe/CVE-2025-20240.yaml": "fcb7cb67e56d3c4deb688d8b781d3ae08763d4a50fe7f14dbee5a946c07327fc",
   "wordpress-interactive-geo-maps/CVE-2025-15345.yaml": "0872c8a2935cbff5714f83aa53a6342229446971754486a7ecd4c821772961d4",
-  "wordpress-pixelstats/CVE-2025-2164.yaml": "e4d472712561392218f1af15677c454508cbcd413d45cef91dc4c8bc82091efd",
+  "wordpress-pixelstats/CVE-2025-2164.yaml": "6f534f372fa32975c1b51d04fec99def4ab1e4b9c3293e88ee446e42f4566518",
   "wordpress-simple-amazon-affiliate/CVE-2025-2077.yaml": "db27796ab98c811e13ab568c2868276cda049a38aea09bfc5e5897babd5a84ba",
-  "wordpress-traveler-theme/CVE-2025-1773.yaml": "b1af3284967e7bbede55bb50ddb5f82b33bcbef3f3a2344fec803ce133916d4f",
+  "wordpress-traveler-theme/CVE-2025-1773.yaml": "bddbcbc29ed4c46d521c96f79696036520ac39afb65a42ebdb0038591c2450fd",
   "liferay/CVE-2025-43742.yaml": "207a3b47c88d9f14bb3e99c039b57bc332e035560eab8c360433c9a9264db6c4",
   "liferay/CVE-2025-43735.yaml": "6ff00f740fb6dc7d1d27ad99a08d1b4ae720b791ac13b8ff1a5c5725f8ac51ae",
   "clincapture/CVE-2025-65270.yaml": "00c2f828a573fa145850f7a4a144a1cfa2544db40b82978d370a7bd2212710ba",
