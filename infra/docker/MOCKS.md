@@ -34438,6 +34438,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-school-management/CVE-2025-47613
 - wordpress-user-meta/CVE-2025-47611
 
+## wp-lot6253-mock
+- wordpress-gmap-targeting/CVE-2025-67990
+- wordpress-my-posts-order/CVE-2025-68004
+- wordpress-nps-computy/CVE-2025-67984
+- wordpress-user-extra-fields/CVE-2025-67991
+- wordpress-wp-mail/CVE-2025-68008
+
 ## wp-lot628-mock
 - wordpress-academy/CVE-2025-15521
 - wordpress-acf-extended/CVE-2025-14533
