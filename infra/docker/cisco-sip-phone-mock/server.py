@@ -34,6 +34,7 @@ class Handler(BaseHTTPRequestHandler):
             "vuln8875_23": ("CP-8875", "PHONEOS-8875.2-3-1-0101-26"),
             "fixed8875": ("CP-8875", "PHONEOS-8875.3-3-1-0001-26"),
             "vuln8821": ("CP-8821", "sip8821.11-0-6SR6-4"),
+            "vuln8821_base": ("CP-8821", "sip8821.11-0-6-7"),
             "fixed8821": ("CP-8821", "sip8821.11-0-6SR7-2"),
         }
         if MODE == "other":

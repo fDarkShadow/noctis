@@ -17,6 +17,8 @@ DOCS = {
     "cert_vuln": {"title": "Cisco SD-WAN Manager", "version": "20.12.4"},
     "cert_fixed": {"title": "Cisco SD-WAN Manager", "version": "20.12.5"},
     "cert_2014": {"title": "Cisco Catalyst SD-WAN Manager", "version": "20.14.1"},
+    "cert_401": {"title": "Cisco SD-WAN Manager", "version": "20.12.401"},
+    "cert_5part": {"title": "Cisco SD-WAN Manager", "version": "20.12.4.0.4"},
 }
 
 

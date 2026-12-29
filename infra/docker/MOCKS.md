@@ -3334,7 +3334,6 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - cisco-telepresence/cisco-telepresence-server-detect
 
 ## cisco-uccx-20354-mock
-- cisco-uccx/CVE-2025-20288
 - cisco-uccx/CVE-2025-20354
 
 ## cisco-ucm-http-detect-mock
