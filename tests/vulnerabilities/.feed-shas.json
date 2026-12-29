@@ -1,8 +1,12 @@
 {
   "caido/CVE-2025-53834.yaml": "595a31841eed5eda7079df233c75ee115ebf781393f36c1cca54f73769a70119",
   "ibm-doors-web-access/CVE-2025-0152.yaml": "75ee294baa5dc7a567774490d097babefc737c7b42c229da3aaaef8f58d983cc",
+  "liferay/CVE-2025-62250.yaml": "3090086901b2cd45dca3b2cc676ebaff1b7de8795d3e2eb0d46929c07a684734",
+  "mcp-server-data-exploration/CVE-2025-63603.yaml": "886478b9bfd6cb0354e843f451f56ffbc291c4e174b99ad33210fcbc0e105069",
   "wordpress-ai-engine/CVE-2025-8268.yaml": "7d831089357c870fd434d648dc4160e0d5948e644b35a8d219786143948a5131",
+  "wordpress-cost-calculator-builder/CVE-2025-62049.yaml": "d7557a73cf37a742327534bca63bc606f115edafa09734cf2304b4bde5126b53",
   "wordpress-designthemes-reservation/CVE-2025-69095.yaml": "01b3876d56452ce6186734b7cf85a4b88741b9f5d62d45368abce9ae7abe17a3",
+  "wordpress-masterstudy-lms-pro/CVE-2025-64215.yaml": "71fec3b9cef4a15a1911fa86d771bde37d160b85c8e2d0dbf3973d10bb314731",
   "wordpress-ovatheme-events-manager/CVE-2025-7663.yaml": "6312562a0661732fb8c5310b263546ea8305d7626bb9510281fb25693938045d",
   "wordpress-responsive-lightbox/CVE-2025-9710.yaml": "49c90bf7a8657c112d88a5623f2dd41fa5cc34c08b7512acfa29adef4f45d43e",
   "wordpress-simply-schedule-appointments/CVE-2025-69315.yaml": "beccc7196f41c852ec082e3603bbbb8665c0fe2b0384127d8db745079d249cc5",
