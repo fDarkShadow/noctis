@@ -3430,6 +3430,7 @@ group "default" {
     "mcafee-intrushield-console-mock",
     "mcafee-mycio-detect-mock",
     "mcafee-mycio-mock",
+    "mcms-mock",
     "mcp-atlassian-152966-mock",
     "mcp-atlassian-77242-mock",
     "mcp-atlassian-mock",
@@ -38428,6 +38429,15 @@ target "mcafee-mycio-mock" {
   context    = "../docker/mcafee-mycio-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mcafee-mycio-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mcms-mock" {
+  name       = "mcms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mcms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mcms-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
