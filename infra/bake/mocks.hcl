@@ -7476,6 +7476,7 @@ group "default" {
     "wppa-6379-mock",
     "wpquiz-mock",
     "wpreadme-lot5288-mock",
+    "wprently-authz-mock",
     "wpshop-ajaxupload-mock",
     "wpstorecart-3576-mock",
     "wpstorecart-84099-mock",
@@ -74686,6 +74687,15 @@ target "wpreadme-lot5288-mock" {
   context    = "../docker/wpreadme-lot5288-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wpreadme-lot5288-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wprently-authz-mock" {
+  name       = "wprently-authz-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wprently-authz-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wprently-authz-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
