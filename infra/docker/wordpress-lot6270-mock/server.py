@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """WordPress mock for the NEX-Forms, Prestige, Oyster and SOHO version tests.
-APP_MODE = <vuln|patched|other>_<nexforms|prestige|oyster|soho>; APP_PREFIX mounts WordPress in a sub-folder."""
+APP_MODE = <vuln|patched|other|othername>_<nexforms|prestige|oyster|soho>; APP_PREFIX mounts WordPress in a sub-folder."""
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from mocklib import serve
@@ -24,6 +24,8 @@ def page():
         name, author = THEMES[PRODUCT]
         if STATE == "other":
             author = "Somebody Else"
+        if STATE == "othername":
+            name = "Another Theme"
         path = "/wp-content/themes/%s/style.css" % PRODUCT
         body = "/*\nTheme Name: %s\nAuthor: %s\nVersion: %s\n*/\n" % (name, author, version)
     return PREFIX + path, body
