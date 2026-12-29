@@ -19603,6 +19603,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-newsletters-from-rss-to-email-newsletters-using-nourish/CVE-2025-13515
 - wordpress-wpdirectorykit/CVE-2025-13525
 
+## lot6363-wp-mock
+- wordpress-advance-wp-query-search-filter/CVE-2025-14313
+- wordpress-hblpay-payment-gateway-for-woocommerce/CVE-2025-14875
+- wordpress-smart-maintenance-mode/CVE-2025-1490
+- wordpress-woocommerce-ajax-filters/CVE-2025-1505
+- wordpress-wp-rss-aggregator/CVE-2025-14375
+
 ## lot6372-mock
 - coldfusion/CVE-2025-30292
 - meddream-pacs/CVE-2025-32731
@@ -20831,6 +20838,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - motion/motion-webcontrol-config-set-xss
 
 ## movabletype-login-mock
+- movabletype/CVE-2025-25054
 - movabletype/CVE-2026-139968
 - movabletype/CVE-2026-154040
 
@@ -26076,6 +26084,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## reportico-52608-mock
 - reportico/CVE-2026-52608
+
+## reprise-license-manager-mock
+- reprise-license-manager/CVE-2025-25939
 
 ## request-a-quote-14249-mock
 - wordpress-request-a-quote/CVE-2026-14249
@@ -35191,6 +35202,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-mg-advancedoptions/CVE-2025-13892
 - wordpress-shabat-keeper/CVE-2025-13701
 - wordpress-top-position-google-finance/CVE-2025-13895
+
+## wp-lot6368-mock
+- wordpress-gift-certificate-creator/CVE-2025-2483
+- wordpress-gotcha-gesture-based-captcha/CVE-2025-2482
+- wordpress-multi-video-box/CVE-2025-2484
 
 ## wp-lot711-2026-mock
 - wordpress-apptha-slider-gallery/CVE-2017-20248
