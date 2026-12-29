@@ -8928,6 +8928,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - foreman/CVE-2016-6319
 - foreman/CVE-2016-6320
 - foreman/CVE-2016-8639
+- formcms/CVE-2025-55797
 - formtools/CVE-2024-22637
 - frontaccounting/frontaccounting-before-2-3rc3-xss
 - gallery-images-ape/CVE-2025-22317
@@ -9775,6 +9776,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-ajax-search-lite/CVE-2024-21752
 - wordpress-albo-pretorio-on-line/CVE-2024-22301
 - wordpress-alike/CVE-2025-28975
+- wordpress-all-bootstrap-blocks/CVE-2025-54733
 - wordpress-allmart-core/CVE-2025-49418
 - wordpress-allmart-core/CVE-2025-69304
 - wordpress-alloggio/CVE-2025-64287
@@ -10672,6 +10674,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wc-designer-pro/CVE-2025-60219
 - wordpress-wc-designer-pro/CVE-2025-6439
 - wordpress-wc-pagaleve/CVE-2025-48287
+- wordpress-webba-booking-lite/CVE-2025-54040
 - wordpress-weblizar-coming-soon/CVE-2024-38756
 - wordpress-webriti-custom-login-page/CVE-2024-51634
 - wordpress-wedesigntech-booking/CVE-2025-69340
@@ -10855,6 +10858,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wso2/CVE-2025-10611
 - yeswiki/CVE-2026-104445
 - yoshop/CVE-2025-56161
+- yoshop/CVE-2025-56162
 - zen-cart/CVE-2024-5762
 - zitadel/CVE-2025-64717
 - zitadel/CVE-2026-105211
