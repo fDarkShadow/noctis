@@ -3559,6 +3559,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cloudclassroom-cve-2025-26198-mock
 - cloudclassroom/CVE-2025-26198
 
+## cloudclassroom-cve-2025-50866-mock
+- cloudclassroom/CVE-2025-50866
+
 ## cloudcmd-mock
 - cloud-commander/CVE-2026-130072
 
@@ -7653,6 +7656,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## gigs-6901-mock
 - gigs/CVE-2008-6901
+
+## gitblit-mock
+- gitblit/CVE-2025-50978
 
 ## github-enterprise-mock
 - github-enterprise/CVE-2017-18365
@@ -16756,6 +16762,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## instantforum-9468-mock
 - instantforum/CVE-2014-9468
 
+## institute-of-current-students-mock
+- institute-of-current-students/CVE-2025-51411
+
 ## institutionsdirectory-69184-mock
 - wordpress-institutions-directory/CVE-2025-69184
 
@@ -16919,6 +16928,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ipecs-nms-detect-mock
 - ipecs-nms/ipecs-nms-detect
+
+## ipfire-mock
+- ipfire/CVE-2025-50976
 
 ## iplocation-blocker-mock
 - wordpress-ip2location-country-blocker/CVE-2025-1361
@@ -20484,6 +20496,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## microsoft-ssrs-mock
 - microsoft-ssrs/CVE-2020-0618
+
+## microweber-cve-2025-51501-mock
+- microweber/CVE-2025-51501
 
 ## microweber-mock
 - microweber/CVE-2024-40101
