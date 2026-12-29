@@ -737,6 +737,7 @@ group "default" {
     "centreon-mock",
     "centrestack-mock",
     "ceragon-fibeair-mock",
+    "cerato-enzy-nexforms-mock",
     "certain-simplepress-affiliate-mock",
     "cetil-logon-xss-mock",
     "cf-auth-proxy-mock",
@@ -6519,6 +6520,7 @@ group "default" {
     "wordpress-issuu-panel-mock",
     "wordpress-iwantonebutton-xss-mock",
     "wordpress-javo-foodbakery-mock",
+    "wordpress-jetengine-mollie-hoteller-dotlife-mock",
     "wordpress-jobhunt-mock",
     "wordpress-jobhunt-notifications-mock",
     "wordpress-jsmultihotel-mock",
@@ -7140,6 +7142,7 @@ group "default" {
     "wp-lot6155-mock",
     "wp-lot6164-mock",
     "wp-lot6201-mock",
+    "wp-lot6253-mock",
     "wp-lot628-mock",
     "wp-lot631-mock",
     "wp-lot711-2026-mock",
@@ -14156,6 +14159,15 @@ target "ceragon-fibeair-mock" {
   context    = "../docker/ceragon-fibeair-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ceragon-fibeair-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cerato-enzy-nexforms-mock" {
+  name       = "cerato-enzy-nexforms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cerato-enzy-nexforms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cerato-enzy-nexforms-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -65905,6 +65917,15 @@ target "wordpress-javo-foodbakery-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-jetengine-mollie-hoteller-dotlife-mock" {
+  name       = "wordpress-jetengine-mollie-hoteller-dotlife-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-jetengine-mollie-hoteller-dotlife-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-jetengine-mollie-hoteller-dotlife-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-jobhunt-mock" {
   name       = "wordpress-jobhunt-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -71491,6 +71512,15 @@ target "wp-lot6201-mock" {
   context    = "../docker/wp-lot6201-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-lot6201-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-lot6253-mock" {
+  name       = "wp-lot6253-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-lot6253-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-lot6253-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

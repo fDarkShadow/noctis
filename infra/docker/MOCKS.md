@@ -2854,6 +2854,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ceragon-fibeair-mock
 - ceragon/ceragon-fibeair-auth-bypass
 
+## cerato-enzy-nexforms-mock
+- wordpress-cerato-theme/CVE-2025-58920
+- wordpress-cf7-autoresponder-addon/CVE-2025-58961
+- wordpress-enzy-theme/CVE-2025-58964
+- wordpress-nex-forms/CVE-2025-58966
+- wordpress-tactical-popup/CVE-2025-58921
+
 ## certain-simplepress-affiliate-mock
 - wordpress-joomsport/CVE-2024-12633
 - wordpress-simple-certain-time-to-show-content/CVE-2024-10152
@@ -31536,6 +31543,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-foodbakery/CVE-2025-32927
 - wordpress-javo-core/CVE-2025-0177
 
+## wordpress-jetengine-mollie-hoteller-dotlife-mock
+- wordpress-dotlife-theme/CVE-2025-68520
+- wordpress-hoteller-theme/CVE-2025-68518
+- wordpress-jet-engine/CVE-2025-68495
+- wordpress-mollie-payments/CVE-2025-68501
+
 ## wordpress-jobhunt-mock
 - wordpress-jobhunt/CVE-2024-11283
 - wordpress-jobhunt/CVE-2024-11284
@@ -34444,6 +34457,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-school-management/CVE-2025-47574
 - wordpress-school-management/CVE-2025-47613
 - wordpress-user-meta/CVE-2025-47611
+
+## wp-lot6253-mock
+- wordpress-gmap-targeting/CVE-2025-67990
+- wordpress-my-posts-order/CVE-2025-68004
+- wordpress-nps-computy/CVE-2025-67984
+- wordpress-user-extra-fields/CVE-2025-67991
+- wordpress-wp-mail/CVE-2025-68008
 
 ## wp-lot628-mock
 - wordpress-academy/CVE-2025-15521
