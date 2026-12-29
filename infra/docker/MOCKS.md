@@ -761,6 +761,14 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## andromeda-xss-mock
 - andromeda-mp3-server/andromeda-mp3-server-xss
 
+## andsoft-etms-mock
+- andsoft-etms/CVE-2025-59746
+- andsoft-etms/CVE-2025-59747
+- andsoft-etms/CVE-2025-59748
+- andsoft-etms/CVE-2025-59749
+- andsoft-etms/CVE-2025-59750
+- andsoft-etms/CVE-2025-59751
+
 ## angular-base64-upload-mock
 - angular-base64-upload/CVE-2024-42640
 - angular-base64-upload/CVE-2024-42640-exposed
@@ -783,6 +791,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## anodyne-simm-mock
 - anodyne-simm/CVE-2010-2313
+
+## anon-proxy-server-anon-mock
+- anon-proxy-server/CVE-2025-41355
 
 ## anon-proxy-server-mock
 - anon-proxy-server/CVE-2025-41356
@@ -4792,6 +4803,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## daikin-sgw-mock
 - daikin-security-gateway/CVE-2025-10127
+
+## daily-expense-manager-mock
+- daily-expense-manager/CVE-2025-40733
+- daily-expense-manager/CVE-2025-40734
 
 ## dalfox-45088-mock
 - dalfox/CVE-2026-45088

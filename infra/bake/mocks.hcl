@@ -226,6 +226,7 @@ group "default" {
     "ancora-lot2349-theme-mock",
     "ancora-rareradio-to-fabrica-lfi-mock",
     "andromeda-xss-mock",
+    "andsoft-etms-mock",
     "angular-base64-upload-mock",
     "anima-gallery-mock",
     "animated-al-list-mock",
@@ -233,6 +234,7 @@ group "default" {
     "anki-mock",
     "annuaire-0899-mock",
     "anodyne-simm-mock",
+    "anon-proxy-server-anon-mock",
     "anon-proxy-server-mock",
     "anonymous-admin-action-mock",
     "ansibleforms-mock",
@@ -1235,6 +1237,7 @@ group "default" {
     "dahua-smart-park-mock",
     "dahua-web-service-detect-mock",
     "daikin-sgw-mock",
+    "daily-expense-manager-mock",
     "dalfox-45088-mock",
     "dalim-es-password-jsp-mock",
     "daloradius-dologin-xss-mock",
@@ -9735,6 +9738,15 @@ target "andromeda-xss-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "andsoft-etms-mock" {
+  name       = "andsoft-etms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/andsoft-etms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/andsoft-etms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "angular-base64-upload-mock" {
   name       = "angular-base64-upload-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -9795,6 +9807,15 @@ target "anodyne-simm-mock" {
   context    = "../docker/anodyne-simm-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/anodyne-simm-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "anon-proxy-server-anon-mock" {
+  name       = "anon-proxy-server-anon-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/anon-proxy-server-anon-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/anon-proxy-server-anon-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -18770,6 +18791,15 @@ target "daikin-sgw-mock" {
   context    = "../docker/daikin-sgw-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/daikin-sgw-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "daily-expense-manager-mock" {
+  name       = "daily-expense-manager-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/daily-expense-manager-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/daily-expense-manager-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
