@@ -5,6 +5,7 @@ L6281_PRODUCT: wplikes | popping | ual | hpbseo | astro
 L6281_VARIANT: vuln | patched (set by the Dockerfile)
 L6281_MODE:    "" | subdir (WordPress under /blog) | other (another product) | deeppage (Astro island on a linked page)
                | echo (a catch-all that echoes the decoded query)
+               | slash (Astro built with trailingSlash: always)
 """
 import json
 import os
@@ -53,9 +54,11 @@ def readme():
     version = old if VULN else new
     if MODE == "other":
         title = "Another Plugin"
+    # as in the real readmes: Popping Sidebars lists 1.9 below 1.27, Ultimate AJAX Login has no heading for 1.2.1
+    headings = {"popping": [version, "1.9", "1.0"], "ual": ["1.2", "1.1"]}.get(PRODUCT, [version, "1.0"])
     tag = "trunk" if PRODUCT == "wplikes" else version
     return (f"=== {title} ===\nRequires at least: 3.0\nStable tag: {tag}\n\nA plugin.\n\n"
-            f"== Changelog ==\n\n= {version} =\n* Release.\n\n= 1.0 =\n* First release.\n")
+            f"== Changelog ==\n\n" + "".join(f"= {v} =\n* Release.\n\n" for v in headings))
 
 
 def page(head, body="<p>..</p>"):
@@ -90,15 +93,17 @@ class Handler(BaseHTTPRequestHandler):
             if "_server-islands/" in url.path:
                 return self._send(200, f"<p>{unquote(url.query)}</p>")
             return self._send(200, page(ISLAND))
+        slash = "/" if MODE == "slash" else ""
+        island = ISLAND.replace("ServerTime?", f"ServerTime{slash}?")
         if url.path == "/":
             if MODE == "other":
                 return self._send(200, "<html><body>Hello</body></html>")
             if MODE == "deeppage":
                 return self._send(200, page("", '<a href="/account">Account</a>'))
-            return self._send(200, page(ISLAND))
+            return self._send(200, page(island))
         if url.path == "/account" and MODE == "deeppage":
             return self._send(200, page(ISLAND))
-        if url.path == "/_server-islands/ServerTime" and MODE != "other":
+        if url.path == f"/_server-islands/ServerTime{slash}" and MODE != "other":
             query = parse_qs(url.query, keep_blank_values=True)
             slots = query.get("s", [""])[0]
             component = "/app/src/components/ServerTime.astro"
