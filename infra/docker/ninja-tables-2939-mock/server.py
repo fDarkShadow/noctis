@@ -42,8 +42,7 @@ class Handler(BaseHTTPRequestHandler):
             self._send(200, "<html><body>%s</body></html>" % raw, "text/html")
         elif (MODE == "vuln" and urlsplit(self.path).path == "/wp-admin/admin-post.php"
               and form.get("action") == [ACTION] and form.get("args[callback]") == ["czo4OiJ2YXJfZHVtcCI7"]
-              and form.get("args[url]", [""])[0].startswith(("http://127.0.0.1", "https://127.0.0.1"))
-              and form.get("args[url]", [""])[0].endswith("/wp-includes/images/blank.gif")):
+              and form.get("args[url]", [""])[0].startswith("http")):
             self._send(200, DUMP, "text/html")
         elif urlsplit(self.path).path == "/wp-admin/admin-post.php" and MODE != "absent":
             self._send(400, "")

@@ -10,7 +10,7 @@ from urllib.parse import parse_qs, urlsplit
 from mocklib import serve
 
 MODE = os.environ.get("DISKOVER_MODE", "patched")
-VERSION = os.environ.get("DISKOVER_VERSION", "2.3.0" if MODE in ("vuln", "open") else "2.4.0")
+VERSION = os.environ.get("DISKOVER_VERSION", "2.3.0" if MODE in ("vuln", "open", "drop") else "2.4.0")
 LOGIN = ('<html><head><title>diskover ce &mdash; Login</title></head><body>'
          '<p class="version">v%s community edition (ce)</p></body></html>')
 FORM = '<input class="form-control input-sm" name="maxindex" id="maxindex" value="%s">'
@@ -37,6 +37,8 @@ class Handler(BaseHTTPRequestHandler):
             self._send(200, "<html><title>Login</title><body>%s</body></html>" % (FORM % value))
         elif url.path == "/login.php":
             self._send(200, LOGIN % VERSION)
+        elif url.path == "/selectindices.php" and MODE == "drop":
+            self.close_connection = True
         elif url.path == "/selectindices.php" and MODE == "open":
             self._send(200, FORM % value)
         elif url.path == "/selectindices.php" and MODE == "escaped":
