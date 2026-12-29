@@ -11630,6 +11630,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - drupal/CVE-2025-31675
 - dynamicweb/CVE-2026-2731
 - ei-tube/CVE-2019-25732
+- emlog/CVE-2025-53926
 - erlang-inets/CVE-2026-28808
 - eusurvey/CVE-2026-101871
 - facilemanager/CVE-2026-159443
@@ -12039,6 +12040,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - meddream-pacs/CVE-2018-25372
 - meddream-pacs/CVE-2025-36556
 - meddream-pacs/CVE-2025-46270
+- meddream-pacs/CVE-2025-53854
 - meddream-pacs/CVE-2025-54157
 - meddream-pacs/CVE-2025-54495
 - meddream-pacs/CVE-2025-54778
@@ -20324,6 +20326,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## meddream-44000-mock
 - meddream-pacs/CVE-2025-44000
 
+## meddream-53707-mock
+- meddream-pacs/CVE-2025-53707
+
 ## meddream-lot6389-mock
 - meddream-pacs/CVE-2025-54852
 - meddream-pacs/CVE-2025-55071
@@ -25088,6 +25093,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## pie-register-social-mock
 - wordpress-pie-register-social-site/CVE-2024-4544
+
+## pihole-404-xss-mock
+- pi-hole/CVE-2025-53533
 
 ## pihole-dns-detect-mock
 - pi-hole/pihole-dns-detect

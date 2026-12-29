@@ -3450,6 +3450,7 @@ group "default" {
     "mec-11349-mock",
     "meddream-25374-mock",
     "meddream-44000-mock",
+    "meddream-53707-mock",
     "meddream-lot6389-mock",
     "media-in-spot-page-lfi-mock",
     "mediacrush-mock",
@@ -4577,6 +4578,7 @@ group "default" {
     "pie-register-34077-mock",
     "pie-register-7377-mock",
     "pie-register-social-mock",
+    "pihole-404-xss-mock",
     "pihole-dns-detect-mock",
     "pimax-rpc-mock",
     "pimpmylog-mock",
@@ -38606,6 +38608,15 @@ target "meddream-44000-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "meddream-53707-mock" {
+  name       = "meddream-53707-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/meddream-53707-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/meddream-53707-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "meddream-lot6389-mock" {
   name       = "meddream-lot6389-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -48689,6 +48700,15 @@ target "pie-register-social-mock" {
   context    = "../docker/pie-register-social-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/pie-register-social-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "pihole-404-xss-mock" {
+  name       = "pihole-404-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pihole-404-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pihole-404-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
