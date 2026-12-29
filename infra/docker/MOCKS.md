@@ -9764,6 +9764,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## http-version-page-mock
 - adminer/CVE-2026-56705
 - aja-helo-plus/CVE-2026-47097
+- all-push-notification/CVE-2025-32546
 - ansible-automation-platform/CVE-2026-84474
 - anticsrf/CVE-2026-131914
 - apache-answer/CVE-2026-76994
@@ -10297,6 +10298,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - interinfo-dreammaker/CVE-2024-11978
 - interinfo-dreammaker/CVE-2024-11979
 - iobroker-lovelace/CVE-2026-130841
+- ip2location-variables/CVE-2025-39455
 - jay-login-register/CVE-2025-15027
 - jetformbuilder/CVE-2026-28140
 - joomcck/CVE-2026-154650
@@ -12066,6 +12068,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - serendipity/CVE-2017-5609
 - serendipity/CVE-2019-11870
 - shiny/CVE-2026-123729
+- simple-post-meta-manager/CVE-2025-32556
 - sitecore/CVE-2025-34139
 - siyuan/CVE-2026-134245
 - siyuan/CVE-2026-134247
@@ -14275,6 +14278,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress/CVE-2026-119082
 - wordpress/CVE-2026-60137
 - wordpress/CVE-2026-63030
+- wp-w3all-phpbb-integration/CVE-2025-32575
+- wpzon/CVE-2025-46506
 - xwiki/CVE-2020-13654
 - xwiki/CVE-2020-15171
 - xwiki/CVE-2020-15252
