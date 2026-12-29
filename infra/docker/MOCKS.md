@@ -3518,6 +3518,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## clipbucket-45060-mock
 - clipbucket/CVE-2026-45060
 
+## clipbucket-65113-mock
+- clipbucket/CVE-2025-65113
+
 ## clipbucket-96272-mock
 - clipbucket/CVE-2026-96272
 
@@ -17788,6 +17791,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - juniper-junos/CVE-2024-30391
 - juniper-junos/CVE-2024-39537
 - juniper-junos/CVE-2024-39565
+- juniper-junos/CVE-2025-6549
 - juniper-junos/CVE-2026-101955
 - juniper-junos/CVE-2026-101983
 - juniper-junos/CVE-2026-101997
@@ -22625,6 +22629,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ninja-forms-1239-mock
 - wordpress-ninja-forms/CVE-2026-1239
+
+## ninja-instawp-stockie-mock
+- wordpress-instawp-connect/CVE-2025-66068
+- wordpress-stockie-extra/CVE-2025-64225
+- wordpress-wp-social-reviews/CVE-2025-64375
 
 ## nisd-mock
 - solaris/CVE-1999-0008

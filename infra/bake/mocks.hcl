@@ -914,6 +914,7 @@ group "default" {
     "clipbucket-2102-mock",
     "clipbucket-4187-mock",
     "clipbucket-45060-mock",
+    "clipbucket-65113-mock",
     "clipbucket-96272-mock",
     "clipbucket-mock",
     "clipbucket-v5-mock",
@@ -3863,6 +3864,7 @@ group "default" {
     "ni-grpc-device-mock",
     "niagara-fox-detect-mock",
     "ninja-forms-1239-mock",
+    "ninja-instawp-stockie-mock",
     "nisd-mock",
     "niteserver-ftp-mock",
     "nitroshare-mock",
@@ -15813,6 +15815,15 @@ target "clipbucket-45060-mock" {
   context    = "../docker/clipbucket-45060-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/clipbucket-45060-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "clipbucket-65113-mock" {
+  name       = "clipbucket-65113-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/clipbucket-65113-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/clipbucket-65113-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -42203,6 +42214,15 @@ target "ninja-forms-1239-mock" {
   context    = "../docker/ninja-forms-1239-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ninja-forms-1239-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ninja-instawp-stockie-mock" {
+  name       = "ninja-instawp-stockie-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ninja-instawp-stockie-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ninja-instawp-stockie-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
