@@ -20764,6 +20764,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## moodle-h5p-template-mock
 - moodle/CVE-2024-43439
 
+## moodle-jmol-mock
+- moodle/CVE-2025-34032
+
 ## moodle-mock
 - moodle/CVE-2009-4297
 - moodle/moodle-1-4-2-multiple-vulnerabilities
@@ -24283,6 +24286,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## pfsense-http-detect-mock
 - pfsense/pfsense-http-detect
+
+## pfsense-pkg-xss-mock
+- pfsense/CVE-2025-34172
+- pfsense/CVE-2025-34175
 
 ## pfsense-squidclamav-xss-mock
 - pfsense/pfsense-squidclamav-virus-xss
