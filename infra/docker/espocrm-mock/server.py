@@ -86,12 +86,13 @@ ERRORS_TPL = """<header class="panel-heading">
 ASSET = os.environ.get("ESPOCRM_ASSET", "client/lib/espo.js")
 BUILD = os.environ.get("ESPOCRM_BUILD", "2025-06-16" if VULN_MODE else "2025-06-24")
 TITLE = os.environ.get("ESPOCRM_TITLE", "EspoCRM")   # another product serving the same script
+FOOTER = os.environ.get("ESPOCRM_FOOTER", "Powered by EspoCRM")   # fixed in EspoCRM, even when renamed
 
 LOGIN_PAGE = (
     f"<!doctype html><html><head><title>{TITLE}</title>"
     f'<script src="{ASSET}?r=1798516958" data-base-path=""></script></head><body>'
     '<div id="container"></div><footer><p class="credit small">&copy; 2014 '
-    '<a href="http://www.espocrm.com">EspoCRM</a></p></footer></body></html>'
+    f'<a href="http://www.espocrm.com" title="{FOOTER}">EspoCRM</a></p></footer></body></html>'
 )
 
 

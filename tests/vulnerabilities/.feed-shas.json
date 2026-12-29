@@ -4346,7 +4346,7 @@
   "escortservice/show-profile-sqli.yaml": "e4a6c73e67c389b1ee38629ec468236c0f3cafcf28c6907f8cbcd470818aecf0",
   "esesix-thintune/CVE-2004-2048.yaml": "c4d0129da6fabd918961f3189ca3ca6165a2705da869076b9a680d8c83b751bb",
   "esmira/CVE-2026-159441.yaml": "fffff3884d7d0dede1839138c4ad4823e5c38174844512b549aa3bb84c61398d",
-  "espocrm/CVE-2025-52575.yaml": "5dfb244375c844becbadf6be88c4ab3ebeb4b8761d27dd189507dc56dba7835f",
+  "espocrm/CVE-2025-52575.yaml": "a5750dcf8045b4f603d4b46e13e53c45b1d5dcb13e78ed5fe60e5138903754a9",
   "espocrm/espocrm-installer-reinstall-xss.yaml": "64f61c46318d768473c97217ec990962d6ab0d2adfdecae046fff392803e91c1",
   "esri-portal-arcgis/CVE-2024-25691.yaml": "3a78386972b8b9c93945c4dec1d7f93ecfa5baca5a51eaeaf8370ba2c031ee22",
   "esri-portal-arcgis/CVE-2024-38040.yaml": "666269b0a0dd79e858353ec8a2beb4385efc0d38560871c68ba399887c333279",
