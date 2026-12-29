@@ -31869,6 +31869,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-multisite-clone-duplicator/CVE-2025-52760
 - wordpress-nifty-backups/CVE-2025-52763
 
+## wordpress-lot6243-mock
+- wordpress-tagdiv-composer/CVE-2025-62031
+- wordpress-thegem/CVE-2025-62041
+- wordpress-togo/CVE-2025-62036
+- wordpress-vod-infomaniak/CVE-2025-62020
+- wordpress-yop-poll/CVE-2025-62040
+
 ## wordpress-lot634-mock
 - wordpress-listee/CVE-2025-12981
 - wordpress-tutor-lms/CVE-2025-13673
