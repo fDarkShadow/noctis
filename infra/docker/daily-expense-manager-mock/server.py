@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Daily Expense Manager: index.php, login.php and register.php. DEM_MODE: vuln, patched, other (not the product)."""
+"""Daily Expense Manager: index.php, login.php and register.php. DEM_MODE: vuln, patched, other (not the product),
+confirm_only (only confirm_password is printed unescaped)."""
 import html
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -23,7 +24,7 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(data)
 
     def _field(self, name, value):
-        if MODE == "patched":
+        if MODE == "patched" or (MODE == "confirm_only" and name == "password"):
             value = html.escape(value)
         return '<input name="%s" class="form-control" value="%s">' % (name, value)
 

@@ -1,7 +1,7 @@
 {
-  "anon-proxy-server/CVE-2025-41355.yaml": "940fc378c2527021df6ffac53951989583ebd4fe1df18712efbc18018bf4b8be",
-  "daily-expense-manager/CVE-2025-40733.yaml": "8a92f9ece70392d4667ca71aef7a48acc20e0c20c3ca8a28def6a7c2e1de195d",
-  "daily-expense-manager/CVE-2025-40734.yaml": "ac28f969e60365b2b584fcbdf24253d4598f2c15ee53e55c10d73138a18cc325",
+  "anon-proxy-server/CVE-2025-41355.yaml": "2d30fba69a75f0716565906daf7f6720c9a8ab4212724df32163105ea01fb3d7",
+  "daily-expense-manager/CVE-2025-40733.yaml": "8162eafb6d1c1285239c320c66e7ae9f1d03cf273c82abc4f416fcb59a0d9196",
+  "daily-expense-manager/CVE-2025-40734.yaml": "e3409e3acdf14be5af04408dc6628576181266646b9583fe22e1dedfebf7a56a",
   "cisco-ios-xe/CVE-2025-20240.yaml": "fcb7cb67e56d3c4deb688d8b781d3ae08763d4a50fe7f14dbee5a946c07327fc",
   "wordpress-interactive-geo-maps/CVE-2025-15345.yaml": "0872c8a2935cbff5714f83aa53a6342229446971754486a7ecd4c821772961d4",
   "wordpress-pixelstats/CVE-2025-2164.yaml": "6f534f372fa32975c1b51d04fec99def4ab1e4b9c3293e88ee446e42f4566518",
