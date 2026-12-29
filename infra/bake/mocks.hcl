@@ -2923,6 +2923,7 @@ group "default" {
     "krayin-mock",
     "kronos-telnet-mock",
     "ksenia-lares-mock",
+    "ksher-opsi-tweeter-lot6292-mock",
     "kstats-wowhead-mock",
     "ktransformers-sched-mock",
     "kuang2-mock",
@@ -33739,6 +33740,15 @@ target "ksenia-lares-mock" {
   context    = "../docker/ksenia-lares-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ksenia-lares-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ksher-opsi-tweeter-lot6292-mock" {
+  name       = "ksher-opsi-tweeter-lot6292-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ksher-opsi-tweeter-lot6292-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ksher-opsi-tweeter-lot6292-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
