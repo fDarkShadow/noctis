@@ -5330,6 +5330,7 @@ group "default" {
     "sonicwall-gms-version-mock",
     "sonicwall-gms-xxe-mock",
     "sonicwall-sma-20038-mock",
+    "sonicwall-sma-40598-mock",
     "sonicwall-sma-mock",
     "sonicwall-sma1000-mock",
     "sonicwall-soho-1006-mock",
@@ -7233,6 +7234,7 @@ group "default" {
     "wp-lot631-mock",
     "wp-lot6319-mock",
     "wp-lot6332-mock",
+    "wp-lot6338-mock",
     "wp-lot711-2026-mock",
     "wp-ltl-status-reflect-mock",
     "wp-mailpoet-4725-mock",
@@ -55334,6 +55336,15 @@ target "sonicwall-sma-20038-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "sonicwall-sma-40598-mock" {
+  name       = "sonicwall-sma-40598-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sonicwall-sma-40598-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sonicwall-sma-40598-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "sonicwall-sma-mock" {
   name       = "sonicwall-sma-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -72421,6 +72432,15 @@ target "wp-lot6332-mock" {
   context    = "../docker/wp-lot6332-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-lot6332-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-lot6338-mock" {
+  name       = "wp-lot6338-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-lot6338-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-lot6338-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
