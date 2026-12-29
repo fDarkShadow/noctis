@@ -1,6 +1,6 @@
 {
-  "airpointer/CVE-2025-4633.yaml": "d306b8d81ecd601f0b1d1f1ae5f920ee6f0dd75259a79b5486ed7fcba5d706e8",
-  "tenda-rx2-pro/CVE-2025-46630.yaml": "7527fde83a8b9e55ac356b107b97901aa09108fdcd38c79e7b2072642cc83ca9",
+  "airpointer/CVE-2025-4633.yaml": "efe308c63f798e02c812eb839f62981439a5f1991b4c58639051fb45c2ace263",
+  "tenda-rx2-pro/CVE-2025-46630.yaml": "5ecb8204eecc63131758c460d79ee2d2fa772fcd6112aaef6497972f420d74fa",
   "tenda-rx2-pro/CVE-2025-46631.yaml": "263fa6b59bb9e1a2dc82e47cb56d472a7a81c3fbebb769a388f782abb37ac53d",
   "wordpress-aio-time-clock-lite/CVE-2025-11758.yaml": "8ce8b6632117c896f68605917ed8fd5b94a1b2188739cb0008093600bf0f2c7c",
   "wordpress-aruba-hispeed-cache/CVE-2025-11725.yaml": "aecd278bad9b61e9e21129880846d7a49461e308f296bcc2c47aa0188fb3cc2c",

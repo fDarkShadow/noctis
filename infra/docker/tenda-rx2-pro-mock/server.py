@@ -4,7 +4,7 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from mocklib import serve
 
 # vuln: both forms answer without a session. patched: they redirect to the login page.
-# catchall: every /goform/ path answers "load telnetd success.", whatever the form name.
+# catchall / catchall_mfg: every /goform/ path answers the telnet / ate message, whatever the form name.
 MODE = os.environ.get("TENDA_MODE", "patched")
 FORMS = {"/goform/telnet": "load telnetd success.", "/goform/ate": "load mfg success."}
 
@@ -21,8 +21,8 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
     def do_GET(self):
-        if MODE == "catchall" and self.path.startswith("/goform/"):
-            return self._send(200, "load telnetd success.")
+        if MODE.startswith("catchall") and self.path.startswith("/goform/"):
+            return self._send(200, FORMS["/goform/ate" if MODE == "catchall_mfg" else "/goform/telnet"])
         if MODE == "vuln" and self.path in FORMS:
             return self._send(200, FORMS[self.path])
         if self.path.startswith("/goform/"):

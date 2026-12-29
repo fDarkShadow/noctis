@@ -6,9 +6,9 @@ from mocklib import serve
 
 # vuln: factory password kept. patched: password changed. catchall: any account gets the station data.
 MODE = os.environ.get("AIRPOINTER_MODE", "patched")
+FULL = '\t<Product>AIRPOINTER</Product>\n\t<Protocol_Version>V2.01</Protocol_Version>\n'
 STATION = ('<?xml version="1.0" encoding="UTF-8" standalone="true"?>\n<AirpointerStationInfoData>\n'
-           '\t<Station_name>200700185</Station_name>\n\t<Product>AIRPOINTER</Product>\n'
-           '\t<Protocol_Version>V2.01</Protocol_Version>\n</AirpointerStationInfoData>\n')
+           '\t<Station_name>200700185</Station_name>\n{extra}</AirpointerStationInfoData>\n')
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -26,10 +26,11 @@ class Handler(BaseHTTPRequestHandler):
         url = urlparse(self.path)
         if url.path != "/cgi-bin/stationinfo.cgi":
             return self._send(404, "Not found")
-        q = parse_qs(url.query)
+        q = parse_qs(url.query, keep_blank_values=True)
         factory = q.get("loginstring") == ["admin"] and q.get("user_pw") == ["1AQuality"]
         if MODE == "catchall" or (MODE == "vuln" and factory):
-            return self._send(200, STATION, "text/xml")
+            # as documented, the product fields are only sent with &full
+            return self._send(200, STATION.format(extra=FULL if "full" in q else ""), "text/xml")
         self._send(200, "Login failed")
 
 
