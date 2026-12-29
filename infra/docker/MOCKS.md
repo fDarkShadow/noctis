@@ -4421,6 +4421,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cve-2025-lot6282-mock
 - shopware/CVE-2025-67648
 
+## cve-2025-lot6321-mock
+- wordpress-addonify-compare-products/CVE-2025-68023
+- wordpress-addonify-floating-cart/CVE-2025-68025
+- wordpress-addonify-wishlist/CVE-2025-68024
+- wordpress-conveythis-translate/CVE-2025-68021
+- wordpress-ghl-wizard/CVE-2025-68026
+
 ## cve-2026-lot165-mock
 - elex-request-a-quote/CVE-2026-14962
 - lz-litchi/CVE-2026-71805
