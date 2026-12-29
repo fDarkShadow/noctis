@@ -34,6 +34,8 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
     def do_GET(self):
+        if MODE == "disabled" and urlsplit(self.path).path == DIR + "/front/inventory.php":
+            return self._send(403, "Inventory is disabled")
         path = DIR + ("/public" if DOCROOT == "root" else "") + "/lib/jquery-file-upload.js.map"
         if MODE != "other" and urlsplit(self.path).path == DIR + "/js/common.js":
             zoom = "" if RELEASE < "10.0.18" else ", minZoom: 2"

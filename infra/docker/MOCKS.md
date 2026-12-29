@@ -1853,6 +1853,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wu-ftpd/CVE-2005-0256
 - xm-easy-ftp/CVE-2008-5626
 
+## banner-garden-mock
+- wordpress-banner-garden/CVE-2025-0368
+
 ## banner-mail-mock
 - ability-mail-server/CVE-2009-3445
 - alt-n-mdaemon/CVE-2008-1358
@@ -3518,6 +3521,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## clipbucket-45060-mock
 - clipbucket/CVE-2026-45060
 
+## clipbucket-65113-mock
+- clipbucket/CVE-2025-65113
+
 ## clipbucket-96272-mock
 - clipbucket/CVE-2026-96272
 
@@ -4417,6 +4423,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## cve-2025-lot6282-mock
 - shopware/CVE-2025-67648
+
+## cve-2025-lot6321-mock
+- wordpress-addonify-compare-products/CVE-2025-68023
+- wordpress-addonify-floating-cart/CVE-2025-68025
+- wordpress-addonify-wishlist/CVE-2025-68024
+- wordpress-conveythis-translate/CVE-2025-68021
+- wordpress-ghl-wizard/CVE-2025-68026
 
 ## cve-2026-lot165-mock
 - elex-request-a-quote/CVE-2026-14962
@@ -7560,6 +7573,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - geonetwork/CVE-2026-55864
 - geonetwork/CVE-2026-63219
 
+## geoserver-21621-mock
+- geoserver/CVE-2025-21621
+
+## geoserver-58175-mock
+- geoserver/CVE-2025-58175
+
 ## geoserver-entity-mock
 - geoserver/CVE-2024-34711
 
@@ -7706,6 +7725,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## glpi-inventory-mock
 - glpi/CVE-2025-21627
 - glpi/CVE-2025-24799
+- glpi/CVE-2025-59935
 - glpi/CVE-2025-64516
 
 ## glpi-lfi-mock
@@ -10371,6 +10391,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-pgs-core/CVE-2025-0853
 - wordpress-pgs-core/CVE-2025-0856
 - wordpress-photo-gallery/CVE-2024-33586
+- wordpress-photo-gallery/CVE-2025-0613
 - wordpress-piotnet-addons-for-elementor-pro/CVE-2024-33633
 - wordpress-piotnet-addons-for-elementor-pro/CVE-2024-33634
 - wordpress-piotnet-addons-for-elementor-pro/CVE-2024-33635
@@ -17786,11 +17807,15 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## juniper-screenos-mock
 - juniper-screenos/CVE-2015-7754
 
+## junos-ftp-mock
+- juniper-junos/CVE-2025-59980
+
 ## junos-snmp-version-mock
 - juniper-junos/CVE-2024-21619
 - juniper-junos/CVE-2024-30391
 - juniper-junos/CVE-2024-39537
 - juniper-junos/CVE-2024-39565
+- juniper-junos/CVE-2025-6549
 - juniper-junos/CVE-2026-101955
 - juniper-junos/CVE-2026-101983
 - juniper-junos/CVE-2026-101997
@@ -22628,6 +22653,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ninja-forms-1239-mock
 - wordpress-ninja-forms/CVE-2026-1239
+
+## ninja-instawp-stockie-mock
+- wordpress-instawp-connect/CVE-2025-66068
+- wordpress-stockie-extra/CVE-2025-64225
+- wordpress-wp-social-reviews/CVE-2025-64375
 
 ## nisd-mock
 - solaris/CVE-1999-0008
@@ -27712,6 +27742,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## spip-porte-plume-mock
 - spip/CVE-2024-7954
 
+## spiritual-gifts-survey-mock
+- wordpress-spiritual-gifts-survey/CVE-2025-0687
+
 ## splunk-5198-mock
 - splunk/CVE-2014-5198
 
@@ -28695,6 +28728,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## timelive-filedownload-mock
 - timelive/timelive-filedownload-web-config-disclosure
+
+## timetics-5919-mock
+- wordpress-timetics/CVE-2025-5919
 
 ## timetics-wp-mock
 - wordpress-timetics/CVE-2025-64268
@@ -30421,7 +30457,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wegia/CVE-2025-50201
 - wegia/CVE-2025-53091
 - wegia/CVE-2025-53529
+- wegia/CVE-2025-53820
+- wegia/CVE-2025-53822
 - wegia/CVE-2025-53938
+- wegia/CVE-2025-54076
+- wegia/CVE-2025-54077
 - wegia/CVE-2025-61665
 
 ## weidmueller-ie-sw-mock
@@ -30855,6 +30895,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-2025-lot6069-mock
 - wordpress-send-booking-invites-to-friends/CVE-2025-23600
 - wordpress-tab-my-content/CVE-2025-23601
+
+## wordpress-2025-lot6324-mock
+- wordpress-ai-engine/CVE-2025-8268
+- wordpress-designthemes-reservation/CVE-2025-69095
+- wordpress-ovatheme-events-manager/CVE-2025-7663
+- wordpress-simply-schedule-appointments/CVE-2025-69315
+- wordpress-wdv-one-page-docs/CVE-2025-68896
 
 ## wordpress-2026-lot112-mock
 - bit-integrations/CVE-2026-15006
