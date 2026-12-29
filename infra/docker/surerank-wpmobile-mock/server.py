@@ -6,7 +6,8 @@ SRW_MODE vuln     the input comes back unescaped
          patched  fixed release: the input comes back escaped
          escaped  affected version in the readme, but the input comes back escaped (surerank)
          closed   registration closed, no form: only the asset version shows the release (wpmobile)
-         inactive plugin installed but not active: only its readme is served
+         minified the comments are stripped, the input comes back unescaped (surerank)
+  inactive plugin installed but not active: only its readme is served
          other    another application reflects the input, no plugin
 """
 import html
@@ -64,9 +65,11 @@ class Handler(BaseHTTPRequestHandler):
         query = parse_qs(url.query)
         if APP == "surerank" and "s" in query:
             words = query["s"][0]
-            raw = MODE in ("vuln", "other")
+            raw = MODE in ("vuln", "other", "minified")
             title = "<title>Search Results for: %s - Lab</title>" % (words if raw else html.escape(words))
             meta = "" if MODE in ("inactive", "other") else "<!-- SureRank Meta Data -->\n<!-- /SureRank Meta Data -->\n"
+            if MODE == "minified":
+                meta = '<script type="application/ld+json" id="surerank-schema">{}</script>\n'
             return self._page(meta + title)
         self._page("<title>Lab</title>")
 
@@ -74,7 +77,7 @@ class Handler(BaseHTTPRequestHandler):
         length = int(self.headers.get("Content-Length") or 0)
         form = parse_qs(self.rfile.read(length).decode("utf-8", "replace"))
         query = parse_qs(urlsplit(self.path).query)
-        if APP != "wpmobile" or query.get("wpapp_shortcode") != ["wpapp_login"]:
+        if APP != "wpmobile" or query.get("wpapp_shortcode") != ["wpapp_login"] or self.headers.get("X-WPAPPNINJA") != "1":
             return self.do_GET()
         name = form.get("uname", [""])[0]
         value = name.replace('"', '\\"') if MODE in ("vuln", "other") else html.escape(name)
