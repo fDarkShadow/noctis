@@ -2095,6 +2095,7 @@ group "default" {
     "goanywhere-0669-mock",
     "goanywhere-license-mock",
     "goanywhere-mock",
+    "gobackup-mock",
     "gocast-mock",
     "gocd-mock",
     "godoxy-mock",
@@ -4288,6 +4289,7 @@ group "default" {
     "pcanywhere-data-tcp-mock",
     "pcanywhere-status-udp-mock",
     "pccs-mysqladm-mock",
+    "pclink-mock",
     "pcp-pmproxy-mock",
     "pcworx-tcp-detect-mock",
     "pdfding-mock",
@@ -26373,6 +26375,15 @@ target "goanywhere-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "gobackup-mock" {
+  name       = "gobackup-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/gobackup-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/gobackup-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "gocast-mock" {
   name       = "gocast-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -45992,6 +46003,15 @@ target "pccs-mysqladm-mock" {
   context    = "../docker/pccs-mysqladm-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/pccs-mysqladm-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "pclink-mock" {
+  name       = "pclink-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pclink-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pclink-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
