@@ -768,6 +768,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - andsoft-etms/CVE-2025-59749
 - andsoft-etms/CVE-2025-59750
 - andsoft-etms/CVE-2025-59751
+- andsoft-etms/CVE-2025-59762
+- andsoft-etms/CVE-2025-59763
+- andsoft-etms/CVE-2025-59764
+- andsoft-etms/CVE-2025-59765
+- andsoft-etms/CVE-2025-59766
 
 ## angular-base64-upload-mock
 - angular-base64-upload/CVE-2024-42640
