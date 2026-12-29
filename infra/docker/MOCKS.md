@@ -772,6 +772,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## anodyne-simm-mock
 - anodyne-simm/CVE-2010-2313
 
+## anonymous-admin-action-mock
+- wordpress-widget-manager-light/CVE-2025-31768
+- wordpress-woo-tumblog/CVE-2025-31729
+
 ## ansibleforms-mock
 - ansibleforms/CVE-2026-73969
 
@@ -13773,6 +13777,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-anotte-theme/CVE-2025-49436
 - wordpress-anual-archive/CVE-2023-0178
 - wordpress-ap-honeypot/CVE-2025-58855
+- wordpress-append-content/CVE-2025-31780
 - wordpress-apppresser/CVE-2026-121852
 - wordpress-ar-for-woocommerce/CVE-2026-14352
 - wordpress-ar-for-wordpress/CVE-2026-14327
@@ -14576,6 +14581,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-metform/CVE-2023-1843
 - wordpress-metform/CVE-2023-2517
 - wordpress-mg-parallax-slider/CVE-2025-22330
+- wordpress-migrate-shopify-to-woocommerce/CVE-2025-31795
 - wordpress-miniorange-oauth-20-server/CVE-2026-65520
 - wordpress-miniorange-otp-verification/CVE-2026-14245
 - wordpress-miniorange-saml/CVE-2026-15013
@@ -14909,6 +14915,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-review-slider-pro/CVE-2026-8441
 - wordpress-revivenews-theme/CVE-2024-43974
 - wordpress-revolut-gateway/CVE-2024-8678
+- wordpress-richtexteditor/CVE-2025-31736
 - wordpress-rightway-theme/CVE-2026-22330
 - wordpress-rng-refresh/CVE-2025-23488
 - wordpress-royal-elementor-addons/CVE-2022-4102
