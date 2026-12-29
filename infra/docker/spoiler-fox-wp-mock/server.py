@@ -85,7 +85,8 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(400, "0")
 
         if path == "/":
-            tags = '<script src="/wp-includes/js/jquery/jquery.min.js?ver=3.7.1"></script>'
+            tags = ('<script src="/wp-includes/js/%s?ver=3.7.1"></script>'
+                    % ("wp-embed.min.js" if MODE == "corever" else "jquery/jquery.min.js"))
             if installed:
                 base = f"{PREFIX}/wp-content/plugins/{slug}"
                 tags += f'<script src="{base}/includes/js/select2.min.js?ver=4.0.13"></script>'
