@@ -1048,6 +1048,7 @@ group "default" {
     "corehttp-mock",
     "coreshop-mock",
     "cors-anywhere-mock",
+    "cost-calculator-builder-62049-mock",
     "cost-calculator-builder-pro-mock",
     "cost-calculator-pro-11939-mock",
     "cotonti-91939-mock",
@@ -3242,6 +3243,7 @@ group "default" {
     "lot6308-mock",
     "lot6322-wp-mock",
     "lot6323-wp-mock",
+    "lot6331-mock",
     "lot654-multi-mock",
     "lot678-sqli-mock",
     "lot682-sqli-mock",
@@ -3411,6 +3413,7 @@ group "default" {
     "mcp-memory-service-mock",
     "mcp-memory-sse-mock",
     "mcp-python-interpreter-mock",
+    "mcp-server-data-exploration-mock",
     "mcp-toolbox-115487-mock",
     "mcp-toolbox-93328-mock",
     "mcp-toolbox-mock",
@@ -4780,6 +4783,7 @@ group "default" {
     "quixplorer-download-mock",
     "quixplorer-mock",
     "quiz-maker-6028-mock",
+    "quiz-survey-master-9637-mock",
     "quotes-htaccess-dbtables-codice-leaflet-mock",
     "quotes-llama-56062-mock",
     "qwen-agent-mock",
@@ -6208,6 +6212,7 @@ group "default" {
     "wegia-control-mock",
     "wegia-login-mock",
     "wegia-mock",
+    "wegia-xss-mock",
     "weidmueller-ie-sw-mock",
     "weidmueller-router-mock",
     "weiphp-mock",
@@ -7229,6 +7234,7 @@ group "default" {
     "wp-lot6300-mock",
     "wp-lot631-mock",
     "wp-lot6319-mock",
+    "wp-lot6332-mock",
     "wp-lot711-2026-mock",
     "wp-ltl-status-reflect-mock",
     "wp-mailpoet-4725-mock",
@@ -17029,6 +17035,15 @@ target "cors-anywhere-mock" {
   context    = "../docker/cors-anywhere-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cors-anywhere-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cost-calculator-builder-62049-mock" {
+  name       = "cost-calculator-builder-62049-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cost-calculator-builder-62049-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cost-calculator-builder-62049-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -36666,6 +36681,15 @@ target "lot6323-wp-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "lot6331-mock" {
+  name       = "lot6331-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lot6331-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lot6331-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "lot654-multi-mock" {
   name       = "lot654-multi-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -38183,6 +38207,15 @@ target "mcp-python-interpreter-mock" {
   context    = "../docker/mcp-python-interpreter-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mcp-python-interpreter-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mcp-server-data-exploration-mock" {
+  name       = "mcp-server-data-exploration-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mcp-server-data-exploration-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mcp-server-data-exploration-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -50423,6 +50456,15 @@ target "quiz-maker-6028-mock" {
   context    = "../docker/quiz-maker-6028-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/quiz-maker-6028-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "quiz-survey-master-9637-mock" {
+  name       = "quiz-survey-master-9637-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/quiz-survey-master-9637-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/quiz-survey-master-9637-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -63198,6 +63240,15 @@ target "wegia-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wegia-xss-mock" {
+  name       = "wegia-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wegia-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wegia-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "weidmueller-ie-sw-mock" {
   name       = "weidmueller-ie-sw-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -72381,6 +72432,15 @@ target "wp-lot6319-mock" {
   context    = "../docker/wp-lot6319-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-lot6319-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-lot6332-mock" {
+  name       = "wp-lot6332-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-lot6332-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-lot6332-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
