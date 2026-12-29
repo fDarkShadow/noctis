@@ -784,6 +784,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## anodyne-simm-mock
 - anodyne-simm/CVE-2010-2313
 
+## anon-proxy-server-mock
+- anon-proxy-server/CVE-2025-41356
+- anon-proxy-server/CVE-2025-41357
+
 ## anonymous-admin-action-mock
 - wordpress-widget-manager-light/CVE-2025-31768
 - wordpress-woo-tumblog/CVE-2025-31729
@@ -4223,6 +4227,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-booking-system/CVE-2024-8797
 
 ## customer-support-system-mock
+- sourcecodester-customer-support-system/CVE-2025-40729
 - sourcecodester-customer-support-system/CVE-2025-70141
 
 ## cuteflow-mock
@@ -7854,6 +7859,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## gotenberg-2026-mock
 - gotenberg/CVE-2026-42589
+
+## governalia-mock
+- governalia/CVE-2025-40700
 
 ## gozen-forms-mock
 - wordpress-gozen-forms/CVE-2025-6782
@@ -11990,6 +11998,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - meddream-pacs/CVE-2018-25372
 - meddream-pacs/CVE-2025-36556
 - meddream-pacs/CVE-2025-46270
+- meddream-pacs/CVE-2025-54157
+- meddream-pacs/CVE-2025-54495
+- meddream-pacs/CVE-2025-54778
+- meddream-pacs/CVE-2025-54814
+- meddream-pacs/CVE-2025-54817
 - mediawiki/CVE-2012-4377
 - mediawiki/CVE-2012-4378
 - mediawiki/CVE-2012-4379
@@ -20822,6 +20835,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - moodle/CVE-2024-43439
 
 ## moodle-jmol-mock
+- moodle/CVE-2025-34031
 - moodle/CVE-2025-34032
 
 ## moodle-mock
@@ -25825,6 +25839,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-quirky-theme/CVE-2025-69148
 - wordpress-top-dog-theme/CVE-2025-69149
 
+## quiter-gateway-mock
+- quiter-gateway/CVE-2025-40719
+- quiter-gateway/CVE-2025-40720
+
 ## quixplorer-download-mock
 - quixplorer/quixplorer-download-item-directory-traversal
 
@@ -27848,6 +27866,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sourcecodester-hrm-mock
 - sourcecodester-hrm/CVE-2025-40683
 - sourcecodester-hrm/CVE-2025-40684
+- sourcecodester-hrm/CVE-2025-40686
 
 ## sourcecodester-hrms-mock
 - sourcecodester-hrms/CVE-2025-40685
@@ -28243,6 +28262,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## suitecrm-export-mock
 - suitecrm/CVE-2022-50589
+
+## suitecrm-referer-mock
+- suitecrm/CVE-2025-41384
 
 ## sulu-mock
 - sulu/CVE-2024-47617

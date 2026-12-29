@@ -36,7 +36,7 @@ class Handler(BaseHTTPRequestHandler):
             block = "<script>\n\tvar queryParams = " + params + ";\n"
         else:
             block = ('<div id="queryParamsJsonData" style="display:none;" data-json="' + html.escape(params) +
-                     '"></div>\n<script>\n')
+                     '"></div>\n<script>\n\tvar queryParams = JSON.parse(document.getElementById("queryParamsJsonData").dataset.json);\n')
         return self._send(200, '<html><head><title>ONLYOFFICE</title></head><body><div id="iframeEditor"></div>\n' +
                           block + 'new DocsAPI.DocEditor("iframeEditor", {});\n</script></body></html>')
 
