@@ -17,6 +17,18 @@ def readme(title, stable):
     return "\ufeff=== %s ===\nStable tag: %s\n\n== Changelog ==\n\n= %s =\n* Update.\n" % (title, stable, stable)
 
 
+def avcp_readme():
+    # stale: 7.7.1 as published (headers still say 7.7). trunk: 6.5.2 as published. old: a pre-6 title.
+    title, header, stable, log = {
+        "stale": ("ANAC XML Bandi di Gara", "7.7", "7.7", "7.7.1 2025-11-04"),
+        "trunk": ("ANAC XML Bandi di Gara", "6.5.2", "trunk", "20/10/2013"),
+        "old": ("AVCP XML Bandi di Gara", "5.2.5", "5.2.5", "20/10/2013"),
+        "patched": ("ANAC XML Bandi di Gara", "7.7.1", "7.7.1", "7.7.1 2025-11-04"),
+        "other": ("Other Plugin", "7.7", "7.7", "7.7 20250917"),
+    }.get(MODE, ("ANAC XML Bandi di Gara", "7.7", "7.7", "7.7 20250917"))
+    return "\ufeff=== %s ===\nVersion: %s\nStable tag: %s\n\n== Changelog ==\n\n= %s =\n* Update.\n" % (title, header, stable, log)
+
+
 def files():
     theme = os.environ.get("LOT6247_THEME_VERSION") or ("7.0.9" if FIXED else "7.0")
     name = "Restaurant" if MODE == "other" else "Grand Restaurant"
@@ -25,8 +37,7 @@ def files():
         "/wp-content/themes/grandrestaurant/style.css": "/*\nTheme Name: %s\nVersion: %s\n*/\n" % (name, theme),
         PLUGINS + "import-from-yml/readme.txt": readme("Other Plugin" if other else "Import from YML",
                                                        "4.0.0" if FIXED else "3.1.17"),
-        PLUGINS + "avcp/readme.txt": readme("Other Plugin" if other else "ANAC XML Bandi di Gara",
-                                            "7.7.1" if FIXED else "7.7"),
+        PLUGINS + "avcp/readme.txt": avcp_readme(),
     }
     if MODE not in ("noreadme", "libs"):
         out[GCPT + "readme.txt"] = readme("Other Plugin" if other else "Grand Conference Theme Custom Post Type",
