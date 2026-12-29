@@ -13335,6 +13335,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - rconfig/CVE-2021-29004
 - rconfig/CVE-2021-29006
 - rconfig/CVE-2022-44384
+- redcap/CVE-2025-23110
 - redcap/CVE-2026-90817
 - redvector/CVE-2026-136168
 - rembg/CVE-2026-115924
@@ -14203,6 +14204,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-dyn-business-panel/CVE-2024-13055
 - wordpress-easy-appointments/CVE-2026-2262
 - wordpress-easy-automatic-newsletter/CVE-2025-23879
+- wordpress-easy-custom-admin-bar/CVE-2025-2479
 - wordpress-easy-fancybox/CVE-2019-16524
 - wordpress-easy-gallery-odihost/CVE-2025-23487
 - wordpress-easy-invoice/CVE-2025-6324
@@ -14903,6 +14905,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-photo-gallery/CVE-2022-1394
 - wordpress-photo-gallery/CVE-2022-4058
 - wordpress-photo-gallery/CVE-2023-1427
+- wordpress-photo-gallery/CVE-2025-2269
 - wordpress-photo-image-gallery/CVE-2025-27291
 - wordpress-photography-theme/CVE-2025-64217
 - wordpress-picu/CVE-2026-104406
