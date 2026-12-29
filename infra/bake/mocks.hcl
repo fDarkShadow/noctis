@@ -88,6 +88,7 @@ group "default" {
     "admidio-htaccess-mock",
     "admidio-mock",
     "admin-news-tools-mock",
+    "admin-xss-readme-mock",
     "adminer-43960-mock",
     "adminer-dsn-mock",
     "adminsystems-cms-mock",
@@ -3201,6 +3202,7 @@ group "default" {
     "lot6242-mock",
     "lot6247-mock",
     "lot6267-mock",
+    "lot6275-mock",
     "lot654-multi-mock",
     "lot678-sqli-mock",
     "lot682-sqli-mock",
@@ -6627,6 +6629,7 @@ group "default" {
     "wordpress-lot6224-mock",
     "wordpress-lot6243-mock",
     "wordpress-lot6256-mock",
+    "wordpress-lot6270-mock",
     "wordpress-lot634-mock",
     "wordpress-lot638-mock",
     "wordpress-lot69-mock",
@@ -7152,6 +7155,7 @@ group "default" {
     "wp-lot6201-mock",
     "wp-lot6253-mock",
     "wp-lot6265-mock",
+    "wp-lot6272-mock",
     "wp-lot628-mock",
     "wp-lot631-mock",
     "wp-lot711-2026-mock",
@@ -7325,6 +7329,7 @@ group "default" {
     "wpstorecart-3576-mock",
     "wpstorecart-84099-mock",
     "wpswings-49265-mock",
+    "wpt-lot6268-mock",
     "wpticket-15011-mock",
     "wptobe-signinup-mock",
     "wptouch-path-disclosure-mock",
@@ -8357,6 +8362,15 @@ target "admin-news-tools-mock" {
   context    = "../docker/admin-news-tools-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/admin-news-tools-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "admin-xss-readme-mock" {
+  name       = "admin-xss-readme-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/admin-xss-readme-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/admin-xss-readme-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -36218,6 +36232,15 @@ target "lot6267-mock" {
   context    = "../docker/lot6267-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/lot6267-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "lot6275-mock" {
+  name       = "lot6275-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lot6275-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lot6275-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -66890,6 +66913,15 @@ target "wordpress-lot6256-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-lot6270-mock" {
+  name       = "wordpress-lot6270-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-lot6270-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-lot6270-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-lot634-mock" {
   name       = "wordpress-lot634-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -71615,6 +71647,15 @@ target "wp-lot6265-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wp-lot6272-mock" {
+  name       = "wp-lot6272-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-lot6272-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-lot6272-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wp-lot628-mock" {
   name       = "wp-lot628-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -73169,6 +73210,15 @@ target "wpswings-49265-mock" {
   context    = "../docker/wpswings-49265-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wpswings-49265-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wpt-lot6268-mock" {
+  name       = "wpt-lot6268-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wpt-lot6268-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wpt-lot6268-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
