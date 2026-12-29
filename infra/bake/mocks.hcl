@@ -6206,6 +6206,7 @@ group "default" {
     "wegia-control-mock",
     "wegia-login-mock",
     "wegia-mock",
+    "wegia-xss-mock",
     "weidmueller-ie-sw-mock",
     "weidmueller-router-mock",
     "weiphp-mock",
@@ -63175,6 +63176,15 @@ target "wegia-mock" {
   context    = "../docker/wegia-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wegia-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wegia-xss-mock" {
+  name       = "wegia-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wegia-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wegia-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
