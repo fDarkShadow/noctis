@@ -5416,6 +5416,7 @@ group "default" {
     "support-log-export-wp-mock",
     "supportcenter-plus-homepage-xss-mock",
     "suremembers-12434-mock",
+    "surerank-wpmobile-mock",
     "surgeftp-admin-mock",
     "surgeldap-mock",
     "surgemail-3201-mock",
@@ -55980,6 +55981,15 @@ target "suremembers-12434-mock" {
   context    = "../docker/suremembers-12434-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/suremembers-12434-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "surerank-wpmobile-mock" {
+  name       = "surerank-wpmobile-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/surerank-wpmobile-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/surerank-wpmobile-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
