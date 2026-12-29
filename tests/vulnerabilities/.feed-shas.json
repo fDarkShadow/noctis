@@ -21240,5 +21240,10 @@
   "manikandan-school-management-system/CVE-2025-65134.yaml": "3b951f9531b9ebbfcff00714260cedc03cddefcdee878178942678aaa189a27f",
   "manikandan-school-management-system/CVE-2025-65136.yaml": "802c673fa41f6c0e4da79fc7b8a4dbbdefe543b64836f1de35072f1670b8a12d",
   "suitecrm/CVE-2025-54786.yaml": "1a12650940a3320382c2503d1853d039877b1062e31ef9ad14c202a55693a239",
-  "suitecrm/CVE-2025-64491.yaml": "5476816f0de8d058013c857919beb067b9f953da866316fda0a9541585a883aa"
+  "suitecrm/CVE-2025-64491.yaml": "5476816f0de8d058013c857919beb067b9f953da866316fda0a9541585a883aa",
+  "wordpress-b-slider/CVE-2025-54734.yaml": "27317f801775f483cfbccbd2331e3934d7694d525409e7f31626d95bc79a65ff",
+  "wordpress-colorway-theme/CVE-2025-59003.yaml": "419ee2e3a1bda998947e1cc8ac24ffac3041a79b77e97b9d8879a4306d9378a9",
+  "wordpress-download-after-email/CVE-2025-54743.yaml": "7e54f3c3bb9177fcfcb626da8ba4af0afaff9f16f168c95ce89f9f9bfb574e58",
+  "wordpress-shopmagic/CVE-2025-59578.yaml": "5d52757278f8527ec5b7da758878e153d79fcf0b853a9fb2614701e83fbf5de6",
+  "wordpress-sureforms/CVE-2025-5921.yaml": "f2b0485e8b4dca461271027b7e1615f924a6294006095ba5f8ad38d3c413e75c"
 }
