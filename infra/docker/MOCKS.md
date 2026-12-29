@@ -7443,6 +7443,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## geekybot-mock
 - wordpress-geeky-bot/CVE-2026-40772
 
+## gefen-webfwc-mock
+- gefen/CVE-2025-25504
+
 ## gegabyte-nge-joomla-mock
 - joomla-myprojects/CVE-2017-20253
 - joomla-nextgen-editor/CVE-2017-20252
@@ -19304,6 +19307,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-mass-custom-fields-manager/CVE-2025-23430
 - wordpress-snippy/CVE-2025-23803
 - wordpress-wp-service-payment-form-authorizenet/CVE-2025-23804
+
+## lot6294-wp-mock
+- wordpress-awesome-responsive-photo-gallery/CVE-2025-24697
+- wordpress-linet-erp-woocommerce-integration/CVE-2025-24594
+- wordpress-setup-default-feature-image/CVE-2025-24642
+- wordpress-wpguppy/CVE-2025-24643
 
 ## lot654-multi-mock
 - joomla-balbooa-forms/CVE-2021-47930

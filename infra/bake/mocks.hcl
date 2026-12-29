@@ -2004,6 +2004,7 @@ group "default" {
     "geccbblite-mock",
     "geeklog-1470-mock",
     "geekybot-mock",
+    "gefen-webfwc-mock",
     "gegabyte-nge-joomla-mock",
     "gemitel-mock",
     "gen3c-mock",
@@ -3205,6 +3206,7 @@ group "default" {
     "lot6267-mock",
     "lot6273-wp-mock",
     "lot6275-mock",
+    "lot6294-wp-mock",
     "lot654-multi-mock",
     "lot678-sqli-mock",
     "lot682-sqli-mock",
@@ -25518,6 +25520,15 @@ target "geekybot-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "gefen-webfwc-mock" {
+  name       = "gefen-webfwc-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/gefen-webfwc-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/gefen-webfwc-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "gegabyte-nge-joomla-mock" {
   name       = "gegabyte-nge-joomla-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -36262,6 +36273,15 @@ target "lot6275-mock" {
   context    = "../docker/lot6275-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/lot6275-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "lot6294-wp-mock" {
+  name       = "lot6294-wp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lot6294-wp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lot6294-wp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
