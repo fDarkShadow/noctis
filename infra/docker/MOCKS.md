@@ -18387,6 +18387,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## lazyown-mock
 - lazyown/CVE-2026-68502
 
+## lb-link-cpe300m-mock
+- lb-link/CVE-2025-51569
+
 ## lcdproc-detect-mock
 - lcdproc/lcdproc-detect
 
@@ -27756,6 +27759,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - sparkview/CVE-2026-6213
 - sparkview/CVE-2026-8326
 
+## spatialreference-mock
+- spatialreference/CVE-2025-50690
+
 ## spcdm-10737-mock
 - wordpress-sp-client-document-manager/CVE-2026-10737
 
@@ -36557,6 +36563,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ztree-mock
 - ztree/ztree-getnodesforbigdata-xss
+
+## zucchetti-adhoc-mock
+- zucchetti-ad-hoc-infinity/CVE-2025-52180
+- zucchetti-ad-hoc-revolution/CVE-2025-52179
 
 ## zwickroell-tdm-mock
 - zwickroell-test-data-management/CVE-2026-29522
