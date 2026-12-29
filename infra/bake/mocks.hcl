@@ -913,6 +913,7 @@ group "default" {
     "clipbucket-2102-mock",
     "clipbucket-4187-mock",
     "clipbucket-45060-mock",
+    "clipbucket-65113-mock",
     "clipbucket-96272-mock",
     "clipbucket-mock",
     "clipbucket-v5-mock",
@@ -3220,6 +3221,7 @@ group "default" {
     "lot6275-mock",
     "lot6281-mock",
     "lot6287-mock",
+    "lot6316-wp-mock",
     "lot654-multi-mock",
     "lot678-sqli-mock",
     "lot682-sqli-mock",
@@ -15778,6 +15780,15 @@ target "clipbucket-45060-mock" {
   context    = "../docker/clipbucket-45060-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/clipbucket-45060-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "clipbucket-65113-mock" {
+  name       = "clipbucket-65113-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/clipbucket-65113-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/clipbucket-65113-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -36426,6 +36437,15 @@ target "lot6287-mock" {
   context    = "../docker/lot6287-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/lot6287-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "lot6316-wp-mock" {
+  name       = "lot6316-wp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lot6316-wp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lot6316-wp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
