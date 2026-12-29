@@ -4718,6 +4718,7 @@ group "default" {
     "prime-cms-mock",
     "primefaces-1000486-mock",
     "print-invoice-56060-mock",
+    "print-shop-pro-mock",
     "printenv-cgi-exposed-mock",
     "prochatrooms-mock",
     "proconos-detect-mock",
@@ -4834,6 +4835,7 @@ group "default" {
     "qwerty-cms-mock",
     "qwik-mock",
     "qwikiwiki-mock",
+    "qwizcards-mock",
     "r2r-mock",
     "rabbitmq-9494-mock",
     "rabbitmq-amqp-detect-mock",
@@ -49954,6 +49956,15 @@ target "print-invoice-56060-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "print-shop-pro-mock" {
+  name       = "print-shop-pro-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/print-shop-pro-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/print-shop-pro-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "printenv-cgi-exposed-mock" {
   name       = "printenv-cgi-exposed-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -50987,6 +50998,15 @@ target "qwikiwiki-mock" {
   context    = "../docker/qwikiwiki-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/qwikiwiki-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "qwizcards-mock" {
+  name       = "qwizcards-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/qwizcards-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/qwizcards-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
