@@ -15707,7 +15707,7 @@
   "wordpress-couponxxl/CVE-2025-52725.yaml": "8c662a787b01c321221f9019d346e5df4310c9a24cf6295be17393a994f875d3",
   "wordpress-course-booking-system/CVE-2025-22785.yaml": "3691f0cf63b948d4df42c024167c9ab8ea08eb261f4c3c9307c6729e713fc014",
   "wordpress-course-builder-theme/CVE-2025-48336.yaml": "92625342d00dfc91b4b494555ab2c067b8cdc2dba37b3987228390aba48012d7",
-  "wordpress-court-reservation/CVE-2025-68852.yaml": "4ffa6e05c23e56822fe144cb5ceb21343b1b8973011291548c51b0121a3f2dd0",
+  "wordpress-court-reservation/CVE-2025-68852.yaml": "4c10030caed081df864cbb0f032e3d0f901ae3337b368eb057e6b438e80885c2",
   "wordpress-id-arrays/CVE-2025-68854.yaml": "07e872bf67b9852f51d7891192f58221a476095f7dbda9635d042b47ce6d6d3a",
   "wordpress-mopinion-feedback-form/CVE-2025-68856.yaml": "824bdb97492b3ca6df69dfb1251bd52484ea20cd8b07e6e43bafd2c43bcfe6b8",
   "wordpress-okay-toolkit/CVE-2025-68851.yaml": "46b4066c5d505e668c1cedb19f00be68977b5d7c7c56505eab5847af1f4a80a3",

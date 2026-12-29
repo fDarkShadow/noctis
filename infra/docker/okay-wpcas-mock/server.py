@@ -25,8 +25,8 @@ def files():
         PLUGINS + "okay-toolkit/readme.txt": readme(
             "Okay Toolkit", "okaythemes", "2.4" if FIXED else "2.3", "v2.3 - Jan 1st, 2014"),
         PLUGINS + "court-reservation/readme.txt": readme(
-            "Court Reservation - Tennis Booking", "webmuehle", "1.11.0" if FIXED else "1.10.13",
-            "1.11.0" if FIXED else "1.10.13"),
+            "Court Reservation - Tennis Booking", "webmuehle", "1.12.4" if FIXED else "1.11.1",
+            "1.12.4" if FIXED else "1.11.1"),
         PLUGINS + "id-arrays/readme.txt": readme(
             "Plugin Name", "harman79", "trunk", "2.2" if FIXED else "2.1.2"),
         PLUGINS + "mopinion-feedback-form/README.txt": readme(
