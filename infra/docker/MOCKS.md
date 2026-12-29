@@ -31331,6 +31331,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-ars-affiliate-page-mock
 - wordpress-ars-affiliate-page/CVE-2024-12098
 
+## wordpress-artibot-12078-mock
+- wordpress-artibot/CVE-2025-12078
+
 ## wordpress-asset-manager-52326-mock
 - wordpress/asset-manager-upload-version
 
@@ -31823,6 +31826,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-ezoic-mock
 - wordpress-ezoic/CVE-2026-32481
 
+## wordpress-facebook-auto-publish-12064-mock
+- wordpress-facebook-auto-publish/CVE-2025-12064
+
 ## wordpress-fancywp-starter-templates-13924-mock
 - wordpress-fancywp-starter-templates/CVE-2024-13924
 
@@ -32063,6 +32069,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-library-management-system-mock
 - wordpress-library-management-system/CVE-2025-12707
 - wordpress-library-management-system/CVE-2026-12582
+
+## wordpress-linkedin-auto-publish-12077-mock
+- wordpress-linkedin-auto-publish/CVE-2025-12077
 
 ## wordpress-listivo-theme-xss-mock
 - wordpress-listivo-theme/CVE-2024-13867
@@ -33065,6 +33074,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-social-discussions-mock
 - wordpress/wordpress-social-discussions-path-disclosure
 
+## wordpress-social-media-auto-publish-12076-mock
+- wordpress-social-media-auto-publish/CVE-2025-12076
+
 ## wordpress-software-issue-manager-mock
 - wordpress-software-issue-manager/CVE-2026-12877
 
@@ -33467,6 +33479,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-wp-members-mock
 - wordpress-wp-members/wp-members-register-xss
+
+## wordpress-wp-oauth-12021-mock
+- wordpress-wp-oauth/CVE-2025-12021
 
 ## wordpress-wp-photo-album-plus-4037-mock
 - wordpress-wp-photo-album-plus/CVE-2024-4037

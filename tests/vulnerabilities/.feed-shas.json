@@ -1,4 +1,9 @@
 {
+  "wordpress-wp-oauth/CVE-2025-12021.yaml": "d19b8c475ecdf1a84f986300256034358b019679f4c0780d894a4207f3b3d6fc",
+  "wordpress-social-media-auto-publish/CVE-2025-12076.yaml": "8add38bcbd2a7be5e7d680b10ec5916eacb12edffe6d74beb1904b12facad30b",
+  "wordpress-linkedin-auto-publish/CVE-2025-12077.yaml": "33b35eceb63da9b4299d35e182a19df147c4c56b4485f866e50baad889f510d1",
+  "wordpress-facebook-auto-publish/CVE-2025-12064.yaml": "7ab70f77e349ec15161100e80def667f701e252f0ee4d4a0c5e711b9b96cce64",
+  "wordpress-artibot/CVE-2025-12078.yaml": "cd4a1dc8c6e4169987e322c692ff0db8b8ff42d7f8fa558289e3e51785ef0670",
   "caido/CVE-2025-53834.yaml": "595a31841eed5eda7079df233c75ee115ebf781393f36c1cca54f73769a70119",
   "ibm-doors-web-access/CVE-2025-0152.yaml": "75ee294baa5dc7a567774490d097babefc737c7b42c229da3aaaef8f58d983cc",
   "wordpress-ai-engine/CVE-2025-8268.yaml": "7d831089357c870fd434d648dc4160e0d5948e644b35a8d219786143948a5131",
