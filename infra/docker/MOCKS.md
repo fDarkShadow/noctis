@@ -19246,6 +19246,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-grandrestaurant-theme/CVE-2025-67922
 - wordpress-import-from-yml/CVE-2025-64232
 
+## lot6267-mock
+- wordpress-artale-theme/CVE-2025-69152
+- wordpress-grandcarrental-theme/CVE-2025-69151
+- wordpress-spalab-theme/CVE-2025-69154
+- wordpress-sweetdate-core/CVE-2025-69140
+- wordpress-trendytravel-theme/CVE-2025-69153
+
 ## lot654-multi-mock
 - joomla-balbooa-forms/CVE-2021-47930
 - opencart-tmd-vendor-system/CVE-2021-47928
