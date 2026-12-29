@@ -2992,6 +2992,7 @@ group "default" {
     "learndash-cnc-upc-muzaara-mock",
     "learnpress-2024-mock",
     "learnpress-ajax-nonce-mock",
+    "leed-mock",
     "leemons-mock",
     "legacy-2021-rce-sqli-mock",
     "legacy-upload-2012-mock",
@@ -3066,6 +3067,7 @@ group "default" {
     "literadius-mock",
     "litespeed-2333-mock",
     "litmus-mcp-mock",
+    "little-backup-box-mock",
     "littlephpgallery-mock",
     "live555-http-detect-mock",
     "livebos-mock",
@@ -5267,6 +5269,7 @@ group "default" {
     "softnas-cloud-detect-mock",
     "softperfect-bandwidth-manager-54182-mock",
     "sogo-127111-mock",
+    "sogo-160954-mock",
     "solarwinds-fsm-detect-mock",
     "solarwinds-fsm-mock",
     "solarwinds-lem-web-detect-mock",
@@ -5584,6 +5587,7 @@ group "default" {
     "terramaster-upload-mock",
     "terrascan-mock",
     "testimonial-visitor-sensor-wp-mock",
+    "testlink-160967-mock",
     "testlink-7668-mock",
     "testlink-sqli-mock",
     "tetrinet-detect-mock",
@@ -34369,6 +34373,15 @@ target "learnpress-ajax-nonce-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "leed-mock" {
+  name       = "leed-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/leed-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/leed-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "leemons-mock" {
   name       = "leemons-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -35028,6 +35041,15 @@ target "litmus-mcp-mock" {
   context    = "../docker/litmus-mcp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/litmus-mcp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "little-backup-box-mock" {
+  name       = "little-backup-box-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/little-backup-box-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/little-backup-box-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -54706,6 +54728,15 @@ target "sogo-127111-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "sogo-160954-mock" {
+  name       = "sogo-160954-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sogo-160954-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sogo-160954-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "solarwinds-fsm-detect-mock" {
   name       = "solarwinds-fsm-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -57537,6 +57568,15 @@ target "testimonial-visitor-sensor-wp-mock" {
   context    = "../docker/testimonial-visitor-sensor-wp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/testimonial-visitor-sensor-wp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "testlink-160967-mock" {
+  name       = "testlink-160967-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/testlink-160967-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/testlink-160967-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
