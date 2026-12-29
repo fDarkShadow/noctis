@@ -28256,6 +28256,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - squirrelmail/squirrelmail-read-body-xss
 
 ## ssh-kexinit-mock
+- general/CVE-2002-20001
 - general/ssh-post-quantum-kex
 - general/ssh-weak-algorithms
 

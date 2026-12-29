@@ -1,4 +1,5 @@
 {
+  "CVE-2002-20001": {"primary":[7.5],"secondary":[]},
   "CVE-2025-65790": {"primary":[],"secondary":[6.1]},
   "CVE-2025-65465": {"primary":[],"secondary":[6.1]},
   "CVE-2025-65233": {"primary":[],"secondary":[6.1]},
@@ -10567,6 +10568,7 @@
   "CVE-2026-0702": {"primary":[],"secondary":[7.5]},
   "CVE-2026-0740": {"primary":[],"secondary":[9.8]},
   "CVE-2026-0953": {"primary":[],"secondary":[9.8]},
+  "CVE-2026-106587": {"primary":[3.3],"secondary":[3.6]},
   "CVE-2026-132068": {"primary":[],"secondary":[]},
   "CVE-2026-145722": {"primary":[],"secondary":[]},
   "CVE-2026-149000": {"primary":[],"secondary":[]},
