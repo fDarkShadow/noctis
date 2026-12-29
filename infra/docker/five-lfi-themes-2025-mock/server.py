@@ -5,6 +5,7 @@ WPT_PRODUCT: remons | north | werkstatt | peakshops | molla
 WPT_MODE:    vuln (last affected version) | patched (first version above the affected range)
 WPT_VARIANT: "" | other (same path, another theme) | namesake (same theme name, another author)
 WPT_PREFIX:  WordPress sub-directory, e.g. /wordpress
+WPT_VERSION: overrides the announced version
 """
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -21,6 +22,7 @@ THEMES = {
 PRODUCT = os.environ.get("WPT_PRODUCT", "remons")
 SLUG, NAME, VENDOR, LAST, NEXT = THEMES[PRODUCT]
 VERSION = LAST if os.environ.get("WPT_MODE", "patched") == "vuln" else NEXT
+VERSION = os.environ.get("WPT_VERSION") or VERSION
 if os.environ.get("WPT_VARIANT", "") == "other":
     NAME = "Twenty Twenty-Four"
 AUTHOR = "Example" if os.environ.get("WPT_VARIANT", "") == "namesake" else VENDOR
