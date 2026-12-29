@@ -3240,6 +3240,7 @@ group "default" {
     "lot6308-mock",
     "lot6322-wp-mock",
     "lot6323-wp-mock",
+    "lot6331-mock",
     "lot654-multi-mock",
     "lot678-sqli-mock",
     "lot682-sqli-mock",
@@ -4778,6 +4779,7 @@ group "default" {
     "quixplorer-download-mock",
     "quixplorer-mock",
     "quiz-maker-6028-mock",
+    "quiz-survey-master-9637-mock",
     "quotes-htaccess-dbtables-codice-leaflet-mock",
     "quotes-llama-56062-mock",
     "qwen-agent-mock",
@@ -36648,6 +36650,15 @@ target "lot6323-wp-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "lot6331-mock" {
+  name       = "lot6331-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lot6331-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lot6331-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "lot654-multi-mock" {
   name       = "lot654-multi-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -50405,6 +50416,15 @@ target "quiz-maker-6028-mock" {
   context    = "../docker/quiz-maker-6028-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/quiz-maker-6028-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "quiz-survey-master-9637-mock" {
+  name       = "quiz-survey-master-9637-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/quiz-survey-master-9637-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/quiz-survey-master-9637-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
