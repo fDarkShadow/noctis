@@ -5125,6 +5125,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - dlink-dir/CVE-2025-60673
 
 ## dir882-hnap-mock
+- dlink-dir/CVE-2025-60672
 - dlink-dir/CVE-2025-60697
 - dlink-dir/CVE-2025-60698
 - dlink-dir/CVE-2025-60700
@@ -6876,6 +6877,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - fitnesse/CVE-2024-23604
 
 ## five-lfi-themes-2025-mock
+- wordpress-molla-theme/CVE-2025-60070
 - wordpress-molla-theme/CVE-2025-69339
 - wordpress-north-theme/CVE-2025-69100
 - wordpress-peakshops-theme/CVE-2025-69322
@@ -17042,6 +17044,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-idonate-pro/CVE-2025-58938
 - wordpress-idonate-pro/CVE-2025-60045
 - wordpress-javo-core/CVE-2025-58877
+- wordpress-javo-core/CVE-2025-60068
 - wordpress-responsive-sidebar/CVE-2025-60073
 - wordpress-traveler-theme/CVE-2025-59011
 
@@ -31286,6 +31289,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-buddystream-sharebox-content-xss-mock
 - wordpress-buddystream/wordpress-buddystream-sharebox-content-xss
 
+## wordpress-bux-woocommerce-mock
+- wordpress-bux-woocommerce/CVE-2025-60247
+
 ## wordpress-caf-rsssl-social-mock
 - wordpress-category-ajax-filter/CVE-2024-10871
 - wordpress-oa-social-login/CVE-2024-10961
@@ -32986,6 +32992,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-teleadmin/CVE-2024-51709
 
 ## wordpress-theme-my-login-mock
+- wordpress-theme-my-login/CVE-2025-60098
 - wordpress-theme-my-login/CVE-2026-89079
 
 ## wordpress-thememove-lfi-mock
