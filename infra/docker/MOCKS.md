@@ -32203,6 +32203,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-vod-infomaniak/CVE-2025-62020
 - wordpress-yop-poll/CVE-2025-62040
 
+## wordpress-lot6256-mock
+- wordpress-avante-theme/CVE-2025-68524
+- wordpress-craftcoffee-theme/CVE-2025-68538
+- wordpress-memberpress-discord/CVE-2025-68838
+- wordpress-ravpage/CVE-2025-68835
+- wordpress-table-of-contents-creator/CVE-2025-68836
+
 ## wordpress-lot634-mock
 - wordpress-listee/CVE-2025-12981
 - wordpress-tutor-lms/CVE-2025-13673
