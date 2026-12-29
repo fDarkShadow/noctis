@@ -14079,6 +14079,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-clothing69-theme/CVE-2026-65571
 - wordpress-cloudflare-cache-purge/CVE-2025-22332
 - wordpress-cluevo-lms/CVE-2024-11328
+- wordpress-cm-faq/CVE-2025-2166
 - wordpress-cm-map-locations/CVE-2025-24758
 - wordpress-cm-pop-up-banners/CVE-2025-24694
 - wordpress-cmc-migrate/CVE-2025-23746
@@ -15133,6 +15134,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-seo-landing-page-generator/CVE-2024-11366
 - wordpress-seopress-for-mainwp/CVE-2025-48298
 - wordpress-sg-security/CVE-2023-0234
+- wordpress-sh-email-alert/CVE-2025-2165
 - wordpress-shapepress-dsgvo/CVE-2019-15777
 - wordpress-shield-security/CVE-2024-22163
 - wordpress-shield-security/CVE-2024-7313
@@ -19621,6 +19623,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-woocommerce-ajax-filters/CVE-2025-1505
 - wordpress-wp-rss-aggregator/CVE-2025-14375
 
+## lot6372-mock
+- coldfusion/CVE-2025-30292
+- meddream-pacs/CVE-2025-32731
+- wordpress-video-sidebar-widget/CVE-2025-3098
+- yii/CVE-2025-32027
+
 ## lot654-multi-mock
 - joomla-balbooa-forms/CVE-2021-47930
 - opencart-tmd-vendor-system/CVE-2021-47928
@@ -20800,6 +20808,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## moodle-h5p-template-mock
 - moodle/CVE-2024-43439
+
+## moodle-jmol-mock
+- moodle/CVE-2025-34032
 
 ## moodle-mock
 - moodle/CVE-2009-4297
@@ -24322,6 +24333,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## pfsense-http-detect-mock
 - pfsense/pfsense-http-detect
 
+## pfsense-pkg-xss-mock
+- pfsense/CVE-2025-34172
+- pfsense/CVE-2025-34175
+
 ## pfsense-squidclamav-xss-mock
 - pfsense/pfsense-squidclamav-virus-xss
 
@@ -24689,6 +24704,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## phplinkadmin-mock
 - phplinkadmin/CVE-2009-1024
 
+## phplist-dl-mock
+- phplist/CVE-2025-28073
+
 ## phplist-forward-mock
 - phplist/phplist-forward-message-disclosure
 
@@ -24845,6 +24863,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## phpscheduleit-mock
 - phpscheduleit/CVE-2008-6132
+
+## phpself-xss-plugins-mock
+- wordpress-complag/CVE-2025-14125
+- wordpress-like-dislike-voting/CVE-2025-14129
+- wordpress-post-like-dislike/CVE-2025-14130
+- wordpress-stumble/CVE-2025-14128
+- wordpress-testimonial-master/CVE-2025-14127
 
 ## phpshop-cart-mock
 - phpshop/phpshop-cart-sqli
@@ -27799,6 +27824,15 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sourcebans-xajax-mock
 - sourcebans/xajax-refreshserver-sqli
 
+## sourcecodester-clinic-queuing-mock
+- sourcecodester-clinic-queuing-system/CVE-2025-2868
+- sourcecodester-clinic-queuing-system/CVE-2025-2869
+- sourcecodester-clinic-queuing-system/CVE-2025-2870
+
+## sourcecodester-hrm-mock
+- sourcecodester-hrm/CVE-2025-40683
+- sourcecodester-hrm/CVE-2025-40684
+
 ## sourcecodester-payroll-mock
 - sourcecodester-payroll-management-system/CVE-2024-34833
 
@@ -30635,6 +30669,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wegia-xss-mock
 - wegia/CVE-2025-22139
+- wegia/CVE-2025-22143
+- wegia/CVE-2025-22615
+- wegia/CVE-2025-22617
 - wegia/CVE-2025-22619
 - wegia/CVE-2025-23030
 - wegia/CVE-2025-23034
@@ -32416,6 +32453,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-keap-optin-forms/CVE-2024-13725
 - wordpress-ravpage/CVE-2024-13789
 - wordpress-tagdiv-composer/CVE-2024-13645
+- wordpress-tagdiv-composer/CVE-2025-2804
 
 ## wordpress-lot342-2026-mock
 - wordpress-backup-backup/CVE-2026-39480
@@ -35651,6 +35689,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-viewheadline-sqli-mock
 - wordpress/wp-viewheadline-id-sql-injection
+
+## wp-vikrentitems-xss-mock
+- wordpress-comments-secretary/CVE-2025-13988
+- wordpress-ixml/CVE-2025-14076
+- wordpress-seo-links-interlinking/CVE-2025-14063
+- wordpress-starred-review/CVE-2025-14118
+- wordpress-vikrentitems/CVE-2025-14049
 
 ## wp-visual-builder-xss-mock
 - wordpress-visual-builder/CVE-2025-46488
