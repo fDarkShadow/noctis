@@ -226,6 +226,7 @@ group "default" {
     "ancora-lot2349-theme-mock",
     "ancora-rareradio-to-fabrica-lfi-mock",
     "andromeda-xss-mock",
+    "andsoft-etms-mock",
     "angular-base64-upload-mock",
     "anima-gallery-mock",
     "animated-al-list-mock",
@@ -9730,6 +9731,15 @@ target "andromeda-xss-mock" {
   context    = "../docker/andromeda-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/andromeda-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "andsoft-etms-mock" {
+  name       = "andsoft-etms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/andsoft-etms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/andsoft-etms-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

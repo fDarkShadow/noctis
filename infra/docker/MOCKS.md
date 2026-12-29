@@ -761,6 +761,14 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## andromeda-xss-mock
 - andromeda-mp3-server/andromeda-mp3-server-xss
 
+## andsoft-etms-mock
+- andsoft-etms/CVE-2025-59746
+- andsoft-etms/CVE-2025-59747
+- andsoft-etms/CVE-2025-59748
+- andsoft-etms/CVE-2025-59749
+- andsoft-etms/CVE-2025-59750
+- andsoft-etms/CVE-2025-59751
+
 ## angular-base64-upload-mock
 - angular-base64-upload/CVE-2024-42640
 - angular-base64-upload/CVE-2024-42640-exposed
