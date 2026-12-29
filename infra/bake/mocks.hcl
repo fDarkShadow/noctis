@@ -128,6 +128,7 @@ group "default" {
     "agora-mock",
     "agora-project-fileread-mock",
     "agora-project-mock",
+    "agorum-wpfd-hidepost-mock",
     "ahathat-mock",
     "ai-engine-mcp-mock",
     "ai-goofish-monitor-mock",
@@ -3202,6 +3203,7 @@ group "default" {
     "lot6242-mock",
     "lot6247-mock",
     "lot6267-mock",
+    "lot6275-mock",
     "lot654-multi-mock",
     "lot678-sqli-mock",
     "lot682-sqli-mock",
@@ -6628,6 +6630,7 @@ group "default" {
     "wordpress-lot6224-mock",
     "wordpress-lot6243-mock",
     "wordpress-lot6256-mock",
+    "wordpress-lot6270-mock",
     "wordpress-lot634-mock",
     "wordpress-lot638-mock",
     "wordpress-lot69-mock",
@@ -7327,6 +7330,7 @@ group "default" {
     "wpstorecart-3576-mock",
     "wpstorecart-84099-mock",
     "wpswings-49265-mock",
+    "wpt-lot6268-mock",
     "wpticket-15011-mock",
     "wptobe-signinup-mock",
     "wptouch-path-disclosure-mock",
@@ -8715,6 +8719,15 @@ target "agora-project-mock" {
   context    = "../docker/agora-project-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/agora-project-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "agorum-wpfd-hidepost-mock" {
+  name       = "agorum-wpfd-hidepost-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/agorum-wpfd-hidepost-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/agorum-wpfd-hidepost-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -36229,6 +36242,15 @@ target "lot6267-mock" {
   context    = "../docker/lot6267-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/lot6267-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "lot6275-mock" {
+  name       = "lot6275-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lot6275-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lot6275-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -66901,6 +66923,15 @@ target "wordpress-lot6256-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-lot6270-mock" {
+  name       = "wordpress-lot6270-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-lot6270-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-lot6270-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-lot634-mock" {
   name       = "wordpress-lot634-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -73189,6 +73220,15 @@ target "wpswings-49265-mock" {
   context    = "../docker/wpswings-49265-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wpswings-49265-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wpt-lot6268-mock" {
+  name       = "wpt-lot6268-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wpt-lot6268-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wpt-lot6268-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
