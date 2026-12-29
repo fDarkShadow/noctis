@@ -4880,6 +4880,7 @@ group "default" {
     "repomix-web-mock",
     "report-broken-links-mock",
     "reportico-52608-mock",
+    "reprise-license-manager-mock",
     "request-a-quote-14249-mock",
     "request-f3-msglog-mock",
     "request-serious-play-mock",
@@ -7261,6 +7262,7 @@ group "default" {
     "wp-lot6338-mock",
     "wp-lot6353-mock",
     "wp-lot6359-mock",
+    "wp-lot6368-mock",
     "wp-lot711-2026-mock",
     "wp-ltl-status-reflect-mock",
     "wp-mailpoet-4725-mock",
@@ -51353,6 +51355,15 @@ target "reportico-52608-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "reprise-license-manager-mock" {
+  name       = "reprise-license-manager-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/reprise-license-manager-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/reprise-license-manager-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "request-a-quote-14249-mock" {
   name       = "request-a-quote-14249-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -72705,6 +72716,15 @@ target "wp-lot6359-mock" {
   context    = "../docker/wp-lot6359-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-lot6359-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-lot6368-mock" {
+  name       = "wp-lot6368-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-lot6368-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-lot6368-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
