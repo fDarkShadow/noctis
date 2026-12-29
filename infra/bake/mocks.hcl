@@ -1661,6 +1661,7 @@ group "default" {
     "eniture-carrier-editions-mock",
     "eniture-carrier-quotes-mock",
     "eniture-usps-rules-mock",
+    "eniture-wpfactory-authz-mock",
     "enmasse-quoteme-mock",
     "enquiry-59512-mock",
     "enrollment-system-mock",
@@ -22478,6 +22479,15 @@ target "eniture-usps-rules-mock" {
   context    = "../docker/eniture-usps-rules-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/eniture-usps-rules-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "eniture-wpfactory-authz-mock" {
+  name       = "eniture-wpfactory-authz-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/eniture-wpfactory-authz-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/eniture-wpfactory-authz-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

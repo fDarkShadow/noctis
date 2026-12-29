@@ -6201,6 +6201,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## eniture-usps-rules-mock
 - wordpress-small-package-quotes-usps/CVE-2024-13533
 
+## eniture-wpfactory-authz-mock
+- wordpress-product-xml-feeds-for-woocommerce/CVE-2025-30959
+- wordpress-small-package-quotes-wwe/CVE-2025-30915
+- wordpress-wp-video-playlist/CVE-2025-31581
+
 ## enmasse-quoteme-mock
 - wordpress-appreview/CVE-2025-23714
 - wordpress-en-masse/CVE-2025-23707
