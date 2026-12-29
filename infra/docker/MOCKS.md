@@ -768,6 +768,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - andsoft-etms/CVE-2025-59749
 - andsoft-etms/CVE-2025-59750
 - andsoft-etms/CVE-2025-59751
+- andsoft-etms/CVE-2025-59752
+- andsoft-etms/CVE-2025-59753
+- andsoft-etms/CVE-2025-59754
+- andsoft-etms/CVE-2025-59755
+- andsoft-etms/CVE-2025-59756
 - andsoft-etms/CVE-2025-59757
 - andsoft-etms/CVE-2025-59758
 - andsoft-etms/CVE-2025-59759
@@ -777,6 +782,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - andsoft-etms/CVE-2025-59764
 - andsoft-etms/CVE-2025-59765
 - andsoft-etms/CVE-2025-59766
+- andsoft-etms/CVE-2025-59767
+- andsoft-etms/CVE-2025-59768
+- andsoft-etms/CVE-2025-59769
+- andsoft-etms/CVE-2025-59770
+- andsoft-etms/CVE-2025-59771
 - andsoft-etms/CVE-2025-59772
 - andsoft-etms/CVE-2025-59773
 - andsoft-etms/CVE-2025-59774
@@ -24539,6 +24549,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## php-apc-info-mock
 - php-apc/apc-info-page-accessible
 
+## php-apps-lot6404-mock
+- php-ecommerce-project/CVE-2025-63879
+- svx-portal/CVE-2025-63725
+- yohanawi-hotel-management/CVE-2025-63949
+
 ## php-bible-search-mock
 - php-bible-search/CVE-2010-2616
 - php-bible-search/CVE-2010-2617
@@ -26443,6 +26458,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## risk-value-mock
 - risk-value/CVE-2025-26137
 
+## ritecms-parse-raytha-clock-mock
+- parse-server/CVE-2025-68115
+- raytha/CVE-2025-69242
+- raytha/CVE-2025-69245
+- ritecms/CVE-2025-67170
+- wordpress-aio-time-clock-lite/CVE-2025-6832
+
 ## ritsblog-login-sqli-mock
 - ritsblog/ritsblog-login-sqli
 
@@ -26563,6 +26585,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - ruckus-unleashed/CVE-2019-19843
 - ruckus-unleashed/CVE-2025-46120
 - ruckus-unleashed/CVE-2025-46121
+- ruckus-unleashed/CVE-2025-63735
 
 ## ruflo-mcp-bridge-mock
 - ruflo/CVE-2026-59726

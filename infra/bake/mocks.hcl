@@ -4398,6 +4398,7 @@ group "default" {
     "php-address-book-2903-mock",
     "php-address-book-mock",
     "php-apc-info-mock",
+    "php-apps-lot6404-mock",
     "php-bible-search-mock",
     "php-booking-calendar-5045-mock",
     "php-calendar-mock",
@@ -4967,6 +4968,7 @@ group "default" {
     "risearch-mock",
     "risesoft-filemanager-mock",
     "risk-value-mock",
+    "ritecms-parse-raytha-clock-mock",
     "ritsblog-login-sqli-mock",
     "riverbed-steelcentral-mock",
     "rlogin-detect-mock",
@@ -47096,6 +47098,15 @@ target "php-apc-info-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "php-apps-lot6404-mock" {
+  name       = "php-apps-lot6404-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/php-apps-lot6404-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/php-apps-lot6404-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "php-bible-search-mock" {
   name       = "php-bible-search-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -52177,6 +52188,15 @@ target "risk-value-mock" {
   context    = "../docker/risk-value-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/risk-value-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ritecms-parse-raytha-clock-mock" {
+  name       = "ritecms-parse-raytha-clock-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ritecms-parse-raytha-clock-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ritecms-parse-raytha-clock-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
