@@ -3,6 +3,7 @@
 
 TML_VERSION overrides the release (CVE-2025-60098); releases from 7.1.13 refuse the licence request.
 MOCK_VARIANT: "" | other (another plugin) | inactive (readme only) | filtered (the licence request is refused)
+              | redirected (the licence request gets a 301) | rewritten (asset ?ver= is the WordPress version)
 """
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -37,8 +38,17 @@ class Handler(BaseHTTPRequestHandler):
 
     def _handle(self):
         data = self.rfile.read(int(self.headers.get("Content-Length") or 0)).decode("latin-1")
-        if self.path == "/" and VERSION and VARIANT in ("", "filtered"):
-            return self._send(200, f"<html><head><link href='/wp-content/plugins/theme-my-login/assets/styles/theme-my-login.min.css?ver={VERSION}'></head></html>")
+        if self.path == "/" and VERSION and VARIANT in ("", "filtered", "redirected", "rewritten"):
+            ver = "6.8.2" if VARIANT == "rewritten" else VERSION
+            meta = "<meta name='generator' content='WordPress 6.8.2'>"
+            return self._send(200, f"<html><head>{meta}<link href='/wp-content/plugins/theme-my-login/assets/styles/theme-my-login.min.css?ver={ver}'></head></html>")
+        if self.path == "/wp-admin/admin-post.php" and self.command == "POST" and VARIANT == "redirected":
+            self.send_response(301)
+            self.send_header("Location", "/wp-admin/admin-post.php")
+            self.send_header("Content-Length", "0")
+            return self.end_headers()
+        if self.path == "/wp-admin/admin-post.php" and self.command == "GET":
+            return self._send(200, "")
         if self.path == "/wp-admin/admin-post.php" and self.command == "POST" and VERSION:
             if VARIANT in ("", "filtered") and "option_page=theme-my-login-licenses" in data and protected():
                 return self._send(403, ERROR_PAGE)
