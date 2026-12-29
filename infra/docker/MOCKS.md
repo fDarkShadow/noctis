@@ -8657,6 +8657,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - cacti/cacti-0-8-8d-multiple
 - cacti/cacti-0-8-8g-multiple
 - cacti/cacti-0-8-8h-sqli
+- caido/CVE-2025-53834
 - carspot/CVE-2024-12860
 - carspot/CVE-2025-69317
 - chamilo/CVE-2020-23126
@@ -9187,6 +9188,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - hpe-edgeconnect-orchestrator/CVE-2026-63455
 - hpe-edgeconnect-orchestrator/CVE-2026-63456
 - hpe-edgeconnect-sdwan/CVE-2025-37124
+- ibm-doors-web-access/CVE-2025-0152
 - infility-global/CVE-2025-68864
 - infoblox-netmri/CVE-2025-32814
 - interchange/response-splitting-version
@@ -10467,6 +10469,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-responsive-coming-soon/CVE-2024-1136
 - wordpress-responsive-lightbox/CVE-2024-43924
 - wordpress-responsive-lightbox/CVE-2025-15386
+- wordpress-responsive-lightbox/CVE-2025-9710
 - wordpress-restaurant-reservations/CVE-2024-33596
 - wordpress-restaurant-reservations/CVE-2025-68044
 - wordpress-restaurantconnect-reswidget/CVE-2024-48023
@@ -19498,6 +19501,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-coupon-affiliates/CVE-2025-54025
 - wordpress-global-gallery/CVE-2025-52721
 - wordpress-wikipedia-preview/CVE-2025-52738
+
+## lot6322-wp-mock
+- wordpress-advance-wc-analytics/CVE-2025-68032
+- wordpress-easy-property-listings/CVE-2025-68072
+- wordpress-ga-for-wp/CVE-2025-68028
+- wordpress-leadpages/CVE-2025-68050
+- wordpress-wp-backitup/CVE-2025-68039
 
 ## lot6323-wp-mock
 - wordpress-ahachat-messenger-marketing/CVE-2025-68895
@@ -30476,6 +30486,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wegia/CVE-2025-54076
 - wegia/CVE-2025-54077
 - wegia/CVE-2025-61665
+
+## wegia-xss-mock
+- wegia/CVE-2025-22139
+- wegia/CVE-2025-54078
+- wegia/CVE-2025-55170
+- wegia/CVE-2025-57764
+- wegia/CVE-2025-57765
 
 ## weidmueller-ie-sw-mock
 - weidmueller-ie-sw/CVE-2025-41651

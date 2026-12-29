@@ -3239,6 +3239,7 @@ group "default" {
     "lot6287-mock",
     "lot6305-wp-mock",
     "lot6308-mock",
+    "lot6322-wp-mock",
     "lot6323-wp-mock",
     "lot654-multi-mock",
     "lot678-sqli-mock",
@@ -6207,6 +6208,7 @@ group "default" {
     "wegia-control-mock",
     "wegia-login-mock",
     "wegia-mock",
+    "wegia-xss-mock",
     "weidmueller-ie-sw-mock",
     "weidmueller-router-mock",
     "weiphp-mock",
@@ -36638,6 +36640,15 @@ target "lot6308-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "lot6322-wp-mock" {
+  name       = "lot6322-wp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lot6322-wp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lot6322-wp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "lot6323-wp-mock" {
   name       = "lot6323-wp-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -63185,6 +63196,15 @@ target "wegia-mock" {
   context    = "../docker/wegia-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wegia-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wegia-xss-mock" {
+  name       = "wegia-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wegia-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wegia-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
