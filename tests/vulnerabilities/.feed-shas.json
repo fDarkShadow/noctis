@@ -42,7 +42,7 @@
   "wordpress-thebing-snippet/CVE-2025-53351.yaml": "0ae17eea0286cbb23da2950a95f6f34b3000eb351188b54466d8e217551559f7",
   "wordpress-tw-whatsapp-chat-rotator/CVE-2025-53422.yaml": "1afe8ced06c49ab2d68e4d30f089637d8a367804c34d34ee17a9960bc04710f1",
   "wordpress-url-shortify/CVE-2025-12684.yaml": "7e5329577a9b3545da3b38dba79588accde4dbc7db03afbfc2c6fce39832ac13",
-  "wordpress-wp-talroo/CVE-2025-8281.yaml": "76267f7e4757de30272b31ac03259878619ab925de0e30ea1d11278819118840",
+  "wordpress-wp-talroo/CVE-2025-8281.yaml": "64e3e75ee8e985fd3d86adc64fdea66ba893ed30a1b96427eafa5f49f149fef2",
   "wordpress-wplms/CVE-2025-53420.yaml": "4e7e90d6f681e4f5f8e9058e94cb65eb9f437c783023ba4456a5114352eb5b0c",
   "wordpress-comments-capcha-box/CVE-2025-53226.yaml": "39ec9b88ff9a4c348403f2c57519097abfdac03715d02181b31da6822fe51e29",
   "wordpress-content-table/CVE-2025-58857.yaml": "e59f3806ade920129e2a9024a17fcea5171e53f8c01ce8cee307d1bcf4ecbf92",
