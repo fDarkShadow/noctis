@@ -494,6 +494,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## airplay-info-mock
 - general/airplay-info
 
+## airpointer-mock
+- airpointer/CVE-2025-4633
+
 ## aistore-mock
 - aistore/CVE-2026-65103
 
@@ -7473,6 +7476,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## geekybot-mock
 - wordpress-geeky-bot/CVE-2026-40772
 
+## gefen-webfwc-mock
+- gefen/CVE-2025-25504
+
 ## gegabyte-nge-joomla-mock
 - joomla-myprojects/CVE-2017-20253
 - joomla-nextgen-editor/CVE-2017-20252
@@ -14426,6 +14432,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-injection-guard/CVE-2026-3368
 - wordpress-inline-tweets/CVE-2025-22570
 - wordpress-instant-appointment/CVE-2026-15282
+- wordpress-instantio/CVE-2025-24581
 - wordpress-instawp-connect/CVE-2026-114428
 - wordpress-institutions-directory/CVE-2025-58638
 - wordpress-integrio-core/CVE-2026-34894
@@ -14831,6 +14838,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-pods/CVE-2021-24339
 - wordpress-poll-maker/CVE-2024-3600
 - wordpress-poll-maker/CVE-2024-56295
+- wordpress-poll-maker/CVE-2025-24577
 - wordpress-polldaddy/CVE-2023-51488
 - wordpress-popup-builder/CVE-2019-14695
 - wordpress-popup-builder/CVE-2020-9006
@@ -18477,6 +18485,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## linear-emerge-9441-mock
 - linear-emerge/CVE-2024-9441
+
+## linet-guppy-wp-mock
+- wordpress-awesome-responsive-photo-gallery/CVE-2025-24697
+- wordpress-linet-erp-woocommerce-integration/CVE-2025-24594
+- wordpress-setup-default-feature-image/CVE-2025-24642
+- wordpress-wpguppy/CVE-2025-24643
 
 ## link-library-xss-mock
 - link-library/CVE-2024-13404
@@ -28345,6 +28359,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## tenda-getimage-mock
 - tenda-d151/CVE-2021-47802
 
+## tenda-rx2-pro-mock
+- tenda-rx2-pro/CVE-2025-46630
+- tenda-rx2-pro/CVE-2025-46631
+
 ## tenda-w15e-config-mock
 - tenda-w15e/CVE-2026-30140
 
@@ -33458,6 +33476,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-amerisale-re-edit-xss-mock
 - wordpress-amerisale-re/amerisale-re-upload-edit-xss
+
+## wp-anon-ajax-6293-mock
+- wordpress-12-step-meeting-list/CVE-2025-24583
+- wordpress-editor-wysiwyg-background-color/CVE-2025-23958
+- wordpress-patreon-connect/CVE-2025-24588
 
 ## wp-anyfont-4515-mock
 - wordpress/CVE-2014-4515

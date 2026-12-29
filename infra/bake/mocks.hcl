@@ -147,6 +147,7 @@ group "default" {
     "airlink101-skyipcam-mock",
     "airlive-mock",
     "airplay-info-mock",
+    "airpointer-mock",
     "aistore-mock",
     "ait-core-mock",
     "ait-csv-upload-mock",
@@ -2013,6 +2014,7 @@ group "default" {
     "geccbblite-mock",
     "geeklog-1470-mock",
     "geekybot-mock",
+    "gefen-webfwc-mock",
     "gegabyte-nge-joomla-mock",
     "gemitel-mock",
     "gen3c-mock",
@@ -3046,6 +3048,7 @@ group "default" {
     "limny-mock",
     "linear-emerge-7256-mock",
     "linear-emerge-9441-mock",
+    "linet-guppy-wp-mock",
     "link-library-xss-mock",
     "link-station-pro-login-mock",
     "linkid-mock",
@@ -5579,6 +5582,7 @@ group "default" {
     "ten-framework-mock",
     "tenable-nessus-detect-mock",
     "tenda-getimage-mock",
+    "tenda-rx2-pro-mock",
     "tenda-w15e-config-mock",
     "tensei-mock",
     "tenweb-contacts-version-5181-mock",
@@ -6918,6 +6922,7 @@ group "default" {
     "wp-all-in-one-event-calendar-1835-mock",
     "wp-amazon-associate-callback-xss-mock",
     "wp-amerisale-re-edit-xss-mock",
+    "wp-anon-ajax-6293-mock",
     "wp-anyfont-4515-mock",
     "wp-aprils-100026-mock",
     "wp-arforms-biagiotti-mock",
@@ -8918,6 +8923,15 @@ target "airplay-info-mock" {
   context    = "../docker/airplay-info-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/airplay-info-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "airpointer-mock" {
+  name       = "airpointer-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/airpointer-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/airpointer-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -25625,6 +25639,15 @@ target "geekybot-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "gefen-webfwc-mock" {
+  name       = "gefen-webfwc-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/gefen-webfwc-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/gefen-webfwc-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "gegabyte-nge-joomla-mock" {
   name       = "gegabyte-nge-joomla-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -34864,6 +34887,15 @@ target "linear-emerge-9441-mock" {
   context    = "../docker/linear-emerge-9441-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/linear-emerge-9441-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "linet-guppy-wp-mock" {
+  name       = "linet-guppy-wp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/linet-guppy-wp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/linet-guppy-wp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -57510,6 +57542,15 @@ target "tenda-getimage-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "tenda-rx2-pro-mock" {
+  name       = "tenda-rx2-pro-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tenda-rx2-pro-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tenda-rx2-pro-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "tenda-w15e-config-mock" {
   name       = "tenda-w15e-config-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -69540,6 +69581,15 @@ target "wp-amerisale-re-edit-xss-mock" {
   context    = "../docker/wp-amerisale-re-edit-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-amerisale-re-edit-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-anon-ajax-6293-mock" {
+  name       = "wp-anon-ajax-6293-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-anon-ajax-6293-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-anon-ajax-6293-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
