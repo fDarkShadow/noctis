@@ -14359,6 +14359,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-forminator/CVE-2024-29777
 - wordpress-forminator/CVE-2024-3053
 - wordpress-forminator/CVE-2024-7389
+- wordpress-forminator/CVE-2025-0470
 - wordpress-forminator/CVE-2025-6463
 - wordpress-forminator/CVE-2025-6464
 - wordpress-forminator/CVE-2026-15748
@@ -15367,6 +15368,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-updraftplus/CVE-2023-32960
 - wordpress-updraftplus/CVE-2023-5982
 - wordpress-updraftplus/CVE-2024-10957
+- wordpress-updraftplus/CVE-2025-0215
 - wordpress-upunzipper/CVE-2024-35744
 - wordpress-usc-e-shop/CVE-2025-27130
 - wordpress-use-any-font/CVE-2021-24977
@@ -18504,8 +18506,18 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## liebert-intellislot-mock
 - liebert-intellislot/CVE-2018-12922
 
+## liferay-2025-xss-mock
+- liferay/CVE-2025-43781
+- liferay/CVE-2025-43783
+- liferay/CVE-2025-43815
+- liferay/CVE-2025-4599
+- liferay/CVE-2025-62249
+
 ## liferay-detect-mock
 - liferay/liferay-detect
+
+## liferay-google-gadget-mock
+- liferay/CVE-2025-43735
 
 ## liferay-mock
 - liferay/CVE-2020-7961
@@ -25948,6 +25960,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## refbase-mock
 - refbase/CVE-2015-6007
 
+## reflect-6349-mock
+- teamcal-neo/CVE-2025-0930
+- wordpress-active-products-tables/CVE-2025-0864
+
 ## regfields-gapp-sharebang-superedit-mock
 - wordpress-auto-login-after-registration/CVE-2025-49946
 - wordpress-extendons-registration-fields/CVE-2025-49947
@@ -29364,6 +29380,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ukrposhta-lexicata-liferay-mock
 - liferay/CVE-2024-11993
+- liferay/CVE-2025-43742
 - liferay/CVE-2025-62250
 - wordpress-lexicata/CVE-2024-12069
 - wordpress-woo-ukrposhta/CVE-2024-12049
