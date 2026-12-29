@@ -7046,6 +7046,7 @@
   "joomla-techfolio/joomla-techfolio-catid-sqli.yaml": "28fa3a2ed305eb8c30790627493a1e1b3b4ed74610e10d23b1d467d7a71bec2c",
   "joomla-tf-content/CVE-2026-102779.yaml": "96b923bf3fe16f290cb53c6663293a8fe9d52fa45caf18770210273955a0bac8",
   "joomla-twitchtv/CVE-2017-20270.yaml": "6670fff1155f15d107dfae4a5fb83e95d4284be477723656fd5d389a700bd637",
+  "moodle/CVE-2025-34031.yaml": "7cd49d50cde94fa8865e71fe6c4786d9ffe2a3a108f2041f7410e98cd797dd5b",
   "moodle/CVE-2025-34032.yaml": "977769ed3ee0b493913fb630c379e23d940a2b2f2ae3341b620a8b9bc46ae20a",
   "pfsense/CVE-2025-34172.yaml": "17b9a4c5e199c6050f658f69962a9768068f4c5df4a7b98e3e612d95ca6edd03",
   "pfsense/CVE-2025-34175.yaml": "e7253deeac4a62761f2a09f2a3acae90073cc62e45f07eedecf3c34881837291",
