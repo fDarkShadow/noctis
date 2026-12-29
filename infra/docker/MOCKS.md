@@ -1853,6 +1853,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wu-ftpd/CVE-2005-0256
 - xm-easy-ftp/CVE-2008-5626
 
+## banner-garden-mock
+- wordpress-banner-garden/CVE-2025-0368
+
 ## banner-mail-mock
 - ability-mail-server/CVE-2009-3445
 - alt-n-mdaemon/CVE-2008-1358
@@ -10386,6 +10389,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-pgs-core/CVE-2025-0853
 - wordpress-pgs-core/CVE-2025-0856
 - wordpress-photo-gallery/CVE-2024-33586
+- wordpress-photo-gallery/CVE-2025-0613
 - wordpress-piotnet-addons-for-elementor-pro/CVE-2024-33633
 - wordpress-piotnet-addons-for-elementor-pro/CVE-2024-33634
 - wordpress-piotnet-addons-for-elementor-pro/CVE-2024-33635
@@ -27734,6 +27738,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## spip-porte-plume-mock
 - spip/CVE-2024-7954
+
+## spiritual-gifts-survey-mock
+- wordpress-spiritual-gifts-survey/CVE-2025-0687
 
 ## splunk-5198-mock
 - splunk/CVE-2014-5198
