@@ -928,6 +928,7 @@ group "default" {
     "cmscout-ibrowser-mock",
     "cmscout-mock",
     "cmsimple-2392-mock",
+    "cmsimple-xh-mock",
     "cmsms-0334-mock",
     "cmsms-2784-mock",
     "cmsms-printing-lfi-mock",
@@ -1602,6 +1603,7 @@ group "default" {
     "egroupware-jscalendar-xss-mock",
     "egroupware-mock",
     "ehcp-applyforaccount-mock",
+    "ehive-jet-listeo-woffice-lw-mock",
     "eibiz-imedia-files-mock",
     "ejabberd-detect-mock",
     "ekrishta-25351-mock",
@@ -3195,6 +3197,7 @@ group "default" {
     "lot6236-wp-mock",
     "lot6237-versions-mock",
     "lot624-2026-mock",
+    "lot6242-mock",
     "lot6247-mock",
     "lot654-multi-mock",
     "lot678-sqli-mock",
@@ -4500,6 +4503,7 @@ group "default" {
     "ping-asp-exposed-mock",
     "pingsheng-reservoir-mock",
     "pinnacle-1700-mock",
+    "pinpoll-shoutout-readme-mock",
     "pipeshub-mock",
     "pirelli-age-mb-telnet-mock",
     "pithcms-lfi-mock",
@@ -15870,6 +15874,15 @@ target "cmsimple-2392-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "cmsimple-xh-mock" {
+  name       = "cmsimple-xh-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cmsimple-xh-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cmsimple-xh-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "cmsms-0334-mock" {
   name       = "cmsms-0334-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -21902,6 +21915,15 @@ target "ehcp-applyforaccount-mock" {
   context    = "../docker/ehcp-applyforaccount-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ehcp-applyforaccount-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ehive-jet-listeo-woffice-lw-mock" {
+  name       = "ehive-jet-listeo-woffice-lw-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ehive-jet-listeo-woffice-lw-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ehive-jet-listeo-woffice-lw-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -36158,6 +36180,15 @@ target "lot624-2026-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "lot6242-mock" {
+  name       = "lot6242-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lot6242-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lot6242-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "lot6247-mock" {
   name       = "lot6247-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -47840,6 +47871,15 @@ target "pinnacle-1700-mock" {
   context    = "../docker/pinnacle-1700-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/pinnacle-1700-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "pinpoll-shoutout-readme-mock" {
+  name       = "pinpoll-shoutout-readme-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pinpoll-shoutout-readme-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pinpoll-shoutout-readme-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

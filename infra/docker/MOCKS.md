@@ -3552,6 +3552,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cmsimple-2392-mock
 - cmsimple/CVE-2005-2392
 
+## cmsimple-xh-mock
+- cmsimple-xh/CVE-2025-63588
+- cmsimple-xh/CVE-2025-63589
+
 ## cmsms-0334-mock
 - cms-made-simple/CVE-2014-0334
 
@@ -5983,6 +5987,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ehcp-applyforaccount-mock
 - ehcp/ehcp-applyforaccount-ftp-account-bypass
+
+## ehive-jet-listeo-woffice-lw-mock
+- wordpress-ehive-search/CVE-2025-67930
+- wordpress-jet-engine/CVE-2025-67923
+- wordpress-link-whisper/CVE-2025-67927
+- wordpress-listeo-core/CVE-2025-67932
+- wordpress-woffice-theme/CVE-2025-67918
 
 ## eibiz-imedia-files-mock
 - eibiz-imedia/CVE-2020-36893
@@ -9065,6 +9076,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - hpe-edgeconnect-orchestrator/CVE-2026-63455
 - hpe-edgeconnect-orchestrator/CVE-2026-63456
 - hpe-edgeconnect-sdwan/CVE-2025-37124
+- infility-global/CVE-2025-68864
 - infoblox-netmri/CVE-2025-32814
 - interchange/response-splitting-version
 - itranswarp/CVE-2025-28041
@@ -9733,6 +9745,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-booster/CVE-2024-3957
 - wordpress-booster/CVE-2024-9239
 - wordpress-booster/CVE-2025-39446
+- wordpress-booster/CVE-2025-64196
 - wordpress-botiga-pro/CVE-2026-86591
 - wordpress-bricksforge/CVE-2024-31243
 - wordpress-bricksforge/CVE-2024-31244
@@ -9827,6 +9840,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-depot-theme/CVE-2025-54003
 - wordpress-device-detector/CVE-2024-56010
 - wordpress-dhvc-form/CVE-2024-8420
+- wordpress-dinatur/CVE-2025-68866
 - wordpress-directorybox-manager/CVE-2025-0316
 - wordpress-divi-ajax-filter/CVE-2026-11613
 - wordpress-divi-membership/CVE-2026-19660
@@ -9837,6 +9851,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-doctreat-core/CVE-2025-6254
 - wordpress-doctreat-core/CVE-2026-39773
 - wordpress-dom-theme/CVE-2025-69146
+- wordpress-dooodl/CVE-2025-68871
 - wordpress-dp-intro-tours/CVE-2024-11466
 - wordpress-drag-and-drop-elementor/CVE-2026-124218
 - wordpress-drag-and-drop-multiple-file-upload-woocommerce/CVE-2025-49885
@@ -10011,6 +10026,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-grandtour-theme/CVE-2025-67952
 - wordpress-gravity-bookings-premium/CVE-2026-1719
 - wordpress-gravity-forms-google-sheets/CVE-2025-60209
+- wordpress-gravity-forms-icontact/CVE-2025-68863
 - wordpress-gravityforms/CVE-2024-13378
 - wordpress-grid-plus/CVE-2025-53352
 - wordpress-grip-theme/CVE-2025-26735
@@ -10445,6 +10461,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-super-store-finder/CVE-2025-52720
 - wordpress-support-ticket/CVE-2025-49424
 - wordpress-swp-portfolio/CVE-2025-69375
+- wordpress-syntax-highlighter-compress/CVE-2025-68859
 - wordpress-tablesome/CVE-2025-30944
 - wordpress-tabulate/CVE-2024-13223
 - wordpress-tagesteller/CVE-2025-23609
@@ -19208,6 +19225,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - signalk/CVE-2025-68620
 - wordpress-zombify/CVE-2025-8387
 
+## lot6242-mock
+- support-board/CVE-2025-60182
+- wordpress-simple-finance-calculator/CVE-2025-60246
+- wordpress-tableon/CVE-2025-60244
+- wordpress-theme-sonaar/CVE-2025-59560
+- wordpress-workscout-core/CVE-2025-59571
+
 ## lot6247-mock
 - wordpress-avcp/CVE-2025-64260
 - wordpress-grandconference-custom-post/CVE-2025-64224
@@ -19738,6 +19762,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-media-category-management/CVE-2024-32950
 - wordpress-xstore/CVE-2024-33554
 - wordpress-xstore/CVE-2024-33562
+- wordpress-xstore/CVE-2025-64189
+- wordpress-xstore/CVE-2025-64191
 
 ## maxsite-70554-mock
 - maxsite-cms/CVE-2026-70554
@@ -24566,6 +24592,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## pinnacle-1700-mock
 - pinnacle-showcenter/CVE-2004-1700
+
+## pinpoll-shoutout-readme-mock
+- wordpress-e-shops-cart2/CVE-2025-68890
+- wordpress-pinpoll/CVE-2025-68889
+- wordpress-scroll-rss-excerpt/CVE-2025-68892
+- wordpress-shoutout/CVE-2025-68894
+- wordpress-wp-app-bar/CVE-2025-68891
 
 ## pipeshub-mock
 - pipeshub/CVE-2025-67506
