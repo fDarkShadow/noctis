@@ -1503,8 +1503,14 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## avtech-machine-cgi-mock
 - avtech/avtech-machine-cgi-exposure
 
+## avtech-nobody-mock
+- avtech/CVE-2025-34065
+
 ## avtech-search-cgi-mock
 - avtech/CVE-2025-34054
+
+## avtech-ssrf-mock
+- avtech/CVE-2025-34051
 
 ## avtech-verifycode-mock
 - avtech/ip-camera-default-credentials
@@ -6012,6 +6018,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## egd-mock
 - general/egd-service
+
+## egovframework-mock
+- egovframework/CVE-2025-34336
 
 ## egroupware-jscalendar-xss-mock
 - egroupware/egroupware-jscalendar-test-xss
@@ -17760,6 +17769,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-jupiterx-core/CVE-2026-39490
 - wordpress-metform-pro/CVE-2026-24611
 
+## k3s-mock
+- k3s/CVE-2025-46599
+
 ## kace-mock
 - kace/CVE-2025-32975
 
@@ -23210,6 +23222,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## openinferno-oiblogs-mock
 - openinferno/openinferno-oiblogs-loadscripts-lfi
 
+## openkilda-mock
+- openkilda/CVE-2025-54992
+
 ## openmage-custom-options-mock
 - openmage/CVE-2026-128046
 
@@ -28504,6 +28519,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## tianqing-mock
 - qianxin-tianqing/CVE-2024-13984
 
+## tibbo-aggregate-mock
+- tibbo-aggregate/CVE-2025-34156
+
 ## tickera-fox-grid-timetics-mock
 - wordpress-currency-switcher/CVE-2024-10640
 - wordpress-grid-plus/CVE-2024-10910
@@ -29447,6 +29465,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## vdg-security-sense-mock
 - vdg-security-sense/CVE-2014-9452
 
+## vdo-ninja-mock
+- vdo-ninja/CVE-2025-62613
+
 ## veeam-mock
 - veeam/CVE-2024-40711
 
@@ -29807,6 +29828,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## watchguard-ike-mock
 - watchguard-firebox/CVE-2025-1545
+- watchguard-firebox/CVE-2025-6999
 - watchguard-firebox/CVE-2026-1498
 - watchguard-firebox/CVE-2026-93865
 
@@ -34728,6 +34750,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-lot6290-mock
 - wordpress-acf-extended/CVE-2025-15463
 - wordpress-responsive-add-ons/CVE-2025-15488
+
+## wp-lot6300-mock
+- wordpress-ai-text-to-speech/CVE-2025-39554
+- wordpress-eventer/CVE-2025-39483
+- wordpress-mollie-payments/CVE-2025-39362
+- wordpress-peters-login-redirect/CVE-2025-39561
 
 ## wp-lot631-mock
 - popup-builder-block/CVE-2025-13192
