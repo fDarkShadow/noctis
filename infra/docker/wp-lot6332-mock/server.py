@@ -21,7 +21,7 @@ PLUGINS = {
     "ninja": ("wp-social-reviews", "WP Social Ninja - Embed Social Feeds, Customer Reviews", "3.20.3", "4.0.0"),
     "htmlforms": ("html-forms", "HTML Forms - Simple WordPress Forms Plugin", "1.6.0", "1.6.1"),
     "webauthn": ("wp-webauthn", "WP-WebAuthn", "1.3.4", "1.4.0"),
-    "bettermsg": ("bp-better-messages", "Better Messages \u2013 Live Chat for WordPress", "2.10.2", "2.11.0"),
+    "bettermsg": ("bp-better-messages", "Better Messages \u2013 Live Chat for WordPress", "2.10.2", "2.10.3"),
     "getnet": ("wc-checkout-getnet", "Plugin Oficial - Getnet para WooCommerce", "1.8.0", "1.8.1"),
 }
 SLUG, TITLE, AFFECTED, FIXED = PLUGINS[PRODUCT]

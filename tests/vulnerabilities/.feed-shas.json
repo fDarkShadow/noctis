@@ -25,7 +25,7 @@
   "wordpress-all-bootstrap-blocks/CVE-2025-54733.yaml": "29d74bc9af44072520af456319a4b9785f8f3522ebf5d59ced97a7328cfb64cf",
   "wordpress-aruba-hispeed-cache/CVE-2025-11725.yaml": "557aa396bacf471e05c72a1b4c73974dacbb08bc8904069a4c9b813a0347a7ec",
   "wordpress-awesome-support/CVE-2025-12641.yaml": "765c3e9590df6b831397e05c731e6bb6a591e3a601b9f6579418391676df7cbd",
-  "wordpress-better-messages/CVE-2025-14154.yaml": "f832906bf7b47b10e12a130373539fa51f0e7b005f9e74dc1d3be4065e6810a4",
+  "wordpress-better-messages/CVE-2025-14154.yaml": "7fdaa7f9ae025059c4b79a7228fb70ebbb5ce16f1ffb6a2254f3a9ba6922aab1",
   "wordpress-emi-calculator/CVE-2025-22265.yaml": "9f697009df6832d7847fd2e1fe6c04f53f149be5065a47b13e0c66a553d756ad",
   "wordpress-html-forms/CVE-2025-13861.yaml": "c81769045ab3ac2fd618f337808b9569f48c9d944fc34cdef1fd5e46b0d11868",
   "wordpress-learnpress/CVE-2025-11372.yaml": "3d03935e626cc7e7b471a36f3cbb6f5cebc8c4c39ed6a876eb2b9ca6f1a697fc",
