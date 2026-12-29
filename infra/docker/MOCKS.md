@@ -20332,9 +20332,6 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## meddream-44000-mock
 - meddream-pacs/CVE-2025-44000
 
-## meddream-53516-mock
-- meddream-pacs/CVE-2025-53516
-
 ## meddream-53707-mock
 - meddream-pacs/CVE-2025-53707
 
@@ -24150,6 +24147,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## packeteer-version-mock
 - packeteer/packeteer-web-version
+
+## pacs-downloadzip-mock
+- meddream-pacs/CVE-2025-53516
 
 ## pacsgear-mock
 - pacsgear-mediawriter/CVE-2026-58127

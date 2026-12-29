@@ -4046,6 +4046,7 @@ group "default" {
     "online-exam-mock",
     "online-grades-mock",
     "online-pizza-delivery-mock",
+    "onlyoffice-docs-mock",
     "onlyoffice-wp-mock",
     "op5-monitor-mock",
     "opac-kpwinsql-detect-mock",
@@ -4281,6 +4282,7 @@ group "default" {
     "pachno-mock",
     "packeteer-packetshaper-detect-mock",
     "packeteer-version-mock",
+    "pacs-downloadzip-mock",
     "pacsgear-mock",
     "pad-cms-photo-mock",
     "pafacile-scribd-xss-mock",
@@ -43934,6 +43936,15 @@ target "online-pizza-delivery-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "onlyoffice-docs-mock" {
+  name       = "onlyoffice-docs-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/onlyoffice-docs-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/onlyoffice-docs-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "onlyoffice-wp-mock" {
   name       = "onlyoffice-wp-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -46038,6 +46049,15 @@ target "packeteer-version-mock" {
   context    = "../docker/packeteer-version-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/packeteer-version-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "pacs-downloadzip-mock" {
+  name       = "pacs-downloadzip-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pacs-downloadzip-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pacs-downloadzip-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
