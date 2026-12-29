@@ -5361,6 +5361,7 @@ group "default" {
     "snmpxdmid-mock",
     "snom-http-mock",
     "snort-report-mock",
+    "snow-monkey-blogcard-mock",
     "snowfox-cms-mock",
     "so-vits-svc-mock",
     "soappy-3242-mock",
@@ -55718,6 +55719,15 @@ target "snort-report-mock" {
   context    = "../docker/snort-report-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/snort-report-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "snow-monkey-blogcard-mock" {
+  name       = "snow-monkey-blogcard-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/snow-monkey-blogcard-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/snow-monkey-blogcard-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
