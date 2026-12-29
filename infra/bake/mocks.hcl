@@ -2835,6 +2835,7 @@ group "default" {
     "jvc-camera-mock",
     "jvc-checkcgi-mock",
     "jx-dating-lot350-mock",
+    "k3s-mock",
     "kace-mock",
     "kafbat-ui-mock",
     "kafka-connect-admin-mock",
@@ -4041,6 +4042,7 @@ group "default" {
     "openhab-wlcms-typesquare-easycart-mock",
     "openimis-mock",
     "openinferno-oiblogs-mock",
+    "openkilda-mock",
     "openmage-custom-options-mock",
     "openmairie-openannuaire-mock",
     "openmairie-opencominterne-mock",
@@ -5908,6 +5910,7 @@ group "default" {
     "vcita-debugdump-mock",
     "vcms-mock",
     "vdg-security-sense-mock",
+    "vdo-ninja-mock",
     "veeam-mock",
     "vegadns-axfr-get-mock",
     "verax-nms-1350-mock",
@@ -32968,6 +32971,15 @@ target "jx-dating-lot350-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "k3s-mock" {
+  name       = "k3s-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/k3s-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/k3s-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "kace-mock" {
   name       = "kace-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -43753,6 +43765,15 @@ target "openinferno-oiblogs-mock" {
   context    = "../docker/openinferno-oiblogs-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/openinferno-oiblogs-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "openkilda-mock" {
+  name       = "openkilda-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/openkilda-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/openkilda-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -60447,6 +60468,15 @@ target "vdg-security-sense-mock" {
   context    = "../docker/vdg-security-sense-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/vdg-security-sense-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "vdo-ninja-mock" {
+  name       = "vdo-ninja-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vdo-ninja-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vdo-ninja-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
