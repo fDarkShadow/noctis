@@ -29133,7 +29133,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## tz-portfolio-mock
 - joomla-tz-portfolio-plus/CVE-2026-146805
+- joomla-tz-portfolio-plus/CVE-2026-157923
 - joomla-tz-portfolio/CVE-2026-146801
+- joomla-tz-portfolio/CVE-2026-157948
 
 ## u8c-h3c-augmented-mock
 - h3c-cas/CVE-2023-54405
@@ -35863,6 +35865,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## xwiki-mock
 - xwiki/CVE-2025-24893
+- xwiki/CVE-2026-160819
 
 ## xwiki-promacros-mock
 - xwiki/CVE-2026-151563
