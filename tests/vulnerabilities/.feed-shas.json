@@ -1,4 +1,8 @@
 {
+  "coldfusion/CVE-2025-30292.yaml": "29990316f39a7a4bee63c52627eedb60e6cbaf6fc4c2665c6316438b410cb346",
+  "meddream-pacs/CVE-2025-32731.yaml": "19b9bc7965d2591f854a6f4ebd23c3fe4a740e34f1671be656ffe410ecb5e5dc",
+  "wordpress-video-sidebar-widget/CVE-2025-3098.yaml": "351b97118dd1f928d3bf3ce722ac9766feb35b37651194bcdd882e2bc578def7",
+  "yii/CVE-2025-32027.yaml": "bd27e336110e2ac89eccd9c20bffaa28db30fd07af5dbf37907f1228249a10b7",
   "gi-docgen/CVE-2025-11687.yaml": "8407251dae8951a9d7f0aee3670282aab9f2a5ea87cf20d5aa777658824db79b",
   "wordpress-download-manager/CVE-2025-10146.yaml": "5343a31d0e7f93df0c1114c59d3879e2a4fc4f511b1106509de8ba5e83799fbd",
   "wordpress-link-whisper/CVE-2025-11263.yaml": "d2504f51d20825f7c07eaa228e3f1f51b1e508a2a7a854e626fed81a91fda675",
