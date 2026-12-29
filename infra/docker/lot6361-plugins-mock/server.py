@@ -4,6 +4,7 @@
 PRODUCT: complag, testimonial, stumble, ldv or pld. MODE: vuln (last release, affected), patched (hypothetical next
 release, path escaped). PREFIX: subdirectory WordPress is installed in. OTHER: another product under the same paths.
 NO_README: readme.txt answers 404. BLOCK: POST answers 403. ESCAPE: the path is HTML-escaped (always in patched mode).
+REDIRECT: / redirects to PREFIX/. OWN_DIR: the home page is at /, WordPress files under PREFIX.
 VERSION_OVERRIDE: version to publish instead of the MODE one.
 """
 import html
@@ -19,6 +20,8 @@ PREFIX = os.environ.get("PREFIX", "")
 OTHER = os.environ.get("OTHER")
 NO_README = os.environ.get("NO_README")
 BLOCK = os.environ.get("BLOCK")
+REDIRECT = os.environ.get("REDIRECT")
+OWN_DIR = os.environ.get("OWN_DIR")
 ESCAPE = os.environ.get("ESCAPE") or not VULN
 
 # product: (slug, readme name, contributor, last release, next release)
@@ -60,7 +63,12 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         path = urlsplit(self.path).path
-        if path == f"{PREFIX}/":
+        if path == "/" and REDIRECT:
+            self.send_response(302)
+            self.send_header("Location", f"{PREFIX}/")
+            self.send_header("Content-Length", "0")
+            self.end_headers()
+        elif path == f"{PREFIX}/" or (path == "/" and OWN_DIR):
             self._send(200, page(f"{PREFIX}/index.php"))
         elif path == BASE + "readme.txt" and not NO_README:
             self._send(200, f"=== {NAME} ===\nContributors: {AUTHOR}\nStable tag: {VERSION}\n", "text/plain")
