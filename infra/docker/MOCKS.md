@@ -8924,6 +8924,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - drupal/drupal-7-39-multiple
 - drupal/drupal-7-39-sqli-xss
 - dwt-listing/CVE-2024-12827
+- dwt-listing/CVE-2025-0170
 - ekuiper/CVE-2025-54379
 - elca-star-transmitter/CVE-2025-63209
 - elfinder/CVE-2025-0818
@@ -35719,6 +35720,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wso2-carbon-detect-mock
 - wso2/wso2-carbon-detect
+
+## wso2-is-0209-mock
+- wso2/CVE-2025-0209
 
 ## wsus-admin-console-detect-mock
 - microsoft-wsus/wsus-admin-console-detect
