@@ -3252,7 +3252,7 @@ group "default" {
     "lot6323-wp-mock",
     "lot6331-mock",
     "lot6351-mock",
-    "lot6361-plugins-mock",
+    "lot6357-2025-mock",
     "lot654-multi-mock",
     "lot678-sqli-mock",
     "lot682-sqli-mock",
@@ -4513,6 +4513,7 @@ group "default" {
     "phproxy-2604-mock",
     "phproxy-52362-mock",
     "phpscheduleit-mock",
+    "phpself-xss-plugins-mock",
     "phpshop-cart-mock",
     "phpshop-mock",
     "phpshop-page-query-xss-mock",
@@ -4880,6 +4881,7 @@ group "default" {
     "repomix-web-mock",
     "report-broken-links-mock",
     "reportico-52608-mock",
+    "reprise-license-manager-mock",
     "request-a-quote-14249-mock",
     "request-f3-msglog-mock",
     "request-serious-play-mock",
@@ -7261,6 +7263,7 @@ group "default" {
     "wp-lot6338-mock",
     "wp-lot6353-mock",
     "wp-lot6359-mock",
+    "wp-lot6368-mock",
     "wp-lot711-2026-mock",
     "wp-ltl-status-reflect-mock",
     "wp-mailpoet-4725-mock",
@@ -36792,12 +36795,12 @@ target "lot6351-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
-target "lot6361-plugins-mock" {
-  name       = "lot6361-plugins-mock-${variant}"
+target "lot6357-2025-mock" {
+  name       = "lot6357-2025-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
-  context    = "../docker/lot6361-plugins-mock"
+  context    = "../docker/lot6357-2025-mock"
   dockerfile = "Dockerfile.${variant}"
-  tags       = ["noctis/lot6361-plugins-mock:${variant}"]
+  tags       = ["noctis/lot6357-2025-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -48083,6 +48086,15 @@ target "phpscheduleit-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "phpself-xss-plugins-mock" {
+  name       = "phpself-xss-plugins-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpself-xss-plugins-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpself-xss-plugins-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "phpshop-cart-mock" {
   name       = "phpshop-cart-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -51350,6 +51362,15 @@ target "reportico-52608-mock" {
   context    = "../docker/reportico-52608-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/reportico-52608-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "reprise-license-manager-mock" {
+  name       = "reprise-license-manager-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/reprise-license-manager-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/reprise-license-manager-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -72705,6 +72726,15 @@ target "wp-lot6359-mock" {
   context    = "../docker/wp-lot6359-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-lot6359-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-lot6368-mock" {
+  name       = "wp-lot6368-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-lot6368-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-lot6368-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
