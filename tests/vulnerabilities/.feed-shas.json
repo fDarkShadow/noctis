@@ -13497,7 +13497,7 @@
   "shipengine-shipping-quotes/CVE-2024-13531.yaml": "291516e0f185d8ef793befb965de2a0f244d17de269c1b2449039c62533c74ba",
   "shipping-system-cms/CVE-2018-25183.yaml": "6efbcf8f1509f8b717c6dea7f8b15d88441e3b9208807ec83b3520641c323048",
   "shopplus/CVE-2001-0992.yaml": "7c64dae305c41627ecf1ed05a154cb1378ed80d381eb103d111f6bb48f717072",
-  "shopware/CVE-2025-67648.yaml": "c607e5d996ac19c15dab4ef3ec43eb5f8843d84cd3c29efae3d8a20cd64faae9",
+  "shopware/CVE-2025-67648.yaml": "ab55d8eb4442319894495b33e475fcd38b13636fce2d3a6c43f24f4e9f9e33b5",
   "shopzilla/shopzilla-search-xss.yaml": "89cb1611bac594870fc0fce4065572afec4a6a370640147248f81a6ffc3d7a58",
   "siam-server/CVE-2026-71809.yaml": "6041b856f4fcc0ebbd09ef09199125361d7e2c8d56ba6ef926436c28102f44ba",
   "sick-inspector/CVE-2024-10774.yaml": "fcc7f5953121ee18b526317f2df27f58911bab6c44d2abe00d420583c2d5cec7",
