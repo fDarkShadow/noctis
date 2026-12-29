@@ -9462,6 +9462,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - kibana/CVE-2015-8131
 - levelone-wbr-6012/CVE-2024-33603
 - levelone-wbr-6012/CVE-2024-33626
+- librenms/CVE-2025-62365
 - logsign/CVE-2024-5716
 - logsign/CVE-2024-5718
 - logsign/CVE-2024-5721
@@ -10222,6 +10223,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-homey-theme/CVE-2025-31037
 - wordpress-hospital-management/CVE-2025-39393
 - wordpress-hostel/CVE-2025-30848
+- wordpress-hostel/CVE-2025-6234
 - wordpress-hostel/CVE-2025-66119
 - wordpress-hostiko-theme/CVE-2025-27014
 - wordpress-hostiko-theme/CVE-2025-67949
@@ -30762,6 +30764,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wegia/CVE-2025-57764
 - wegia/CVE-2025-57765
 - wegia/CVE-2025-58452
+- wegia/CVE-2025-62359
+- wegia/CVE-2025-62597
+- wegia/CVE-2025-62598
 
 ## weidmueller-ie-sw-mock
 - weidmueller-ie-sw/CVE-2025-41651
