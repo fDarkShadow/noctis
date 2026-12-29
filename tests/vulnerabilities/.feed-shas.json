@@ -1,6 +1,6 @@
 {
   "wabac/CVE-2025-58765.yaml": "2b59e3e533e4c9eb9c1bcc14b5b976be860910299163910bd291900c9efc7f2f",
-  "wordpress-12-step-meeting-list/CVE-2025-24583.yaml": "e54857883bdc9d7be45aaeefd740db526bc0b7c0533f4d36044e5aa1c6e19a58",
+  "wordpress-12-step-meeting-list/CVE-2025-24583.yaml": "17addcec41c0378b695bfe3f737ad7ade859d6a9d51a5fcffedd92a27ad53341",
   "wordpress-buffer-my-post/CVE-2025-58846.yaml": "2d411723f7c6324e2b9a2529ab923ae33480699d01207a00123451d781db04fa",
   "wordpress-bulk-watermark/CVE-2025-58845.yaml": "d6422701c7452ca7c4e61092a2cd4581cbebd2e7c4cf689b770053891e28f4a3",
   "wordpress-editor-wysiwyg-background-color/CVE-2025-23958.yaml": "ed93644384a19f0f18e4d1f6753c399ab08bd18de27aaf08c3a48c9ba35dc58c",
