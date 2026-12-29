@@ -15,7 +15,7 @@ from urllib.parse import parse_qs
 from mocklib import serve
 
 MODE = os.environ.get("LOG2SPACE_MODE", "patched")
-INJECTION = re.compile(r"^1' AND \(SELECT x FROM \(SELECT\(SLEEP\((\d)\)\)\)y\)-- -$")
+INJECTION = re.compile(r"^1' AND \(SELECT x FROM \(SELECT\(SLEEP\((\d)\)\)x\)y\)-- -$")
 
 
 class Handler(BaseHTTPRequestHandler):
