@@ -230,6 +230,7 @@ group "default" {
     "anki-mock",
     "annuaire-0899-mock",
     "anodyne-simm-mock",
+    "anonymous-admin-action-mock",
     "ansibleforms-mock",
     "answerbook2-0548-mock",
     "answerbook2-mock",
@@ -3208,6 +3209,7 @@ group "default" {
     "lot6273-wp-mock",
     "lot6275-mock",
     "lot6281-mock",
+    "lot6287-mock",
     "lot654-multi-mock",
     "lot678-sqli-mock",
     "lot682-sqli-mock",
@@ -6362,6 +6364,7 @@ group "default" {
     "wordpress-asset-manager-52326-mock",
     "wordpress-assistant-nextgen-mock",
     "wordpress-author-enum-mock",
+    "wordpress-authz-6289-mock",
     "wordpress-automatic-translation-mock",
     "wordpress-avada-2340-mock",
     "wordpress-b-blocks-8059-mock",
@@ -9642,6 +9645,15 @@ target "anodyne-simm-mock" {
   context    = "../docker/anodyne-simm-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/anodyne-simm-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "anonymous-admin-action-mock" {
+  name       = "anonymous-admin-action-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/anonymous-admin-action-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/anonymous-admin-action-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -36295,6 +36307,15 @@ target "lot6281-mock" {
   context    = "../docker/lot6281-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/lot6281-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "lot6287-mock" {
+  name       = "lot6287-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lot6287-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lot6287-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -64516,6 +64537,15 @@ target "wordpress-author-enum-mock" {
   context    = "../docker/wordpress-author-enum-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-author-enum-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-authz-6289-mock" {
+  name       = "wordpress-authz-6289-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-authz-6289-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-authz-6289-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
