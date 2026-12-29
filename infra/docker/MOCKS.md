@@ -19456,6 +19456,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-global-gallery/CVE-2025-52721
 - wordpress-wikipedia-preview/CVE-2025-52738
 
+## lot6323-wp-mock
+- wordpress-ahachat-messenger-marketing/CVE-2025-68895
+- wordpress-checkout-gateway-iris/CVE-2025-68542
+- wordpress-depicter/CVE-2025-68558
+- wordpress-icegram/CVE-2025-68507
+- wordpress-sendy/CVE-2025-68564
+
 ## lot654-multi-mock
 - joomla-balbooa-forms/CVE-2021-47930
 - opencart-tmd-vendor-system/CVE-2021-47928
