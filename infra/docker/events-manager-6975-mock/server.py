@@ -26,7 +26,7 @@ class Handler(BaseHTTPRequestHandler):
         url = urlsplit(self.path)
         value = parse_qs(url.query).get("calendar_header", [""])[0]
         if MODE == "other":
-            return self._send(200, "<div>%s</div>" % html.escape(value))
+            return self._send(200, '<div class="em-cal-nav-%s">unrelated page</div>' % value.replace('"', '\\"'))
         if url.path == "/wp-admin/admin-ajax.php" and "ajaxCalendar=1" in url.query:
             # WordPress backslashes quotes in the request; 7.0.4 encodes the value.
             out = value.replace('"', '\\"')
