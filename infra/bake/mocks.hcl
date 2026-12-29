@@ -1917,6 +1917,7 @@ group "default" {
     "formmail-mock",
     "formupload-2024-wp-mock",
     "formychat-mock",
+    "forticlient-24473-mock",
     "forticlientems-21643-mock",
     "forticlientems-33508-mock",
     "forticlientems-35616-mock",
@@ -24923,6 +24924,15 @@ target "formychat-mock" {
   context    = "../docker/formychat-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/formychat-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "forticlient-24473-mock" {
+  name       = "forticlient-24473-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/forticlient-24473-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/forticlient-24473-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
