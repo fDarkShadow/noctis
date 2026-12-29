@@ -1339,6 +1339,7 @@ group "default" {
     "digitalisierungsbox-detect-mock",
     "dir868l-a1-hnap-mock",
     "dir868l-hnap-mock",
+    "dir878-hnap-mock",
     "dir882-hnap-mock",
     "direct-connect-hub-mock",
     "direct-news-mock",
@@ -1392,6 +1393,7 @@ group "default" {
     "dlink-dir816-4190-mock",
     "dlink-dir820lw-mock",
     "dlink-dir823g-mock",
+    "dlink-dir823pro-mock",
     "dlink-dir825-9126-mock",
     "dlink-dir825-mock",
     "dlink-dir850l-hedwig-mock",
@@ -1443,6 +1445,7 @@ group "default" {
     "dnd-wc-pro-mock",
     "dnd-wc-upload-mock",
     "dnet-live-stats-mock",
+    "dnn-imagehandler-mock",
     "dnp3-detect-mock",
     "dns-axfr-mock",
     "dns-cache-snooping-mock",
@@ -1662,6 +1665,7 @@ group "default" {
     "eniture-carrier-editions-mock",
     "eniture-carrier-quotes-mock",
     "eniture-usps-rules-mock",
+    "eniture-wpfactory-authz-mock",
     "enmasse-quoteme-mock",
     "enquiry-59512-mock",
     "enrollment-system-mock",
@@ -3221,6 +3225,7 @@ group "default" {
     "lot6275-mock",
     "lot6281-mock",
     "lot6287-mock",
+    "lot6305-wp-mock",
     "lot654-multi-mock",
     "lot678-sqli-mock",
     "lot682-sqli-mock",
@@ -4696,6 +4701,7 @@ group "default" {
     "puppet-enterprise-detect-mock",
     "puppet-server-mock",
     "purolator-tforce-freight-mock",
+    "push-leadinfo-cryptocloud-mock",
     "pvr-media-reviews-mock",
     "pvs-predictwhen-mock",
     "pwa-for-wp-mock",
@@ -5715,6 +5721,7 @@ group "default" {
     "totalcalendar-mock",
     "totaljs-mock",
     "totemomail-mock",
+    "totolink-a720r-mock",
     "totolink-ex200-mock",
     "totolink-n300rt-mock",
     "totolink-shttpd-mock",
@@ -6656,6 +6663,7 @@ group "default" {
     "wordpress-lot6243-mock",
     "wordpress-lot6256-mock",
     "wordpress-lot6270-mock",
+    "wordpress-lot6299-mock",
     "wordpress-lot634-mock",
     "wordpress-lot638-mock",
     "wordpress-lot69-mock",
@@ -6988,6 +6996,7 @@ group "default" {
     "wp-embed-shortcode-mock",
     "wp-emember-54811-mock",
     "wp-event-aggregator-mock",
+    "wp-experto-booking-2025-mock",
     "wp-ezpz-backup-mock",
     "wp-fancybox-1494-mock",
     "wp-feed-news-dt-mock",
@@ -19603,6 +19612,15 @@ target "dir868l-hnap-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "dir878-hnap-mock" {
+  name       = "dir878-hnap-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dir878-hnap-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dir878-hnap-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "dir882-hnap-mock" {
   name       = "dir882-hnap-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -20078,6 +20096,15 @@ target "dlink-dir823g-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "dlink-dir823pro-mock" {
+  name       = "dlink-dir823pro-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dlink-dir823pro-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dlink-dir823pro-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "dlink-dir825-9126-mock" {
   name       = "dlink-dir825-9126-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -20534,6 +20561,15 @@ target "dnet-live-stats-mock" {
   context    = "../docker/dnet-live-stats-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dnet-live-stats-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dnn-imagehandler-mock" {
+  name       = "dnn-imagehandler-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dnn-imagehandler-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dnn-imagehandler-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -22488,6 +22524,15 @@ target "eniture-usps-rules-mock" {
   context    = "../docker/eniture-usps-rules-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/eniture-usps-rules-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "eniture-wpfactory-authz-mock" {
+  name       = "eniture-wpfactory-authz-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/eniture-wpfactory-authz-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/eniture-wpfactory-authz-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -36440,6 +36485,15 @@ target "lot6287-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "lot6305-wp-mock" {
+  name       = "lot6305-wp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lot6305-wp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lot6305-wp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "lot654-multi-mock" {
   name       = "lot654-multi-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -49636,6 +49690,15 @@ target "purolator-tforce-freight-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "push-leadinfo-cryptocloud-mock" {
+  name       = "push-leadinfo-cryptocloud-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/push-leadinfo-cryptocloud-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/push-leadinfo-cryptocloud-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "pvr-media-reviews-mock" {
   name       = "pvr-media-reviews-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -58736,6 +58799,15 @@ target "totemomail-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "totolink-a720r-mock" {
+  name       = "totolink-a720r-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/totolink-a720r-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/totolink-a720r-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "totolink-ex200-mock" {
   name       = "totolink-ex200-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -67190,6 +67262,15 @@ target "wordpress-lot6270-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-lot6299-mock" {
+  name       = "wordpress-lot6299-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-lot6299-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-lot6299-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-lot634-mock" {
   name       = "wordpress-lot634-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -70175,6 +70256,15 @@ target "wp-event-aggregator-mock" {
   context    = "../docker/wp-event-aggregator-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-event-aggregator-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-experto-booking-2025-mock" {
+  name       = "wp-experto-booking-2025-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-experto-booking-2025-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-experto-booking-2025-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
