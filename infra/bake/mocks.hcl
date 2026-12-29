@@ -233,6 +233,7 @@ group "default" {
     "anki-mock",
     "annuaire-0899-mock",
     "anodyne-simm-mock",
+    "anon-proxy-server-mock",
     "anonymous-admin-action-mock",
     "ansibleforms-mock",
     "answerbook2-0548-mock",
@@ -766,6 +767,7 @@ group "default" {
     "chama-mock",
     "chamilo-28430-mock",
     "chamilo-45144-mock",
+    "chamilo-52475-mock",
     "chamilo-cstudio-mock",
     "chamilo-mock",
     "chamilo-openid-mock",
@@ -2124,6 +2126,7 @@ group "default" {
     "goshs-mock",
     "gosmart-mock",
     "gotenberg-2026-mock",
+    "governalia-mock",
     "gozen-forms-mock",
     "gpac-mock",
     "gpt-crawler-mock",
@@ -4801,6 +4804,7 @@ group "default" {
     "quicksilver-forums-detect-mock",
     "quicksilver-forums-mock",
     "quirky-gita-themerex-mock",
+    "quiter-gateway-mock",
     "quixplorer-download-mock",
     "quixplorer-mock",
     "quiz-maker-6028-mock",
@@ -5503,6 +5507,7 @@ group "default" {
     "sugarcrm-mock",
     "suggestarr-113703-mock",
     "suitecrm-export-mock",
+    "suitecrm-referer-mock",
     "sulu-mock",
     "sun-cobalt-adaptive-firewall-exposed-mock",
     "sun-directory-server-detect-mock",
@@ -9785,6 +9790,15 @@ target "anodyne-simm-mock" {
   context    = "../docker/anodyne-simm-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/anodyne-simm-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "anon-proxy-server-mock" {
+  name       = "anon-proxy-server-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/anon-proxy-server-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/anon-proxy-server-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -14560,6 +14574,15 @@ target "chamilo-45144-mock" {
   context    = "../docker/chamilo-45144-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/chamilo-45144-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "chamilo-52475-mock" {
+  name       = "chamilo-52475-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/chamilo-52475-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/chamilo-52475-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -26715,6 +26738,15 @@ target "gotenberg-2026-mock" {
   context    = "../docker/gotenberg-2026-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/gotenberg-2026-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "governalia-mock" {
+  name       = "governalia-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/governalia-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/governalia-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -50668,6 +50700,15 @@ target "quirky-gita-themerex-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "quiter-gateway-mock" {
+  name       = "quiter-gateway-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/quiter-gateway-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/quiter-gateway-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "quixplorer-download-mock" {
   name       = "quixplorer-download-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -56931,6 +56972,15 @@ target "suitecrm-export-mock" {
   context    = "../docker/suitecrm-export-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/suitecrm-export-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "suitecrm-referer-mock" {
+  name       = "suitecrm-referer-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/suitecrm-referer-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/suitecrm-referer-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
