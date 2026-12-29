@@ -5272,6 +5272,7 @@ group "default" {
     "smc2804wbr-mock",
     "smc8024l2-mock",
     "smio-rankie-magone-gdlr-mock",
+    "sms4wp-rtmkit-hubbub-mock",
     "smsalert-116386-mock",
     "smsalert-26988-mock",
     "smsalert-54802-mock",
@@ -54812,6 +54813,15 @@ target "smio-rankie-magone-gdlr-mock" {
   context    = "../docker/smio-rankie-magone-gdlr-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/smio-rankie-magone-gdlr-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sms4wp-rtmkit-hubbub-mock" {
+  name       = "sms4wp-rtmkit-hubbub-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sms4wp-rtmkit-hubbub-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sms4wp-rtmkit-hubbub-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
