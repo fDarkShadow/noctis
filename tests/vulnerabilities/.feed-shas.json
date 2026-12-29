@@ -1,9 +1,9 @@
 {
   "wordpress-dashi/CVE-2025-39580.yaml": "2df6e62ffc40e9e6c775d24706dbd6187b8f40b9f23e0e1611a271bf6bce4f0f",
-  "wordpress-tailpress/CVE-2025-31558.yaml": "48a7f8069769c7e63ea64b29a8af3b4289697c942a42cea092366d745e4585d8",
-  "wordpress-payday/CVE-2025-31876.yaml": "08be25bb2f726df5c9bada534d4f9864a66ac1f7f9509b128cb26647670c883f",
-  "vasion-print/CVE-2025-34230.yaml": "9ab2e66b333e4032b38edf63f51701014cabb96a46ef05dfcc46d976899f6493",
-  "vasion-print/CVE-2025-34229.yaml": "605014206d879bcf4b3fb361d33bccd3c1cce509e303971782e494c449bf17eb",
+  "wordpress-tailpress/CVE-2025-31558.yaml": "199701e8f19ec016fd47f884d6fee92e2f7706131e2b4817b9296aba61183cb4",
+  "wordpress-payday/CVE-2025-31876.yaml": "2016d90690cfb0c737225d1e9c24ad1d3f6f863ff58693d0d03f03a7070ac009",
+  "vasion-print/CVE-2025-34230.yaml": "8eaba4cf69349ac03c0cade127445b1247e1a924bfda5b023a7b84afe9250b0a",
+  "vasion-print/CVE-2025-34229.yaml": "3c7b99cb6593dba203653a6f7f5805a99cd8bde89ca0c21308b4d7ddbbdefe2f",
   "grav/CVE-2025-66309.yaml": "ade329ca1d7e0f89b9841b5de4757aef65340601f56aaa8b8b63f552ec7cad0c",
   "librechat/CVE-2025-66452.yaml": "13d810153d5539f009113d4ac59f6c1ceb54a103be1e756528e25a18d332f2d6",
   "nicegui/CVE-2025-66469.yaml": "629e26ada9cf8819ed66f7220b3dced2f0bd39d875ad31ad8854b0d5d0211a2a",

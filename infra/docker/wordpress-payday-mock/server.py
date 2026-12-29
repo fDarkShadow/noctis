@@ -3,9 +3,7 @@ import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from mocklib import serve
 
-# vuln: affected release, log open
-# hidden: affected release, readme blocked
-# closed: affected release, /?download_log=1 answered by the site
+# vuln: affected release
 # patched: fixed release
 # other: unrelated site
 MODE = os.environ.get("PAYDAY_MODE", "patched")
@@ -44,14 +42,8 @@ class Handler(BaseHTTPRequestHandler):
         if MODE == "other":
             # unrelated site answering 200 everywhere, with another plugin's readme
             self._send(200, "=== Other Plugin ===\nStable tag: 0.0.1\n", head=head)
-        elif path == "/wp-content/plugins/payday/README.txt" and MODE != "hidden":
+        elif path == "/wp-content/plugins/payday/README.txt":
             self._send(200, readme(), head=head)
-        elif path == "/?download_log=1" and MODE in ("vuln", "hidden"):
-            self._send(200, "[info] test entry\n", {
-                "Content-Type": "text/plain",
-                "Content-Disposition": 'attachment; filename="payday-log.txt"'}, head=head)
-        elif path.startswith("/?") or path == "/":
-            self._send(200, "<html><title>Home</title></html>", head=head)
         else:
             self._send(404, "Not found", head=head)
 
