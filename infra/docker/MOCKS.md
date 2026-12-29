@@ -5279,6 +5279,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## discuz-x5-mock
 - discuz/CVE-2026-49952
 
+## diskover-50985-mock
+- diskover-web/CVE-2025-50985
+
 ## distcc-mock
 - distcc/CVE-2004-2687
 - distcc/distcc-detect
@@ -6500,6 +6503,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## everest-forms-pro-5927-mock
 - wordpress-everest-forms-pro/CVE-2025-5927
+
+## everest-forms-pro-8871-mock
+- wordpress-everest-forms-pro/CVE-2025-8871
 
 ## everest-frontend-listing-mock
 - wordpress-everest-forms-frontend-listing/CVE-2025-60210
@@ -23000,6 +23006,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-stockie-extra/CVE-2025-64225
 - wordpress-wp-social-reviews/CVE-2025-64375
 
+## ninja-tables-2939-mock
+- wordpress-ninja-tables/CVE-2025-2939
+
 ## nisd-mock
 - solaris/CVE-1999-0008
 
@@ -36273,6 +36282,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wprently-authz-mock
 - wordpress-wprently/CVE-2025-22720
+
+## wps-visitor-counter-9116-mock
+- wordpress-wps-visitor-counter/CVE-2025-9116
 
 ## wpshop-ajaxupload-mock
 - wordpress-wpshop/CVE-2015-10135
