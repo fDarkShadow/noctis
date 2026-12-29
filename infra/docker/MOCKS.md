@@ -768,6 +768,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - andsoft-etms/CVE-2025-59749
 - andsoft-etms/CVE-2025-59750
 - andsoft-etms/CVE-2025-59751
+- andsoft-etms/CVE-2025-59757
+- andsoft-etms/CVE-2025-59758
+- andsoft-etms/CVE-2025-59759
+- andsoft-etms/CVE-2025-59760
 - andsoft-etms/CVE-2025-59762
 - andsoft-etms/CVE-2025-59763
 - andsoft-etms/CVE-2025-59764
@@ -11631,6 +11635,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - drupal/CVE-2025-31675
 - dynamicweb/CVE-2026-2731
 - ei-tube/CVE-2019-25732
+- emlog/CVE-2025-53926
 - erlang-inets/CVE-2026-28808
 - eusurvey/CVE-2026-101871
 - facilemanager/CVE-2026-159443
@@ -12040,6 +12045,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - meddream-pacs/CVE-2018-25372
 - meddream-pacs/CVE-2025-36556
 - meddream-pacs/CVE-2025-46270
+- meddream-pacs/CVE-2025-53854
 - meddream-pacs/CVE-2025-54157
 - meddream-pacs/CVE-2025-54495
 - meddream-pacs/CVE-2025-54778
@@ -20325,9 +20331,18 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## meddream-44000-mock
 - meddream-pacs/CVE-2025-44000
 
+## meddream-53707-mock
+- meddream-pacs/CVE-2025-53707
+
 ## meddream-lot6389-mock
 - meddream-pacs/CVE-2025-54852
 - meddream-pacs/CVE-2025-55071
+
+## meddream-lot6393-mock
+- meddream-pacs/CVE-2025-24485
+- meddream-pacs/CVE-2025-58093
+- meddream-pacs/CVE-2025-58094
+- meddream-pacs/CVE-2025-58095
 
 ## media-in-spot-page-lfi-mock
 - media-in-spot/media-in-spot-page-lfi
@@ -25089,6 +25104,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## pie-register-social-mock
 - wordpress-pie-register-social-site/CVE-2024-4544
+
+## pihole-404-xss-mock
+- pi-hole/CVE-2025-53533
 
 ## pihole-dns-detect-mock
 - pi-hole/pihole-dns-detect
@@ -36876,6 +36894,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## zucchetti-adhoc-mock
 - zucchetti-ad-hoc-infinity/CVE-2025-52180
 - zucchetti-ad-hoc-revolution/CVE-2025-52179
+- zucchetti-infinity/CVE-2025-61431
 
 ## zwickroell-tdm-mock
 - zwickroell-test-data-management/CVE-2026-29522
