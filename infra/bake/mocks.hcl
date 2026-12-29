@@ -2122,6 +2122,7 @@ group "default" {
     "goshs-mock",
     "gosmart-mock",
     "gotenberg-2026-mock",
+    "governalia-mock",
     "gozen-forms-mock",
     "gpac-mock",
     "gpt-crawler-mock",
@@ -4790,6 +4791,7 @@ group "default" {
     "quicksilver-forums-detect-mock",
     "quicksilver-forums-mock",
     "quirky-gita-themerex-mock",
+    "quiter-gateway-mock",
     "quixplorer-download-mock",
     "quixplorer-mock",
     "quiz-maker-6028-mock",
@@ -5372,6 +5374,7 @@ group "default" {
     "sound4-upgfile-mock",
     "sound4-username-mock",
     "sourcebans-xajax-mock",
+    "sourcecodester-hrm-mock",
     "sourcecodester-payroll-mock",
     "sourcefire-report-cgi-lfi-mock",
     "sowa-opac-mock",
@@ -26679,6 +26682,15 @@ target "gotenberg-2026-mock" {
   context    = "../docker/gotenberg-2026-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/gotenberg-2026-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "governalia-mock" {
+  name       = "governalia-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/governalia-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/governalia-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -50551,6 +50563,15 @@ target "quirky-gita-themerex-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "quiter-gateway-mock" {
+  name       = "quiter-gateway-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/quiter-gateway-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/quiter-gateway-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "quixplorer-download-mock" {
   name       = "quixplorer-download-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -55740,6 +55761,15 @@ target "sourcebans-xajax-mock" {
   context    = "../docker/sourcebans-xajax-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sourcebans-xajax-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sourcecodester-hrm-mock" {
+  name       = "sourcecodester-hrm-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sourcecodester-hrm-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sourcecodester-hrm-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
