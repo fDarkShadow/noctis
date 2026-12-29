@@ -1,4 +1,9 @@
 {
+  "wabac/CVE-2025-58765.yaml": "ff2f6ec9892f36d263a2c1a33b8230d662c7c4fe325618b5c5be37da440f22f6",
+  "wordpress-buffer-my-post/CVE-2025-58846.yaml": "10364eaed19cb0371977872340256bfc0678e941769faa787886c5662e517d67",
+  "wordpress-bulk-watermark/CVE-2025-58845.yaml": "d6422701c7452ca7c4e61092a2cd4581cbebd2e7c4cf689b770053891e28f4a3",
+  "wordpress-salesforce-web-to-lead/CVE-2025-58809.yaml": "f2a306b54f5c40a52ef9ea93539c9e9615745e1401a901d2a9b152584a632266",
+  "wordpress-wn-flipbox-pro/CVE-2025-58847.yaml": "449bd26de7aaba25b9e957a5696f1f1c3f5bc511dac4fea19861bba8297a0ca6",
   "wordpress-arlo-theme/CVE-2025-69082.yaml": "51ed292cd545631207935785843095dc2feccb389b3f962b6f1a988bfd2d3380",
   "wordpress-broken-link-manager/CVE-2025-12629.yaml": "1899c18fedb3f2fa2f6f4e723249fc7a7d182005c52db1b61625ba3db482fffe",
   "wordpress-gt3-photo-video-gallery/CVE-2025-69084.yaml": "1efeda2db5c67c1dfd99ebe8f3b0bdcd51dd5cbc32a5742aa0124c2d5a5ba4ff",
