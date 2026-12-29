@@ -3465,6 +3465,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - clearbudget/clearbudget-sqlite-database-exposure
 
 ## clearpass-snmp-mock
+- aruba-clearpass/CVE-2025-37122
 - aruba-clearpass/CVE-2026-76750
 - aruba-clearpass/CVE-2026-76752
 - aruba-clearpass/CVE-2026-79796
@@ -27550,6 +27551,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sonicwall-sma-20038-mock
 - sonicwall-sma/CVE-2021-20038
 
+## sonicwall-sma-40598-mock
+- sonicwall-sma/CVE-2025-40598
+
 ## sonicwall-sma-mock
 - sonicwall-sma/CVE-2024-38475
 
@@ -34967,6 +34971,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-shown-connector/CVE-2025-68003
 - wordpress-simple-sales-tax/CVE-2025-67958
 - wordpress-upi-qr-code-payment/CVE-2025-67969
+
+## wp-lot6338-mock
+- wordpress-fancybox/CVE-2025-3662
+- wordpress-relevanssi/CVE-2025-4054
 
 ## wp-lot711-2026-mock
 - wordpress-apptha-slider-gallery/CVE-2017-20248
