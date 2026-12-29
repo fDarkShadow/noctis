@@ -1,8 +1,4 @@
 {
-  "CVE-2025-30292": {"primary":[],"secondary":[6.1]},
-  "CVE-2025-3098": {"primary":[],"secondary":[6.1]},
-  "CVE-2025-32027": {"primary":[],"secondary":[6.1]},
-  "CVE-2025-32731": {"primary":[],"secondary":[6.1]},
   "CVE-2025-15345": {"primary":[],"secondary":[6.1]},
   "CVE-2025-1773": {"primary":[6.1],"secondary":[6.1]},
   "CVE-2025-20240": {"primary":[],"secondary":[6.1]},

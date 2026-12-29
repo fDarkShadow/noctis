@@ -3,6 +3,7 @@
 
 MOCK_PRODUCT: yii, meddream, coldfusion or videourl. MOCK_MODE vuln / patched.
 MOCK_VARIANT: "catchall" echoes the whole request raw on every path, "other" answers as another product,
+"oldtag" (videourl) serves the readme of releases 1.0.0.1 and 1.0.0.2,
 "pathinfo" (yii) reflects only the path form, "version" (yii) has a working error handler and a requirements page.
 The Yii replies follow the official 1.1.30 and 1.1.31 sources.
 """
@@ -51,6 +52,8 @@ class Handler(BaseHTTPRequestHandler):
         if path == "/wp-content/plugins/video-sidebar-widget/readme.txt":
             if VARIANT == "other":
                 return self._send(200, "=== Other Plugin ===\nStable tag: 1.0\n", "text/plain")
+            if VARIANT == "oldtag":
+                return self._send(200, "=== video-sidebar-widget ===\nStable tag: 4.3\n", "text/plain")
             return self._send(200, VIDEO_README.format(tag="1.0.0.3" if VULN else "1.0.0.4"), "text/plain")
         return self._send(404, "Not found")
 
