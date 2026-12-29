@@ -5748,6 +5748,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dorg-results-mock
 - dorg/dorg-results-q-xss
 
+## dormakaba-access-manager-mock
+- dormakaba-access-manager/CVE-2025-59100
+
 ## dormakaba-trace-mock
 - dormakaba-access-manager/CVE-2025-59098
 
@@ -7209,6 +7212,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - fortios/CVE-2024-26006
 - fortios/CVE-2024-26009
 - fortios/CVE-2024-46668
+- fortios/CVE-2025-68686
 - rockwell-stratix/CVE-2025-7350
 
 ## fortios-13379-mock
@@ -7436,6 +7440,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## fudforum-mock
 - fudforum/CVE-2024-30951
+
+## fuguhub-mock
+- fuguhub/CVE-2025-65790
 
 ## fujifilm-printer-http-detect-mock
 - fujifilm-printer/fujifilm-printer-http-detect
@@ -27641,6 +27648,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## slideshow-gallery-xss-mock
 - wordpress-slideshow-gallery/slideshow-jquery-gallery-randomid-xss
 
+## slims-mock
+- slims/CVE-2025-65233
+
 ## slp-tcp-detect-mock
 - general/slp-tcp-detect
 
@@ -28739,6 +28749,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## tbk-dvr-mock
 - tbk-dvr/CVE-2018-9995
 - tbk-dvr/CVE-2024-3721
+
+## tbszip-mock
+- tbszip/CVE-2025-65465
 
 ## tc-ecommerce-mock
 - wordpress-tc-ecommerce/CVE-2024-13726
@@ -35923,6 +35936,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-viewheadline-sqli-mock
 - wordpress/wp-viewheadline-id-sql-injection
+
+## wp-vikbooking-schedula-jobboard-mock
+- wordpress-job-board-light/CVE-2025-68855
+- wordpress-schedula/CVE-2025-67970
+- wordpress-vikbooking/CVE-2025-49918
 
 ## wp-vikrentitems-xss-mock
 - wordpress-comments-secretary/CVE-2025-13988
