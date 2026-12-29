@@ -2,7 +2,8 @@
 """Reflection pages for CVE-2025-5528 (Sassy Social Share), CVE-2025-56154 (HTMLy) and CVE-2025-5770 (WSO2).
 
 APP: sassy | htmly | wso2. MODE: vuln | patched | other (another site echoing the value) |
-noreflect (sassy only: affected readme, no popup).
+noreflect (sassy only: affected readme, no popup),
+escaped (sassy only: affected readme, popup escapes the quote) | old (sassy only: 3.3.69, before the flaw).
 """
 import html
 import os
@@ -36,13 +37,13 @@ class Handler(BaseHTTPRequestHandler):
 
     def sassy(self, url, query):
         if url.path == "/wp-content/plugins/sassy-social-share/readme.txt":
-            version = "3.3.76" if MODE == "patched" else "3.3.75"
+            version = {"patched": "3.3.76", "old": "3.3.69"}.get(MODE, "3.3.75")
             return self._send(200, "=== Social Sharing Plugin - Sassy Social Share ===\nStable tag: " + version +
                               "\n\n== Changelog ==\n\n= " + version + " =\n* Fix\n")
         value = query.get("heateor_mastodon_share", [""])[0]
-        if url.path != "/" or MODE == "noreflect" or not value.startswith("https://mastodon.social/share?text="):
+        if url.path != "/" or MODE in ("noreflect", "old") or not value.startswith("https://mastodon.social/share?text="):
             return self._send(200 if url.path == "/" else 404, "<html><body>blog</body></html>")
-        quote = "\\'" if MODE == "patched" else "&#039;"
+        quote = "\\'" if MODE in ("patched", "escaped") else "&#039;"
         value = value.replace("<", "").replace(">", "").replace('"', "").replace("'", quote)
         self._send(200, "<input type=\"button\" onclick=\"var heateorMastodonAnchor = '" + value + "';\">")
 
