@@ -5445,6 +5445,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dnet-live-stats-mock
 - dnet-live-stats/CVE-2010-4858
 
+## dnn-imagehandler-mock
+- dotnetnuke/CVE-2025-32372
+
 ## dnp3-detect-mock
 - general/dnp3-detect
 
@@ -6285,6 +6288,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - esmira/CVE-2026-159441
 
 ## espocrm-mock
+- espocrm/CVE-2025-52575
 - espocrm/espocrm-installer-reinstall-xss
 
 ## essb-bear-contest-mock
@@ -11417,6 +11421,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - draytek/CVE-2026-113392
 - draytek/CVE-2026-113394
 - draytek/CVE-2026-113395
+- drupal-panels/CVE-2025-3474
 - drupal/CVE-2015-2559
 - drupal/CVE-2015-2749
 - drupal/CVE-2015-2750
@@ -19403,6 +19408,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-awesome-support/CVE-2025-12641
 - wordpress-learnpress/CVE-2025-11372
 - wordpress-simply-schedule-appointments/CVE-2025-11723
+
+## lot6305-wp-mock
+- wordpress-easy-appointments/CVE-2025-49398
+- wordpress-get-cash/CVE-2025-49041
+- wordpress-profiler-what-slowing-down/CVE-2025-48339
+- wordpress-visual-header/CVE-2025-48275
+- wordpress-wish-list-for-woocommerce/CVE-2025-49319
 
 ## lot654-multi-mock
 - joomla-balbooa-forms/CVE-2021-47930
@@ -28820,6 +28832,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## totolink-shttpd-mock
 - totolink-a3300r/CVE-2025-52046
 - totolink-x6000r/CVE-2025-52053
+- totolink-x6000r/CVE-2025-52284
 
 ## totolink-t6-mock
 - totolink-t6/CVE-2025-7862
@@ -32423,6 +32436,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-oyster-theme/CVE-2025-69367
 - wordpress-prestige-theme/CVE-2025-69330
 - wordpress-soho-theme/CVE-2025-69368
+
+## wordpress-lot6299-mock
+- wordpress-ocean-extra/CVE-2025-3472
+- wordpress-wc-frontend-manager/CVE-2025-3780
+- wordpress-woolentor-addons/CVE-2025-3775
 
 ## wordpress-lot6314-mock
 - wordpress-recipe-card-blocks/CVE-2025-62019
