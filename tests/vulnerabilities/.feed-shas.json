@@ -1,4 +1,6 @@
 {
+  "liferay/CVE-2025-43742.yaml": "42d7a0762cd61cdfafe51688fa057e8775c288a0f570d1bda86e893a93ac59b2",
+  "liferay/CVE-2025-43735.yaml": "6ff00f740fb6dc7d1d27ad99a08d1b4ae720b791ac13b8ff1a5c5725f8ac51ae",
   "wordpress-ai-engine/CVE-2025-8268.yaml": "7d831089357c870fd434d648dc4160e0d5948e644b35a8d219786143948a5131",
   "wordpress-designthemes-reservation/CVE-2025-69095.yaml": "01b3876d56452ce6186734b7cf85a4b88741b9f5d62d45368abce9ae7abe17a3",
   "wordpress-ovatheme-events-manager/CVE-2025-7663.yaml": "6312562a0661732fb8c5310b263546ea8305d7626bb9510281fb25693938045d",
