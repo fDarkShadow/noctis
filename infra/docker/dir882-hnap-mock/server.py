@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Mock of the HNAP GetDeviceSettings reply of a D-Link DIR-882 (CVE-2025-60697, CVE-2025-60698).
+"""Mock of the HNAP GetDeviceSettings reply of a D-Link DIR-882 (CVE-2025-60697, 60698, 60700, 60701).
 
 DIR882_MODE  "vuln" A1 on 1.02, "patched" A1 on 1.30, "b1" revision B1 on 1.02,
              "model" another model on 1.02, "other" not an HNAP device
