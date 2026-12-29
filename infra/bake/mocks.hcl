@@ -7028,6 +7028,7 @@ group "default" {
     "wordpress-yotuwp-mock",
     "wordpress-zella-theme-mock",
     "wordpress-zingiri-tickets-mock",
+    "wordpress-zoloblocks-mock",
     "workadventure-mock",
     "workorder-cms-mock",
     "workspace-one-mock",
@@ -70687,6 +70688,15 @@ target "wordpress-zingiri-tickets-mock" {
   context    = "../docker/wordpress-zingiri-tickets-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-zingiri-tickets-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-zoloblocks-mock" {
+  name       = "wordpress-zoloblocks-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-zoloblocks-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-zoloblocks-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
