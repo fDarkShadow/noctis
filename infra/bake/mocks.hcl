@@ -1442,6 +1442,7 @@ group "default" {
     "dnd-wc-pro-mock",
     "dnd-wc-upload-mock",
     "dnet-live-stats-mock",
+    "dnn-imagehandler-mock",
     "dnp3-detect-mock",
     "dns-axfr-mock",
     "dns-cache-snooping-mock",
@@ -6657,6 +6658,7 @@ group "default" {
     "wordpress-lot6243-mock",
     "wordpress-lot6256-mock",
     "wordpress-lot6270-mock",
+    "wordpress-lot6299-mock",
     "wordpress-lot634-mock",
     "wordpress-lot638-mock",
     "wordpress-lot69-mock",
@@ -20526,6 +20528,15 @@ target "dnet-live-stats-mock" {
   context    = "../docker/dnet-live-stats-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dnet-live-stats-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dnn-imagehandler-mock" {
+  name       = "dnn-imagehandler-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dnn-imagehandler-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dnn-imagehandler-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -67197,6 +67208,15 @@ target "wordpress-lot6270-mock" {
   context    = "../docker/wordpress-lot6270-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-lot6270-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-lot6299-mock" {
+  name       = "wordpress-lot6299-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-lot6299-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-lot6299-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
