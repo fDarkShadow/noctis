@@ -31,6 +31,7 @@ group "default" {
     "ab-ethernet-csp-mock",
     "abandoned-contact-form-7-mock",
     "abantecart-limit-xss-mock",
+    "abantecart-seo-xss-mock",
     "abtp-portal-mock",
     "academy-lms-35171-mock",
     "acastellon-auth-mock",
@@ -232,6 +233,7 @@ group "default" {
     "anki-mock",
     "annuaire-0899-mock",
     "anodyne-simm-mock",
+    "anon-proxy-server-mock",
     "anonymous-admin-action-mock",
     "ansibleforms-mock",
     "answerbook2-0548-mock",
@@ -492,6 +494,7 @@ group "default" {
     "baconmap-mock",
     "bacula-web-mock",
     "baggage-freight-mock",
+    "bagisto-40675-mock",
     "balero-cms-mock",
     "bamboo-5229-mock",
     "banner-ftp-mock",
@@ -2122,6 +2125,7 @@ group "default" {
     "goshs-mock",
     "gosmart-mock",
     "gotenberg-2026-mock",
+    "governalia-mock",
     "gozen-forms-mock",
     "gpac-mock",
     "gpt-crawler-mock",
@@ -4797,6 +4801,7 @@ group "default" {
     "quicksilver-forums-detect-mock",
     "quicksilver-forums-mock",
     "quirky-gita-themerex-mock",
+    "quiter-gateway-mock",
     "quixplorer-download-mock",
     "quixplorer-mock",
     "quiz-maker-6028-mock",
@@ -5382,6 +5387,7 @@ group "default" {
     "sourcebans-xajax-mock",
     "sourcecodester-clinic-queuing-mock",
     "sourcecodester-hrm-mock",
+    "sourcecodester-hrms-mock",
     "sourcecodester-payroll-mock",
     "sourcefire-report-cgi-lfi-mock",
     "sowa-opac-mock",
@@ -5498,6 +5504,7 @@ group "default" {
     "sugarcrm-mock",
     "suggestarr-113703-mock",
     "suitecrm-export-mock",
+    "suitecrm-referer-mock",
     "sulu-mock",
     "sun-cobalt-adaptive-firewall-exposed-mock",
     "sun-directory-server-detect-mock",
@@ -7973,6 +7980,15 @@ target "abantecart-limit-xss-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "abantecart-seo-xss-mock" {
+  name       = "abantecart-seo-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/abantecart-seo-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/abantecart-seo-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "abtp-portal-mock" {
   name       = "abtp-portal-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -9771,6 +9787,15 @@ target "anodyne-simm-mock" {
   context    = "../docker/anodyne-simm-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/anodyne-simm-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "anon-proxy-server-mock" {
+  name       = "anon-proxy-server-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/anon-proxy-server-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/anon-proxy-server-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -12097,6 +12122,15 @@ target "baggage-freight-mock" {
   context    = "../docker/baggage-freight-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/baggage-freight-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "bagisto-40675-mock" {
+  name       = "bagisto-40675-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/bagisto-40675-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/bagisto-40675-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -26692,6 +26726,15 @@ target "gotenberg-2026-mock" {
   context    = "../docker/gotenberg-2026-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/gotenberg-2026-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "governalia-mock" {
+  name       = "governalia-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/governalia-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/governalia-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -50627,6 +50670,15 @@ target "quirky-gita-themerex-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "quiter-gateway-mock" {
+  name       = "quiter-gateway-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/quiter-gateway-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/quiter-gateway-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "quixplorer-download-mock" {
   name       = "quixplorer-download-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -55846,6 +55898,15 @@ target "sourcecodester-hrm-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "sourcecodester-hrms-mock" {
+  name       = "sourcecodester-hrms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sourcecodester-hrms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sourcecodester-hrms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "sourcecodester-payroll-mock" {
   name       = "sourcecodester-payroll-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -56881,6 +56942,15 @@ target "suitecrm-export-mock" {
   context    = "../docker/suitecrm-export-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/suitecrm-export-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "suitecrm-referer-mock" {
+  name       = "suitecrm-referer-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/suitecrm-referer-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/suitecrm-referer-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
