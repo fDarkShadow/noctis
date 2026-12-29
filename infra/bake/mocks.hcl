@@ -1147,6 +1147,7 @@ group "default" {
     "cve-2025-lot620-mock",
     "cve-2025-lot6252-mock",
     "cve-2025-lot6262-mock",
+    "cve-2025-lot6282-mock",
     "cve-2026-lot165-mock",
     "cve-2026-lot231-mock",
     "cve-2026-lot232-mock",
@@ -2924,6 +2925,7 @@ group "default" {
     "krayin-mock",
     "kronos-telnet-mock",
     "ksenia-lares-mock",
+    "ksher-opsi-tweeter-lot6292-mock",
     "kstats-wowhead-mock",
     "ktransformers-sched-mock",
     "kuang2-mock",
@@ -3206,6 +3208,7 @@ group "default" {
     "lot6267-mock",
     "lot6273-wp-mock",
     "lot6275-mock",
+    "lot6281-mock",
     "lot6294-wp-mock",
     "lot654-multi-mock",
     "lot678-sqli-mock",
@@ -6875,6 +6878,7 @@ group "default" {
     "workorder-cms-mock",
     "workspace-one-mock",
     "wowbb-mock",
+    "wowpth-library-viewer-xss-mock",
     "wowstore-mock",
     "wowza-engine-manager-web-detect-mock",
     "wowza-streaming-engine-detect-mock",
@@ -7162,6 +7166,7 @@ group "default" {
     "wp-lot6265-mock",
     "wp-lot6272-mock",
     "wp-lot628-mock",
+    "wp-lot6290-mock",
     "wp-lot631-mock",
     "wp-lot711-2026-mock",
     "wp-ltl-status-reflect-mock",
@@ -17851,6 +17856,15 @@ target "cve-2025-lot6262-mock" {
   context    = "../docker/cve-2025-lot6262-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cve-2025-lot6262-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cve-2025-lot6282-mock" {
+  name       = "cve-2025-lot6282-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cve-2025-lot6282-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cve-2025-lot6282-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -33755,6 +33769,15 @@ target "ksenia-lares-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "ksher-opsi-tweeter-lot6292-mock" {
+  name       = "ksher-opsi-tweeter-lot6292-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ksher-opsi-tweeter-lot6292-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ksher-opsi-tweeter-lot6292-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "kstats-wowhead-mock" {
   name       = "kstats-wowhead-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -36273,6 +36296,15 @@ target "lot6275-mock" {
   context    = "../docker/lot6275-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/lot6275-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "lot6281-mock" {
+  name       = "lot6281-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lot6281-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lot6281-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -69132,6 +69164,15 @@ target "wowbb-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wowpth-library-viewer-xss-mock" {
+  name       = "wowpth-library-viewer-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wowpth-library-viewer-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wowpth-library-viewer-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wowstore-mock" {
   name       = "wowstore-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -71712,6 +71753,15 @@ target "wp-lot628-mock" {
   context    = "../docker/wp-lot628-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-lot628-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-lot6290-mock" {
+  name       = "wp-lot6290-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-lot6290-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-lot6290-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
