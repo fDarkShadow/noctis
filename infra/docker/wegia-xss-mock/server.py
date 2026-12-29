@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""WeGIA pages affected by reflected XSS, modelled on releases 3.2.5 to 3.4.8."""
+"""WeGIA pages affected by reflected XSS, modelled on releases 3.2.0 to 3.4.8."""
 import html
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -23,6 +23,10 @@ PAGES = {
     "/html/geral/listar_permissoes.php": ("msg_e", '<div class="alert alert-danger" role="alert">\n{}</div>'),
     "/html/atendido/Cadastro_Atendido.php": ("cpf", '<input type="hidden" name="cpf" value="{}">'),
     "/html/socio/sistema/editar_socio.php": ("socio", '<input type="hidden" id="id_socio" name="id_socio" value="{}">'),
+    "/html/geral/editar_permissoes.php": ("msg_c", '<div class="alert alert-success" role="alert">\n\t{}\n</div>'),
+    "/html/funcionario/cadastro_funcionario.php": ("cpf", '<input id="cpf" name="cpf" value="{}" required>'),
+    "/html/socio/sistema/tags.php": ("msg_e", '<div class="alert alert-danger" role="alert">\n\t{}\n</div>'),
+    "/html/atendido/profile_familiar.php": ("id_dependente", '<script>\ndata = "id_dependente={}";\n</script>'),
 }
 
 
