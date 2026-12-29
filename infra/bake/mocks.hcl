@@ -1725,6 +1725,7 @@ group "default" {
     "events-manager-11260-mock",
     "events-manager-118203-mock",
     "events-manager-6970-mock",
+    "events-manager-6975-mock",
     "eventum-forgot-password-xss-mock",
     "eventum-login-xss-mock",
     "everest-backup-10028-mock",
@@ -3049,6 +3050,7 @@ group "default" {
     "lexmark-snf-13771-mock",
     "lfi-opml-wp-mock",
     "lg-smart-ip-default-credentials-mock",
+    "librechat-66452-mock",
     "librechat-realchar-uvp-mock",
     "librecrawl-mock",
     "librenms-mock",
@@ -3132,6 +3134,7 @@ group "default" {
     "lmtp-detect-mock",
     "loadmaster-mock",
     "lobe-chat-mock",
+    "localstack-mock",
     "localweb2000-mock",
     "log1-cms-mock",
     "log2space-mock",
@@ -3713,6 +3716,7 @@ group "default" {
     "my-dealer-cms-mock",
     "my-little-forum-email-xss-mock",
     "my-reading-library-mock",
+    "my-reservation-system-mock",
     "myauth3-gateway-mock",
     "mybackup-mock",
     "mybb-1840-mock",
@@ -4399,6 +4403,7 @@ group "default" {
     "php-address-book-2903-mock",
     "php-address-book-mock",
     "php-apc-info-mock",
+    "php-apps-lot6404-mock",
     "php-bible-search-mock",
     "php-booking-calendar-5045-mock",
     "php-calendar-mock",
@@ -4968,6 +4973,7 @@ group "default" {
     "risearch-mock",
     "risesoft-filemanager-mock",
     "risk-value-mock",
+    "ritecms-parse-raytha-clock-mock",
     "ritsblog-login-sqli-mock",
     "riverbed-steelcentral-mock",
     "rlogin-detect-mock",
@@ -5650,6 +5656,7 @@ group "default" {
     "teamspeak3-udp-detect-mock",
     "tec-78006-mock",
     "techboard-syac-mock",
+    "techstore-mock",
     "tecomat-foxtrot-mock",
     "teekai-2055-mock",
     "telaen-mock",
@@ -23178,6 +23185,15 @@ target "events-manager-6970-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "events-manager-6975-mock" {
+  name       = "events-manager-6975-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/events-manager-6975-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/events-manager-6975-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "eventum-forgot-password-xss-mock" {
   name       = "eventum-forgot-password-xss-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -35021,6 +35037,15 @@ target "lg-smart-ip-default-credentials-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "librechat-66452-mock" {
+  name       = "librechat-66452-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/librechat-66452-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/librechat-66452-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "librechat-realchar-uvp-mock" {
   name       = "librechat-realchar-uvp-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -35762,6 +35787,15 @@ target "lobe-chat-mock" {
   context    = "../docker/lobe-chat-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/lobe-chat-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "localstack-mock" {
+  name       = "localstack-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/localstack-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/localstack-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -40967,6 +41001,15 @@ target "my-reading-library-mock" {
   context    = "../docker/my-reading-library-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/my-reading-library-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "my-reservation-system-mock" {
+  name       = "my-reservation-system-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/my-reservation-system-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/my-reservation-system-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -47107,6 +47150,15 @@ target "php-apc-info-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "php-apps-lot6404-mock" {
+  name       = "php-apps-lot6404-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/php-apps-lot6404-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/php-apps-lot6404-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "php-bible-search-mock" {
   name       = "php-bible-search-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -52188,6 +52240,15 @@ target "risk-value-mock" {
   context    = "../docker/risk-value-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/risk-value-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ritecms-parse-raytha-clock-mock" {
+  name       = "ritecms-parse-raytha-clock-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ritecms-parse-raytha-clock-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ritecms-parse-raytha-clock-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -58275,6 +58336,15 @@ target "techboard-syac-mock" {
   context    = "../docker/techboard-syac-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/techboard-syac-mock:${variant}"]
+}
+
+target "techstore-mock" {
+  name       = "techstore-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/techstore-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/techstore-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "tecomat-foxtrot-mock" {
