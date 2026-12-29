@@ -20222,6 +20222,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mcafee-mycio-mock
 - mcafee-mycio/CVE-2001-1144
 
+## mcms-mock
+- mcms/CVE-2025-60837
+
 ## mcp-atlassian-152966-mock
 - mcp-atlassian/CVE-2026-152966
 
