@@ -767,6 +767,7 @@ group "default" {
     "chama-mock",
     "chamilo-28430-mock",
     "chamilo-45144-mock",
+    "chamilo-52475-mock",
     "chamilo-cstudio-mock",
     "chamilo-mock",
     "chamilo-openid-mock",
@@ -14571,6 +14572,15 @@ target "chamilo-45144-mock" {
   context    = "../docker/chamilo-45144-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/chamilo-45144-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "chamilo-52475-mock" {
+  name       = "chamilo-52475-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/chamilo-52475-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/chamilo-52475-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
