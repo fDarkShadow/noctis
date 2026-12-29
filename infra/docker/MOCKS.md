@@ -5421,6 +5421,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dnet-live-stats-mock
 - dnet-live-stats/CVE-2010-4858
 
+## dnn-imagehandler-mock
+- dotnetnuke/CVE-2025-32372
+
 ## dnp3-detect-mock
 - general/dnp3-detect
 
@@ -11372,6 +11375,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - draytek/CVE-2026-113392
 - draytek/CVE-2026-113394
 - draytek/CVE-2026-113395
+- drupal-panels/CVE-2025-3474
 - drupal/CVE-2015-2559
 - drupal/CVE-2015-2749
 - drupal/CVE-2015-2750
@@ -32309,6 +32313,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-oyster-theme/CVE-2025-69367
 - wordpress-prestige-theme/CVE-2025-69330
 - wordpress-soho-theme/CVE-2025-69368
+
+## wordpress-lot6299-mock
+- wordpress-ocean-extra/CVE-2025-3472
+- wordpress-wc-frontend-manager/CVE-2025-3780
+- wordpress-woolentor-addons/CVE-2025-3775
 
 ## wordpress-lot634-mock
 - wordpress-listee/CVE-2025-12981
