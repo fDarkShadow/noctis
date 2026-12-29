@@ -6736,6 +6736,7 @@ group "default" {
     "wordpress-shared-files-mock",
     "wordpress-show-me-the-cookies-mock",
     "wordpress-shuffle-theme-mock",
+    "wordpress-sign-up-sheets-26996-mock",
     "wordpress-sign-up-sheets-6020-mock",
     "wordpress-silverorchid-xss-mock",
     "wordpress-simple-backup-mock",
@@ -67876,6 +67877,15 @@ target "wordpress-shuffle-theme-mock" {
   context    = "../docker/wordpress-shuffle-theme-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-shuffle-theme-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-sign-up-sheets-26996-mock" {
+  name       = "wordpress-sign-up-sheets-26996-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-sign-up-sheets-26996-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-sign-up-sheets-26996-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
