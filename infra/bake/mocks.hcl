@@ -2965,6 +2965,7 @@ group "default" {
     "kyocera-1026-mock",
     "kyocera-50932-mock",
     "kyocera-printer-http-detect-mock",
+    "l6358-closed-plugins-mock",
     "laborator-route-mock",
     "labwiki-recentchanges-xss-mock",
     "labwiki-xss-mock",
@@ -3046,6 +3047,7 @@ group "default" {
     "liferay-mock",
     "liferay-opensso-mock",
     "liferay-upload-progress-xss-mock",
+    "liferay-xss-mock",
     "lifterlms-52717-mock",
     "light-4j-113682-mock",
     "lightftp-mock",
@@ -3249,6 +3251,7 @@ group "default" {
     "lot6322-wp-mock",
     "lot6323-wp-mock",
     "lot6331-mock",
+    "lot6351-mock",
     "lot654-multi-mock",
     "lot678-sqli-mock",
     "lot682-sqli-mock",
@@ -6307,6 +6310,7 @@ group "default" {
     "woo-product-filter-8416-mock",
     "woo-product-filter-mock",
     "woocommerce-blocks-mock",
+    "wooexim-shopbuilder-mock",
     "woolentor-lfi-mock",
     "woosa-ai-14301-mock",
     "woozone-mock",
@@ -7251,6 +7255,7 @@ group "default" {
     "wp-lot6332-mock",
     "wp-lot6338-mock",
     "wp-lot6353-mock",
+    "wp-lot6359-mock",
     "wp-lot6368-mock",
     "wp-lot711-2026-mock",
     "wp-ltl-status-reflect-mock",
@@ -7442,6 +7447,7 @@ group "default" {
     "wso2-apim-mock",
     "wso2-carbon-detect-mock",
     "wso2-is-0209-mock",
+    "wso2-is-iproov-mock",
     "wsus-admin-console-detect-mock",
     "wti-camera-control-mock",
     "wu-imapd-1782-mock",
@@ -34214,6 +34220,15 @@ target "kyocera-printer-http-detect-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "l6358-closed-plugins-mock" {
+  name       = "l6358-closed-plugins-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/l6358-closed-plugins-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/l6358-closed-plugins-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "laborator-route-mock" {
   name       = "laborator-route-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -34931,6 +34946,15 @@ target "liferay-upload-progress-xss-mock" {
   context    = "../docker/liferay-upload-progress-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/liferay-upload-progress-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "liferay-xss-mock" {
+  name       = "liferay-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/liferay-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/liferay-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -36751,6 +36775,15 @@ target "lot6331-mock" {
   context    = "../docker/lot6331-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/lot6331-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "lot6351-mock" {
+  name       = "lot6351-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lot6351-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lot6351-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -64111,6 +64144,15 @@ target "woocommerce-blocks-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wooexim-shopbuilder-mock" {
+  name       = "wooexim-shopbuilder-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wooexim-shopbuilder-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wooexim-shopbuilder-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "woolentor-lfi-mock" {
   name       = "woolentor-lfi-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -72607,6 +72649,15 @@ target "wp-lot6353-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wp-lot6359-mock" {
+  name       = "wp-lot6359-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-lot6359-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-lot6359-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wp-lot6368-mock" {
   name       = "wp-lot6368-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -74322,6 +74373,15 @@ target "wso2-is-0209-mock" {
   context    = "../docker/wso2-is-0209-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wso2-is-0209-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wso2-is-iproov-mock" {
+  name       = "wso2-is-iproov-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wso2-is-iproov-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wso2-is-iproov-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
