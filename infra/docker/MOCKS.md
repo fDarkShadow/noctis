@@ -30786,6 +30786,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## woocommerce-blocks-mock
 - wordpress/CVE-2021-32789
 
+## wooexim-shopbuilder-mock
+- wordpress-shopbuilder/CVE-2025-13456
+- wordpress-woo-customers-manager/CVE-2025-13369
+- wordpress-wooexim/CVE-2025-1288
+- wordpress-woomotiv/CVE-2025-13137
+
 ## woolentor-lfi-mock
 - wordpress-woolentor-addons/CVE-2025-12493
 
