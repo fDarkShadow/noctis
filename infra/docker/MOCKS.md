@@ -4179,6 +4179,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## current-students-mock
 - current-students/CVE-2025-50870
 
+## custom-pc-builder-lite-mock
+- wordpress-custom-pc-builder-lite/CVE-2025-43838
+
 ## custombanners-rabbitloader-wp-mock
 - wordpress-custom-banners/CVE-2024-8799
 - wordpress-rabbit-loader/CVE-2024-8800
@@ -4773,6 +4776,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## dasan-gpon-ont-detect-mock
 - dasan-gpon/dasan-gpon-ont-detect
+
+## dasan-h660wm-mock
+- dasan-gpon/CVE-2025-44178
 
 ## dasblog-mock
 - dasblog/CVE-2014-7292
@@ -13592,6 +13598,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - uhotelbooking/CVE-2019-25530
 - umbrel/CVE-2024-49379
 - unishippers-small-package-quotes/CVE-2025-26918
+- unishippers-small-package-quotes/CVE-2025-26960
 - usebb/usebb-rss-forum-permission-bypass
 - usermin/CVE-2007-3156
 - usermin/CVE-2014-3883
@@ -14077,6 +14084,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-devkit-pro/CVE-2026-14378
 - wordpress-digital-publications-by-supsystic/CVE-2024-33910
 - wordpress-distance-based-shipping-calculator/CVE-2024-56301
+- wordpress-distance-based-shipping-calculator/CVE-2025-26764
 - wordpress-dn-sitemap-control/CVE-2025-23753
 - wordpress-doccure-core/CVE-2025-8900
 - wordpress-doccure-core/CVE-2025-9113
@@ -14731,6 +14739,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-official-facebook-pixel/CVE-2021-24217
 - wordpress-official-facebook-pixel/CVE-2021-24218
 - wordpress-official-statcounter-plugin-for-wordpress/CVE-2021-24920
+- wordpress-ohio-extra/CVE-2025-26924
 - wordpress-olympus-google-fonts/CVE-2021-24637
 - wordpress-omgf-pro/CVE-2026-61980
 - wordpress-one-click-demo-import/CVE-2022-1008
@@ -15028,6 +15037,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-shortcodes-ultimate/CVE-2024-2583
 - wordpress-shortcodes-ultimate/CVE-2024-3550
 - wordpress-shortpixel-adaptive-images/CVE-2024-31230
+- wordpress-sign-up-sheets/CVE-2025-26996
 - wordpress-signature/CVE-2025-22704
 - wordpress-simen-theme/CVE-2025-29002
 - wordpress-simple-301-redirects/CVE-2021-24352
@@ -31496,6 +31506,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-dirtrav-mock
 - wordpress/CVE-2007-6369
 
+## wordpress-distance-based-shipping-26764-mock
+- wordpress-distance-based-shipping-calculator/CVE-2025-26764
+
 ## wordpress-document-embedder-mock
 - wordpress-document-embedder/CVE-2025-12384
 
@@ -32769,6 +32782,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-shuffle-theme-mock
 - wordpress-shuffle-theme/CVE-2025-15637
+
+## wordpress-sign-up-sheets-26996-mock
+- wordpress-sign-up-sheets/CVE-2025-26996
 
 ## wordpress-sign-up-sheets-6020-mock
 - wordpress-sign-up-sheets/CVE-2024-6020
