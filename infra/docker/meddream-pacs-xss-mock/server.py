@@ -2,7 +2,8 @@
 """MedDream PACS Premium (PacsOne) mock for CVE-2025-57787, -57881, -58080 and -58087.
 
 MOCK_MODE vuln / patched. MOCK_VARIANT: "catchall" echoes the request raw on every path, "other" is another product,
-"login" asks for a session on config.php (the version test still applies).
+"login" asks for a session on config.php (the version test still applies), "escaped" is fixed code
+behind an unchanged version number.
 """
 import html
 import os
@@ -37,7 +38,7 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(200, "<p>You requested " + unquote(self.path) + "</p>")
         if VARIANT == "other":
             return self._send(200, "<title>Other</title><form action='login'></form>")
-        value = lambda key: query[key][0] if VULN else html.escape(query[key][0], quote=False)
+        value = lambda key: query[key][0] if VULN and VARIANT != "escaped" else html.escape(query[key][0], quote=False)
         if path == "/Pacs/login.php":
             return self._send(200, LOGIN)
         if path == "/Pacs/modifyRoute.php" and {"source", "destination", "keytag"} <= set(query):
