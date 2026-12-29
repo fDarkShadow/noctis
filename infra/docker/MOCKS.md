@@ -22341,6 +22341,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## netcore-ubus-mock
 - netcore/CVE-2026-101000
 
+## netdata-mock
+- netdata/CVE-2025-71385
+
 ## netdecision-1464-mock
 - netdecision/CVE-2012-1464
 
@@ -25060,6 +25063,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## podcast-generator-xss-mock
 - podcast-generator/podcast-generator-themes-xss
+
+## podinfo-mock
+- podinfo/CVE-2025-70849
 
 ## podlove-13001-mock
 - podlove-publisher/CVE-2025-10147
@@ -29656,6 +29662,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## vegadns-axfr-get-mock
 - vegadns/vegadns-axfr-get-command-injection
+
+## vembu-bdrsuite-mock
+- vembu-bdrsuite/CVE-2025-71451
+- vembu-bdrsuite/CVE-2025-71452
 
 ## verax-nms-1350-mock
 - verax-nms/CVE-2013-1350
