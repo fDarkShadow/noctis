@@ -9,7 +9,7 @@ VULN = os.environ.get("LOT_MODE", "patched") == "vuln"
 PRODUCT = os.environ.get("PRODUCT", "")
 PREFIX = os.environ.get("PREFIX", "")
 OTHER = os.environ.get("OTHER")
-# globalgallery: readme (default) | assets | libs; wikipedia: rest (default) | blocked | allowall; directus: spec | old
+# globalgallery: readme (default) | assets | libs; wikipedia: rest (default) | blocked | noroute | allowall; directus: spec | old
 SOURCE = os.environ.get("SOURCE", "")
 VERSIONS = {"globalgallery": ("9.2.3", "9.2.4"), "altair": ("5.2.2", "5.2.3"), "coupon": ("6.4.0", "6.4.2"),
             "wikipedia": ("1.15.0", "1.16.0"), "directus": ("11.8.0", "85518d15b1f6437104605657fa0ce019561257d7")}
@@ -41,6 +41,8 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(404, "Not found")
         if SOURCE == "blocked":
             return self._send(401, '{"code":"rest_not_logged_in"}', "application/json")
+        if SOURCE == "noroute":
+            return self._send(404, '{"code":"rest_no_route","data":{"status":404}}', "application/json")
         for name in ("reset", "count"):
             if self.path in (f"{PREFIX}/wp-json/{ROUTE}/{name}/", f"{PREFIX}/?rest_route=/{ROUTE}/{name}/"):
                 allow = SOURCE == "allowall" or (name == "reset" and VULN)
