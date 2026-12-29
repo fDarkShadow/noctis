@@ -106,7 +106,7 @@ class Handler(BaseHTTPRequestHandler):
             pause = re.search(r"^/\*'\)\*/1\)\)\) and 0 or \(select 0 from \(select sleep\((\d+)\)\) x\) #$", phrase)
             if os.environ.get("MOCK_DELAY") == "all":
                 time.sleep(6)
-            elif pause and release() <= "3.2.0":
+            elif pause and release() <= "3.2.0" and release() != "2.9.71":
                 time.sleep(min(int(pause.group(1)), 10))
             return self._send(200, '{"data":"","total":0,"disableAutocomplete":0}', "application/json")
         return self._send(400, "0")
