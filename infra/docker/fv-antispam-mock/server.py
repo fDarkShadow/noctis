@@ -2,7 +2,8 @@
 """WordPress login page with the FV Antispam registration script, and the plugin readme.
 
 FVA_MODE    "vuln": the posted value is written as 2.7 writes it; "patched": escaped as in 2.8;
-            "echo": no plugin, every POST body is echoed back
+            "echo": every POST body is echoed back as received, decoded;
+            "blocked": the login page refuses the POST
 FVA_LOGIN   "off": the login page carries no plugin script
 FVA_PREFIX  WordPress subdirectory
 FVA_README  content of the plugin readme.txt
@@ -54,7 +55,7 @@ class Handler(BaseHTTPRequestHandler):
         path = urlsplit(self.path).path
         if path == PREFIX + "/wp-content/plugins/fv-antispam/readme.txt":
             self._send(200, README, "text/plain; charset=UTF-8")
-        elif path == PREFIX + "/wp-login.php" and MODE != "echo":
+        elif path == PREFIX + "/wp-login.php":
             self._login({})
         else:
             self._send(404, "Not found")
@@ -64,6 +65,8 @@ class Handler(BaseHTTPRequestHandler):
         raw = self.rfile.read(length).decode(errors="replace")
         if MODE == "echo":
             self._send(200, "<html>" + unquote_plus(raw) + "</html>")
+        elif MODE == "blocked":
+            self._send(403, "Forbidden")
         elif urlsplit(self.path).path == PREFIX + "/wp-login.php":
             self._login(parse_qs(raw))
         else:
