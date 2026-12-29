@@ -3450,7 +3450,6 @@ group "default" {
     "mec-11349-mock",
     "meddream-25374-mock",
     "meddream-44000-mock",
-    "meddream-53516-mock",
     "meddream-53707-mock",
     "meddream-lot6389-mock",
     "meddream-lot6393-mock",
@@ -4047,7 +4046,6 @@ group "default" {
     "online-exam-mock",
     "online-grades-mock",
     "online-pizza-delivery-mock",
-    "onlyoffice-docs-mock",
     "onlyoffice-wp-mock",
     "op5-monitor-mock",
     "opac-kpwinsql-detect-mock",
@@ -38612,15 +38610,6 @@ target "meddream-44000-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
-target "meddream-53516-mock" {
-  name       = "meddream-53516-mock-${variant}"
-  matrix     = { variant = ["vuln", "patched"] }
-  context    = "../docker/meddream-53516-mock"
-  dockerfile = "Dockerfile.${variant}"
-  tags       = ["noctis/meddream-53516-mock:${variant}"]
-  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
-}
-
 target "meddream-53707-mock" {
   name       = "meddream-53707-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -43942,15 +43931,6 @@ target "online-pizza-delivery-mock" {
   context    = "../docker/online-pizza-delivery-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/online-pizza-delivery-mock:${variant}"]
-  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
-}
-
-target "onlyoffice-docs-mock" {
-  name       = "onlyoffice-docs-mock-${variant}"
-  matrix     = { variant = ["vuln", "patched"] }
-  context    = "../docker/onlyoffice-docs-mock"
-  dockerfile = "Dockerfile.${variant}"
-  tags       = ["noctis/onlyoffice-docs-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
