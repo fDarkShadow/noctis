@@ -41,6 +41,8 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         raw = self.rfile.read(int(self.headers.get("Content-Length") or 0))
+        if self.path == "/cgi-bin/system.cgi" and MODEL == "a950rg" and MODE != "other":
+            return self._ping(raw.decode(errors="replace"))
         if self.path != "/cgi-bin/cstecgi.cgi" or MODE == "other":
             return self._send(404, "Not found", "text/plain")
         try:
@@ -51,8 +53,13 @@ class Handler(BaseHTTPRequestHandler):
         if topic in ("getSysStatusCfg", "setting/getSysStatusCfg"):
             build = BUILDS[MODEL][0 if MODE == "vuln" else 1]
             return self._send(200, json.dumps({"productName": MODEL.upper(), "fmVersion": build}))
-        if topic == "setDiagnosisCfg" and MODEL == "a950rg" and MODE == "vuln":
-            match = re.search(r"`wget -qO- (http://[^`\s]+)`", str(data.get("ipDoamin", "")))
+        if topic == "setDiagnosisCfg" and MODEL == "a950rg":
+            return self._ping(str(data.get("ipDoamin", "")))
+        self._send(200, "{}")
+
+    def _ping(self, address):
+        if MODE == "vuln":
+            match = re.search(r"`wget -qO- (http://[^`\s]+)`", address)
             if match:
                 try:
                     urllib.request.urlopen(match.group(1), timeout=5).read()
