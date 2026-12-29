@@ -11,7 +11,7 @@ from mocklib import serve   # provided by noctis/py-mock-base
 MODE = os.environ.get("M12021_MODE", "patched")
 BASE = "/blog" if MODE == "subdir" else ""
 README = BASE + "/wp-content/plugins/wp-oauth/readme.txt"
-VERSION = "0.4.2" if MODE in ("patched", "escaped") else "0.4.1"
+VERSION = "0.4.2" if MODE == "patched" else "0.4.1"
 TITLE = "=== Another Plugin ===" if MODE == "other" else "=== WP-OAuth ==="
 SESSIONS = {}
 
@@ -46,7 +46,8 @@ class Handler(BaseHTTPRequestHandler):
                 SESSIONS[sid] = html.escape(message) if MODE in ("patched", "escaped") else message
             else:
                 SESSIONS[sid] = "This third-party authentication provider has not been enabled."
-            return self._send(302, "", headers=(("Set-Cookie", "PHPSESSID=" + sid + "; path=/"), ("Location", BASE + "/")))
+            return self._send(302, "", headers=(("Set-Cookie", "PHPSESSID=" + sid + "; path=/"),
+                                              ("Set-Cookie", "lb=node1; path=/"), ("Location", BASE + "/")))
         message = SESSIONS.pop(sid, "")
         self._send(200, "<html><body>Home<div id='wpoa-result'>" + message + "</div></body></html>")
 

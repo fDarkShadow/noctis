@@ -1,7 +1,7 @@
 {
-  "wordpress-wp-oauth/CVE-2025-12021.yaml": "d19b8c475ecdf1a84f986300256034358b019679f4c0780d894a4207f3b3d6fc",
-  "wordpress-social-media-auto-publish/CVE-2025-12076.yaml": "8add38bcbd2a7be5e7d680b10ec5916eacb12edffe6d74beb1904b12facad30b",
-  "wordpress-linkedin-auto-publish/CVE-2025-12077.yaml": "33b35eceb63da9b4299d35e182a19df147c4c56b4485f866e50baad889f510d1",
+  "wordpress-wp-oauth/CVE-2025-12021.yaml": "7612f9bf24dd08d1c9916c4a57e4ee428cfa5f0e767805769a903d327d7b80eb",
+  "wordpress-social-media-auto-publish/CVE-2025-12076.yaml": "90ca9cc5ccbd38d5515c19051fd71c1a2f347cfacc09196565591faa4182089d",
+  "wordpress-linkedin-auto-publish/CVE-2025-12077.yaml": "9ea230a11a76dbf6fb07950c2732576bd290638567a89d76fbd18a8cc542348c",
   "wordpress-facebook-auto-publish/CVE-2025-12064.yaml": "7ab70f77e349ec15161100e80def667f701e252f0ee4d4a0c5e711b9b96cce64",
   "wordpress-artibot/CVE-2025-12078.yaml": "cd4a1dc8c6e4169987e322c692ff0db8b8ff42d7f8fa558289e3e51785ef0670",
   "caido/CVE-2025-53834.yaml": "595a31841eed5eda7079df233c75ee115ebf781393f36c1cca54f73769a70119",
