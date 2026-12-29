@@ -12025,6 +12025,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - meddream-pacs/CVE-2025-54778
 - meddream-pacs/CVE-2025-54814
 - meddream-pacs/CVE-2025-54817
+- meddream-pacs/CVE-2025-54853
+- meddream-pacs/CVE-2025-54861
+- meddream-pacs/CVE-2025-57786
 - mediawiki/CVE-2012-4377
 - mediawiki/CVE-2012-4378
 - mediawiki/CVE-2012-4379
@@ -20293,6 +20296,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## meddream-25374-mock
 - meddream/CVE-2018-25374
+
+## meddream-lot6389-mock
+- meddream-pacs/CVE-2025-54852
+- meddream-pacs/CVE-2025-55071
 
 ## media-in-spot-page-lfi-mock
 - media-in-spot/media-in-spot-page-lfi
