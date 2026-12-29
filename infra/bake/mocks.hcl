@@ -4802,6 +4802,8 @@ group "default" {
     "quest-dr-series-default-credentials-mock",
     "quest-kace-11138-mock",
     "quest-kace-4046-mock",
+    "quick-cart-mock",
+    "quick-cms-2025-mock",
     "quick-cms-mock",
     "quick-playground-mock",
     "quick-polls-mock",
@@ -50689,6 +50691,24 @@ target "quest-kace-4046-mock" {
   context    = "../docker/quest-kace-4046-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/quest-kace-4046-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "quick-cart-mock" {
+  name       = "quick-cart-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/quick-cart-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/quick-cart-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "quick-cms-2025-mock" {
+  name       = "quick-cms-2025-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/quick-cms-2025-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/quick-cms-2025-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

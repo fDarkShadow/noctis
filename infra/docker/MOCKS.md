@@ -25846,6 +25846,14 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## quest-kace-4046-mock
 - kace/CVE-2011-4046
 
+## quick-cart-mock
+- quick-cart/CVE-2025-67683
+
+## quick-cms-2025-mock
+- quick-cms/CVE-2025-54175
+- quick-cms/CVE-2025-54540
+- quick-cms/CVE-2025-55175
+
 ## quick-cms-mock
 - quick-cms/CVE-2024-58308
 
