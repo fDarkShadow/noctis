@@ -7262,7 +7262,6 @@ group "default" {
     "wp-lot6338-mock",
     "wp-lot6353-mock",
     "wp-lot6359-mock",
-    "wp-lot6360-mock",
     "wp-lot6368-mock",
     "wp-lot711-2026-mock",
     "wp-ltl-status-reflect-mock",
@@ -7383,6 +7382,7 @@ group "default" {
     "wp-videowhisper-1905-mock",
     "wp-videowhisper-4569-mock",
     "wp-viewheadline-sqli-mock",
+    "wp-vikrentitems-xss-mock",
     "wp-visual-builder-xss-mock",
     "wp-vwpresent-4570-mock",
     "wp-w3-total-cache-8724-mock",
@@ -72720,15 +72720,6 @@ target "wp-lot6359-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
-target "wp-lot6360-mock" {
-  name       = "wp-lot6360-mock-${variant}"
-  matrix     = { variant = ["vuln", "patched"] }
-  context    = "../docker/wp-lot6360-mock"
-  dockerfile = "Dockerfile.${variant}"
-  tags       = ["noctis/wp-lot6360-mock:${variant}"]
-  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
-}
-
 target "wp-lot6368-mock" {
   name       = "wp-lot6368-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -73806,6 +73797,15 @@ target "wp-viewheadline-sqli-mock" {
   context    = "../docker/wp-viewheadline-sqli-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-viewheadline-sqli-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-vikrentitems-xss-mock" {
+  name       = "wp-vikrentitems-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-vikrentitems-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-vikrentitems-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
