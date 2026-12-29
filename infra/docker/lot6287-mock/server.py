@@ -60,8 +60,8 @@ class Handler(BaseHTTPRequestHandler):
         script = ""
         if MODE in ("vuln", "subdir", "catchall"):
             script = ('<script src="/wp-content/plugins/aio-time-clock-lite/js/time-clock-lite.js?ver=2.0.3"></script>'
-                      '<script>var timeClockAjax = {"Nonce":"%s","ajaxurl":"\\/wp-admin\\/admin-ajax.php"};</script>'
-                      % NONCE)
+                      '<script>var timeClockAjax = {"Nonce":"%s","ajaxurl":"%s\\/wp-admin\\/admin-ajax.php"};</script>'
+                      % (NONCE, "\\/blog" if MODE == "subdir" else ""))
         self._send(200, "<html><head>%s</head><body>Home</body></html>" % script)
 
     def do_GET(self):

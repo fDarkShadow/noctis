@@ -1,8 +1,8 @@
 {
   "wabac/CVE-2025-58765.yaml": "2b59e3e533e4c9eb9c1bcc14b5b976be860910299163910bd291900c9efc7f2f",
-  "wordpress-aio-time-clock-lite/CVE-2025-11758.yaml": "2919d3db7527f606772fbb47a8a1fab5d949545e49f20088d35be21cd6e34257",
+  "wordpress-aio-time-clock-lite/CVE-2025-11758.yaml": "8ce8b6632117c896f68605917ed8fd5b94a1b2188739cb0008093600bf0f2c7c",
   "wordpress-aruba-hispeed-cache/CVE-2025-11725.yaml": "aecd278bad9b61e9e21129880846d7a49461e308f296bcc2c47aa0188fb3cc2c",
-  "wordpress-awesome-support/CVE-2025-12641.yaml": "66228b9cd25a6640bb1b19492d7724a13291bcbefbd8d0a6e65e7088d390ddb8",
+  "wordpress-awesome-support/CVE-2025-12641.yaml": "765c3e9590df6b831397e05c731e6bb6a591e3a601b9f6579418391676df7cbd",
   "wordpress-buffer-my-post/CVE-2025-58846.yaml": "2d411723f7c6324e2b9a2529ab923ae33480699d01207a00123451d781db04fa",
   "wordpress-bulk-watermark/CVE-2025-58845.yaml": "d6422701c7452ca7c4e61092a2cd4581cbebd2e7c4cf689b770053891e28f4a3",
   "wordpress-learnpress/CVE-2025-11372.yaml": "3d03935e626cc7e7b471a36f3cbb6f5cebc8c4c39ed6a876eb2b9ca6f1a697fc",
