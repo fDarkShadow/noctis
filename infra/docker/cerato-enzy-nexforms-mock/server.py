@@ -3,8 +3,7 @@
 
 L_PRODUCT: cerato | wptp | cf7ar | enzy | nexforms
 L_MODE:    vuln (last affected release) | patched (first fixed release, or a later number when none is known)
-L_VARIANT: "" | other (same path, another product) |
-           asset (no readme, plugin asset on the home page) | libs (no readme, bundled libraries only)
+L_VARIANT: "" | other (same path, another product)
 L_PREFIX:  WordPress sub-directory, e.g. /wordpress
 """
 import os
@@ -33,16 +32,6 @@ else:
     TYPE = "text/plain"
 PREFIX = os.environ.get("L_PREFIX", "")
 PATH = PREFIX + "/wp-content/" + FILE
-HOME = None
-if VARIANT in ("asset", "libs"):
-    base = PREFIX + "/wp-content/plugins/CF7-autoresponder-addon/assets/"
-    tags = '<script src="%sjs/chart.min.js?ver=2.4.0"></script>' % base
-    tags += '<script src="%slib/custom-select.js?ver=1.2.1"></script>' % base
-    if VARIANT == "asset":
-        tags += '<link rel="stylesheet" href="%scss/style.css?ver=%s">' % (base, VERSION)
-    HOME = ('<html><head><meta name="generator" content="WordPress 6.8">'
-            '<script src="/wp-includes/js/wp-embed.min.js?ver=6.8"></script>%s</head><body></body></html>' % tags)
-    PATH = None
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -52,8 +41,6 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         found = self.path == PATH
         text, ctype = BODY, TYPE
-        if HOME and self.path == PREFIX + "/":
-            found, text, ctype = True, HOME, "text/html"
         body = (text if found else "Not found").encode()
         self.send_response(200 if found else 404)
         self.send_header("Content-Type", ctype if found else "text/plain")
