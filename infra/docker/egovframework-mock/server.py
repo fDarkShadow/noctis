@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
 """eGovFramework common components web editor image upload (CVE-2025-34336).
 
-Modelled on EgovWebEditorImageController / EgovFileUploadUtil (v4.3.1). Nothing is ever stored.
-Modes: vuln (anonymous upload handled), patched (5.0.7: login required), formonly (form open, POST
-needs login), static (the form page answers every request).
-EGOV_LANG=en drops the multipart filter: the controller itself refuses the extension, in English."""
+Modelled on EgovWebEditorImageController / EgovFileUploadUtil / EgovMultipartResolver. Nothing is
+ever stored. EGOV_VERSION=431 (default): GET and POST open, the multipart filter refuses types
+outside the upload list, Korean messages. EGOV_VERSION=506: no GET mapping, the filter skips empty
+files, English messages. Modes: vuln, patched (5.0.7: login required), formonly (GET open, POST
+needs login), static (the form page answers every request), refuseall (5.0.0-5.0.4: every upload
+refused).
+"""
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
@@ -12,10 +15,11 @@ from mocklib import serve
 
 MODE = os.environ.get("EGOV_MODE", "patched")
 
-EN = os.environ.get("EGOV_LANG") == "en"
+EN = os.environ.get("EGOV_VERSION") == "506"
 BAD = "It is not a supported file type." if EN else "지원되는 파일유형이 아닙니다."
 OK = "File transfer succeeded." if EN else "파일이 전송되었습니다."
-ALLOWED = ".gif.jpg.jpeg.png"
+UPLOAD = ("gif", "jpg", "jpeg", "png", "xls", "xlsx")
+IMAGES = ("gif", "jpg", "jpeg", "png")
 
 
 def form(msg):
@@ -48,6 +52,8 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(404, "Not found")
         if MODE == "patched":
             return self._login()
+        if EN and MODE != "static":
+            return self._send(405, "Method Not Allowed")
         self._send(200, form(""))
 
     def do_POST(self):
@@ -62,13 +68,13 @@ class Handler(BaseHTTPRequestHandler):
         name = part.split(b'"', 1)[0].decode("utf-8", "replace")
         content = part.split(b"\r\n\r\n", 1)[1].rsplit(b"\r\n--", 1)[0]
         ext = name.rsplit(".", 1)[-1].lower()
-        refused = "." not in name or ext not in ALLOWED.split(".")
         # EgovMultipartResolver runs in a servlet filter, before any login check.
-        if refused and not EN:
+        if ext not in UPLOAD and (content or not EN):
             return self._send(500, '<html><body><p class="title">FILE EXTENSION DENY ERROR</p></body></html>')
         if MODE in ("patched", "formonly"):
             return self._login()
-        if refused:
+        allowed = UPLOAD if EN else IMAGES
+        if MODE == "refuseall" or ext not in allowed:
             return self._send(200, form(BAD))
         # Empty files are never saved by uploadFilesExt, and no message is shown.
         self._send(200, form(OK if content else ""))
