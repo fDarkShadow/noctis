@@ -1,4 +1,9 @@
 {
+  "wordpress-advance-wp-query-search-filter/CVE-2025-14313.yaml": "42ce47a8293aa6fab66cf1c18b8c33e0a7a2b024fdc9f0533212b9014ed7d82e",
+  "wordpress-wp-rss-aggregator/CVE-2025-14375.yaml": "ad44bc19c228cbec807ab0180893ba1e03c47214dfa5314e2a23d564381c6726",
+  "wordpress-hblpay-payment-gateway-for-woocommerce/CVE-2025-14875.yaml": "33f454952d11a8ecc0f549e9df01250ef513cd004ac85fff64d09669fddd4b04",
+  "wordpress-smart-maintenance-mode/CVE-2025-1490.yaml": "954b6af1081952f1e959fab62cfde23be221715a652e65527e8cef038c4148f7",
+  "wordpress-woocommerce-ajax-filters/CVE-2025-1505.yaml": "c69d97b877e90021d5abdfcf8a4cd6f57884d0e9754dad8999fe66cebc63ac53",
   "cisco-ios-xe/CVE-2025-20240.yaml": "fcb7cb67e56d3c4deb688d8b781d3ae08763d4a50fe7f14dbee5a946c07327fc",
   "wordpress-interactive-geo-maps/CVE-2025-15345.yaml": "0872c8a2935cbff5714f83aa53a6342229446971754486a7ecd4c821772961d4",
   "wordpress-pixelstats/CVE-2025-2164.yaml": "6f534f372fa32975c1b51d04fec99def4ab1e4b9c3293e88ee446e42f4566518",
