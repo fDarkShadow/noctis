@@ -8745,6 +8745,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - confluence/CVE-2026-21579
 - contact-form-7-dynamic-text-extension/CVE-2025-13146
 - controlid-idsecure/CVE-2025-49852
+- copyparty/CVE-2025-54589
 - crafty-controller/CVE-2025-14701
 - cups/CVE-2008-5183
 - cups/CVE-2008-5184
@@ -9687,6 +9688,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - nautobot/CVE-2024-32979
 - nerves-hub/CVE-2026-119446
 - ofbiz/CVE-2025-54466
+- ofbiz/CVE-2025-61623
 - olive-demo-import/CVE-2024-38749
 - opencti/CVE-2020-37041
 - openfire/openfire-3-10-2-multiple
@@ -22311,6 +22313,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## netapp-storagegrid-mock
 - netapp-storagegrid/CVE-2024-21984
+- netapp-storagegrid/CVE-2025-26514
 
 ## netart-car-portal-login-mock
 - netart-car-portal/login-sqli
