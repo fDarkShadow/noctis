@@ -147,6 +147,7 @@ group "default" {
     "airlink101-skyipcam-mock",
     "airlive-mock",
     "airplay-info-mock",
+    "airpointer-mock",
     "aistore-mock",
     "ait-core-mock",
     "ait-csv-upload-mock",
@@ -4693,6 +4694,7 @@ group "default" {
     "puppet-enterprise-detect-mock",
     "puppet-server-mock",
     "purolator-tforce-freight-mock",
+    "push-leadinfo-cryptocloud-mock",
     "pvr-media-reviews-mock",
     "pvs-predictwhen-mock",
     "pwa-for-wp-mock",
@@ -5580,6 +5582,7 @@ group "default" {
     "ten-framework-mock",
     "tenable-nessus-detect-mock",
     "tenda-getimage-mock",
+    "tenda-rx2-pro-mock",
     "tenda-w15e-config-mock",
     "tensei-mock",
     "tenweb-contacts-version-5181-mock",
@@ -6918,6 +6921,7 @@ group "default" {
     "wp-all-in-one-event-calendar-1835-mock",
     "wp-amazon-associate-callback-xss-mock",
     "wp-amerisale-re-edit-xss-mock",
+    "wp-anon-ajax-6293-mock",
     "wp-anyfont-4515-mock",
     "wp-aprils-100026-mock",
     "wp-arforms-biagiotti-mock",
@@ -8919,6 +8923,15 @@ target "airplay-info-mock" {
   context    = "../docker/airplay-info-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/airplay-info-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "airpointer-mock" {
+  name       = "airpointer-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/airpointer-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/airpointer-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -49605,6 +49618,15 @@ target "purolator-tforce-freight-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "push-leadinfo-cryptocloud-mock" {
+  name       = "push-leadinfo-cryptocloud-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/push-leadinfo-cryptocloud-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/push-leadinfo-cryptocloud-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "pvr-media-reviews-mock" {
   name       = "pvr-media-reviews-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -57517,6 +57539,15 @@ target "tenda-getimage-mock" {
   context    = "../docker/tenda-getimage-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/tenda-getimage-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "tenda-rx2-pro-mock" {
+  name       = "tenda-rx2-pro-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tenda-rx2-pro-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tenda-rx2-pro-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -69541,6 +69572,15 @@ target "wp-amerisale-re-edit-xss-mock" {
   context    = "../docker/wp-amerisale-re-edit-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-amerisale-re-edit-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-anon-ajax-6293-mock" {
+  name       = "wp-anon-ajax-6293-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-anon-ajax-6293-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-anon-ajax-6293-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
