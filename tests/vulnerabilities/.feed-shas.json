@@ -1,5 +1,9 @@
 {
+  "wordpress-dotlife-theme/CVE-2025-68520.yaml": "e61f5d38086266e28c132b213eb3292176061005432979d061cbefcfd105a48b",
+  "wordpress-hoteller-theme/CVE-2025-68518.yaml": "83995863576d43dab06e2ad80d63f3340699059868cf249548d5b97629226543",
+  "wordpress-jet-engine/CVE-2025-68495.yaml": "e767ccbd5bf44256dff3889402791a0ad4d2c04a17c08e1840f04238f6698a77",
   "wordpress-likert-survey-master/CVE-2025-53426.yaml": "6c992ccdb929d31e59c5fd421d2b29c0905f5944fb9ceb9fdfc85944420b532d",
+  "wordpress-mollie-payments/CVE-2025-68501.yaml": "b2d39cd24c7a91de9c06f3015b08157e93ff7ba5a117c3e0ce62d3f50be573e3",
   "wordpress-seo-pyramid/CVE-2025-53427.yaml": "36d323e42caac97c01fc0fb9884a8dd4252b6c3ddada8db95601db1b32680ade",
   "wordpress-triss-theme/CVE-2025-53423.yaml": "bbf1a16674d26f2aff71ba91c4ad4041b2f1cb123737aaa6c7bc8851bb36afb4",
   "wordpress-adminquickbar/CVE-2025-39464.yaml": "2aa1afd5b4d3d3ba2e8f11938f20a36736da7236072b9a2ee7d7e98149026d84",
@@ -368,7 +372,7 @@
   "wordpress-wp-smtp/CVE-2025-1123.yaml": "67decf4acf995e149177a77b15b85c0b3fc7c0871a2abdea97459c935d467abd",
   "wordpress-watu/CVE-2025-11238.yaml": "aaebd4eb582451700471b1ee81fd38062b6c3ef05e7a66b9ff69b8dacb825407",
   "wordpress-link-whisper/CVE-2025-11262.yaml": "18bd549fb4d71ffb42539ef4aaf423e39d718e7aca87cf89afa82f29d221593d",
-  "wordpress-codistoconnect/CVE-2025-11727.yaml": "4bc52d13a707673885c8f132cdb66eb2cf4faff45ea7ebc5e8df26d2abba5320",
+  "wordpress-codistoconnect/CVE-2025-11727.yaml": "cf0341683a1a2b25e66c5da6ee8e5ea3d0847383374690c2efca378a7798d8de",
   "wordpress-easy-custom-auto-excerpt/CVE-2024-3312.yaml": "e06a6599ee5a4bff4c3c7a1db72d7bfe0a03c2830296cc98c3955291e9198b3e",
   "wordpress-featured-image-from-url/CVE-2024-37276.yaml": "e1cd500472ac3b5d2147af91e604f387406459d2be311e8b19b1939c8a23cf87",
   "wordpress-iframe-block/CVE-2025-49411.yaml": "1279336e7aec84bbecc1e9b5e683af6d79cad5ffbc6c4302fa1adf889efb1775",
