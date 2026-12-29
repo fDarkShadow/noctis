@@ -1,5 +1,8 @@
 {
+  "anon-proxy-server/CVE-2025-41356.yaml": "be810c260759ba481cd4d949d32ebb29f71e351bf01259f27e594d2256bdb9ae",
+  "anon-proxy-server/CVE-2025-41357.yaml": "7facacd51f97cada8685011f6566b213563fe38e897bf0111f2b3656f6a34371",
   "cisco-ios-xe/CVE-2025-20240.yaml": "fcb7cb67e56d3c4deb688d8b781d3ae08763d4a50fe7f14dbee5a946c07327fc",
+  "suitecrm/CVE-2025-41384.yaml": "f1c07492a02a414141346ce5099c96adee33ee103194ee5bdcb6798d242cd168",
   "wordpress-interactive-geo-maps/CVE-2025-15345.yaml": "0872c8a2935cbff5714f83aa53a6342229446971754486a7ecd4c821772961d4",
   "wordpress-pixelstats/CVE-2025-2164.yaml": "6f534f372fa32975c1b51d04fec99def4ab1e4b9c3293e88ee446e42f4566518",
   "wordpress-simple-amazon-affiliate/CVE-2025-2077.yaml": "db27796ab98c811e13ab568c2868276cda049a38aea09bfc5e5897babd5a84ba",

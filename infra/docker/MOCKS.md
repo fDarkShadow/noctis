@@ -780,6 +780,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## anodyne-simm-mock
 - anodyne-simm/CVE-2010-2313
 
+## anon-proxy-server-mock
+- anon-proxy-server/CVE-2025-41356
+- anon-proxy-server/CVE-2025-41357
+
 ## anonymous-admin-action-mock
 - wordpress-widget-manager-light/CVE-2025-31768
 - wordpress-woo-tumblog/CVE-2025-31729
@@ -28161,6 +28165,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## suitecrm-export-mock
 - suitecrm/CVE-2022-50589
+
+## suitecrm-referer-mock
+- suitecrm/CVE-2025-41384
 
 ## sulu-mock
 - sulu/CVE-2024-47617
