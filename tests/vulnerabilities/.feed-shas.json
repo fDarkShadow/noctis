@@ -1,6 +1,6 @@
 {
-  "liferay/CVE-2025-62250.yaml": "eafe51b6e39f6873d03c36dd4c89f8a2c0235cbe3169673307202c8fe37db132",
-  "mcp-server-data-exploration/CVE-2025-63603.yaml": "5279d9b713b4cf46e7721c0e51d5aa90f513fb644bd9b10dcc6b966c847ef8de",
+  "liferay/CVE-2025-62250.yaml": "3090086901b2cd45dca3b2cc676ebaff1b7de8795d3e2eb0d46929c07a684734",
+  "mcp-server-data-exploration/CVE-2025-63603.yaml": "886478b9bfd6cb0354e843f451f56ffbc291c4e174b99ad33210fcbc0e105069",
   "tenda-rx2-pro/CVE-2025-46631.yaml": "263fa6b59bb9e1a2dc82e47cb56d472a7a81c3fbebb769a388f782abb37ac53d",
   "tenda-rx2-pro/CVE-2025-46630.yaml": "5ecb8204eecc63131758c460d79ee2d2fa772fcd6112aaef6497972f420d74fa",
   "airpointer/CVE-2025-4633.yaml": "efe308c63f798e02c812eb839f62981439a5f1991b4c58639051fb45c2ace263",
