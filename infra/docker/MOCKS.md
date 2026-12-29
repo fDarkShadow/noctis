@@ -14359,6 +14359,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-forminator/CVE-2024-29777
 - wordpress-forminator/CVE-2024-3053
 - wordpress-forminator/CVE-2024-7389
+- wordpress-forminator/CVE-2025-0470
 - wordpress-forminator/CVE-2025-6463
 - wordpress-forminator/CVE-2025-6464
 - wordpress-forminator/CVE-2026-15748
@@ -15367,6 +15368,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-updraftplus/CVE-2023-32960
 - wordpress-updraftplus/CVE-2023-5982
 - wordpress-updraftplus/CVE-2024-10957
+- wordpress-updraftplus/CVE-2025-0215
 - wordpress-upunzipper/CVE-2024-35744
 - wordpress-usc-e-shop/CVE-2025-27130
 - wordpress-use-any-font/CVE-2021-24977
@@ -25949,6 +25951,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## refbase-mock
 - refbase/CVE-2015-6007
+
+## reflect-6349-mock
+- teamcal-neo/CVE-2025-0930
+- wordpress-active-products-tables/CVE-2025-0864
 
 ## regfields-gapp-sharebang-superedit-mock
 - wordpress-auto-login-after-registration/CVE-2025-49946

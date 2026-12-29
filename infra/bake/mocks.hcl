@@ -4854,6 +4854,7 @@ group "default" {
     "redv-signage-mock",
     "redvector-136168-mock",
     "refbase-mock",
+    "reflect-6349-mock",
     "regfields-gapp-sharebang-superedit-mock",
     "register-plus-redux-xss-mock",
     "registration-aide-gallery-mock",
@@ -51091,6 +51092,15 @@ target "refbase-mock" {
   context    = "../docker/refbase-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/refbase-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "reflect-6349-mock" {
+  name       = "reflect-6349-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/reflect-6349-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/reflect-6349-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
