@@ -8849,6 +8849,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - confluence/CVE-2026-21579
 - contact-form-7-dynamic-text-extension/CVE-2025-13146
 - controlid-idsecure/CVE-2025-49852
+- copyparty/CVE-2025-54423
 - copyparty/CVE-2025-54589
 - crafty-controller/CVE-2025-14701
 - cups/CVE-2008-5183
@@ -10001,6 +10002,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-capella-theme/CVE-2025-15689
 - wordpress-capie-theme/CVE-2025-31060
 - wordpress-captcha-bank/CVE-2024-9375
+- wordpress-captcha-eu/CVE-2025-49374
 - wordpress-cardealerpress/CVE-2024-54325
 - wordpress-case-theme-user/CVE-2025-5804
 - wordpress-ced-good-market-integration/CVE-2025-68877
@@ -10085,6 +10087,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-drag-and-drop-elementor/CVE-2026-124218
 - wordpress-drag-and-drop-multiple-file-upload-woocommerce/CVE-2025-49885
 - wordpress-drag-and-drop-multiple-file-upload-woocommerce/CVE-2025-5746
+- wordpress-dricub-theme/CVE-2025-58005
 - wordpress-drone-media-theme/CVE-2026-66482
 - wordpress-drop-uploader-cf7/CVE-2025-53283
 - wordpress-dropdown-category-list/CVE-2025-14132
@@ -10156,6 +10159,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-evernote-sync/CVE-2024-54422
 - wordpress-exact-links/CVE-2025-28961
 - wordpress-exact-links/CVE-2025-28965
+- wordpress-exit-intent-popup-kamleshyadav/CVE-2025-58641
 - wordpress-exit-notifier/CVE-2024-8730
 - wordpress-export-customers-data/CVE-2024-12405
 - wordpress-export-woocommerce/CVE-2024-43127
@@ -34000,6 +34004,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-zingiri-tickets-mock
 - wordpress-zingiri-tickets/wordpress-zingiri-tickets-log-disclosure
+
+## wordpress-zoloblocks-mock
+- wordpress-zoloblocks/CVE-2025-60161
 
 ## workadventure-mock
 - workadventure/CVE-2026-157911
