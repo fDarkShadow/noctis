@@ -7152,6 +7152,7 @@ group "default" {
     "wp-media-folder-addon-11974-mock",
     "wp-medialib-categories-mock",
     "wp-melapress-login-mock",
+    "wp-membee-reflect-mock",
     "wp-members-9231-mock",
     "wp-mobile-detector-mock",
     "wp-mobile-pack-5337-mock",
@@ -71601,6 +71602,15 @@ target "wp-melapress-login-mock" {
   context    = "../docker/wp-melapress-login-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-melapress-login-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-membee-reflect-mock" {
+  name       = "wp-membee-reflect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-membee-reflect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-membee-reflect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
