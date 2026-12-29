@@ -30575,6 +30575,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wegia-xss-mock
 - wegia/CVE-2025-22139
+- wegia/CVE-2025-22619
+- wegia/CVE-2025-23030
+- wegia/CVE-2025-23034
+- wegia/CVE-2025-53377
+- wegia/CVE-2025-53525
 - wegia/CVE-2025-54078
 - wegia/CVE-2025-55170
 - wegia/CVE-2025-57764
