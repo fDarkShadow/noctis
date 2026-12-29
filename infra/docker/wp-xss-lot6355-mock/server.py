@@ -4,7 +4,7 @@
 MOCK_PREFIX serves the site under a folder. MOCK_VARIANT=other is another product (every
 route answers a generic page), readme keeps only the readme. patched mode escapes the
 reflected values (tainacan, stripe), has no download.php output for tinymce, and announces
-a later release (attach has none, so its patched readme is a made-up 1.1.8).
+a later release (attach and tinymce have none, so their patched versions are made up).
 """
 import html
 import json

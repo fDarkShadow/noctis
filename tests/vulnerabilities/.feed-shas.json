@@ -1,7 +1,7 @@
 {
-  "wordpress-accept-stripe-cf7/CVE-2025-12834.yaml": "c7cd6b361df0720a62a8ad3eb71b80e2ac10b6256abd128241c208e16e1c300a",
-  "wordpress-attachments-handler/CVE-2025-12581.yaml": "67a2f1466df542bfbfd6094883e6a5278f416352a95923265be51a273d1f5ad4",
-  "wordpress-download-html-tinymce-button/CVE-2025-1286.yaml": "498b44e33ac639769ccc4752dbdcbe634ec37b2c24ff2fd0ab018936c76a41d7",
+  "wordpress-accept-stripe-cf7/CVE-2025-12834.yaml": "878bb55299ee9f57f2486f8bf71a5557889a699b53ce56fa19329c96caa20997",
+  "wordpress-attachments-handler/CVE-2025-12581.yaml": "a65942fd039621e659c35c31e983ce7692a66dfc52a24c5a9d079b34f0f101df",
+  "wordpress-download-html-tinymce-button/CVE-2025-1286.yaml": "817b64a803230e62ab441e7d6dafaa9fc89577e45b1f886c9703b8765e91719f",
   "wordpress-tainacan/CVE-2025-12746.yaml": "fc05d65e325e13c893070b1af3f38a004f6cd545e8fc5e34938fc7fcbae32bd4",
   "liferay/CVE-2025-43742.yaml": "207a3b47c88d9f14bb3e99c039b57bc332e035560eab8c360433c9a9264db6c4",
   "liferay/CVE-2025-43735.yaml": "6ff00f740fb6dc7d1d27ad99a08d1b4ae720b791ac13b8ff1a5c5725f8ac51ae",
