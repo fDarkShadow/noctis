@@ -35683,6 +35683,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-viewheadline-sqli-mock
 - wordpress/wp-viewheadline-id-sql-injection
 
+## wp-vikrentitems-xss-mock
+- wordpress-comments-secretary/CVE-2025-13988
+- wordpress-ixml/CVE-2025-14076
+- wordpress-seo-links-interlinking/CVE-2025-14063
+- wordpress-starred-review/CVE-2025-14118
+- wordpress-vikrentitems/CVE-2025-14049
+
 ## wp-visual-builder-xss-mock
 - wordpress-visual-builder/CVE-2025-46488
 
