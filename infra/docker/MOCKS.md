@@ -18476,6 +18476,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## liebert-intellislot-mock
 - liebert-intellislot/CVE-2018-12922
 
+## liferay-2025-xss-mock
+- liferay/CVE-2025-43781
+- liferay/CVE-2025-43783
+- liferay/CVE-2025-43815
+- liferay/CVE-2025-4599
+- liferay/CVE-2025-62249
+
 ## liferay-detect-mock
 - liferay/liferay-detect
 

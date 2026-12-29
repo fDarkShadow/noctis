@@ -3034,6 +3034,7 @@ group "default" {
     "libupnp-detect-mock",
     "libupnp-mock",
     "liebert-intellislot-mock",
+    "liferay-2025-xss-mock",
     "liferay-detect-mock",
     "liferay-mock",
     "liferay-opensso-mock",
@@ -34794,6 +34795,15 @@ target "liebert-intellislot-mock" {
   context    = "../docker/liebert-intellislot-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/liebert-intellislot-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "liferay-2025-xss-mock" {
+  name       = "liferay-2025-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/liferay-2025-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/liferay-2025-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
