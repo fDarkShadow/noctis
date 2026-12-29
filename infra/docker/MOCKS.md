@@ -10577,6 +10577,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-traveler-theme/CVE-2025-52714
 - wordpress-traveler-theme/CVE-2025-64372
 - wordpress-traveler-theme/CVE-2025-64373
+- wordpress-traveler-theme/CVE-2025-67917
 - wordpress-triss-theme/CVE-2025-53423
 - wordpress-tutor-lms/CVE-2024-3553
 - wordpress-tuturn/CVE-2025-64236
@@ -10665,6 +10666,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wishlist-member/CVE-2024-37113
 - wordpress-woffice-core/CVE-2024-37470
 - wordpress-woffice-core/CVE-2024-37471
+- wordpress-woffice-core/CVE-2025-67919
 - wordpress-wolmart-core/CVE-2025-69337
 - wordpress-woo-additional-fees-on-checkout-wordpress/CVE-2024-12395
 - wordpress-woo-checkout-field-editor-pro/CVE-2024-8499
@@ -32405,6 +32407,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-oyster-theme/CVE-2025-69367
 - wordpress-prestige-theme/CVE-2025-69330
 - wordpress-soho-theme/CVE-2025-69368
+
+## wordpress-lot6318-mock
+- wordpress-optimize-more-images/CVE-2025-67624
+- wordpress-peach-payments-gateway/CVE-2025-67942
 
 ## wordpress-lot634-mock
 - wordpress-listee/CVE-2025-12981
