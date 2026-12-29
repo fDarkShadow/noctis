@@ -2,7 +2,8 @@
 """WordPress version markers for NPS computy, GMap Targeting, User Extra Fields, My Post Order and WP Mail.
 PRODUCT picks one; MODE vuln|patched; VARIANT '' (readme.txt), 'asset' / 'libs' (User Extra Fields only:
 ?ver= of the plugin's own script / of bundled libraries), 'other' (nothing of the product) or 'foreign'
-(another plugin's readme under the same slug)."""
+(another plugin's readme under the same slug)
+or 'oldtitle' (the readme title of earlier releases, GMap Targeting and My Post Order)."""
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from mocklib import serve
@@ -19,6 +20,8 @@ PLUGINS = {
     "wp-mail": ("WP Mail", "1.3", "1.4"),
     "wp-user-extra-fields": ("User Extra Fields", "16.8", "16.9"),
 }
+
+OLD_TITLES = {"gmap-targeting": "Google Map Targeting", "my-posts-order": "My Posts Order"}
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -40,8 +43,8 @@ class Handler(BaseHTTPRequestHandler):
             title, old, new = PLUGINS[PRODUCT]
             ver = old if VULN else new
             base = f"/wp-content/plugins/{PRODUCT}/"
-            if VARIANT in ("", "foreign") and path == base + "readme.txt":
-                who = title if VARIANT == "" else "Another Plugin"
+            if VARIANT in ("", "foreign", "oldtitle") and path == base + "readme.txt":
+                who = {"": title, "oldtitle": OLD_TITLES.get(PRODUCT), "foreign": "Another Plugin"}[VARIANT]
                 return self._send(200, f"=== {who} ===\nStable tag: {ver}\n")
             if VARIANT == "asset":
                 core += f'<script src="{base}assets/js/frontend.js?ver={ver}"></script>'
