@@ -3778,6 +3778,7 @@ group "default" {
     "netbios-ns-name-detect-mock",
     "netcat-cms-redir-open-redirect-mock",
     "netcore-ubus-mock",
+    "netdata-mock",
     "netdecision-1464-mock",
     "netdecision-mock",
     "netdecision-traversal-mock",
@@ -4609,6 +4610,7 @@ group "default" {
     "pocketvj-mock",
     "podamibe-twilio-mock",
     "podcast-generator-xss-mock",
+    "podinfo-mock",
     "podlove-13001-mock",
     "policyd-weight-detect-mock",
     "poll-it-mock",
@@ -5970,6 +5972,7 @@ group "default" {
     "vdo-ninja-mock",
     "veeam-mock",
     "vegadns-axfr-get-mock",
+    "vembu-bdrsuite-mock",
     "verax-nms-1350-mock",
     "verba-mock",
     "veritas-backup-exec-ndmp-detect-mock",
@@ -41484,6 +41487,15 @@ target "netcore-ubus-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "netdata-mock" {
+  name       = "netdata-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/netdata-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/netdata-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "netdecision-1464-mock" {
   name       = "netdecision-1464-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -48926,6 +48938,15 @@ target "podcast-generator-xss-mock" {
   context    = "../docker/podcast-generator-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/podcast-generator-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "podinfo-mock" {
+  name       = "podinfo-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/podinfo-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/podinfo-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -61081,6 +61102,15 @@ target "vegadns-axfr-get-mock" {
   context    = "../docker/vegadns-axfr-get-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/vegadns-axfr-get-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "vembu-bdrsuite-mock" {
+  name       = "vembu-bdrsuite-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vembu-bdrsuite-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vembu-bdrsuite-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
