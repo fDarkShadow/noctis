@@ -1,6 +1,11 @@
 {
+  "adforest/CVE-2025-67947.yaml": "1442294d6df932ca8b56807f675bc268f112c945cf264cee4eb8cdd2446575b9",
+  "wordpress-grandtour-theme/CVE-2025-67952.yaml": "4828e6b7178ea0866553336fd178ae457a07a92469456ea443f34e31cec3504f",
+  "wordpress-hostiko-theme/CVE-2025-67949.yaml": "fc6208cb06aeaf95a89c84c6a1899b517225a994abffc8ffd28f225370b1a325",
   "wordpress-likert-survey-master/CVE-2025-53426.yaml": "6c992ccdb929d31e59c5fd421d2b29c0905f5944fb9ceb9fdfc85944420b532d",
+  "wordpress-my-auctions-allegro/CVE-2025-67943.yaml": "ac57ad5b86f0976ab2526c12f352860bc672bd04ee4f90bca9291e09ad3eeeda",
   "wordpress-seo-pyramid/CVE-2025-53427.yaml": "36d323e42caac97c01fc0fb9884a8dd4252b6c3ddada8db95601db1b32680ade",
+  "wordpress-taskbuilder/CVE-2025-67933.yaml": "060a71b92d7aafb51e098e689dac285a9990de17bc6feafbdd8b50d783653558",
   "wordpress-triss-theme/CVE-2025-53423.yaml": "bbf1a16674d26f2aff71ba91c4ad4041b2f1cb123737aaa6c7bc8851bb36afb4",
   "wordpress-adminquickbar/CVE-2025-39464.yaml": "2aa1afd5b4d3d3ba2e8f11938f20a36736da7236072b9a2ee7d7e98149026d84",
   "wordpress-bbpress-simple-advert-units/CVE-2025-53228.yaml": "db00cd69ae583a6fc3e04860d448c6b91f05f44e6ef588b534de2e31dc496fd7",
