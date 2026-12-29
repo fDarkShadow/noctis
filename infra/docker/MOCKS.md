@@ -7407,6 +7407,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## fudforum-mock
 - fudforum/CVE-2024-30951
 
+## fuguhub-mock
+- fuguhub/CVE-2025-65790
+
 ## fujifilm-printer-http-detect-mock
 - fujifilm-printer/fujifilm-printer-http-detect
 
@@ -27529,6 +27532,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## slideshow-gallery-xss-mock
 - wordpress-slideshow-gallery/slideshow-jquery-gallery-randomid-xss
 
+## slims-mock
+- slims/CVE-2025-65233
+
 ## slp-tcp-detect-mock
 - general/slp-tcp-detect
 
@@ -28623,6 +28629,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## tbk-dvr-mock
 - tbk-dvr/CVE-2018-9995
 - tbk-dvr/CVE-2024-3721
+
+## tbszip-mock
+- tbszip/CVE-2025-65465
 
 ## tc-ecommerce-mock
 - wordpress-tc-ecommerce/CVE-2024-13726

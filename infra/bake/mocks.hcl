@@ -1993,6 +1993,7 @@ group "default" {
     "ftplocate-flsearch-xss-mock",
     "ftpxq-mock",
     "fudforum-mock",
+    "fuguhub-mock",
     "fujifilm-printer-http-detect-mock",
     "fujitsu-kvm-default-credentials-mock",
     "fullcliente-vform-mock",
@@ -5283,6 +5284,7 @@ group "default" {
     "slider-future-mock",
     "slider-onepay-wp-mock",
     "slideshow-gallery-xss-mock",
+    "slims-mock",
     "slp-tcp-detect-mock",
     "slp-udp-detect-mock",
     "smallftpd-mock",
@@ -5611,6 +5613,7 @@ group "default" {
     "tbea-tlogger-mock",
     "tbea-tlogger-ssh-mock",
     "tbk-dvr-mock",
+    "tbszip-mock",
     "tc-ecommerce-mock",
     "tcexam-mock",
     "tcman-gim-40664-mock",
@@ -25553,6 +25556,15 @@ target "fudforum-mock" {
   context    = "../docker/fudforum-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/fudforum-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "fuguhub-mock" {
+  name       = "fuguhub-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/fuguhub-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/fuguhub-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -54984,6 +54996,15 @@ target "slideshow-gallery-xss-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "slims-mock" {
+  name       = "slims-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/slims-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/slims-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "slp-tcp-detect-mock" {
   name       = "slp-tcp-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -57908,6 +57929,15 @@ target "tbk-dvr-mock" {
   context    = "../docker/tbk-dvr-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/tbk-dvr-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "tbszip-mock" {
+  name       = "tbszip-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tbszip-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tbszip-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

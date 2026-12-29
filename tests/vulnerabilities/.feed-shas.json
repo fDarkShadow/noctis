@@ -1,4 +1,7 @@
 {
+  "slims/CVE-2025-65233.yaml": "e35749bd26ba8a455a5a4879ff642743eefc0b28dad38304cdf9aabd35ae0de7",
+  "tbszip/CVE-2025-65465.yaml": "a8b7631d7fbd55b1fbcbde9dfd0ceaa643d5dd032f80754ace335ac87504beeb",
+  "fuguhub/CVE-2025-65790.yaml": "30747ac62cf76e388c997e8ecfad88dedc3715330e4b9faf8eacca96ff51b0de",
   "redaxo/CVE-2025-27412.yaml": "f99b4d8218c1c6fb491424c5d1e7525f18d3c31f1ed00c331857495063c9a56e",
   "revive-adserver/CVE-2025-27208.yaml": "d3cfdaf1a857ecc7884f10fab75eed4ae9a7ccd600ad68d1d42d46743dae1cec",
   "wordpress-digital-license-manager/CVE-2025-2635.yaml": "486183d1c5dd703cfaef8ed6625d2f662519be9ce4a504ef875dede6f467f7ce",
