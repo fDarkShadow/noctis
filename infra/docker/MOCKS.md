@@ -3468,6 +3468,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - clearbudget/clearbudget-sqlite-database-exposure
 
 ## clearpass-snmp-mock
+- aruba-clearpass/CVE-2025-37122
 - aruba-clearpass/CVE-2026-76750
 - aruba-clearpass/CVE-2026-76752
 - aruba-clearpass/CVE-2026-79796
@@ -3508,6 +3509,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## client-database-management-mock
 - client-database-management-system/CVE-2025-46191
+
+## clincapture-mock
+- clincapture/CVE-2025-65270
 
 ## clipart-mock
 - wordpress-clipart/CVE-2024-12726
@@ -13419,6 +13423,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - siyuan/CVE-2026-54066
 - siyuan/CVE-2026-69083
 - slah/CVE-2026-30994
+- slink/CVE-2025-55944
 - sonicwall-email-security/CVE-2026-149391
 - sonicwall-email-security/CVE-2026-149392
 - spip/CVE-2016-7980
@@ -14458,6 +14463,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-guten-free-options/CVE-2025-23813
 - wordpress-gutenify/CVE-2025-53324
 - wordpress-gwolle-gb/CVE-2025-24710
+- wordpress-gwolle-gb/CVE-2025-5807
 - wordpress-haaken/CVE-2026-104747
 - wordpress-happiness-reports-help-scout/CVE-2024-51778
 - wordpress-happiness-reports-help-scout/CVE-2024-51778-active
@@ -16591,6 +16597,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ilevia-eve-34184-mock
 - ilevia-eve-x1/CVE-2025-34184
 
+## ilevia-eve-x1-34512-mock
+- ilevia-eve-x1/CVE-2025-34512
+
 ## ilevia-eve-x1-34513-mock
 - ilevia-eve-x1/CVE-2025-34513
 
@@ -17721,6 +17730,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## joomla-virtuemart-mock
 - joomla-virtuemart/CVE-2026-133335
+
+## joomla-virtuemart-xss-mock
+- joomla-virtuemart/CVE-2025-55757
 
 ## joomla-weblinks-mock
 - joomla/joomla-weblinks-categories-id-sqli
@@ -27600,6 +27612,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sonicwall-sma-20038-mock
 - sonicwall-sma/CVE-2021-20038
 
+## sonicwall-sma-40598-mock
+- sonicwall-sma/CVE-2025-40598
+
 ## sonicwall-sma-mock
 - sonicwall-sma/CVE-2024-38475
 
@@ -35045,6 +35060,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wc-checkout-getnet/CVE-2025-1303
 - wordpress-wp-social-reviews/CVE-2025-13007
 - wordpress-wp-webauthn/CVE-2025-13910
+
+## wp-lot6338-mock
+- wordpress-fancybox/CVE-2025-3662
+- wordpress-relevanssi/CVE-2025-4054
 
 ## wp-lot711-2026-mock
 - wordpress-apptha-slider-gallery/CVE-2017-20248
