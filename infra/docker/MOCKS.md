@@ -10126,6 +10126,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-epic-review/CVE-2025-53573
 - wordpress-especio-theme/CVE-2025-69124
 - wordpress-essential-widgets/CVE-2026-142685
+- wordpress-etsy-shop/CVE-2025-9115
 - wordpress-event-monster/event-monster-visitor-list-exposure
 - wordpress-eventin-pro/CVE-2025-52731
 - wordpress-eventin/CVE-2024-1122
@@ -10141,6 +10142,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-eventprime/CVE-2024-9864
 - wordpress-eventprime/CVE-2024-9865
 - wordpress-events-made-easy/CVE-2026-152858
+- wordpress-events-manager/CVE-2025-14945
 - wordpress-events-manager/CVE-2026-118203
 - wordpress-everest-forms/CVE-2025-3421
 - wordpress-evernote-sync/CVE-2024-54422
@@ -10654,6 +10656,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-smooth-dynamic-slider/CVE-2025-23447
 - wordpress-smsify/CVE-2024-54324
 - wordpress-smtp-amazon-ses/CVE-2025-3434
+- wordpress-snow-monkey-theme/CVE-2025-10137
 - wordpress-snow-storm/CVE-2025-30858
 - wordpress-social-auto-poster/CVE-2024-47369
 - wordpress-social-auto-poster/CVE-2024-6750
@@ -10736,6 +10739,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-trackship-for-woocommerce/CVE-2024-32678
 - wordpress-traffic-manager/CVE-2024-7485
 - wordpress-traveler-code/CVE-2025-22699
+- wordpress-traveler-layout-essential/CVE-2025-22701
 - wordpress-traveler-theme/CVE-2025-1771
 - wordpress-traveler-theme/CVE-2025-26873
 - wordpress-traveler-theme/CVE-2025-26898
@@ -27805,6 +27809,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## snort-report-mock
 - snort-report/CVE-2011-10017
 
+## snow-monkey-blogcard-mock
+- wordpress-snow-monkey-theme/CVE-2025-10137-ssrf
+
 ## snowfox-cms-mock
 - snowfox-cms/CVE-2014-9343
 
@@ -36930,6 +36937,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wp-total-donations/CVE-2026-73391
 
 ## zoo-project-mock
+- zoo-project/CVE-2025-25189
 - zoo-project/CVE-2025-25284
 
 ## zookeeper-mock
