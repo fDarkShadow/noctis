@@ -5121,9 +5121,14 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dir868l-hnap-mock
 - dlink-dir/CVE-2025-55583
 
+## dir878-hnap-mock
+- dlink-dir/CVE-2025-60673
+
 ## dir882-hnap-mock
 - dlink-dir/CVE-2025-60697
 - dlink-dir/CVE-2025-60698
+- dlink-dir/CVE-2025-60700
+- dlink-dir/CVE-2025-60701
 
 ## direct-connect-hub-mock
 - general/direct-connect-hub
@@ -5286,6 +5291,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## dlink-dir823g-mock
 - dlink-dir8xx/CVE-2023-26613
+
+## dlink-dir823pro-mock
+- dlink-dir/CVE-2025-45729
 
 ## dlink-dir825-9126-mock
 - dlink-dir8xx/CVE-2019-9126
@@ -27063,6 +27071,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - mitel-sip-phone/CVE-2024-31964
 - mitel-sip-phone/CVE-2024-31967
 - mitel-sip-phone/CVE-2025-47187
+- mitel-sip-phone/CVE-2025-47188
 
 ## sit-2235-mock
 - support-incident-tracker/CVE-2012-2235
@@ -28825,6 +28834,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## totemomail-mock
 - totemomail/CVE-2024-28064
 
+## totolink-a720r-mock
+- totolink-a720r/CVE-2025-60682
+
 ## totolink-ex200-mock
 - totolink-ex200/CVE-2024-31816
 - totolink-ex200/CVE-2024-31817
@@ -29141,7 +29153,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## tz-portfolio-mock
 - joomla-tz-portfolio-plus/CVE-2026-146805
+- joomla-tz-portfolio-plus/CVE-2026-157923
 - joomla-tz-portfolio/CVE-2026-146801
+- joomla-tz-portfolio/CVE-2026-157948
 
 ## u8c-h3c-augmented-mock
 - h3c-cas/CVE-2023-54405
@@ -33738,6 +33752,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-event-aggregator-mock
 - wordpress-wp-event-aggregator/CVE-2026-141455
 
+## wp-experto-booking-2025-mock
+- wordpress-custom-css-editor/CVE-2025-48096
+- wordpress-experto-cta-widget/CVE-2025-47529
+- wordpress-wc-pickup-store/CVE-2025-47634
+- wordpress-wprently/CVE-2025-47585
+
 ## wp-ezpz-backup-mock
 - wp-ezpz-one-click-backup/wp-ezpz-one-click-backup-cmd-exec
 
@@ -35871,6 +35891,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## xwiki-mock
 - xwiki/CVE-2025-24893
+- xwiki/CVE-2026-160819
 
 ## xwiki-promacros-mock
 - xwiki/CVE-2026-151563
