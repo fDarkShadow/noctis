@@ -1,4 +1,9 @@
 {
+  "wordpress-emi-calculator/CVE-2025-22265.yaml": "9f697009df6832d7847fd2e1fe6c04f53f149be5065a47b13e0c66a553d756ad",
+  "wordpress-pallet-packaging/CVE-2025-22285.yaml": "c05482de76a2585257ab5f4cb6f0da689eff1d2404278acdf7edb5682ef13524",
+  "ltl-freight-quotes-unishippers/CVE-2025-22289.yaml": "2ad59496c4d88216cb7792c1c9d7b8074ff3af70499057346ac392c0e75b812b",
+  "wordpress-awesome-event-booking/CVE-2025-22668.yaml": "4b82e3c2d67ab8ceafdcfcfd5fb9db9c16e1cb684d79dff6884299aa7a5bec00",
+  "wordpress-vikbooking/CVE-2025-22670.yaml": "d2513c6d12e80471ef153f35abc6dbbac445a6b879d539e643758d1c2c4b110f",
   "wordpress-advanced-custom-css/CVE-2025-68878.yaml": "ef8c3a492dbd974ffe641a7f2b2b1fb78f4135420da0bdf70f711b0ddd991fa7",
   "wordpress-invelity-sps-connect/CVE-2025-68876.yaml": "568278d5b4ec94c92f40bdbfb1d7b9bcaf8546e08bbed07698dec1698f917fb7",
   "wordpress-primer-by-chloedigital/CVE-2025-68873.yaml": "c7b2f324003d35979840305c70381940b0776850ec6751098477f1cdcb8fce59",
