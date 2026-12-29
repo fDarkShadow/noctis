@@ -1738,6 +1738,7 @@ group "default" {
     "eversync-mock",
     "evidently-75111-mock",
     "exact-links-28959-mock",
+    "exact-links-28963-mock",
     "exact-links-mock",
     "exagrid-default-credentials-mock",
     "excel-mcp-mock",
@@ -2499,6 +2500,7 @@ group "default" {
     "impresspages-mock",
     "improveseo-mock",
     "includer-mock",
+    "indieblocks-mock",
     "indusoft-web-studio-detect-mock",
     "infility-global-mock",
     "infinitt-pacs-mock",
@@ -4004,6 +4006,7 @@ group "default" {
     "oathkeeper-mock",
     "oauth2-proxy-mock",
     "obby-service-detect-mock",
+    "obiba-agate-mock",
     "obm-mock",
     "obot-token-request-mock",
     "ocean12-membership-mock",
@@ -23313,6 +23316,15 @@ target "exact-links-28959-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "exact-links-28963-mock" {
+  name       = "exact-links-28963-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/exact-links-28963-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/exact-links-28963-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "exact-links-mock" {
   name       = "exact-links-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -30124,6 +30136,15 @@ target "includer-mock" {
   context    = "../docker/includer-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/includer-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "indieblocks-mock" {
+  name       = "indieblocks-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/indieblocks-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/indieblocks-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -43583,6 +43604,15 @@ target "obby-service-detect-mock" {
   context    = "../docker/obby-service-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/obby-service-detect-mock:${variant}"]
+}
+
+target "obiba-agate-mock" {
+  name       = "obiba-agate-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/obiba-agate-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/obiba-agate-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "obm-mock" {

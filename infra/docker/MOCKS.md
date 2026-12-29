@@ -6519,6 +6519,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## exact-links-28959-mock
 - wordpress-exact-links/CVE-2025-28959
 
+## exact-links-28963-mock
+- wordpress-exact-links/CVE-2025-28963
+
 ## exact-links-mock
 - wordpress-exact-links/CVE-2025-10738
 
@@ -16821,6 +16824,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## includer-mock
 - includer/CVE-2005-0689
 
+## indieblocks-mock
+- wordpress-indieblocks/CVE-2025-31009
+
 ## indusoft-web-studio-detect-mock
 - schneider-indusoft/indusoft-web-studio-detect
 
@@ -23285,6 +23291,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## obby-service-detect-mock
 - general/obby-service-detect
+
+## obiba-agate-mock
+- obiba-agate/CVE-2025-27102
 
 ## obm-mock
 - obm/CVE-2011-5144
@@ -33834,9 +33843,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-easy-broken-link-checker/CVE-2024-13868
 
 ## wordpress-urna-cozystay-patiotime-photography-docket-mock
+- wordpress-car-repair-services-theme/CVE-2025-30997
 - wordpress-cozystay-theme/CVE-2025-67988
 - wordpress-docket-cache/CVE-2025-68506
 - wordpress-patiotime/CVE-2025-67992
+- wordpress-photography-theme/CVE-2025-30964
 - wordpress-photography-theme/CVE-2025-68510
 - wordpress-urna-theme/CVE-2025-67982
 
