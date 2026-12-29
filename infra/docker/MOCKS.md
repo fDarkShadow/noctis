@@ -14425,6 +14425,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-injection-guard/CVE-2026-3368
 - wordpress-inline-tweets/CVE-2025-22570
 - wordpress-instant-appointment/CVE-2026-15282
+- wordpress-instantio/CVE-2025-24581
 - wordpress-instawp-connect/CVE-2026-114428
 - wordpress-institutions-directory/CVE-2025-58638
 - wordpress-integrio-core/CVE-2026-34894
@@ -14830,6 +14831,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-pods/CVE-2021-24339
 - wordpress-poll-maker/CVE-2024-3600
 - wordpress-poll-maker/CVE-2024-56295
+- wordpress-poll-maker/CVE-2025-24577
 - wordpress-polldaddy/CVE-2023-51488
 - wordpress-popup-builder/CVE-2019-14695
 - wordpress-popup-builder/CVE-2020-9006
@@ -33458,6 +33460,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-amerisale-re-edit-xss-mock
 - wordpress-amerisale-re/amerisale-re-upload-edit-xss
+
+## wp-anon-ajax-6293-mock
+- wordpress-12-step-meeting-list/CVE-2025-24583
+- wordpress-editor-wysiwyg-background-color/CVE-2025-23958
+- wordpress-patreon-connect/CVE-2025-24588
 
 ## wp-anyfont-4515-mock
 - wordpress/CVE-2014-4515
