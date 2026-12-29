@@ -39,6 +39,7 @@ group "default" {
     "accessally-mock",
     "acemanager-mock",
     "acer-wave7-mock",
+    "acf-dtx-ays-mock",
     "acf-export-include-mock",
     "acg-utm-lot6126-mock",
     "achecker-34523-mock",
@@ -7922,6 +7923,15 @@ target "acer-wave7-mock" {
   context    = "../docker/acer-wave7-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/acer-wave7-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "acf-dtx-ays-mock" {
+  name       = "acf-dtx-ays-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/acf-dtx-ays-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/acf-dtx-ays-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
