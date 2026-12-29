@@ -2854,6 +2854,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ceragon-fibeair-mock
 - ceragon/ceragon-fibeair-auth-bypass
 
+## cerato-enzy-nexforms-mock
+- wordpress-cerato-theme/CVE-2025-58920
+- wordpress-cf7-autoresponder-addon/CVE-2025-58961
+- wordpress-enzy-theme/CVE-2025-58964
+- wordpress-nex-forms/CVE-2025-58966
+- wordpress-tactical-popup/CVE-2025-58921
+
 ## certain-simplepress-affiliate-mock
 - wordpress-joomsport/CVE-2024-12633
 - wordpress-simple-certain-time-to-show-content/CVE-2024-10152
