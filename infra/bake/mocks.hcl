@@ -495,6 +495,7 @@ group "default" {
     "balero-cms-mock",
     "bamboo-5229-mock",
     "banner-ftp-mock",
+    "banner-garden-mock",
     "banner-mail-mock",
     "barcodelite-oliver-awesome-mock",
     "barracuda-esg-116606-mock",
@@ -3237,6 +3238,7 @@ group "default" {
     "lot6287-mock",
     "lot6305-wp-mock",
     "lot6308-mock",
+    "lot6322-wp-mock",
     "lot6323-wp-mock",
     "lot654-multi-mock",
     "lot678-sqli-mock",
@@ -5236,6 +5238,7 @@ group "default" {
     "skybox-view-mock",
     "sleekplan-slider-killer-timeline-mock",
     "slider-future-mock",
+    "slider-onepay-wp-mock",
     "slideshow-gallery-xss-mock",
     "slp-tcp-detect-mock",
     "slp-udp-detect-mock",
@@ -5378,6 +5381,7 @@ group "default" {
     "spip-mock",
     "spip-plugins-mock",
     "spip-porte-plume-mock",
+    "spiritual-gifts-survey-mock",
     "splunk-5198-mock",
     "splunk-8301-mock",
     "splunk-8380-mock",
@@ -6202,6 +6206,7 @@ group "default" {
     "wegia-control-mock",
     "wegia-login-mock",
     "wegia-mock",
+    "wegia-xss-mock",
     "weidmueller-ie-sw-mock",
     "weidmueller-router-mock",
     "weiphp-mock",
@@ -12071,6 +12076,15 @@ target "banner-ftp-mock" {
   context    = "../docker/banner-ftp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/banner-ftp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "banner-garden-mock" {
+  name       = "banner-garden-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/banner-garden-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/banner-garden-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -36616,6 +36630,15 @@ target "lot6308-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "lot6322-wp-mock" {
+  name       = "lot6322-wp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lot6322-wp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lot6322-wp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "lot6323-wp-mock" {
   name       = "lot6323-wp-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -54488,6 +54511,15 @@ target "slider-future-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "slider-onepay-wp-mock" {
+  name       = "slider-onepay-wp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/slider-onepay-wp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/slider-onepay-wp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "slideshow-gallery-xss-mock" {
   name       = "slideshow-gallery-xss-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -55753,6 +55785,15 @@ target "spip-porte-plume-mock" {
   context    = "../docker/spip-porte-plume-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/spip-porte-plume-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "spiritual-gifts-survey-mock" {
+  name       = "spiritual-gifts-survey-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/spiritual-gifts-survey-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/spiritual-gifts-survey-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -63136,6 +63177,15 @@ target "wegia-mock" {
   context    = "../docker/wegia-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wegia-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wegia-xss-mock" {
+  name       = "wegia-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wegia-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wegia-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
