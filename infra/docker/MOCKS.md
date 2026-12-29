@@ -16702,6 +16702,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## interlogix-truvision-mock
 - interlogix-truvision/default-credentials
 
+## internal-linking-breeze-mock
+- wordpress-breeze-checkout/CVE-2025-49961
+- wordpress-customizer-login-page/CVE-2025-49902
+- wordpress-internal-linking-of-related-contents/CVE-2025-49884
+- wordpress-mf-plus-wpml/CVE-2025-49431
+- wordpress-ultimate-push-notifications/CVE-2025-50028
+
 ## interscan-emanager-mock
 - interscan-viruswall/CVE-2001-0958
 
@@ -19398,13 +19405,6 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-awesome-support/CVE-2025-12641
 - wordpress-learnpress/CVE-2025-11372
 - wordpress-simply-schedule-appointments/CVE-2025-11723
-
-## lot6306-mock
-- wordpress-breeze-checkout/CVE-2025-49961
-- wordpress-customizer-login-page/CVE-2025-49902
-- wordpress-internal-linking-of-related-contents/CVE-2025-49884
-- wordpress-mf-plus-wpml/CVE-2025-49431
-- wordpress-ultimate-push-notifications/CVE-2025-50028
 
 ## lot654-multi-mock
 - joomla-balbooa-forms/CVE-2021-47930
