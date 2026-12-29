@@ -281,6 +281,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## admin-news-tools-mock
 - admin-news-tools/CVE-2009-2557
 
+## admin-xss-readme-mock
+- wordpress-custom-list-table-example/CVE-2025-23808
+- wordpress-len-slider/CVE-2025-23810
+- wordpress-post-meta/CVE-2025-24549
+- wordpress-secret-meta/CVE-2025-25086
+- wordpress-ultimate-subscribe/CVE-2025-23806
+
 ## adminer-43960-mock
 - adminer/CVE-2025-43960
 
@@ -415,6 +422,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## agora-project-mock
 - agora-project/CVE-2026-63146
 - agora-project/CVE-2026-63163
+
+## ahachat-wppa-xss-mock
+- wordpress-ahachat-messenger-marketing/CVE-2025-14316
+- wordpress-library-viewer/CVE-2025-15396
+- wordpress-wowpth/CVE-2025-1486
+- wordpress-wowpth/CVE-2025-1487
+- wordpress-wp-photo-album-plus/CVE-2025-14835
 
 ## ahathat-mock
 - wordpress-ahathat/CVE-2024-12595
@@ -19262,12 +19276,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-sweetdate-core/CVE-2025-69140
 - wordpress-trendytravel-theme/CVE-2025-69153
 
-## lot6274-xss-mock
-- wordpress-ahachat-messenger-marketing/CVE-2025-14316
-- wordpress-library-viewer/CVE-2025-15396
-- wordpress-wowpth/CVE-2025-1486
-- wordpress-wowpth/CVE-2025-1487
-- wordpress-wp-photo-album-plus/CVE-2025-14835
+## lot6275-mock
+- wordpress-disqus-popular-posts/CVE-2025-22705
+- wordpress-emailshroud/CVE-2025-23456
+- wordpress-mass-custom-fields-manager/CVE-2025-23430
+- wordpress-snippy/CVE-2025-23803
+- wordpress-wp-service-payment-form-authorizenet/CVE-2025-23804
 
 ## lot654-multi-mock
 - joomla-balbooa-forms/CVE-2021-47930
@@ -34571,6 +34585,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-gt3-photo-video-gallery/CVE-2025-69084
 - wordpress-hotel-listing/CVE-2025-69056
 - wordpress-super-logos-showcase/CVE-2025-69054
+
+## wp-lot6272-mock
+- wordpress-broken-link-manager/CVE-2025-12629
+- wordpress-imoney/CVE-2025-69392
+- wordpress-url-shortify/CVE-2025-12684
+- wordpress-wp-talroo/CVE-2025-8281
+- wordpress-wps-team/CVE-2025-11560
 
 ## wp-lot628-mock
 - wordpress-academy/CVE-2025-15521

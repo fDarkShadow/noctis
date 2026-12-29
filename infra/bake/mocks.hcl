@@ -88,6 +88,7 @@ group "default" {
     "admidio-htaccess-mock",
     "admidio-mock",
     "admin-news-tools-mock",
+    "admin-xss-readme-mock",
     "adminer-43960-mock",
     "adminer-dsn-mock",
     "adminsystems-cms-mock",
@@ -127,6 +128,7 @@ group "default" {
     "agora-mock",
     "agora-project-fileread-mock",
     "agora-project-mock",
+    "ahachat-wppa-xss-mock",
     "ahathat-mock",
     "ai-engine-mcp-mock",
     "ai-goofish-monitor-mock",
@@ -3201,7 +3203,7 @@ group "default" {
     "lot6242-mock",
     "lot6247-mock",
     "lot6267-mock",
-    "lot6274-xss-mock",
+    "lot6275-mock",
     "lot654-multi-mock",
     "lot678-sqli-mock",
     "lot682-sqli-mock",
@@ -7153,6 +7155,7 @@ group "default" {
     "wp-lot6201-mock",
     "wp-lot6253-mock",
     "wp-lot6265-mock",
+    "wp-lot6272-mock",
     "wp-lot628-mock",
     "wp-lot631-mock",
     "wp-lot711-2026-mock",
@@ -8361,6 +8364,15 @@ target "admin-news-tools-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "admin-xss-readme-mock" {
+  name       = "admin-xss-readme-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/admin-xss-readme-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/admin-xss-readme-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "adminer-43960-mock" {
   name       = "adminer-43960-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -8705,6 +8717,15 @@ target "agora-project-mock" {
   context    = "../docker/agora-project-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/agora-project-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ahachat-wppa-xss-mock" {
+  name       = "ahachat-wppa-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ahachat-wppa-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ahachat-wppa-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -36222,12 +36243,12 @@ target "lot6267-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
-target "lot6274-xss-mock" {
-  name       = "lot6274-xss-mock-${variant}"
+target "lot6275-mock" {
+  name       = "lot6275-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
-  context    = "../docker/lot6274-xss-mock"
+  context    = "../docker/lot6275-mock"
   dockerfile = "Dockerfile.${variant}"
-  tags       = ["noctis/lot6274-xss-mock:${variant}"]
+  tags       = ["noctis/lot6275-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -71622,6 +71643,15 @@ target "wp-lot6265-mock" {
   context    = "../docker/wp-lot6265-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-lot6265-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-lot6272-mock" {
+  name       = "wp-lot6272-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-lot6272-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-lot6272-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
