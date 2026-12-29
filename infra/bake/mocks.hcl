@@ -7436,6 +7436,7 @@ group "default" {
     "wp-videowhisper-1905-mock",
     "wp-videowhisper-4569-mock",
     "wp-viewheadline-sqli-mock",
+    "wp-vikbooking-schedula-jobboard-mock",
     "wp-vikrentitems-xss-mock",
     "wp-visual-builder-xss-mock",
     "wp-vwpresent-4570-mock",
@@ -74337,6 +74338,15 @@ target "wp-viewheadline-sqli-mock" {
   context    = "../docker/wp-viewheadline-sqli-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-viewheadline-sqli-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-vikbooking-schedula-jobboard-mock" {
+  name       = "wp-vikbooking-schedula-jobboard-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-vikbooking-schedula-jobboard-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-vikbooking-schedula-jobboard-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
