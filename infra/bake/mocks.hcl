@@ -7425,6 +7425,7 @@ group "default" {
     "wp-spider-calendar-mock",
     "wp-spider-calendar-sqli-mock",
     "wp-ssl-wireless-sms-mock",
+    "wp-ssrf-lot6429-mock",
     "wp-stats-dashboard-mock",
     "wp-steam-auth-mock",
     "wp-stitch-express-mock",
@@ -74259,6 +74260,15 @@ target "wp-ssl-wireless-sms-mock" {
   context    = "../docker/wp-ssl-wireless-sms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-ssl-wireless-sms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-ssrf-lot6429-mock" {
+  name       = "wp-ssrf-lot6429-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-ssrf-lot6429-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-ssrf-lot6429-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

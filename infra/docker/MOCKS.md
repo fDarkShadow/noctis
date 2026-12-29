@@ -35938,6 +35938,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-ssl-wireless-sms-mock
 - wordpress-ssl-wireless-sms/CVE-2026-96228
 
+## wp-ssrf-lot6429-mock
+- wordpress-activity-link-preview-for-buddypress/CVE-2025-47548
+- wordpress-css-for-elementor/CVE-2025-31796
+- wordpress-wp-optin-wheel/CVE-2025-31824
+
 ## wp-stats-dashboard-mock
 - wordpress-wp-stats-dashboard/wp-stats-dashboard-select-trend-xss
 
