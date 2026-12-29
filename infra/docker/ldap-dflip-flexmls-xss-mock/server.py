@@ -14,6 +14,7 @@ PRODUCT = os.environ.get("MOCK_PRODUCT", "flexmls-idx")
 MODE = os.environ.get("MOCK_MODE", "patched")
 PREFIX = os.environ.get("MOCK_PREFIX", "")
 NO_WIDGET = os.environ.get("MOCK_NO_WIDGET", "")
+VERSION = os.environ.get("MOCK_VERSION", "")  # overrides the readme version (CVE-2025-5314)
 
 # slug: (readme title, vulnerable version, patched version). Gravity Forms Toolbar has no fixed release: its
 # patched number stands for a later one.
@@ -63,7 +64,7 @@ class Handler(BaseHTTPRequestHandler):
         title, vulnerable, fixed = PLUGINS[PRODUCT]
         readme = "README.txt" if PRODUCT == "flexmls-idx" else "readme.txt"
         if path == f"/wp-content/plugins/{PRODUCT}/{readme}":
-            version = vulnerable if MODE == "vuln" else fixed
+            version = VERSION or (vulnerable if MODE == "vuln" else fixed)
             return self._send(200, f"=== {title} ===\r\nStable tag: {version}\r\n", "text/plain")
         if PRODUCT == "flexmls-idx":
             if query.get("rest_route") == "/wp/v2/pages":
