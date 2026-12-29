@@ -1,4 +1,7 @@
 {
+  "redaxo/CVE-2025-27412.yaml": "f99b4d8218c1c6fb491424c5d1e7525f18d3c31f1ed00c331857495063c9a56e",
+  "revive-adserver/CVE-2025-27208.yaml": "d3cfdaf1a857ecc7884f10fab75eed4ae9a7ccd600ad68d1d42d46743dae1cec",
+  "wordpress-digital-license-manager/CVE-2025-2635.yaml": "486183d1c5dd703cfaef8ed6625d2f662519be9ce4a504ef875dede6f467f7ce",
   "governalia/CVE-2025-40700.yaml": "a86d12939ee8aafab9c2d46cd2f51e5436f3ccadb78bd393317af719d37a7d5c",
   "quiter-gateway/CVE-2025-40719.yaml": "3f257289509b6caf2132f1411796b45a0325803fac085109e5171240a815e61a",
   "quiter-gateway/CVE-2025-40720.yaml": "18e7adcc31f94d89d76320a536ec89c4f939edbead8cfa4a35340f55ca4b6ccd",
@@ -1113,6 +1116,11 @@
   "wordpress-noo-jobmonster-theme/CVE-2025-54737.yaml": "7ad9540ee4a30c5dc12714559fd2ce9272d0ffd24c50a7d78086ba73feef4d3d",
   "wordpress-logtik-theme/CVE-2025-57897.yaml": "7902b3c2024ce43ea1d54375f4e33c882aff050682cdd9073da53b1ffa2475ac",
   "wordpress-vikrestaurants/CVE-2025-57968.yaml": "f13188474482feafaeca8039e083cf1376d82e7900dad7c96455277fd2a53875",
+  "chamilo/CVE-2025-52476.yaml": "e9326d8ecaee233ac1363d41d08aa3b8b76778a9f0f34f91542231a3b6c0170f",
+  "chamilo/CVE-2025-52563.yaml": "c7b133f9642c0560ebb52ba48990c4ee6ed0d83ca56cf5024c666340003e39aa",
+  "meddream-pacs/CVE-2025-53516.yaml": "e580e5b04086cdb57a001ee6b031baa9772284f72802925ed554d07deac1dad9",
+  "onlyoffice-docs/CVE-2025-5301.yaml": "992bb7baec3b48a036eeaf87bd6ca0612593ef4485efac35a30e9925e720ed95",
+  "wordpress-dearflip/CVE-2025-5314.yaml": "8280ed0b79fae578d73533c0b625e3e4b1459d2df1019978dfdce544ad88f93e",
   "joomla-bwpostman/CVE-2026-156699.yaml": "e9dc1f10b5d1f8e8046f30db54fc0db980120fe444aabe47cd5cf6b6a34855fd",
   "joomla-easydiscuss/CVE-2026-155584.yaml": "b91a590e22b9550f374c17d8c92fea0ff2661422cb037f5eea18fa39f8bbaa48",
   "joomla-easydiscuss/CVE-2026-156692.yaml": "ec73cd4c84820980b4e849b5c1ed1b8cade9879355b117db50824849acc98a02",
@@ -5803,6 +5811,11 @@
   "wordpress-gravel-theme/CVE-2025-31418.yaml": "59d0e99d2c634f83ed0dc96dd4561939fed142006f669adecadf1618d3885187",
   "audiobookshelf/CVE-2025-46338.yaml": "d6c12405226f88e30fde9a124fb137dcfab5f3bc3336a2349489b7cda4b9c477",
   "meddream-pacs/CVE-2025-46270.yaml": "ec0ec96277be4ec0742f4b54d1c4398d0bfe30275450958902de51cb72d21766",
+  "meddream-pacs/CVE-2025-54852.yaml": "368e3ec7e02975a357beb9db3729e24c4065f2b5002a08cf42f42730bafecccb",
+  "meddream-pacs/CVE-2025-54853.yaml": "29f28b3c5af5677160956d246ca512ec38bb7eba46ddd7359f21947af5494030",
+  "meddream-pacs/CVE-2025-54861.yaml": "e9c94206171c3d17adf0b6ec3eeae418dc10c9ce5199d7d9c82f8aeeb2489eee",
+  "meddream-pacs/CVE-2025-55071.yaml": "ff0300cf47049ea2252d831822c5542e8c8a6bff458e90fc2c48d7d959853cd7",
+  "meddream-pacs/CVE-2025-57786.yaml": "3aa8461807bf05df5a99ef7c8145de8edaa866b787565dce25f714e8a0bf313b",
   "meddream-pacs/CVE-2025-54157.yaml": "1e45b17c9ab3091b64e90a8697b1542f9a88da32a3be835ef9f330819308fb0b",
   "meddream-pacs/CVE-2025-54495.yaml": "8fb899943d55a45cd140200573161a0e37b3bf0352b0b49cc2bafeab4cd12e82",
   "meddream-pacs/CVE-2025-54778.yaml": "4f06a9e4cc189e309b007a8396cb674d06451ecb162b0340e6282c474047f55b",
@@ -21147,10 +21160,5 @@
   "gitblit/CVE-2025-50978.yaml": "c326460b2b002d319301dbdb1b62b3117645a1b0ba49b48226c0f551b3163ea4",
   "institute-of-current-students/CVE-2025-51411.yaml": "3709cdfa3d457d7b2738fab9439e9f5c2f02bb7cb4fe074a07c61f76a0f93f9e",
   "ipfire/CVE-2025-50976.yaml": "00a1e628c2b3ef989b6bc025ef1c0d54b6b58470b1c15ff86a4a8c7385802484",
-  "microweber/CVE-2025-51501.yaml": "e971bd9244ba9e15ab3b25c36afd1066c94f99210302ae24501a2f53f3a192dc",
-  "chamilo/CVE-2025-52476.yaml": "e9326d8ecaee233ac1363d41d08aa3b8b76778a9f0f34f91542231a3b6c0170f",
-  "chamilo/CVE-2025-52563.yaml": "c7b133f9642c0560ebb52ba48990c4ee6ed0d83ca56cf5024c666340003e39aa",
-  "meddream-pacs/CVE-2025-53516.yaml": "e580e5b04086cdb57a001ee6b031baa9772284f72802925ed554d07deac1dad9",
-  "onlyoffice-docs/CVE-2025-5301.yaml": "992bb7baec3b48a036eeaf87bd6ca0612593ef4485efac35a30e9925e720ed95",
-  "wordpress-dearflip/CVE-2025-5314.yaml": "8280ed0b79fae578d73533c0b625e3e4b1459d2df1019978dfdce544ad88f93e"
+  "microweber/CVE-2025-51501.yaml": "e971bd9244ba9e15ab3b25c36afd1066c94f99210302ae24501a2f53f3a192dc"
 }
