@@ -2249,7 +2249,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - general/bgp-service
 
 ## bhabishya-ecommerce-mock
+- bhabishya-ecommerce/CVE-2025-61454
 - bhabishya-ecommerce/CVE-2025-61455
+- bhabishya-ecommerce/CVE-2025-61456
 
 ## bianque-mock
 - bianque-feijiu/CVE-2025-34162
@@ -5157,6 +5159,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - diaenergie/CVE-2024-4548
 - diaenergie/CVE-2025-57701
 - diaenergie/CVE-2025-57702
+- diaenergie/CVE-2025-57703
 
 ## dialup-admin-detect-mock
 - dialup-admin/dialup-admin-detect
@@ -24153,6 +24156,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - pacsgear-mediawriter/CVE-2026-58127
 - pacsgear-pacs-scan/CVE-2026-58126
 
+## pacsone-xss-mock
+- meddream-pacs/CVE-2025-57787
+- meddream-pacs/CVE-2025-57881
+- meddream-pacs/CVE-2025-58080
+- meddream-pacs/CVE-2025-58087
+
 ## pad-cms-photo-mock
 - pad-cms/CVE-2025-7063
 - pad-cms/CVE-2025-7065
@@ -25559,6 +25568,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## print-invoice-56060-mock
 - wordpress-woocommerce-delivery-notes/CVE-2026-56060
 
+## print-shop-pro-mock
+- print-shop-pro-webdesk/CVE-2025-61549
+
 ## printenv-cgi-exposed-mock
 - general/printenv-cgi-exposed
 
@@ -25981,6 +25993,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## qwikiwiki-mock
 - qwikiwiki/CVE-2005-0283
+
+## qwizcards-mock
+- wordpress-qwizcards/CVE-2025-6174
 
 ## r2r-mock
 - r2r/CVE-2026-82526
