@@ -10303,6 +10303,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-immotoolbox-connect/CVE-2024-54335
 - wordpress-implied-cookie-consent/CVE-2025-25113
 - wordpress-import-users-from-csv-with-meta/CVE-2024-22151
+- wordpress-import-users-from-csv-with-meta/CVE-2025-24689
 - wordpress-in5-embed/CVE-2025-47642
 - wordpress-infusedwoo/CVE-2026-6510
 - wordpress-infusedwoo/CVE-2026-6512
@@ -10929,6 +10930,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-membership/CVE-2024-10547
 - wordpress-wp-membership/CVE-2025-69193
 - wordpress-wp-migration-duplicator/CVE-2024-31254
+- wordpress-wp-migration-duplicator/CVE-2025-24651
 - wordpress-wp-migration-duplicator/CVE-2026-97197
 - wordpress-wp-multi-store-locator/CVE-2025-24680
 - wordpress-wp-notcaptcha/CVE-2025-23840
@@ -27315,6 +27317,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## siemens-siprotec5-snmp-mock
 - siemens-siprotec5/CVE-2024-54015
+
+## siemens-sirius-pnio-mock
+- siemens-sirius/CVE-2025-24009
 
 ## sierra-aleos-6479-mock
 - sierra-wireless-aleos/CVE-2015-6479

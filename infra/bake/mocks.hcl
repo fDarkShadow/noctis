@@ -5225,6 +5225,7 @@ group "default" {
     "siemens-simatic-hmi-detect-mock",
     "siemens-simatic-s7-http-detect-mock",
     "siemens-siprotec5-snmp-mock",
+    "siemens-sirius-pnio-mock",
     "sierra-aleos-6479-mock",
     "siestta-1711-mock",
     "siestta-mock",
@@ -54491,6 +54492,15 @@ target "siemens-siprotec5-snmp-mock" {
   context    = "../docker/siemens-siprotec5-snmp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/siemens-siprotec5-snmp-mock:${variant}"]
+}
+
+target "siemens-sirius-pnio-mock" {
+  name       = "siemens-sirius-pnio-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/siemens-sirius-pnio-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/siemens-sirius-pnio-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "sierra-aleos-6479-mock" {
