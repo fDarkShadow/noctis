@@ -16,6 +16,9 @@ PAGES = {
     "/clt/track_request.asp": ["l"],
     "/clt/loginfrm.asp": ["l", "demo", "demo2", "tntlogin", "uo", "suppconn"],
     "/clt/loginfrm_djo.asp": ["l", "demo", "demo2", "tntlogin", "uo", "suppconn"],
+    "/clt/loginfrm_sil.asp": ["l", "demo", "demo2", "tntlogin", "uo", "suppconn"],
+    "/clt/loginfrm_tp.asp": ["l", "demo", "demo2", "tntlogin", "uo", "suppconn"],
+    "/clt/loginfrm_von.asp": ["l", "demo", "demo2", "tntlogin", "uo", "suppconn"],
 }
 
 
