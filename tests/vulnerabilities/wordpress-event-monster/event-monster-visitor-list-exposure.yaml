@@ -1,0 +1,165 @@
+# Event Monster WordPress plugin: the visitor export is written to a fixed public file (CVE-2024-11396 <= 1.4.3, and
+# CVE-2024-5059, "sensitive data exposure": Patchstack gives <= 1.4.3, fixed in 1.4.4, whose changelog names the CSV file;
+# the CVE record says through 1.4.0).
+# Active proof: a Range request for the CSV header line only, plus a control name that must not return it. The rows
+# (names, e-mail addresses, phone numbers) are never put in a finding. The file exists once an administrator has exported
+# the list; otherwise the version of the readme is reported. Reproduced on WordPress 6.6 with 1.4.3.
+uid: cf1ce69b-3daf-4564-a0d6-957f21d8436b
+name: "Event Monster <= 1.4.3 public visitor list export (CVE-2024-11396, CVE-2024-5059)"
+description: "The Event Monster plugin for WordPress up to 1.4.3 writes the export of its event visitors, with names, e-mail addresses and phone numbers, to a file with a fixed name in the uploads folder, which anyone can download. The test asks for the first line only of that file and reports it when the column titles of the export are returned and are not returned for a file name that does not exist. No visitor data appears in the result. When the file is not there, the test reads the plugin readme and reports a version of 1.4.3 or lower. Nothing is written on the target."
+category: exposure
+cves: [CVE-2024-11396, CVE-2024-5059]
+cvss: 5.3
+severity: medium
+confidence_base: 0.30
+tags: [wordpress, wordpress-plugin, event-monster, information-disclosure]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://nvd.nist.gov/vuln/detail/CVE-2024-11396"
+  - "https://nvd.nist.gov/vuln/detail/CVE-2024-5059"
+  - "https://patchstack.com/database/vulnerability/event-monster/wordpress-event-monster-plugin-1-4-0-sensitive-data-exposure-vulnerability"
+
+steps:
+  - id: init-found
+    action: set_var
+    var_name: found
+    var_value: ""
+
+  - id: init-csv
+    action: set_var
+    var_name: csv
+    var_value: {status: 0, body: ""}
+    loop:
+      var: prefix
+      over: ["", "/wordpress", "/blog", "/wp"]
+
+  - id: export-file
+    action: http_request
+    method: GET
+    path: "{{prefix}}/wp-content/uploads/visitors-list.csv"
+    port: "{{port}}"
+    headers: {Range: "bytes=0-46"}
+    tls_insecure: true
+    timeout_secs: 15
+    condition: 'found == ""'
+    store_as: csv
+
+  - id: check-export
+    action: script
+    condition: 'found == ""'
+    store_as: found
+    code: |
+      let b = if type_of(csv.body) == "string" { csv.body } else { "" };
+      if (csv.status == 200 || csv.status == 206) && stridx(b, "#, First Name, Last Name, Email, Phone, Event") == 0 { prefix + "/wp-content/uploads/" } else { "" }
+
+  - id: init-control
+    action: set_var
+    var_name: control
+    var_value: {status: 0, body: ""}
+
+  - id: control-file
+    action: http_request
+    method: GET
+    path: "{{found}}visitors-list-noctis-{{oob_token}}.csv"
+    port: "{{port}}"
+    headers: {Range: "bytes=0-46"}
+    tls_insecure: true
+    timeout_secs: 15
+    condition: 'found != "" && control.status == 0'
+    store_as: control
+
+  - id: verdict
+    action: script
+    store_as: exposed
+    code: |
+      let b = if type_of(control.body) == "string" { control.body } else { "" };
+      if found != "" && control.status != 0 && stridx(b, "#, First Name, Last Name, Email, Phone, Event") < 0 { found + "visitors-list.csv" } else { "" }
+
+  - id: export-exposed
+    action: match
+    source: exposed
+    pattern: 'visitors-list\.csv$'
+    on_match:
+      finding:
+        title: "Event Monster visitor list downloadable without authentication"
+        description: "The export of the event visitors, with their names, e-mail addresses and phone numbers, is served to an anonymous visitor."
+        remediation: "Delete the visitors-list.csv file from the uploads folder and update Event Monster to 1.4.4 or later."
+        confidence_delta: 0.67
+        qod: 97
+        evidence: "{{exposed}} returns the export column titles to an anonymous request"
+      stop: true
+
+  - id: init-hit
+    action: set_var
+    var_name: hit
+    var_value: ""
+
+  - id: init-page
+    action: set_var
+    var_name: page
+    var_value: {status: 0, body: ""}
+    loop:
+      var: path
+      over: ["/wp-content/plugins/event-monster/readme.txt", "/wordpress/wp-content/plugins/event-monster/readme.txt", "/blog/wp-content/plugins/event-monster/readme.txt", "/wp/wp-content/plugins/event-monster/readme.txt"]
+
+  - id: fetch
+    action: http_request
+    method: GET
+    path: "{{path}}"
+    port: "{{port}}"
+    tls_insecure: true
+    timeout_secs: 15
+    condition: 'hit == ""'
+    store_as: page
+
+  - id: version
+    action: script
+    condition: 'hit == ""'
+    store_as: hit
+    code: |
+      fn vcmp(a, b) {
+        let n = if a.len() > b.len() { a.len() } else { b.len() };
+        let i = 0;
+        while i < n {
+          let x = if i < a.len() { a[i] } else { 0 };
+          let y = if i < b.len() { b[i] } else { 0 };
+          if x < y { return -1; }
+          if x > y { return 1; }
+          i += 1;
+        }
+        0
+      }
+      fn vparse(s) {
+        let p = [];
+        for t in split(s, ".") { p.push(int(t)); }
+        p
+      }
+      let b = if type_of(page.body) == "string" { page.body } else { "" };
+      let out = "";
+      if page.status == 200 && egrep("(?im)^\\W{0,6}===[ \t]*(Event Monster|Event Management Tickets Booking By Event Monster)[^=\r\n]*===", b) != "" {
+        let m = eregmatch("(?mi)^\\s*Stable tag:\\s*([0-9]+(\\.[0-9]+)*)\\s*$", b);
+        if type_of(m) == "array" && m.len() >= 2 {
+          let v = vparse(m[1]);
+          if vcmp(v, [1, 4, 3]) <= 0 {
+            out = path + " announces version " + m[1];
+          }
+        }
+      }
+      out
+
+  - id: vulnerable-version
+    action: match
+    source: hit
+    pattern: 'announces version [0-9]+(\.[0-9]+)*$'
+    condition: 'exposed == ""'
+    on_match:
+      finding:
+        title: "Event Monster announces a version that publishes the visitor list export"
+        description: "The announced plugin version is 1.4.3 or lower, which writes the visitor export to a public file with a fixed name. The file was not found during the test."
+        remediation: "Update Event Monster to 1.4.4 or later and delete any visitors-list.csv file left in the uploads folder."
+        confidence_delta: 0.45
+        qod: 70
+        evidence: "{{hit}}"
+      stop: true

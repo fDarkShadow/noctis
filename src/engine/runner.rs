@@ -13,7 +13,9 @@ use crate::oob::OobServer;
 use crate::scan::request::{Credentials, DiscoveredService};
 
 use super::context::Context;
+use super::gate::Gate;
 use super::greeting::{self, GreetingCache};
+use super::shared_get::{self, SharedGets};
 use super::step::execute_step;
 
 pub struct Runner {
@@ -27,6 +29,10 @@ pub struct Runner {
     /// One greeting read per port for the whole scan, shared by the tests that
     /// only listen.
     greetings: Arc<GreetingCache>,
+    /// The scan's detectors, which skip the tests of what is not there.
+    gate: Gate,
+    /// One reply per plain GET for the whole scan.
+    shared_gets: Arc<SharedGets>,
     /// The scan's HTTP clients, so requests reuse connections.
     http_clients: Arc<HttpClients>,
 }
@@ -39,6 +45,8 @@ impl Runner {
             services: Arc::new(Vec::new()),
             crawl: Arc::new(CrawlCache::new(CrawlConfig::default())),
             greetings: Arc::default(),
+            shared_gets: Arc::default(),
+            gate: Gate::default(),
             http_clients: Arc::default(),
         }
     }
@@ -46,6 +54,12 @@ impl Runner {
     /// Crawl limits of the scan (`crawl:` of the request; see [`CrawlConfig`]).
     pub fn with_crawl(mut self, cfg: CrawlConfig) -> Self {
         self.crawl = Arc::new(CrawlCache::new(cfg));
+        self
+    }
+
+    /// Skip the tests these detectors rule out (see [`crate::engine::gate`]).
+    pub fn with_detectors(mut self, detectors: Vec<Arc<TestDef>>) -> Self {
+        self.gate = Gate::new(detectors);
         self
     }
 
@@ -72,6 +86,56 @@ impl Runner {
             return Ok(Vec::new());
         }
 
+        let host = target_host.into();
+        if let Some(port) = target_port {
+            if !self.wanted(def, &host, port, target_service).await {
+                return Ok(Vec::new());
+            }
+        }
+        self.run_test(def, host, target_port, target_service).await
+    }
+
+    /// `false` when detectors speak for `def` and none of them finds anything on
+    /// this port. A detector that fails counts as finding something.
+    async fn wanted(&self, def: &TestDef, host: &str, port: u16, service: &str) -> bool {
+        let mut ruled_out = false;
+        for detector in self.gate.detectors_for(def, service) {
+            let answer = self.gate.answer(detector, port, service);
+            let found = *answer
+                .get_or_init(|| async {
+                    let run = self.run_test(detector, host.to_string(), Some(port), service);
+                    let found = match run.await {
+                        Ok(findings) => !findings.is_empty(),
+                        Err(e) => {
+                            warn!(detector = %detector.name, error = %e, "detector error");
+                            true
+                        }
+                    };
+                    if !found {
+                        warn!(
+                            detector = %detector.name,
+                            port,
+                            "not found: the tests it gates are skipped on this port"
+                        );
+                    }
+                    found
+                })
+                .await;
+            if found {
+                return true;
+            }
+            ruled_out = true;
+        }
+        !ruled_out
+    }
+
+    async fn run_test(
+        &self,
+        def: &TestDef,
+        target_host: String,
+        target_port: Option<u16>,
+        target_service: &str,
+    ) -> Result<Vec<Finding>> {
         let mut ctx = Context::new(
             target_host,
             target_port,
@@ -85,6 +149,9 @@ impl Runner {
             ctx.greetings = Some(self.greetings.clone());
         }
         ctx.http_clients = self.http_clients.clone();
+        if shared_get::may_share(def) {
+            ctx.shared_gets = Some(self.shared_gets.clone());
+        }
         ctx.seed_vars(&def.vars);
 
         info!(test = %def.uid, name = %def.name, target = %ctx.target_label(), "starting test");
@@ -289,6 +356,7 @@ mod tests {
             severity: Severity::High,
             confidence_base: 0.5,
             tags: vec![],
+            gates: Vec::new(),
             author: None,
             version: None,
             references: vec![],
@@ -654,5 +722,76 @@ steps:
             .unwrap();
         assert_eq!(f.len(), 1);
         assert!(f[0].title.contains("no such open handle"));
+    }
+}
+
+#[cfg(test)]
+mod gate_tests {
+    use super::*;
+    use tokio::io::{AsyncReadExt, AsyncWriteExt};
+    use tokio::net::TcpListener;
+
+    fn def(yaml: &str) -> TestDef {
+        serde_saphyr::from_str(&format!("name: G\nseverity: info\n{yaml}")).unwrap()
+    }
+
+    /// A detector finding `mark` in the home page, and a test it gates.
+    fn pair() -> (TestDef, TestDef) {
+        let detector = def("uid: 00000000-0000-4000-8000-000000000001\n\
+             gates: [app]\n\
+             steps:\n\
+             - {id: g, action: http_request, port: '{{port}}', path: /, store_as: r}\n\
+             - {id: m, action: match, source: r.body, pattern: mark, \
+                on_match: {finding: {title: t, description: d, remediation: r, qod: 50}}}\n");
+        let test = def("uid: 00000000-0000-4000-8000-000000000002\n\
+             tags: [app]\n\
+             steps:\n\
+             - {id: g, action: http_request, port: '{{port}}', path: /probe}\n");
+        (detector, test)
+    }
+
+    /// Serve `home`, and return the paths asked after running the gated test
+    /// twice and an untagged one once.
+    async fn asked(home: &'static str) -> Vec<String> {
+        let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let port = listener.local_addr().unwrap().port();
+        let seen: Arc<std::sync::Mutex<Vec<String>>> = Arc::default();
+        let log = seen.clone();
+        tokio::spawn(async move {
+            loop {
+                let (mut sock, _) = listener.accept().await.unwrap();
+                let mut buf = [0u8; 4096];
+                let n = sock.read(&mut buf).await.unwrap_or(0);
+                let request = String::from_utf8_lossy(&buf[..n]).into_owned();
+                let path = request.split(' ').nth(1).unwrap_or("").to_string();
+                log.lock().unwrap().push(path);
+                let reply = format!(
+                    "HTTP/1.1 200 OK\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{home}",
+                    home.len()
+                );
+                let _ = sock.write_all(reply.as_bytes()).await;
+            }
+        });
+        let (detector, test) = pair();
+        let mut other = test.clone();
+        other.tags.clear();
+        other.steps[0].path = Some("/other".into());
+        let runner = Runner::new(None).with_detectors(vec![Arc::new(detector)]);
+        for def in [&test, &test, &other] {
+            let findings = runner
+                .run(def, "127.0.0.1", Some(port), "http")
+                .await
+                .unwrap();
+            assert!(findings.is_empty(), "a detector's finding is not reported");
+        }
+        let seen = seen.lock().unwrap().clone();
+        seen
+    }
+
+    #[tokio::test]
+    async fn gated_tests_run_only_where_the_detector_finds_something() {
+        // One look at `/`; the two gated runs share the same probe reply.
+        assert_eq!(asked("a mark").await, ["/", "/probe", "/other"]);
+        assert_eq!(asked("plain").await, ["/", "/other"]);
     }
 }

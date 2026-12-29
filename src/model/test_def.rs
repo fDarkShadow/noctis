@@ -17,6 +17,10 @@ pub struct TestDef {
     pub confidence_base: f32,
     #[serde(default)]
     pub tags: Vec<String>,
+    /// Detectors only (see [`crate::engine::gate`]): the tags of the tests that
+    /// are skipped on a port where this one reports nothing.
+    #[serde(default)]
+    pub gates: Vec<String>,
     #[serde(default)]
     pub author: Option<String>,
     #[serde(default)]
