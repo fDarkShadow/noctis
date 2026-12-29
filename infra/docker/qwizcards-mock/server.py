@@ -28,7 +28,7 @@ class Handler(BaseHTTPRequestHandler):
                 return self._send(200, '<link rel="stylesheet" href="%s"><style id="qwiz_button_style"></style>' % html.escape(value))
             if MODE == "other":
                 return self._send(200, '<link rel="stylesheet" href="%s">' % value)
-        self._send(404, "Not found")   # the fixed releases no longer ship the file
+        self._send(404, "Not found")   # current releases no longer ship the file
 
 if __name__ == "__main__":
     serve(Handler, HTTPServer)   # HTTP:80 + HTTPS:443 (cert from the base image)
