@@ -4779,6 +4779,7 @@ group "default" {
     "quixplorer-download-mock",
     "quixplorer-mock",
     "quiz-maker-6028-mock",
+    "quiz-survey-master-9637-mock",
     "quotes-htaccess-dbtables-codice-leaflet-mock",
     "quotes-llama-56062-mock",
     "qwen-agent-mock",
@@ -50414,6 +50415,15 @@ target "quiz-maker-6028-mock" {
   context    = "../docker/quiz-maker-6028-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/quiz-maker-6028-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "quiz-survey-master-9637-mock" {
+  name       = "quiz-survey-master-9637-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/quiz-survey-master-9637-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/quiz-survey-master-9637-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

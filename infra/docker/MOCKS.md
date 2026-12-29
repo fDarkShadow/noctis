@@ -15734,6 +15734,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-user-avatar/CVE-2024-2861
 - wordpress-wp-user-avatar/CVE-2024-2867
 - wordpress-wp-user-avatar/CVE-2024-3210
+- wordpress-wp-user-avatar/CVE-2025-8878
 - wordpress-wp-video-posts/CVE-2025-27308
 - wordpress-wp-visitors-tracker/CVE-2024-35737
 - wordpress-wp-visual-adverts/CVE-2024-51707
@@ -25682,6 +25683,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-quiz-maker/CVE-2024-6028
 - wordpress-quiz-maker/CVE-2024-6028-active
 
+## quiz-survey-master-9637-mock
+- wordpress-quiz-master-next/CVE-2025-9637
+
 ## quotes-htaccess-dbtables-codice-leaflet-mock
 - wordpress-acugis-leaflet-maps/CVE-2025-27278
 - wordpress-db-tables-importexport/CVE-2025-27271
@@ -30472,6 +30476,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wegia/CVE-2026-28411
 
 ## wegia-mock
+- wegia/CVE-2025-22596
+- wegia/CVE-2025-22599
+- wegia/CVE-2025-22600
 - wegia/CVE-2025-26615
 - wegia/CVE-2025-46828
 - wegia/CVE-2025-50201
