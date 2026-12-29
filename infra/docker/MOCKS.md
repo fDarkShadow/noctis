@@ -8433,6 +8433,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - 5-sterrenspecialist/CVE-2025-32114
 - 53aihub/CVE-2026-130856
 - adforest/CVE-2024-12857
+- adforest/CVE-2025-67947
 - aeromail/aeromail-2-80-xss-csrf-html-injection
 - allegra/CVE-2025-6216
 - anpviz/CVE-2024-35341
@@ -9997,6 +9998,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-google-map-professional/CVE-2024-13220
 - wordpress-goza-theme/CVE-2025-10134
 - wordpress-goza-theme/CVE-2025-10690
+- wordpress-grandtour-theme/CVE-2025-67952
 - wordpress-gravity-bookings-premium/CVE-2026-1719
 - wordpress-gravity-forms-google-sheets/CVE-2025-60209
 - wordpress-gravityforms/CVE-2024-13378
@@ -10020,6 +10022,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-hostel/CVE-2025-30848
 - wordpress-hostel/CVE-2025-66119
 - wordpress-hostiko-theme/CVE-2025-27014
+- wordpress-hostiko-theme/CVE-2025-67949
 - wordpress-hostmev2-theme/CVE-2025-68907
 - wordpress-hot-coffee-theme/CVE-2025-69108
 - wordpress-hydro-theme/CVE-2025-31428
@@ -10177,6 +10180,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-multiloca/CVE-2025-9054
 - wordpress-music-request-manager/CVE-2024-6018
 - wordpress-muzicon-theme/CVE-2026-62005
+- wordpress-my-auctions-allegro/CVE-2025-67943
 - wordpress-my-favorite-cars/CVE-2025-23636
 - wordpress-mycurator/CVE-2024-29139
 - wordpress-myour/CVE-2025-67615
@@ -10437,6 +10441,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-tainacan/CVE-2024-30529
 - wordpress-tainacan/CVE-2024-9221
 - wordpress-taskbot/CVE-2026-39753
+- wordpress-taskbuilder/CVE-2025-67933
 - wordpress-tax-rate-upload/CVE-2024-31105
 - wordpress-tax-rate-upload/CVE-2024-32546
 - wordpress-tax-service-hdm/CVE-2024-54261
