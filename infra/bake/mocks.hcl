@@ -1332,6 +1332,7 @@ group "default" {
     "directory-manager-mock",
     "directory-php-mock",
     "directory-serve-mock",
+    "directorypro-52748-mock",
     "directus-mock",
     "dirphp-mock",
     "discard-service-tcp-mock",
@@ -1632,6 +1633,7 @@ group "default" {
     "emc-networker-detect-mock",
     "emo-realty-manager-mock",
     "employee-records-mock",
+    "emu2-52750-mock",
     "emule-mock",
     "endonesia-mod-mock",
     "energine-mock",
@@ -4825,6 +4827,7 @@ group "default" {
     "restaurant-ms-mock",
     "restaurant-reservation-system-mock",
     "restaurant-seafile-2026-mock",
+    "restaurante-52746-mock",
     "restrict-content-mock",
     "restropress-wp-mock",
     "reviewpost-mock",
@@ -5362,6 +5365,7 @@ group "default" {
     "storecalc-traversal-mock",
     "storeengine-mock",
     "storeloc-kudos-newsletter-mock",
+    "storyform-udesign-toast-mock",
     "strapi-2026-mock",
     "stream-club-forms-mock",
     "streamit-plugin-mock",
@@ -5568,6 +5572,7 @@ group "default" {
     "thecartpress-postids-xss-mock",
     "thecartpress-register-mock",
     "theia-mock",
+    "themebox-52747-mock",
     "themegoods-theme-poi-mock",
     "themehorse-pdfinvoices-mock",
     "themerex-lfi-lot616-mock",
@@ -5776,6 +5781,7 @@ group "default" {
     "ueditor-mock",
     "uhttp-traversal-mock",
     "uicore-elements-mock",
+    "ujicountdown-52749-mock",
     "ukrposhta-lexicata-liferay-mock",
     "ulicms-admin-mock",
     "ulisting-church-sqli-mock",
@@ -19466,6 +19472,15 @@ target "directory-serve-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "directorypro-52748-mock" {
+  name       = "directorypro-52748-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/directorypro-52748-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/directorypro-52748-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "directus-mock" {
   name       = "directus-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -22146,6 +22161,15 @@ target "employee-records-mock" {
   context    = "../docker/employee-records-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/employee-records-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "emu2-52750-mock" {
+  name       = "emu2-52750-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/emu2-52750-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/emu2-52750-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -50712,6 +50736,15 @@ target "restaurant-seafile-2026-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "restaurante-52746-mock" {
+  name       = "restaurante-52746-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/restaurante-52746-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/restaurante-52746-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "restrict-content-mock" {
   name       = "restrict-content-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -55504,6 +55537,15 @@ target "storeloc-kudos-newsletter-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "storyform-udesign-toast-mock" {
+  name       = "storyform-udesign-toast-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/storyform-udesign-toast-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/storyform-udesign-toast-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "strapi-2026-mock" {
   name       = "strapi-2026-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -57340,6 +57382,15 @@ target "theia-mock" {
   context    = "../docker/theia-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/theia-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "themebox-52747-mock" {
+  name       = "themebox-52747-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/themebox-52747-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/themebox-52747-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -59209,6 +59260,15 @@ target "uicore-elements-mock" {
   context    = "../docker/uicore-elements-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/uicore-elements-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ujicountdown-52749-mock" {
+  name       = "ujicountdown-52749-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ujicountdown-52749-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ujicountdown-52749-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
