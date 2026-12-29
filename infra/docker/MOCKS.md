@@ -20825,6 +20825,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - motion/motion-webcontrol-config-set-xss
 
 ## movabletype-login-mock
+- movabletype/CVE-2025-25054
 - movabletype/CVE-2026-139968
 - movabletype/CVE-2026-154040
 
@@ -26070,6 +26071,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## reportico-52608-mock
 - reportico/CVE-2026-52608
+
+## reprise-license-manager-mock
+- reprise-license-manager/CVE-2025-25939
 
 ## request-a-quote-14249-mock
 - wordpress-request-a-quote/CVE-2026-14249
@@ -35192,6 +35196,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-seo-links-interlinking/CVE-2025-14063
 - wordpress-starred-review/CVE-2025-14118
 - wordpress-vikrentitems/CVE-2025-14049
+
+## wp-lot6368-mock
+- wordpress-gift-certificate-creator/CVE-2025-2483
+- wordpress-gotcha-gesture-based-captcha/CVE-2025-2482
+- wordpress-multi-video-box/CVE-2025-2484
 
 ## wp-lot711-2026-mock
 - wordpress-apptha-slider-gallery/CVE-2017-20248
