@@ -489,6 +489,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## airplay-info-mock
 - general/airplay-info
 
+## airpointer-mock
+- airpointer/CVE-2025-4633
+
 ## aistore-mock
 - aistore/CVE-2026-65103
 
@@ -28287,6 +28290,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## tenda-getimage-mock
 - tenda-d151/CVE-2021-47802
+
+## tenda-rx2-pro-mock
+- tenda-rx2-pro/CVE-2025-46630
+- tenda-rx2-pro/CVE-2025-46631
 
 ## tenda-w15e-config-mock
 - tenda-w15e/CVE-2026-30140
