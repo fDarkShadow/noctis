@@ -20154,6 +20154,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mango-automation-mock
 - mango-automation/mango-automation-login-username-xss
 
+## manikandan-school-mock
+- manikandan-school-management-system/CVE-2025-65134
+- manikandan-school-management-system/CVE-2025-65136
+
 ## manpage-index-command-file-read-mock
 - manpage/manpage-index-command-file-read
 
@@ -28355,6 +28359,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## suitecrm-export-mock
 - suitecrm/CVE-2022-50589
+
+## suitecrm-login-ical-mock
+- suitecrm/CVE-2025-54786
+- suitecrm/CVE-2025-64491
 
 ## suitecrm-referer-mock
 - suitecrm/CVE-2025-41384
