@@ -4967,6 +4967,7 @@ group "default" {
     "risearch-mock",
     "risesoft-filemanager-mock",
     "risk-value-mock",
+    "ritecms-parse-raytha-clock-mock",
     "ritsblog-login-sqli-mock",
     "riverbed-steelcentral-mock",
     "rlogin-detect-mock",
@@ -52176,6 +52177,15 @@ target "risk-value-mock" {
   context    = "../docker/risk-value-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/risk-value-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ritecms-parse-raytha-clock-mock" {
+  name       = "ritecms-parse-raytha-clock-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ritecms-parse-raytha-clock-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ritecms-parse-raytha-clock-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
