@@ -5238,6 +5238,7 @@ group "default" {
     "siestta-mock",
     "sigmaforms-52705-mock",
     "siklu-etherhaul-mock",
+    "silencesoft-orddd-mock",
     "silex-sitemap-xss-mock",
     "silex-usb-telnet-mock",
     "silex-usb-web-mock",
@@ -54628,6 +54629,15 @@ target "siklu-etherhaul-mock" {
   context    = "../docker/siklu-etherhaul-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/siklu-etherhaul-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "silencesoft-orddd-mock" {
+  name       = "silencesoft-orddd-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/silencesoft-orddd-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/silencesoft-orddd-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
