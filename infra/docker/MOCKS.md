@@ -13717,6 +13717,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-dn-sitemap-control/CVE-2025-23753
 - wordpress-doccure-core/CVE-2025-8900
 - wordpress-doccure-core/CVE-2025-9113
+- wordpress-doctreat/CVE-2025-58971
 - wordpress-doctreat/CVE-2026-39770
 - wordpress-documentpress/CVE-2024-49656
 - wordpress-dont-break-the-code/CVE-2024-51779
@@ -13749,6 +13750,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-easy-post-duplicator/CVE-2025-32538
 - wordpress-easy-real-estate/CVE-2024-32555
 - wordpress-easy-school-registration/CVE-2025-23740
+- wordpress-easy-woocommerce-customizer/CVE-2025-59006
 - wordpress-easy-wp-smtp/CVE-2020-35234
 - wordpress-easy-wp-smtp/CVE-2022-3334
 - wordpress-easy-wp-smtp/CVE-2022-42699
@@ -13985,6 +13987,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-google-maps-gpx-viewer/CVE-2025-27313
 - wordpress-googleanalytics/CVE-2021-24438
 - wordpress-googlemapper/CVE-2025-23518
+- wordpress-gostore/CVE-2025-59556
 - wordpress-gotmls/CVE-2021-25101
 - wordpress-gotmls/CVE-2022-2599
 - wordpress-gravityforms/CVE-2025-12352
@@ -14807,6 +14810,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-translatepress-multilingual/CVE-2021-24610
 - wordpress-translatepress-multilingual/CVE-2022-3141
 - wordpress-traveler-theme/CVE-2024-11912
+- wordpress-traveler-theme/CVE-2025-59012
 - wordpress-tripetto/CVE-2024-10260
 - wordpress-tripetto/CVE-2025-22295
 - wordpress-trustist-reviewer/CVE-2025-22567
@@ -14923,6 +14927,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wc-product-table-lite/CVE-2026-34902
 - wordpress-wc-product-table-lite/CVE-2026-96814
 - wordpress-wc-qr-codes/CVE-2025-27322
+- wordpress-wc-return-product/CVE-2025-59004
 - wordpress-wc1c-main/CVE-2024-11375
 - wordpress-wcfm-marketplace/CVE-2024-44009
 - wordpress-wcfm-membership/CVE-2026-120526
