@@ -2097,6 +2097,7 @@ group "default" {
     "glfusion-mock",
     "glinet-39227-mock",
     "glpi-139990-mock",
+    "glpi-21626-mock",
     "glpi-26263-mock",
     "glpi-41678-mock",
     "glpi-66417-mock",
@@ -7435,6 +7436,7 @@ group "default" {
     "wp-videowhisper-1905-mock",
     "wp-videowhisper-4569-mock",
     "wp-viewheadline-sqli-mock",
+    "wp-vikbooking-schedula-jobboard-mock",
     "wp-vikrentitems-xss-mock",
     "wp-visual-builder-xss-mock",
     "wp-vwpresent-4570-mock",
@@ -7486,6 +7488,7 @@ group "default" {
     "wppa-6379-mock",
     "wpquiz-mock",
     "wpreadme-lot5288-mock",
+    "wprently-authz-mock",
     "wpshop-ajaxupload-mock",
     "wpstorecart-3576-mock",
     "wpstorecart-84099-mock",
@@ -26512,6 +26515,15 @@ target "glpi-139990-mock" {
   context    = "../docker/glpi-139990-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/glpi-139990-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "glpi-21626-mock" {
+  name       = "glpi-21626-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/glpi-21626-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/glpi-21626-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -74330,6 +74342,15 @@ target "wp-viewheadline-sqli-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wp-vikbooking-schedula-jobboard-mock" {
+  name       = "wp-vikbooking-schedula-jobboard-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-vikbooking-schedula-jobboard-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-vikbooking-schedula-jobboard-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wp-vikrentitems-xss-mock" {
   name       = "wp-vikrentitems-xss-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -74786,6 +74807,15 @@ target "wpreadme-lot5288-mock" {
   context    = "../docker/wpreadme-lot5288-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wpreadme-lot5288-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wprently-authz-mock" {
+  name       = "wprently-authz-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wprently-authz-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wprently-authz-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
