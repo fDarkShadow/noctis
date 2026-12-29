@@ -3048,6 +3048,7 @@ group "default" {
     "lexmark-snf-13771-mock",
     "lfi-opml-wp-mock",
     "lg-smart-ip-default-credentials-mock",
+    "librechat-66452-mock",
     "librechat-realchar-uvp-mock",
     "librecrawl-mock",
     "librenms-mock",
@@ -5649,6 +5650,7 @@ group "default" {
     "teamspeak3-udp-detect-mock",
     "tec-78006-mock",
     "techboard-syac-mock",
+    "techstore-mock",
     "tecomat-foxtrot-mock",
     "teekai-2055-mock",
     "telaen-mock",
@@ -35011,6 +35013,15 @@ target "lg-smart-ip-default-credentials-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "librechat-66452-mock" {
+  name       = "librechat-66452-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/librechat-66452-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/librechat-66452-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "librechat-realchar-uvp-mock" {
   name       = "librechat-realchar-uvp-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -58265,6 +58276,15 @@ target "techboard-syac-mock" {
   context    = "../docker/techboard-syac-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/techboard-syac-mock:${variant}"]
+}
+
+target "techstore-mock" {
+  name       = "techstore-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/techstore-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/techstore-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "tecomat-foxtrot-mock" {

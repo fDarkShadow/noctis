@@ -1,4 +1,9 @@
 {
+  "grav/CVE-2025-66309.yaml": "ade329ca1d7e0f89b9841b5de4757aef65340601f56aaa8b8b63f552ec7cad0c",
+  "librechat/CVE-2025-66452.yaml": "13d810153d5539f009113d4ac59f6c1ceb54a103be1e756528e25a18d332f2d6",
+  "nicegui/CVE-2025-66469.yaml": "629e26ada9cf8819ed66f7220b3dced2f0bd39d875ad31ad8854b0d5d0211a2a",
+  "techstore/CVE-2025-66845.yaml": "252b9a1a755c8c95cbcc0f3446101b7b5d780a08c77f46320c6dc15322d98e87",
+  "wordpress-funnelcockpit/CVE-2025-6588.yaml": "4e7b7aecd922758942a2e17954179b8cf90249f4b1f1a6d70208d998f1cbfdc0",
   "bhabishya-ecommerce/CVE-2025-61454.yaml": "1fce51372bdab70d29a712f1004b807decf287386338eaa41f004212fde136f5",
   "bhabishya-ecommerce/CVE-2025-61456.yaml": "fd2bcb2c0e44dbce06751ec7b518779b62940226f2b0a3751c83585b0fb975f3",
   "php-ecommerce-project/CVE-2025-63879.yaml": "11be1d8cfc3dac4b8ac2300c2eb9466eea2a9efe127abed549a27919edcb716c",

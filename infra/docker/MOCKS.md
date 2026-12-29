@@ -9228,6 +9228,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - grafana/CVE-2026-33382
 - grafana/CVE-2026-8595
 - grafana/CVE-2026-8609
+- grav/CVE-2025-66309
 - hashtech/CVE-2025-65276
 - hestiacp/CVE-2026-43633
 - hestiacp/CVE-2026-43634
@@ -9780,6 +9781,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - moodle/moodle-1-9-8-multiple
 - nautobot/CVE-2024-32979
 - nerves-hub/CVE-2026-119446
+- nicegui/CVE-2025-66469
 - ofbiz/CVE-2025-54466
 - ofbiz/CVE-2025-61623
 - olive-demo-import/CVE-2024-38749
@@ -10206,6 +10208,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-full-customer/CVE-2025-26757
 - wordpress-funnel-builder/CVE-2025-54750
 - wordpress-funnelcockpit/CVE-2025-47678
+- wordpress-funnelcockpit/CVE-2025-6588
 - wordpress-fwdmsp/CVE-2024-10803
 - wordpress-fwduvp/CVE-2024-10804
 - wordpress-fwduvp/CVE-2025-49430
@@ -18627,6 +18630,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## lg-smart-ip-default-credentials-mock
 - lg-smart-ip/smart-ip-default-credentials
+
+## librechat-66452-mock
+- librechat/CVE-2025-66452
 
 ## librechat-realchar-uvp-mock
 - librechat/CVE-2024-11169
@@ -28793,6 +28799,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## techboard-syac-mock
 - techboard-syac/backdoor-7339
+
+## techstore-mock
+- techstore/CVE-2025-66845
 
 ## tecomat-foxtrot-mock
 - tecomat-foxtrot/tecomat-foxtrot-default-credentials
