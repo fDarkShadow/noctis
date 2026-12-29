@@ -1,4 +1,7 @@
 {
+  "eroom/CVE-2025-49919.yaml": "6a52c52a0abd9b534ed8910a34835392ae9f1ac70bbfae1e76ba0ad633d5f712",
+  "wordpress-appexperts/CVE-2025-53218.yaml": "51ce608c71dd1f31d94b67d81cedb5ca7f88c18cfa6bd073f9d81a265a85ec38",
+  "wordpress-wp-gmail-smtp/CVE-2025-53232.yaml": "3764d887c0a35db68153f5d0825e3a276bf39bdade0424828a7442b489415167",
   "bhabishya-ecommerce/CVE-2025-61454.yaml": "1fce51372bdab70d29a712f1004b807decf287386338eaa41f004212fde136f5",
   "bhabishya-ecommerce/CVE-2025-61456.yaml": "fd2bcb2c0e44dbce06751ec7b518779b62940226f2b0a3751c83585b0fb975f3",
   "print-shop-pro-webdesk/CVE-2025-61549.yaml": "027dc62ff12231915deef3297808e7b08d6c8647ab24c33bd3511ada9f38ad8c",
