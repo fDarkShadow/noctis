@@ -7791,6 +7791,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## glpi-139990-mock
 - glpi/CVE-2026-139990
 
+## glpi-21626-mock
+- glpi/CVE-2025-21626
+
 ## glpi-26263-mock
 - glpi/CVE-2026-26263
 
@@ -29578,7 +29581,6 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - twonky/CVE-2025-13315
 
 ## tyche-ce21-readme-mock
-- glpi/CVE-2025-21626
 - wordpress-additional-product-fields-for-woocommerce/CVE-2024-9214
 - wordpress-aio-shortcodes/CVE-2025-24620
 - wordpress-arconix-faq/CVE-2024-38783

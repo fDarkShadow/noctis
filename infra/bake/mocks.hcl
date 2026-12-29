@@ -2095,6 +2095,7 @@ group "default" {
     "glfusion-mock",
     "glinet-39227-mock",
     "glpi-139990-mock",
+    "glpi-21626-mock",
     "glpi-26263-mock",
     "glpi-41678-mock",
     "glpi-66417-mock",
@@ -26487,6 +26488,15 @@ target "glpi-139990-mock" {
   context    = "../docker/glpi-139990-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/glpi-139990-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "glpi-21626-mock" {
+  name       = "glpi-21626-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/glpi-21626-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/glpi-21626-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
