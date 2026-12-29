@@ -6994,6 +6994,7 @@ group "default" {
     "wp-embed-shortcode-mock",
     "wp-emember-54811-mock",
     "wp-event-aggregator-mock",
+    "wp-experto-booking-2025-mock",
     "wp-ezpz-backup-mock",
     "wp-fancybox-1494-mock",
     "wp-feed-news-dt-mock",
@@ -70235,6 +70236,15 @@ target "wp-event-aggregator-mock" {
   context    = "../docker/wp-event-aggregator-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-event-aggregator-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-experto-booking-2025-mock" {
+  name       = "wp-experto-booking-2025-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-experto-booking-2025-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-experto-booking-2025-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

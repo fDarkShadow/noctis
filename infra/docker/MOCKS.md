@@ -27063,6 +27063,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - mitel-sip-phone/CVE-2024-31964
 - mitel-sip-phone/CVE-2024-31967
 - mitel-sip-phone/CVE-2025-47187
+- mitel-sip-phone/CVE-2025-47188
 
 ## sit-2235-mock
 - support-incident-tracker/CVE-2012-2235
@@ -33742,6 +33743,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-event-aggregator-mock
 - wordpress-wp-event-aggregator/CVE-2026-141455
+
+## wp-experto-booking-2025-mock
+- wordpress-custom-css-editor/CVE-2025-48096
+- wordpress-experto-cta-widget/CVE-2025-47529
+- wordpress-wc-pickup-store/CVE-2025-47634
+- wordpress-wprently/CVE-2025-47585
 
 ## wp-ezpz-backup-mock
 - wp-ezpz-one-click-backup/wp-ezpz-one-click-backup-cmd-exec
