@@ -7,9 +7,11 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from mocklib import serve
 
 # vuln | patched | other (no plugin) | nowoo (vulnerable, action renders nothing) | noreadme (vulnerable, readme
-# blocked) | echo (every POST answers the posted text)
+# blocked) | echo (every POST answers the posted text) | inactive (readme served, action unknown) | ancient (2.9.3,
+# action unknown). WP_DIR: WordPress install prefix.
 MODE = os.environ.get("WP_MODE", "patched")
-OLD = MODE in ("vuln", "nowoo", "noreadme")
+OLD = MODE in ("vuln", "nowoo", "noreadme", "inactive")
+DIR = os.environ.get("WP_DIR", "")
 # slug -> (readme header, vulnerable version, fixed version)
 PLUGINS = {
     "acf-extended": ("=== Advanced Custom Fields: Extended ===\n", "0.9.2.3", "0.9.2.4"),
@@ -30,11 +32,12 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
     def do_GET(self):
-        parts = self.path.split("/")
+        parts = self.path[len(DIR):].split("/") if self.path.startswith(DIR) else []
         if MODE not in ("other", "noreadme", "echo") and len(parts) == 5 \
                 and parts[1:3] == ["wp-content", "plugins"] and parts[4] == "readme.txt" and parts[3] in PLUGINS:
             head, old, new = PLUGINS[parts[3]]
-            return self._send(200, "%sStable tag: %s\n" % (head, old if OLD else new), "text/plain")
+            version = "2.9.3" if MODE == "ancient" else old if OLD else new
+            return self._send(200, "%sStable tag: %s\n" % (head, version), "text/plain")
         self._send(404, "Not found")
 
     def do_POST(self):
@@ -42,7 +45,7 @@ class Handler(BaseHTTPRequestHandler):
         if MODE == "echo":
             return self._send(200, raw)
         form = urllib.parse.parse_qs(raw)
-        if self.path != "/wp-admin/admin-ajax.php" or MODE == "other" \
+        if self.path != DIR + "/wp-admin/admin-ajax.php" or MODE in ("other", "inactive", "ancient") \
                 or form.get("action") != ["update_responsive_woo_free_shipping_left_shortcode"]:
             return self._send(400, "0")
         if MODE == "nowoo":
