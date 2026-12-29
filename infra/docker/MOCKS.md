@@ -11572,6 +11572,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - drupal/CVE-2025-31675
 - dynamicweb/CVE-2026-2731
 - ei-tube/CVE-2019-25732
+- emlog/CVE-2025-53926
 - erlang-inets/CVE-2026-28808
 - eusurvey/CVE-2026-101871
 - facilemanager/CVE-2026-159443
@@ -11980,6 +11981,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - maxkb/CVE-2026-44847
 - meddream-pacs/CVE-2018-25372
 - meddream-pacs/CVE-2025-46270
+- meddream-pacs/CVE-2025-53854
 - mediawiki/CVE-2012-4377
 - mediawiki/CVE-2012-4378
 - mediawiki/CVE-2012-4379
@@ -20227,6 +20229,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## meddream-25374-mock
 - meddream/CVE-2018-25374
 
+## meddream-53707-mock
+- meddream-pacs/CVE-2025-53707
+
 ## media-in-spot-page-lfi-mock
 - media-in-spot/media-in-spot-page-lfi
 
@@ -24969,6 +24974,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## pie-register-social-mock
 - wordpress-pie-register-social-site/CVE-2024-4544
+
+## pihole-404-xss-mock
+- pi-hole/CVE-2025-53533
 
 ## pihole-dns-detect-mock
 - pi-hole/pihole-dns-detect
