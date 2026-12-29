@@ -1,4 +1,7 @@
 {
+  "redaxo/CVE-2025-27412.yaml": "f99b4d8218c1c6fb491424c5d1e7525f18d3c31f1ed00c331857495063c9a56e",
+  "revive-adserver/CVE-2025-27208.yaml": "d3cfdaf1a857ecc7884f10fab75eed4ae9a7ccd600ad68d1d42d46743dae1cec",
+  "wordpress-digital-license-manager/CVE-2025-2635.yaml": "486183d1c5dd703cfaef8ed6625d2f662519be9ce4a504ef875dede6f467f7ce",
   "governalia/CVE-2025-40700.yaml": "a86d12939ee8aafab9c2d46cd2f51e5436f3ccadb78bd393317af719d37a7d5c",
   "quiter-gateway/CVE-2025-40719.yaml": "3f257289509b6caf2132f1411796b45a0325803fac085109e5171240a815e61a",
   "quiter-gateway/CVE-2025-40720.yaml": "18e7adcc31f94d89d76320a536ec89c4f939edbead8cfa4a35340f55ca4b6ccd",
