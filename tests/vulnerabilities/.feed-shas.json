@@ -5791,7 +5791,7 @@
   "wordpress-visitor-maps-extended-referer-field/CVE-2025-69389.yaml": "8af66a73da0034aa477f01dc6df82cb0305f1801afb37a390862edb429d31657",
   "wordpress-fancy-product-designer/CVE-2025-13231.yaml": "a4b1ba276458b85f1acb2fc48d023da8c0abb20344d5ca19ff10b966afafc740",
   "wordpress-acf-flexible-layouts-manager/CVE-2025-12937.yaml": "d2311261ce832624901f4cea1b47801ad0b636e22f407f23df3a146f5b1ab333",
-  "contact-form-7-dynamic-text-extension/CVE-2025-13146.yaml": "87569fb50a9d5ab3fc5e70c8494667c289d96c75734e9d0d9a00bd17326061f8",
+  "contact-form-7-dynamic-text-extension/CVE-2025-13146.yaml": "0e7cce0e94e8142538ebf9425dde199d27b8914a798369c931281ad8be3d7529",
   "wordpress-ays-chatgpt-assistant/CVE-2025-13378.yaml": "3cecf3062ad1f0b51bbb580557d0dcf1bf53b99315a008fa05e2e033fd6a850c",
   "wordpress-wp-social-reviews/CVE-2025-13880.yaml": "584fde07b346a94e23b867664aef2b0aca6b127c334f0b4ec5328260b3479322",
   "horde/CVE-2002-0181.yaml": "ab91a9689ccc1f7a0a78cb3f911dda949b30ab0dfe21bde08e0bb73fcd8547a6",
