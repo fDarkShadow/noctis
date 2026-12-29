@@ -7692,7 +7692,7 @@
   "wordpress-woocommerce-products-without-featured-images/CVE-2025-32545.yaml": "7f3f4c06363d486e900101368852a4f20520791adbcf491ee1b0b72f7b7ec147",
   "wordpress-cryptocloud-crypto-payment-gateway/CVE-2025-48147.yaml": "4b7f569bf92a769340f5763cc9077193f2c8bce736dac4a7d2ec2f69882159a2",
   "wordpress-leadinfo/CVE-2025-48271.yaml": "e430ee8a0f2f172b4deaa5307eee0d07a6bf58d1807dfdae8ec19e82be992e8a",
-  "wordpress-push-notification-mobile-and-web-app/CVE-2025-48127.yaml": "9324471846d9a95c19f6abbee979ec29abf09e62ca80487fd46f8095f4fc3e2a",
+  "wordpress-push-notification-mobile-and-web-app/CVE-2025-48127.yaml": "7a681d3a8982c831222599df6b38385e9b4dd2bfe946080270627c40364e514c",
   "wordpress-styleai/CVE-2025-48139.yaml": "c67e6512d26629399cb63b8cb80c8a079a72f90982f87291c1697fadf2a6ca37",
   "wordpress-uncanny-automator/CVE-2025-48133.yaml": "508d82bfdd233300a511330998fc22098b5e866e44119be0db22f8d0376140e1",
   "anon-proxy-server/CVE-2025-41356.yaml": "be810c260759ba481cd4d949d32ebb29f71e351bf01259f27e594d2256bdb9ae",
