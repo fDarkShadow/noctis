@@ -30535,6 +30535,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-abtest-mock
 - wordpress-abtest/wordpress-abtest-lfi
 
+## wordpress-accordion-faq-mock
+- wordpress-accordion-faq/CVE-2025-52759
+
 ## wordpress-active-products-tables-1514-mock
 - wordpress-active-products-tables/CVE-2025-1514
 
@@ -30761,6 +30764,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-cherry-plugin-mock
 - wordpress-cherry-plugin/CVE-2016-20103
 
+## wordpress-child-themes-mock
+- wordpress-child-themes/CVE-2025-52755
+
 ## wordpress-ciyashop-wpams-mock
 - wordpress-apartment-management/CVE-2025-39406
 - wordpress-ciyashop-theme/CVE-2024-13824
@@ -30805,6 +30811,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-community-events-12646-mock
 - wordpress-community-events/CVE-2025-12646
+
+## wordpress-contact-form-by-supsystic-52753-mock
+- wordpress-contact-form-by-supsystic/CVE-2025-52753
 
 ## wordpress-contact-form-by-supsystic-mock
 - wordpress-contact-form-by-supsystic/CVE-2026-4257
@@ -32205,6 +32214,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-sagepay-4549-mock
 - wordpress/CVE-2014-4549
 
+## wordpress-sello-channelconnector-mock
+- wordpress-sello-channelconnector/CVE-2025-52754
+
 ## wordpress-seo-tools-xss-mock
 - wordpress-seo-automatic-seo-tools/CVE-2024-13853
 
@@ -32263,6 +32275,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-sitevault-log-mock
 - wordpress-sitevault/CVE-2026-105071
+
+## wordpress-slide-puzzle-mock
+- wordpress-slide-puzzle/CVE-2025-52751
 
 ## wordpress-smart-grid-gallery-mock
 - wordpress-smart-grid-gallery/CVE-2026-135643
