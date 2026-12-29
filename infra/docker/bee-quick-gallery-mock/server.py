@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # WordPress with the Bee Quick Gallery plugin (CVE-2025-8400).
 # BEE_MODE: vuln prints bee_gallery_page as sent; patched escapes it and announces a later release.
-# BEE_VARIANT: front (the home page holds the gallery), nopage (no gallery page), readme (no gallery page and
+# BEE_VARIANT: front (the home page lists a post with the gallery and the REST search returns nothing), nopage (no gallery page), readme (no gallery page and
 # no asset on the home page), escaped (affected version number, value printed escaped), other (another gallery plugin).
 import html
 import os
