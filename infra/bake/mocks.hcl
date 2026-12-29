@@ -911,6 +911,7 @@ group "default" {
     "clickdesigns-12559-mock",
     "clicknet-cms-mock",
     "client-database-management-mock",
+    "clincapture-mock",
     "clipart-mock",
     "clipbucket-2102-mock",
     "clipbucket-4187-mock",
@@ -2809,6 +2810,7 @@ group "default" {
     "joomla-timereturns-sqli-mock",
     "joomla-up-mock",
     "joomla-virtuemart-mock",
+    "joomla-virtuemart-xss-mock",
     "joomla-weblinks-mock",
     "joomla-wp-2026-lot253-mock",
     "joomla-xball-mock",
@@ -15798,6 +15800,15 @@ target "client-database-management-mock" {
   context    = "../docker/client-database-management-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/client-database-management-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "clincapture-mock" {
+  name       = "clincapture-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/clincapture-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/clincapture-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -32789,6 +32800,15 @@ target "joomla-virtuemart-mock" {
   context    = "../docker/joomla-virtuemart-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/joomla-virtuemart-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "joomla-virtuemart-xss-mock" {
+  name       = "joomla-virtuemart-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-virtuemart-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-virtuemart-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
