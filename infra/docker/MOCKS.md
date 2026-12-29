@@ -2237,7 +2237,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - general/bgp-service
 
 ## bhabishya-ecommerce-mock
+- bhabishya-ecommerce/CVE-2025-61454
 - bhabishya-ecommerce/CVE-2025-61455
+- bhabishya-ecommerce/CVE-2025-61456
 
 ## bianque-mock
 - bianque-feijiu/CVE-2025-34162
@@ -25490,6 +25492,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## print-invoice-56060-mock
 - wordpress-woocommerce-delivery-notes/CVE-2026-56060
 
+## print-shop-pro-mock
+- print-shop-pro-webdesk/CVE-2025-61549
+
 ## printenv-cgi-exposed-mock
 - general/printenv-cgi-exposed
 
@@ -25904,6 +25909,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## qwikiwiki-mock
 - qwikiwiki/CVE-2005-0283
+
+## qwizcards-mock
+- wordpress-qwizcards/CVE-2025-6174
 
 ## r2r-mock
 - r2r/CVE-2026-82526
