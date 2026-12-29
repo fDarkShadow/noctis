@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Mock of the Movable Type sign-in page (mt.cgi) for the version checks of CVE-2026-139968 / CVE-2026-154040."""
+"""Mock of the Movable Type sign-in page (mt.cgi) for the version checks of CVE-2025-25054 / CVE-2026-139968 / CVE-2026-154040."""
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from mocklib import serve
 
 MODE = os.environ.get("MT_MODE", "patched")
-VERSIONS = {"vuln": "9.3.2", "vuln_mt88": "8.8.8", "patched": "9.3.3", "old_50": "5.07"}
+VERSIONS = {"vuln": "9.3.2", "vuln_mt88": "8.8.8", "patched": "9.3.3", "old_50": "5.07",
+            "vuln_84": "8.4.1", "patched_84": "8.4.2", "vuln_80": "8.0.5", "patched_80": "8.0.6"}
 
 
 class Handler(BaseHTTPRequestHandler):

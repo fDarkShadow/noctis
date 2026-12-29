@@ -1,4 +1,9 @@
 {
+  "reprise-license-manager/CVE-2025-25939.yaml": "ac3fc2899a609ed57bb5c40f75662aed1fd38c122705027795e78dd9fa8f3158",
+  "wordpress-multi-video-box/CVE-2025-2484.yaml": "1300ce26b19c0582bcad32bd924fba742252231ead2a9fdc3360fbacbd80bb32",
+  "wordpress-gift-certificate-creator/CVE-2025-2483.yaml": "13d8ca1a9db975526f706798d8944a13d601374f50b40041dd3fbfbbef3555e7",
+  "wordpress-gotcha-gesture-based-captcha/CVE-2025-2482.yaml": "5b61f8b3ba41329d6c65f26568f22f970a3429962ca6988b4fe5f05f5ea4391c",
+  "movabletype/CVE-2025-25054.yaml": "5138effb19501dd5b29643f04e7345ece9413e27d070f5400269736921f320a8",
   "liferay/CVE-2025-43742.yaml": "207a3b47c88d9f14bb3e99c039b57bc332e035560eab8c360433c9a9264db6c4",
   "liferay/CVE-2025-43735.yaml": "6ff00f740fb6dc7d1d27ad99a08d1b4ae720b791ac13b8ff1a5c5725f8ac51ae",
   "clincapture/CVE-2025-65270.yaml": "00c2f828a573fa145850f7a4a144a1cfa2544db40b82978d370a7bd2212710ba",
