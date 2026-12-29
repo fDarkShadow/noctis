@@ -8015,6 +8015,7 @@
   "spatialreference/CVE-2025-50690.yaml": "ac69ca369f4998c6084addb99fbd1497402ad982f4b92878c248161d96341cd4",
   "zucchetti-ad-hoc-infinity/CVE-2025-52180.yaml": "88b1e910961d7a0a73089e40fd8b71a191f95518d2295257c4dc127c1fe01a28",
   "zucchetti-ad-hoc-revolution/CVE-2025-52179.yaml": "8625b3de3815f97bbb7d932aeb8a602eafdb48aa6a4345aca4a6cbd07a2cb22f",
+  "zucchetti-infinity/CVE-2025-61431.yaml": "375f1c2bc7be34ecd609c4d0e944e63caa0a695f4ff4708058b8dcf530d96838",
   "lighttpd/CVE-2010-0295.yaml": "ff9620d5e3e9011cfe9992f038a429bbba60f88f8716fe5018b46dd0793997cf",
   "lighttpd/CVE-2015-3200.yaml": "08af84550650e40ada3a1577bc7621418e6010f9cc753cdb275892cb933f97f2",
   "lighttpd/lighttpd-1-4-20-multiple.yaml": "38b23c81d803211bae201845bf1437a6fed27c3ec36b612e2df6a08a5e2842bb",
