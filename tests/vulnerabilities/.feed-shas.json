@@ -1,4 +1,6 @@
 {
+  "clincapture/CVE-2025-65270.yaml": "00c2f828a573fa145850f7a4a144a1cfa2544db40b82978d370a7bd2212710ba",
+  "slink/CVE-2025-55944.yaml": "4baccc208ccbc72960d91178d31595906d4d6f12b3bf2f45f66b307a56dba046",
   "caido/CVE-2025-53834.yaml": "595a31841eed5eda7079df233c75ee115ebf781393f36c1cca54f73769a70119",
   "ibm-doors-web-access/CVE-2025-0152.yaml": "75ee294baa5dc7a567774490d097babefc737c7b42c229da3aaaef8f58d983cc",
   "liferay/CVE-2025-62250.yaml": "3090086901b2cd45dca3b2cc676ebaff1b7de8795d3e2eb0d46929c07a684734",
@@ -6982,6 +6984,7 @@
   "joomla-vikappointments/CVE-2026-141957.yaml": "9d8d23fa2ebfc80e2ec3202ba8c0730c44262a3cd92b622f4be67316e0a9bdda",
   "joomla-vikappointments/CVE-2026-141960.yaml": "32465e79224101800aac8e685a40fc25b8cc06ab0ffc7107a199238a88c7ea7b",
   "joomla-vikbooking/CVE-2026-146791.yaml": "49d3eb5607d75b189cd17365ad917375b5c34d9dc0f379561f11ce18dcce6d01",
+  "joomla-virtuemart/CVE-2025-55757.yaml": "a72e0de559e64160257cc7cb669f0c1c04bb0349adf488a5988b46719cc082e4",
   "joomla-virtuemart/CVE-2026-133335.yaml": "8e04672d6a08cc76412a873a2f3b3b47fb1c2e69990b480d82f936638321f6eb",
   "joomla-visforms/CVE-2026-129402.yaml": "1dca1914d2cb68cfea22b9412c8e45e1ae306057c0d1506d956d282c77d00e0c",
   "joomla-visforms/CVE-2026-129411.yaml": "b7c1e82f874dc836a55131ba3056990193d0aed981a3782807b723b2a0644195",
@@ -12495,6 +12498,7 @@
   "pi-hole/CVE-2025-34087.yaml": "b5285c1a8835d3a7d720c58674da90cbb8cfb5b207e97f7fc7e9404b459c74f9",
   "pi-hole/pihole-dns-detect.yaml": "db6f96dcd6280b94e12ac99cd7e0e61d12c2b1eea3ce7a303fc526fb0575ac12",
   "wordpress-gwebpro-store-locator/CVE-2024-11682.yaml": "fd0110bd19369fa3c131c0c6b1d884b20fc1481141a6a809362bd73c0ea84b3d",
+  "wordpress-gwolle-gb/CVE-2025-5807.yaml": "586ebf562134b0547de11153f3edb5859780d6c7e7016baed4d4f0df0fd3116f",
   "wordpress-gwolle-gb/CVE-2025-24710.yaml": "98089470b126655c27272a0f3fb751f69be840b07401fb3d048279c52c6683d7",
   "wordpress-kudos-donations/CVE-2024-11684.yaml": "5ba80bd5bf796d59970e205f49b9b4aaf9de0155ff28413c415aec8083fe5d50",
   "wordpress-kudos-donations/CVE-2024-11685.yaml": "1119e3e5968be3fba2d83e9d5a01a5b99bdf9ef2dc33151912f936a074efc877",

@@ -3510,6 +3510,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## client-database-management-mock
 - client-database-management-system/CVE-2025-46191
 
+## clincapture-mock
+- clincapture/CVE-2025-65270
+
 ## clipart-mock
 - wordpress-clipart/CVE-2024-12726
 
@@ -13418,6 +13421,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - siyuan/CVE-2026-54066
 - siyuan/CVE-2026-69083
 - slah/CVE-2026-30994
+- slink/CVE-2025-55944
 - sonicwall-email-security/CVE-2026-149391
 - sonicwall-email-security/CVE-2026-149392
 - spip/CVE-2016-7980
@@ -14456,6 +14460,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-guten-free-options/CVE-2025-23813
 - wordpress-gutenify/CVE-2025-53324
 - wordpress-gwolle-gb/CVE-2025-24710
+- wordpress-gwolle-gb/CVE-2025-5807
 - wordpress-haaken/CVE-2026-104747
 - wordpress-happiness-reports-help-scout/CVE-2024-51778
 - wordpress-happiness-reports-help-scout/CVE-2024-51778-active
@@ -17719,6 +17724,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## joomla-virtuemart-mock
 - joomla-virtuemart/CVE-2026-133335
+
+## joomla-virtuemart-xss-mock
+- joomla-virtuemart/CVE-2025-55757
 
 ## joomla-weblinks-mock
 - joomla/joomla-weblinks-categories-id-sqli
