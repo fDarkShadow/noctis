@@ -36883,6 +36883,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## zucchetti-adhoc-mock
 - zucchetti-ad-hoc-infinity/CVE-2025-52180
 - zucchetti-ad-hoc-revolution/CVE-2025-52179
+- zucchetti-infinity/CVE-2025-61431
 
 ## zwickroell-tdm-mock
 - zwickroell-test-data-management/CVE-2026-29522
