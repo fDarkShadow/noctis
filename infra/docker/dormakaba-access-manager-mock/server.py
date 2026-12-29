@@ -21,8 +21,13 @@ class Handler(BaseHTTPRequestHandler):
 
     PASSWD = "root:x:0:0:root:/root:/bin/sh\nnobody:x:99:99:nobody:/:/bin/false\n"
 
+    # CVE-2025-59100: the left-over database export, served whole whatever Range asks, with fake secrets.
+    SQLITE = "SQLite format 3\x00\x10\x00" + "FAKE-PASSWORD-123|PIN=4711\n" * 4000
+
     def do_GET(self):
         server = "nginx" if MODE == "other" else "CompactWeb"
+        if MODE == "sqlcatchall" or (self.path == "/database/Database.sqlite" and MODE in ("vuln", "other")):
+            return self._send(200, self.SQLITE, "application/octet-stream", server)
         if MODE == "catchall":
             return self._send(200, self.PASSWD, server=server)
         if self.path == "/":
