@@ -22697,6 +22697,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## oim-mock
 - oim/CVE-2025-61757
 
+## okay-wpcas-mock
+- wordpress-court-reservation/CVE-2025-68852
+- wordpress-id-arrays/CVE-2025-68854
+- wordpress-mopinion-feedback-form/CVE-2025-68856
+- wordpress-okay-toolkit/CVE-2025-68851
+- wordpress-wpcas/CVE-2025-68858
+
 ## old-post-spinner-logview-lfi-mock
 - wordpress-old-post-spinner/old-post-spinner-logview-lfi
 

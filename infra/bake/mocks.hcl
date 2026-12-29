@@ -3931,6 +3931,7 @@ group "default" {
     "offiria-detect-mock",
     "ogx-mock",
     "oim-mock",
+    "okay-wpcas-mock",
     "old-post-spinner-logview-lfi-mock",
     "ollama-mcp-server-mock",
     "ollama-mock",
@@ -42728,6 +42729,15 @@ target "oim-mock" {
   context    = "../docker/oim-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/oim-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "okay-wpcas-mock" {
+  name       = "okay-wpcas-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/okay-wpcas-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/okay-wpcas-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
