@@ -7521,6 +7521,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - geonetwork/CVE-2026-55864
 - geonetwork/CVE-2026-63219
 
+## geoserver-21621-mock
+- geoserver/CVE-2025-21621
+
+## geoserver-58175-mock
+- geoserver/CVE-2025-58175
+
 ## geoserver-entity-mock
 - geoserver/CVE-2024-34711
 
@@ -7667,6 +7673,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## glpi-inventory-mock
 - glpi/CVE-2025-21627
 - glpi/CVE-2025-24799
+- glpi/CVE-2025-59935
 - glpi/CVE-2025-64516
 
 ## glpi-lfi-mock
@@ -17715,6 +17722,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## juniper-screenos-mock
 - juniper-screenos/CVE-2015-7754
+
+## junos-ftp-mock
+- juniper-junos/CVE-2025-59980
 
 ## junos-snmp-version-mock
 - juniper-junos/CVE-2024-21619
@@ -28566,6 +28576,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## timelive-filedownload-mock
 - timelive/timelive-filedownload-web-config-disclosure
+
+## timetics-5919-mock
+- wordpress-timetics/CVE-2025-5919
 
 ## timetics-wp-mock
 - wordpress-timetics/CVE-2025-64268
