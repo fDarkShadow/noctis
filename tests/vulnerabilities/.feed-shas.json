@@ -1365,7 +1365,7 @@
   "cisco-prime-home/cisco-prime-home-detect.yaml": "caf09a60d0508e714b1fb739ea6224ebdd2caa78fd1b45924142b78be4c172cb",
   "cisco-prime-infrastructure/CVE-2016-1289.yaml": "c6ead24637fd605059b2523c507536930d08bc492e327bc31039eccf9e561353",
   "cisco-prime-infrastructure/CVE-2016-1291.yaml": "f0d1548654aa214c23a905595196aa9fda9eef221d4ef86130d1802e4d3b5754",
-  "cisco-prime-infrastructure/CVE-2025-20120.yaml": "0597b3dc9fa26c5bed5b5256bec649963d3111e98b68722fc41c4588eaf164bd",
+  "cisco-prime-infrastructure/CVE-2025-20120.yaml": "4babddb022cf941a92c1425b6e059c276c36a03b7e3e189d7eefa493c618835f",
   "cisco-prime-infrastructure/cisco-pi-health-monitor-detect.yaml": "cc56715e0b1289f1ee223d1318dd0ecd9e5dbec242c374867dea0868b76aa4dc",
   "cisco-prime-infrastructure/cisco-pis-http-detect.yaml": "e91483501f25cb9d5abde3edaa458e85f023b4b590bb1190513d71d1e6609c2c",
   "cisco-prime-lms/CVE-2012-6392.yaml": "d11b33cf23b621ee26a616c689c44464868cf72d84e104ff2c98478f4326a19f",
