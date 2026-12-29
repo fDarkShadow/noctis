@@ -13,6 +13,7 @@
 use std::cell::RefCell;
 use std::collections::HashMap;
 use std::rc::Rc;
+use std::sync::LazyLock;
 
 use regex::{Regex, RegexBuilder};
 use rhai::{Array, Dynamic, Engine, Map};
@@ -190,7 +191,62 @@ fn with_param(params: Map, name: &str, value: Dynamic) -> String {
 }
 
 /// Register all phase-1 string/regex/byte builtins onto `engine`.
+/// What a package revision printed in an SSH identification string says about one flaw.
+/// Distributions backport fixes and keep the upstream version, so a feed that compares the
+/// upstream version has to ask before reporting:
+/// - `"upstream"`: no distribution suffix, the version comparison stands;
+/// - `"unfixed"`: a Debian / Raspbian / Ubuntu revision older than every fixed one;
+/// - `"fixed"`: that revision carries the fix (or the release never had the flaw);
+/// - `"unknown"`: a distribution that backports but prints no comparable revision.
+///
+/// `fixes` lists `<deb|ubuntu> <upstream version> <first fixed revision>` entries separated
+/// by `;`, with `*` for "no revision of this version is affected". Raspbian counts as `deb`.
+fn distro_backport(banner: &str, fixes: &str) -> String {
+    static BANNER: LazyLock<Regex> = LazyLock::new(|| {
+        Regex::new(
+            r"OpenSSH_([0-9][0-9.]*(?:p[0-9]+)?)[ _+-]+(Debian|Raspbian|Ubuntu|FreeBSD)([^\s]*)",
+        )
+        .expect("valid regex")
+    });
+    let Some(c) = BANNER.captures(banner) else {
+        return "upstream".into();
+    };
+    let family = match &c[2] {
+        "Debian" | "Raspbian" => "deb",
+        "Ubuntu" => "ubuntu",
+        _ => return "unknown".into(),
+    };
+    let Some(revision) = c[3]
+        .strip_prefix('-')
+        .filter(|r| r.starts_with(|c: char| c.is_ascii_digit()))
+    else {
+        return "unknown".into();
+    };
+    let revision = revision_numbers(revision);
+    // Debian's 10.0p1 package announces itself as 10.0p2 (package-versioning.patch).
+    let upstream = if &c[1] == "10.0p2" { "10.0p1" } else { &c[1] };
+    let fixed = fixes.split(';').any(|entry| {
+        let mut parts = entry.split_whitespace();
+        parts.next() == Some(family)
+            && parts.next() == Some(upstream)
+            && parts
+                .next()
+                .is_some_and(|first| first == "*" || revision >= revision_numbers(first))
+    });
+    if fixed { "fixed" } else { "unfixed" }.into()
+}
+
+/// The numbers of a package revision, in order: `2+deb12u10` → `[2, 12, 10]`. Enough to
+/// order the security uploads of one upstream version (`3ubuntu0.9` < `3ubuntu0.10`).
+fn revision_numbers(revision: &str) -> Vec<u64> {
+    revision
+        .split(|c: char| !c.is_ascii_digit())
+        .filter_map(|n| n.parse().ok())
+        .collect()
+}
+
 pub fn register(engine: &mut Engine) {
+    engine.register_fn("distro_backport", distro_backport);
     // regex family — with and without the optional icase flag (default false)
     engine.register_fn("eregmatch", |p: &str, s: &str| eregmatch(p, s, false));
     engine.register_fn("eregmatch", |p: &str, s: &str, ic: bool| {
@@ -376,5 +432,29 @@ mod tests {
             .map(|d: Dynamic| d.into_string().unwrap())
             .collect();
         assert_eq!(got, vec!["a", "b", "c"]);
+    }
+
+    #[test]
+    fn distro_backport_compares_the_package_revision() {
+        let fixes = "deb 9.2p1 2+deb12u10; ubuntu 8.9p1 3ubuntu0.10; deb 8.4p1 *";
+        let status = |b: &str| distro_backport(&format!("SSH-2.0-OpenSSH_{b}"), fixes);
+        assert_eq!(status("9.2p1 Debian-2+deb12u10"), "fixed");
+        assert_eq!(status("9.2p1 Debian-2+deb12u11\r\n"), "fixed");
+        assert_eq!(status("9.2p1 Debian-2+deb12u9"), "unfixed");
+        assert_eq!(status("9.2p1 Debian-2"), "unfixed");
+        assert_eq!(status("9.2p1 Raspbian-2+deb12u10"), "fixed");
+        assert_eq!(status("8.9p1 Ubuntu-3ubuntu0.9"), "unfixed");
+        assert_eq!(status("8.9p1 Ubuntu-3ubuntu0.15"), "fixed");
+        assert_eq!(status("8.4p1 Debian-5"), "fixed");
+        let trixie = "deb 10.0p1 7+deb13u3";
+        let banner = "SSH-2.0-OpenSSH_10.0p2 Debian-7+deb13u4";
+        assert_eq!(distro_backport(banner, trixie), "fixed");
+        // Same numbers, other family or other upstream version: not the fixed package.
+        assert_eq!(status("9.2p1 Ubuntu-2ubuntu13"), "unfixed");
+        assert_eq!(status("9.6p1 Debian-9"), "unfixed");
+        assert_eq!(status("9.2p1 Debian"), "unknown");
+        assert_eq!(status("9.7 FreeBSD-20240806"), "unknown");
+        assert_eq!(status("9.2p1"), "upstream");
+        assert_eq!(status("9.2"), "upstream");
     }
 }
