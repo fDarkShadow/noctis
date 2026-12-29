@@ -1,4 +1,7 @@
 {
+  "glpi/CVE-2025-21627.yaml": "38dfb58e70f3a34f88f62dfb8798b30b75bc2aef37395d68c196924b3ec7c2df",
+  "wordpress-acf-extended/CVE-2025-15463.yaml": "9a383257ab0daa240b06b99226478071a70c3dcd5866b56a1695cf1d464fd31b",
+  "wordpress-responsive-add-ons/CVE-2025-15488.yaml": "84340d894d590b47b70fcea2afd9845fac31db82e28fdf26773122f1070ac988",
   "wordpress-advanced-custom-css/CVE-2025-68878.yaml": "ef8c3a492dbd974ffe641a7f2b2b1fb78f4135420da0bdf70f711b0ddd991fa7",
   "wordpress-invelity-sps-connect/CVE-2025-68876.yaml": "568278d5b4ec94c92f40bdbfb1d7b9bcaf8546e08bbed07698dec1698f917fb7",
   "wordpress-primer-by-chloedigital/CVE-2025-68873.yaml": "c7b2f324003d35979840305c70381940b0776850ec6751098477f1cdcb8fce59",
