@@ -24471,6 +24471,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## php-apc-info-mock
 - php-apc/apc-info-page-accessible
 
+## php-apps-lot6404-mock
+- php-ecommerce-project/CVE-2025-63879
+- svx-portal/CVE-2025-63725
+- yohanawi-hotel-management/CVE-2025-63949
+
 ## php-bible-search-mock
 - php-bible-search/CVE-2010-2616
 - php-bible-search/CVE-2010-2617
@@ -26475,6 +26480,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - ruckus-unleashed/CVE-2019-19843
 - ruckus-unleashed/CVE-2025-46120
 - ruckus-unleashed/CVE-2025-46121
+- ruckus-unleashed/CVE-2025-63735
 
 ## ruflo-mcp-bridge-mock
 - ruflo/CVE-2026-59726
