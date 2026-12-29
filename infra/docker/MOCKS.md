@@ -3545,6 +3545,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cmsimple-2392-mock
 - cmsimple/CVE-2005-2392
 
+## cmsimple-xh-mock
+- cmsimple-xh/CVE-2025-63588
+- cmsimple-xh/CVE-2025-63589
+
 ## cmsms-0334-mock
 - cms-made-simple/CVE-2014-0334
 
@@ -9693,6 +9697,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-booster/CVE-2024-3957
 - wordpress-booster/CVE-2024-9239
 - wordpress-booster/CVE-2025-39446
+- wordpress-booster/CVE-2025-64196
 - wordpress-bricksforge/CVE-2024-31243
 - wordpress-bricksforge/CVE-2024-31244
 - wordpress-bricksforge/CVE-2026-147724
@@ -19443,6 +19448,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-media-category-management/CVE-2024-32950
 - wordpress-xstore/CVE-2024-33554
 - wordpress-xstore/CVE-2024-33562
+- wordpress-xstore/CVE-2025-64189
+- wordpress-xstore/CVE-2025-64191
 
 ## maxsite-70554-mock
 - maxsite-cms/CVE-2026-70554

@@ -927,6 +927,7 @@ group "default" {
     "cmscout-ibrowser-mock",
     "cmscout-mock",
     "cmsimple-2392-mock",
+    "cmsimple-xh-mock",
     "cmsms-0334-mock",
     "cmsms-2784-mock",
     "cmsms-printing-lfi-mock",
@@ -15832,6 +15833,15 @@ target "cmsimple-2392-mock" {
   context    = "../docker/cmsimple-2392-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cmsimple-2392-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cmsimple-xh-mock" {
+  name       = "cmsimple-xh-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cmsimple-xh-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cmsimple-xh-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

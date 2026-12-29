@@ -1,4 +1,9 @@
 {
+  "cmsimple-xh/CVE-2025-63588.yaml": "a4bc6d30eed87348e3092429290ed9e3036f6f33b1251f6198b51baa39b838c9",
+  "cmsimple-xh/CVE-2025-63589.yaml": "e436b46f35f7f33364c003aa25c8df2e47bbe583af412c03658f006588fdfb94",
+  "wordpress-booster/CVE-2025-64196.yaml": "335287d4c1af1e51dc132f1f21fa5367be3087720258bc76c9f8217ba4586ef9",
+  "wordpress-xstore/CVE-2025-64189.yaml": "0111015626f29fe12e00d73e4043af5b6a2798cbb4d7df3ef434f056aad9e980",
+  "wordpress-xstore/CVE-2025-64191.yaml": "c6e6a5232b69c72b6ed33ce60cfb584d9cb47deced66e77ae39a4cf57c696096",
   "wordpress-adminquickbar/CVE-2025-39464.yaml": "2aa1afd5b4d3d3ba2e8f11938f20a36736da7236072b9a2ee7d7e98149026d84",
   "wordpress-bbpress-simple-advert-units/CVE-2025-53228.yaml": "db00cd69ae583a6fc3e04860d448c6b91f05f44e6ef588b534de2e31dc496fd7",
   "wordpress-bbpress2-shortcode-whitelist/CVE-2025-39432.yaml": "09b0454063261ae84c8a6793129abde56a2009c8b3137f43c153ad2b68452ec4",
