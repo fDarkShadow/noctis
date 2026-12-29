@@ -1,4 +1,7 @@
 {
+  "wordpress-educare/CVE-2025-67978.yaml": "ab2a078c162d26f315a3c1360ec3bca8a78ccda9a74d9db5acec597de249a211",
+  "wordpress-fluent-cart/CVE-2025-67971.yaml": "dc8ed0fd8d018a58a70c3845c060f869c455c856f34a89b59fb953f0c408c188",
+  "wordpress-homey-core/CVE-2025-67964.yaml": "4e3774ae35e31e34a8f16cbd529587cd380797c608352224c37a1ded5a1a945e",
   "wordpress-likert-survey-master/CVE-2025-53426.yaml": "6c992ccdb929d31e59c5fd421d2b29c0905f5944fb9ceb9fdfc85944420b532d",
   "wordpress-seo-pyramid/CVE-2025-53427.yaml": "36d323e42caac97c01fc0fb9884a8dd4252b6c3ddada8db95601db1b32680ade",
   "wordpress-triss-theme/CVE-2025-53423.yaml": "bbf1a16674d26f2aff71ba91c4ad4041b2f1cb123737aaa6c7bc8851bb36afb4",
@@ -26,6 +29,8 @@
   "wordpress-themebox-theme/CVE-2025-52747.yaml": "313fa48cdc800c79698405275af3378953005dc19f35e1f989eb2a2d7ba4fb8e",
   "wordpress-uji-countdown/CVE-2025-52749.yaml": "9bf28d7420a33d4547e907c5ee34eae0f74b1b38ae6dc6ad8ce30b7fb6ecd190",
   "wordpress-uncode-theme/CVE-2025-48107.yaml": "705282cdcc63d90420d4c41b4fdc35f07c5f9cb7994d75d666b579d05dd39638",
+  "wordpress-workscout-core/CVE-2025-67960.yaml": "27347fcb9b681986ed43e2b2d2194ec2471c30c6c6bb43348087ab0636783db9",
+  "wordpress-workscout-theme/CVE-2025-67959.yaml": "4559a004edeb4b04de1b6af1e27dc60cbed98dd349c4b2d24c7f20cb32099371",
   "wordpress-wp-businessdirectory/CVE-2025-32630.yaml": "e8b5fd8a924deaf84b46f295204ac2fee014e32072a60acb2571dad2ea49a56e",
   "infility-global/CVE-2025-47652.yaml": "6517237015d6b32c1233c0aa0b6d75cb12a0fcc0c543e4fab37c2abecfc158a0",
   "wordpress-bmi-adultkid-calculator/CVE-2025-47618.yaml": "56030d307d901c0f53863d04f7c9d0c234cbda431dd8fa308688d0a63418f04a",
