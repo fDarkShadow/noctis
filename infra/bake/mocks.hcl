@@ -3430,6 +3430,7 @@ group "default" {
     "mcafee-intrushield-console-mock",
     "mcafee-mycio-detect-mock",
     "mcafee-mycio-mock",
+    "mcms-mock",
     "mcp-atlassian-152966-mock",
     "mcp-atlassian-77242-mock",
     "mcp-atlassian-mock",
@@ -4532,6 +4533,7 @@ group "default" {
     "phpnuxbill-mock",
     "phpok-mock",
     "phportfolio-mock",
+    "phppgadmin-mock",
     "phpraincheck-mock",
     "phprecipebook-mock",
     "phproxy-2604-mock",
@@ -38430,6 +38432,15 @@ target "mcafee-mycio-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "mcms-mock" {
+  name       = "mcms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mcms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mcms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "mcp-atlassian-152966-mock" {
   name       = "mcp-atlassian-152966-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -48288,6 +48299,15 @@ target "phportfolio-mock" {
   context    = "../docker/phportfolio-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phportfolio-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phppgadmin-mock" {
+  name       = "phppgadmin-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phppgadmin-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phppgadmin-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
