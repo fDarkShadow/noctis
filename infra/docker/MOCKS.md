@@ -34035,6 +34035,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-aspose-importer-exporter/CVE-2015-20124
 - wordpress-aspose-pdf-exporter/CVE-2015-20125
 
+## wp-ays-ymc-2025-mock
+- wordpress-filter-grids/CVE-2025-10289
+- wordpress-quiz-maker/CVE-2025-10042
+- wordpress-quiz-maker/CVE-2025-12426
+- wordpress-quiz-maker/CVE-2025-58015
+- wordpress-survey-maker/CVE-2025-32275
+
 ## wp-background-animation-blocks-lfi-mock
 - wordpress-background-animation-blocks/CVE-2025-23948
 
