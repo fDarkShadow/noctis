@@ -26386,6 +26386,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## risk-value-mock
 - risk-value/CVE-2025-26137
 
+## ritecms-parse-raytha-clock-mock
+- parse-server/CVE-2025-68115
+- raytha/CVE-2025-69242
+- raytha/CVE-2025-69245
+- ritecms/CVE-2025-67170
+- wordpress-aio-time-clock-lite/CVE-2025-6832
+
 ## ritsblog-login-sqli-mock
 - ritsblog/ritsblog-login-sqli
 
