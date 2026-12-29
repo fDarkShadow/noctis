@@ -1,4 +1,7 @@
 {
+  "siemens-sirius/CVE-2025-24009.yaml": "6a69e536d336d390b72719206f3444b323eaadbce39df5da1446d182378d89cb",
+  "wordpress-import-users-from-csv-with-meta/CVE-2025-24689.yaml": "635560f2cab106c8b4364fabe088aa27d136946d55bae2aaeb9761a12838a8da",
+  "wordpress-wp-migration-duplicator/CVE-2025-24651.yaml": "1d5f29fa37d6875378e3f6fe0802ac1b42f2ba6a82d41e8f5f9c41e52551130f",
   "quick-cart/CVE-2025-67683.yaml": "664d6a15ab1ff2504c2da440b0ce7189454a99cd7d2f79e658db32431afe7419",
   "quick-cms/CVE-2025-54175.yaml": "d359731e656bed6e12af7757146dc0dfbf96dfb7bcb3be35fed0130433e671b0",
   "quick-cms/CVE-2025-54540.yaml": "3b38a514157b355fd9a16b050f7ecba6d03a879a1197f102a080f05ba84ecba4",
