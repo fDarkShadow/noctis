@@ -26,6 +26,14 @@ RSS = """<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0"><channel><title>RSS feed for search on [{}]</title></channel></rss>"""
 
 
+# CVE-2026-160819: WikiManager.CreateWiki cleanUp step prints wikiId; the vulnerable page lets it
+# close the HTML macro and run Groovy (the mock only computes the sum).
+VERSION = os.environ.get("XWIKI_VERSION", "16.10.17" if VULN_MODE else "16.10.18")
+WIKI_ID_RE = re.compile(r'\A\{\{/html\}\}\s*\{\{async async="false"\}\}\{\{groovy\}\}println\("NOCTIS"\+\((\d+)\+(\d+)\)\)')
+PAGE = ('<!DOCTYPE html><html data-xwiki-reference="xwiki:{}"><body><div id="xwikicontent">{}</div>'
+        '<div id="xwikiplatformversion">XWiki {}</div></body></html>')
+
+
 class Handler(BaseHTTPRequestHandler):
     def log_message(self, *args): pass
 
@@ -46,10 +54,40 @@ class Handler(BaseHTTPRequestHandler):
         path = parsed.path
         params = urllib.parse.parse_qs(parsed.query)
 
+        page_path = path[len("/xwiki"):] if path.startswith("/xwiki/") else path
+        if not (CTX_ONLY and page_path == path):
+            if page_path == "/bin/login/XWiki/XWikiLogin":
+                self._send(200, PAGE.format("XWiki.XWikiLogin", "Log-in", VERSION), "text/html")
+                return
+            if page_path == "/bin/view/WikiManager/CreateWiki":
+                wiki_id = params.get("wikiId", [""])[0]
+                m = WIKI_ID_RE.search(wiki_id)
+                if VULN_MODE and params.get("step") == ["cleanUp"] and m:
+                    content = f"NOCTIS{int(m.group(1)) + int(m.group(2))}"
+                else:
+                    content = html.escape(wiki_id)
+                self._send(200, PAGE.format("WikiManager.CreateWiki", content, VERSION), "text/html")
+                return
+
         solr_paths = ["/bin/get/Main/SolrSearch", "/xwiki/bin/get/Main/SolrSearch"]
         if CTX_ONLY:
             # Standard install: XWiki deployed under the /xwiki context only.
-            solr_paths = ["/xwiki/bin/get/Main/SolrSearch"]
+            page_path = path[len("/xwiki"):] if path.startswith("/xwiki/") else path
+        if not (CTX_ONLY and page_path == path):
+            if page_path == "/bin/login/XWiki/XWikiLogin":
+                self._send(200, PAGE.format("XWiki.XWikiLogin", "Log-in", VERSION), "text/html")
+                return
+            if page_path == "/bin/view/WikiManager/CreateWiki":
+                wiki_id = params.get("wikiId", [""])[0]
+                m = WIKI_ID_RE.search(wiki_id)
+                if VULN_MODE and params.get("step") == ["cleanUp"] and m:
+                    content = f"NOCTIS{int(m.group(1)) + int(m.group(2))}"
+                else:
+                    content = html.escape(wiki_id)
+                self._send(200, PAGE.format("WikiManager.CreateWiki", content, VERSION), "text/html")
+                return
+
+        solr_paths = ["/xwiki/bin/get/Main/SolrSearch"]
         if path not in solr_paths:
             self._send(404, "Not found", "text/plain")
             return
