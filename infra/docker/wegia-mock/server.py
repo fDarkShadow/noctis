@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """WeGIA endpoints, modelled on releases 3.3.0 to 3.4.5."""
+import html
 import os
 import re
 import time
@@ -53,12 +54,16 @@ class Handler(BaseHTTPRequestHandler):
             css = "alert-danger alerta_c" if path == "/html/home.php" else "alert-success"
             return self._send(302, '<div class="alert %s" role="alert">\n\t\t%s\n</div>\n' % (css, msg),
                               headers=[("Location", "../index.php")])
-        if path == "/.release" and os.environ.get("WEGIA_RELEASE"):
-            return self._send(200, os.environ["WEGIA_RELEASE"], "text/plain")
         if path == "/index.php":
-            return self._send(200, LOGIN)
+            erro = params.get("erro")
+            if erro is None:
+                return self._send(200, LOGIN)
+            if not VULN:  # 3.4.5 encodes the parameter
+                erro = html.escape(erro)
+            return self._send(200, LOGIN + "<script>\n\tvar erro = '" + erro + "';\n</script>\n")
         if path == "/.release":
-            return self._send(200, "1750194000" if VULN else "1751544000", "text/plain")
+            release = os.environ.get("WEGIA_RELEASE", "1750194000" if VULN else "1751544000")
+            return self._send(200, release, "text/plain")
         if path == "/html/socio/sistema/get_socios.php":
             if VULN and params.get("query") == "SELECT 1337*31337 AS noctisprobe":
                 return self._send(200, '{"socios":[{"0":"41897569","noctisprobe":"41897569"}]}')

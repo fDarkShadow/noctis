@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Mock of FastX 3 for CVE-2025-57618.
+"""Mock of FastX 3 for CVE-2025-57618 and FastX 4 for CVE-2025-57563.
 
 FASTX_MODE  "vuln" serves any file through /error/assets/, "patched" answers 200 with an empty body,
             "catchall" returns a passwd file for every path, "other" is another product that serves passwd there
@@ -37,6 +37,15 @@ class Handler(BaseHTTPRequestHandler):
             if MODE == "patched":
                 self._send(200, "")
             elif MODE == "catchall" or (name.startswith("../") and wanted == "/etc/passwd"):
+                self._send(200, PASSWD)
+            else:
+                self._send(404, "Not found")
+        elif self.path.startswith("/client/protocol/"):
+            raw = self.path[len("/client/protocol/"):]
+            wanted = posixpath.normpath(posixpath.join("/usr/lib/fastx/client/protocol", unquote(raw)))
+            if MODE == "patched":
+                self._send(200, "")
+            elif MODE == "catchall" or ("..%2f" in raw and wanted == "/etc/passwd"):
                 self._send(200, PASSWD)
             else:
                 self._send(404, "Not found")
