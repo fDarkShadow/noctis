@@ -19603,6 +19603,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-echbay-admin-security/CVE-2025-11885
 - wordpress-vnpay-for-woocommerce/CVE-2025-12017
 
+## lot6357-2025-mock
+- wordpress-clikstats/CVE-2025-13513
+- wordpress-cosign-sso/CVE-2025-13512
+- wordpress-jabberbenachrichtigung/CVE-2025-13622
+- wordpress-newsletters-from-rss-to-email-newsletters-using-nourish/CVE-2025-13515
+- wordpress-wpdirectorykit/CVE-2025-13525
+
 ## lot654-multi-mock
 - joomla-balbooa-forms/CVE-2021-47930
 - opencart-tmd-vendor-system/CVE-2021-47928
@@ -20825,6 +20832,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - motion/motion-webcontrol-config-set-xss
 
 ## movabletype-login-mock
+- movabletype/CVE-2025-25054
 - movabletype/CVE-2026-139968
 - movabletype/CVE-2026-154040
 
@@ -26071,6 +26079,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## reportico-52608-mock
 - reportico/CVE-2026-52608
 
+## reprise-license-manager-mock
+- reprise-license-manager/CVE-2025-25939
+
 ## request-a-quote-14249-mock
 - wordpress-request-a-quote/CVE-2026-14249
 
@@ -30613,6 +30624,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wegia-xss-mock
 - wegia/CVE-2025-22139
+- wegia/CVE-2025-22619
+- wegia/CVE-2025-23030
+- wegia/CVE-2025-23034
+- wegia/CVE-2025-53377
+- wegia/CVE-2025-53525
 - wegia/CVE-2025-54078
 - wegia/CVE-2025-55170
 - wegia/CVE-2025-57764
@@ -35180,6 +35196,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-mg-advancedoptions/CVE-2025-13892
 - wordpress-shabat-keeper/CVE-2025-13701
 - wordpress-top-position-google-finance/CVE-2025-13895
+
+## wp-lot6368-mock
+- wordpress-gift-certificate-creator/CVE-2025-2483
+- wordpress-gotcha-gesture-based-captcha/CVE-2025-2482
+- wordpress-multi-video-box/CVE-2025-2484
 
 ## wp-lot711-2026-mock
 - wordpress-apptha-slider-gallery/CVE-2017-20248
