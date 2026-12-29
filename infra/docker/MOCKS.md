@@ -5117,6 +5117,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## diaenergie-4548-mock
 - diaenergie/CVE-2024-4547
 - diaenergie/CVE-2024-4548
+- diaenergie/CVE-2025-57701
+- diaenergie/CVE-2025-57702
 
 ## dialup-admin-detect-mock
 - dialup-admin/dialup-admin-detect
@@ -8146,6 +8148,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## healthd-detect-mock
 - healthd/healthd-detect
+
+## heateor-htmly-selectorg-mock
+- htmly/CVE-2025-56154
+- wordpress-sassy-social-share/CVE-2025-5528
+- wso2/CVE-2025-5770
 
 ## heateor-loginizer-swift-mock
 - wordpress-heateor-social-login/CVE-2024-10020
