@@ -4227,6 +4227,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-booking-system/CVE-2024-8797
 
 ## customer-support-system-mock
+- sourcecodester-customer-support-system/CVE-2025-40729
 - sourcecodester-customer-support-system/CVE-2025-70141
 
 ## cuteflow-mock
@@ -7858,6 +7859,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## gotenberg-2026-mock
 - gotenberg/CVE-2026-42589
+
+## governalia-mock
+- governalia/CVE-2025-40700
 
 ## gozen-forms-mock
 - wordpress-gozen-forms/CVE-2025-6782
@@ -25826,6 +25830,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-quirky-theme/CVE-2025-69148
 - wordpress-top-dog-theme/CVE-2025-69149
 
+## quiter-gateway-mock
+- quiter-gateway/CVE-2025-40719
+- quiter-gateway/CVE-2025-40720
+
 ## quixplorer-download-mock
 - quixplorer/quixplorer-download-item-directory-traversal
 
@@ -27849,6 +27857,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sourcecodester-hrm-mock
 - sourcecodester-hrm/CVE-2025-40683
 - sourcecodester-hrm/CVE-2025-40684
+- sourcecodester-hrm/CVE-2025-40686
 
 ## sourcecodester-hrms-mock
 - sourcecodester-hrms/CVE-2025-40685
