@@ -8634,6 +8634,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - cacti/cacti-0-8-8d-multiple
 - cacti/cacti-0-8-8g-multiple
 - cacti/cacti-0-8-8h-sqli
+- caido/CVE-2025-53834
 - carspot/CVE-2024-12860
 - carspot/CVE-2025-69317
 - chamilo/CVE-2020-23126
@@ -9164,6 +9165,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - hpe-edgeconnect-orchestrator/CVE-2026-63455
 - hpe-edgeconnect-orchestrator/CVE-2026-63456
 - hpe-edgeconnect-sdwan/CVE-2025-37124
+- ibm-doors-web-access/CVE-2025-0152
 - infility-global/CVE-2025-68864
 - infoblox-netmri/CVE-2025-32814
 - interchange/response-splitting-version
@@ -10442,6 +10444,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-responsive-coming-soon/CVE-2024-1136
 - wordpress-responsive-lightbox/CVE-2024-43924
 - wordpress-responsive-lightbox/CVE-2025-15386
+- wordpress-responsive-lightbox/CVE-2025-9710
 - wordpress-restaurant-reservations/CVE-2024-33596
 - wordpress-restaurant-reservations/CVE-2025-68044
 - wordpress-restaurantconnect-reswidget/CVE-2024-48023

@@ -1,5 +1,7 @@
 {
+  "caido/CVE-2025-53834.yaml": "595a31841eed5eda7079df233c75ee115ebf781393f36c1cca54f73769a70119",
   "formcms/CVE-2025-55797.yaml": "a4a964bea363e75d17c6cc7b4eb9bd5c3e78be42f7c6c445e6070e9f9b5c4756",
+  "ibm-doors-web-access/CVE-2025-0152.yaml": "75ee294baa5dc7a567774490d097babefc737c7b42c229da3aaaef8f58d983cc",
   "leed/CVE-2026-160697.yaml": "98bb87392e8926ec6f0d248497d62ad1ba84f5b49d5de01b789af6eaca5dff40",
   "little-backup-box/CVE-2026-160872.yaml": "94782694959ff18458a7e87132067fac645336efd66544dfba68dde843fb5495",
   "tenda-rx2-pro/CVE-2025-46631.yaml": "263fa6b59bb9e1a2dc82e47cb56d472a7a81c3fbebb769a388f782abb37ac53d",
@@ -24,6 +26,7 @@
   "wordpress-awesome-event-booking/CVE-2025-22668.yaml": "4b82e3c2d67ab8ceafdcfcfd5fb9db9c16e1cb684d79dff6884299aa7a5bec00",
   "wordpress-peach-payments-gateway/CVE-2025-67942.yaml": "f4d07f6186cf114e707ea1d1877a36049633644aab2ca97d20c35336affe8ca2",
   "wordpress-recipe-card-blocks/CVE-2025-62019.yaml": "428bab92c49b17ea7ec4cb678124483171a662f27e964af50337f565195330d1",
+  "wordpress-responsive-lightbox/CVE-2025-9710.yaml": "49c90bf7a8657c112d88a5623f2dd41fa5cc34c08b7512acfa29adef4f45d43e",
   "wordpress-simply-schedule-appointments/CVE-2025-11723.yaml": "b2a2304f6e74efee33ec677c86d18c25202bf14ff86f958c8fb4962eb6e5646e",
   "wordpress-togo/CVE-2025-62033.yaml": "dc2cb2292541abdcafd521c74a68ab51783d02c8137b0b60eb93255d9413a3f0",
   "wordpress-traveler-theme/CVE-2025-67917.yaml": "a4e2626451f7dabd6ae54467cb5499f2781d3d8be71b7ced9676beaa1d1bb2c7",
