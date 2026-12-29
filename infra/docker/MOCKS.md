@@ -1243,6 +1243,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## astium-mock
 - astium/CVE-2013-10043
 
+## astro-arcade-mcp-mock
+- arcade-mcp/CVE-2025-66454
+- astro/CVE-2025-66202
+- evershop/CVE-2025-67427
+- wordpress-give/CVE-2025-66533
+- wordpress-konte-theme/CVE-2025-67547
+
 ## astro-sourcemap-mock
 - astro/CVE-2024-56159
 
@@ -3510,6 +3517,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## clipbucket-45060-mock
 - clipbucket/CVE-2026-45060
+
+## clipbucket-65113-mock
+- clipbucket/CVE-2025-65113
 
 ## clipbucket-96272-mock
 - clipbucket/CVE-2026-96272
@@ -7553,6 +7563,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - geonetwork/CVE-2026-55864
 - geonetwork/CVE-2026-63219
 
+## geoserver-21621-mock
+- geoserver/CVE-2025-21621
+
+## geoserver-58175-mock
+- geoserver/CVE-2025-58175
+
 ## geoserver-entity-mock
 - geoserver/CVE-2024-34711
 
@@ -7699,6 +7715,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## glpi-inventory-mock
 - glpi/CVE-2025-21627
 - glpi/CVE-2025-24799
+- glpi/CVE-2025-59935
 - glpi/CVE-2025-64516
 
 ## glpi-lfi-mock
@@ -17776,11 +17793,15 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## juniper-screenos-mock
 - juniper-screenos/CVE-2015-7754
 
+## junos-ftp-mock
+- juniper-junos/CVE-2025-59980
+
 ## junos-snmp-version-mock
 - juniper-junos/CVE-2024-21619
 - juniper-junos/CVE-2024-30391
 - juniper-junos/CVE-2024-39537
 - juniper-junos/CVE-2024-39565
+- juniper-junos/CVE-2025-6549
 - juniper-junos/CVE-2026-101955
 - juniper-junos/CVE-2026-101983
 - juniper-junos/CVE-2026-101997
@@ -18364,6 +18385,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## learnpress-ajax-nonce-mock
 - wordpress-learnpress/CVE-2025-66054
 
+## leed-mock
+- leed/CVE-2026-160697
+
 ## leemons-mock
 - leemons/CVE-2026-157314
 
@@ -18622,6 +18646,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## litmus-mcp-mock
 - litmus-mcp-server/CVE-2025-56405
+
+## little-backup-box-mock
+- little-backup-box/CVE-2026-160872
 
 ## littlephpgallery-mock
 - littlephpgallery/CVE-2010-4406
@@ -22619,6 +22646,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ninja-forms-1239-mock
 - wordpress-ninja-forms/CVE-2026-1239
+
+## ninja-instawp-stockie-mock
+- wordpress-instawp-connect/CVE-2025-66068
+- wordpress-stockie-extra/CVE-2025-64225
+- wordpress-wp-social-reviews/CVE-2025-64375
 
 ## nisd-mock
 - solaris/CVE-1999-0008
@@ -27443,6 +27475,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sogo-127111-mock
 - sogo/CVE-2026-127111
 
+## sogo-160954-mock
+- sogo/CVE-2026-160954
+
 ## solarwinds-fsm-detect-mock
 - solarwinds-fsm/solarwinds-fsm-detect
 
@@ -28490,6 +28525,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-tc-testimonial/CVE-2025-49410
 - wordpress-wp-stats-manager/CVE-2025-49400
 
+## testlink-160967-mock
+- testlink/CVE-2026-160967
+
 ## testlink-7668-mock
 - testlink/CVE-2018-7668
 
@@ -28680,6 +28718,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## timelive-filedownload-mock
 - timelive/timelive-filedownload-web-config-disclosure
+
+## timetics-5919-mock
+- wordpress-timetics/CVE-2025-5919
 
 ## timetics-wp-mock
 - wordpress-timetics/CVE-2025-64268
@@ -34912,6 +34953,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-lot631-mock
 - popup-builder-block/CVE-2025-13192
 - prestashop/CVE-2025-69633
+
+## wp-lot6319-mock
+- sunshine-photo-cart/CVE-2025-67973
+- wordpress-atarim-visual-collaboration/CVE-2025-67993
+- wordpress-shown-connector/CVE-2025-68003
+- wordpress-simple-sales-tax/CVE-2025-67958
+- wordpress-upi-qr-code-payment/CVE-2025-67969
 
 ## wp-lot711-2026-mock
 - wordpress-apptha-slider-gallery/CVE-2017-20248
