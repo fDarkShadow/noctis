@@ -1,4 +1,8 @@
 {
+  "avtech/CVE-2025-34051.yaml": "344a2d78e1a7f330fd6cf654626581fabd2173266e3320be6be65008d4987a75",
+  "avtech/CVE-2025-34065.yaml": "3129f6eb74ebab12f6a2ac8a14c16cb785b33547165046baca806bfdd28c6585",
+  "egovframework/CVE-2025-34336.yaml": "ae5b1227960a51cbcd4683ceb5dea4742f40d5e6c8b54c85c1e13698d7a6719f",
+  "tibbo-aggregate/CVE-2025-34156.yaml": "13c0e2659dc346b81ae72375da936db49f7b7a61844f94bcbe3fac6a22a580c4",
   "wordpress-arlo-theme/CVE-2025-69082.yaml": "51ed292cd545631207935785843095dc2feccb389b3f962b6f1a988bfd2d3380",
   "wordpress-gt3-photo-video-gallery/CVE-2025-69084.yaml": "1efeda2db5c67c1dfd99ebe8f3b0bdcd51dd5cbc32a5742aa0124c2d5a5ba4ff",
   "wordpress-hotel-listing/CVE-2025-69056.yaml": "52482cc56f157837b864d431fa1f6ea69e56f97740c3b6578e9f6024ad3732e1",
