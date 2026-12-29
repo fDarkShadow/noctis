@@ -27,6 +27,13 @@ PAGES = {
     "/html/funcionario/cadastro_funcionario.php": ("cpf", '<input id="cpf" name="cpf" value="{}" required>'),
     "/html/socio/sistema/tags.php": ("msg_e", '<div class="alert alert-danger" role="alert">\n\t{}\n</div>'),
     "/html/atendido/profile_familiar.php": ("id_dependente", '<script>\ndata = "id_dependente={}";\n</script>'),
+    "/html/memorando/insere_despacho.php": ("sccs", '<div class="alert alert-success">{}</div>'),
+    "/html/memorando/listar_despachos.php": ("id_memorando", '<script>\n\tvar id_memorando = {};\n</script>'),
+}
+# POST page: parameter printed depends on the "tipo" field of the form.
+SELECTION = {
+    "img": ("id", '<input type="number" name="id_campo" value="{}" readonly>'),
+    "car": ("nome_car", '<input type="text" name="nome_car" value="{}" readonly>'),
 }
 
 
@@ -62,6 +69,21 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(302, "", redirect)
         name, template = PAGES[path]
         value = parse_qs(url.query).get(name, [""])[0]
+        if MODE != "vuln":
+            value = html.escape(value)
+        return self._send(302, template.format(value), redirect)
+
+    def do_POST(self):
+        url = urlsplit(self.path)
+        body = self.rfile.read(int(self.headers.get("Content-Length") or 0)).decode("utf-8", "replace")
+        if MODE == "other" or url.path != PREFIX + "/html/personalizacao_selecao.php":
+            return self._send(404, "Not found")
+        redirect = [("Location", "../index.php")]
+        if MODE in ("patched", "php8"):
+            return self._send(302, "", redirect)
+        form = parse_qs(body)
+        name, template = SELECTION.get(form.get("tipo", [""])[0], ("", ""))
+        value = form.get(name, [""])[0] if name else ""
         if MODE != "vuln":
             value = html.escape(value)
         return self._send(302, template.format(value), redirect)
