@@ -12038,6 +12038,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - meddream-pacs/CVE-2025-54853
 - meddream-pacs/CVE-2025-54861
 - meddream-pacs/CVE-2025-57786
+- meddream-pacs/CVE-2025-58088
+- meddream-pacs/CVE-2025-58089
+- meddream-pacs/CVE-2025-58090
+- meddream-pacs/CVE-2025-58091
+- meddream-pacs/CVE-2025-58092
 - mediawiki/CVE-2012-4377
 - mediawiki/CVE-2012-4378
 - mediawiki/CVE-2012-4379
