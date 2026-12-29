@@ -128,6 +128,7 @@ group "default" {
     "agora-mock",
     "agora-project-fileread-mock",
     "agora-project-mock",
+    "agorum-wpfd-hidepost-mock",
     "ahathat-mock",
     "ai-engine-mcp-mock",
     "ai-goofish-monitor-mock",
@@ -8718,6 +8719,15 @@ target "agora-project-mock" {
   context    = "../docker/agora-project-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/agora-project-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "agorum-wpfd-hidepost-mock" {
+  name       = "agorum-wpfd-hidepost-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/agorum-wpfd-hidepost-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/agorum-wpfd-hidepost-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

@@ -423,6 +423,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - agora-project/CVE-2026-63146
 - agora-project/CVE-2026-63163
 
+## agorum-wpfd-hidepost-mock
+- agorum-core/CVE-2025-52169
+- wordpress-esselinknu-settings/CVE-2025-52793
+- wordpress-hidepost/CVE-2025-53310
+- wordpress-martins-free-and-easy-ad-network/CVE-2025-47620
+- wordpress-wp-file-download/CVE-2025-5034
+
 ## ahathat-mock
 - wordpress-ahathat/CVE-2024-12595
 
