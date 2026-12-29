@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
-# Mock of SourceCodester Customer Support System 1.0 (CVE-2025-70141), served under /customer_support.
+# Mock of SourceCodester Customer Support System 1.0 (CVE-2025-70141, CVE-2025-40729), served under /customer_support.
 # CSS_MODE: vuln | patched (session required) | root (vuln, installed at the web root) | catchall (every POST answers 1)
-#           | other (another application that answers 1 to the same action)
+#           | other (another application that answers 1 to the same action and reflects page unescaped)
+# login.php?page= goes into a second <title> (ucwords'd), escaped in patched mode only.
+import html
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from urllib.parse import urlsplit, parse_qs
@@ -25,7 +27,12 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if urlsplit(self.path).path == BASE + "/login.php":
             title = "Help Desk" if MODE == "other" else "Customer Support System"
-            return self._send(200, "<html><head><title>%s</title></head><body><form id='login-form'></form></body></html>" % title)
+            page = parse_qs(urlsplit(self.path).query).get("page", ["Home"])[0].replace("_", " ")
+            page = " ".join(x[:1].upper() + x[1:] for x in page.split(" "))
+            if MODE == "patched":
+                page = html.escape(page)
+            return self._send(200, "<html><head><title>Login | %s</title></head><head><title>%s | %s</title></head>"
+                                   "<body><form id='login-form'></form></body></html>" % (title, page, title))
         self._send(404, "Not found")
 
     def do_POST(self):
