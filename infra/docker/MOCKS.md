@@ -5157,6 +5157,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - diaenergie/CVE-2024-4548
 - diaenergie/CVE-2025-57701
 - diaenergie/CVE-2025-57702
+- diaenergie/CVE-2025-57703
 
 ## dialup-admin-detect-mock
 - dialup-admin/dialup-admin-detect
@@ -24152,6 +24153,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## pacsgear-mock
 - pacsgear-mediawriter/CVE-2026-58127
 - pacsgear-pacs-scan/CVE-2026-58126
+
+## pacsone-xss-mock
+- meddream-pacs/CVE-2025-57787
+- meddream-pacs/CVE-2025-57881
+- meddream-pacs/CVE-2025-58080
+- meddream-pacs/CVE-2025-58087
 
 ## pad-cms-photo-mock
 - pad-cms/CVE-2025-7063

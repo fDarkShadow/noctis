@@ -4284,6 +4284,7 @@ group "default" {
     "packeteer-packetshaper-detect-mock",
     "packeteer-version-mock",
     "pacsgear-mock",
+    "pacsone-xss-mock",
     "pad-cms-photo-mock",
     "pafacile-scribd-xss-mock",
     "page-layout-builder-1000141-mock",
@@ -46068,6 +46069,15 @@ target "pacsgear-mock" {
   context    = "../docker/pacsgear-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/pacsgear-mock:${variant}"]
+}
+
+target "pacsone-xss-mock" {
+  name       = "pacsone-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pacsone-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pacsone-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "pad-cms-photo-mock" {
