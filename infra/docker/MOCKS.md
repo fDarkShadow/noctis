@@ -5010,6 +5010,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - dell-unity/CVE-2025-24382
 - dell-unity/CVE-2025-24383
 - dell-unity/CVE-2025-36604
+- dell-unity/CVE-2025-36605
 
 ## delmia-apriso-mock
 - delmia-apriso/CVE-2024-3300
@@ -35035,6 +35036,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-shown-connector/CVE-2025-68003
 - wordpress-simple-sales-tax/CVE-2025-67958
 - wordpress-upi-qr-code-payment/CVE-2025-67969
+
+## wp-lot6332-mock
+- wordpress-better-messages/CVE-2025-14154
+- wordpress-html-forms/CVE-2025-13861
+- wordpress-wc-checkout-getnet/CVE-2025-1303
+- wordpress-wp-social-reviews/CVE-2025-13007
+- wordpress-wp-webauthn/CVE-2025-13910
 
 ## wp-lot6338-mock
 - wordpress-fancybox/CVE-2025-3662
