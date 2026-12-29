@@ -4041,6 +4041,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-gunslinger-theme/CVE-2025-69166
 - wordpress-skyward-theme/CVE-2025-69164
 
+## cve-2025-lot6262-mock
+- wordpress-bidorbuy-store-integrator/CVE-2025-68883
+- wordpress-content-grid-slider/CVE-2025-68879
+- wordpress-simple-archive-generator/CVE-2025-68880
+- wordpress-wp-businessdirectory/CVE-2025-68887
+- wordpress-wp-simple-redirect/CVE-2025-68884
+
 ## cve-2026-lot165-mock
 - elex-request-a-quote/CVE-2026-14962
 - lz-litchi/CVE-2026-71805
