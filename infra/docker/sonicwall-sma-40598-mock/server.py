@@ -3,7 +3,7 @@
 
 SMA_MODE: vuln (state reflected unescaped, firmware 10.2.1.15-81sv) | patched (escaped, 10.2.2.1-90sv)
 VIEW:     all | noreflect (challenge page absent: only the firmware banner) | nobanner (no firmware
-          build on the login page) | other (not an SMA: echoes state unescaped, must stay clean)
+          build on the login page) | drop (the challenge request gets no reply) | other (not an SMA: echoes state unescaped, must stay clean)
 """
 import html
 import os
@@ -40,6 +40,9 @@ class Handler(BaseHTTPRequestHandler):
             build = "" if VIEW == "nobanner" else f"<span>{FIRMWARE}</span>"
             return self._send(200, "<html><title>SonicWall - Virtual Office</title><body>SMA 100 "
                                    f"login{build}</body></html>")
+        if url.path == "/cgi-bin/radiusChallengeLogin" and VIEW == "drop":
+            self.close_connection = True
+            return
         if url.path == "/cgi-bin/radiusChallengeLogin" and VIEW != "noreflect":
             state = parse_qs(url.query).get("state", [""])[0]
             if not VULN and VIEW != "other":

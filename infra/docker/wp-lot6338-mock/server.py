@@ -4,7 +4,8 @@
 WP_MODE: vuln | patched
 PRODUCT: fancybox | relevanssi | relevanssi-premium | other
 PREFIX:  WordPress base path, default "" (web root)
-VIEW:    all (readme and home page) | home (no readme)
+VIEW:    all (readme and home page) | home (no readme) | drop-premium (the Premium readme
+         request gets no reply)
 """
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -38,11 +39,14 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         path = urlsplit(self.path).path
+        if VIEW == "drop-premium" and "/relevanssi-premium/" in path:
+            self.close_connection = True
+            return
         plugin = PLUGINS.get(PRODUCT)
         if plugin:
             slug, title, old, new = plugin
             version = old if VULN else new
-            if VIEW == "all" and path == f"{PREFIX}/wp-content/plugins/{slug}/readme.txt":
+            if VIEW != "home" and path == f"{PREFIX}/wp-content/plugins/{slug}/readme.txt":
                 return self._send(200, f"=== {title} ===\nContributors: someone\nStable tag: {version}\n\nText.\n")
         if path == PREFIX + "/":
             head = f"<!-- Fancybox for WordPress v{version} -->" if PRODUCT == "fancybox" else ""
