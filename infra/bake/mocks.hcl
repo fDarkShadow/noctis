@@ -3186,6 +3186,7 @@ group "default" {
     "lot6169-wp-mock",
     "lot6196-wp-mock",
     "lot6210-wp-mock",
+    "lot6236-wp-mock",
     "lot624-2026-mock",
     "lot654-multi-mock",
     "lot678-sqli-mock",
@@ -7183,6 +7184,7 @@ group "default" {
     "wp-sds-mock",
     "wp-search-reflect-mock",
     "wp-sendpress-2026-mock",
+    "wp-seo-pyramid-mock",
     "wp-seotheme-mock",
     "wp-sevenstars-ofiz-forms-mock",
     "wp-shop-styling-mock",
@@ -36048,6 +36050,15 @@ target "lot6210-wp-mock" {
   context    = "../docker/lot6210-wp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/lot6210-wp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "lot6236-wp-mock" {
+  name       = "lot6236-wp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lot6236-wp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lot6236-wp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -71856,6 +71867,15 @@ target "wp-sendpress-2026-mock" {
   context    = "../docker/wp-sendpress-2026-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-sendpress-2026-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-seo-pyramid-mock" {
+  name       = "wp-seo-pyramid-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-seo-pyramid-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-seo-pyramid-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
