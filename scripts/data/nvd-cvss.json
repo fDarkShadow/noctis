@@ -9264,6 +9264,7 @@
   "CVE-2025-36535": {"primary":[],"secondary":[10.0]},
   "CVE-2025-36594": {"primary":[],"secondary":[9.8]},
   "CVE-2025-36604": {"primary":[9.8],"secondary":[7.3]},
+  "CVE-2025-36605": {"primary":[],"secondary":[6.1]},
   "CVE-2025-36846": {"primary":[],"secondary":[9.8]},
   "CVE-2025-3699": {"primary":[],"secondary":[9.8]},
   "CVE-2025-37124": {"primary":[],"secondary":[8.6]},

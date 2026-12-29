@@ -5003,6 +5003,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - dell-unity/CVE-2025-24382
 - dell-unity/CVE-2025-24383
 - dell-unity/CVE-2025-36604
+- dell-unity/CVE-2025-36605
 
 ## delmia-apriso-mock
 - delmia-apriso/CVE-2024-3300
