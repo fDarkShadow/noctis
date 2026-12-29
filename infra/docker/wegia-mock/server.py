@@ -41,6 +41,19 @@ class Handler(BaseHTTPRequestHandler):
         if MODE == "other" or not path.startswith(PREFIX + "/"):
             return self._send(404, "Not found")
         path = path[len(PREFIX):]
+        # msg_c / .release modes for the XSS tests; unset leaves the other tests' behaviour alone.
+        xss = os.environ.get("WEGIA_XSS")
+        if xss and path in ("/html/home.php", "/html/geral/modulos_visiveis.php"):
+            if xss == "empty":  # PHP 8 dies before printing for an anonymous visitor
+                return self._send(302, "", headers=[("Location", "../index.php")])
+            msg = parse_qs(urlsplit(self.path).query).get("msg_c", [""])[0]
+            if xss == "stripped":  # FILTER_SANITIZE_STRING drops the tags
+                msg = re.sub(r"<[^>]*>", "", msg)
+            if xss == "escaped":
+                msg = msg.replace("<", "&lt;").replace(">", "&gt;")
+            css = "alert-danger alerta_c" if path == "/html/home.php" else "alert-success"
+            return self._send(302, '<div class="alert %s" role="alert">\n\t\t%s\n</div>\n' % (css, msg),
+                              headers=[("Location", "../index.php")])
         if path == "/index.php":
             erro = params.get("erro")
             if erro is None:
