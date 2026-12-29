@@ -5080,6 +5080,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## directory-serve-mock
 - directory-serve/CVE-2026-72569
 
+## directorypro-52748-mock
+- wordpress-directory-pro/CVE-2025-52748
+
 ## directus-mock
 - directus/CVE-2024-27296
 
@@ -6077,6 +6080,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## employee-records-mock
 - employee-records-system/CVE-2021-4462
+
+## emu2-52750-mock
+- wordpress-emu2-email-users/CVE-2025-52750
 
 ## emule-mock
 - emule/CVE-2004-1892
@@ -9905,6 +9911,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-go-sphinx/CVE-2025-23734
 - wordpress-goldenblatt-theme/CVE-2025-60214
 - wordpress-golo-theme/CVE-2025-4797
+- wordpress-golo-theme/CVE-2025-54724
 - wordpress-goodlayers-core/CVE-2024-11200
 - wordpress-google-font-fix/CVE-2025-30614
 - wordpress-google-map-professional/CVE-2024-13220
@@ -9973,6 +9980,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-landing-page-cat/CVE-2024-0708
 - wordpress-landing-page-cat/CVE-2024-9226
 - wordpress-latest-custom-post-type-updates/CVE-2025-30616
+- wordpress-lbg-audio4-html5-shoutcast/CVE-2025-53205
 - wordpress-lbg-audio5-html5-shoutcast-sticky/CVE-2025-48168
 - wordpress-lbg-audio8-html5-radio-ads/CVE-2025-31925
 - wordpress-lbg-audio8-html5-radio-ads/CVE-2025-48163
@@ -9999,10 +10007,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-listingeasy-theme/CVE-2025-30955
 - wordpress-listinghub/CVE-2025-69191
 - wordpress-listingpro/CVE-2025-64377
+- wordpress-lms-theme/CVE-2025-52799
 - wordpress-login-with-phone-number/CVE-2024-32832
 - wordpress-login-with-phone-number/CVE-2024-34371
 - wordpress-loginpress-pro/CVE-2024-32677
 - wordpress-loginpress-pro/CVE-2025-7444
+- wordpress-logtik-theme/CVE-2025-57897
 - wordpress-lucas-string-replace/CVE-2024-8734
 - wordpress-macro-admin-email-data-optin-calculator/CVE-2025-26730
 - wordpress-magic-slider/CVE-2025-48094
@@ -10078,7 +10088,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-noisa-theme/CVE-2025-60039
 - wordpress-nokri-theme/CVE-2024-12824
 - wordpress-noo-jobmonster-theme/CVE-2024-37927
+- wordpress-noo-jobmonster-theme/CVE-2025-53201
 - wordpress-noo-jobmonster-theme/CVE-2025-5397
+- wordpress-noo-jobmonster-theme/CVE-2025-54737
 - wordpress-noo-jobmonster-theme/CVE-2025-54738
 - wordpress-nuts-theme/CVE-2026-62006
 - wordpress-oik-privacy-policy/CVE-2025-52743
@@ -10185,6 +10197,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-restropress/CVE-2025-32553
 - wordpress-reviewx/CVE-2024-43323
 - wordpress-revolution-video-player/CVE-2025-31058
+- wordpress-revolution-video-player/CVE-2025-53212
 - wordpress-revy/CVE-2024-54214
 - wordpress-revy/CVE-2024-54215
 - wordpress-rexcoin-theme/CVE-2026-54856
@@ -10196,7 +10209,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-s2member/CVE-2025-58998
 - wordpress-s2member/CVE-2025-62023
 - wordpress-saasplate-core/CVE-2025-69309
+- wordpress-sala-theme/CVE-2025-4606
 - wordpress-sala-theme/CVE-2025-52739
+- wordpress-sala-theme/CVE-2025-52803
+- wordpress-sala-theme/CVE-2025-54709
 - wordpress-scalenut/CVE-2025-68882
 - wordpress-scape-theme/CVE-2025-60213
 - wordpress-scw-seat-reservation/CVE-2024-13344
@@ -10340,6 +10356,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-vikappointments/CVE-2026-15918
 - wordpress-vikappointments/CVE-2026-87115
 - wordpress-vikrentcar/CVE-2024-32780
+- wordpress-vikrestaurants/CVE-2025-57968
 - wordpress-visit-counter/CVE-2025-49065
 - wordpress-vizeon-theme/CVE-2025-31064
 - wordpress-vk-block-patterns/CVE-2024-32826
@@ -10365,6 +10382,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-woo-checkout-field-editor-pro/CVE-2024-8499
 - wordpress-woo-discount-rules/CVE-2024-8541
 - wordpress-woo-line-notify/CVE-2025-30972
+- wordpress-woo-tour/CVE-2025-54722
 - wordpress-woo-vehicle-parts-finder/CVE-2025-49380
 - wordpress-woo-vehicle-parts-finder/CVE-2025-49911
 - wordpress-woocommerce-abandoned-cart-pro/CVE-2026-66682
@@ -10406,6 +10424,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-identicon/CVE-2025-31468
 - wordpress-wp-job-board-pro/CVE-2024-12213
 - wordpress-wp-jobsearch/CVE-2024-47394
+- wordpress-wp-jobsearch/CVE-2025-52798
 - wordpress-wp-jobsearch/CVE-2025-62025
 - wordpress-wp-lister-for-amazon/CVE-2024-37261
 - wordpress-wp-maintenance/CVE-2024-1472
@@ -25416,6 +25435,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-restaurant-reservations/CVE-2026-54830
 - wordpress-vitepos/CVE-2026-54841
 
+## restaurante-52746-mock
+- wordpress-restaurante-theme/CVE-2025-52746
+
 ## restrict-content-mock
 - wordpress-restrict-content/CVE-2026-1321
 
@@ -27267,6 +27289,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-manycontacts-bar/CVE-2024-11686
 - wordpress-newsletter-subscriptions/CVE-2024-11683
 
+## storyform-udesign-toast-mock
+- wordpress-easy-social-media/CVE-2025-53235
+- wordpress-storyform/CVE-2025-53233
+- wordpress-toast-responsive-menu/CVE-2025-53238
+- wordpress-udesign-core/CVE-2025-53234
+- wordpress-wp-wizard-cloak/CVE-2025-53237
+
 ## strapi-2026-mock
 - strapi/CVE-2026-27886
 
@@ -27928,6 +27957,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## theia-mock
 - theia/CVE-2026-60009
 - theia/CVE-2026-61891
+
+## themebox-52747-mock
+- wordpress-themebox-theme/CVE-2025-52747
 
 ## themegoods-theme-poi-mock
 - wordpress-altair-theme/CVE-2025-32928
@@ -28620,6 +28652,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## uicore-elements-mock
 - uicore-elements/CVE-2025-6253
+
+## ujicountdown-52749-mock
+- wordpress-uji-countdown/CVE-2025-52749
 
 ## ukrposhta-lexicata-liferay-mock
 - liferay/CVE-2024-11993
