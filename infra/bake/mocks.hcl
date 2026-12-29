@@ -5415,6 +5415,7 @@ group "default" {
     "sprout-track-mock",
     "spybot-identd-mock",
     "sql-ledger-mock",
+    "sqlbot-mock",
     "sqlchat-mock",
     "sqli-lot2249-wp-mock",
     "sqli-probe-2019-mock",
@@ -56108,6 +56109,15 @@ target "sql-ledger-mock" {
   context    = "../docker/sql-ledger-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sql-ledger-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sqlbot-mock" {
+  name       = "sqlbot-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sqlbot-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sqlbot-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
