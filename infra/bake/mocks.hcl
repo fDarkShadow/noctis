@@ -1147,6 +1147,7 @@ group "default" {
     "cve-2025-lot620-mock",
     "cve-2025-lot6252-mock",
     "cve-2025-lot6262-mock",
+    "cve-2025-lot6282-mock",
     "cve-2026-lot165-mock",
     "cve-2026-lot231-mock",
     "cve-2026-lot232-mock",
@@ -3203,7 +3204,9 @@ group "default" {
     "lot6242-mock",
     "lot6247-mock",
     "lot6267-mock",
+    "lot6273-wp-mock",
     "lot6275-mock",
+    "lot6281-mock",
     "lot654-multi-mock",
     "lot678-sqli-mock",
     "lot682-sqli-mock",
@@ -4917,6 +4920,7 @@ group "default" {
     "ruoyi-login-mock",
     "rusersd-mock",
     "ruubikcms-image-mock",
+    "rvcfdi-diamond-xss-mock",
     "rvr-tex-mock",
     "rvx-bulk-mock",
     "s3-bucket-listing-mock",
@@ -6871,6 +6875,7 @@ group "default" {
     "workorder-cms-mock",
     "workspace-one-mock",
     "wowbb-mock",
+    "wowpth-library-viewer-xss-mock",
     "wowstore-mock",
     "wowza-engine-manager-web-detect-mock",
     "wowza-streaming-engine-detect-mock",
@@ -17848,6 +17853,15 @@ target "cve-2025-lot6262-mock" {
   context    = "../docker/cve-2025-lot6262-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cve-2025-lot6262-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cve-2025-lot6282-mock" {
+  name       = "cve-2025-lot6282-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cve-2025-lot6282-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cve-2025-lot6282-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -36246,12 +36260,30 @@ target "lot6267-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "lot6273-wp-mock" {
+  name       = "lot6273-wp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lot6273-wp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lot6273-wp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "lot6275-mock" {
   name       = "lot6275-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
   context    = "../docker/lot6275-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/lot6275-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "lot6281-mock" {
+  name       = "lot6281-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lot6281-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lot6281-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -51569,6 +51601,15 @@ target "ruubikcms-image-mock" {
   context    = "../docker/ruubikcms-image-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ruubikcms-image-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "rvcfdi-diamond-xss-mock" {
+  name       = "rvcfdi-diamond-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/rvcfdi-diamond-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/rvcfdi-diamond-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -69090,6 +69131,15 @@ target "wowbb-mock" {
   context    = "../docker/wowbb-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wowbb-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wowpth-library-viewer-xss-mock" {
+  name       = "wowpth-library-viewer-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wowpth-library-viewer-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wowpth-library-viewer-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
