@@ -13672,6 +13672,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-alt-report/CVE-2025-23432
 - wordpress-altima-lookbook-free/CVE-2025-23429
 - wordpress-ambient-theme/CVE-2026-66566
+- wordpress-amr-cron-manager/CVE-2025-68848
 - wordpress-analytics-cat/CVE-2024-12072
 - wordpress-anarkali/CVE-2025-47474
 - wordpress-anonymous-restricted-content/CVE-2024-0909
@@ -13689,6 +13690,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-astra-sites/CVE-2021-42360
 - wordpress-astra-sites/CVE-2022-46851
 - wordpress-astra-sites/CVE-2023-41804
+- wordpress-asynchronous-javascript/CVE-2025-68846
 - wordpress-atarim-visual-collaboration/CVE-2024-2793
 - wordpress-atarim-visual-collaboration/CVE-2025-24570
 - wordpress-atarim-visual-collaboration/CVE-2025-26993
@@ -13989,6 +13991,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-echo-rss/CVE-2025-49312
 - wordpress-ecoblue-theme/CVE-2026-22338
 - wordpress-ect-homepage-products/CVE-2024-13225
+- wordpress-eds-responsive-menu/CVE-2025-68845
 - wordpress-edubin-theme/CVE-2024-39637
 - wordpress-edukart-pro/CVE-2025-13559
 - wordpress-edwiser-bridge/CVE-2025-24593
@@ -14294,6 +14297,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-ione360-configurator/CVE-2025-15440
 - wordpress-ip-address-blocker/CVE-2024-30479
 - wordpress-ipages-flipbook/CVE-2024-33909
+- wordpress-isape/CVE-2025-68847
 - wordpress-isee-products-extractor/CVE-2024-11331
 - wordpress-itactics-theme/CVE-2025-69176
 - wordpress-ithemelandco-woo-report/CVE-2024-38683
@@ -14759,6 +14763,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-quiz-master-next/CVE-2019-9575
 - wordpress-quiz-master-next/CVE-2020-35949
 - wordpress-quiz-master-next/CVE-2020-35951
+- wordpress-quote-master/CVE-2025-68849
 - wordpress-rafflepress/CVE-2024-1935
 - wordpress-random-posts-mp3-player-sharebutton/CVE-2025-23744
 - wordpress-range-slider-gravity-forms/CVE-2025-49905
