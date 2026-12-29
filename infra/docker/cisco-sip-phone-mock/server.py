@@ -29,6 +29,12 @@ class Handler(BaseHTTPRequestHandler):
             "vuln8875": ("CP-8875", "PHONEOS-8875.2-3-1-0001-26"),
             "patched": ("CP-8841", "sip88xx.14-3-1-0101-32"),
             "mpp": ("CP-8841", "sip88xx.11-3-7MPP0001-272"),
+            "sr2": ("CP-8841", "sip88xx.14-3-1-0201-246"),
+            "fixed9800": ("DP-9841", "sip98xx.3-3-1-0001-2"),
+            "vuln8875_23": ("CP-8875", "PHONEOS-8875.2-3-1-0101-26"),
+            "fixed8875": ("CP-8875", "PHONEOS-8875.3-3-1-0001-26"),
+            "vuln8821": ("CP-8821", "sip8821.11-0-6SR6-4"),
+            "fixed8821": ("CP-8821", "sip8821.11-0-6SR7-2"),
         }
         if MODE == "other":
             self._send(200, "<h1>Phone switch</h1> firmware sip.1-0-0")
