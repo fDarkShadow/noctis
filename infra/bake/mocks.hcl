@@ -2462,6 +2462,7 @@ group "default" {
     "ike-detect-mock",
     "ikiwiki-detect-mock",
     "ilevia-eve-34184-mock",
+    "ilevia-eve-x1-34512-mock",
     "ilevia-eve-x1-34513-mock",
     "ilevia-eve-x1-34516-34183-mock",
     "ileys-sqli-mock",
@@ -29697,6 +29698,15 @@ target "ilevia-eve-34184-mock" {
   context    = "../docker/ilevia-eve-34184-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ilevia-eve-34184-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ilevia-eve-x1-34512-mock" {
+  name       = "ilevia-eve-x1-34512-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ilevia-eve-x1-34512-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ilevia-eve-x1-34512-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
