@@ -31,7 +31,9 @@ class Handler(BaseHTTPRequestHandler):
         else:
             raw = "%s\n%s\n%s" % (self.requestline, self.headers, body)
             text = raw + "\n" + html.unescape(unquote_plus(unquote(raw)))
-        return self._send(200, "<html><pre>%s</pre></html>" % text)
+        # A "wpfd-" name of its own: only the request-repetition check of the feed rejects the honeypot.
+        css = "wpfd-decoy" if MODE == "honeypot" else "dump"
+        return self._send(200, '<html><pre class="%s">%s</pre></html>' % (css, text))
 
     def _send(self, code, body, ct="text/html; charset=utf-8"):
         body = body.encode()
