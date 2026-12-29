@@ -6,7 +6,8 @@ LOT_MODE: vuln | patched
 PRODUCT:  wdv | dtres | ssa | ova | aiengine
 VARIANT:  "", subdir (under /blog), other (another plugin), catchall (every REST call answers [] /
           success), refused (patched code behind an old readme), silent (route gives no answer),
-          theme / assets (no readme)
+          theme / assets (no readme), fixedsilent (fixed release, route gives no answer),
+          plain (AI Engine under plain permalinks), noreadme (under /blog with the readme blocked)
 """
 import json
 import os
@@ -18,7 +19,7 @@ from mocklib import serve
 VULN = os.environ.get("LOT_MODE", "patched") == "vuln"
 PRODUCT = os.environ.get("PRODUCT", "")
 VARIANT = os.environ.get("VARIANT", "")
-BASE = "/blog" if VARIANT == "subdir" else ""
+BASE = "/blog" if VARIANT in ("subdir", "noreadme") else ""
 NONCE = "a1b2c3d4e5"
 
 SLUGS = {
@@ -67,7 +68,7 @@ class Handler(BaseHTTPRequestHandler):
             slug_served, name = slug, "Another Plugin"
         else:
             slug_served = slug
-        if path == f"/wp-content/plugins/{slug_served}/readme.txt" and VARIANT not in ("theme", "assets", "catchall"):
+        if path == f"/wp-content/plugins/{slug_served}/readme.txt" and VARIANT not in ("theme", "assets", "catchall", "noreadme"):
             return self._send(200, f"=== {name} ===\nContributors: noctis\nStable tag: {version}\n\nSample readme.\n", "text/plain")
         if VARIANT == "catchall" and route:
             return self._send(200, "[]")
@@ -79,6 +80,8 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(200, "<html><body>WordPress</body></html>", "text/html")
         if PRODUCT == "ova" and VARIANT == "theme" and path == "/wp-content/themes/em4u/style.css":
             return self._send(200, f"/*\nTheme Name: EM4U\nVersion: {'1.8.6' if VULN else '1.8.7'}\n*/\n", "text/css")
+        if PRODUCT == "wdv" and VARIANT == "other" and route:
+            return self._send(200, {"namespace": "another-plugin/v1", "routes": {"/another-plugin/v1/shortcodes": {}}})
         if PRODUCT == "wdv" and VARIANT != "other":
             if route == "/wdv-one-page-docs/v1":
                 return self._send(200, {"namespace": "wdv-one-page-docs/v1", "routes": {"/wdv-one-page-docs/v1/wdvshortcodes": {}}})
@@ -87,7 +90,7 @@ class Handler(BaseHTTPRequestHandler):
                     return self._forbidden()
                 return self._send(200, [{"id": "1", "title": "Guide", "shortcode": "[wdvdoc id=1]"}])
         if PRODUCT == "ssa" and VARIANT != "other" and route == "/ssa/v1/embed-inner-admin":
-            if VARIANT == "silent":
+            if VARIANT in ("silent", "fixedsilent"):
                 return self._send(503, "Service unavailable", "text/plain")
             if not VULN:
                 return self._forbidden()
@@ -95,17 +98,23 @@ class Handler(BaseHTTPRequestHandler):
         return self._missing()
 
     def do_POST(self):
-        path, _ = self._route()
+        path, route = self._route()
         length = int(self.headers.get("Content-Length") or 0)
         body = self.rfile.read(length)
         if path is None or PRODUCT != "aiengine" or VARIANT == "other":
             return self._missing()
         if VARIANT == "catchall":
             return self._send(200, {"success": True})
-        if path == "/wp-json/mwai/v1/start_session":
+        if VARIANT == "plain":
+            path = route if path == "/index.php" else None
+        elif path.startswith("/wp-json/"):
+            path = path[len("/wp-json"):]
+        else:
+            path = None
+        if path == "/mwai/v1/start_session":
             return self._send(200, {"success": True, "sessionId": "6b333ff1b1d65", "restNonce": NONCE})
-        if path == "/wp-json/mwai-ui/v1/files/delete":
-            if VARIANT == "silent":
+        if path == "/mwai-ui/v1/files/delete":
+            if VARIANT in ("silent", "fixedsilent"):
                 return self._send(503, "Service unavailable", "text/plain")
             if self.headers.get("X-WP-Nonce") != NONCE:
                 return self._forbidden()
