@@ -15,7 +15,9 @@ PLUGINS = {
     "delele-all": ("Delete All Posts", "1.1.1", "1.1.2", True),
     "wordpress-dashboard-twitter": ("WordPress Dashboard Tweeter", "1.3.2", "1.3.3", False),
 }
-CRITICAL = "<title>WordPress &rsaquo; Error</title><p>There has been a critical error on this website.</p>"
+# Error page of a Hebrew site: only the markup is in English.
+CRITICAL = ('<title>WordPress</title><body id="error-page"><div class="wp-die-message">'
+            '<p>\u05d0\u05d9\u05e8\u05e2\u05d4 \u05e9\u05d2\u05d9\u05d0\u05d4.</p></div></body>')
 SETTINGS = ('{"apiKey":false,"authDomain":false,"databaseURL":false,"projectId":false,'
             '"storageBucket":false,"messagingSenderId":false,"appId":false,"publicKey":false}')
 
