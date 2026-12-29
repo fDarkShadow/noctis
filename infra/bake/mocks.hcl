@@ -2516,6 +2516,7 @@ group "default" {
     "interchange-server-detect-mock",
     "interleave-xss-mock",
     "interlogix-truvision-mock",
+    "internal-linking-breeze-mock",
     "interscan-emanager-mock",
     "interscan-viruswall-mock",
     "interspire-articlelive-0881-mock",
@@ -30141,6 +30142,15 @@ target "interlogix-truvision-mock" {
   context    = "../docker/interlogix-truvision-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/interlogix-truvision-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "internal-linking-breeze-mock" {
+  name       = "internal-linking-breeze-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/internal-linking-breeze-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/internal-linking-breeze-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
