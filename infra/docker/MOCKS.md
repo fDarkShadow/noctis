@@ -18547,6 +18547,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## liferay-upload-progress-xss-mock
 - liferay/liferay-upload-progress-poller-xss
 
+## liferay-xss-mock
+- liferay/CVE-2025-43761
+- liferay/CVE-2025-43770
+- liferay/CVE-2025-4388
+- liferay/CVE-2025-4576
+
 ## lifterlms-52717-mock
 - wordpress-lifterlms/CVE-2025-52717
 
@@ -19572,6 +19578,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - ibm-cloud-pak-for-data/CVE-2025-0719
 - wordpress-restaurant-reservations/CVE-2025-11496
 - wordpress-spiritual-gifts-survey/CVE-2025-0688
+
+## lot6351-mock
+- kelio-visio/CVE-2025-1175
+- wordpress-echbay-admin-security/CVE-2025-11885
+- wordpress-vnpay-for-woocommerce/CVE-2025-12017
 
 ## lot6363-wp-mock
 - wordpress-advance-wp-query-search-filter/CVE-2025-14313
@@ -29419,6 +29430,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ukrposhta-lexicata-liferay-mock
 - liferay/CVE-2024-11993
 - liferay/CVE-2025-43742
+- liferay/CVE-2025-43765
 - liferay/CVE-2025-62250
 - wordpress-lexicata/CVE-2024-12069
 - wordpress-woo-ukrposhta/CVE-2024-12049
@@ -31426,6 +31438,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-ars-affiliate-page-mock
 - wordpress-ars-affiliate-page/CVE-2024-12098
 
+## wordpress-artibot-12078-mock
+- wordpress-artibot/CVE-2025-12078
+
 ## wordpress-asset-manager-52326-mock
 - wordpress/asset-manager-upload-version
 
@@ -31918,6 +31933,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-ezoic-mock
 - wordpress-ezoic/CVE-2026-32481
 
+## wordpress-facebook-auto-publish-12064-mock
+- wordpress-facebook-auto-publish/CVE-2025-12064
+
 ## wordpress-fancywp-starter-templates-13924-mock
 - wordpress-fancywp-starter-templates/CVE-2024-13924
 
@@ -32158,6 +32176,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-library-management-system-mock
 - wordpress-library-management-system/CVE-2025-12707
 - wordpress-library-management-system/CVE-2026-12582
+
+## wordpress-linkedin-auto-publish-12077-mock
+- wordpress-linkedin-auto-publish/CVE-2025-12077
 
 ## wordpress-listivo-theme-xss-mock
 - wordpress-listivo-theme/CVE-2024-13867
@@ -33160,6 +33181,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-social-discussions-mock
 - wordpress/wordpress-social-discussions-path-disclosure
 
+## wordpress-social-media-auto-publish-12076-mock
+- wordpress-social-media-auto-publish/CVE-2025-12076
+
 ## wordpress-software-issue-manager-mock
 - wordpress-software-issue-manager/CVE-2026-12877
 
@@ -33562,6 +33586,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-wp-members-mock
 - wordpress-wp-members/wp-members-register-xss
+
+## wordpress-wp-oauth-12021-mock
+- wordpress-wp-oauth/CVE-2025-12021
 
 ## wordpress-wp-photo-album-plus-4037-mock
 - wordpress-wp-photo-album-plus/CVE-2024-4037
@@ -35135,6 +35162,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-mangboard/CVE-2025-12193
 - wordpress-twitter-auto-publish/CVE-2025-12079
 
+## wp-lot6359-mock
+- wordpress-csv-sumotto/CVE-2025-13894
+- wordpress-lesson-plan-book/CVE-2025-13893
+- wordpress-mg-advancedoptions/CVE-2025-13892
+- wordpress-shabat-keeper/CVE-2025-13701
+- wordpress-top-position-google-finance/CVE-2025-13895
+
 ## wp-lot711-2026-mock
 - wordpress-apptha-slider-gallery/CVE-2017-20248
 - wordpress-kittycatfish/CVE-2017-20246
@@ -35651,6 +35685,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-off-canvas-sidebars/CVE-2025-49290
 - wordpress-team-showcase-cm/CVE-2025-49247
 - wordpress-ultimate-reviews/CVE-2025-49266
+
+## wp-xss-lot6355-mock
+- wordpress-accept-stripe-cf7/CVE-2025-12834
+- wordpress-attachments-handler/CVE-2025-12581
+- wordpress-download-html-tinymce-button/CVE-2025-1286
+- wordpress-tainacan/CVE-2025-12746
 
 ## wp-yeepdf-2026-mock
 - wordpress-pdf-for-contact-form-7/CVE-2026-145205
