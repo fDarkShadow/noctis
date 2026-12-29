@@ -1338,6 +1338,7 @@ group "default" {
     "digitalisierungsbox-detect-mock",
     "dir868l-a1-hnap-mock",
     "dir868l-hnap-mock",
+    "dir878-hnap-mock",
     "dir882-hnap-mock",
     "direct-connect-hub-mock",
     "direct-news-mock",
@@ -1391,6 +1392,7 @@ group "default" {
     "dlink-dir816-4190-mock",
     "dlink-dir820lw-mock",
     "dlink-dir823g-mock",
+    "dlink-dir823pro-mock",
     "dlink-dir825-9126-mock",
     "dlink-dir825-mock",
     "dlink-dir850l-hedwig-mock",
@@ -5714,6 +5716,7 @@ group "default" {
     "totalcalendar-mock",
     "totaljs-mock",
     "totemomail-mock",
+    "totolink-a720r-mock",
     "totolink-ex200-mock",
     "totolink-n300rt-mock",
     "totolink-shttpd-mock",
@@ -19593,6 +19596,15 @@ target "dir868l-hnap-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "dir878-hnap-mock" {
+  name       = "dir878-hnap-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dir878-hnap-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dir878-hnap-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "dir882-hnap-mock" {
   name       = "dir882-hnap-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -20065,6 +20077,15 @@ target "dlink-dir823g-mock" {
   context    = "../docker/dlink-dir823g-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dlink-dir823g-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dlink-dir823pro-mock" {
+  name       = "dlink-dir823pro-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dlink-dir823pro-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dlink-dir823pro-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -58723,6 +58744,15 @@ target "totemomail-mock" {
   context    = "../docker/totemomail-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/totemomail-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "totolink-a720r-mock" {
+  name       = "totolink-a720r-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/totolink-a720r-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/totolink-a720r-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
