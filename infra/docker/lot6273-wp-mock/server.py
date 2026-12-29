@@ -3,7 +3,8 @@
 
 LOT_MODE: vuln | patched | other | echo (every reply echoes the request raw).
 LOT_PRODUCT: cam | shortify | handl | clickinfo. LOT_VERSION overrides the announced version.
-LOT_PAGE=none publishes no shortcode page and hides the report form; LOT_SUBDIR serves
+LOT_PAGE=none publishes no shortcode page and hides the report form, LOT_PAGE=second
+only answers the second shortcode search; LOT_SUBDIR serves
 WordPress under that directory.
 """
 import html
@@ -64,7 +65,7 @@ class Handler(BaseHTTPRequestHandler):
         if PRODUCT == "handl" and path == "/":
             if "rest_route" in query:
                 term = query.get("search", [""])[0]
-                ids = {"[utm_": 7, "[handl_landing_page": 8}
+                ids = {"[gclid": 7, "[handl_url": 8} if PAGE == "second" else {"[utm_": 7, "[handl_landing_page": 8}
                 found = PAGE != "none" and term in ids
                 return self._send(200, '[{"id":%d}]' % ids[term] if found else "[]", "application/json")
             page = query.get("page_id", [""])[0] if PAGE != "none" else ""
