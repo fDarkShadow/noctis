@@ -34722,6 +34722,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-members-9231-mock
 - wordpress-wp-members/CVE-2024-9231
 
+## wp-missing-authz-2025-mock
+- ltl-freight-quotes-unishippers/CVE-2025-22289
+- wordpress-awesome-event-booking/CVE-2025-22668
+- wordpress-emi-calculator/CVE-2025-22265
+- wordpress-pallet-packaging/CVE-2025-22285
+- wordpress-vikbooking/CVE-2025-22670
+
 ## wp-mobile-detector-mock
 - wordpress-wp-mobile-detector/CVE-2016-15043
 - wordpress-wp-mobile-detector/wp-mobile-detector-resize-file-write
