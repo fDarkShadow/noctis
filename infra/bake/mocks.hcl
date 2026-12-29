@@ -5232,6 +5232,7 @@ group "default" {
     "siestta-mock",
     "sigmaforms-52705-mock",
     "siklu-etherhaul-mock",
+    "silencesoft-orddd-mock",
     "silex-sitemap-xss-mock",
     "silex-usb-telnet-mock",
     "silex-usb-web-mock",
@@ -6403,7 +6404,6 @@ group "default" {
     "wordpress-2025-lot6069-mock",
     "wordpress-2025-lot6324-mock",
     "wordpress-2025-lot6422-mock",
-    "wordpress-2025-lot6431-mock",
     "wordpress-2026-lot112-mock",
     "wordpress-2026-lot128-mock",
     "wordpress-2026-lot139-mock",
@@ -54564,6 +54564,15 @@ target "siklu-etherhaul-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "silencesoft-orddd-mock" {
+  name       = "silencesoft-orddd-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/silencesoft-orddd-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/silencesoft-orddd-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "silex-sitemap-xss-mock" {
   name       = "silex-sitemap-xss-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -65050,15 +65059,6 @@ target "wordpress-2025-lot6422-mock" {
   context    = "../docker/wordpress-2025-lot6422-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-2025-lot6422-mock:${variant}"]
-  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
-}
-
-target "wordpress-2025-lot6431-mock" {
-  name       = "wordpress-2025-lot6431-mock-${variant}"
-  matrix     = { variant = ["vuln", "patched"] }
-  context    = "../docker/wordpress-2025-lot6431-mock"
-  dockerfile = "Dockerfile.${variant}"
-  tags       = ["noctis/wordpress-2025-lot6431-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

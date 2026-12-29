@@ -27356,6 +27356,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - siklu-etherhaul/CVE-2025-57174
 - siklu-etherhaul/CVE-2025-57176
 
+## silencesoft-orddd-mock
+- wordpress-order-delivery-date-for-woocommerce/CVE-2025-63024
+- wordpress-silencesoft-rss-reader/CVE-2025-60181
+
 ## silex-sitemap-xss-mock
 - silex/silex-sitemap-id-site-xss
 
@@ -31405,10 +31409,6 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - eroom/CVE-2025-49919
 - wordpress-appexperts/CVE-2025-53218
 - wordpress-wp-gmail-smtp/CVE-2025-53232
-
-## wordpress-2025-lot6431-mock
-- wordpress-order-delivery-date-for-woocommerce/CVE-2025-63024
-- wordpress-silencesoft-rss-reader/CVE-2025-60181
 
 ## wordpress-2026-lot112-mock
 - bit-integrations/CVE-2026-15006
