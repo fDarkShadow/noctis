@@ -3254,6 +3254,7 @@ group "default" {
     "lot6351-mock",
     "lot6357-2025-mock",
     "lot6363-wp-mock",
+    "lot6372-mock",
     "lot654-multi-mock",
     "lot678-sqli-mock",
     "lot682-sqli-mock",
@@ -3614,6 +3615,7 @@ group "default" {
     "moodle-1978-mock",
     "moodle-26530-mock",
     "moodle-h5p-template-mock",
+    "moodle-jmol-mock",
     "moodle-mock",
     "moodle-phpcoverage-home-xss-mock",
     "mooncake-106037-mock",
@@ -4350,6 +4352,7 @@ group "default" {
     "pfile-mock",
     "pfsense-default-credentials-mock",
     "pfsense-http-detect-mock",
+    "pfsense-pkg-xss-mock",
     "pfsense-squidclamav-xss-mock",
     "pfsense-wizard-xml-mock",
     "pgadmin-12046-mock",
@@ -6989,6 +6992,7 @@ group "default" {
     "wp-aec-kiosque-mock",
     "wp-aimogen-pro-mock",
     "wp-aimogen-staggs-givewp-readme-mock",
+    "wp-ajax-lot6374-mock",
     "wp-all-in-one-event-calendar-1835-mock",
     "wp-amazon-associate-callback-xss-mock",
     "wp-amerisale-re-edit-xss-mock",
@@ -7387,6 +7391,7 @@ group "default" {
     "wp-videowhisper-1905-mock",
     "wp-videowhisper-4569-mock",
     "wp-viewheadline-sqli-mock",
+    "wp-vikrentitems-xss-mock",
     "wp-visual-builder-xss-mock",
     "wp-vwpresent-4570-mock",
     "wp-w3-total-cache-8724-mock",
@@ -36817,6 +36822,15 @@ target "lot6363-wp-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "lot6372-mock" {
+  name       = "lot6372-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lot6372-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lot6372-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "lot654-multi-mock" {
   name       = "lot654-multi-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -40042,6 +40056,15 @@ target "moodle-h5p-template-mock" {
   context    = "../docker/moodle-h5p-template-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/moodle-h5p-template-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "moodle-jmol-mock" {
+  name       = "moodle-jmol-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/moodle-jmol-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/moodle-jmol-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -46621,6 +46644,15 @@ target "pfsense-http-detect-mock" {
   context    = "../docker/pfsense-http-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/pfsense-http-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "pfsense-pkg-xss-mock" {
+  name       = "pfsense-pkg-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pfsense-pkg-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pfsense-pkg-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -70267,6 +70299,15 @@ target "wp-aimogen-staggs-givewp-readme-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wp-ajax-lot6374-mock" {
+  name       = "wp-ajax-lot6374-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-ajax-lot6374-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-ajax-lot6374-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wp-all-in-one-event-calendar-1835-mock" {
   name       = "wp-all-in-one-event-calendar-1835-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -73846,6 +73887,15 @@ target "wp-viewheadline-sqli-mock" {
   context    = "../docker/wp-viewheadline-sqli-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-viewheadline-sqli-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-vikrentitems-xss-mock" {
+  name       = "wp-vikrentitems-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-vikrentitems-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-vikrentitems-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
