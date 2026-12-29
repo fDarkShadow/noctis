@@ -1500,8 +1500,14 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## avtech-machine-cgi-mock
 - avtech/avtech-machine-cgi-exposure
 
+## avtech-nobody-mock
+- avtech/CVE-2025-34065
+
 ## avtech-search-cgi-mock
 - avtech/CVE-2025-34054
+
+## avtech-ssrf-mock
+- avtech/CVE-2025-34051
 
 ## avtech-verifycode-mock
 - avtech/ip-camera-default-credentials
@@ -6009,6 +6015,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## egd-mock
 - general/egd-service
+
+## egovframework-mock
+- egovframework/CVE-2025-34336
 
 ## egroupware-jscalendar-xss-mock
 - egroupware/egroupware-jscalendar-test-xss
@@ -28502,6 +28511,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## tianqing-mock
 - qianxin-tianqing/CVE-2024-13984
+
+## tibbo-aggregate-mock
+- tibbo-aggregate/CVE-2025-34156
 
 ## tickera-fox-grid-timetics-mock
 - wordpress-currency-switcher/CVE-2024-10640

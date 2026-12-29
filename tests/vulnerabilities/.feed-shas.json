@@ -1,4 +1,8 @@
 {
+  "avtech/CVE-2025-34051.yaml": "344a2d78e1a7f330fd6cf654626581fabd2173266e3320be6be65008d4987a75",
+  "avtech/CVE-2025-34065.yaml": "72dc056666cd79e66ef6465559b0b6431cbf9957d7e72edfc59b3f41a88da39d",
+  "egovframework/CVE-2025-34336.yaml": "4c74bd1e83aa164dbd7e50529c1aa0b90a12834d60c9fc2262c11e4bfc6d9dd4",
+  "tibbo-aggregate/CVE-2025-34156.yaml": "b762216ca98f4a303a9c798ed2a250aec55366c6d01b58db47410087b421300e",
   "wordpress-aio-time-clock-lite/CVE-2025-11758.yaml": "8ce8b6632117c896f68605917ed8fd5b94a1b2188739cb0008093600bf0f2c7c",
   "wordpress-aruba-hispeed-cache/CVE-2025-11725.yaml": "aecd278bad9b61e9e21129880846d7a49461e308f296bcc2c47aa0188fb3cc2c",
   "wordpress-awesome-support/CVE-2025-12641.yaml": "765c3e9590df6b831397e05c731e6bb6a591e3a601b9f6579418391676df7cbd",

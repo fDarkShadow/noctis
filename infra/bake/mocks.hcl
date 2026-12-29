@@ -436,7 +436,9 @@ group "default" {
     "avtech-detect-mock",
     "avtech-dvr-mock",
     "avtech-machine-cgi-mock",
+    "avtech-nobody-mock",
     "avtech-search-cgi-mock",
+    "avtech-ssrf-mock",
     "avtech-verifycode-mock",
     "awcm-1668-mock",
     "awcm-mock",
@@ -1606,6 +1608,7 @@ group "default" {
     "eftp-mock",
     "egallery-uploadify-mock",
     "egd-mock",
+    "egovframework-mock",
     "egroupware-jscalendar-xss-mock",
     "egroupware-mock",
     "ehcp-applyforaccount-mock",
@@ -5625,6 +5628,7 @@ group "default" {
     "ti-wishlist-sqli-mock",
     "tiandy-ipcam-mock",
     "tianqing-mock",
+    "tibbo-aggregate-mock",
     "tickera-fox-grid-timetics-mock",
     "tickets-cad-guest-tables-mock",
     "tickets-cad-sqli-mock",
@@ -11496,12 +11500,30 @@ target "avtech-machine-cgi-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "avtech-nobody-mock" {
+  name       = "avtech-nobody-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/avtech-nobody-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/avtech-nobody-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "avtech-search-cgi-mock" {
   name       = "avtech-search-cgi-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
   context    = "../docker/avtech-search-cgi-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/avtech-search-cgi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "avtech-ssrf-mock" {
+  name       = "avtech-ssrf-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/avtech-ssrf-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/avtech-ssrf-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -21971,6 +21993,15 @@ target "egd-mock" {
   context    = "../docker/egd-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/egd-mock:${variant}"]
+}
+
+target "egovframework-mock" {
+  name       = "egovframework-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/egovframework-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/egovframework-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "egroupware-jscalendar-xss-mock" {
@@ -57908,6 +57939,15 @@ target "tianqing-mock" {
   context    = "../docker/tianqing-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/tianqing-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "tibbo-aggregate-mock" {
+  name       = "tibbo-aggregate-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tibbo-aggregate-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tibbo-aggregate-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
