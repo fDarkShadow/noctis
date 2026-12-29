@@ -5080,6 +5080,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## directory-serve-mock
 - directory-serve/CVE-2026-72569
 
+## directorypro-52748-mock
+- wordpress-directory-pro/CVE-2025-52748
+
 ## directus-mock
 - directus/CVE-2024-27296
 
@@ -6077,6 +6080,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## employee-records-mock
 - employee-records-system/CVE-2021-4462
+
+## emu2-52750-mock
+- wordpress-emu2-email-users/CVE-2025-52750
 
 ## emule-mock
 - emule/CVE-2004-1892
@@ -25419,6 +25425,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-restaurant-reservations/CVE-2026-54830
 - wordpress-vitepos/CVE-2026-54841
 
+## restaurante-52746-mock
+- wordpress-restaurante-theme/CVE-2025-52746
+
 ## restrict-content-mock
 - wordpress-restrict-content/CVE-2026-1321
 
@@ -27939,6 +27948,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - theia/CVE-2026-60009
 - theia/CVE-2026-61891
 
+## themebox-52747-mock
+- wordpress-themebox-theme/CVE-2025-52747
+
 ## themegoods-theme-poi-mock
 - wordpress-altair-theme/CVE-2025-32928
 - wordpress-grandconference-theme/CVE-2025-39354
@@ -28630,6 +28642,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## uicore-elements-mock
 - uicore-elements/CVE-2025-6253
+
+## ujicountdown-52749-mock
+- wordpress-uji-countdown/CVE-2025-52749
 
 ## ukrposhta-lexicata-liferay-mock
 - liferay/CVE-2024-11993
