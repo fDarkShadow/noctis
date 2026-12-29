@@ -782,6 +782,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - andsoft-etms/CVE-2025-59769
 - andsoft-etms/CVE-2025-59770
 - andsoft-etms/CVE-2025-59771
+- andsoft-etms/CVE-2025-59772
+- andsoft-etms/CVE-2025-59773
+- andsoft-etms/CVE-2025-59774
 
 ## angular-base64-upload-mock
 - angular-base64-upload/CVE-2024-42640
@@ -24954,6 +24957,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## phportfolio-mock
 - phportfolio/CVE-2008-4348
+
+## phppgadmin-mock
+- phppgadmin/CVE-2025-60796
 
 ## phpraincheck-mock
 - phpraincheck/CVE-2010-1538

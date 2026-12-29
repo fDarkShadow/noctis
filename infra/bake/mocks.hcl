@@ -4532,6 +4532,7 @@ group "default" {
     "phpnuxbill-mock",
     "phpok-mock",
     "phportfolio-mock",
+    "phppgadmin-mock",
     "phpraincheck-mock",
     "phprecipebook-mock",
     "phproxy-2604-mock",
@@ -48288,6 +48289,15 @@ target "phportfolio-mock" {
   context    = "../docker/phportfolio-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phportfolio-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phppgadmin-mock" {
+  name       = "phppgadmin-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phppgadmin-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phppgadmin-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
