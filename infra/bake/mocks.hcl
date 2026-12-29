@@ -3614,6 +3614,7 @@ group "default" {
     "moodle-1978-mock",
     "moodle-26530-mock",
     "moodle-h5p-template-mock",
+    "moodle-jmol-mock",
     "moodle-mock",
     "moodle-phpcoverage-home-xss-mock",
     "mooncake-106037-mock",
@@ -4350,6 +4351,7 @@ group "default" {
     "pfile-mock",
     "pfsense-default-credentials-mock",
     "pfsense-http-detect-mock",
+    "pfsense-pkg-xss-mock",
     "pfsense-squidclamav-xss-mock",
     "pfsense-wizard-xml-mock",
     "pgadmin-12046-mock",
@@ -40045,6 +40047,15 @@ target "moodle-h5p-template-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "moodle-jmol-mock" {
+  name       = "moodle-jmol-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/moodle-jmol-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/moodle-jmol-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "moodle-mock" {
   name       = "moodle-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -46621,6 +46632,15 @@ target "pfsense-http-detect-mock" {
   context    = "../docker/pfsense-http-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/pfsense-http-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "pfsense-pkg-xss-mock" {
+  name       = "pfsense-pkg-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pfsense-pkg-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pfsense-pkg-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
