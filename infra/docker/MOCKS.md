@@ -7321,6 +7321,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## freewebshop-xss-mock
 - freewebshop/freewebshop-searchfor-xss
 
+## freeweight-mock
+- mettler-toledo-freeweight/CVE-2025-43952
+
 ## freightco-belletrist-themes-mock
 - wordpress-belletrist-theme/CVE-2025-69410
 - wordpress-freightco-theme/CVE-2025-69406
@@ -20304,6 +20307,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## meddream-25374-mock
 - meddream/CVE-2018-25374
 
+## meddream-44000-mock
+- meddream-pacs/CVE-2025-44000
+
 ## meddream-lot6389-mock
 - meddream-pacs/CVE-2025-54852
 - meddream-pacs/CVE-2025-55071
@@ -29580,9 +29586,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ukrposhta-lexicata-liferay-mock
 - liferay/CVE-2024-11993
+- liferay/CVE-2025-2565
 - liferay/CVE-2025-43742
 - liferay/CVE-2025-43765
+- liferay/CVE-2025-43817
 - liferay/CVE-2025-62250
+- liferay/CVE-2025-62264
 - wordpress-lexicata/CVE-2024-12069
 - wordpress-woo-ukrposhta/CVE-2024-12049
 - wordpress-wp-media-optimizer-webp/CVE-2024-12060

@@ -1968,6 +1968,7 @@ group "default" {
     "freeway-3739-mock",
     "freewebshop-mock",
     "freewebshop-xss-mock",
+    "freeweight-mock",
     "freightco-belletrist-themes-mock",
     "fretsweb-lfi-mock",
     "frevvo-mock",
@@ -3448,6 +3449,7 @@ group "default" {
     "measuresoft-scadapro-mock",
     "mec-11349-mock",
     "meddream-25374-mock",
+    "meddream-44000-mock",
     "meddream-lot6389-mock",
     "media-in-spot-page-lfi-mock",
     "mediacrush-mock",
@@ -25333,6 +25335,15 @@ target "freewebshop-xss-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "freeweight-mock" {
+  name       = "freeweight-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/freeweight-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/freeweight-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "freightco-belletrist-themes-mock" {
   name       = "freightco-belletrist-themes-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -38581,6 +38592,15 @@ target "meddream-25374-mock" {
   context    = "../docker/meddream-25374-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/meddream-25374-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "meddream-44000-mock" {
+  name       = "meddream-44000-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/meddream-44000-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/meddream-44000-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
