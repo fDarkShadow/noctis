@@ -3003,6 +3003,7 @@ group "default" {
     "lawo-vtimesync-mock",
     "lawyerdirectory-69181-mock",
     "lazyown-mock",
+    "lb-link-cpe300m-mock",
     "lcdproc-detect-mock",
     "ldap-dflip-flexmls-xss-mock",
     "ldap-mock",
@@ -5362,6 +5363,7 @@ group "default" {
     "spark-mock",
     "sparkleblog-mock",
     "sparkview-mock",
+    "spatialreference-mock",
     "spcdm-10737-mock",
     "speakout-mock",
     "specview-mock",
@@ -7642,6 +7644,7 @@ group "default" {
     "zte-zxv10-4019-mock",
     "zte-zxv10-mock",
     "ztree-mock",
+    "zucchetti-adhoc-mock",
     "zwickroell-tdm-mock",
     "zycoo-system-cmd-mock",
     "zywall-usg-export-mock",
@@ -34525,6 +34528,15 @@ target "lazyown-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "lb-link-cpe300m-mock" {
+  name       = "lb-link-cpe300m-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lb-link-cpe300m-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lb-link-cpe300m-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "lcdproc-detect-mock" {
   name       = "lcdproc-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -55614,6 +55626,15 @@ target "sparkview-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "spatialreference-mock" {
+  name       = "spatialreference-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/spatialreference-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/spatialreference-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "spcdm-10737-mock" {
   name       = "spcdm-10737-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -76085,6 +76106,15 @@ target "ztree-mock" {
   context    = "../docker/ztree-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ztree-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "zucchetti-adhoc-mock" {
+  name       = "zucchetti-adhoc-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/zucchetti-adhoc-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/zucchetti-adhoc-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
