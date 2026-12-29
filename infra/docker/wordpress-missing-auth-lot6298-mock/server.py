@@ -21,7 +21,7 @@ README = {
     "site-notify": ("=== Site Notify  ===", "1.0", "1.1"),
     "hive-support": ("=== Hive Support | AI-Powered Help Desk ===", "1.2.5", "1.2.6"),
     "internal-link-finder": ("=== WordPress Internal Link Optimiser ===", "5.1.2", "5.1.3"),
-    "seo-help": ("=== QC SEO Help for llms.txt, AI Analytics, AI Content Writer ===", "6.7.9", "6.8.0"),
+    "seo-help": ("=== QC SEO Help for llms.txt, AI Analytics, AI Content Writer ===", "6.7.9", "7.0.0"),
 }
 
 AGENT_KEYS = ["ID", "first_name", "last_name", "hs_agent_slack_id", "hs_agent_telegram_id",
