@@ -5,7 +5,7 @@ from mocklib import serve
 
 MODE = os.environ.get("XWIKI_MODE", "patched")
 # vuln / vuln_ctx (served under /xwiki only) / patched / passwd (honeypot)
-VULN_MODE = MODE in ("vuln", "vuln_ctx")
+VULN_MODE = MODE in ("vuln", "vuln_ctx", "vuln_root")
 CTX_ONLY = MODE == "vuln_ctx"
 
 # Honeypot / tarpit mode (TN): every request gets 200 with /etc/passwd + win.ini
@@ -24,6 +24,14 @@ ARITH_RE = re.compile(r'println\("NOCTIS"\+\((\d+)\+(\d+)\)\)')
 # vulnerable macro, escaped (operands only, never their sum) once patched.
 RSS = """<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0"><channel><title>RSS feed for search on [{}]</title></channel></rss>"""
+
+
+# CVE-2026-160819: WikiManager.CreateWiki cleanUp step prints wikiId; the vulnerable page lets it
+# close the HTML macro and run Groovy (the mock only computes the sum).
+VERSION = os.environ.get("XWIKI_VERSION", "16.10.17" if VULN_MODE else "16.10.18")
+WIKI_ID_RE = re.compile(r'\A\{\{/html\}\}\s*\{\{async async="false"\}\}\{\{groovy\}\}println\("NOCTIS"\+\((\d+)\+(\d+)\)\)')
+PAGE = ('<!DOCTYPE html><html data-xwiki-reference="xwiki:{}"><body><div id="xwikicontent">{}</div>'
+        '<div id="xwikiplatformversion">XWiki {}</div></body></html>')
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -45,6 +53,28 @@ class Handler(BaseHTTPRequestHandler):
         parsed = urllib.parse.urlparse(self.path)
         path = parsed.path
         params = urllib.parse.parse_qs(parsed.query)
+
+        page_path = path[len("/xwiki"):] if path.startswith("/xwiki/") else path
+        if MODE in ("vuln_root", "removed") and path == "/xwiki/bin/view/WikiManager/CreateWiki":
+            # A root install reads /xwiki/... as a missing page of a nested space.
+            self._send(404, PAGE.format("xwiki.bin.view.WikiManager.CreateWiki.WebHome", "Not found", VERSION), "text/html")
+            return
+        if not (CTX_ONLY and page_path == path):
+            if page_path == "/bin/login/XWiki/XWikiLogin":
+                self._send(200, PAGE.format("XWiki.XWikiLogin", "Log-in", VERSION), "text/html")
+                return
+            if page_path == "/bin/view/WikiManager/CreateWiki":
+                if MODE == "removed":
+                    self._send(404, PAGE.format("WikiManager.CreateWiki", "The requested page could not be found.", VERSION), "text/html")
+                    return
+                wiki_id = params.get("wikiId", [""])[0]
+                m = WIKI_ID_RE.search(wiki_id)
+                if VULN_MODE and params.get("step") == ["cleanUp"] and m:
+                    content = f"NOCTIS{int(m.group(1)) + int(m.group(2))}"
+                else:
+                    content = html.escape(wiki_id)
+                self._send(200, PAGE.format("WikiManager.CreateWiki", content, VERSION), "text/html")
+                return
 
         solr_paths = ["/bin/get/Main/SolrSearch", "/xwiki/bin/get/Main/SolrSearch"]
         if CTX_ONLY:
