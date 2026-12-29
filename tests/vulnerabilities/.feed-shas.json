@@ -10527,7 +10527,7 @@
   "netscaler/netscaler-web-login.yaml": "10adb5c67e927659957c2d641b01d5d4ba9500d48fc0495f8adc5fc05d23f7b6",
   "netscape-enterprise/netscape-perf-accessible.yaml": "356aa1ae7df99e0d3d8e47db96b62042daa3d190f2216f3115fa99e090cf2445",
   "netsupport-gateway/CVE-2025-34179.yaml": "94293bee1177769298195dfd0a63bc8aef5a8f851a0e69d54c771dfef1533308",
-  "teamcal-neo/CVE-2025-0930.yaml": "86da21dd45ca6bbe7e36ce8731bb0084220b0620cbc7a7cf38e27cbeff76bf8b",
+  "teamcal-neo/CVE-2025-0930.yaml": "1676fbb1456cb14a9a9adfd9d1424655ae3f58986d66f8a41d4c0c3a43c0703c",
   "wordpress-convert-post-types/CVE-2024-31112.yaml": "60c1e89f2dab01117d57aca385139906198b71c23f5562b6910983c5a3dda3b4",
   "wordpress-elex-dynamic-pricing/CVE-2024-31255.yaml": "34f04b2c0ced5075cb5a69400d3a4278916a16fbacb08f62b648b41c67be5a14",
   "wordpress-spider-faq/CVE-2024-31123.yaml": "8a4054972803ff8da71cf5e961c37cba299641356c485ba102c5bf1b374caa18",
