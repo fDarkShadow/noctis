@@ -5,7 +5,7 @@ import html
 import os
 import secrets
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-from urllib.parse import parse_qs, quote, urlsplit
+from urllib.parse import parse_qs, urlsplit
 from mocklib import serve
 
 VULN = os.environ.get("PFSENSE_PKG_MODE", "patched") == "vuln"
@@ -68,8 +68,7 @@ class Handler(BaseHTTPRequestHandler):
                 self._send(200, '<a target="_blank" href="https://www.virustotal.com/gui/file/%s/detection/">'
                            'VirusTotal</a><p>%s</p>' % (value, html.escape(value)))
             else:
-                self._send(200, '<div class="alert-danger">The requested file does not exist.</div>'
-                           '<a href="https://www.virustotal.com/gui/file/%s/detection/">VirusTotal</a>' % quote(value, safe=""))
+                self._send(200, '<div class="alert-danger">The requested file does not exist.</div>')
         else:
             self._send(404, "Not found")
 
