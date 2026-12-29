@@ -28773,6 +28773,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - totolink-ex200/CVE-2024-31816
 - totolink-ex200/CVE-2024-31817
 
+## totolink-lot6314-mock
+- totolink-a720r/CVE-2025-4268
+- totolink-a950rg/CVE-2025-60702
+- totolink-lr1200gb/CVE-2025-60687
+
 ## totolink-n300rt-mock
 - totolink-n300rt/CVE-2025-34319
 
@@ -32364,6 +32369,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-lot6243-mock
 - wordpress-tagdiv-composer/CVE-2025-62031
 - wordpress-thegem/CVE-2025-62041
+- wordpress-togo/CVE-2025-62033
 - wordpress-togo/CVE-2025-62036
 - wordpress-vod-infomaniak/CVE-2025-62020
 - wordpress-yop-poll/CVE-2025-62040
@@ -32381,6 +32387,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-oyster-theme/CVE-2025-69367
 - wordpress-prestige-theme/CVE-2025-69330
 - wordpress-soho-theme/CVE-2025-69368
+
+## wordpress-lot6314-mock
+- wordpress-recipe-card-blocks/CVE-2025-62019
 
 ## wordpress-lot634-mock
 - wordpress-listee/CVE-2025-12981
