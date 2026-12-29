@@ -12028,6 +12028,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - meddream-pacs/CVE-2025-54778
 - meddream-pacs/CVE-2025-54814
 - meddream-pacs/CVE-2025-54817
+- meddream-pacs/CVE-2025-54853
+- meddream-pacs/CVE-2025-54861
+- meddream-pacs/CVE-2025-57786
 - mediawiki/CVE-2012-4377
 - mediawiki/CVE-2012-4378
 - mediawiki/CVE-2012-4379
@@ -13390,6 +13393,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - rconfig/CVE-2021-29004
 - rconfig/CVE-2021-29006
 - rconfig/CVE-2022-44384
+- redaxo/CVE-2025-27412
 - redcap/CVE-2025-23110
 - redcap/CVE-2026-90817
 - redvector/CVE-2026-136168
@@ -13422,6 +13426,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - revive-adserver/CVE-2017-5831
 - revive-adserver/CVE-2017-5832
 - revive-adserver/CVE-2017-5833
+- revive-adserver/CVE-2025-27208
 - revive-adserver/CVE-2025-48987
 - revive-adserver/CVE-2025-55124
 - roundcube/CVE-2015-5381
@@ -14229,6 +14234,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-design-comuni-italia-theme/CVE-2025-1798
 - wordpress-designthemes-reservation/CVE-2025-64221
 - wordpress-devkit-pro/CVE-2026-14378
+- wordpress-digital-license-manager/CVE-2025-2635
 - wordpress-digital-publications-by-supsystic/CVE-2024-33910
 - wordpress-distance-based-shipping-calculator/CVE-2024-56301
 - wordpress-distance-based-shipping-calculator/CVE-2025-26764
@@ -20296,6 +20302,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## meddream-44000-mock
 - meddream-pacs/CVE-2025-44000
+
+## meddream-lot6389-mock
+- meddream-pacs/CVE-2025-54852
+- meddream-pacs/CVE-2025-55071
 
 ## media-in-spot-page-lfi-mock
 - media-in-spot/media-in-spot-page-lfi
