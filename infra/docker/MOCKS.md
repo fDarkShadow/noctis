@@ -34449,6 +34449,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-icons-factory-mock
 - wordpress-icons-factory/CVE-2025-7778
 
+## wp-ideapush-srbtranslatin-wpless-sap-docu-mock
+- sap-netweaver/CVE-2025-31325
+- wordpress-affiliate-links-manager/CVE-2025-27273
+- wordpress-ideapush/CVE-2025-24607
+- wordpress-srbtranslatin/CVE-2025-31421
+- wordpress-wp-less/CVE-2025-31550
+
 ## wp-image-viewer-mock
 - wordpress-image-viewer/CVE-2026-1294
 
