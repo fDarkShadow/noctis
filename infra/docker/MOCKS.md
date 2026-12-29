@@ -18369,6 +18369,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## learnpress-ajax-nonce-mock
 - wordpress-learnpress/CVE-2025-66054
 
+## leed-mock
+- leed/CVE-2026-160697
+
 ## leemons-mock
 - leemons/CVE-2026-157314
 
@@ -18627,6 +18630,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## litmus-mcp-mock
 - litmus-mcp-server/CVE-2025-56405
+
+## little-backup-box-mock
+- little-backup-box/CVE-2026-160872
 
 ## littlephpgallery-mock
 - littlephpgallery/CVE-2010-4406
@@ -19460,6 +19466,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-coupon-affiliates/CVE-2025-54025
 - wordpress-global-gallery/CVE-2025-52721
 - wordpress-wikipedia-preview/CVE-2025-52738
+
+## lot6323-wp-mock
+- wordpress-ahachat-messenger-marketing/CVE-2025-68895
+- wordpress-checkout-gateway-iris/CVE-2025-68542
+- wordpress-depicter/CVE-2025-68558
+- wordpress-icegram/CVE-2025-68507
+- wordpress-sendy/CVE-2025-68564
 
 ## lot654-multi-mock
 - joomla-balbooa-forms/CVE-2021-47930
@@ -27437,6 +27450,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sogo-127111-mock
 - sogo/CVE-2026-127111
 
+## sogo-160954-mock
+- sogo/CVE-2026-160954
+
 ## solarwinds-fsm-detect-mock
 - solarwinds-fsm/solarwinds-fsm-detect
 
@@ -28484,6 +28500,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-tc-testimonial/CVE-2025-49410
 - wordpress-wp-stats-manager/CVE-2025-49400
 
+## testlink-160967-mock
+- testlink/CVE-2026-160967
+
 ## testlink-7668-mock
 - testlink/CVE-2018-7668
 
@@ -28879,6 +28898,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## totolink-ex200-mock
 - totolink-ex200/CVE-2024-31816
 - totolink-ex200/CVE-2024-31817
+
+## totolink-lot6314-mock
+- totolink-a720r/CVE-2025-4268
+- totolink-a950rg/CVE-2025-60702
+- totolink-lr1200gb/CVE-2025-60687
 
 ## totolink-n300rt-mock
 - totolink-n300rt/CVE-2025-34319
@@ -32478,6 +32502,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-lot6243-mock
 - wordpress-tagdiv-composer/CVE-2025-62031
 - wordpress-thegem/CVE-2025-62041
+- wordpress-togo/CVE-2025-62033
 - wordpress-togo/CVE-2025-62036
 - wordpress-vod-infomaniak/CVE-2025-62020
 - wordpress-yop-poll/CVE-2025-62040
@@ -32500,6 +32525,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-ocean-extra/CVE-2025-3472
 - wordpress-wc-frontend-manager/CVE-2025-3780
 - wordpress-woolentor-addons/CVE-2025-3775
+
+## wordpress-lot6314-mock
+- wordpress-recipe-card-blocks/CVE-2025-62019
 
 ## wordpress-lot6318-mock
 - wordpress-optimize-more-images/CVE-2025-67624
