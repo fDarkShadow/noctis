@@ -7255,7 +7255,6 @@ group "default" {
     "wp-xss-lot5303-mock",
     "wp-xss-lot6194-mock",
     "wp-xss-lot6212-mock",
-    "wp-xss-lot6228-mock",
     "wp-yeepdf-2026-mock",
     "wp-zingiri-6506-mock",
     "wp-zingiri-initinc-mock",
@@ -7408,6 +7407,7 @@ group "default" {
     "yabb-mock",
     "yacy-2651-mock",
     "yahoo-messenger-detect-mock",
+    "yahoo-webplayer-lot6228-mock",
     "yamcs-mock",
     "yap-blog-mock",
     "yapig-mock",
@@ -72507,15 +72507,6 @@ target "wp-xss-lot6212-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
-target "wp-xss-lot6228-mock" {
-  name       = "wp-xss-lot6228-mock-${variant}"
-  matrix     = { variant = ["vuln", "patched"] }
-  context    = "../docker/wp-xss-lot6228-mock"
-  dockerfile = "Dockerfile.${variant}"
-  tags       = ["noctis/wp-xss-lot6228-mock:${variant}"]
-  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
-}
-
 target "wp-yeepdf-2026-mock" {
   name       = "wp-yeepdf-2026-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -73876,6 +73867,15 @@ target "yahoo-messenger-detect-mock" {
   context    = "../docker/yahoo-messenger-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/yahoo-messenger-detect-mock:${variant}"]
+}
+
+target "yahoo-webplayer-lot6228-mock" {
+  name       = "yahoo-webplayer-lot6228-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/yahoo-webplayer-lot6228-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/yahoo-webplayer-lot6228-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "yamcs-mock" {
