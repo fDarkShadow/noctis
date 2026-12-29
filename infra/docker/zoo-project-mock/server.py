@@ -2,6 +2,7 @@
 import os
 import re
 from http.server import BaseHTTPRequestHandler, HTTPServer
+from urllib.parse import parse_qs
 from mocklib import serve
 
 MODE = os.environ.get("ZOO_MODE", "patched")
@@ -21,8 +22,22 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
+    def _publish(self):
+        # publish.py of the OGC API stack (CVE-2025-25189): before the fix, a dump of the environment and decoded query.
+        query = self.path.partition("?")[2]
+        body = ""
+        if MODE == "vuln":
+            body = ("Environment variables\n<b>        QUERY_STRING</b>: %s<br/>\n\n%s\n" % (query, parse_qs(query)))
+        elif MODE == "catchall":
+            body = "Environment variables\n" + query + "\n"
+        elif MODE == "other":
+            body = "<p>Unknown job %s</p>\n" % parse_qs(query)
+        self._send(200, body, "text/html")
+
     def do_GET(self):
-        if MODE != "other" and "request=GetCapabilities" in self.path:
+        if self.path.startswith("/cgi-bin/publish.py"):
+            self._publish()
+        elif MODE != "other" and "request=GetCapabilities" in self.path:
             self._send(200, "<wps:Capabilities><ows:Identifier>Gdal_Translate</ows:Identifier></wps:Capabilities>")
         elif self.path.startswith("/temp/") and (MODE == "catchall" or self.path[6:] in OUTPUTS):
             data = PASSWD if MODE == "catchall" else OUTPUTS[self.path[6:]]
