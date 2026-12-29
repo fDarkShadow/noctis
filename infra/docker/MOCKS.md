@@ -27266,6 +27266,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## slider-future-mock
 - wordpress-slider-future/CVE-2026-1405
 
+## slider-onepay-wp-mock
+- wordpress-event-espresso-decaf/CVE-2025-68007
+- wordpress-onepay-payment-gateway/CVE-2025-68016
+- wordpress-seo-booster/CVE-2025-68019
+- wordpress-slider-templates/CVE-2025-68009
+- wordpress-wanotifier/CVE-2025-68020
+
 ## slideshow-gallery-xss-mock
 - wordpress-slideshow-gallery/slideshow-jquery-gallery-randomid-xss
 

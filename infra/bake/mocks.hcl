@@ -5237,6 +5237,7 @@ group "default" {
     "skybox-view-mock",
     "sleekplan-slider-killer-timeline-mock",
     "slider-future-mock",
+    "slider-onepay-wp-mock",
     "slideshow-gallery-xss-mock",
     "slp-tcp-detect-mock",
     "slp-udp-detect-mock",
@@ -54495,6 +54496,15 @@ target "slider-future-mock" {
   context    = "../docker/slider-future-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/slider-future-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "slider-onepay-wp-mock" {
+  name       = "slider-onepay-wp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/slider-onepay-wp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/slider-onepay-wp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
