@@ -930,6 +930,7 @@ group "default" {
     "cloakbrowser-mock",
     "clockify-lite-mock",
     "cloudclassroom-cve-2025-26198-mock",
+    "cloudclassroom-cve-2025-50866-mock",
     "cloudcmd-mock",
     "cloudera-hue-ace-mock",
     "cloudera-manager-config-mock",
@@ -2067,6 +2068,7 @@ group "default" {
     "ghostwriter-dportfolio-mock",
     "gift-cards-lite-11423-mock",
     "gigs-6901-mock",
+    "gitblit-mock",
     "github-enterprise-mock",
     "gitlab-4191-mock",
     "gitlab-85706-mock",
@@ -2513,6 +2515,7 @@ group "default" {
     "inserter-cgi-mock",
     "inspur-hcm-cloud-mock",
     "instantforum-9468-mock",
+    "institute-of-current-students-mock",
     "institutionsdirectory-69184-mock",
     "integra32-mock",
     "intel-amt-5689-mock",
@@ -2565,6 +2568,7 @@ group "default" {
     "ipb-debug-mock",
     "ipecs-cm-detect-mock",
     "ipecs-nms-detect-mock",
+    "ipfire-mock",
     "iplocation-blocker-mock",
     "ipmi-mock",
     "ipmi-v15-mock",
@@ -3525,6 +3529,7 @@ group "default" {
     "microsoft-lync-detect-mock",
     "microsoft-omi-38647-mock",
     "microsoft-ssrs-mock",
+    "microweber-cve-2025-51501-mock",
     "microweber-mock",
     "midi-synth-mock",
     "miele-pst10-mock",
@@ -16030,6 +16035,15 @@ target "cloudclassroom-cve-2025-26198-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "cloudclassroom-cve-2025-50866-mock" {
+  name       = "cloudclassroom-cve-2025-50866-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cloudclassroom-cve-2025-50866-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cloudclassroom-cve-2025-50866-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "cloudcmd-mock" {
   name       = "cloudcmd-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -26210,6 +26224,15 @@ target "gigs-6901-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "gitblit-mock" {
+  name       = "gitblit-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/gitblit-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/gitblit-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "github-enterprise-mock" {
   name       = "github-enterprise-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -30201,6 +30224,15 @@ target "instantforum-9468-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "institute-of-current-students-mock" {
+  name       = "institute-of-current-students-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/institute-of-current-students-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/institute-of-current-students-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "institutionsdirectory-69184-mock" {
   name       = "institutionsdirectory-69184-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -30666,6 +30698,15 @@ target "ipecs-nms-detect-mock" {
   context    = "../docker/ipecs-nms-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ipecs-nms-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ipfire-mock" {
+  name       = "ipfire-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ipfire-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ipfire-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -39261,6 +39302,15 @@ target "microsoft-ssrs-mock" {
   context    = "../docker/microsoft-ssrs-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/microsoft-ssrs-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "microweber-cve-2025-51501-mock" {
+  name       = "microweber-cve-2025-51501-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/microweber-cve-2025-51501-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/microweber-cve-2025-51501-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
