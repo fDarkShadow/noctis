@@ -24689,6 +24689,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## phplinkadmin-mock
 - phplinkadmin/CVE-2009-1024
 
+## phplist-dl-mock
+- phplist/CVE-2025-28073
+
 ## phplist-forward-mock
 - phplist/phplist-forward-message-disclosure
 
@@ -24845,6 +24848,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## phpscheduleit-mock
 - phpscheduleit/CVE-2008-6132
+
+## phpself-xss-plugins-mock
+- wordpress-complag/CVE-2025-14125
+- wordpress-like-dislike-voting/CVE-2025-14129
+- wordpress-post-like-dislike/CVE-2025-14130
+- wordpress-stumble/CVE-2025-14128
+- wordpress-testimonial-master/CVE-2025-14127
 
 ## phpshop-cart-mock
 - phpshop/phpshop-cart-sqli
@@ -27798,6 +27808,15 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## sourcebans-xajax-mock
 - sourcebans/xajax-refreshserver-sqli
+
+## sourcecodester-clinic-queuing-mock
+- sourcecodester-clinic-queuing-system/CVE-2025-2868
+- sourcecodester-clinic-queuing-system/CVE-2025-2869
+- sourcecodester-clinic-queuing-system/CVE-2025-2870
+
+## sourcecodester-hrm-mock
+- sourcecodester-hrm/CVE-2025-40683
+- sourcecodester-hrm/CVE-2025-40684
 
 ## sourcecodester-hrms-mock
 - sourcecodester-hrms/CVE-2025-40685
@@ -32419,6 +32438,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-keap-optin-forms/CVE-2024-13725
 - wordpress-ravpage/CVE-2024-13789
 - wordpress-tagdiv-composer/CVE-2024-13645
+- wordpress-tagdiv-composer/CVE-2025-2804
 
 ## wordpress-lot342-2026-mock
 - wordpress-backup-backup/CVE-2026-39480
