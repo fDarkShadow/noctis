@@ -2205,6 +2205,7 @@ group "default" {
     "hacs-mock",
     "hadoop-yarn-mock",
     "hadsky-mock",
+    "halo-60898-mock",
     "ham3d-4302-mock",
     "hape-pkh-mock",
     "happy-helpdesk-67977-mock",
@@ -4724,6 +4725,7 @@ group "default" {
     "print-invoice-56060-mock",
     "print-shop-pro-mock",
     "printenv-cgi-exposed-mock",
+    "privatebin-64714-mock",
     "prochatrooms-mock",
     "proconos-detect-mock",
     "prodigy-commerce-mock",
@@ -27477,6 +27479,15 @@ target "hadsky-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "halo-60898-mock" {
+  name       = "halo-60898-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/halo-60898-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/halo-60898-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "ham3d-4302-mock" {
   name       = "ham3d-4302-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -50013,6 +50024,15 @@ target "printenv-cgi-exposed-mock" {
   context    = "../docker/printenv-cgi-exposed-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/printenv-cgi-exposed-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "privatebin-64714-mock" {
+  name       = "privatebin-64714-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/privatebin-64714-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/privatebin-64714-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

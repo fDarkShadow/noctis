@@ -1,4 +1,9 @@
 {
+  "halo/CVE-2025-60898.yaml": "9f22bd01d2c28705c07a91c4a4f5a4add54383a5a71c299f30fe26d808119d3a",
+  "privatebin/CVE-2025-64714.yaml": "0d997c868f537eecc5e3ac620481fd55ef979367f5e2fe22444b13d4ee104b29",
+  "wordpress-contact-form-7-recaptcha/CVE-2025-8280.yaml": "420ef5dc4f5ab489fd2237508af18738bce6f9d85d15e534214880b583cd044a",
+  "wordpress-synergy-project-manager/CVE-2025-68898.yaml": "735c5b1f4064b1aa983370cdc08e5972a1c3b27c695afa7b8e71f4a51f99196d",
+  "wordpress-wp-booking-system/CVE-2025-68515.yaml": "8b2ed436aa12ca88af0e0c0ac0f2f7b011b25323ad7854d508163bfe21731ff4",
   "grav/CVE-2025-66309.yaml": "ade329ca1d7e0f89b9841b5de4757aef65340601f56aaa8b8b63f552ec7cad0c",
   "librechat/CVE-2025-66452.yaml": "13d810153d5539f009113d4ac59f6c1ceb54a103be1e756528e25a18d332f2d6",
   "nicegui/CVE-2025-66469.yaml": "629e26ada9cf8819ed66f7220b3dced2f0bd39d875ad31ad8854b0d5d0211a2a",

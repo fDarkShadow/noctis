@@ -8163,6 +8163,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## hadsky-mock
 - hadsky/CVE-2024-30885
 
+## halo-60898-mock
+- halo/CVE-2025-60898
+
 ## ham3d-4302-mock
 - ham3d-shop-engine/CVE-2014-4302
 
@@ -10019,6 +10022,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-contact-form-7-paypal-add-on/CVE-2024-10683
 - wordpress-contact-form-7-paypal-add-on/CVE-2024-29130
 - wordpress-contact-form-7-paypal-add-on/CVE-2024-48021
+- wordpress-contact-form-7-recaptcha/CVE-2025-8280
 - wordpress-contact-form-to-any-api/CVE-2024-7617
 - wordpress-contact-form-to-email/CVE-2025-10019
 - wordpress-content-planner/CVE-2025-23631
@@ -10691,6 +10695,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-super-store-finder/CVE-2025-52720
 - wordpress-support-ticket/CVE-2025-49424
 - wordpress-swp-portfolio/CVE-2025-69375
+- wordpress-synergy-project-manager/CVE-2025-68898
 - wordpress-syntax-highlighter-compress/CVE-2025-68859
 - wordpress-tablesome/CVE-2025-30944
 - wordpress-tabulate/CVE-2024-13223
@@ -10866,6 +10871,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-workreap-theme/CVE-2025-4973
 - wordpress-workreap-theme/CVE-2025-69101
 - wordpress-wp-auctions/CVE-2024-51615
+- wordpress-wp-booking-system/CVE-2025-68515
 - wordpress-wp-bookmarks/CVE-2025-31431
 - wordpress-wp-businessdirectory/CVE-2025-32630
 - wordpress-wp-cardealer/CVE-2025-13764
@@ -25602,6 +25608,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## printenv-cgi-exposed-mock
 - general/printenv-cgi-exposed
+
+## privatebin-64714-mock
+- privatebin/CVE-2025-64714
 
 ## prochatrooms-mock
 - prochatrooms/CVE-2008-6501
