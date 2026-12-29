@@ -35082,6 +35082,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-fancybox/CVE-2025-3662
 - wordpress-relevanssi/CVE-2025-4054
 
+## wp-lot6353-mock
+- wordpress-customer-reviews-collector/CVE-2025-12123
+- wordpress-litespeed-cache/CVE-2025-12450
+- wordpress-mangboard/CVE-2025-12193
+- wordpress-twitter-auto-publish/CVE-2025-12079
+
 ## wp-lot711-2026-mock
 - wordpress-apptha-slider-gallery/CVE-2017-20248
 - wordpress-kittycatfish/CVE-2017-20246
@@ -35215,6 +35221,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-prime-mover/CVE-2026-115806
 
 ## wp-product-table-search-mock
+- wordpress-woo-product-table/CVE-2025-12398
 - wordpress-woo-product-table/CVE-2025-22307
 
 ## wp-property-uploadify-upload-mock
