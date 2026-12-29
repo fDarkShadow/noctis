@@ -3229,6 +3229,7 @@ group "default" {
     "lot6287-mock",
     "lot6305-wp-mock",
     "lot6308-mock",
+    "lot6331-mock",
     "lot654-multi-mock",
     "lot678-sqli-mock",
     "lot682-sqli-mock",
@@ -36524,6 +36525,15 @@ target "lot6308-mock" {
   context    = "../docker/lot6308-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/lot6308-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "lot6331-mock" {
+  name       = "lot6331-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lot6331-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lot6331-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
