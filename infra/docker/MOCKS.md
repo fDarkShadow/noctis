@@ -10162,6 +10162,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-listinghub/CVE-2025-69191
 - wordpress-listingpro/CVE-2025-64376
 - wordpress-listingpro/CVE-2025-64377
+- wordpress-listingpro/CVE-2025-69051
 - wordpress-lms-theme/CVE-2025-52799
 - wordpress-login-with-phone-number/CVE-2024-32832
 - wordpress-login-with-phone-number/CVE-2024-34371
@@ -14401,7 +14402,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-jet-engine/CVE-2026-12360
 - wordpress-jet-engine/CVE-2026-66613
 - wordpress-jigoshop-store-toolkit/CVE-2024-51712
+- wordpress-jnews-frontend-submit/CVE-2025-68904
 - wordpress-jnews-theme/CVE-2024-8682
+- wordpress-jnews-video/CVE-2025-68906
 - wordpress-job-board-light/CVE-2024-43243
 - wordpress-jobboardwp/CVE-2024-10880
 - wordpress-jobify/CVE-2024-52480
@@ -14849,6 +14852,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-pz-linkcard/CVE-2024-0672
 - wordpress-qa-heatmap-analytics/CVE-2024-8513
 - wordpress-qmean/CVE-2025-23428
+- wordpress-qt-kentharadio/CVE-2025-69003
 - wordpress-quform/CVE-2024-8756
 - wordpress-quick-event-manager/CVE-2023-23491
 - wordpress-quick-pagepost-redirect-plugin/CVE-2023-25063
@@ -15208,6 +15212,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-under-construction-page/CVE-2023-0831
 - wordpress-under-construction-page/CVE-2023-0832
 - wordpress-universal-video-player/CVE-2025-31917
+- wordpress-universal-video-player/CVE-2025-69048
 - wordpress-unlimited-timeline/CVE-2025-27008
 - wordpress-unyson/CVE-2022-2219
 - wordpress-updraftplus/CVE-2021-24423
