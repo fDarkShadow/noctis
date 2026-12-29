@@ -364,6 +364,7 @@ group "default" {
     "asterisk-2536-mock",
     "asterisk-guest-mock",
     "astium-mock",
+    "astro-arcade-mcp-mock",
     "astro-sourcemap-mock",
     "astroid-21628-mock",
     "astronrpa-gateway-mock",
@@ -10884,6 +10885,15 @@ target "astium-mock" {
   context    = "../docker/astium-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/astium-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "astro-arcade-mcp-mock" {
+  name       = "astro-arcade-mcp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/astro-arcade-mcp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/astro-arcade-mcp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
