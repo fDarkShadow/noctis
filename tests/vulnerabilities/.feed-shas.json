@@ -1,6 +1,11 @@
 {
+  "wordpress-fv-antispam/CVE-2025-66102.yaml": "59371f91012fe1704b4fb6e9055feb9ac0a35f9e38a8a66817094f3af7d51fbc",
+  "wordpress-hostel/CVE-2025-66119.yaml": "c0b6f5ed82d340d4411e6e29e6f6c8c10164244a77bd2509542fd2ff0fe1de86",
   "wordpress-likert-survey-master/CVE-2025-53426.yaml": "6c992ccdb929d31e59c5fd421d2b29c0905f5944fb9ceb9fdfc85944420b532d",
+  "wordpress-listingpro/CVE-2025-64376.yaml": "6e4d5ace94f3337b504a3f1100092a24094f55493b526c5a436ed44c20c145fa",
   "wordpress-seo-pyramid/CVE-2025-53427.yaml": "36d323e42caac97c01fc0fb9884a8dd4252b6c3ddada8db95601db1b32680ade",
+  "wordpress-sprout-clients/CVE-2025-66118.yaml": "d7be0a6529d754943e209a3fb6295373ff21fea1c9dc99381879099574c98fc3",
+  "wordpress-traveler-theme/CVE-2025-64372.yaml": "bdde4a62f4a72195146f6a53d94fc702bd75d4ecc927e170a3bd43f037093c0c",
   "wordpress-triss-theme/CVE-2025-53423.yaml": "bbf1a16674d26f2aff71ba91c4ad4041b2f1cb123737aaa6c7bc8851bb36afb4",
   "wordpress-adminquickbar/CVE-2025-39464.yaml": "2aa1afd5b4d3d3ba2e8f11938f20a36736da7236072b9a2ee7d7e98149026d84",
   "wordpress-bbpress-simple-advert-units/CVE-2025-53228.yaml": "db00cd69ae583a6fc3e04860d448c6b91f05f44e6ef588b534de2e31dc496fd7",
