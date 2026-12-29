@@ -49,6 +49,9 @@ class Handler(BaseHTTPRequestHandler):
         elif KIND == "dt" and VARIANT and path == "/":
             base = f"/wp-content/plugins/{SLUG}"
             links = f'<script src="{base}/js/jquery.nicescroll.js?ver=2.0"></script>'
+            # Placeholder and timestamp numbers on the plugin's own files are not its version.
+            links += f'<script src="{base}/js/shortcodes.js?ver=1.0"></script>'
+            links += f'<script src="{base}/js/public.js?ver=1.0.1700000000"></script>'
             if VARIANT == "asset":
                 links += f'<link rel="stylesheet" href="{base}/css/front.css?ver={VERSION}" />'
             self._send(200, f'<html><head><meta name="generator" content="WordPress 6.8.2" />{links}</head></html>')
