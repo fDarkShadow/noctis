@@ -30,6 +30,9 @@ class Handler(BaseHTTPRequestHandler):
             # A catch-all that echoes the installer message everywhere.
             return self._send(200, "<html><title>Portal</title>" + NO_URL + "</html>")
         if self.path == "/":
+            if VARIANT == "old":
+                # Releases up to 1.8.1 print "1.6" and must not be probed.
+                return self._send(200, HOME % "1.6")
             return self._send(200, HOME % ("1.16.0" if MODE == "vuln" else "1.16.1"))
         if self.path == "/action.php?action=installPlugin":
             if VARIANT == "blocked":

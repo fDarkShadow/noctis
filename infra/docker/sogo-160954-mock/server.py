@@ -40,11 +40,15 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(200, "<html><title>Portal</title><p>Version 5.0.1</p></html>")
         if self.path != "/SOGo/":
             return self._send(404, "Not found")
-        if MODE == "vuln" and VARIANT != "no-delay":
+        if MODE == "vuln" and VARIANT not in ("no-delay", "sogo2"):
             self._inject()
         head = '<html><title sg-default="SOGo">SOGo</title><link rev="made" href="mailto:support@sogo.nu" />'
         if "Mozilla" not in self.headers.get("User-Agent", ""):
             return self._send(200, head + "<p>Your browser version is currently not supported.</p></html>")
+        if VARIANT == "sogo2":
+            # SOGo 2.x names the about box differently.
+            return self._send(200, head + '<div id="aboutBox" style="display:none;">\n'
+                              '<p>Version 2.3.23 <span class="buildDate">(202610010000)</span></p></div></html>')
         version = "5.12.12" if MODE == "vuln" else "5.12.13"
         self._send(200, head + '<script id="aboutBox.html" type="text/ng-template">\n<md-dialog>\n'
                    '<p><a href="http://sogo.nu/" target="_new">sogo.nu</a></p>\n'
