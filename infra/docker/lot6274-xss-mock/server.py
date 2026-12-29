@@ -107,7 +107,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_lv(self, path, q):
         link = "http://%s/docs/" % self.headers.get("Host", "localhost")
         if q.get("rest_route") == "/wp/v2/pages":
-            found = [] if MODE == "readme" else [{"link": link}]
+            found = [] if MODE == "readme" else [{"link": link, "content": {"rendered": '<div class="library-viewer--container"></div>'}}]
             return self._send(200, json.dumps(found).replace("/", "\\/"), "application/json")
         if path == "/":
             return self._send(200, "<html><link href='/wp-content/themes/x/style.css'></html>")
