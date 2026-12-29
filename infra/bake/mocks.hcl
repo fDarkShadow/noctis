@@ -3435,6 +3435,7 @@ group "default" {
     "measuresoft-scadapro-mock",
     "mec-11349-mock",
     "meddream-25374-mock",
+    "meddream-pacs-xss-mock",
     "media-in-spot-page-lfi-mock",
     "mediacrush-mock",
     "mediahouse-statistics-server-mock",
@@ -38445,6 +38446,15 @@ target "meddream-25374-mock" {
   context    = "../docker/meddream-25374-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/meddream-25374-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "meddream-pacs-xss-mock" {
+  name       = "meddream-pacs-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/meddream-pacs-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/meddream-pacs-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

@@ -1,4 +1,9 @@
 {
+  "diaenergie/CVE-2025-57703.yaml": "135326c4eaff7755311780c91f67d2103516288f60b74c9edd4473811fb2fa97",
+  "meddream-pacs/CVE-2025-57787.yaml": "78b01a1a0c04a8657f1c86cde1d645cd06f310ee34ec1fe037f061bdabea7f1c",
+  "meddream-pacs/CVE-2025-57881.yaml": "c43195b6270e24b3e95b704df7aefe990e191e1900349df3c65de065797f0c47",
+  "meddream-pacs/CVE-2025-58080.yaml": "83997819a0abfd3a905d58f6de22e1672602af2c031374f596fa5fbdd244acf9",
+  "meddream-pacs/CVE-2025-58087.yaml": "6a6a3b96c89331e7e2085fe66c1b4abf4dc48a2707e805761fbd032fce11d26c",
   "wordpress-advance-wp-query-search-filter/CVE-2025-14313.yaml": "42ce47a8293aa6fab66cf1c18b8c33e0a7a2b024fdc9f0533212b9014ed7d82e",
   "wordpress-wp-rss-aggregator/CVE-2025-14375.yaml": "ad44bc19c228cbec807ab0180893ba1e03c47214dfa5314e2a23d564381c6726",
   "wordpress-hblpay-payment-gateway-for-woocommerce/CVE-2025-14875.yaml": "33f454952d11a8ecc0f549e9df01250ef513cd004ac85fff64d09669fddd4b04",
