@@ -34708,6 +34708,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-mobile-phone-login/CVE-2025-10484
 - wordpress-restrict-content/CVE-2025-14844
 
+## wp-lot6286-mock
+- wordpress-give/CVE-2025-11227
+- wordpress-integrate-dynamics-365-crm/CVE-2025-10746
+- wordpress-reviewx/CVE-2025-10736
+- wordpress-supportcandy/CVE-2025-10658
+
 ## wp-lot6290-mock
 - wordpress-acf-extended/CVE-2025-15463
 - wordpress-responsive-add-ons/CVE-2025-15488
