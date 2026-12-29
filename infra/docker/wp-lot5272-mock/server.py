@@ -50,7 +50,7 @@ class Handler(BaseHTTPRequestHandler):
                 if MODE == "libs":
                     return self._send(200, page(SLUG, "5.3.6", "assets/js/extra/swiper.min.js"))
                 if MODE == "core":
-                    return self._send(200, page(SLUG, "5.5.3") + '<script src="/wp-includes/js/jquery/a.js?ver=5.5.3"></script>')
+                    return self._send(200, page(SLUG, "5.5.3") + '<script src="/wp-includes/js/wp-embed.min.js?ver=5.5.3"></script>')
                 return self._send(200, page(SLUG, version))
         elif MODE != "free" and path == f"{DIR}/wp-content/plugins/{SLUG}/readme.txt":
             title = "Some Other Plugin" if MODE == "other" else TITLE
