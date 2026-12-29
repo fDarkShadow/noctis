@@ -3,7 +3,7 @@
 
 MOCK_CASE picks the plugin (icegram, iris, sendy, depicter, ahachat).
 MOCK_MODE: vuln, patched, inactive (vulnerable readme, hooks not registered), filtered (vulnerable readme,
-admin-ajax refused by a filter), stale (Depicter refuses visitors but its readme still shows 4.0.4) or catchall
+admin-ajax refused by a filter), too_old (IRIS 1.0, before the affected code), stale (Depicter refuses visitors but its readme still shows 4.0.4) or catchall
 (another product that answers with a readme and a 400 error of its own).
 """
 import os
@@ -58,6 +58,8 @@ class Handler(BaseHTTPRequestHandler):
             if MODE == "catchall":
                 return self._send(200, readme("Other Plugin", "1.0", "1.0"), "text/plain")
             text = fixed if MODE == "patched" else old
+            if MODE == "too_old":
+                text = readme("Checkout Gateway for IRIS", "1.0", "1.0.0")
             if text is None:
                 return self._send(404, "Not found")
             return self._send(200, text, "text/plain; charset=UTF-8")
