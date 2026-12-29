@@ -2038,6 +2038,8 @@ group "default" {
     "geo-my-wp-85200-mock",
     "geoclassifieds-49475-mock",
     "geonetwork-mock",
+    "geoserver-21621-mock",
+    "geoserver-58175-mock",
     "geoserver-entity-mock",
     "geoserver-mock",
     "geoserver-xxe-mock",
@@ -2837,6 +2839,7 @@ group "default" {
     "jung-smart-visu-traversal-mock",
     "juniper-junos-mock",
     "juniper-screenos-mock",
+    "junos-ftp-mock",
     "junos-snmp-version-mock",
     "junos-space-default-credentials-mock",
     "junos-space-detect-mock",
@@ -5671,6 +5674,7 @@ group "default" {
     "tikiwiki-flv-stream-mock",
     "tileserver-php-mock",
     "timelive-filedownload-mock",
+    "timetics-5919-mock",
     "timetics-wp-mock",
     "timetrax-mock",
     "timthumb-mock",
@@ -25881,6 +25885,24 @@ target "geonetwork-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "geoserver-21621-mock" {
+  name       = "geoserver-21621-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/geoserver-21621-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/geoserver-21621-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "geoserver-58175-mock" {
+  name       = "geoserver-58175-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/geoserver-58175-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/geoserver-58175-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "geoserver-entity-mock" {
   name       = "geoserver-entity-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -33031,6 +33053,14 @@ target "juniper-screenos-mock" {
   context    = "../docker/juniper-screenos-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/juniper-screenos-mock:${variant}"]
+}
+
+target "junos-ftp-mock" {
+  name       = "junos-ftp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/junos-ftp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/junos-ftp-mock:${variant}"]
 }
 
 target "junos-snmp-version-mock" {
@@ -58364,6 +58394,15 @@ target "timelive-filedownload-mock" {
   context    = "../docker/timelive-filedownload-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/timelive-filedownload-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "timetics-5919-mock" {
+  name       = "timetics-5919-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/timetics-5919-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/timetics-5919-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
