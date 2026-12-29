@@ -147,6 +147,7 @@ group "default" {
     "airlink101-skyipcam-mock",
     "airlive-mock",
     "airplay-info-mock",
+    "airpointer-mock",
     "aistore-mock",
     "ait-core-mock",
     "ait-csv-upload-mock",
@@ -5580,6 +5581,7 @@ group "default" {
     "ten-framework-mock",
     "tenable-nessus-detect-mock",
     "tenda-getimage-mock",
+    "tenda-rx2-pro-mock",
     "tenda-w15e-config-mock",
     "tensei-mock",
     "tenweb-contacts-version-5181-mock",
@@ -8919,6 +8921,15 @@ target "airplay-info-mock" {
   context    = "../docker/airplay-info-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/airplay-info-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "airpointer-mock" {
+  name       = "airpointer-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/airpointer-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/airpointer-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -57517,6 +57528,15 @@ target "tenda-getimage-mock" {
   context    = "../docker/tenda-getimage-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/tenda-getimage-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "tenda-rx2-pro-mock" {
+  name       = "tenda-rx2-pro-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tenda-rx2-pro-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tenda-rx2-pro-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
