@@ -156,8 +156,6 @@
   "wordpress-infunding/CVE-2025-23768.yaml": "9aa82de646321805e2b50baec9e253ef2de824bd201ab6f33bdff9591cb9e3d2",
   "wordpress-emarksheet/CVE-2025-23599.yaml": "1037fdfe20894eb913ca9d15bd19b8bfd7d19e54404b5f4813f67aa898b4674e",
   "wordpress-en-masse/CVE-2025-23707.yaml": "c2b6640dc5257e2824a575dd81945796e173952158ce7f92a4b27499979b32b0",
-  "wordpress-featured-page-widget/CVE-2025-22569.yaml": "89c9d09e7066a7ffeb4169e4945893d9e3e73fe85812edefc4d510209ead60e4",
-  "wordpress-felan-framework/CVE-2025-22741.yaml": "a0c86bdcdb1dff579f37ca0ee0db5f8e6df23857b69d41615bb3561fa76905ea",
   "wordpress-formatted-post/CVE-2025-23709.yaml": "8841bf82339c187ad9f897358d6c4f25f1cfd6811cf6fb00684f622f66ca0d75",
   "wordpress-gallerio/CVE-2025-23629.yaml": "3d3afefb8b02a00a1535863e337f64c7dc3614364363c4a7e78670c630223bca",
   "wordpress-geodigs/CVE-2025-23628.yaml": "017a96955d8637fabb0eed2fb61c4f6ca66b29bf7d5b1465ef30f7f7805fe182",
