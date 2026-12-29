@@ -5674,6 +5674,8 @@
   "wordpress-klarna-payments/CVE-2024-30477.yaml": "e9e3e1c5cd0e64aa3a6778dcf1e3fd0fbe8a399670b1bc8f88a4f6d15c8e9bbc",
   "wordpress-mycred/CVE-2024-43214.yaml": "242042cf3bfdfd14ad1e10cdde6891476e9f7ee7f60e616e194132f6debd25ac",
   "wordpress-wholesale-for-woocommerce/CVE-2024-30469.yaml": "c66a599c835c25edaffe36691785fb42a7ff47caff5886d4023bd1da8aad3333",
+  "dasan-gpon/CVE-2025-44178.yaml": "d7c5e954e86d8112ccb6cdd09c348cec3320615f2e537bb96a86e500a585ce84",
+  "wordpress-custom-pc-builder-lite/CVE-2025-43838.yaml": "258e08a3201d76fdde225805e9f76cea7990614a184a1a5e36e7627b2170cee2",
   "hikvision/CVE-2017-7921.yaml": "fcfee4dbe294dc0270ee504a55552bc6f001231bf5f86d6f04ea67703401ddc2",
   "hikvision/CVE-2021-36260.yaml": "6893c167c1e7847a918aceeaa5eed4870413100dc5e7882b95911ac69b21cb7c",
   "hikvision/CVE-2025-34067.yaml": "99b8875a609504e97726c18d5b5f15b5d92e596a89e216acd2168f94bf485b57",
