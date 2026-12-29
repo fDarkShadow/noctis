@@ -10042,6 +10042,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-hash-form/CVE-2024-5085
 - wordpress-hdforms/CVE-2025-68912
 - wordpress-hellofollowers/CVE-2025-52770
+- wordpress-hide-my-wp-wpwave/CVE-2025-69098
 - wordpress-hkdev-maintenance-mode/CVE-2024-1478
 - wordpress-hkdev-maintenance-mode/CVE-2024-32708
 - wordpress-hockeydata-los/CVE-2025-26889
@@ -10097,6 +10098,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-jet-search/CVE-2025-49930
 - wordpress-jet-search/CVE-2025-49931
 - wordpress-jk-html-to-pdf/CVE-2025-22547
+- wordpress-jobbank/CVE-2025-69085
 - wordpress-jobify/CVE-2025-67916
 - wordpress-jp-students-result-premium/CVE-2025-31916
 - wordpress-jquery-archive-list-widget/CVE-2025-54726
@@ -10314,6 +10316,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-puca-theme/CVE-2025-30992
 - wordpress-push-notification-for-post-and-buddypress/CVE-2024-12407
 - wordpress-putter-theme/CVE-2025-69147
+- wordpress-qreatix-theme/CVE-2025-69104
 - wordpress-quick-event-manager/CVE-2026-84847
 - wordpress-quick-localization/CVE-2025-30607
 - wordpress-quirky-theme/CVE-2026-54857
@@ -10750,6 +10753,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-zarinpal-paid-downloads/CVE-2024-13543
 - wordpress-zikzag-core/CVE-2025-49886
 - wordpress-zita/CVE-2024-54369
+- wordpress-zorka-theme/CVE-2025-69096
 - wordpress-zynith-seo/CVE-2024-32562
 - wordpress-zynith-seo/CVE-2024-43939
 - wp-extended/CVE-2024-37259
