@@ -3,11 +3,13 @@
 import html
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
-from urllib.parse import parse_qs, unquote, urlsplit
+from urllib.parse import parse_qs, unquote, unquote_plus, urlsplit
 from mocklib import serve
 
 # vuln | patched | other (readmes and assets of something else) | echo (every page prints its
 # query) | escaped (old WP File Download release whose search page escapes the value)
+# | honeypot (every reply repeats the request, raw then decoded) | dump (every reply lists the
+# decoded parameters) -- neither of the last two is a WordPress
 MODE = os.environ.get("AGWP_MODE") or os.environ.get("AGWP_BASE", "patched")
 PLUGINS = {
     "martins-free-and-easy-ad-network-get-more-visitors": (
@@ -20,6 +22,19 @@ class Handler(BaseHTTPRequestHandler):
     def log_message(self, *args):
         pass
 
+    def _repeat(self, body):
+        """Replies of the two non-WordPress echo servers."""
+        if MODE == "dump":
+            pairs = parse_qs(urlsplit(self.path).query)
+            pairs.update(parse_qs(body))
+            text = "".join("[%s] => %s\n" % (k, unquote(v[0])) for k, v in pairs.items())
+        else:
+            raw = "%s\n%s\n%s" % (self.requestline, self.headers, body)
+            text = raw + "\n" + html.unescape(unquote_plus(unquote(raw)))
+        # A "wpfd-" name of its own: only the request-repetition check of the feed rejects the honeypot.
+        css = "wpfd-decoy" if MODE == "honeypot" else "dump"
+        return self._send(200, '<html><pre class="%s">%s</pre></html>' % (css, text))
+
     def _send(self, code, body, ct="text/html; charset=utf-8"):
         body = body.encode()
         self.send_response(code)
@@ -29,6 +44,8 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
     def do_GET(self):
+        if MODE in ("honeypot", "dump"):
+            return self._repeat("")
         url = urlsplit(self.path)
         name = parse_qs(url.query).get("userName", [""])[0]
         if MODE == "echo":
@@ -60,6 +77,8 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         length = int(self.headers.get("Content-Length") or 0)
         raw = self.rfile.read(length).decode("utf-8", "replace")
+        if MODE in ("honeypot", "dump"):
+            return self._repeat(raw)
         if MODE == "echo":
             return self._send(200, '<div class="wpfd">%s</div>' % raw)
         form = parse_qs(raw)

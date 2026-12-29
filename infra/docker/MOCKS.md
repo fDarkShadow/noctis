@@ -18258,6 +18258,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## kyocera-printer-http-detect-mock
 - kyocera/kyocera-printer-http-detect
 
+## l6358-closed-plugins-mock
+- wordpress-justclick-subscriber/CVE-2025-13676
+- wordpress-mylco/CVE-2025-13626
+- wordpress-overstock-affiliate-links/CVE-2025-13624
+- wordpress-twitscription/CVE-2025-13623
+- wordpress-wp-sos-donate/CVE-2025-13625
+
 ## laborator-route-mock
 - wordpress-oxygen-theme/CVE-2025-12886
 
@@ -22400,6 +22407,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## netcore-ubus-mock
 - netcore/CVE-2026-101000
 
+## netdata-mock
+- netdata/CVE-2025-71385
+
 ## netdecision-1464-mock
 - netdecision/CVE-2012-1464
 
@@ -25120,6 +25130,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## podcast-generator-xss-mock
 - podcast-generator/podcast-generator-themes-xss
 
+## podinfo-mock
+- podinfo/CVE-2025-70849
+
 ## podlove-13001-mock
 - podlove-publisher/CVE-2025-10147
 - podlove-publisher/CVE-2026-13001
@@ -27443,6 +27456,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-rankie/CVE-2025-39487
 - wordpress-smart-notification/CVE-2025-39478
 
+## sms4wp-rtmkit-hubbub-mock
+- wordpress-rometheme/CVE-2025-12473
+- wordpress-sms4wp/CVE-2025-12580
+- wordpress-social-pug/CVE-2025-12471
+
 ## smsalert-116386-mock
 - wordpress-sms-alert/CVE-2026-116386
 
@@ -29734,6 +29752,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## vegadns-axfr-get-mock
 - vegadns/vegadns-axfr-get-command-injection
 
+## vembu-bdrsuite-mock
+- vembu-bdrsuite/CVE-2025-71451
+- vembu-bdrsuite/CVE-2025-71452
+
 ## verax-nms-1350-mock
 - verax-nms/CVE-2013-1350
 
@@ -30823,6 +30845,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## woocommerce-blocks-mock
 - wordpress/CVE-2021-32789
+
+## wooexim-shopbuilder-mock
+- wordpress-shopbuilder/CVE-2025-13456
+- wordpress-woo-customers-manager/CVE-2025-13369
+- wordpress-wooexim/CVE-2025-1288
+- wordpress-woomotiv/CVE-2025-13137
 
 ## woolentor-lfi-mock
 - wordpress-woolentor-addons/CVE-2025-12493
