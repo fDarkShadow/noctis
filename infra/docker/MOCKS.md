@@ -7647,6 +7647,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - glpi/CVE-2025-66417
 
 ## glpi-inventory-mock
+- glpi/CVE-2025-21627
 - glpi/CVE-2025-24799
 - glpi/CVE-2025-64516
 
@@ -18044,6 +18045,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ksenia-lares-mock
 - ksenia-lares/CVE-2025-15111
+
+## ksher-opsi-tweeter-lot6292-mock
+- wordpress-dashboard-tweeter/CVE-2025-23906
+- wordpress-delete-all-posts/CVE-2025-23773
+- wordpress-ksher-payment/CVE-2025-22730
+- wordpress-push-notification-for-post-and-buddypress/CVE-2025-23771
+- wordpress-woo-ups-pickup/CVE-2025-23766
 
 ## kstats-wowhead-mock
 - wordpress-document-management-system/CVE-2025-46448
@@ -34668,6 +34676,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-acf-extended/CVE-2025-14533
 - wordpress-mobile-phone-login/CVE-2025-10484
 - wordpress-restrict-content/CVE-2025-14844
+
+## wp-lot6290-mock
+- wordpress-acf-extended/CVE-2025-15463
+- wordpress-responsive-add-ons/CVE-2025-15488
 
 ## wp-lot631-mock
 - popup-builder-block/CVE-2025-13192
