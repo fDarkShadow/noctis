@@ -7328,6 +7328,7 @@ group "default" {
     "wpstorecart-3576-mock",
     "wpstorecart-84099-mock",
     "wpswings-49265-mock",
+    "wpt-lot6268-mock",
     "wpticket-15011-mock",
     "wptobe-signinup-mock",
     "wptouch-path-disclosure-mock",
@@ -73199,6 +73200,15 @@ target "wpswings-49265-mock" {
   context    = "../docker/wpswings-49265-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wpswings-49265-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wpt-lot6268-mock" {
+  name       = "wpt-lot6268-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wpt-lot6268-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wpt-lot6268-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
