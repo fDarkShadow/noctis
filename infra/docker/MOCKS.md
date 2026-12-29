@@ -19208,6 +19208,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - signalk/CVE-2025-68620
 - wordpress-zombify/CVE-2025-8387
 
+## lot6242-mock
+- support-board/CVE-2025-60182
+- wordpress-simple-finance-calculator/CVE-2025-60246
+- wordpress-tableon/CVE-2025-60244
+- wordpress-theme-sonaar/CVE-2025-59560
+- wordpress-workscout-core/CVE-2025-59571
+
 ## lot6247-mock
 - wordpress-avcp/CVE-2025-64260
 - wordpress-grandconference-custom-post/CVE-2025-64224
