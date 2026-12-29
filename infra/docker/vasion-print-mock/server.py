@@ -1,12 +1,17 @@
 #!/usr/bin/env python3
-"""Vasion Print (PrinterLogic) Virtual Appliance mock. VASION_MODE=vuln (20.0.2140), patched (20.0.2253) or other."""
+"""Vasion Print (PrinterLogic) Virtual Appliance mock. VASION_MODE=vuln (20.0.2140), patched (20.0.2253),
+vuln_badge (20.0.1976), badge_fixed (20.0.2014) or other."""
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
 from mocklib import serve
 
 MODE = os.environ.get("VASION_MODE", "patched")
-APP, HOST = ("20.0.2140", "22.0.893") if MODE == "vuln" else ("20.0.2253", "22.0.913")
+APP, HOST = {
+    "vuln": ("20.0.2140", "22.0.893"),
+    "vuln_badge": ("20.0.1976", "22.0.843"),
+    "badge_fixed": ("20.0.2014", "22.0.862"),
+}.get(MODE, ("20.0.2253", "22.0.913"))
 
 
 class Handler(BaseHTTPRequestHandler):
