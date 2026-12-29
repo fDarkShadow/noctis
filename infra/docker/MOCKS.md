@@ -19269,6 +19269,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-sweetdate-core/CVE-2025-69140
 - wordpress-trendytravel-theme/CVE-2025-69153
 
+## lot6275-mock
+- wordpress-disqus-popular-posts/CVE-2025-22705
+- wordpress-emailshroud/CVE-2025-23456
+- wordpress-mass-custom-fields-manager/CVE-2025-23430
+- wordpress-snippy/CVE-2025-23803
+- wordpress-wp-service-payment-form-authorizenet/CVE-2025-23804
+
 ## lot654-multi-mock
 - joomla-balbooa-forms/CVE-2021-47930
 - opencart-tmd-vendor-system/CVE-2021-47928
