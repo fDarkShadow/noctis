@@ -9,7 +9,7 @@ from urllib.parse import parse_qs, urlsplit
 from mocklib import serve
 
 MODE = os.environ.get("HALO_MODE", "patched")
-VERSION = "2.21.10" if MODE == "vuln" else "2.22.14"
+VERSION = os.environ.get("HALO_VERSION", "2.21.10" if MODE == "vuln" else "2.22.14")
 VIA_URI = "/apis/api.storage.halo.run/v1alpha1/thumbnails/-/via-uri"
 
 
