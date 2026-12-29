@@ -18364,6 +18364,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## learnpress-ajax-nonce-mock
 - wordpress-learnpress/CVE-2025-66054
 
+## leed-mock
+- leed/CVE-2026-160697
+
 ## leemons-mock
 - leemons/CVE-2026-157314
 
@@ -18622,6 +18625,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## litmus-mcp-mock
 - litmus-mcp-server/CVE-2025-56405
+
+## little-backup-box-mock
+- little-backup-box/CVE-2026-160872
 
 ## littlephpgallery-mock
 - littlephpgallery/CVE-2010-4406
@@ -27436,6 +27442,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sogo-127111-mock
 - sogo/CVE-2026-127111
 
+## sogo-160954-mock
+- sogo/CVE-2026-160954
+
 ## solarwinds-fsm-detect-mock
 - solarwinds-fsm/solarwinds-fsm-detect
 
@@ -28482,6 +28491,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-sensorpress/CVE-2025-49409
 - wordpress-tc-testimonial/CVE-2025-49410
 - wordpress-wp-stats-manager/CVE-2025-49400
+
+## testlink-160967-mock
+- testlink/CVE-2026-160967
 
 ## testlink-7668-mock
 - testlink/CVE-2018-7668
