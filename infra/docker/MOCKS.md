@@ -17693,6 +17693,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-jupiterx-core/CVE-2026-39490
 - wordpress-metform-pro/CVE-2026-24611
 
+## k3s-mock
+- k3s/CVE-2025-46599
+
 ## kace-mock
 - kace/CVE-2025-32975
 
@@ -23107,6 +23110,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## openinferno-oiblogs-mock
 - openinferno/openinferno-oiblogs-loadscripts-lfi
+
+## openkilda-mock
+- openkilda/CVE-2025-54992
 
 ## openmage-custom-options-mock
 - openmage/CVE-2026-128046
@@ -29334,6 +29340,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## vdg-security-sense-mock
 - vdg-security-sense/CVE-2014-9452
 
+## vdo-ninja-mock
+- vdo-ninja/CVE-2025-62613
+
 ## veeam-mock
 - veeam/CVE-2024-40711
 
@@ -29694,6 +29703,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## watchguard-ike-mock
 - watchguard-firebox/CVE-2025-1545
+- watchguard-firebox/CVE-2025-6999
 - watchguard-firebox/CVE-2026-1498
 - watchguard-firebox/CVE-2026-93865
 
