@@ -22102,6 +22102,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## netgear-wnr2000-detect-mock
 - netgear-wnr2000/netgear-wnr2000-detect
 
+## netgsm-codecolorer-lot6254-mock
+- wordpress-codecolorer/CVE-2025-68012
+- wordpress-export-media-urls/CVE-2025-68037
+- wordpress-farazsms/CVE-2025-68031
+- wordpress-gls-shipping-for-woocommerce/CVE-2025-68011
+- wordpress-netgsm/CVE-2025-68010
+
 ## netgsm-xss-mock
 - wordpress-netgsm/CVE-2024-32544
 
