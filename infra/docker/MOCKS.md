@@ -6262,6 +6262,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - esmira/CVE-2026-159441
 
 ## espocrm-mock
+- espocrm/CVE-2025-52575
 - espocrm/espocrm-installer-reinstall-xss
 
 ## essb-bear-contest-mock
@@ -28753,6 +28754,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## totolink-shttpd-mock
 - totolink-a3300r/CVE-2025-52046
 - totolink-x6000r/CVE-2025-52053
+- totolink-x6000r/CVE-2025-52284
 
 ## totolink-t6-mock
 - totolink-t6/CVE-2025-7862

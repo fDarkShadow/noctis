@@ -82,8 +82,14 @@ ERRORS_TPL = """<header class="panel-heading">
 \t}})
 </script>"""
 
+# Login page client script (CVE-2025-52575): the release build date opens the file (9.1.6 / 9.1.7).
+ASSET = os.environ.get("ESPOCRM_ASSET", "client/lib/espo.js")
+BUILD = os.environ.get("ESPOCRM_BUILD", "2025-06-16" if VULN_MODE else "2025-06-24")
+TITLE = os.environ.get("ESPOCRM_TITLE", "EspoCRM")   # another product serving the same script
+
 LOGIN_PAGE = (
-    "<!doctype html><html><head><title>EspoCRM</title></head><body>"
+    f"<!doctype html><html><head><title>{TITLE}</title>"
+    f'<script src="{ASSET}?r=1798516958" data-base-path=""></script></head><body>'
     '<div id="container"></div><footer><p class="credit small">&copy; 2014 '
     '<a href="http://www.espocrm.com">EspoCRM</a></p></footer></body></html>'
 )
@@ -126,6 +132,8 @@ class Handler(BaseHTTPRequestHandler):
             self._installer(parse_qs(url.query))
         elif url.path in (f"{BASE}/", f"{BASE}/index.php"):
             self._send(200, LOGIN_PAGE)
+        elif url.path == f"{BASE}/{ASSET}":
+            self._send(200, f"/*! espocrm {BUILD} */\nvar Espo={{}};", "application/javascript")
         else:
             self._send(404, "Not found", "text/plain")
 
