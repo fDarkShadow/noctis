@@ -2012,6 +2012,7 @@ group "default" {
     "geccbblite-mock",
     "geeklog-1470-mock",
     "geekybot-mock",
+    "gefen-webfwc-mock",
     "gegabyte-nge-joomla-mock",
     "gemitel-mock",
     "gen3c-mock",
@@ -3045,6 +3046,7 @@ group "default" {
     "limny-mock",
     "linear-emerge-7256-mock",
     "linear-emerge-9441-mock",
+    "linet-guppy-wp-mock",
     "link-library-xss-mock",
     "link-station-pro-login-mock",
     "linkid-mock",
@@ -25614,6 +25616,15 @@ target "geekybot-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "gefen-webfwc-mock" {
+  name       = "gefen-webfwc-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/gefen-webfwc-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/gefen-webfwc-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "gegabyte-nge-joomla-mock" {
   name       = "gegabyte-nge-joomla-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -34853,6 +34864,15 @@ target "linear-emerge-9441-mock" {
   context    = "../docker/linear-emerge-9441-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/linear-emerge-9441-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "linet-guppy-wp-mock" {
+  name       = "linet-guppy-wp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/linet-guppy-wp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/linet-guppy-wp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
