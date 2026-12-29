@@ -2967,6 +2967,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## chamilo-45144-mock
 - chamilo/CVE-2026-45144
 
+## chamilo-52475-mock
+- chamilo/CVE-2025-52475
+
 ## chamilo-cstudio-mock
 - chamilo/CVE-2026-45140
 
@@ -26439,6 +26442,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - safenet-sentinel/CVE-2007-6483
 
 ## sage-dpw-mock
+- sage-dpw/CVE-2025-51531
 - sage-dpw/CVE-2025-51532
 
 ## sage-frp-1000-mock
