@@ -2965,6 +2965,7 @@ group "default" {
     "kyocera-1026-mock",
     "kyocera-50932-mock",
     "kyocera-printer-http-detect-mock",
+    "l6358-closed-plugins-mock",
     "laborator-route-mock",
     "labwiki-recentchanges-xss-mock",
     "labwiki-xss-mock",
@@ -34210,6 +34211,15 @@ target "kyocera-printer-http-detect-mock" {
   context    = "../docker/kyocera-printer-http-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/kyocera-printer-http-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "l6358-closed-plugins-mock" {
+  name       = "l6358-closed-plugins-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/l6358-closed-plugins-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/l6358-closed-plugins-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
