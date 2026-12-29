@@ -14039,6 +14039,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-beautiful-cookie-consent/CVE-2025-49866
 - wordpress-beaver-builder/CVE-2024-1038
 - wordpress-beaver-builder/CVE-2024-43926
+- wordpress-beaver-builder/CVE-2025-8897
 - wordpress-beaver-powerpack/CVE-2024-43330
 - wordpress-best-css-compiler/CVE-2025-23588
 - wordpress-better-find-and-replace/CVE-2024-39636
@@ -14307,6 +14308,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-easy-wp-smtp/CVE-2022-42699
 - wordpress-easy-wp-smtp/CVE-2022-45829
 - wordpress-easy-wp-smtp/CVE-2022-45833
+- wordpress-ebook-store/CVE-2025-8113
 - wordpress-echo-rss/CVE-2025-49312
 - wordpress-ecoblue-theme/CVE-2026-22338
 - wordpress-ect-homepage-products/CVE-2024-13225
@@ -15401,6 +15403,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-traveler-theme/CVE-2024-11912
 - wordpress-traveler-theme/CVE-2025-1773
 - wordpress-traveler-theme/CVE-2025-59012
+- wordpress-trinity-audio/CVE-2025-9952
 - wordpress-tripetto/CVE-2024-10260
 - wordpress-tripetto/CVE-2025-22295
 - wordpress-trustist-reviewer/CVE-2025-22567
@@ -24140,6 +24143,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## pad-cms-photo-mock
 - pad-cms/CVE-2025-7063
 - pad-cms/CVE-2025-7065
+- pad-cms/CVE-2025-8116
 - pad-cms/CVE-2025-8120
 
 ## pafacile-scribd-xss-mock
@@ -24225,6 +24229,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## panos-globalprotect-version-mock
 - panos/CVE-2024-0010
+- panos/CVE-2025-4229
 
 ## panos-gp-mock
 - panos/CVE-2026-0257
