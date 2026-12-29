@@ -32401,6 +32401,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-easy-bet/CVE-2025-23787
 - wordpress-email-to-download/CVE-2025-23786
 
+## wordpress-missing-auth-lot6298-mock
+- wordpress-hive-support/CVE-2025-32242
+- wordpress-internal-link-finder/CVE-2025-32243
+- wordpress-local-magic/CVE-2025-31858
+- wordpress-seo-help/CVE-2025-32244
+- wordpress-site-notify/CVE-2025-32240
+
 ## wordpress-missing-authz-lot5156-mock
 - wordpress-bookingpress/CVE-2024-34799
 - wordpress-jw-player/CVE-2024-33931

@@ -6651,6 +6651,7 @@ group "default" {
     "wordpress-melhor-envio-13820-mock",
     "wordpress-midtrans-mock",
     "wordpress-mirror-download-bet-mock",
+    "wordpress-missing-auth-lot6298-mock",
     "wordpress-missing-authz-lot5156-mock",
     "wordpress-mobilechief-captcha-xss-mock",
     "wordpress-motors-6806-mock",
@@ -67121,6 +67122,15 @@ target "wordpress-mirror-download-bet-mock" {
   context    = "../docker/wordpress-mirror-download-bet-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-mirror-download-bet-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-missing-auth-lot6298-mock" {
+  name       = "wordpress-missing-auth-lot6298-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-missing-auth-lot6298-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-missing-auth-lot6298-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
