@@ -1,6 +1,10 @@
 {
   "bhabishya-ecommerce/CVE-2025-61454.yaml": "1fce51372bdab70d29a712f1004b807decf287386338eaa41f004212fde136f5",
   "bhabishya-ecommerce/CVE-2025-61456.yaml": "fd2bcb2c0e44dbce06751ec7b518779b62940226f2b0a3751c83585b0fb975f3",
+  "forticlient/CVE-2025-24473.yaml": "d0cf5ba441a79c656e50a73d6adef46cfa39ef1ff9eafb362db7b3c5dfd485e8",
+  "forticlientems/CVE-2025-22859.yaml": "8d8823e6f8d632647be4823a3c91433d6a36caebf2e7b742f15f7d905bed9252",
+  "fortios/CVE-2025-31366.yaml": "c2b46e5b4ca7388c0915db7a6d4d6a3f7af6d6a4a9f4816a96cefd3cb9f8c1e8",
+  "fortiweb/CVE-2025-48840.yaml": "aa51eb599ef65bd68745fc39d4177b11b7487a951e20c84c8ea74ed8527385b8",
   "php-ecommerce-project/CVE-2025-63879.yaml": "11be1d8cfc3dac4b8ac2300c2eb9466eea2a9efe127abed549a27919edcb716c",
   "print-shop-pro-webdesk/CVE-2025-61549.yaml": "027dc62ff12231915deef3297808e7b08d6c8647ab24c33bd3511ada9f38ad8c",
   "quick-cart/CVE-2025-67683.yaml": "664d6a15ab1ff2504c2da440b0ce7189454a99cd7d2f79e658db32431afe7419",

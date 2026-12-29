@@ -7150,12 +7150,16 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## formychat-mock
 - wordpress-social-contact-form/CVE-2026-28571
 
+## forticlient-24473-mock
+- forticlient/CVE-2025-24473
+
 ## forticlientems-21643-mock
 - forticlientems/CVE-2026-21643
 
 ## forticlientems-33508-mock
 - forticlientems/CVE-2024-32119
 - forticlientems/CVE-2024-33508
+- forticlientems/CVE-2025-22859
 
 ## forticlientems-35616-mock
 - forticlientems/CVE-2026-35616
@@ -7204,6 +7208,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - fortios/CVE-2024-26006
 - fortios/CVE-2024-26009
 - fortios/CVE-2024-46668
+- fortios/CVE-2025-31366
+- fortiweb/CVE-2025-48840
 - rockwell-stratix/CVE-2025-7350
 
 ## fortios-13379-mock
