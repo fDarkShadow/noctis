@@ -2220,6 +2220,7 @@ group "default" {
     "hcl-inotes-0248-mock",
     "headlessx-redis-mock",
     "healthd-detect-mock",
+    "heateor-htmly-selectorg-mock",
     "heateor-loginizer-swift-mock",
     "helmholz-rex100-mock",
     "helpcenterlive-mock",
@@ -3447,6 +3448,7 @@ group "default" {
     "measuresoft-scadapro-mock",
     "mec-11349-mock",
     "meddream-25374-mock",
+    "meddream-lot6389-mock",
     "media-in-spot-page-lfi-mock",
     "mediacrush-mock",
     "mediahouse-statistics-server-mock",
@@ -27589,6 +27591,15 @@ target "healthd-detect-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "heateor-htmly-selectorg-mock" {
+  name       = "heateor-htmly-selectorg-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/heateor-htmly-selectorg-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/heateor-htmly-selectorg-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "heateor-loginizer-swift-mock" {
   name       = "heateor-loginizer-swift-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -38570,6 +38581,15 @@ target "meddream-25374-mock" {
   context    = "../docker/meddream-25374-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/meddream-25374-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "meddream-lot6389-mock" {
+  name       = "meddream-lot6389-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/meddream-lot6389-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/meddream-lot6389-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
