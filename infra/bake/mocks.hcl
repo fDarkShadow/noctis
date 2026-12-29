@@ -7049,6 +7049,7 @@ group "default" {
     "wp-aprils-100026-mock",
     "wp-arforms-biagiotti-mock",
     "wp-aspose-mock",
+    "wp-ays-ymc-2025-mock",
     "wp-background-animation-blocks-lfi-mock",
     "wp-baiduseo-mock",
     "wp-banners-lite-cid-xss-mock",
@@ -7320,6 +7321,7 @@ group "default" {
     "wp-lot6353-mock",
     "wp-lot6359-mock",
     "wp-lot6368-mock",
+    "wp-lot6424-mock",
     "wp-lot711-2026-mock",
     "wp-ltl-status-reflect-mock",
     "wp-mailpoet-4725-mock",
@@ -70862,6 +70864,15 @@ target "wp-aspose-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wp-ays-ymc-2025-mock" {
+  name       = "wp-ays-ymc-2025-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-ays-ymc-2025-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-ays-ymc-2025-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wp-background-animation-blocks-lfi-mock" {
   name       = "wp-background-animation-blocks-lfi-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -73298,6 +73309,15 @@ target "wp-lot6368-mock" {
   context    = "../docker/wp-lot6368-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-lot6368-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-lot6424-mock" {
+  name       = "wp-lot6424-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-lot6424-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-lot6424-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
