@@ -9,7 +9,8 @@ from mocklib import serve
 
 # vuln: affected releases, the calculator writes the rate back raw; patched: fixed releases, rate escaped;
 # other: other products; subdir: affected, under /blog; assets: affected, WorkScout and Support Board without
-# readme or loader tag, no calculator page; libs: WorkScout page with bundled libraries only; echo: every page
+# readme or loader tag, no calculator page; libs: WorkScout page with bundled libraries and 1.0.0 assets only;
+# stale: two-part WorkScout readme tag with fixed assets; echo: every page
 # writes the request back.
 MODE = os.environ.get("LOT6242_MODE", "patched")
 FIXED = MODE == "patched"
@@ -19,6 +20,8 @@ FORM = ('<form class="sfc_calculator" method="post"><div><label>Interest Rate<br
 
 
 def readme(slug):
+    if slug == "workscout-core" and MODE == "stale":
+        return "=== WorkScout Core ===\nStable tag: 1.0\n"
     if slug == "workscout-core" and MODE not in ("assets", "libs"):
         return "=== WorkScout Core ===\nContributors: purethemes\nStable tag: %s\n" % ("1.7.06" if FIXED else "1.7.05")
     if slug == "posts-table-filterable":
@@ -32,7 +35,12 @@ def readme(slug):
 def home():
     asset = '<script src="/wp-content/plugins/workscout-core/%s?ver=%s"></script>'
     tags = [asset % ("assets/js/leaflet.min.js", "1.6.0"), asset % ("assets/js/chosen.jquery.js", "1.8.7")]
-    if MODE != "libs":
+    if MODE == "libs":
+        tags.append(asset % ("assets/js/owl.carousel.js", "1.0.0"))
+        tags.append(asset % ("assets/css/style.css", "1.0.0"))
+    if MODE == "stale":
+        tags.append(asset % ("assets/js/workscout-core.js", "1.7.11"))
+    elif MODE != "libs":
         tags.append(asset % ("assets/js/workscout-core.js", "1.7.06" if FIXED else "1.7.01"))
     if MODE not in ("assets", "libs"):
         tags.append('<script id="sbinit-js" src="/wp-content/plugins/supportboard/supportboard/js/main.js?ver=%s">'
