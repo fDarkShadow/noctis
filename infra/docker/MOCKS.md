@@ -6455,6 +6455,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## events-manager-6970-mock
 - wordpress-events-manager/CVE-2025-6970
 
+## events-manager-6975-mock
+- wordpress-events-manager/CVE-2025-6975
+
 ## eventum-forgot-password-xss-mock
 - eventum/eventum-forgot-password-xss
 
@@ -9768,6 +9771,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - phormer/CVE-2024-34749
 - pictshare/CVE-2026-104051
 - pligg/multiple-vulnerabilities-1-1-4
+- pluxml/CVE-2025-70128
 - popping-content-light/CVE-2025-32115
 - privatebin/CVE-2024-39899
 - punbb/img-tag-xss-version
@@ -10496,6 +10500,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-privatecontent/CVE-2026-84255
 - wordpress-product-puller/CVE-2025-23550
 - wordpress-profilegrid/CVE-2025-4957
+- wordpress-profilegrid/CVE-2025-6977
 - wordpress-profilepress-pro/CVE-2024-9947
 - wordpress-propertyhive/CVE-2024-27985
 - wordpress-propovoice/CVE-2024-43350
@@ -18880,6 +18885,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## lobe-chat-mock
 - lobe-chat/CVE-2024-32965
 
+## localstack-mock
+- localstack/CVE-2025-69723
+
 ## localweb2000-mock
 - localweb2000/localweb2000-multiple-vulns
 
@@ -21133,6 +21141,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## my-reading-library-mock
 - wordpress-my-reading-library/CVE-2024-49318
+
+## my-reservation-system-mock
+- wordpress-my-reservation-system/CVE-2025-7022
 
 ## myauth3-gateway-mock
 - myauth3/myauth3-gateway-pass-sqli
