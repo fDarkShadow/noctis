@@ -3007,6 +3007,7 @@ group "default" {
     "lawo-vtimesync-mock",
     "lawyerdirectory-69181-mock",
     "lazyown-mock",
+    "lb-link-cpe300m-mock",
     "lcdproc-detect-mock",
     "ldap-dflip-flexmls-xss-mock",
     "ldap-mock",
@@ -3040,6 +3041,7 @@ group "default" {
     "liebert-intellislot-mock",
     "liferay-2025-xss-mock",
     "liferay-detect-mock",
+    "liferay-google-gadget-mock",
     "liferay-mock",
     "liferay-opensso-mock",
     "liferay-upload-progress-xss-mock",
@@ -4854,6 +4856,7 @@ group "default" {
     "redv-signage-mock",
     "redvector-136168-mock",
     "refbase-mock",
+    "reflect-6349-mock",
     "regfields-gapp-sharebang-superedit-mock",
     "register-plus-redux-xss-mock",
     "registration-aide-gallery-mock",
@@ -5372,6 +5375,7 @@ group "default" {
     "spark-mock",
     "sparkleblog-mock",
     "sparkview-mock",
+    "spatialreference-mock",
     "spcdm-10737-mock",
     "speakout-mock",
     "specview-mock",
@@ -7239,6 +7243,7 @@ group "default" {
     "wp-lot6319-mock",
     "wp-lot6332-mock",
     "wp-lot6338-mock",
+    "wp-lot6353-mock",
     "wp-lot6359-mock",
     "wp-lot711-2026-mock",
     "wp-ltl-status-reflect-mock",
@@ -7429,6 +7434,7 @@ group "default" {
     "wso2-apim-9152-mock",
     "wso2-apim-mock",
     "wso2-carbon-detect-mock",
+    "wso2-is-0209-mock",
     "wsus-admin-console-detect-mock",
     "wti-camera-control-mock",
     "wu-imapd-1782-mock",
@@ -7656,6 +7662,7 @@ group "default" {
     "zte-zxv10-4019-mock",
     "zte-zxv10-mock",
     "ztree-mock",
+    "zucchetti-adhoc-mock",
     "zwickroell-tdm-mock",
     "zycoo-system-cmd-mock",
     "zywall-usg-export-mock",
@@ -34575,6 +34582,15 @@ target "lazyown-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "lb-link-cpe300m-mock" {
+  name       = "lb-link-cpe300m-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lb-link-cpe300m-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lb-link-cpe300m-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "lcdproc-detect-mock" {
   name       = "lcdproc-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -34863,6 +34879,15 @@ target "liferay-detect-mock" {
   context    = "../docker/liferay-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/liferay-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "liferay-google-gadget-mock" {
+  name       = "liferay-google-gadget-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/liferay-google-gadget-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/liferay-google-gadget-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -51095,6 +51120,15 @@ target "refbase-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "reflect-6349-mock" {
+  name       = "reflect-6349-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/reflect-6349-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/reflect-6349-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "regfields-gapp-sharebang-superedit-mock" {
   name       = "regfields-gapp-sharebang-superedit-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -55715,6 +55749,15 @@ target "sparkview-mock" {
   context    = "../docker/sparkview-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sparkview-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "spatialreference-mock" {
+  name       = "spatialreference-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/spatialreference-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/spatialreference-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -72485,6 +72528,15 @@ target "wp-lot6338-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wp-lot6353-mock" {
+  name       = "wp-lot6353-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-lot6353-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-lot6353-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wp-lot6359-mock" {
   name       = "wp-lot6359-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -74191,6 +74243,15 @@ target "wso2-carbon-detect-mock" {
   context    = "../docker/wso2-carbon-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wso2-carbon-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wso2-is-0209-mock" {
+  name       = "wso2-is-0209-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wso2-is-0209-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wso2-is-0209-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -76225,6 +76286,15 @@ target "ztree-mock" {
   context    = "../docker/ztree-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ztree-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "zucchetti-adhoc-mock" {
+  name       = "zucchetti-adhoc-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/zucchetti-adhoc-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/zucchetti-adhoc-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
