@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""GLPI mock for CVE-2025-24799 (inventory get_params SQL injection) and CVE-2025-64516 (version from the published
-source map). GLPI_MODE: vuln, patched (10.0.21), disabled (vulnerable, inventory off), slow (patched, every reply
-late), other (unrelated site). GLPI_DIR: install prefix. GLPI_DOCROOT: public, or root for the 10.x layout whose
+"""GLPI mock for CVE-2025-24799 (inventory get_params SQL injection), CVE-2025-64516 (version from the published
+source map) and CVE-2025-21627 (source map, or js/common.js). GLPI_MODE: vuln, patched (10.0.21), disabled (vulnerable,
+inventory off), slow (patched, every reply late), other (unrelated site). GLPI_NOMAP=1 hides the source map. GLPI_DIR: install prefix. GLPI_DOCROOT: public, or root for the 10.x layout whose
 assets sit under /public. GLPI_RELEASE overrides the release in the source map. Nothing is executed."""
 import os
 import re
@@ -35,7 +35,11 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         path = DIR + ("/public" if DOCROOT == "root" else "") + "/lib/jquery-file-upload.js.map"
-        if MODE != "other" and urlsplit(self.path).path == path:
+        if MODE != "other" and urlsplit(self.path).path == DIR + "/js/common.js":
+            zoom = "" if RELEASE < "10.0.18" else ", minZoom: 2"
+            return self._send(200, "var root = CFG_GLPI.root_doc;\nvar map = L.map(map_id, {fullscreenControl: true%s})"
+                              ".setView(initial_view.position, initial_view.zoom);\n" % zoom, "application/javascript")
+        if MODE != "other" and os.environ.get("GLPI_NOMAP") != "1" and urlsplit(self.path).path == path:
             build = "/tmp/glpi-%s/glpi/node_modules/script-loader/addScript.js" % RELEASE
             return self._send(200, '{"version":3,"file":"jquery-file-upload.js","sourcesContent":["require(\\"!!%s\\")"]}'
                               % build, "application/json")
