@@ -6,6 +6,7 @@ WPM_AJAX     vuln     the action runs for an anonymous request
              patched  WordPress refuses it ("0"), as for a fixed or inactive plugin
              blocked  admin-ajax.php answers 403
              catchall every path answers an empty 200
+             info_only tsml_info answers, tsml_geocodes does not exist (3.14.12 - 3.14.34)
 WPM_VERSION  release announced by the plugin readme.txt
 WPM_PREFIX   directory WordPress lives under
 """
@@ -55,6 +56,9 @@ class Handler(BaseHTTPRequestHandler):
         if AJAX == "vuln":
             if PLUGIN == "ewbc" and self.command == "POST" and action == "ewbc_get_data":
                 return self._send(200, "")
+        if AJAX == "vuln" and PLUGIN == "tsml" and action == "tsml_geocodes":
+            return self._send(200, '{"1 Main St":{"formatted_address":"1 Main St"}}', "application/json")
+        if AJAX in ("vuln", "info_only"):
             if PLUGIN == "tsml" and action == "tsml_info":
                 doc = {"language": "en-US", "log": [], "plugins": [SLUG], "settings": {"sharing": "restricted"},
                        "theme": "twentytwentyfour", "versions": {"php": "8.1.31", "tsml": VERSION, "wordpress": "6.6.2"}}
