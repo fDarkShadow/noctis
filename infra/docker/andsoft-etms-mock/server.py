@@ -10,12 +10,22 @@ from mocklib import serve
 MODE = os.environ.get("ETMS_MODE", "patched")  # vuln | patched | catchall | other
 
 PAGES = {
+    "/clt/loginfrm_lve.asp": ["l", "demo", "demo2", "tntlogin", "uo", "suppconn"],
+    "/clt/loginfrm_mng.asp": ["l", "demo", "demo2", "tntlogin", "uo", "suppconn"],
+    "/clt/loginfrm_mol.asp": ["l", "demo", "demo2", "tntlogin", "uo", "suppconn"],
+    "/clt/loginfrm_mon.asp": ["l", "demo", "demo2", "tntlogin", "uo", "suppconn"],
+    "/clt/loginfrm_mrk.asp": ["l", "demo", "demo2", "tntlogin", "uo", "suppconn"],
     "/lib/asp/alert.asp": ["m"],
     "/clt/resetpassword.asp": ["l"],
     "/clt/changepassword.asp": ["l", "reset"],
     "/clt/track_request.asp": ["l"],
     "/clt/loginfrm.asp": ["l", "demo", "demo2", "tntlogin", "uo", "suppconn"],
     "/clt/loginfrm_djo.asp": ["l", "demo", "demo2", "tntlogin", "uo", "suppconn"],
+    "/clt/loginfrm_lxa.asp": ["l", "demo", "demo2", "tntlogin", "uo", "suppconn"],
+    "/clt/loginfrm_bet.asp": ["l", "demo", "demo2", "tntlogin", "uo", "suppconn"],
+    "/clt/loginfrm_original.asp": ["l", "demo", "demo2", "tntlogin", "uo", "suppconn"],
+    "/clt/loginfrm_cat.asp": ["l", "demo", "demo2", "tntlogin", "uo", "suppconn"],
+    "/clt/loginfrm_con.asp": ["l", "demo", "demo2", "tntlogin", "uo", "suppconn"],
     "/clt/loginfrm_sil.asp": ["l", "demo", "demo2", "tntlogin", "uo", "suppconn"],
     "/clt/loginfrm_tp.asp": ["l", "demo", "demo2", "tntlogin", "uo", "suppconn"],
     "/clt/loginfrm_von.asp": ["l", "demo", "demo2", "tntlogin", "uo", "suppconn"],
