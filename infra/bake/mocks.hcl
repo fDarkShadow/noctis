@@ -6398,6 +6398,7 @@ group "default" {
     "wordpress-buddyforms-1169-mock",
     "wordpress-buddyforms-32830-mock",
     "wordpress-buddystream-sharebox-content-xss-mock",
+    "wordpress-bux-woocommerce-mock",
     "wordpress-caf-rsssl-social-mock",
     "wordpress-canto-mock",
     "wordpress-car-demon-mock",
@@ -64854,6 +64855,15 @@ target "wordpress-buddystream-sharebox-content-xss-mock" {
   context    = "../docker/wordpress-buddystream-sharebox-content-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-buddystream-sharebox-content-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-bux-woocommerce-mock" {
+  name       = "wordpress-bux-woocommerce-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-bux-woocommerce-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-bux-woocommerce-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

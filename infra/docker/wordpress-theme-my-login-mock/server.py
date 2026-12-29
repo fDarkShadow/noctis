@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""WordPress + Theme My Login mock: plugin readme only."""
+"""WordPress + Theme My Login mock: plugin readme, home page asset and admin-post.php.
+
+TML_VERSION overrides the release (CVE-2025-60098); releases from 7.1.13 refuse the licence request.
+MOCK_VARIANT: "" | other (another plugin) | inactive (readme only) | filtered (the licence request is refused)
+"""
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from mocklib import serve
@@ -7,6 +11,16 @@ from mocklib import serve
 VULN = os.environ.get("TML_MODE", "patched") == "vuln"
 VARIANT = os.environ.get("MOCK_VARIANT", "")
 JSON = "application/json"
+VERSION = os.environ.get("TML_VERSION", "")
+ERROR_PAGE = '<!DOCTYPE html><html><body id="error-page"><div class="wp-die-message">The link you followed has expired.</div></body></html>'
+
+
+def release():
+    return VERSION or ("7.2.1" if VULN else "7.2.2")
+
+
+def protected():
+    return VARIANT == "filtered" or tuple(int(x) for x in release().split(".")) >= (7, 1, 13)
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -22,10 +36,16 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
     def _handle(self):
-        self.rfile.read(int(self.headers.get("Content-Length") or 0))
+        data = self.rfile.read(int(self.headers.get("Content-Length") or 0)).decode("latin-1")
+        if self.path == "/" and VERSION and VARIANT in ("", "filtered"):
+            return self._send(200, f"<html><head><link href='/wp-content/plugins/theme-my-login/assets/styles/theme-my-login.min.css?ver={VERSION}'></head></html>")
+        if self.path == "/wp-admin/admin-post.php" and self.command == "POST" and VERSION:
+            if VARIANT in ("", "filtered") and "option_page=theme-my-login-licenses" in data and protected():
+                return self._send(403, ERROR_PAGE)
+            return self._send(200, "")
         if self.path == "/wp-content/plugins/theme-my-login/readme.txt":
             title = "Another Plugin" if VARIANT == "other" else "Theme My Login"
-            version = "7.2.1" if VULN else "7.2.2"
+            version = release()
             return self._send(200, f"=== {title} ===\nStable tag: trunk\n\n== Changelog ==\n\n= {version} =\n* Release\n", "text/plain")
         self._send(404, "Not found")
 
