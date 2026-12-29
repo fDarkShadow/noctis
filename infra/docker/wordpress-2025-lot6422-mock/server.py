@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """WordPress mock for lot 6422: eRoom (CVE-2025-49919), AppExperts (CVE-2025-53218),
 WP Gmail SMTP (CVE-2025-53232). LOT6422_VARIANT: guess (meeting not linked), nomeeting,
-notoken, routeoff, otherproduct, catchall."""
+notoken, routeoff, otherproduct, catchall,
+nosecret."""
 import json
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -21,9 +22,9 @@ READMES = {
 
 def meeting_page():
     secrets = ""
-    if VULN:
+    if VULN and VARIANT != "nosecret":
         secrets = ("var API_KEY = 'LabSdkKey';\n\tvar SECRET_KEY = 'LabSdkSecret';\n"
-                   "\tvar meeting_password = 'LabPass';\n")
+                   "\tvar meeting_password = 'Lab\\'Pass';\n")
     return ("<!DOCTYPE html>\n<head><title>Lab meeting</title></head><body><script>\n\t" + secrets +
             "\tvar endpoint = '/wp-admin/admin-ajax.php?action=stm_zoom_meeting_sign';\n</script></body></html>")
 
