@@ -24842,6 +24842,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## phpscheduleit-mock
 - phpscheduleit/CVE-2008-6132
 
+## phpself-xss-plugins-mock
+- wordpress-complag/CVE-2025-14125
+- wordpress-like-dislike-voting/CVE-2025-14129
+- wordpress-post-like-dislike/CVE-2025-14130
+- wordpress-stumble/CVE-2025-14128
+- wordpress-testimonial-master/CVE-2025-14127
+
 ## phpshop-cart-mock
 - phpshop/phpshop-cart-sqli
 

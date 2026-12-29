@@ -4515,6 +4515,7 @@ group "default" {
     "phproxy-2604-mock",
     "phproxy-52362-mock",
     "phpscheduleit-mock",
+    "phpself-xss-plugins-mock",
     "phpshop-cart-mock",
     "phpshop-mock",
     "phpshop-page-query-xss-mock",
@@ -48104,6 +48105,15 @@ target "phpscheduleit-mock" {
   context    = "../docker/phpscheduleit-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phpscheduleit-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phpself-xss-plugins-mock" {
+  name       = "phpself-xss-plugins-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpself-xss-plugins-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpself-xss-plugins-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
