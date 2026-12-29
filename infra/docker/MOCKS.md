@@ -103,6 +103,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## academy-lms-35171-mock
 - wordpress-academy/CVE-2024-35171
 
+## academy-lms-71179-mock
+- academy-lms/CVE-2025-71179
+
 ## acastellon-auth-mock
 - acastellon-auth/CVE-2026-58399
 
@@ -28311,6 +28314,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## stun-detect-mock
 - general/stun-detect
 
+## subrion-70958-mock
+- subrion/CVE-2025-70958
+
 ## subrion-9120-mock
 - subrion/CVE-2014-9120
 
@@ -35372,6 +35378,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-gift-certificate-creator/CVE-2025-2483
 - wordpress-gotcha-gesture-based-captcha/CVE-2025-2482
 - wordpress-multi-video-box/CVE-2025-2484
+
+## wp-lot6410-mock
+- wordpress-injection-guard/CVE-2025-8046
+- wordpress-shortcodes-ultimate/CVE-2025-7369
+- wordpress-wp-shopify/CVE-2025-7808
 
 ## wp-lot711-2026-mock
 - wordpress-apptha-slider-gallery/CVE-2017-20248
