@@ -4462,6 +4462,7 @@ group "default" {
     "phpldapadmin-mock",
     "phpldapadmin-serverid-xss-mock",
     "phplinkadmin-mock",
+    "phplist-dl-mock",
     "phplist-forward-mock",
     "phplistpro-mock",
     "phplive-mock",
@@ -4514,6 +4515,7 @@ group "default" {
     "phproxy-2604-mock",
     "phproxy-52362-mock",
     "phpscheduleit-mock",
+    "phpself-xss-plugins-mock",
     "phpshop-cart-mock",
     "phpshop-mock",
     "phpshop-page-query-xss-mock",
@@ -5375,6 +5377,8 @@ group "default" {
     "sound4-upgfile-mock",
     "sound4-username-mock",
     "sourcebans-xajax-mock",
+    "sourcecodester-clinic-queuing-mock",
+    "sourcecodester-hrm-mock",
     "sourcecodester-payroll-mock",
     "sourcefire-report-cgi-lfi-mock",
     "sowa-opac-mock",
@@ -47627,6 +47631,15 @@ target "phplinkadmin-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "phplist-dl-mock" {
+  name       = "phplist-dl-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phplist-dl-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phplist-dl-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "phplist-forward-mock" {
   name       = "phplist-forward-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -48092,6 +48105,15 @@ target "phpscheduleit-mock" {
   context    = "../docker/phpscheduleit-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phpscheduleit-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phpself-xss-plugins-mock" {
+  name       = "phpself-xss-plugins-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpself-xss-plugins-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpself-xss-plugins-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -55771,6 +55793,24 @@ target "sourcebans-xajax-mock" {
   context    = "../docker/sourcebans-xajax-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sourcebans-xajax-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sourcecodester-clinic-queuing-mock" {
+  name       = "sourcecodester-clinic-queuing-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sourcecodester-clinic-queuing-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sourcecodester-clinic-queuing-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sourcecodester-hrm-mock" {
+  name       = "sourcecodester-hrm-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sourcecodester-hrm-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sourcecodester-hrm-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

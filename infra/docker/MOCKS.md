@@ -11147,6 +11147,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - armember/CVE-2026-5076
 - armember/CVE-2026-7649
 - asustor/CVE-2026-105324
+- audiobookshelf/CVE-2025-46338
 - avada-builder/CVE-2026-4798
 - bender-charge-controller/CVE-2025-41708
 - cacti/CVE-2017-10970
@@ -11978,6 +11979,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - mailoptin/CVE-2026-109515
 - maxkb/CVE-2026-44847
 - meddream-pacs/CVE-2018-25372
+- meddream-pacs/CVE-2025-46270
 - mediawiki/CVE-2012-4377
 - mediawiki/CVE-2012-4378
 - mediawiki/CVE-2012-4379
@@ -14019,6 +14021,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-bricksforge/CVE-2024-31242
 - wordpress-brizy/CVE-2024-2087
 - wordpress-broadcast/CVE-2024-11379
+- wordpress-broadstreet/CVE-2025-4652
 - wordpress-broken-link-checker/CVE-2015-5057
 - wordpress-broken-link-checker/CVE-2019-16521
 - wordpress-broken-link-checker/CVE-2022-2438
@@ -14412,6 +14415,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-gdpr-cookie-compliance/CVE-2023-4013
 - wordpress-gdpr-cookie-consent/CVE-2024-4869
 - wordpress-gdpr-cookie-consent/CVE-2026-75865
+- wordpress-gearside-developer-dashboard/CVE-2025-4429
 - wordpress-geeky-bot/CVE-2025-15266
 - wordpress-geo-controller/CVE-2026-78286
 - wordpress-geo-mashup/CVE-2026-4060
@@ -24681,6 +24685,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## phplinkadmin-mock
 - phplinkadmin/CVE-2009-1024
 
+## phplist-dl-mock
+- phplist/CVE-2025-28073
+
 ## phplist-forward-mock
 - phplist/phplist-forward-message-disclosure
 
@@ -24837,6 +24844,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## phpscheduleit-mock
 - phpscheduleit/CVE-2008-6132
+
+## phpself-xss-plugins-mock
+- wordpress-complag/CVE-2025-14125
+- wordpress-like-dislike-voting/CVE-2025-14129
+- wordpress-post-like-dislike/CVE-2025-14130
+- wordpress-stumble/CVE-2025-14128
+- wordpress-testimonial-master/CVE-2025-14127
 
 ## phpshop-cart-mock
 - phpshop/phpshop-cart-sqli
@@ -27790,6 +27804,15 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## sourcebans-xajax-mock
 - sourcebans/xajax-refreshserver-sqli
+
+## sourcecodester-clinic-queuing-mock
+- sourcecodester-clinic-queuing-system/CVE-2025-2868
+- sourcecodester-clinic-queuing-system/CVE-2025-2869
+- sourcecodester-clinic-queuing-system/CVE-2025-2870
+
+## sourcecodester-hrm-mock
+- sourcecodester-hrm/CVE-2025-40683
+- sourcecodester-hrm/CVE-2025-40684
 
 ## sourcecodester-payroll-mock
 - sourcecodester-payroll-management-system/CVE-2024-34833
@@ -32408,6 +32431,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-keap-optin-forms/CVE-2024-13725
 - wordpress-ravpage/CVE-2024-13789
 - wordpress-tagdiv-composer/CVE-2024-13645
+- wordpress-tagdiv-composer/CVE-2025-2804
 
 ## wordpress-lot342-2026-mock
 - wordpress-backup-backup/CVE-2026-39480
