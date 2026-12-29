@@ -1112,6 +1112,7 @@ group "default" {
     "cups-browsed-mock",
     "cups-mock",
     "current-students-mock",
+    "custom-pc-builder-lite-mock",
     "custombanners-rabbitloader-wp-mock",
     "customer-support-system-mock",
     "cuteflow-mock",
@@ -1230,6 +1231,7 @@ group "default" {
     "dasan-gpon-10562-mock",
     "dasan-gpon-grant-cookie-mock",
     "dasan-gpon-ont-detect-mock",
+    "dasan-h660wm-mock",
     "dasblog-mock",
     "dashboard-builder-14615-mock",
     "data-center-audit-mock",
@@ -17545,6 +17547,15 @@ target "current-students-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "custom-pc-builder-lite-mock" {
+  name       = "custom-pc-builder-lite-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/custom-pc-builder-lite-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/custom-pc-builder-lite-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "custombanners-rabbitloader-wp-mock" {
   name       = "custombanners-rabbitloader-wp-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -18600,6 +18611,15 @@ target "dasan-gpon-ont-detect-mock" {
   context    = "../docker/dasan-gpon-ont-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dasan-gpon-ont-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dasan-h660wm-mock" {
+  name       = "dasan-h660wm-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dasan-h660wm-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dasan-h660wm-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

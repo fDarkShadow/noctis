@@ -4168,6 +4168,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## current-students-mock
 - current-students/CVE-2025-50870
 
+## custom-pc-builder-lite-mock
+- wordpress-custom-pc-builder-lite/CVE-2025-43838
+
 ## custombanners-rabbitloader-wp-mock
 - wordpress-custom-banners/CVE-2024-8799
 - wordpress-rabbit-loader/CVE-2024-8800
@@ -4762,6 +4765,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## dasan-gpon-ont-detect-mock
 - dasan-gpon/dasan-gpon-ont-detect
+
+## dasan-h660wm-mock
+- dasan-gpon/CVE-2025-44178
 
 ## dasblog-mock
 - dasblog/CVE-2014-7292
