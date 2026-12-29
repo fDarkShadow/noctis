@@ -1602,6 +1602,7 @@ group "default" {
     "egroupware-jscalendar-xss-mock",
     "egroupware-mock",
     "ehcp-applyforaccount-mock",
+    "ehive-jet-listeo-woffice-lw-mock",
     "eibiz-imedia-files-mock",
     "ejabberd-detect-mock",
     "ekrishta-25351-mock",
@@ -21903,6 +21904,15 @@ target "ehcp-applyforaccount-mock" {
   context    = "../docker/ehcp-applyforaccount-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ehcp-applyforaccount-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ehive-jet-listeo-woffice-lw-mock" {
+  name       = "ehive-jet-listeo-woffice-lw-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ehive-jet-listeo-woffice-lw-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ehive-jet-listeo-woffice-lw-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

@@ -5984,6 +5984,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ehcp-applyforaccount-mock
 - ehcp/ehcp-applyforaccount-ftp-account-bypass
 
+## ehive-jet-listeo-woffice-lw-mock
+- wordpress-ehive-search/CVE-2025-67930
+- wordpress-jet-engine/CVE-2025-67923
+- wordpress-link-whisper/CVE-2025-67927
+- wordpress-listeo-core/CVE-2025-67932
+- wordpress-woffice-theme/CVE-2025-67918
+
 ## eibiz-imedia-files-mock
 - eibiz-imedia/CVE-2020-36893
 - eibiz-imedia/CVE-2020-36894
