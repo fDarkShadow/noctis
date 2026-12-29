@@ -18247,6 +18247,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## kyocera-printer-http-detect-mock
 - kyocera/kyocera-printer-http-detect
 
+## l6358-closed-plugins-mock
+- wordpress-justclick-subscriber/CVE-2025-13676
+- wordpress-mylco/CVE-2025-13626
+- wordpress-overstock-affiliate-links/CVE-2025-13624
+- wordpress-twitscription/CVE-2025-13623
+- wordpress-wp-sos-donate/CVE-2025-13625
+
 ## laborator-route-mock
 - wordpress-oxygen-theme/CVE-2025-12886
 
