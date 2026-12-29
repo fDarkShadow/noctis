@@ -1,8 +1,5 @@
 {
-<<<<<<< HEAD
-=======
   "wordpress-avcp/CVE-2025-64260.yaml": "939c258cd1e08a44c0c6bd33de8bb6db62f6af4e1a914e665045be09c77c9bba",
->>>>>>> origin/main
   "wordpress-doliconnect/CVE-2025-53574.yaml": "a058c612f8e7cc34383612883c127ebff91c4204b490540b6b754d54e6ab8d70",
   "wordpress-dotlife-theme/CVE-2025-68520.yaml": "e61f5d38086266e28c132b213eb3292176061005432979d061cbefcfd105a48b",
   "wordpress-epic-review/CVE-2025-53573.yaml": "67fd3fd340b26dd3c35306993dee820837288542d4b9879105c32c199275569b",
