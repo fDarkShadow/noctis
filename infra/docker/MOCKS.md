@@ -8705,6 +8705,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - chamilo/CVE-2023-4225
 - chamilo/CVE-2023-4226
 - changedetection/CVE-2024-23329
+- cisco-prime-infrastructure/CVE-2025-20120
 - confluence/CVE-2015-8399
 - confluence/CVE-2016-4317
 - confluence/CVE-2016-6283

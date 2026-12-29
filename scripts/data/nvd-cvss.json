@@ -8772,6 +8772,7 @@
   "CVE-2025-2004": {"primary":[],"secondary":[9.1]},
   "CVE-2025-2010": {"primary":[],"secondary":[7.5]},
   "CVE-2025-2011": {"primary":[],"secondary":[7.5]},
+  "CVE-2025-20120": {"primary":[],"secondary":[6.1]},
   "CVE-2025-20128": {"primary":[7.5],"secondary":[5.3]},
   "CVE-2025-20188": {"primary":[],"secondary":[10.0]},
   "CVE-2025-20234": {"primary":[7.5],"secondary":[5.3]},
