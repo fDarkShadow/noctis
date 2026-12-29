@@ -1,10 +1,10 @@
 {
-  "dotnetnuke/CVE-2025-32372.yaml": "baf524c46b3fafcdb4be364782fa2635af8ba9b144791d2011fd21f02e94d1ac",
+  "dotnetnuke/CVE-2025-32372.yaml": "53099344619741dc07a261692584feec55ab936464802b6af5190aae1bfbe441",
   "drupal-panels/CVE-2025-3474.yaml": "885f2c6c7cad58c59b4b31f1b32ca9c0da0e9a348a65b1f22154fc73cabb9127",
   "wabac/CVE-2025-58765.yaml": "2b59e3e533e4c9eb9c1bcc14b5b976be860910299163910bd291900c9efc7f2f",
   "wordpress-buffer-my-post/CVE-2025-58846.yaml": "2d411723f7c6324e2b9a2529ab923ae33480699d01207a00123451d781db04fa",
   "wordpress-bulk-watermark/CVE-2025-58845.yaml": "d6422701c7452ca7c4e61092a2cd4581cbebd2e7c4cf689b770053891e28f4a3",
-  "wordpress-ocean-extra/CVE-2025-3472.yaml": "e909c565c77d6342be3fd87b1b2641085189c950ff876fdea7a633c1f0239a7e",
+  "wordpress-ocean-extra/CVE-2025-3472.yaml": "1c5273ba9dcc03f72094ec8b91ba25816397b104f6330e5279b3680e2f178de3",
   "wordpress-salesforce-web-to-lead/CVE-2025-58809.yaml": "f2a306b54f5c40a52ef9ea93539c9e9615745e1401a901d2a9b152584a632266",
   "wordpress-wc-frontend-manager/CVE-2025-3780.yaml": "66f28b3f9f916a42d28c70dfa46f162d077833dceb936134dd4063780caf6c4d",
   "wordpress-wn-flipbox-pro/CVE-2025-58847.yaml": "449bd26de7aaba25b9e957a5696f1f1c3f5bc511dac4fea19861bba8297a0ca6",

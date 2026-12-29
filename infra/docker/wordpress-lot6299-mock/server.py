@@ -3,6 +3,7 @@
 
 LOT_MODE=vuln|patched, LOT_PRODUCT=ocean|woolentor|wcfm. Replies reproduce the real plugins.
 LOT_VARIANT:
+  lowstock (ocean) the product has 10 units: larger quantities are refused
   norule   (ocean) the free shipping minimum is never reached, the shortcode is only echoed back
   blocked  (woolentor) the site blocks outgoing HTTP
   refuseall (woolentor) every URL is refused as an invalid domain
@@ -71,6 +72,8 @@ class Handler(BaseHTTPRequestHandler):
             return self._json([{"id": 14, "name": "Widget", "type": "simple", "is_purchasable": True,
                                 "is_in_stock": True}])
         if path == "/" and query.get("add-to-cart") == "14":
+            if VARIANT == "lowstock" and int(query.get("quantity", "1")) > 10:
+                return self._send(200, "<html>not enough stock</html>")
             return self._send(200, "<html>cart</html>", headers=[
                 ("Set-Cookie", "woocommerce_items_in_cart=1; path=/"),
                 ("Set-Cookie", "woocommerce_cart_hash=e05df0baaf8f2a66; path=/"),
@@ -105,11 +108,9 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(404, "Not found")
         if VARIANT == "catchall":
             return self._send(200, WIZARD)
-        if query.get("page") != "wcfm-setup":
-            return self._send(200, "")
-        if not VULN:
+        if not VULN:  # 6.7.17 refuses every anonymous admin request
             return self._send(500, "<title>Access Denied</title>You don't have permission to access this page.")
-        self._send(200, WIZARD)
+        self._send(200, WIZARD if query.get("page") == "wcfm-setup" else "")
 
     def do_GET(self):
         self._route({})
