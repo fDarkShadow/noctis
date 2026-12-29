@@ -14191,6 +14191,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-church-admin/CVE-2024-30505
 - wordpress-cibeles-ai/CVE-2025-13595
 - wordpress-clasify-classified-listing/CVE-2024-12725
+- wordpress-classified-listing/CVE-2025-1063
 - wordpress-classified-listing/CVE-2025-24745
 - wordpress-classter-theme/CVE-2025-54001
 - wordpress-clever-radio-player/CVE-2025-3103
@@ -14248,6 +14249,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-contact-manager/CVE-2025-68853
 - wordpress-content-manager-light/CVE-2025-24771
 - wordpress-content-table/CVE-2025-58857
+- wordpress-content-writer/CVE-2025-10486
 - wordpress-contentoptin/CVE-2025-23589
 - wordpress-contest-gallery/CVE-2024-11103
 - wordpress-contest-gallery/CVE-2025-1513
@@ -14661,6 +14663,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-import-users-from-csv-with-meta/CVE-2019-15329
 - wordpress-injection-guard/CVE-2026-3368
 - wordpress-inline-tweets/CVE-2025-22570
+- wordpress-insta-gallery/CVE-2025-10637
 - wordpress-instant-appointment/CVE-2026-15282
 - wordpress-instantio/CVE-2025-24581
 - wordpress-instawp-connect/CVE-2026-114428
@@ -15824,6 +15827,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-recall/CVE-2024-8292
 - wordpress-wp-recall/CVE-2025-52796
 - wordpress-wp-reset/CVE-2021-24424
+- wordpress-wp-reset/CVE-2025-10645
 - wordpress-wp-retina-2x/CVE-2018-20983
 - wordpress-wp-retina-2x/CVE-2023-44982
 - wordpress-wp-security-audit-log/CVE-2023-2261
