@@ -3186,6 +3186,7 @@ group "default" {
     "lot6169-wp-mock",
     "lot6196-wp-mock",
     "lot6210-wp-mock",
+    "lot6236-wp-mock",
     "lot624-2026-mock",
     "lot654-multi-mock",
     "lot678-sqli-mock",
@@ -4784,7 +4785,9 @@ group "default" {
     "redv-signage-mock",
     "redvector-136168-mock",
     "refbase-mock",
+    "regfields-gapp-sharebang-superedit-mock",
     "register-plus-redux-xss-mock",
+    "registration-aide-gallery-mock",
     "registration-form-woocommerce-54807-mock",
     "regresshion-mock",
     "remote-api-mock",
@@ -6598,6 +6601,7 @@ group "default" {
     "wordpress-lot6186-mock",
     "wordpress-lot6207-mock",
     "wordpress-lot6219-mock",
+    "wordpress-lot6224-mock",
     "wordpress-lot634-mock",
     "wordpress-lot638-mock",
     "wordpress-lot69-mock",
@@ -36052,6 +36056,15 @@ target "lot6210-wp-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "lot6236-wp-mock" {
+  name       = "lot6236-wp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lot6236-wp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lot6236-wp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "lot624-2026-mock" {
   name       = "lot624-2026-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -50344,12 +50357,30 @@ target "refbase-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "regfields-gapp-sharebang-superedit-mock" {
+  name       = "regfields-gapp-sharebang-superedit-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/regfields-gapp-sharebang-superedit-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/regfields-gapp-sharebang-superedit-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "register-plus-redux-xss-mock" {
   name       = "register-plus-redux-xss-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
   context    = "../docker/register-plus-redux-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/register-plus-redux-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "registration-aide-gallery-mock" {
+  name       = "registration-aide-gallery-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/registration-aide-gallery-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/registration-aide-gallery-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -66592,6 +66623,15 @@ target "wordpress-lot6219-mock" {
   context    = "../docker/wordpress-lot6219-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-lot6219-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-lot6224-mock" {
+  name       = "wordpress-lot6224-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-lot6224-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-lot6224-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
