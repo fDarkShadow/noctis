@@ -13979,6 +13979,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-easy-automatic-newsletter/CVE-2025-23879
 - wordpress-easy-fancybox/CVE-2019-16524
 - wordpress-easy-gallery-odihost/CVE-2025-23487
+- wordpress-easy-invoice/CVE-2025-6324
 - wordpress-easy-post-duplicator/CVE-2025-32538
 - wordpress-easy-real-estate/CVE-2024-32555
 - wordpress-easy-school-registration/CVE-2025-23740
@@ -14254,6 +14255,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-homey-theme/CVE-2025-0749
 - wordpress-homey-theme/CVE-2025-52834
 - wordpress-houzez-property-feed/CVE-2025-30793
+- wordpress-houzez-theme-functionality/CVE-2025-62057
 - wordpress-houzez/CVE-2024-43244
 - wordpress-hq60-fidelity-card/CVE-2024-51713
 - wordpress-hrm/CVE-2019-9574
@@ -14897,6 +14899,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-simple-membership/CVE-2019-14328
 - wordpress-simple-membership/CVE-2024-1985
 - wordpress-simple-modal/CVE-2024-51718
+- wordpress-simple-payment/CVE-2025-62076
 - wordpress-simpleform/CVE-2024-10883
 - wordpress-simplepress/CVE-2024-12409
 - wordpress-simplistic-seo/CVE-2024-51719
@@ -27692,6 +27695,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## suremembers-12434-mock
 - wordpress-suremembers/CVE-2024-12434
+
+## surerank-wpmobile-mock
+- wordpress-surerank/CVE-2025-62059
+- wordpress-wpmobile-app/CVE-2025-62074
 
 ## surgeftp-admin-mock
 - surgeftp/surgeftp-mirror-stored-xss
