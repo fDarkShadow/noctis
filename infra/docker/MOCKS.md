@@ -5121,9 +5121,14 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dir868l-hnap-mock
 - dlink-dir/CVE-2025-55583
 
+## dir878-hnap-mock
+- dlink-dir/CVE-2025-60673
+
 ## dir882-hnap-mock
 - dlink-dir/CVE-2025-60697
 - dlink-dir/CVE-2025-60698
+- dlink-dir/CVE-2025-60700
+- dlink-dir/CVE-2025-60701
 
 ## direct-connect-hub-mock
 - general/direct-connect-hub
@@ -5286,6 +5291,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## dlink-dir823g-mock
 - dlink-dir8xx/CVE-2023-26613
+
+## dlink-dir823pro-mock
+- dlink-dir/CVE-2025-45729
 
 ## dlink-dir825-9126-mock
 - dlink-dir8xx/CVE-2019-9126
@@ -28816,6 +28824,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## totemomail-mock
 - totemomail/CVE-2024-28064
+
+## totolink-a720r-mock
+- totolink-a720r/CVE-2025-60682
 
 ## totolink-ex200-mock
 - totolink-ex200/CVE-2024-31816
