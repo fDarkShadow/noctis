@@ -2220,6 +2220,7 @@ group "default" {
     "hcl-inotes-0248-mock",
     "headlessx-redis-mock",
     "healthd-detect-mock",
+    "heateor-htmly-selectorg-mock",
     "heateor-loginizer-swift-mock",
     "helmholz-rex100-mock",
     "helpcenterlive-mock",
@@ -27587,6 +27588,15 @@ target "healthd-detect-mock" {
   context    = "../docker/healthd-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/healthd-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "heateor-htmly-selectorg-mock" {
+  name       = "heateor-htmly-selectorg-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/heateor-htmly-selectorg-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/heateor-htmly-selectorg-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
