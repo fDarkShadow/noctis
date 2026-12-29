@@ -1465,6 +1465,7 @@ group "default" {
     "dolibarr-document-xss-mock",
     "dolibarr-mock",
     "dolibarr-sall-sqli-mock",
+    "doliconnect-redirect-mock",
     "dolphin-44620-mock",
     "dolphin-auth-bypass-mock",
     "dolphin-custom-rss-mock",
@@ -6610,6 +6611,7 @@ group "default" {
     "wordpress-lot6207-mock",
     "wordpress-lot6219-mock",
     "wordpress-lot6224-mock",
+    "wordpress-lot6243-mock",
     "wordpress-lot634-mock",
     "wordpress-lot638-mock",
     "wordpress-lot69-mock",
@@ -20665,6 +20667,15 @@ target "dolibarr-sall-sqli-mock" {
   context    = "../docker/dolibarr-sall-sqli-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dolibarr-sall-sqli-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "doliconnect-redirect-mock" {
+  name       = "doliconnect-redirect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/doliconnect-redirect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/doliconnect-redirect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -66714,6 +66725,15 @@ target "wordpress-lot6224-mock" {
   context    = "../docker/wordpress-lot6224-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-lot6224-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-lot6243-mock" {
+  name       = "wordpress-lot6243-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-lot6243-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-lot6243-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
