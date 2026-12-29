@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """WeGIA endpoints, modelled on releases 3.3.0 to 3.4.5."""
+import html
 import os
 import re
 import time
@@ -41,9 +42,15 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(404, "Not found")
         path = path[len(PREFIX):]
         if path == "/index.php":
-            return self._send(200, LOGIN)
+            erro = params.get("erro")
+            if erro is None:
+                return self._send(200, LOGIN)
+            if not VULN:  # 3.4.5 encodes the parameter
+                erro = html.escape(erro)
+            return self._send(200, LOGIN + "<script>\n\tvar erro = '" + erro + "';\n</script>\n")
         if path == "/.release":
-            return self._send(200, "1750194000" if VULN else "1751544000", "text/plain")
+            release = os.environ.get("WEGIA_RELEASE", "1750194000" if VULN else "1751544000")
+            return self._send(200, release, "text/plain")
         if path == "/html/socio/sistema/get_socios.php":
             if VULN and params.get("query") == "SELECT 1337*31337 AS noctisprobe":
                 return self._send(200, '{"socios":[{"0":"41897569","noctisprobe":"41897569"}]}')
