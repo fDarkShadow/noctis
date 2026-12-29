@@ -3453,7 +3453,6 @@ group "default" {
     "meddream-53707-mock",
     "meddream-lot6389-mock",
     "meddream-lot6393-mock",
-    "meddream-pacs-xss-mock",
     "media-in-spot-page-lfi-mock",
     "mediacrush-mock",
     "mediahouse-statistics-server-mock",
@@ -4283,6 +4282,7 @@ group "default" {
     "packeteer-packetshaper-detect-mock",
     "packeteer-version-mock",
     "pacsgear-mock",
+    "pacsone-xss-mock",
     "pad-cms-photo-mock",
     "pafacile-scribd-xss-mock",
     "page-layout-builder-1000141-mock",
@@ -38637,15 +38637,6 @@ target "meddream-lot6393-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
-target "meddream-pacs-xss-mock" {
-  name       = "meddream-pacs-xss-mock-${variant}"
-  matrix     = { variant = ["vuln", "patched"] }
-  context    = "../docker/meddream-pacs-xss-mock"
-  dockerfile = "Dockerfile.${variant}"
-  tags       = ["noctis/meddream-pacs-xss-mock:${variant}"]
-  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
-}
-
 target "media-in-spot-page-lfi-mock" {
   name       = "media-in-spot-page-lfi-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -46056,6 +46047,15 @@ target "pacsgear-mock" {
   context    = "../docker/pacsgear-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/pacsgear-mock:${variant}"]
+}
+
+target "pacsone-xss-mock" {
+  name       = "pacsone-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pacsone-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pacsone-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "pad-cms-photo-mock" {
