@@ -1,4 +1,7 @@
 {
+  "eroom/CVE-2025-49919.yaml": "08dfb66b4c8231a275128470e2623b47c1ccedc3aa833ed4349c1aebfbbb1cc7",
+  "wordpress-appexperts/CVE-2025-53218.yaml": "51ce608c71dd1f31d94b67d81cedb5ca7f88c18cfa6bd073f9d81a265a85ec38",
+  "wordpress-wp-gmail-smtp/CVE-2025-53232.yaml": "3764d887c0a35db68153f5d0825e3a276bf39bdade0424828a7442b489415167",
   "grav/CVE-2025-66309.yaml": "ade329ca1d7e0f89b9841b5de4757aef65340601f56aaa8b8b63f552ec7cad0c",
   "librechat/CVE-2025-66452.yaml": "13d810153d5539f009113d4ac59f6c1ceb54a103be1e756528e25a18d332f2d6",
   "nicegui/CVE-2025-66469.yaml": "629e26ada9cf8819ed66f7220b3dced2f0bd39d875ad31ad8854b0d5d0211a2a",
