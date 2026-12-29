@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """ZoloBlocks demo import action (CVE-2025-60161).
 
-ZOLO_MODE: vuln, patched (2.3.12, handler removed), closed (2.3.11, admin-ajax refused), other (plugin absent).
+ZOLO_MODE: vuln, patched (2.3.12, handler removed), closed (2.3.11, admin-ajax refused), other (plugin absent),
+noreadme (2.3.11, readme blocked), old (1.0.6, no demo import action).
 """
 import os
 import urllib.request
@@ -26,8 +27,8 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
     def do_GET(self):
-        if urlsplit(self.path).path == "/wp-content/plugins/zoloblocks/readme.txt" and MODE != "other":
-            ver = "2.3.12" if MODE == "patched" else "2.3.11"
+        if urlsplit(self.path).path == "/wp-content/plugins/zoloblocks/readme.txt" and MODE not in ("other", "noreadme"):
+            ver = {"patched": "2.3.12", "old": "1.0.6"}.get(MODE, "2.3.11")
             return self._send(200, "=== ZoloBlocks - Gutenberg Block Editor Plugin ===\nStable tag: %s\n" % ver)
         self._send(404, "Not found")
 
@@ -38,7 +39,7 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(404, "Not found")
         if MODE == "closed":
             return self._send(403, "Forbidden")
-        if MODE != "vuln" or form.get("action") != ["zolo_demo_import"]:
+        if MODE not in ("vuln", "noreadme") or form.get("action") != ["zolo_demo_import"]:
             return self._send(400, "0", "text/html")
         url = form.get("json_file_url", [""])[0]
         if not url:
