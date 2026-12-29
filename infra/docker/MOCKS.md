@@ -761,6 +761,14 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## andromeda-xss-mock
 - andromeda-mp3-server/andromeda-mp3-server-xss
 
+## andsoft-etms-mock
+- andsoft-etms/CVE-2025-59746
+- andsoft-etms/CVE-2025-59747
+- andsoft-etms/CVE-2025-59748
+- andsoft-etms/CVE-2025-59749
+- andsoft-etms/CVE-2025-59750
+- andsoft-etms/CVE-2025-59751
+
 ## angular-base64-upload-mock
 - angular-base64-upload/CVE-2024-42640
 - angular-base64-upload/CVE-2024-42640-exposed
@@ -783,6 +791,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## anodyne-simm-mock
 - anodyne-simm/CVE-2010-2313
+
+## anon-proxy-server-anon-mock
+- anon-proxy-server/CVE-2025-41355
 
 ## anon-proxy-server-mock
 - anon-proxy-server/CVE-2025-41356
@@ -2978,6 +2989,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## chamilo-45144-mock
 - chamilo/CVE-2026-45144
 
+## chamilo-52475-mock
+- chamilo/CVE-2025-52475
+
 ## chamilo-cstudio-mock
 - chamilo/CVE-2026-45140
 
@@ -3569,6 +3583,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## cloudclassroom-cve-2025-26198-mock
 - cloudclassroom/CVE-2025-26198
+
+## cloudclassroom-cve-2025-50866-mock
+- cloudclassroom/CVE-2025-50866
 
 ## cloudcmd-mock
 - cloud-commander/CVE-2026-130072
@@ -4787,6 +4804,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## daikin-sgw-mock
 - daikin-security-gateway/CVE-2025-10127
 
+## daily-expense-manager-mock
+- daily-expense-manager/CVE-2025-40733
+- daily-expense-manager/CVE-2025-40734
+
 ## dalfox-45088-mock
 - dalfox/CVE-2026-45088
 
@@ -5122,6 +5143,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## diaenergie-4548-mock
 - diaenergie/CVE-2024-4547
 - diaenergie/CVE-2024-4548
+- diaenergie/CVE-2025-57701
+- diaenergie/CVE-2025-57702
 - diaenergie/CVE-2025-57703
 
 ## dialup-admin-detect-mock
@@ -7667,6 +7690,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## gigs-6901-mock
 - gigs/CVE-2008-6901
 
+## gitblit-mock
+- gitblit/CVE-2025-50978
+
 ## github-enterprise-mock
 - github-enterprise/CVE-2017-18365
 
@@ -8155,6 +8181,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## healthd-detect-mock
 - healthd/healthd-detect
+
+## heateor-htmly-selectorg-mock
+- htmly/CVE-2025-56154
+- wordpress-sassy-social-share/CVE-2025-5528
+- wso2/CVE-2025-5770
 
 ## heateor-loginizer-swift-mock
 - wordpress-heateor-social-login/CVE-2024-10020
@@ -12002,6 +12033,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - meddream-pacs/CVE-2025-54778
 - meddream-pacs/CVE-2025-54814
 - meddream-pacs/CVE-2025-54817
+- meddream-pacs/CVE-2025-54853
+- meddream-pacs/CVE-2025-54861
+- meddream-pacs/CVE-2025-57786
 - mediawiki/CVE-2012-4377
 - mediawiki/CVE-2012-4378
 - mediawiki/CVE-2012-4379
@@ -13364,6 +13398,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - rconfig/CVE-2021-29004
 - rconfig/CVE-2021-29006
 - rconfig/CVE-2022-44384
+- redaxo/CVE-2025-27412
 - redcap/CVE-2025-23110
 - redcap/CVE-2026-90817
 - redvector/CVE-2026-136168
@@ -13396,6 +13431,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - revive-adserver/CVE-2017-5831
 - revive-adserver/CVE-2017-5832
 - revive-adserver/CVE-2017-5833
+- revive-adserver/CVE-2025-27208
 - revive-adserver/CVE-2025-48987
 - revive-adserver/CVE-2025-55124
 - roundcube/CVE-2015-5381
@@ -14203,6 +14239,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-design-comuni-italia-theme/CVE-2025-1798
 - wordpress-designthemes-reservation/CVE-2025-64221
 - wordpress-devkit-pro/CVE-2026-14378
+- wordpress-digital-license-manager/CVE-2025-2635
 - wordpress-digital-publications-by-supsystic/CVE-2024-33910
 - wordpress-distance-based-shipping-calculator/CVE-2024-56301
 - wordpress-distance-based-shipping-calculator/CVE-2025-26764
@@ -16789,6 +16826,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## instantforum-9468-mock
 - instantforum/CVE-2014-9468
 
+## institute-of-current-students-mock
+- institute-of-current-students/CVE-2025-51411
+
 ## institutionsdirectory-69184-mock
 - wordpress-institutions-directory/CVE-2025-69184
 
@@ -16952,6 +16992,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ipecs-nms-detect-mock
 - ipecs-nms/ipecs-nms-detect
+
+## ipfire-mock
+- ipfire/CVE-2025-50976
 
 ## iplocation-blocker-mock
 - wordpress-ip2location-country-blocker/CVE-2025-1361
@@ -20262,6 +20305,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## meddream-25374-mock
 - meddream/CVE-2018-25374
 
+## meddream-lot6389-mock
+- meddream-pacs/CVE-2025-54852
+- meddream-pacs/CVE-2025-55071
+
 ## meddream-pacs-xss-mock
 - meddream-pacs/CVE-2025-57787
 - meddream-pacs/CVE-2025-57881
@@ -20536,6 +20583,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## microsoft-ssrs-mock
 - microsoft-ssrs/CVE-2020-0618
+
+## microweber-cve-2025-51501-mock
+- microweber/CVE-2025-51501
 
 ## microweber-mock
 - microweber/CVE-2024-40101
@@ -26507,6 +26557,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - safenet-sentinel/CVE-2007-6483
 
 ## sage-dpw-mock
+- sage-dpw/CVE-2025-51531
 - sage-dpw/CVE-2025-51532
 
 ## sage-frp-1000-mock
@@ -30716,10 +30767,15 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wegia/CVE-2025-23034
 - wegia/CVE-2025-53377
 - wegia/CVE-2025-53525
+- wegia/CVE-2025-53932
+- wegia/CVE-2025-53935
+- wegia/CVE-2025-53936
 - wegia/CVE-2025-54078
 - wegia/CVE-2025-55170
+- wegia/CVE-2025-57763
 - wegia/CVE-2025-57764
 - wegia/CVE-2025-57765
+- wegia/CVE-2025-58452
 
 ## weidmueller-ie-sw-mock
 - weidmueller-ie-sw/CVE-2025-41651

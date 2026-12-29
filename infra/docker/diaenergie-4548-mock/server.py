@@ -7,8 +7,8 @@ CEBC_MODE:
   vendorfix / 1.10.01.004, same
   echo     / repeats every message (catch-all control)
   slow     / affected version, every RecalculateHDMWYC reply is late (slow server control)
-  v11002   / 1.11.00.002 (CVE-2025-57703 affected)
-  v11101   / 1.11.01.001 (CVE-2025-57703 fixed)
+  v1110     / reports 1.11.00.002 (last release with the CVE-2025-57701/57702 XSS)
+  fixed1111 / reports 1.11.01.001
   other    / another service that answers a fixed line
 """
 import os
@@ -28,7 +28,7 @@ def reply(msg):
         return "220 ready"
     if msg == "Who is it?":
         return "DIAEnergie " + {"patched": "1.10.1.9000", "vendorfix": "1.10.01.004",
-                                 "v11002": "1.11.00.002", "v11101": "1.11.01.001"}.get(MODE, "1.10.1.8610")
+                               "v1110": "1.11.00.002", "fixed1111": "1.11.01.001"}.get(MODE, "1.10.1.8610")
     if msg.startswith("RecalculateHDMWYC"):
         fields = msg.split("~")
         if len(fields) != 4:
