@@ -777,6 +777,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - andsoft-etms/CVE-2025-59764
 - andsoft-etms/CVE-2025-59765
 - andsoft-etms/CVE-2025-59766
+- andsoft-etms/CVE-2025-59772
+- andsoft-etms/CVE-2025-59773
+- andsoft-etms/CVE-2025-59774
 
 ## angular-base64-upload-mock
 - angular-base64-upload/CVE-2024-42640
@@ -20151,6 +20154,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mango-automation-mock
 - mango-automation/mango-automation-login-username-xss
 
+## manikandan-school-mock
+- manikandan-school-management-system/CVE-2025-65134
+- manikandan-school-management-system/CVE-2025-65136
+
 ## manpage-index-command-file-read-mock
 - manpage/manpage-index-command-file-read
 
@@ -20268,6 +20275,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## mcafee-mycio-mock
 - mcafee-mycio/CVE-2001-1144
+
+## mcms-mock
+- mcms/CVE-2025-60837
 
 ## mcp-atlassian-152966-mock
 - mcp-atlassian/CVE-2026-152966
@@ -24955,6 +24965,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## phportfolio-mock
 - phportfolio/CVE-2008-4348
 
+## phppgadmin-mock
+- phppgadmin/CVE-2025-60796
+
 ## phpraincheck-mock
 - phpraincheck/CVE-2010-1538
 
@@ -28352,6 +28365,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## suitecrm-export-mock
 - suitecrm/CVE-2022-50589
+
+## suitecrm-login-ical-mock
+- suitecrm/CVE-2025-54786
+- suitecrm/CVE-2025-64491
 
 ## suitecrm-referer-mock
 - suitecrm/CVE-2025-41384

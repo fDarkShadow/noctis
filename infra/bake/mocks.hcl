@@ -3394,6 +3394,7 @@ group "default" {
     "manga-image-translator-mock",
     "mangboard-lfi-mock",
     "mango-automation-mock",
+    "manikandan-school-mock",
     "manpage-index-command-file-read-mock",
     "mantisbt-12419-mock",
     "mantisbt-3070-mock",
@@ -3430,6 +3431,7 @@ group "default" {
     "mcafee-intrushield-console-mock",
     "mcafee-mycio-detect-mock",
     "mcafee-mycio-mock",
+    "mcms-mock",
     "mcp-atlassian-152966-mock",
     "mcp-atlassian-77242-mock",
     "mcp-atlassian-mock",
@@ -4533,6 +4535,7 @@ group "default" {
     "phpnuxbill-mock",
     "phpok-mock",
     "phportfolio-mock",
+    "phppgadmin-mock",
     "phpraincheck-mock",
     "phprecipebook-mock",
     "phproxy-2604-mock",
@@ -5523,6 +5526,7 @@ group "default" {
     "sugarcrm-mock",
     "suggestarr-113703-mock",
     "suitecrm-export-mock",
+    "suitecrm-login-ical-mock",
     "suitecrm-referer-mock",
     "sulu-mock",
     "sun-cobalt-adaptive-firewall-exposed-mock",
@@ -38107,6 +38111,15 @@ target "mango-automation-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "manikandan-school-mock" {
+  name       = "manikandan-school-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/manikandan-school-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/manikandan-school-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "manpage-index-command-file-read-mock" {
   name       = "manpage-index-command-file-read-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -38428,6 +38441,15 @@ target "mcafee-mycio-mock" {
   context    = "../docker/mcafee-mycio-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mcafee-mycio-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mcms-mock" {
+  name       = "mcms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mcms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mcms-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -48301,6 +48323,15 @@ target "phportfolio-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "phppgadmin-mock" {
+  name       = "phppgadmin-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phppgadmin-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phppgadmin-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "phpraincheck-mock" {
   name       = "phpraincheck-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -57132,6 +57163,15 @@ target "suitecrm-export-mock" {
   context    = "../docker/suitecrm-export-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/suitecrm-export-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "suitecrm-login-ical-mock" {
+  name       = "suitecrm-login-ical-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/suitecrm-login-ical-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/suitecrm-login-ical-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
