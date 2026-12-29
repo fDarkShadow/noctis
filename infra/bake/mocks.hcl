@@ -7427,6 +7427,7 @@ group "default" {
     "wso2-apim-9152-mock",
     "wso2-apim-mock",
     "wso2-carbon-detect-mock",
+    "wso2-is-authfailure-mock",
     "wsus-admin-console-detect-mock",
     "wti-camera-control-mock",
     "wu-imapd-1782-mock",
@@ -74171,6 +74172,15 @@ target "wso2-carbon-detect-mock" {
   context    = "../docker/wso2-carbon-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wso2-carbon-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wso2-is-authfailure-mock" {
+  name       = "wso2-is-authfailure-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wso2-is-authfailure-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wso2-is-authfailure-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
