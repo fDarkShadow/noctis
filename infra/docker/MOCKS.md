@@ -9991,6 +9991,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-drag-and-drop-multiple-file-upload-woocommerce/CVE-2025-5746
 - wordpress-drone-media-theme/CVE-2026-66482
 - wordpress-drop-uploader-cf7/CVE-2025-53283
+- wordpress-dropdown-category-list/CVE-2025-14132
 - wordpress-dropdown-content/CVE-2025-46478
 - wordpress-dsk/CVE-2025-24761
 - wordpress-dzs-restaurantmenu/CVE-2025-29014
@@ -10545,6 +10546,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-sign-up-sheets/CVE-2024-6020
 - wordpress-sign-up-sheets/CVE-2025-49393
 - wordpress-simple-al-slider/CVE-2024-5729
+- wordpress-simple-al-slider/CVE-2025-14137
 - wordpress-simple-business-directory-pro/CVE-2025-48162
 - wordpress-simple-file-list/CVE-2025-54021
 - wordpress-simple-form/CVE-2026-118235
@@ -10862,6 +10864,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-video-robot/CVE-2024-52431
 - wordpress-wp-video-robot/CVE-2025-39409
 - wordpress-wp-webhooks/CVE-2025-66074
+- wordpress-wp-widget-changer/CVE-2025-14131
 - wordpress-wp2leads/CVE-2024-56065
 - wordpress-wpams/CVE-2025-39392
 - wordpress-wpbot-pro/CVE-2024-13091
@@ -10873,6 +10876,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wpfunnels/CVE-2024-10792
 - wordpress-wpguppy/CVE-2024-49222
 - wordpress-wpify-woo/CVE-2024-1492
+- wordpress-wplg-default-mail-from/CVE-2025-14138
 - wordpress-wplms/CVE-2024-56042
 - wordpress-wplms/CVE-2024-56045
 - wordpress-wplms/CVE-2024-56046
