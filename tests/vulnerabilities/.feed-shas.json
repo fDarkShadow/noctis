@@ -1,4 +1,9 @@
 {
+  "advantech-iview/CVE-2025-41442.yaml": "72df70b732b1a7cfa68d4f9596907f67223b191e36df44eba55cf5696dfdeadf",
+  "advantech-iview/CVE-2025-53397.yaml": "c01e73357108a7c8236c7eb5aa9d6de2d6953aa4763679918f7127fad963333a",
+  "advantech-iview/CVE-2025-53519.yaml": "736dbca86da6981887c5019ada36379270272413e799a7fbdd34dbdbb3c4bd81",
+  "online-shopping-system-advanced/CVE-2025-51971.yaml": "5812f50398c98596b848ec334774f9d915e1f54101e0fc233dd08cc3919bd39b",
+  "puneethreddy-event-management/CVE-2025-56605.yaml": "8410d48093775d5edf65270f0b8a259b3b3f13174f6891530bf9f6a0d2f78ac2",
   "eroom/CVE-2025-49919.yaml": "08dfb66b4c8231a275128470e2623b47c1ccedc3aa833ed4349c1aebfbbb1cc7",
   "wordpress-appexperts/CVE-2025-53218.yaml": "51ce608c71dd1f31d94b67d81cedb5ca7f88c18cfa6bd073f9d81a265a85ec38",
   "wordpress-wp-gmail-smtp/CVE-2025-53232.yaml": "3764d887c0a35db68153f5d0825e3a276bf39bdade0424828a7442b489415167",

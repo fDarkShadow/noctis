@@ -108,6 +108,7 @@ group "default" {
     "advantech-deviceon-mock",
     "advantech-eki-mock",
     "advantech-eki6333-mock",
+    "advantech-iview-mock",
     "advantech-mesr901-mock",
     "advantech-mock",
     "advantech-webaccess-detect-mock",
@@ -4770,6 +4771,7 @@ group "default" {
     "pulse-secure-mock",
     "pumukit-version-mock",
     "punbb-install-xss-mock",
+    "puneethreddy-register-xss-mock",
     "puppet-enterprise-detect-mock",
     "puppet-server-mock",
     "purolator-tforce-freight-mock",
@@ -8711,6 +8713,15 @@ target "advantech-eki6333-mock" {
   context    = "../docker/advantech-eki6333-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/advantech-eki6333-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "advantech-iview-mock" {
+  name       = "advantech-iview-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/advantech-iview-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/advantech-iview-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -50434,6 +50445,15 @@ target "punbb-install-xss-mock" {
   context    = "../docker/punbb-install-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/punbb-install-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "puneethreddy-register-xss-mock" {
+  name       = "puneethreddy-register-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/puneethreddy-register-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/puneethreddy-register-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
