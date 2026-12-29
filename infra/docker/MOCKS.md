@@ -34800,6 +34800,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - popup-builder-block/CVE-2025-13192
 - prestashop/CVE-2025-69633
 
+## wp-lot6319-mock
+- sunshine-photo-cart/CVE-2025-67973
+- wordpress-atarim-visual-collaboration/CVE-2025-67993
+- wordpress-shown-connector/CVE-2025-68003
+- wordpress-simple-sales-tax/CVE-2025-67958
+- wordpress-upi-qr-code-payment/CVE-2025-67969
+
 ## wp-lot711-2026-mock
 - wordpress-apptha-slider-gallery/CVE-2017-20248
 - wordpress-kittycatfish/CVE-2017-20246
