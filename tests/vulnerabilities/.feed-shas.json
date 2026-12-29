@@ -1,7 +1,7 @@
 {
-  "siemens-sirius/CVE-2025-24009.yaml": "6a69e536d336d390b72719206f3444b323eaadbce39df5da1446d182378d89cb",
-  "wordpress-import-users-from-csv-with-meta/CVE-2025-24689.yaml": "635560f2cab106c8b4364fabe088aa27d136946d55bae2aaeb9761a12838a8da",
-  "wordpress-wp-migration-duplicator/CVE-2025-24651.yaml": "1d5f29fa37d6875378e3f6fe0802ac1b42f2ba6a82d41e8f5f9c41e52551130f",
+  "siemens-sirius/CVE-2025-24009.yaml": "94b15f59ef2d868466bbcb63d51112319c40d49b6f32293982ecc100066c7b2b",
+  "wordpress-import-users-from-csv-with-meta/CVE-2025-24689.yaml": "5fc9e9db8cf2c5ebfbaf6d21979822dde9bc16b2296568a149c68216fd9991be",
+  "wordpress-wp-migration-duplicator/CVE-2025-24651.yaml": "14a6207d08cd15b771e1e7bea875752e712b1cf2d29ee7b4c2b3c2f3fd0cdfc3",
   "bhabishya-ecommerce/CVE-2025-61454.yaml": "1fce51372bdab70d29a712f1004b807decf287386338eaa41f004212fde136f5",
   "bhabishya-ecommerce/CVE-2025-61456.yaml": "fd2bcb2c0e44dbce06751ec7b518779b62940226f2b0a3751c83585b0fb975f3",
   "print-shop-pro-webdesk/CVE-2025-61549.yaml": "027dc62ff12231915deef3297808e7b08d6c8647ab24c33bd3511ada9f38ad8c",
