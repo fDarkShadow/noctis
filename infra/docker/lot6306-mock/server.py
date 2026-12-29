@@ -14,7 +14,7 @@ PLUGINS = "/wp-content/plugins/"
 README = {
     "mf-plus-wpml": ("readme.txt", "MF Plus WPML", "Gnuget, hunk", "1.1", "1.2"),
     "ultimate-push-notifications": (
-        "readme.txt", "Ultimate Push Notifications ( Mobile / Desktop )", "CodeSolz, m.tuhin", "1.1.9", "1.3.0"),
+        "readme.txt", "Ultimate Push Notifications ( Mobile / Desktop )", "CodeSolz, m.tuhin", "1.3.0", "1.6.2"),
     "breeze-checkout": ("readme.txt", "Breeze Checkout", "breezemohit", "1.4.0", "1.4.1"),
     "internal-linking-of-related-contents": (
         "README.txt", "Internal Linking of Related Contents", "alexvtn", "1.1.8", "1.1.9"),
