@@ -10787,6 +10787,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-ultra-portfolio/CVE-2025-49420
 - wordpress-uncanny-toolkit-pro/CVE-2024-37436
 - wordpress-uni-cpo/CVE-2025-10412
+- wordpress-uni-cpo/CVE-2025-13391
 - wordpress-universal-video-player/CVE-2025-31057
 - wordpress-universam/CVE-2024-54327
 - wordpress-universam/CVE-2025-60238
@@ -10943,6 +10944,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-marketing-automations/CVE-2026-119163
 - wordpress-wp-membership/CVE-2024-10547
 - wordpress-wp-membership/CVE-2025-69193
+- wordpress-wp-migrate/CVE-2025-11427
 - wordpress-wp-migration-duplicator/CVE-2024-31254
 - wordpress-wp-migration-duplicator/CVE-2025-24651
 - wordpress-wp-migration-duplicator/CVE-2026-97197
@@ -21076,6 +21078,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - moxa-mgate/moxa-mgate-detect
 
 ## moxa-mxros-snmp-mock
+- cisco-sdwan/CVE-2025-20339
 - moxa-edr/CVE-2025-6950
 
 ## moxa-mxview-detect-mock
@@ -32297,6 +32300,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-fbpromotions-4528-mock
 - wordpress/CVE-2014-4528
+
+## wordpress-feedzy-mock
+- wordpress-feedzy/CVE-2025-11467
 
 ## wordpress-fiber-admin-mock
 - wordpress-fiber-admin/CVE-2026-121491
