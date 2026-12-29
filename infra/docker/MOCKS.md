@@ -24529,6 +24529,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## pinnacle-1700-mock
 - pinnacle-showcenter/CVE-2004-1700
 
+## pinpoll-shoutout-readme-mock
+- wordpress-e-shops-cart2/CVE-2025-68890
+- wordpress-pinpoll/CVE-2025-68889
+- wordpress-scroll-rss-excerpt/CVE-2025-68892
+- wordpress-shoutout/CVE-2025-68894
+- wordpress-wp-app-bar/CVE-2025-68891
+
 ## pipeshub-mock
 - pipeshub/CVE-2025-67506
 

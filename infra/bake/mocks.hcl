@@ -4498,6 +4498,7 @@ group "default" {
     "ping-asp-exposed-mock",
     "pingsheng-reservoir-mock",
     "pinnacle-1700-mock",
+    "pinpoll-shoutout-readme-mock",
     "pipeshub-mock",
     "pirelli-age-mb-telnet-mock",
     "pithcms-lfi-mock",
@@ -47817,6 +47818,15 @@ target "pinnacle-1700-mock" {
   context    = "../docker/pinnacle-1700-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/pinnacle-1700-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "pinpoll-shoutout-readme-mock" {
+  name       = "pinpoll-shoutout-readme-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pinpoll-shoutout-readme-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pinpoll-shoutout-readme-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
