@@ -6463,6 +6463,7 @@ group "default" {
     "wordpress-direct-echo-mock",
     "wordpress-directiq-mock",
     "wordpress-dirtrav-mock",
+    "wordpress-distance-based-shipping-26764-mock",
     "wordpress-document-embedder-mock",
     "wordpress-don-teconce-shinetheme-core-mock",
     "wordpress-download-codes-mock",
@@ -6751,6 +6752,7 @@ group "default" {
     "wordpress-shared-files-mock",
     "wordpress-show-me-the-cookies-mock",
     "wordpress-shuffle-theme-mock",
+    "wordpress-sign-up-sheets-26996-mock",
     "wordpress-sign-up-sheets-6020-mock",
     "wordpress-silverorchid-xss-mock",
     "wordpress-simple-backup-mock",
@@ -65442,6 +65444,15 @@ target "wordpress-dirtrav-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-distance-based-shipping-26764-mock" {
+  name       = "wordpress-distance-based-shipping-26764-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-distance-based-shipping-26764-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-distance-based-shipping-26764-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-document-embedder-mock" {
   name       = "wordpress-document-embedder-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -68031,6 +68042,15 @@ target "wordpress-shuffle-theme-mock" {
   context    = "../docker/wordpress-shuffle-theme-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-shuffle-theme-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-sign-up-sheets-26996-mock" {
+  name       = "wordpress-sign-up-sheets-26996-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-sign-up-sheets-26996-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-sign-up-sheets-26996-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
