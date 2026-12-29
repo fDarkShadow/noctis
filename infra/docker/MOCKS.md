@@ -14148,6 +14148,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-delucks-seo/CVE-2024-30538
 - wordpress-demo-awesome/CVE-2024-37206
 - wordpress-dental-optimizer-patient-generator-app/CVE-2024-13052
+- wordpress-design-comuni-italia-theme/CVE-2025-1798
 - wordpress-designthemes-reservation/CVE-2025-64221
 - wordpress-devkit-pro/CVE-2026-14378
 - wordpress-digital-publications-by-supsystic/CVE-2024-33910
@@ -14170,6 +14171,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-download-monitor/CVE-2023-34007
 - wordpress-download-plugins-dashboard/CVE-2024-9232
 - wordpress-drag-and-drop-multiple-file-upload-contact-form-7/CVE-2020-12800
+- wordpress-drag-and-drop-multiple-file-upload-contact-form-7/CVE-2025-14842
 - wordpress-drag-and-drop-multiple-file-upload-contact-form-7/CVE-2025-2328
 - wordpress-drag-and-drop-multiple-file-upload-contact-form-7/CVE-2025-2485
 - wordpress-drag-and-drop-multiple-file-upload-contact-form-7/CVE-2025-3515
@@ -16355,6 +16357,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - ibm-isim/ibm-security-identity-manager-detect
 
 ## ibm-odm-mock
+- ibm-odm/CVE-2025-1551
 - ibm-odm/CVE-2026-18658
 
 ## ibm-qradar-10025-mock
