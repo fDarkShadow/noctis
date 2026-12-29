@@ -37,6 +37,9 @@ def home():
     elif PRODUCT == "listeo":
         tags = asset("listeo-core/assets/js/select2.min.js", "1.0.0")
         if VARIANT != "libsonly":
+            # an own file with its own number and one carrying the WordPress version come first
+            tags += asset("listeo-core/assets/js/drilldown.js", "1.0.0")
+            tags += asset("listeo-core/assets/css/listeo-core.css", "6.8.1")
             tags += asset("listeo-core/assets/js/frontend.js", version("2.0.18", "2.0.19"))
     return "<html><head>%s</head><body>Home</body></html>" % tags
 
@@ -55,7 +58,7 @@ def files():
                 "/*\nTheme Name: Woffice\nVersion: %s\n*/\n" % version("5.4.30", "5.4.31")}
     if PRODUCT == "linkwhisper":
         return {"/wp-content/plugins/link-whisper/readme.txt":
-                README.format(name="Link Whisper Free", v=version("0.8.8", "0.8.9"))}
+                "Link Whisper Free\nStable Tag: %s\n\n== Changelog ==\n\n= %s =\n* Changes.\n" % ((version("0.8.8", "0.8.9"),) * 2)}
     if PRODUCT == "ehive":
         return {"/wp-content/plugins/ehive-search/readme.txt":
                 README.format(name="eHive Search", v=version("2.5.0", "2.5.1"))}
