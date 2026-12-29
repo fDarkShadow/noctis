@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""TZ Portfolio / TZ Portfolio+ for Joomla mock (CVE-2026-146801, CVE-2026-146805).
+"""TZ Portfolio / TZ Portfolio+ for Joomla mock (CVE-2026-146801, CVE-2026-146805, CVE-2026-157923, CVE-2026-157948).
 
 GET /index.php?option=com_tz_portfolio[_plus]&view=portfolio&task=portfolio.ajax&shownIds[0]=...
 GET /administrator/components/com_tz_portfolio[_plus]/tz_portfolio[_plus].xml
@@ -8,6 +8,9 @@ TZ_MODE     vuln     shownIds reaches the query: a false condition empties the a
             patched  shownIds is cast to integers: both conditions answer alike
             other    neither endpoint exists
             catchall every path returns the article list
+The date view (view=date&char=...) behaves the same way; TZ_EMPTY_500 answers 500 for an empty list
+(a PHP 8 site running Portfolio+).
+
 TZ_VERSION  release declared by the manifest
 TZ_PREFIX   directory Joomla lives under (default "")
 """
@@ -22,6 +25,8 @@ from mocklib import serve
 MODE = os.environ.get("TZ_MODE", "patched")
 VERSION = os.environ.get("TZ_VERSION", "4.1.2")
 PREFIX = os.environ.get("TZ_PREFIX", "")
+EMPTY_500 = os.environ.get("TZ_EMPTY_500") == "1"
+DATE_CONDITION = re.compile(r'^"\) \+ IF\(\((\d+)\*(\d+)=(\d+)\), ASCII\(SUBSTR\(LOWER\(a\.title\),1,1\)\), 0\) \+ ASCII\("$')
 CONDITION = re.compile(r"^-1\) AND \((\d+)\*(\d+)=(\d+)$")
 
 
@@ -49,6 +54,8 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         url = urlsplit(self.path)
         query = parse_qs(url.query)
+        if MODE == "catchall" and query.get("view") == ["date"]:
+            return self._send(200, '<div itemprop="blogPost">Seo</div>', "text/html")
         if MODE == "catchall":
             return self._send(200, listing(query.get("option", [""])[0], False))
         if MODE == "other":
@@ -62,6 +69,14 @@ class Handler(BaseHTTPRequestHandler):
             match = CONDITION.match(query.get("shownIds[0]", [""])[0])
             false = bool(match) and int(match[1]) * int(match[2]) != int(match[3])
             return self._send(200, listing(option, MODE == "vuln" and false))
+        if url.path == PREFIX + "/index.php" and option.startswith("com_tz_portfolio") and query.get("view") == ["date"]:
+            match = DATE_CONDITION.match(query.get("char", [""])[0])
+            true = bool(match) and int(match[1]) * int(match[2]) == int(match[3])
+            if MODE == "vuln" and true:
+                return self._send(200, '<div class="tp-date-article"><div class="tp-item" itemprop="blogPost">Seo</div></div>', "text/html")
+            if EMPTY_500:
+                return self._send(500, "0 count(): Argument #1 must be of type Countable|array", "text/html")
+            return self._send(200, '<div class="tp-date-article"></div>', "text/html")
         self._send(404, "Not found", "text/plain")
 
 
