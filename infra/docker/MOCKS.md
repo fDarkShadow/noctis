@@ -8780,6 +8780,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - chamilo/CVE-2023-4224
 - chamilo/CVE-2023-4225
 - chamilo/CVE-2023-4226
+- chamilo/CVE-2025-52476
+- chamilo/CVE-2025-52563
 - changedetection/CVE-2024-23329
 - cisco-prime-infrastructure/CVE-2025-20120
 - confluence/CVE-2015-8399
@@ -18525,6 +18527,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ldap-dflip-flexmls-xss-mock
 - wordpress-dearflip/CVE-2024-8717
+- wordpress-dearflip/CVE-2025-5314
 - wordpress-flexmls-idx/CVE-2024-8719
 - wordpress-gravity-forms-toolbar/CVE-2024-8718
 - wordpress-simple-ldap-login/CVE-2024-8715
@@ -23405,6 +23408,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## online-pizza-delivery-mock
 - online-pizza-delivery/CVE-2024-57326
 
+## onlyoffice-docs-mock
+- onlyoffice-docs/CVE-2025-5301
+
 ## onlyoffice-wp-mock
 - wordpress-onlyoffice/CVE-2025-6380
 
@@ -24153,6 +24159,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## packeteer-version-mock
 - packeteer/packeteer-web-version
+
+## pacs-downloadzip-mock
+- meddream-pacs/CVE-2025-53516
 
 ## pacsgear-mock
 - pacsgear-mediawriter/CVE-2026-58127
