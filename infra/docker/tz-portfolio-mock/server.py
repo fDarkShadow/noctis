@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""TZ Portfolio / TZ Portfolio+ for Joomla mock (CVE-2026-146801, CVE-2026-146805).
+"""TZ Portfolio / TZ Portfolio+ for Joomla mock (CVE-2026-146801, CVE-2026-146805, CVE-2026-157923, CVE-2026-157948).
 
 GET /index.php?option=com_tz_portfolio[_plus]&view=portfolio&task=portfolio.ajax&shownIds[0]=...
 GET /administrator/components/com_tz_portfolio[_plus]/tz_portfolio[_plus].xml

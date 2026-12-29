@@ -5,7 +5,7 @@ from mocklib import serve
 
 MODE = os.environ.get("XWIKI_MODE", "patched")
 # vuln / vuln_ctx (served under /xwiki only) / patched / passwd (honeypot)
-VULN_MODE = MODE in ("vuln", "vuln_ctx")
+VULN_MODE = MODE in ("vuln", "vuln_ctx", "vuln_root")
 CTX_ONLY = MODE == "vuln_ctx"
 
 # Honeypot / tarpit mode (TN): every request gets 200 with /etc/passwd + win.ini
@@ -55,11 +55,18 @@ class Handler(BaseHTTPRequestHandler):
         params = urllib.parse.parse_qs(parsed.query)
 
         page_path = path[len("/xwiki"):] if path.startswith("/xwiki/") else path
+        if MODE in ("vuln_root", "removed") and path == "/xwiki/bin/view/WikiManager/CreateWiki":
+            # A root install reads /xwiki/... as a missing page of a nested space.
+            self._send(404, PAGE.format("xwiki.bin.view.WikiManager.CreateWiki.WebHome", "Not found", VERSION), "text/html")
+            return
         if not (CTX_ONLY and page_path == path):
             if page_path == "/bin/login/XWiki/XWikiLogin":
                 self._send(200, PAGE.format("XWiki.XWikiLogin", "Log-in", VERSION), "text/html")
                 return
             if page_path == "/bin/view/WikiManager/CreateWiki":
+                if MODE == "removed":
+                    self._send(404, PAGE.format("WikiManager.CreateWiki", "The requested page could not be found.", VERSION), "text/html")
+                    return
                 wiki_id = params.get("wikiId", [""])[0]
                 m = WIKI_ID_RE.search(wiki_id)
                 if VULN_MODE and params.get("step") == ["cleanUp"] and m:
@@ -72,22 +79,7 @@ class Handler(BaseHTTPRequestHandler):
         solr_paths = ["/bin/get/Main/SolrSearch", "/xwiki/bin/get/Main/SolrSearch"]
         if CTX_ONLY:
             # Standard install: XWiki deployed under the /xwiki context only.
-            page_path = path[len("/xwiki"):] if path.startswith("/xwiki/") else path
-        if not (CTX_ONLY and page_path == path):
-            if page_path == "/bin/login/XWiki/XWikiLogin":
-                self._send(200, PAGE.format("XWiki.XWikiLogin", "Log-in", VERSION), "text/html")
-                return
-            if page_path == "/bin/view/WikiManager/CreateWiki":
-                wiki_id = params.get("wikiId", [""])[0]
-                m = WIKI_ID_RE.search(wiki_id)
-                if VULN_MODE and params.get("step") == ["cleanUp"] and m:
-                    content = f"NOCTIS{int(m.group(1)) + int(m.group(2))}"
-                else:
-                    content = html.escape(wiki_id)
-                self._send(200, PAGE.format("WikiManager.CreateWiki", content, VERSION), "text/html")
-                return
-
-        solr_paths = ["/xwiki/bin/get/Main/SolrSearch"]
+            solr_paths = ["/xwiki/bin/get/Main/SolrSearch"]
         if path not in solr_paths:
             self._send(404, "Not found", "text/plain")
             return
