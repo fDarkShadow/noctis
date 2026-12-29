@@ -19596,6 +19596,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-echbay-admin-security/CVE-2025-11885
 - wordpress-vnpay-for-woocommerce/CVE-2025-12017
 
+## lot6357-2025-mock
+- wordpress-clikstats/CVE-2025-13513
+- wordpress-cosign-sso/CVE-2025-13512
+- wordpress-jabberbenachrichtigung/CVE-2025-13622
+- wordpress-newsletters-from-rss-to-email-newsletters-using-nourish/CVE-2025-13515
+- wordpress-wpdirectorykit/CVE-2025-13525
+
 ## lot6363-wp-mock
 - wordpress-advance-wp-query-search-filter/CVE-2025-14313
 - wordpress-hblpay-payment-gateway-for-woocommerce/CVE-2025-14875
