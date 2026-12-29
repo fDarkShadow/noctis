@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """PAN-OS GlobalProtect portal mock: login page, CAS prelogin token and SNMP panSysSwVersion (161/udp).
 
-PANOS_MODE: vuln | patched | snmp_vuln | snmp_patched | other."""
+PANOS_MODE: vuln | patched | snmp_vuln | snmp_patched | other.
+PANOS_VERSION / PANOS_SW_VERSION override the announced release (token / SNMP)."""
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
@@ -13,8 +14,8 @@ import threading
 
 MODE = os.environ.get("PANOS_MODE", "patched")
 CAS = MODE in ("vuln", "patched")
-VERSION = "10.1.11-h1" if MODE == "patched" else "10.1.11"
-SW_VERSION = "9.1.17" if MODE == "snmp_patched" else "9.1.16-h3"
+VERSION = os.environ.get("PANOS_VERSION") or ("10.1.11-h1" if MODE == "patched" else "10.1.11")
+SW_VERSION = os.environ.get("PANOS_SW_VERSION") or ("9.1.17" if MODE == "snmp_patched" else "9.1.16-h3")
 
 
 def prelogin():
