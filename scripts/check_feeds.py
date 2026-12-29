@@ -228,7 +228,10 @@ def check_condition_templates(paths: list[str]) -> list[str]:
 
 
 def common_paths() -> list[str]:
-    return sorted(glob.glob(os.path.join(REPO_ROOT, "tests", "common", "*.yaml")))
+    return sorted(
+        glob.glob(os.path.join(REPO_ROOT, "tests", "common", "*.yaml"))
+        + glob.glob(os.path.join(REPO_ROOT, "tests", "detectors", "*.yaml"))
+    )
 
 
 # `filters.exclude_categories` is an exact-string match, so a synonym escapes it.
@@ -767,6 +770,53 @@ def check_byte_offset_sub_string(paths: list[str]) -> list[str]:
     return errors
 
 
+_EREGMATCH_VAR_RE = re.compile(r"\b(\w+)\s*=\s*(?:if\b[^;{]*\{\s*)?eregmatch\s*\(")
+
+
+def check_eregmatch_array_guard(paths: list[str]) -> list[str]:
+    """`eregmatch` always returns an array, empty when nothing matches, so
+    `type_of(m) == "array"` is always true: the following `m[1]` aborts the whole
+    test on a reply without a match (#21107). Check the length instead."""
+    errors = []
+    for path in paths:
+        rel = os.path.relpath(path, REPO_ROOT)
+        try:
+            with open(path) as f:
+                text = f.read()
+            if "eregmatch" not in text:  # cheap pre-filter, as above
+                continue
+            doc = yaml.safe_load(text)
+        except yaml.YAMLError as e:
+            errors.append(f"{rel}: YAML parse error: {e}")
+            continue
+        found: list[tuple[str, str]] = []
+
+        def visit(d):
+            for k in ("condition", "code", "over_expr"):
+                if isinstance(d.get(k), str):
+                    found.append((k, d[k]))
+
+        _walk(doc, visit)
+        for key, src in found:
+            if re.search(r"\btype_of\s*\(\s*eregmatch\s*\(", src):
+                errors.append(
+                    f"{rel}: `{key}:` takes `type_of(eregmatch(...))`, which is always "
+                    f'"array": use `eregmatch(...).len() > 0`'
+                )
+            for var in sorted(set(_EREGMATCH_VAR_RE.findall(src))):
+                v = re.escape(var)
+                # Fine only when the length is tested right there:
+                # `type_of(m) == "array" && m.len() ...` / `!= "array" || m.len() ...`.
+                bare = rf"""\btype_of\s*\(\s*{v}\s*\)\s*(==\s*"array"(?!\s*&&\s*{v}\.len\()|!=\s*"array"(?!\s*\|\|\s*{v}\.len\())"""
+                if re.search(bare, src):
+                    errors.append(
+                        f"{rel}: `{key}:` tests `type_of({var})` alone, but `{var}` comes from "
+                        f"`eregmatch`, which returns an array even without a match: "
+                        f"test `{var}.len()`"
+                    )
+    return errors
+
+
 def main() -> int:
     write = "--write" in sys.argv
 
@@ -799,6 +849,7 @@ def main() -> int:
     errors.extend(check_flattened_result_refs(feed_paths() + common_paths()))
     errors.extend(check_regex_arg_order(feed_paths() + common_paths()))
     errors.extend(check_byte_offset_sub_string(feed_paths() + common_paths()))
+    errors.extend(check_eregmatch_array_guard(feed_paths() + common_paths()))
     errors.extend(check_loop_sources(feed_paths() + common_paths()))
     errors.extend(check_negated_match_guard(feed_paths() + common_paths()))
     errors.extend(check_http_tls_insecure(feed_paths()))

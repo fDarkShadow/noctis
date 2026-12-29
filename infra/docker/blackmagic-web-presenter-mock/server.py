@@ -2,6 +2,7 @@
 """Web Presenter control protocol on TCP 9977 (CVE-2025-57437), blocks as in Blackmagic's protocol document.
 
 PRESENTER_MODE vuln = full state dump, patched = preamble only. PRESENTER_MODEL overrides the model name.
+PRESENTER_NO_RELEASE=1 leaves out the "Software Release" line.
 """
 import os
 import socket
@@ -14,6 +15,10 @@ STATE = ("IDENTITY:\nModel: %s\nLabel: %s\nUnique ID: 00112233445566778899AABBCC
          "VERSION:\nProduct ID: BE73\nHardware Version: 0100\nSoftware Release: 3.3\n\n"
          "STREAM SETTINGS:\nVideo Mode: Auto\nCurrent Platform: YouTube\nStream Key: noct-isex-ampl-ekey\n"
          "Current URL: rtmp://a.rtmp.youtube.com/live2\n\nEND PRELUDE:\n\n") % (MODEL, MODEL)
+
+
+if os.environ.get("PRESENTER_NO_RELEASE") == "1":
+    STATE = STATE.replace("Software Release: 3.3\n", "")
 
 
 def handle(conn):

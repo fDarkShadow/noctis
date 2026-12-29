@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""YouTrack config API. Modes: vuln, patched, patched_2026, other."""
+"""YouTrack config API. Modes: vuln, patched, patched_2026, other, vuln_2024, patched_2024."""
 import json
 import os
 import re
@@ -34,7 +34,8 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         path = urlsplit(self.path).path
-        build = {"patched": ("2025.3", "161254"), "patched_2026": ("2026.1", "14042")}.get(MODE, ("2025.3", "160480"))
+        build = {"patched": ("2025.3", "161254"), "patched_2026": ("2026.1", "14042"),
+                 "vuln_2024": ("2024.3", "51000"), "patched_2024": ("2024.3", "51866")}.get(MODE, ("2025.3", "160480"))
         name = "Tracker" if MODE == "other" else "YouTrack"
         if path == "/":
             self._send(200, "<!DOCTYPE html><html><head><title>%s</title></head></html>" % name, "text/html")

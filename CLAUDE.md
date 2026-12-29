@@ -291,6 +291,16 @@ resp.body_md5    string          ← MD5 (lowercase hex) of the RAW body bytes �
                                    (`body` is lossy UTF-8, so `md5(resp.body)` is wrong for binary files)
 ```
 
+**Shared GETs** (`src/engine/shared_get.rs`): a `GET` / `HEAD` step with no `body:`,
+`headers:` or query string may be answered with the reply another test of the scan got for
+that URL in the last 60 s. A test reads for itself once it has done anything else (POST,
+custom header, query, socket step, `sleep`, `wait_oob`) or on a second read of a URL, and a
+feed never shares when it reads `.duration_ms` or puts a computed value (anything but
+built-ins, `vars:` and fixed loop variables) in a request. Only 2xx, 3xx and 404 replies
+without `Set-Cookie` / `WWW-Authenticate` are shared. A test that must see a change made
+outside its own steps has to send a header or a query string; a test counting the requests a
+server receives must account for this.
+
 All `http_request` steps of a scan with the same `follow_redirects` / `tls_insecure` /
 `timeout_secs` / `http_version` share one client, so kept-alive connections are reused across
 tests (idle ones are dropped after 1 s; no cookie store). A check that needs a connection of
@@ -504,6 +514,14 @@ crawl.dirs       [ {path, status} ]                   ← status null when not r
 crawl.assets     [ path ]   crawl.external [ url ]   crawl.complete bool   crawl.enabled bool   crawl.errors int
 ```
 Unit tests (`src/crawl/tests.rs`) run it against a local axum site, end to end through the runner.
+
+### Detectors (`tests/detectors/`)
+A detector is an ordinary YAML test with `gates: [tag, …]` (`src/engine/gate.rs`). When the
+request lists it in `detectors`, it runs once per port and the tests carrying one of those tags
+are skipped where it reports no finding (its findings are never part of the results). So a test
+carries a gated tag only when it cannot find anything without that product. Anything
+about a product belongs in the detector file, not in the engine. A detector must report a
+finding when it cannot tell (no reply, 5xx, 429…).
 
 ### `sleep` — pause between steps
 `action: sleep` with `duration_ms: <n>` (async in the runner, capped at 60000). No stored result.

@@ -39,7 +39,7 @@ steps:
       if type_of(kex_reply.response_hex) == "string" { h += tolower(kex_reply.response_hex); }
       let text = if type_of(kex_open.banner) == "string" { kex_open.banner } else { "" };
       let m = eregmatch("SSH-[ -~]+", text);
-      let banner = if type_of(m) == "array" { m[0] } else { "" };
+      let banner = if m.len() > 0 { m[0] } else { "" };
       let lists = [];
       let n = strlen(h);
       let i = stridx(h, "5353482d");

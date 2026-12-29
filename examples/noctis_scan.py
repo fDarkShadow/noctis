@@ -169,12 +169,13 @@ def rank(finding):
 @click.option("-t", "--target", "targets", multiple=True, metavar="HOST:PORT/SERVICE", help="Service to scan; repeatable.")
 @click.option("--api", default="http://127.0.0.1:8080", envvar="NOCTIS_API", help="noctis daemon.")
 @click.option("--tests", default="vulnerabilities/", help="Feeds to run.")
-@click.option("-c", "--concurrency", default=5, type=click.IntRange(1, 100), help="Tests run in parallel.")
+@click.option("-c", "--concurrency", default=20, type=click.IntRange(1, 100), help="Tests run in parallel.")
+@click.option("--skip-absent-apps", is_flag=True, help="Run the detectors first and skip the tests of what is not found: much faster, misses a well hidden application.")
 @click.option("--min-qod", default=0, type=click.IntRange(0, 100), help="Hide findings below this QoD.")
 @click.option("--min-severity", default="info", type=click.Choice(list(SEVERITIES)), help="Hide findings below this severity.")
 @click.option("--json", "as_json", is_flag=True, help="Print the findings as JSON.")
 @click.option("--fail-on", type=click.Choice(list(SEVERITIES)), help="Exit with code 3 on a finding of this severity or worse (for CI).")
-def main(nmap_xml, targets, api, tests, concurrency, min_qod, min_severity, as_json, fail_on):
+def main(nmap_xml, targets, api, tests, concurrency, skip_absent_apps, min_qod, min_severity, as_json, fail_on):
     """Scan with noctis the open ports of an nmap report, or the services given with --target.
 
     \b
@@ -192,7 +193,7 @@ def main(nmap_xml, targets, api, tests, concurrency, min_qod, min_severity, as_j
 
     api = api.rstrip("/")
     wait_for_daemon(api)
-    options = {"tests": [tests], "concurrency": concurrency}
+    options = {"tests": [tests], "concurrency": concurrency, "detectors": ["detectors/"] if skip_absent_apps else []}
     columns = (
         SpinnerColumn(),
         TextColumn("{task.description}", markup=False),

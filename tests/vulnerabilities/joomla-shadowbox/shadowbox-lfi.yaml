@@ -44,7 +44,7 @@ cves: []
 severity: high
 category: file-read
 confidence_base: 0.30
-tags: [joomla, shadowbox, php, path-traversal, directory-traversal, file-read, unauthenticated]
+tags: [shadowbox, php, path-traversal, directory-traversal, file-read, unauthenticated]
 services: [http, https]
 author: noctis
 version: "1.0.0"

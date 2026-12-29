@@ -1,0 +1,10 @@
+---
+- name: "CVE-2024-11396, CVE-2024-5059"
+  hosts: v_event_monster_visitor_list_exposure
+  gather_facts: false
+  vars:
+    cve_id: "event-monster-visitor-list-exposure"
+    expected_cves: [CVE-2024-11396, CVE-2024-5059]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wordpress-event-monster/event-monster-visitor-list-exposure.yaml"
+  roles:
+    - common_docker
