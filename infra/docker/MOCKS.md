@@ -31453,6 +31453,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-dirtrav-mock
 - wordpress/CVE-2007-6369
 
+## wordpress-distance-based-shipping-26764-mock
+- wordpress-distance-based-shipping-calculator/CVE-2025-26764
+
 ## wordpress-document-embedder-mock
 - wordpress-document-embedder/CVE-2025-12384
 
