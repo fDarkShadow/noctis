@@ -2,7 +2,7 @@
 """WordPress mock for the lot 6305 missing authorization and content injection tests.
 
 MOCK_CASE picks the plugin (visual-header, profiler, get-cash, wishlist, easy-appointments).
-MOCK_MODE: vuln, patched, inactive (vulnerable readme, hooks not registered) or catchall
+MOCK_MODE: vuln, vuln_old (Get Cash 3.2.2 answer), too_old (release older than the affected code), patched, inactive (vulnerable readme, hooks not registered) or catchall
 (another product that answers every probe the way a vulnerable site would).
 """
 import json
@@ -33,6 +33,12 @@ PLUGINS = {
                           "=== Easy Appointments ===\nStable tag: 3.12.14.1\n"),
 }
 
+TOO_OLD = {
+    "get-cash": "=== Get Cash ===\nStable tag: 1.0\n",
+    "wishlist": "=== Wishlist for WooCommerce ===\nStable tag: 3.0.7\n",
+    "easy-appointments": "=== Easy Appointments ===\nStable tag: 3.12.9.1\n",
+}
+
 MARKUP = "text/html; charset=UTF-8"
 JSON = "application/json; charset=UTF-8"
 HOME = "<!DOCTYPE html>\n<html><head><title>Site</title></head><body>Home</body></html>"
@@ -58,12 +64,16 @@ class Handler(BaseHTTPRequestHandler):
         url = urlsplit(self.path)
         query = parse_qs(url.query)
         slug, readme, old, fixed = PLUGINS[CASE]
-        live = MODE in ("vuln", "catchall")
+        live = MODE in ("vuln", "vuln_old", "catchall")
 
         if url.path == f"/wp-content/plugins/{slug}/{readme}":
             if MODE == "catchall":
                 return self._send(200, "=== Other Plugin ===\nStable tag: 1.0\n", "text/plain")
             text = fixed if MODE == "patched" else old
+            if MODE == "vuln_old":
+                text = "=== Get Cash ===\nStable tag: 3.2.2\n"
+            if MODE == "too_old":
+                text = TOO_OLD[CASE]
             if text is None:
                 return self._send(404, "Not found")
             return self._send(200, text, "text/plain")
@@ -88,10 +98,10 @@ class Handler(BaseHTTPRequestHandler):
             if CASE == "get-cash" and route == "/get-cash/v1/form" and self.command == "POST" and live:
                 if body:
                     return self._send(500, "unexpected body")
-                return self._send(200, json.dumps({
-                    "status": "error",
-                    "message": "Error: Invalid/Missing field(s): receiver, sender, payment_method, currency, amount",
-                }), JSON)
+                message = "Error: Invalid/Missing field(s): receiver, sender, payment_method, currency, amount"
+                if MODE == "vuln_old":
+                    message = "Recording transaction Failed"
+                return self._send(200, json.dumps({"status": "error", "message": message}, separators=(",", ":")).replace("/", "\\/"), JSON)
             if CASE == "easy-appointments" and route == "/wp/v2/eablocks/render_shortcode" and self.command == "POST":
                 if live:
                     shortcode = json.loads(body)["shortcode"]
