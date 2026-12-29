@@ -494,6 +494,7 @@ group "default" {
     "balero-cms-mock",
     "bamboo-5229-mock",
     "banner-ftp-mock",
+    "banner-garden-mock",
     "banner-mail-mock",
     "barcodelite-oliver-awesome-mock",
     "barracuda-esg-116606-mock",
@@ -5367,6 +5368,7 @@ group "default" {
     "spip-mock",
     "spip-plugins-mock",
     "spip-porte-plume-mock",
+    "spiritual-gifts-survey-mock",
     "splunk-5198-mock",
     "splunk-8301-mock",
     "splunk-8380-mock",
@@ -12044,6 +12046,15 @@ target "banner-ftp-mock" {
   context    = "../docker/banner-ftp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/banner-ftp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "banner-garden-mock" {
+  name       = "banner-garden-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/banner-garden-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/banner-garden-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -55637,6 +55648,15 @@ target "spip-porte-plume-mock" {
   context    = "../docker/spip-porte-plume-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/spip-porte-plume-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "spiritual-gifts-survey-mock" {
+  name       = "spiritual-gifts-survey-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/spiritual-gifts-survey-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/spiritual-gifts-survey-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
