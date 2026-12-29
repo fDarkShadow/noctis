@@ -4784,6 +4784,8 @@ group "default" {
     "quest-dr-series-default-credentials-mock",
     "quest-kace-11138-mock",
     "quest-kace-4046-mock",
+    "quick-cart-mock",
+    "quick-cms-2025-mock",
     "quick-cms-mock",
     "quick-playground-mock",
     "quick-polls-mock",
@@ -5497,6 +5499,7 @@ group "default" {
     "sugarcrm-mock",
     "suggestarr-113703-mock",
     "suitecrm-export-mock",
+    "suitecrm-xsrf-mock",
     "sulu-mock",
     "sun-cobalt-adaptive-firewall-exposed-mock",
     "sun-directory-server-detect-mock",
@@ -50507,6 +50510,24 @@ target "quest-kace-4046-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "quick-cart-mock" {
+  name       = "quick-cart-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/quick-cart-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/quick-cart-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "quick-cms-2025-mock" {
+  name       = "quick-cms-2025-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/quick-cms-2025-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/quick-cms-2025-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "quick-cms-mock" {
   name       = "quick-cms-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -56869,6 +56890,15 @@ target "suitecrm-export-mock" {
   context    = "../docker/suitecrm-export-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/suitecrm-export-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "suitecrm-xsrf-mock" {
+  name       = "suitecrm-xsrf-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/suitecrm-xsrf-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/suitecrm-xsrf-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

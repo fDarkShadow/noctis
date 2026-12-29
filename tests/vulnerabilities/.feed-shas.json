@@ -1,4 +1,9 @@
 {
+  "quick-cart/CVE-2025-67683.yaml": "1c4a06809bdfa983d4118a4215095ea74d6549766e2ca5ed7f0a8f7cc19a4ca9",
+  "quick-cms/CVE-2025-54175.yaml": "0f4c71680fd2a77a12528a2b932d88f6a9d8c30ff4f7526dc0b3ed5c372c3915",
+  "quick-cms/CVE-2025-54540.yaml": "3b38a514157b355fd9a16b050f7ecba6d03a879a1197f102a080f05ba84ecba4",
+  "quick-cms/CVE-2025-55175.yaml": "22880b98d80dc90dbc663a2d2e877f0650b196b66ff1fd15f007891833561a7c",
+  "suitecrm/CVE-2025-54783.yaml": "614c04c5af4dbf998b5b4a28c60f82b973cd358b4d7156ebe2336b296f7bccd0",
   "wordpress-advance-wp-query-search-filter/CVE-2025-14313.yaml": "42ce47a8293aa6fab66cf1c18b8c33e0a7a2b024fdc9f0533212b9014ed7d82e",
   "wordpress-wp-rss-aggregator/CVE-2025-14375.yaml": "ad44bc19c228cbec807ab0180893ba1e03c47214dfa5314e2a23d564381c6726",
   "wordpress-hblpay-payment-gateway-for-woocommerce/CVE-2025-14875.yaml": "33f454952d11a8ecc0f549e9df01250ef513cd004ac85fff64d09669fddd4b04",
