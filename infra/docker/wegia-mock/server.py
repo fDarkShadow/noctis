@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """WeGIA endpoints, modelled on releases 3.3.0 to 3.4.5."""
+import html
 import os
 import re
 import time
@@ -40,10 +41,29 @@ class Handler(BaseHTTPRequestHandler):
         if MODE == "other" or not path.startswith(PREFIX + "/"):
             return self._send(404, "Not found")
         path = path[len(PREFIX):]
+        # msg_c / .release modes for the XSS tests; unset leaves the other tests' behaviour alone.
+        xss = os.environ.get("WEGIA_XSS")
+        if xss and path in ("/html/home.php", "/html/geral/modulos_visiveis.php"):
+            if xss == "empty":  # PHP 8 dies before printing for an anonymous visitor
+                return self._send(302, "", headers=[("Location", "../index.php")])
+            msg = parse_qs(urlsplit(self.path).query).get("msg_c", [""])[0]
+            if xss == "stripped":  # FILTER_SANITIZE_STRING drops the tags
+                msg = re.sub(r"<[^>]*>", "", msg)
+            if xss == "escaped":
+                msg = msg.replace("<", "&lt;").replace(">", "&gt;")
+            css = "alert-danger alerta_c" if path == "/html/home.php" else "alert-success"
+            return self._send(302, '<div class="alert %s" role="alert">\n\t\t%s\n</div>\n' % (css, msg),
+                              headers=[("Location", "../index.php")])
         if path == "/index.php":
-            return self._send(200, LOGIN)
+            erro = params.get("erro")
+            if erro is None:
+                return self._send(200, LOGIN)
+            if not VULN:  # 3.4.5 encodes the parameter
+                erro = html.escape(erro)
+            return self._send(200, LOGIN + "<script>\n\tvar erro = '" + erro + "';\n</script>\n")
         if path == "/.release":
-            return self._send(200, "1750194000" if VULN else "1751544000", "text/plain")
+            release = os.environ.get("WEGIA_RELEASE", "1750194000" if VULN else "1751544000")
+            return self._send(200, release, "text/plain")
         if path == "/html/socio/sistema/get_socios.php":
             if VULN and params.get("query") == "SELECT 1337*31337 AS noctisprobe":
                 return self._send(200, '{"socios":[{"0":"41897569","noctisprobe":"41897569"}]}')
