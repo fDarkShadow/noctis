@@ -1500,8 +1500,14 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## avtech-machine-cgi-mock
 - avtech/avtech-machine-cgi-exposure
 
+## avtech-nobody-mock
+- avtech/CVE-2025-34065
+
 ## avtech-search-cgi-mock
 - avtech/CVE-2025-34054
+
+## avtech-ssrf-mock
+- avtech/CVE-2025-34051
 
 ## avtech-verifycode-mock
 - avtech/ip-camera-default-credentials
@@ -6010,6 +6016,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## egd-mock
 - general/egd-service
 
+## egovframework-mock
+- egovframework/CVE-2025-34336
+
 ## egroupware-jscalendar-xss-mock
 - egroupware/egroupware-jscalendar-test-xss
 
@@ -8854,6 +8863,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - dwt-listing/CVE-2024-12827
 - ekuiper/CVE-2025-54379
 - elca-star-transmitter/CVE-2025-63209
+- elfinder/CVE-2025-0818
 - esri-portal-arcgis/CVE-2024-25691
 - esri-portal-arcgis/CVE-2024-38038
 - esri-portal-arcgis/CVE-2024-38040
@@ -9769,6 +9779,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-better-author-bio/CVE-2024-49229
 - wordpress-betterdocs-pro/CVE-2026-4348
 - wordpress-betterdocs-pro/CVE-2026-7515
+- wordpress-binary-mlm-plan/CVE-2025-10038
 - wordpress-bitly-linker/CVE-2025-23674
 - wordpress-blockons/CVE-2025-14360
 - wordpress-blockons/blockons-protected-post-disclosure
@@ -9845,6 +9856,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-contact-form-7-paypal-add-on/CVE-2024-29130
 - wordpress-contact-form-7-paypal-add-on/CVE-2024-48021
 - wordpress-contact-form-to-any-api/CVE-2024-7617
+- wordpress-contact-form-to-email/CVE-2025-10019
 - wordpress-content-planner/CVE-2025-23631
 - wordpress-contest-code-checker/CVE-2024-11456
 - wordpress-contest-code-checker/CVE-2025-32634
@@ -10284,6 +10296,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-olivia-theme/CVE-2024-56014
 - wordpress-omgf-pro/CVE-2026-57700
 - wordpress-one-login/CVE-2025-23974
+- wordpress-onlinecontract/CVE-2025-0954
 - wordpress-opt-in-hound/CVE-2024-9267
 - wordpress-oracle-cards/CVE-2025-30852
 - wordpress-orpheus-theme/CVE-2026-62008
@@ -17753,6 +17766,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-jupiterx-core/CVE-2026-39490
 - wordpress-metform-pro/CVE-2026-24611
 
+## k3s-mock
+- k3s/CVE-2025-46599
+
 ## kace-mock
 - kace/CVE-2025-32975
 
@@ -23210,6 +23226,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## openinferno-oiblogs-mock
 - openinferno/openinferno-oiblogs-loadscripts-lfi
 
+## openkilda-mock
+- openkilda/CVE-2025-54992
+
 ## openmage-custom-options-mock
 - openmage/CVE-2026-128046
 
@@ -28500,6 +28519,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## tianqing-mock
 - qianxin-tianqing/CVE-2024-13984
 
+## tibbo-aggregate-mock
+- tibbo-aggregate/CVE-2025-34156
+
 ## tickera-fox-grid-timetics-mock
 - wordpress-currency-switcher/CVE-2024-10640
 - wordpress-grid-plus/CVE-2024-10910
@@ -29443,6 +29465,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## vdg-security-sense-mock
 - vdg-security-sense/CVE-2014-9452
 
+## vdo-ninja-mock
+- vdo-ninja/CVE-2025-62613
+
 ## veeam-mock
 - veeam/CVE-2024-40711
 
@@ -29803,6 +29828,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## watchguard-ike-mock
 - watchguard-firebox/CVE-2025-1545
+- watchguard-firebox/CVE-2025-6999
 - watchguard-firebox/CVE-2026-1498
 - watchguard-firebox/CVE-2026-93865
 
@@ -34715,9 +34741,21 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-mobile-phone-login/CVE-2025-10484
 - wordpress-restrict-content/CVE-2025-14844
 
+## wp-lot6286-mock
+- wordpress-give/CVE-2025-11227
+- wordpress-integrate-dynamics-365-crm/CVE-2025-10746
+- wordpress-reviewx/CVE-2025-10736
+- wordpress-supportcandy/CVE-2025-10658
+
 ## wp-lot6290-mock
 - wordpress-acf-extended/CVE-2025-15463
 - wordpress-responsive-add-ons/CVE-2025-15488
+
+## wp-lot6300-mock
+- wordpress-ai-text-to-speech/CVE-2025-39554
+- wordpress-eventer/CVE-2025-39483
+- wordpress-mollie-payments/CVE-2025-39362
+- wordpress-peters-login-redirect/CVE-2025-39561
 
 ## wp-lot631-mock
 - popup-builder-block/CVE-2025-13192
