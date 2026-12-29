@@ -3040,6 +3040,7 @@ group "default" {
     "liebert-intellislot-mock",
     "liferay-2025-xss-mock",
     "liferay-detect-mock",
+    "liferay-google-gadget-mock",
     "liferay-mock",
     "liferay-opensso-mock",
     "liferay-upload-progress-xss-mock",
@@ -34863,6 +34864,15 @@ target "liferay-detect-mock" {
   context    = "../docker/liferay-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/liferay-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "liferay-google-gadget-mock" {
+  name       = "liferay-google-gadget-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/liferay-google-gadget-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/liferay-google-gadget-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

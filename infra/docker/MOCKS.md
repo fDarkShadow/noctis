@@ -18516,6 +18516,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## liferay-detect-mock
 - liferay/liferay-detect
 
+## liferay-google-gadget-mock
+- liferay/CVE-2025-43735
+
 ## liferay-mock
 - liferay/CVE-2020-7961
 
@@ -29372,6 +29375,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ukrposhta-lexicata-liferay-mock
 - liferay/CVE-2024-11993
+- liferay/CVE-2025-43742
 - liferay/CVE-2025-62250
 - wordpress-lexicata/CVE-2024-12069
 - wordpress-woo-ukrposhta/CVE-2024-12049
