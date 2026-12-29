@@ -5728,6 +5728,7 @@ group "default" {
     "totemomail-mock",
     "totolink-a720r-mock",
     "totolink-ex200-mock",
+    "totolink-lot6314-mock",
     "totolink-n300rt-mock",
     "totolink-shttpd-mock",
     "totolink-t6-mock",
@@ -6670,6 +6671,7 @@ group "default" {
     "wordpress-lot6256-mock",
     "wordpress-lot6270-mock",
     "wordpress-lot6299-mock",
+    "wordpress-lot6314-mock",
     "wordpress-lot6318-mock",
     "wordpress-lot634-mock",
     "wordpress-lot638-mock",
@@ -58869,6 +58871,15 @@ target "totolink-ex200-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "totolink-lot6314-mock" {
+  name       = "totolink-lot6314-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/totolink-lot6314-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/totolink-lot6314-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "totolink-n300rt-mock" {
   name       = "totolink-n300rt-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -67329,6 +67340,15 @@ target "wordpress-lot6299-mock" {
   context    = "../docker/wordpress-lot6299-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-lot6299-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-lot6314-mock" {
+  name       = "wordpress-lot6314-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-lot6314-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-lot6314-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
