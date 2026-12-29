@@ -13374,6 +13374,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - revive-adserver/CVE-2017-5831
 - revive-adserver/CVE-2017-5832
 - revive-adserver/CVE-2017-5833
+- revive-adserver/CVE-2025-48987
+- revive-adserver/CVE-2025-55124
 - roundcube/CVE-2015-5381
 - roundcube/CVE-2015-5382
 - roundcube/CVE-2015-5383
@@ -14962,6 +14964,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-porto/CVE-2024-3806
 - wordpress-post-duplicator/CVE-2021-33852
 - wordpress-post-expirator/CVE-2021-24783
+- wordpress-post-grid-master/CVE-2025-5084
 - wordpress-post-smtp/CVE-2021-4422
 - wordpress-post-smtp/CVE-2022-2351
 - wordpress-post-smtp/CVE-2022-2352
@@ -15562,6 +15565,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-asambleas/CVE-2025-22796
 - wordpress-wp-asset-clean-up/CVE-2021-24937
 - wordpress-wp-asset-clean-up/CVE-2021-24983
+- wordpress-wp-attachments/CVE-2025-5082
 - wordpress-wp-base-booking/CVE-2024-12469
 - wordpress-wp-booking-calendar/CVE-2024-1207
 - wordpress-wp-booking-system/CVE-2019-12239
@@ -25282,6 +25286,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## post-grid-master-mock
 - wordpress-post-grid-master/CVE-2024-11642
+- wordpress-post-grid-master/CVE-2025-5084
 
 ## postgresql-detect-mock
 - postgresql/postgresql-tcp-detect
