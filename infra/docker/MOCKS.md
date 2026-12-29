@@ -31062,6 +31062,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-author-enum-mock
 - wordpress/author-id-user-disclosure
 
+## wordpress-authz-6289-mock
+- wordpress-all-in-one-video-gallery/CVE-2025-14947
+- wordpress-bit-form/CVE-2025-14901
+- wordpress-brevo/CVE-2025-14799
+- wordpress-social-photo-feed-widget/CVE-2025-14726
+- wordpress-wemail/CVE-2025-14339
+
 ## wordpress-automatic-translation-mock
 - wordpress-automatic-translation/CVE-2024-50493
 
