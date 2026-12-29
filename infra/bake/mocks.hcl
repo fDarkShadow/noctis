@@ -3047,6 +3047,7 @@ group "default" {
     "liferay-mock",
     "liferay-opensso-mock",
     "liferay-upload-progress-xss-mock",
+    "liferay-xss-mock",
     "lifterlms-52717-mock",
     "light-4j-113682-mock",
     "lightftp-mock",
@@ -34943,6 +34944,15 @@ target "liferay-upload-progress-xss-mock" {
   context    = "../docker/liferay-upload-progress-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/liferay-upload-progress-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "liferay-xss-mock" {
+  name       = "liferay-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/liferay-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/liferay-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
