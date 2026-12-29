@@ -3,9 +3,11 @@
 
 ACADEMY_MODE: vuln (search text printed raw) | patched (encoded)
 ACADEMY_VARIANT: "" | subdir (under /academy) | echo (Academy markers, but every query is printed raw
-                 on every page) | other (unrelated server printing the search raw)
+                 on every page) | other (unrelated server printing the search raw) | script (search echoed into a
+                 script string, quote backslash-escaped)
 """
 import html
+import json
 import os
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, unquote, urlsplit
@@ -46,6 +48,9 @@ class Handler(BaseHTTPRequestHandler):
             self._page("Home")
         elif url.path in searches:
             raw = params.get(searches[url.path], [""])[0]
+            if VARIANT == "script":
+                self._page(f"<script>var s={json.dumps(raw)};</script>")
+                return
             shown = raw if VULN else html.escape(raw, quote=True)
             self._page(f'<input type="text" name="{searches[url.path]}" value="{shown}">')
         else:
