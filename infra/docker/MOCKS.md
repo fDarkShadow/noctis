@@ -30882,6 +30882,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-send-booking-invites-to-friends/CVE-2025-23600
 - wordpress-tab-my-content/CVE-2025-23601
 
+## wordpress-2025-lot6324-mock
+- wordpress-ai-engine/CVE-2025-8268
+- wordpress-designthemes-reservation/CVE-2025-69095
+- wordpress-ovatheme-events-manager/CVE-2025-7663
+- wordpress-simply-schedule-appointments/CVE-2025-69315
+- wordpress-wdv-one-page-docs/CVE-2025-68896
+
 ## wordpress-2026-lot112-mock
 - bit-integrations/CVE-2026-15006
 - formgent/CVE-2026-3141

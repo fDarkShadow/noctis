@@ -1,4 +1,9 @@
 {
+  "wordpress-ai-engine/CVE-2025-8268.yaml": "7d831089357c870fd434d648dc4160e0d5948e644b35a8d219786143948a5131",
+  "wordpress-designthemes-reservation/CVE-2025-69095.yaml": "01b3876d56452ce6186734b7cf85a4b88741b9f5d62d45368abce9ae7abe17a3",
+  "wordpress-ovatheme-events-manager/CVE-2025-7663.yaml": "6312562a0661732fb8c5310b263546ea8305d7626bb9510281fb25693938045d",
+  "wordpress-simply-schedule-appointments/CVE-2025-69315.yaml": "beccc7196f41c852ec082e3603bbbb8665c0fe2b0384127d8db745079d249cc5",
+  "wordpress-wdv-one-page-docs/CVE-2025-68896.yaml": "06a79caf886c922ca0685452c3cba7b4b216943ec63c44ff06f23e583f9108b5",
   "formcms/CVE-2025-55797.yaml": "a4a964bea363e75d17c6cc7b4eb9bd5c3e78be42f7c6c445e6070e9f9b5c4756",
   "leed/CVE-2026-160697.yaml": "98bb87392e8926ec6f0d248497d62ad1ba84f5b49d5de01b789af6eaca5dff40",
   "little-backup-box/CVE-2026-160872.yaml": "94782694959ff18458a7e87132067fac645336efd66544dfba68dde843fb5495",
