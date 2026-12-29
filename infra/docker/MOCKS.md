@@ -35240,6 +35240,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## yahoo-messenger-detect-mock
 - yahoo-messenger/yahoo-messenger-detect
 
+## yahoo-webplayer-lot6228-mock
+- wordpress-nextgen-gallery-search/CVE-2025-53224
+- wordpress-tagdiv-opt-in-builder/CVE-2025-53222
+- wordpress-theme-switcher-reloaded/CVE-2025-53223
+- wordpress-xmasb-quotes/CVE-2025-53220
+- wordpress-yahoo-webplayer/CVE-2025-53215
+
 ## yamcs-mock
 - yamcs/CVE-2026-55552
 

@@ -7421,6 +7421,7 @@ group "default" {
     "yabb-mock",
     "yacy-2651-mock",
     "yahoo-messenger-detect-mock",
+    "yahoo-webplayer-lot6228-mock",
     "yamcs-mock",
     "yap-blog-mock",
     "yapig-mock",
@@ -74006,6 +74007,15 @@ target "yahoo-messenger-detect-mock" {
   context    = "../docker/yahoo-messenger-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/yahoo-messenger-detect-mock:${variant}"]
+}
+
+target "yahoo-webplayer-lot6228-mock" {
+  name       = "yahoo-webplayer-lot6228-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/yahoo-webplayer-lot6228-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/yahoo-webplayer-lot6228-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "yamcs-mock" {
