@@ -25942,6 +25942,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ruubikcms-image-mock
 - ruubikcms/ruubikcms-image-traversal
 
+## rvcfdi-diamond-xss-mock
+- wordpress-business-template-blocks-wpbakery/CVE-2025-69390
+- wordpress-diamond-theme/CVE-2025-69391
+- wordpress-rvcfdi-para-woocommerce/CVE-2025-69386
+- wordpress-timeline-event-history/CVE-2025-69384
+- wordpress-visitor-maps-extended-referer-field/CVE-2025-69389
+
 ## rvr-tex-mock
 - rvr-tex/CVE-2025-63207
 

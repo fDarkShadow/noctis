@@ -4907,6 +4907,7 @@ group "default" {
     "ruoyi-login-mock",
     "rusersd-mock",
     "ruubikcms-image-mock",
+    "rvcfdi-diamond-xss-mock",
     "rvr-tex-mock",
     "rvx-bulk-mock",
     "s3-bucket-listing-mock",
@@ -51463,6 +51464,15 @@ target "ruubikcms-image-mock" {
   context    = "../docker/ruubikcms-image-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ruubikcms-image-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "rvcfdi-diamond-xss-mock" {
+  name       = "rvcfdi-diamond-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/rvcfdi-diamond-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/rvcfdi-diamond-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
