@@ -7695,6 +7695,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## goanywhere-mock
 - goanywhere/CVE-2024-0204
 
+## gobackup-mock
+- gobackup/CVE-2026-160854
+
 ## gocast-mock
 - gocast/CVE-2024-21855
 - gocast/CVE-2024-28892
@@ -9666,6 +9669,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - support-board/CVE-2025-4855
 - support-board/CVE-2025-54027
 - support-board/CVE-2025-54031
+- systancia-cyberelements/CVE-2026-145722
 - tbed/CVE-2026-145831
 - tinywebgallery/tinywebgallery-1-8-2-xss
 - tomee/CVE-2026-111244
@@ -10326,6 +10330,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-privatecontent/CVE-2025-26966
 - wordpress-privatecontent/CVE-2025-26972
 - wordpress-privatecontent/CVE-2025-47627
+- wordpress-privatecontent/CVE-2026-84255
 - wordpress-product-puller/CVE-2025-23550
 - wordpress-profilegrid/CVE-2025-4957
 - wordpress-profilepress-pro/CVE-2024-9947
@@ -23914,6 +23919,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## pccs-mysqladm-mock
 - pccs-mysqladm/CVE-2000-0707
+
+## pclink-mock
+- pclink/CVE-2026-160873
 
 ## pcp-pmproxy-mock
 - pcp/CVE-2026-16527
