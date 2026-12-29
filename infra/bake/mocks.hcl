@@ -39,6 +39,7 @@ group "default" {
     "accessally-mock",
     "acemanager-mock",
     "acer-wave7-mock",
+    "acf-dtx-ays-mock",
     "acf-export-include-mock",
     "acg-utm-lot6126-mock",
     "achecker-34523-mock",
@@ -230,6 +231,7 @@ group "default" {
     "anki-mock",
     "annuaire-0899-mock",
     "anodyne-simm-mock",
+    "anonymous-admin-action-mock",
     "ansibleforms-mock",
     "answerbook2-0548-mock",
     "answerbook2-mock",
@@ -3209,6 +3211,7 @@ group "default" {
     "lot6273-wp-mock",
     "lot6275-mock",
     "lot6281-mock",
+    "lot6287-mock",
     "lot654-multi-mock",
     "lot678-sqli-mock",
     "lot682-sqli-mock",
@@ -6363,6 +6366,7 @@ group "default" {
     "wordpress-asset-manager-52326-mock",
     "wordpress-assistant-nextgen-mock",
     "wordpress-author-enum-mock",
+    "wordpress-authz-6289-mock",
     "wordpress-automatic-translation-mock",
     "wordpress-avada-2340-mock",
     "wordpress-b-blocks-8059-mock",
@@ -6649,6 +6653,7 @@ group "default" {
     "wordpress-melhor-envio-13820-mock",
     "wordpress-midtrans-mock",
     "wordpress-mirror-download-bet-mock",
+    "wordpress-missing-auth-lot6298-mock",
     "wordpress-missing-authz-lot5156-mock",
     "wordpress-mobilechief-captcha-xss-mock",
     "wordpress-motors-6806-mock",
@@ -7933,6 +7938,15 @@ target "acer-wave7-mock" {
   context    = "../docker/acer-wave7-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/acer-wave7-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "acf-dtx-ays-mock" {
+  name       = "acf-dtx-ays-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/acf-dtx-ays-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/acf-dtx-ays-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -9644,6 +9658,15 @@ target "anodyne-simm-mock" {
   context    = "../docker/anodyne-simm-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/anodyne-simm-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "anonymous-admin-action-mock" {
+  name       = "anonymous-admin-action-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/anonymous-admin-action-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/anonymous-admin-action-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -36306,6 +36329,15 @@ target "lot6281-mock" {
   context    = "../docker/lot6281-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/lot6281-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "lot6287-mock" {
+  name       = "lot6287-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lot6287-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lot6287-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -64530,6 +64562,15 @@ target "wordpress-author-enum-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-authz-6289-mock" {
+  name       = "wordpress-authz-6289-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-authz-6289-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-authz-6289-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-automatic-translation-mock" {
   name       = "wordpress-automatic-translation-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -67101,6 +67142,15 @@ target "wordpress-mirror-download-bet-mock" {
   context    = "../docker/wordpress-mirror-download-bet-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-mirror-download-bet-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-missing-auth-lot6298-mock" {
+  name       = "wordpress-missing-auth-lot6298-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-missing-auth-lot6298-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-missing-auth-lot6298-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
