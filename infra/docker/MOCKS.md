@@ -777,6 +777,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - andsoft-etms/CVE-2025-59764
 - andsoft-etms/CVE-2025-59765
 - andsoft-etms/CVE-2025-59766
+- andsoft-etms/CVE-2025-59767
+- andsoft-etms/CVE-2025-59768
+- andsoft-etms/CVE-2025-59769
+- andsoft-etms/CVE-2025-59770
+- andsoft-etms/CVE-2025-59771
 - andsoft-etms/CVE-2025-59772
 - andsoft-etms/CVE-2025-59773
 - andsoft-etms/CVE-2025-59774
