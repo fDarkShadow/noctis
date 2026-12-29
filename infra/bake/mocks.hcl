@@ -88,6 +88,7 @@ group "default" {
     "admidio-htaccess-mock",
     "admidio-mock",
     "admin-news-tools-mock",
+    "admin-xss-readme-mock",
     "adminer-43960-mock",
     "adminer-dsn-mock",
     "adminsystems-cms-mock",
@@ -8357,6 +8358,15 @@ target "admin-news-tools-mock" {
   context    = "../docker/admin-news-tools-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/admin-news-tools-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "admin-xss-readme-mock" {
+  name       = "admin-xss-readme-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/admin-xss-readme-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/admin-xss-readme-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

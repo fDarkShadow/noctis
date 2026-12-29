@@ -281,6 +281,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## admin-news-tools-mock
 - admin-news-tools/CVE-2009-2557
 
+## admin-xss-readme-mock
+- wordpress-custom-list-table-example/CVE-2025-23808
+- wordpress-len-slider/CVE-2025-23810
+- wordpress-post-meta/CVE-2025-24549
+- wordpress-secret-meta/CVE-2025-25086
+- wordpress-ultimate-subscribe/CVE-2025-23806
+
 ## adminer-43960-mock
 - adminer/CVE-2025-43960
 
