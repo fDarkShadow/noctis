@@ -93,6 +93,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## abantecart-limit-xss-mock
 - abantecart/abantecart-limit-xss
 
+## abantecart-seo-xss-mock
+- abantecart/CVE-2025-40626
+- abantecart/CVE-2025-40627
+
 ## abtp-portal-mock
 - abtp-portal/abtp-portal-skel-null-lfi
 
@@ -1694,6 +1698,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## baggage-freight-mock
 - baggage-freight/CVE-2018-25436
+
+## bagisto-40675-mock
+- bagisto/CVE-2025-40675
 
 ## balero-cms-mock
 - balero-cms/balero-cms-admin-counter-cookie-xss
@@ -27757,6 +27764,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## sourcebans-xajax-mock
 - sourcebans/xajax-refreshserver-sqli
+
+## sourcecodester-hrms-mock
+- sourcecodester-hrms/CVE-2025-40685
 
 ## sourcecodester-payroll-mock
 - sourcecodester-payroll-management-system/CVE-2024-34833
