@@ -31536,6 +31536,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-foodbakery/CVE-2025-32927
 - wordpress-javo-core/CVE-2025-0177
 
+## wordpress-jetengine-mollie-hoteller-dotlife-mock
+- wordpress-dotlife-theme/CVE-2025-68520
+- wordpress-hoteller-theme/CVE-2025-68518
+- wordpress-jet-engine/CVE-2025-68495
+- wordpress-mollie-payments/CVE-2025-68501
+
 ## wordpress-jobhunt-mock
 - wordpress-jobhunt/CVE-2024-11283
 - wordpress-jobhunt/CVE-2024-11284

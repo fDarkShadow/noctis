@@ -6519,6 +6519,7 @@ group "default" {
     "wordpress-issuu-panel-mock",
     "wordpress-iwantonebutton-xss-mock",
     "wordpress-javo-foodbakery-mock",
+    "wordpress-jetengine-mollie-hoteller-dotlife-mock",
     "wordpress-jobhunt-mock",
     "wordpress-jobhunt-notifications-mock",
     "wordpress-jsmultihotel-mock",
@@ -65903,6 +65904,15 @@ target "wordpress-javo-foodbakery-mock" {
   context    = "../docker/wordpress-javo-foodbakery-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-javo-foodbakery-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-jetengine-mollie-hoteller-dotlife-mock" {
+  name       = "wordpress-jetengine-mollie-hoteller-dotlife-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-jetengine-mollie-hoteller-dotlife-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-jetengine-mollie-hoteller-dotlife-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
