@@ -29979,6 +29979,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## vasion-print-console-ssrf-mock
 - vasion-print/CVE-2025-34225
 - vasion-print/CVE-2025-34228
+- vasion-print/CVE-2025-34229
+- vasion-print/CVE-2025-34230
 - vasion-print/CVE-2025-34231
 
 ## vatilon-ipcam-mock
@@ -32123,6 +32125,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-dash-mock
 - wordpress-dash/CVE-2025-31049
 
+## wordpress-dashi-mock
+- wordpress-dashi/CVE-2025-39580
+
 ## wordpress-debug-tool-mock
 - wordpress-debug-tool/CVE-2024-10586
 
@@ -33193,6 +33198,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-pathomation-mock
 - wordpress-pathomation/CVE-2024-52490
 
+## wordpress-payday-mock
+- wordpress-payday/CVE-2025-31876
+
 ## wordpress-paymob-sqli-mock
 - wordpress-paymob-for-woocommerce/CVE-2026-15205
 
@@ -33548,6 +33556,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-tagninja-mock
 - wordpress-tagninja/wordpress-tagninja-profile-xss
+
+## wordpress-tailpress-mock
+- wordpress-tailpress/CVE-2025-31558
 
 ## wordpress-tainacan-xss-mock
 - wordpress-tainacan/CVE-2024-9221
