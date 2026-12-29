@@ -21,6 +21,11 @@ PAGES = {
     "/clt/loginfrm_original.asp": ["l", "demo", "demo2", "tntlogin", "uo", "suppconn"],
     "/clt/loginfrm_cat.asp": ["l", "demo", "demo2", "tntlogin", "uo", "suppconn"],
     "/clt/loginfrm_con.asp": ["l", "demo", "demo2", "tntlogin", "uo", "suppconn"],
+    "/clt/loginfrm_dlg.asp": ["l", "demo", "demo2", "tntlogin", "uo", "suppconn"],
+    "/clt/loginfrm_ek.asp": ["l", "demo", "demo2", "tntlogin", "uo", "suppconn"],
+    "/clt/loginfrm_fcc.asp": ["l", "demo", "demo2", "tntlogin", "uo", "suppconn"],
+    "/clt/loginfrm_lf.asp": ["l", "demo", "demo2", "tntlogin", "uo", "suppconn"],
+    "/clt/loginfrm_lt.asp": ["l", "demo", "demo2", "tntlogin", "uo", "suppconn"],
 }
 
 
