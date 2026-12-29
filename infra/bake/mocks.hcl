@@ -232,6 +232,7 @@ group "default" {
     "anki-mock",
     "annuaire-0899-mock",
     "anodyne-simm-mock",
+    "anon-proxy-server-anon-mock",
     "anonymous-admin-action-mock",
     "ansibleforms-mock",
     "answerbook2-0548-mock",
@@ -1230,6 +1231,7 @@ group "default" {
     "dahua-smart-park-mock",
     "dahua-web-service-detect-mock",
     "daikin-sgw-mock",
+    "daily-expense-manager-mock",
     "dalfox-45088-mock",
     "dalim-es-password-jsp-mock",
     "daloradius-dologin-xss-mock",
@@ -9758,6 +9760,15 @@ target "anodyne-simm-mock" {
   context    = "../docker/anodyne-simm-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/anodyne-simm-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "anon-proxy-server-anon-mock" {
+  name       = "anon-proxy-server-anon-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/anon-proxy-server-anon-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/anon-proxy-server-anon-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -18697,6 +18708,15 @@ target "daikin-sgw-mock" {
   context    = "../docker/daikin-sgw-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/daikin-sgw-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "daily-expense-manager-mock" {
+  name       = "daily-expense-manager-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/daily-expense-manager-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/daily-expense-manager-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

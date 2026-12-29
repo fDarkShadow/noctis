@@ -780,6 +780,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## anodyne-simm-mock
 - anodyne-simm/CVE-2010-2313
 
+## anon-proxy-server-anon-mock
+- anon-proxy-server/CVE-2025-41355
+
 ## anonymous-admin-action-mock
 - wordpress-widget-manager-light/CVE-2025-31768
 - wordpress-woo-tumblog/CVE-2025-31729
@@ -4774,6 +4777,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## daikin-sgw-mock
 - daikin-security-gateway/CVE-2025-10127
+
+## daily-expense-manager-mock
+- daily-expense-manager/CVE-2025-40733
+- daily-expense-manager/CVE-2025-40734
 
 ## dalfox-45088-mock
 - dalfox/CVE-2026-45088
