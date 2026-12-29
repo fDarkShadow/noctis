@@ -226,6 +226,7 @@ group "default" {
     "ancora-lot2349-theme-mock",
     "ancora-rareradio-to-fabrica-lfi-mock",
     "andromeda-xss-mock",
+    "andsoft-etms-mock",
     "angular-base64-upload-mock",
     "anima-gallery-mock",
     "animated-al-list-mock",
@@ -233,6 +234,7 @@ group "default" {
     "anki-mock",
     "annuaire-0899-mock",
     "anodyne-simm-mock",
+    "anon-proxy-server-anon-mock",
     "anon-proxy-server-mock",
     "anonymous-admin-action-mock",
     "ansibleforms-mock",
@@ -1235,6 +1237,7 @@ group "default" {
     "dahua-smart-park-mock",
     "dahua-web-service-detect-mock",
     "daikin-sgw-mock",
+    "daily-expense-manager-mock",
     "dalfox-45088-mock",
     "dalim-es-password-jsp-mock",
     "daloradius-dologin-xss-mock",
@@ -1965,6 +1968,7 @@ group "default" {
     "freeway-3739-mock",
     "freewebshop-mock",
     "freewebshop-xss-mock",
+    "freeweight-mock",
     "freightco-belletrist-themes-mock",
     "fretsweb-lfi-mock",
     "frevvo-mock",
@@ -2217,6 +2221,7 @@ group "default" {
     "hcl-inotes-0248-mock",
     "headlessx-redis-mock",
     "healthd-detect-mock",
+    "heateor-htmly-selectorg-mock",
     "heateor-loginizer-swift-mock",
     "helmholz-rex100-mock",
     "helpcenterlive-mock",
@@ -3445,6 +3450,8 @@ group "default" {
     "measuresoft-scadapro-mock",
     "mec-11349-mock",
     "meddream-25374-mock",
+    "meddream-44000-mock",
+    "meddream-lot6389-mock",
     "media-in-spot-page-lfi-mock",
     "mediacrush-mock",
     "mediahouse-statistics-server-mock",
@@ -9734,6 +9741,15 @@ target "andromeda-xss-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "andsoft-etms-mock" {
+  name       = "andsoft-etms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/andsoft-etms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/andsoft-etms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "angular-base64-upload-mock" {
   name       = "angular-base64-upload-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -9794,6 +9810,15 @@ target "anodyne-simm-mock" {
   context    = "../docker/anodyne-simm-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/anodyne-simm-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "anon-proxy-server-anon-mock" {
+  name       = "anon-proxy-server-anon-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/anon-proxy-server-anon-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/anon-proxy-server-anon-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -18772,6 +18797,15 @@ target "daikin-sgw-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "daily-expense-manager-mock" {
+  name       = "daily-expense-manager-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/daily-expense-manager-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/daily-expense-manager-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "dalfox-45088-mock" {
   name       = "dalfox-45088-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -25302,6 +25336,15 @@ target "freewebshop-xss-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "freeweight-mock" {
+  name       = "freeweight-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/freeweight-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/freeweight-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "freightco-belletrist-themes-mock" {
   name       = "freightco-belletrist-themes-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -27557,6 +27600,15 @@ target "healthd-detect-mock" {
   context    = "../docker/healthd-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/healthd-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "heateor-htmly-selectorg-mock" {
+  name       = "heateor-htmly-selectorg-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/heateor-htmly-selectorg-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/heateor-htmly-selectorg-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -38550,6 +38602,24 @@ target "meddream-25374-mock" {
   context    = "../docker/meddream-25374-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/meddream-25374-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "meddream-44000-mock" {
+  name       = "meddream-44000-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/meddream-44000-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/meddream-44000-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "meddream-lot6389-mock" {
+  name       = "meddream-lot6389-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/meddream-lot6389-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/meddream-lot6389-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
