@@ -521,6 +521,7 @@ group "default" {
     "beanshell-http-mock",
     "beanshell-server-mock",
     "beanshell-telnet-mock",
+    "bee-quick-gallery-mock",
     "beifong-mock",
     "belkin-2307-mock",
     "belkin-mock",
@@ -12309,6 +12310,15 @@ target "beanshell-telnet-mock" {
   context    = "../docker/beanshell-telnet-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/beanshell-telnet-mock:${variant}"]
+}
+
+target "bee-quick-gallery-mock" {
+  name       = "bee-quick-gallery-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/bee-quick-gallery-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/bee-quick-gallery-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "beifong-mock" {

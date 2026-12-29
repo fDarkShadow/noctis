@@ -2147,6 +2147,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## beanshell-telnet-mock
 - beanshell/beanshell-remote-shell-telnet
 
+## bee-quick-gallery-mock
+- wordpress-bee-quick-gallery/CVE-2025-8400
+
 ## beifong-mock
 - beifong/CVE-2026-29871
 
@@ -14464,6 +14467,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-houzez-property-feed/CVE-2025-30793
 - wordpress-houzez-theme-functionality/CVE-2025-62057
 - wordpress-houzez/CVE-2024-43244
+- wordpress-houzez/CVE-2025-9163
 - wordpress-hq60-fidelity-card/CVE-2024-51713
 - wordpress-hrm/CVE-2019-9574
 - wordpress-ht-easy-google-analytics/CVE-2024-1176
@@ -15064,6 +15068,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-sassy-social-share/CVE-2021-39321
 - wordpress-sassy-social-share/CVE-2022-4451
 - wordpress-schema-and-structured-data-for-wp/CVE-2024-49683
+- wordpress-schema-and-structured-data-for-wp/CVE-2025-9512
 - wordpress-school-management/CVE-2024-9659
 - wordpress-scroll-to-up/CVE-2025-52782
 - wordpress-search-order-by-sku/CVE-2024-51693
