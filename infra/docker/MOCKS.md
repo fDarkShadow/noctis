@@ -13854,6 +13854,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-blog2social/CVE-2021-24956
 - wordpress-blog2social/CVE-2022-3246
 - wordpress-blog2social/CVE-2022-3247
+- wordpress-bloggie-theme/CVE-2025-31054
 - wordpress-blrt-wp-embed/CVE-2025-23507
 - wordpress-blue-wrench-videos-widget/CVE-2025-23809
 - wordpress-board-document-manager-from-chuhpl/CVE-2024-54238
@@ -13906,6 +13907,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-capability-manager-enhanced/CVE-2022-3366
 - wordpress-captionpix/CVE-2025-52788
 - wordpress-cars4rent-theme/CVE-2025-49434
+- wordpress-cazamba/CVE-2025-25100
 - wordpress-cf7-antispam/CVE-2024-27961
 - wordpress-cf7-dynamics-crm/CVE-2025-24708
 - wordpress-cf7-google-sheets-connector/CVE-2024-5654
@@ -14543,6 +14545,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-mdtf/CVE-2026-54845
 - wordpress-media-folder/CVE-2025-52786
 - wordpress-media-from-ftp/CVE-2018-5310
+- wordpress-mediabay/CVE-2025-28948
 - wordpress-medicenter-theme/CVE-2025-54014
 - wordpress-melascrivi/CVE-2025-23479
 - wordpress-memberpress/CVE-2024-1412
@@ -14707,6 +14710,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-option-tree/CVE-2019-15321
 - wordpress-optional-email/CVE-2025-15018
 - wordpress-order-delivery-date-for-woocommerce/CVE-2026-42386
+- wordpress-order-delivery-date-pro/CVE-2025-2929
 - wordpress-order-status-for-woocommerce/CVE-2024-11814
 - wordpress-orpheus-theme/CVE-2025-69171
 - wordpress-oshine-modules/CVE-2024-44044
@@ -15349,6 +15353,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-woocommerce-products-filter/CVE-2022-4489
 - wordpress-woocommerce-products-filter/CVE-2023-40010
 - wordpress-woocommerce-products-filter/CVE-2024-11400
+- wordpress-woocommerce-products-without-featured-images/CVE-2025-32545
 - wordpress-woocommerce-recover-abandoned-cart/CVE-2025-0956
 - wordpress-woocommerce-recover-abandoned-cart/CVE-2025-64222
 - wordpress-woocommerce/CVE-2015-2329
