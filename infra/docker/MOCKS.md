@@ -8833,6 +8833,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - dwt-listing/CVE-2024-12827
 - ekuiper/CVE-2025-54379
 - elca-star-transmitter/CVE-2025-63209
+- elfinder/CVE-2025-0818
 - esri-portal-arcgis/CVE-2024-25691
 - esri-portal-arcgis/CVE-2024-38038
 - esri-portal-arcgis/CVE-2024-38040
@@ -9746,6 +9747,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-better-author-bio/CVE-2024-49229
 - wordpress-betterdocs-pro/CVE-2026-4348
 - wordpress-betterdocs-pro/CVE-2026-7515
+- wordpress-binary-mlm-plan/CVE-2025-10038
 - wordpress-bitly-linker/CVE-2025-23674
 - wordpress-blockons/CVE-2025-14360
 - wordpress-blockons/blockons-protected-post-disclosure
@@ -9822,6 +9824,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-contact-form-7-paypal-add-on/CVE-2024-29130
 - wordpress-contact-form-7-paypal-add-on/CVE-2024-48021
 - wordpress-contact-form-to-any-api/CVE-2024-7617
+- wordpress-contact-form-to-email/CVE-2025-10019
 - wordpress-content-planner/CVE-2025-23631
 - wordpress-contest-code-checker/CVE-2024-11456
 - wordpress-contest-code-checker/CVE-2025-32634
@@ -10259,6 +10262,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-olivia-theme/CVE-2024-56014
 - wordpress-omgf-pro/CVE-2026-57700
 - wordpress-one-login/CVE-2025-23974
+- wordpress-onlinecontract/CVE-2025-0954
 - wordpress-opt-in-hound/CVE-2024-9267
 - wordpress-oracle-cards/CVE-2025-30852
 - wordpress-orpheus-theme/CVE-2026-62008
