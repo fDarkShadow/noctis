@@ -16568,6 +16568,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ilevia-eve-34184-mock
 - ilevia-eve-x1/CVE-2025-34184
 
+## ilevia-eve-x1-34512-mock
+- ilevia-eve-x1/CVE-2025-34512
+
 ## ilevia-eve-x1-34513-mock
 - ilevia-eve-x1/CVE-2025-34513
 
