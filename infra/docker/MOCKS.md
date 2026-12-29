@@ -33364,6 +33364,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-amerisale-re-edit-xss-mock
 - wordpress-amerisale-re/amerisale-re-upload-edit-xss
 
+## wp-anon-ajax-6293-mock
+- wordpress-12-step-meeting-list/CVE-2025-24583
+- wordpress-editor-wysiwyg-background-color/CVE-2025-23958
+- wordpress-patreon-connect/CVE-2025-24588
+
 ## wp-anyfont-4515-mock
 - wordpress/CVE-2014-4515
 
@@ -34702,11 +34707,6 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-members-9231-mock
 - wordpress-wp-members/CVE-2024-9231
-
-## wp-missing-authz-2025-mock
-- wordpress-12-step-meeting-list/CVE-2025-24583
-- wordpress-editor-wysiwyg-background-color/CVE-2025-23958
-- wordpress-patreon-connect/CVE-2025-24588
 
 ## wp-mobile-detector-mock
 - wordpress-wp-mobile-detector/CVE-2016-15043

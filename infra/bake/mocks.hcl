@@ -6899,6 +6899,7 @@ group "default" {
     "wp-all-in-one-event-calendar-1835-mock",
     "wp-amazon-associate-callback-xss-mock",
     "wp-amerisale-re-edit-xss-mock",
+    "wp-anon-ajax-6293-mock",
     "wp-anyfont-4515-mock",
     "wp-aprils-100026-mock",
     "wp-arforms-biagiotti-mock",
@@ -7174,7 +7175,6 @@ group "default" {
     "wp-melapress-login-mock",
     "wp-membee-reflect-mock",
     "wp-members-9231-mock",
-    "wp-missing-authz-2025-mock",
     "wp-mobile-detector-mock",
     "wp-mobile-pack-5337-mock",
     "wp-mollie-6448-mock",
@@ -69350,6 +69350,15 @@ target "wp-amerisale-re-edit-xss-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wp-anon-ajax-6293-mock" {
+  name       = "wp-anon-ajax-6293-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-anon-ajax-6293-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-anon-ajax-6293-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wp-anyfont-4515-mock" {
   name       = "wp-anyfont-4515-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -71822,15 +71831,6 @@ target "wp-members-9231-mock" {
   context    = "../docker/wp-members-9231-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-members-9231-mock:${variant}"]
-  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
-}
-
-target "wp-missing-authz-2025-mock" {
-  name       = "wp-missing-authz-2025-mock-${variant}"
-  matrix     = { variant = ["vuln", "patched"] }
-  context    = "../docker/wp-missing-authz-2025-mock"
-  dockerfile = "Dockerfile.${variant}"
-  tags       = ["noctis/wp-missing-authz-2025-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
