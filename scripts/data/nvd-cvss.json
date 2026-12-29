@@ -1,4 +1,9 @@
 {
+  "CVE-2025-23958": {"primary":[],"secondary":[6.5]},
+  "CVE-2025-24577": {"primary":[9.8],"secondary":[6.5]},
+  "CVE-2025-24581": {"primary":[],"secondary":[6.5]},
+  "CVE-2025-24583": {"primary":[],"secondary":[6.5]},
+  "CVE-2025-24588": {"primary":[],"secondary":[6.5]},
   "CVE-2025-68872": {"primary":[],"secondary":[7.1]},
   "CVE-2025-68873": {"primary":[],"secondary":[7.1]},
   "CVE-2025-68874": {"primary":[],"secondary":[7.1]},

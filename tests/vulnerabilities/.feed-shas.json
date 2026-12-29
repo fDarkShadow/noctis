@@ -1,6 +1,11 @@
 {
+  "wordpress-12-step-meeting-list/CVE-2025-24583.yaml": "e54857883bdc9d7be45aaeefd740db526bc0b7c0533f4d36044e5aa1c6e19a58",
   "wordpress-advanced-custom-css/CVE-2025-68878.yaml": "ef8c3a492dbd974ffe641a7f2b2b1fb78f4135420da0bdf70f711b0ddd991fa7",
+  "wordpress-editor-wysiwyg-background-color/CVE-2025-23958.yaml": "ed93644384a19f0f18e4d1f6753c399ab08bd18de27aaf08c3a48c9ba35dc58c",
+  "wordpress-instantio/CVE-2025-24581.yaml": "c7940f753a87f02ebcec49d96cb5d24e277e5a85a8bdee45d6619b7ade4b04bc",
   "wordpress-invelity-sps-connect/CVE-2025-68876.yaml": "568278d5b4ec94c92f40bdbfb1d7b9bcaf8546e08bbed07698dec1698f917fb7",
+  "wordpress-patreon-connect/CVE-2025-24588.yaml": "4eff16a9006bd233531e6031757041405806675f15cfb1ebdf0d30d50404c510",
+  "wordpress-poll-maker/CVE-2025-24577.yaml": "911401854d896703c02442c1f523e9abfa74176aff0deb0698e2687b9190f9bc",
   "wordpress-primer-by-chloedigital/CVE-2025-68873.yaml": "c7b2f324003d35979840305c70381940b0776850ec6751098477f1cdcb8fce59",
   "wordpress-visitor-stats-widget/CVE-2025-68874.yaml": "6ca69922be2e934d812888264da2a0ce40e808b260ebbc998eac081cb07515d3",
   "wordpress-wordcents/CVE-2025-68872.yaml": "1ea5773d718d82ded5a2be4c18e812e11cd84df88e0f0d5673ba7ac5a26e7a2a",
