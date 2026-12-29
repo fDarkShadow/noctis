@@ -27747,6 +27747,15 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sourcebans-xajax-mock
 - sourcebans/xajax-refreshserver-sqli
 
+## sourcecodester-clinic-queuing-mock
+- sourcecodester-clinic-queuing-system/CVE-2025-2868
+- sourcecodester-clinic-queuing-system/CVE-2025-2869
+- sourcecodester-clinic-queuing-system/CVE-2025-2870
+
+## sourcecodester-hrm-mock
+- sourcecodester-hrm/CVE-2025-40683
+- sourcecodester-hrm/CVE-2025-40684
+
 ## sourcecodester-payroll-mock
 - sourcecodester-payroll-management-system/CVE-2024-34833
 
