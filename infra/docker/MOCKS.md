@@ -18488,6 +18488,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## liferay-upload-progress-xss-mock
 - liferay/liferay-upload-progress-poller-xss
 
+## liferay-xss-mock
+- liferay/CVE-2025-43761
+- liferay/CVE-2025-43770
+- liferay/CVE-2025-4388
+- liferay/CVE-2025-4576
+
 ## lifterlms-52717-mock
 - wordpress-lifterlms/CVE-2025-52717
 
@@ -29301,6 +29307,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ukrposhta-lexicata-liferay-mock
 - liferay/CVE-2024-11993
+- liferay/CVE-2025-43765
 - wordpress-lexicata/CVE-2024-12069
 - wordpress-woo-ukrposhta/CVE-2024-12049
 - wordpress-wp-media-optimizer-webp/CVE-2024-12060
