@@ -436,7 +436,9 @@ group "default" {
     "avtech-detect-mock",
     "avtech-dvr-mock",
     "avtech-machine-cgi-mock",
+    "avtech-nobody-mock",
     "avtech-search-cgi-mock",
+    "avtech-ssrf-mock",
     "avtech-verifycode-mock",
     "awcm-1668-mock",
     "awcm-mock",
@@ -1607,6 +1609,7 @@ group "default" {
     "eftp-mock",
     "egallery-uploadify-mock",
     "egd-mock",
+    "egovframework-mock",
     "egroupware-jscalendar-xss-mock",
     "egroupware-mock",
     "ehcp-applyforaccount-mock",
@@ -2836,6 +2839,7 @@ group "default" {
     "jvc-camera-mock",
     "jvc-checkcgi-mock",
     "jx-dating-lot350-mock",
+    "k3s-mock",
     "kace-mock",
     "kafbat-ui-mock",
     "kafka-connect-admin-mock",
@@ -4042,6 +4046,7 @@ group "default" {
     "openhab-wlcms-typesquare-easycart-mock",
     "openimis-mock",
     "openinferno-oiblogs-mock",
+    "openkilda-mock",
     "openmage-custom-options-mock",
     "openmairie-openannuaire-mock",
     "openmairie-opencominterne-mock",
@@ -5624,6 +5629,7 @@ group "default" {
     "ti-wishlist-sqli-mock",
     "tiandy-ipcam-mock",
     "tianqing-mock",
+    "tibbo-aggregate-mock",
     "tickera-fox-grid-timetics-mock",
     "tickets-cad-guest-tables-mock",
     "tickets-cad-sqli-mock",
@@ -5909,6 +5915,7 @@ group "default" {
     "vcita-debugdump-mock",
     "vcms-mock",
     "vdg-security-sense-mock",
+    "vdo-ninja-mock",
     "veeam-mock",
     "vegadns-axfr-get-mock",
     "verax-nms-1350-mock",
@@ -7171,6 +7178,7 @@ group "default" {
     "wp-lot6265-mock",
     "wp-lot6272-mock",
     "wp-lot628-mock",
+    "wp-lot6286-mock",
     "wp-lot6290-mock",
     "wp-lot631-mock",
     "wp-lot711-2026-mock",
@@ -11494,12 +11502,30 @@ target "avtech-machine-cgi-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "avtech-nobody-mock" {
+  name       = "avtech-nobody-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/avtech-nobody-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/avtech-nobody-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "avtech-search-cgi-mock" {
   name       = "avtech-search-cgi-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
   context    = "../docker/avtech-search-cgi-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/avtech-search-cgi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "avtech-ssrf-mock" {
+  name       = "avtech-ssrf-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/avtech-ssrf-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/avtech-ssrf-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -21978,6 +22004,15 @@ target "egd-mock" {
   context    = "../docker/egd-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/egd-mock:${variant}"]
+}
+
+target "egovframework-mock" {
+  name       = "egovframework-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/egovframework-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/egovframework-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "egroupware-jscalendar-xss-mock" {
@@ -32978,6 +33013,15 @@ target "jx-dating-lot350-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "k3s-mock" {
+  name       = "k3s-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/k3s-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/k3s-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "kace-mock" {
   name       = "kace-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -43763,6 +43807,15 @@ target "openinferno-oiblogs-mock" {
   context    = "../docker/openinferno-oiblogs-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/openinferno-oiblogs-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "openkilda-mock" {
+  name       = "openkilda-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/openkilda-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/openkilda-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -57900,6 +57953,15 @@ target "tianqing-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "tibbo-aggregate-mock" {
+  name       = "tibbo-aggregate-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tibbo-aggregate-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tibbo-aggregate-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "tickera-fox-grid-timetics-mock" {
   name       = "tickera-fox-grid-timetics-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -60457,6 +60519,15 @@ target "vdg-security-sense-mock" {
   context    = "../docker/vdg-security-sense-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/vdg-security-sense-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "vdo-ninja-mock" {
+  name       = "vdo-ninja-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vdo-ninja-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vdo-ninja-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -71804,6 +71875,15 @@ target "wp-lot628-mock" {
   context    = "../docker/wp-lot628-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-lot628-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-lot6286-mock" {
+  name       = "wp-lot6286-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-lot6286-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-lot6286-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
