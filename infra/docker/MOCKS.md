@@ -19511,6 +19511,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-icegram/CVE-2025-68507
 - wordpress-sendy/CVE-2025-68564
 
+## lot6331-mock
+- drupal-webform-multifile/CVE-2025-12848
+- ibm-cloud-pak-for-data/CVE-2025-0719
+- wordpress-restaurant-reservations/CVE-2025-11496
+- wordpress-spiritual-gifts-survey/CVE-2025-0688
+
 ## lot654-multi-mock
 - joomla-balbooa-forms/CVE-2021-47930
 - opencart-tmd-vendor-system/CVE-2021-47928
