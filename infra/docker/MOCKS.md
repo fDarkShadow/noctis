@@ -13697,6 +13697,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-advanced-access-manager/CVE-2020-35935
 - wordpress-advanced-cf7-db/CVE-2019-13571
 - wordpress-advanced-control-manager/CVE-2024-54233
+- wordpress-advanced-custom-css/CVE-2025-68878
 - wordpress-advanced-custom-fields/CVE-2018-20986
 - wordpress-advanced-custom-fields/CVE-2022-2594
 - wordpress-advanced-custom-fields/CVE-2022-40696
@@ -14374,6 +14375,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-intuitive-custom-post-order/CVE-2022-4385
 - wordpress-intuitive-custom-post-order/CVE-2022-4386
 - wordpress-intuitive-custom-post-order/CVE-2023-1016
+- wordpress-invelity-sps-connect/CVE-2025-68876
 - wordpress-invite-anyone/CVE-2024-43327
 - wordpress-iona-theme/CVE-2025-69116
 - wordpress-ione360-configurator/CVE-2025-15440
@@ -14817,6 +14819,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-pricing-table-by-supsystic/CVE-2020-9392
 - wordpress-pricing-table-by-supsystic/CVE-2020-9393
 - wordpress-pricing-table-by-supsystic/CVE-2020-9394
+- wordpress-primer-by-chloedigital/CVE-2025-68873
 - wordpress-print-invoices-packing-slip-labels-for-woocommerce/CVE-2024-0957
 - wordpress-print-invoices-packing-slip-labels-for-woocommerce/CVE-2026-49056
 - wordpress-print-my-blog/CVE-2019-11565
@@ -15233,6 +15236,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-viala-theme/CVE-2024-44029
 - wordpress-video-list-manager/CVE-2025-52776
 - wordpress-vikrentitems/CVE-2026-88926
+- wordpress-visitor-stats-widget/CVE-2025-68874
 - wordpress-visualizer/CVE-2019-16931
 - wordpress-visualizer/CVE-2019-16932
 - wordpress-vk-all-in-one-expansion-unit/CVE-2023-0230
@@ -15340,6 +15344,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-woolentor-addons/CVE-2023-0231
 - wordpress-woolentor-addons/CVE-2023-0232
 - wordpress-woosales/CVE-2025-30631
+- wordpress-wordcents/CVE-2025-68872
 - wordpress-wordfence/CVE-2014-4932
 - wordpress-wordfence/CVE-2022-3144
 - wordpress-wordpress-database-reset/CVE-2020-7047
