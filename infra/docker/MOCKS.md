@@ -15141,6 +15141,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-strong-testimonials/CVE-2020-8549
 - wordpress-strong-testimonials/CVE-2022-4717
 - wordpress-strong-testimonials/CVE-2023-52123
+- wordpress-styleai/CVE-2025-48139
 - wordpress-subaccounts-for-woocommerce/CVE-2024-11370
 - wordpress-sucuri-scanner/CVE-2022-29489
 - wordpress-sugar-calendar-lite/CVE-2024-10878
@@ -15269,6 +15270,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-ultimate-social-media-icons/CVE-2023-5602
 - wordpress-uncanny-automator-pro/CVE-2024-37117
 - wordpress-uncanny-automator/CVE-2025-3623
+- wordpress-uncanny-automator/CVE-2025-48133
 - wordpress-uncanny-automator/CVE-2026-15008
 - wordpress-uncanny-toolkit/CVE-2026-107127
 - wordpress-uncode-theme/CVE-2025-48107
@@ -25312,6 +25314,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - ltl-freight-quotes-tforce/CVE-2024-13478
 - ltl-freight-quotes-unishippers/CVE-2024-13477
 - small-package-quotes-ups/CVE-2024-13475
+
+## push-leadinfo-cryptocloud-mock
+- wordpress-cryptocloud-crypto-payment-gateway/CVE-2025-48147
+- wordpress-leadinfo/CVE-2025-48271
+- wordpress-push-notification-mobile-and-web-app/CVE-2025-48127
 
 ## pvr-media-reviews-mock
 - wordpress-pvr-media-reviews/CVE-2026-128900

@@ -4694,6 +4694,7 @@ group "default" {
     "puppet-enterprise-detect-mock",
     "puppet-server-mock",
     "purolator-tforce-freight-mock",
+    "push-leadinfo-cryptocloud-mock",
     "pvr-media-reviews-mock",
     "pvs-predictwhen-mock",
     "pwa-for-wp-mock",
@@ -49613,6 +49614,15 @@ target "purolator-tforce-freight-mock" {
   context    = "../docker/purolator-tforce-freight-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/purolator-tforce-freight-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "push-leadinfo-cryptocloud-mock" {
+  name       = "push-leadinfo-cryptocloud-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/push-leadinfo-cryptocloud-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/push-leadinfo-cryptocloud-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
