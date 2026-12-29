@@ -1,5 +1,7 @@
 {
+  "formcms/CVE-2025-55797.yaml": "9eca8138d66f208ac10af2b0634a845da6462b5840f63cb21af208e047aecfc1",
   "wordpress-aio-time-clock-lite/CVE-2025-11758.yaml": "8ce8b6632117c896f68605917ed8fd5b94a1b2188739cb0008093600bf0f2c7c",
+  "wordpress-all-bootstrap-blocks/CVE-2025-54733.yaml": "9db6aa059e624fab58dc50a42b4a1d4b478ad67e0365ee6bdb88cb79f6fdf202",
   "wordpress-aruba-hispeed-cache/CVE-2025-11725.yaml": "aecd278bad9b61e9e21129880846d7a49461e308f296bcc2c47aa0188fb3cc2c",
   "wordpress-awesome-support/CVE-2025-12641.yaml": "765c3e9590df6b831397e05c731e6bb6a591e3a601b9f6579418391676df7cbd",
   "wordpress-emi-calculator/CVE-2025-22265.yaml": "9f697009df6832d7847fd2e1fe6c04f53f149be5065a47b13e0c66a553d756ad",
@@ -13,6 +15,7 @@
   "wordpress-buffer-my-post/CVE-2025-58846.yaml": "2d411723f7c6324e2b9a2529ab923ae33480699d01207a00123451d781db04fa",
   "wordpress-bulk-watermark/CVE-2025-58845.yaml": "d6422701c7452ca7c4e61092a2cd4581cbebd2e7c4cf689b770053891e28f4a3",
   "wordpress-salesforce-web-to-lead/CVE-2025-58809.yaml": "f2a306b54f5c40a52ef9ea93539c9e9615745e1401a901d2a9b152584a632266",
+  "wordpress-webba-booking-lite/CVE-2025-54040.yaml": "269dda42be7e858bf42b6ad60a4c38c709e50710700441b6635ce58a29bf1cfb",
   "wordpress-wn-flipbox-pro/CVE-2025-58847.yaml": "449bd26de7aaba25b9e957a5696f1f1c3f5bc511dac4fea19861bba8297a0ca6",
   "wordpress-advanced-custom-css/CVE-2025-68878.yaml": "ef8c3a492dbd974ffe641a7f2b2b1fb78f4135420da0bdf70f711b0ddd991fa7",
   "wordpress-invelity-sps-connect/CVE-2025-68876.yaml": "568278d5b4ec94c92f40bdbfb1d7b9bcaf8546e08bbed07698dec1698f917fb7",
@@ -692,6 +695,7 @@
   "wordpress-zigaform-form-builder-lite/CVE-2025-26989.yaml": "08e50ba3e94052361179ca50ddfe3804a022052f31dba965f0f9513b5292f993",
   "wordpress-zorka-theme/CVE-2025-69096.yaml": "82b0dae43f168b1662a6dbc4333cce2e3483fbec90cf8a7cebaf920d8f21b4dc",
   "wordpress-zynith-seo/CVE-2024-43939.yaml": "d26debc35c8727acfa47b7d58cdd22285b4778f1b849e5fb0d980aee6bb44d08",
+  "yoshop/CVE-2025-56162.yaml": "b1520cc97204797363af9dac74a9fd23ed365d6567100a9555e721f13faf5b7c",
   "zanborpanel/CVE-2026-160554.yaml": "1dcd22181c6a1053488de42cefc3e5ba8be46430a149e203563a2957d15d5f1f",
   "zenml/CVE-2024-5062.yaml": "fc00e126a71228500689d96eb37addf9fac2155327155f531b825b81d0194a21",
   "zoneminder/CVE-2024-43361.yaml": "1ab773717ef5690b373ae8dc3d7c3dcae741495349ff15b7a47f7eeedca16044",
