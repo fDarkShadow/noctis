@@ -1,4 +1,9 @@
 {
+  "cisco-ios-xe/CVE-2025-20240.yaml": "fcb7cb67e56d3c4deb688d8b781d3ae08763d4a50fe7f14dbee5a946c07327fc",
+  "wordpress-interactive-geo-maps/CVE-2025-15345.yaml": "0872c8a2935cbff5714f83aa53a6342229446971754486a7ecd4c821772961d4",
+  "wordpress-pixelstats/CVE-2025-2164.yaml": "6f534f372fa32975c1b51d04fec99def4ab1e4b9c3293e88ee446e42f4566518",
+  "wordpress-simple-amazon-affiliate/CVE-2025-2077.yaml": "db27796ab98c811e13ab568c2868276cda049a38aea09bfc5e5897babd5a84ba",
+  "wordpress-traveler-theme/CVE-2025-1773.yaml": "bddbcbc29ed4c46d521c96f79696036520ac39afb65a42ebdb0038591c2450fd",
   "kelio-visio/CVE-2025-1175.yaml": "a9e7e9750355ced21e1e38d94f56a5e9741eb03b05fe9525a5024f964221be4c",
   "wordpress-echbay-admin-security/CVE-2025-11885.yaml": "c2183f46b6bf94242f5514865a5c3fee5bcd221a7a8fc450886748b4145092c5",
   "wordpress-vnpay-for-woocommerce/CVE-2025-12017.yaml": "c0ce9cc4ebcf606288d36de05a452156d6fe026f23aecbaea9b70b7698ddf799",
