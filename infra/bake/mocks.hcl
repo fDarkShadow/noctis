@@ -6873,6 +6873,7 @@ group "default" {
     "workorder-cms-mock",
     "workspace-one-mock",
     "wowbb-mock",
+    "wowpth-library-viewer-xss-mock",
     "wowstore-mock",
     "wowza-engine-manager-web-detect-mock",
     "wowza-streaming-engine-detect-mock",
@@ -69109,6 +69110,15 @@ target "wowbb-mock" {
   context    = "../docker/wowbb-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wowbb-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wowpth-library-viewer-xss-mock" {
+  name       = "wowpth-library-viewer-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wowpth-library-viewer-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wowpth-library-viewer-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

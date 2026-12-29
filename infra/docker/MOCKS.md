@@ -33230,6 +33230,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wowbb/CVE-2004-2181
 - wowbb/CVE-2005-1554
 
+## wowpth-library-viewer-xss-mock
+- wordpress-ahachat-messenger-marketing/CVE-2025-14316
+- wordpress-library-viewer/CVE-2025-15396
+- wordpress-wowpth/CVE-2025-1486
+- wordpress-wowpth/CVE-2025-1487
+- wordpress-wp-photo-album-plus/CVE-2025-14835
+
 ## wowstore-mock
 - wowstore/CVE-2026-2579
 
