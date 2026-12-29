@@ -1,4 +1,7 @@
 {
+  "kelio-visio/CVE-2025-1175.yaml": "fafc8ae733f90166ab98f6ab11e8e00867eedab8c36d67c48495ed5e4fa40df8",
+  "wordpress-echbay-admin-security/CVE-2025-11885.yaml": "6b8435393f93c6e3de0e1f79337099b933f51d7eb9fff9b847a402dab76f1e48",
+  "wordpress-vnpay-for-woocommerce/CVE-2025-12017.yaml": "0c319b4b45a3b31c01786cfd37e073008d6e736416c1cb7768d16dbdc2861656",
   "caido/CVE-2025-53834.yaml": "595a31841eed5eda7079df233c75ee115ebf781393f36c1cca54f73769a70119",
   "ibm-doors-web-access/CVE-2025-0152.yaml": "75ee294baa5dc7a567774490d097babefc737c7b42c229da3aaaef8f58d983cc",
   "wordpress-ai-engine/CVE-2025-8268.yaml": "7d831089357c870fd434d648dc4160e0d5948e644b35a8d219786143948a5131",
@@ -29,7 +32,7 @@
   "totolink-lr1200gb/CVE-2025-60687.yaml": "eb97b6e8e0c3a7e0504060e49016527e8cd0ff998b92bd08ecf3d6dcedb9372c",
   "wordpress-aio-time-clock-lite/CVE-2025-11758.yaml": "8ce8b6632117c896f68605917ed8fd5b94a1b2188739cb0008093600bf0f2c7c",
   "wordpress-all-bootstrap-blocks/CVE-2025-54733.yaml": "29d74bc9af44072520af456319a4b9785f8f3522ebf5d59ced97a7328cfb64cf",
-  "wordpress-aruba-hispeed-cache/CVE-2025-11725.yaml": "557aa396bacf471e05c72a1b4c73974dacbb08bc8904069a4c9b813a0347a7ec",
+  "wordpress-aruba-hispeed-cache/CVE-2025-11725.yaml": "2259b83256fcfb093644a0855fddc01e997a77d52c30b3713e2caaebf726cf90",
   "wordpress-awesome-support/CVE-2025-12641.yaml": "765c3e9590df6b831397e05c731e6bb6a591e3a601b9f6579418391676df7cbd",
   "wordpress-emi-calculator/CVE-2025-22265.yaml": "9f697009df6832d7847fd2e1fe6c04f53f149be5065a47b13e0c66a553d756ad",
   "wordpress-learnpress/CVE-2025-11372.yaml": "3d03935e626cc7e7b471a36f3cbb6f5cebc8c4c39ed6a876eb2b9ca6f1a697fc",
