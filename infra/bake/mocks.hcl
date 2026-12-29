@@ -4463,6 +4463,7 @@ group "default" {
     "phpldapadmin-mock",
     "phpldapadmin-serverid-xss-mock",
     "phplinkadmin-mock",
+    "phplist-dl-mock",
     "phplist-forward-mock",
     "phplistpro-mock",
     "phplive-mock",
@@ -47635,6 +47636,15 @@ target "phplinkadmin-mock" {
   context    = "../docker/phplinkadmin-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phplinkadmin-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phplist-dl-mock" {
+  name       = "phplist-dl-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phplist-dl-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phplist-dl-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

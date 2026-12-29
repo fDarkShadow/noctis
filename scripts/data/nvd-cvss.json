@@ -17,6 +17,8 @@
   "CVE-2025-10503": {"primary":[],"secondary":[6.1]},
   "CVE-2025-11263": {"primary":[],"secondary":[6.1]},
   "CVE-2025-11687": {"primary":[],"secondary":[6.1]},
+  "CVE-2025-2804": {"primary":[],"secondary":[6.1]},
+  "CVE-2025-28073": {"primary":[],"secondary":[6.1]},
   "CVE-2025-2482": {"primary":[],"secondary":[6.1]},
   "CVE-2025-2483": {"primary":[],"secondary":[6.1]},
   "CVE-2025-2484": {"primary":[],"secondary":[6.1]},

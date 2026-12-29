@@ -24686,6 +24686,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## phplinkadmin-mock
 - phplinkadmin/CVE-2009-1024
 
+## phplist-dl-mock
+- phplist/CVE-2025-28073
+
 ## phplist-forward-mock
 - phplist/phplist-forward-message-disclosure
 
@@ -32416,6 +32419,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-keap-optin-forms/CVE-2024-13725
 - wordpress-ravpage/CVE-2024-13789
 - wordpress-tagdiv-composer/CVE-2024-13645
+- wordpress-tagdiv-composer/CVE-2025-2804
 
 ## wordpress-lot342-2026-mock
 - wordpress-backup-backup/CVE-2026-39480
