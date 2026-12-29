@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 # Version files and the Download After Email form handler for the lot 6424 WordPress checks.
 # LOT6424_PRODUCT picks the product, LOT6424_PREFIX a sub-directory install,
-# LOT6424_VARIANT: other (another product's files), noajax, noreadme.
+# LOT6424_VARIANT: other (another product's files), noajax, noreadme,
+# old (Download After Email 2.1.4: real nonce, the request is refused).
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from urllib.parse import parse_qs
@@ -47,6 +48,8 @@ class Handler(BaseHTTPRequestHandler):
         if VARIANT == "other":
             head = "/*\nTheme Name: Another Theme" if theme else "=== Another Plugin ==="
         key = "Version" if theme else "Stable tag"
+        if VARIANT == "old":
+            last = "2.1.4"
         self._send(200, "%s\n%s: %s\n" % (head, key, last if VULN else later))
 
     def do_POST(self):
@@ -54,6 +57,8 @@ class Handler(BaseHTTPRequestHandler):
         if (PRODUCT != "dae" or self.path != PREFIX + "/wp-admin/admin-ajax.php"
                 or form.get("action") != ["dae_send_downloadlink"] or VARIANT in ("other", "noajax")):
             return self._send(400, "0")
+        if VARIANT == "old":
+            return self._send(403, "-1")
         if VULN:
             body = ERROR % ("empty", "Please make sure all fields are filled in correctly.")
         else:
