@@ -3324,11 +3324,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - cisco-rv/CVE-2019-1653
 
 ## cisco-sdwan-mock
+- cisco-sdwan/CVE-2025-20157
 - cisco-sdwan/CVE-2026-20127
 - cisco-sdwan/CVE-2026-20182
 
 ## cisco-sip-phone-mock
 - cisco-ip-phone/CVE-2024-20445
+- cisco-ip-phone/CVE-2025-20336
 
 ## cisco-small-business-router-detect-mock
 - cisco-rv/cisco-small-business-router-detect
