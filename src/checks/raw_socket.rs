@@ -92,6 +92,11 @@ pub struct OpenResult {
     /// sees; `None` when it could not be opened or read.
     #[serde(default)]
     pub local_ip: Option<String>,
+    /// Whether both ends negotiated TCP timestamps (RFC 7323) on this connection,
+    /// as reported by the scanner's kernel; `None` when it cannot tell (not
+    /// Linux, or not connected). `false` too when the scanner disabled them.
+    #[serde(default)]
+    pub tcp_timestamps: Option<bool>,
     pub duration_ms: u64,
 }
 
@@ -377,6 +382,37 @@ impl Conn {
         tcp.local_addr().map(|a| a.port()).unwrap_or(0)
     }
 
+    /// Whether TCP timestamps were negotiated, read from `TCP_INFO` (no extra
+    /// packet, no privilege). `None` when unknown.
+    #[cfg(target_os = "linux")]
+    pub fn tcp_timestamps(&self) -> Option<bool> {
+        use std::os::fd::AsRawFd;
+        let tcp = match self {
+            Conn::Plain(s) => s,
+            Conn::Tls(s) => s.tcp(),
+        };
+        // SAFETY: `tcp_info` is plain old data, `len` is its size and the fd is
+        // open for the lifetime of `tcp`.
+        let mut info: libc::tcp_info = unsafe { std::mem::zeroed() };
+        let mut len = std::mem::size_of::<libc::tcp_info>() as libc::socklen_t;
+        let rc = unsafe {
+            libc::getsockopt(
+                tcp.as_raw_fd(),
+                libc::IPPROTO_TCP,
+                libc::TCP_INFO,
+                std::ptr::from_mut(&mut info).cast(),
+                &mut len,
+            )
+        };
+        // Bit 0 of tcpi_options is TCPI_OPT_TIMESTAMPS.
+        (rc == 0).then_some(info.tcpi_options & 1 != 0)
+    }
+
+    #[cfg(not(target_os = "linux"))]
+    pub fn tcp_timestamps(&self) -> Option<bool> {
+        None
+    }
+
     /// Local (source) IP of the underlying TCP connection, `None` if unknown.
     pub fn local_ip(&self) -> Option<String> {
         let tcp = match self {
@@ -518,6 +554,20 @@ mod tests {
     use super::starttls_test_server;
     use super::*;
     use tokio::net::TcpListener;
+
+    #[cfg(target_os = "linux")]
+    #[tokio::test]
+    async fn tcp_timestamps_follow_the_kernel_setting() {
+        let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let port = listener.local_addr().unwrap().port();
+        let conn = Conn::open("127.0.0.1", port, false, 5, false)
+            .await
+            .unwrap();
+        let enabled = std::fs::read_to_string("/proc/sys/net/ipv4/tcp_timestamps")
+            .map(|v| v.trim() != "0")
+            .unwrap_or(true);
+        assert_eq!(conn.tcp_timestamps(), Some(enabled));
+    }
 
     /// A scripted challenge–response server mirroring the Erlang flow:
     /// greet, then reply to frame 1 with a 4-byte challenge, and to frame 2
