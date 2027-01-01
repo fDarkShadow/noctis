@@ -10107,6 +10107,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-author-showcase/CVE-2025-23443
 - wordpress-authorizer/CVE-2026-103752
 - wordpress-automatic-ban-ip/CVE-2025-32632
+- wordpress-automation-web-platform/CVE-2025-62141
 - wordpress-automation-web-platform/CVE-2026-14281
 - wordpress-automation-web-platform/CVE-2026-77264
 - wordpress-aw-woocommerce-kode-pembayaran/CVE-2025-23450
@@ -10247,6 +10248,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-divi-membership/CVE-2026-19660
 - wordpress-diza-theme/CVE-2025-52729
 - wordpress-dk-pdf/CVE-2024-8727
+- wordpress-dmca-badge/CVE-2025-62145
 - wordpress-doccure-core/CVE-2025-8900
 - wordpress-doccure-core/CVE-2025-9113
 - wordpress-doctreat-core/CVE-2025-6254
@@ -10779,6 +10781,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-real-estate-pro/CVE-2025-13504
 - wordpress-real-estate-pro/CVE-2025-69192
 - wordpress-real-spaces-theme/CVE-2025-6758
+- wordpress-realbig-media/CVE-2025-62147
 - wordpress-realtyelite-theme/CVE-2025-52808
 - wordpress-realtyna-wpl/CVE-2024-33924
 - wordpress-redq-wishlist/CVE-2025-31061
@@ -10943,6 +10946,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-templately/CVE-2024-47308
 - wordpress-term-taxonomy-converter/CVE-2025-24670
 - wordpress-terms-descriptions/CVE-2024-9374
+- wordpress-terms-descriptions/CVE-2025-62139
 - wordpress-testimonials-showcase/CVE-2025-49245
 - wordpress-tf-woo-product-grid/CVE-2025-59007
 - wordpress-thanh-toan-qr/CVE-2024-8914
@@ -11035,6 +11039,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-vikrentcar/CVE-2024-32780
 - wordpress-vikrestaurants/CVE-2025-57968
 - wordpress-virtual-assistant/CVE-2025-22725
+- wordpress-virtuaria-pagseguro/CVE-2025-62151
 - wordpress-visit-counter/CVE-2025-49065
 - wordpress-visitor-traffic-real-time-statistics-pro/CVE-2026-32479
 - wordpress-visucom-smart-sections/CVE-2025-39410
