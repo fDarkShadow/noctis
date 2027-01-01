@@ -14722,6 +14722,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-download-monitor/CVE-2023-34007
 - wordpress-download-plugins-dashboard/CVE-2024-9232
 - wordpress-drag-and-drop-multiple-file-upload-contact-form-7/CVE-2020-12800
+- wordpress-drag-and-drop-multiple-file-upload-contact-form-7/CVE-2025-14457
 - wordpress-drag-and-drop-multiple-file-upload-contact-form-7/CVE-2025-14842
 - wordpress-drag-and-drop-multiple-file-upload-contact-form-7/CVE-2025-2328
 - wordpress-drag-and-drop-multiple-file-upload-contact-form-7/CVE-2025-2485
@@ -32660,6 +32661,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-ce21-suite/CVE-2025-11007
 - wordpress-ce21-suite/CVE-2025-11008
 - wordpress-felan-framework/CVE-2025-10850
+
+## wordpress-cf7-delete-mock
+- wordpress-drag-and-drop-multiple-file-upload-contact-form-7/CVE-2025-14457
 
 ## wordpress-cf7-salesforce-mock
 - wordpress-cf7-salesforce/CVE-2026-49109
