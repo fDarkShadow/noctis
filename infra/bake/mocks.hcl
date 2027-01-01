@@ -1275,6 +1275,7 @@ group "default" {
     "db-mozart-files-mock",
     "db-mozart-mock",
     "db-mozart-tdf-mock",
+    "db-mozart-xss-mock",
     "db2-monitoring-console-mock",
     "db4web-mock",
     "db4web-relay-mock",
@@ -3282,6 +3283,7 @@ group "default" {
     "lot6363-wp-mock",
     "lot6372-mock",
     "lot6432-mock",
+    "lot6437-wp-mock",
     "lot654-multi-mock",
     "lot678-sqli-mock",
     "lot682-sqli-mock",
@@ -3652,6 +3654,7 @@ group "default" {
     "moodle-jmol-mock",
     "moodle-mock",
     "moodle-phpcoverage-home-xss-mock",
+    "moodle-policy-returnurl-mock",
     "mooncake-106037-mock",
     "mooncake-106038-mock",
     "mooncake-106040-mock",
@@ -6297,6 +6300,7 @@ group "default" {
     "wedgeos-ssgimages-mock",
     "weedles-theme-mock",
     "wegia-control-mock",
+    "wegia-log-mock",
     "wegia-login-mock",
     "wegia-mock",
     "wegia-xss-mock",
@@ -19188,6 +19192,15 @@ target "db-mozart-tdf-mock" {
   context    = "../docker/db-mozart-tdf-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/db-mozart-tdf-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "db-mozart-xss-mock" {
+  name       = "db-mozart-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/db-mozart-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/db-mozart-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -37148,6 +37161,15 @@ target "lot6432-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "lot6437-wp-mock" {
+  name       = "lot6437-wp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lot6437-wp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lot6437-wp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "lot654-multi-mock" {
   name       = "lot654-multi-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -40463,6 +40485,15 @@ target "moodle-phpcoverage-home-xss-mock" {
   context    = "../docker/moodle-phpcoverage-home-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/moodle-phpcoverage-home-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "moodle-policy-returnurl-mock" {
+  name       = "moodle-policy-returnurl-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/moodle-policy-returnurl-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/moodle-policy-returnurl-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -64118,6 +64149,15 @@ target "wegia-control-mock" {
   context    = "../docker/wegia-control-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wegia-control-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wegia-log-mock" {
+  name       = "wegia-log-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wegia-log-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wegia-log-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
