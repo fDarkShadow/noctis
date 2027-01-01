@@ -6725,6 +6725,7 @@ group "default" {
     "wordpress-fbpromotions-4528-mock",
     "wordpress-feedzy-mock",
     "wordpress-fiber-admin-mock",
+    "wordpress-fifu-9985-mock",
     "wordpress-file-manager-advanced-trash-mock",
     "wordpress-file-manager-pro-mock",
     "wordpress-filedownload-mock",
@@ -7229,6 +7230,7 @@ group "default" {
     "wp-cp-multiview-calendar-mock",
     "wp-crmperks-2026-mock",
     "wp-crowdfunding-xss-mock",
+    "wp-cryokey-has-mock",
     "wp-css-compress-lfi-mock",
     "wp-cta-4661-mock",
     "wp-custom-field-list-widget-lfi-mock",
@@ -68129,6 +68131,15 @@ target "wordpress-fiber-admin-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-fifu-9985-mock" {
+  name       = "wordpress-fifu-9985-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-fifu-9985-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-fifu-9985-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-file-manager-advanced-trash-mock" {
   name       = "wordpress-file-manager-advanced-trash-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -72662,6 +72673,15 @@ target "wp-crowdfunding-xss-mock" {
   context    = "../docker/wp-crowdfunding-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-crowdfunding-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-cryokey-has-mock" {
+  name       = "wp-cryokey-has-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-cryokey-has-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-cryokey-has-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
