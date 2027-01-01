@@ -6988,6 +6988,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - filerise/CVE-2026-57492
 - filerise/CVE-2026-61843
 
+## filter-plus-orderconvo-mock
+- wordpress-appointment-booking-calendar/CVE-2025-13317
+- wordpress-ays-chatgpt-assistant/CVE-2025-13381
+- wordpress-booking-calendar-contact-form/CVE-2025-13318
+- wordpress-filter-plus/CVE-2025-13314
+- wordpress-orderconvo/CVE-2025-13389
+
 ## finderview-api-callback-xss-mock
 - finderview/finderview-api-callback-xss
 
@@ -35874,13 +35881,6 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-resido/CVE-2025-1285
 - wordpress-timeslot/CVE-2025-12842
 - wordpress-user-registration-cf7/CVE-2025-12825
-
-## wp-lot6460-mock
-- wordpress-appointment-booking-calendar/CVE-2025-13317
-- wordpress-ays-chatgpt-assistant/CVE-2025-13381
-- wordpress-booking-calendar-contact-form/CVE-2025-13318
-- wordpress-filter-plus/CVE-2025-13314
-- wordpress-orderconvo/CVE-2025-13389
 
 ## wp-lot6461-mock
 - wordpress-chamber-dashboard/CVE-2025-13414
