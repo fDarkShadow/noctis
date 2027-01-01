@@ -3,7 +3,8 @@
 
 PRODUCT picks the product, WPMOCK_MODE vuln or patched. LOT_CASE: "other" serves another product's
 readme / style.css, "nolog" has no Spotlight error log, "leftover" keeps the log on the fixed release,
-"catchall" answers every uploads path with the log.
+"catchall" answers every uploads path with the log, "noreadme" hides the Amelia readme and serves a
+home page loading its script.
 """
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -47,6 +48,11 @@ class Handler(BaseHTTPRequestHandler):
         path = urlsplit(self.path).path
         file, header, vuln_release, fixed = PRODUCTS[PRODUCT]
         release = vuln_release if VULN else fixed
+        if PRODUCT == "amelia" and CASE == "noreadme":
+            if path == "/":
+                return self._send(200, '<script src="/wp-content/plugins/ameliabooking/public/js/frontend/'
+                                       f'amelia-booking.js?ver={release}"></script>', "text/html")
+            return self._send(404, "<html><body>Not found</body></html>", "text/html")
         if path == f"/wp-content/{file}":
             if PRODUCT == "bulk":
                 author = "Another Author" if CASE == "other" else "Themes4WP"
