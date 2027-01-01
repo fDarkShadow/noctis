@@ -29749,6 +29749,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## thttpd-mock
 - thttpd/CVE-2000-0900
 
+## ti-wishlist-67929-mock
+- wordpress-ti-woocommerce-wishlist/CVE-2025-67929
+
 ## ti-wishlist-sqli-mock
 - wordpress-ti-woocommerce-wishlist/CVE-2026-124647
 
@@ -32893,6 +32896,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-distance-based-shipping-26764-mock
 - wordpress-distance-based-shipping-calculator/CVE-2025-26764
 
+## wordpress-doccheck-login-mock
+- wordpress-doccheck-login/CVE-2025-6786
+
 ## wordpress-document-embedder-mock
 - wordpress-document-embedder/CVE-2025-12384
 
@@ -33103,6 +33109,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-gnucommerce-mock
 - wordpress-gnucommerce/CVE-2025-30985
 
+## wordpress-godam-67584-mock
+- wordpress-godam/CVE-2025-67584
+
 ## wordpress-gravity-smtp-mock
 - wordpress-gravity-smtp/CVE-2026-4020
 
@@ -33262,6 +33271,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-local-sync-mock
 - wordpress-wp-duplicate/CVE-2026-123751
 - wordpress-wp-duplicate/CVE-2026-14491
+
+## wordpress-lock-my-bp-mock
+- wordpress-lock-my-bp/CVE-2025-67582
 
 ## wordpress-lot113-mock
 - wordpress-cubewp-framework/CVE-2026-13339
@@ -34828,6 +34840,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-wpforo-5097-mock
 - wordpress-wpforo/CVE-2026-5097
+
+## wordpress-wpguppy-channel-mock
+- wordpress-wpguppy/CVE-2025-6792
 
 ## wordpress-wpguppy-mock
 - wordpress-wpguppy/CVE-2026-107654
