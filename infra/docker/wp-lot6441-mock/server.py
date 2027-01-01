@@ -2,7 +2,7 @@
 """Mock of five WordPress plugins (WP_PRODUCT), vulnerable or patched (WP_STATE).
 
 WP_MODE: "" (the plugin), "other" (another plugin), "catchall" (every URL answers the same),
-"hidden" (no readme), "nosite" (ReviewX not connected), "blocked" (PowerBI test page filtered), "noform" (ElementInvader without a
+"hidden" (no readme), "nosite" (ReviewX not connected), "legacy" (ReviewX 2.1.x export), "blocked" (PowerBI test page filtered), "noform" (ElementInvader without a
 published form), "assets" (version only readable from the home page stylesheets).
 """
 import json
@@ -46,7 +46,8 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Content-Type", ct)
         self.send_header("Content-Length", str(len(body)))
         self.end_headers()
-        self.wfile.write(body)
+        if self.command != "HEAD":
+            self.wfile.write(body)
 
     def _json(self, code, obj):
         self._send(code, json.dumps(obj, separators=(",", ":")), "application/json; charset=UTF-8")
@@ -83,6 +84,15 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(200, f"=== {TITLE} ===\nStable tag: {VERSION}\n", "text/plain")
         route = query.get("rest_route", [""])[0]
         if PRODUCT == "reviewx" and route == "/reviewx/api/v1/synced/data":
+            if VULN and MODE == "legacy":  # 2.1.5 - 2.1.9: post_type ignored, shop export always sent
+                self.send_response(200)
+                self.send_header("Content-Type", "application/jsonl")
+                self.send_header("Content-Disposition", 'attachment; filename="shop-bulk-data.jsonl"')
+                self.send_header("Content-Length", "3")
+                self.end_headers()
+                if self.command != "HEAD":
+                    self.wfile.write(b"{}\n")
+                return None
             if VULN and MODE != "nosite":
                 kind = query.get("post_type", ["product"])[0]
                 return self._json(404, {"status": "ERROR", "code": 40400,
@@ -98,6 +108,9 @@ class Handler(BaseHTTPRequestHandler):
                 return self._send(200, f'<link rel="stylesheet" href="/wp-content/plugins/{SLUG}/{css}?ver={VERSION}">')
             return self._send(200, "<html><body>Home</body></html>")
         self._send(404, "Not found")
+
+    def do_HEAD(self):
+        self.do_GET()
 
     def do_POST(self):
         length = int(self.headers.get("Content-Length") or 0)
