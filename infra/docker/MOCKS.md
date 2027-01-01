@@ -31846,6 +31846,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## woosa-ai-14301-mock
 - wordpress-woosa-ai-for-woocommerce/CVE-2025-14301
 
+## woostify-legal-cookie-evently-2025-mock
+- wordpress-gdpr-cookie-consent/CVE-2025-66080
+- wordpress-legal-pages/CVE-2025-66077
+- wordpress-woostify-sites-library/CVE-2025-66076
+- wordpress-wpevently/CVE-2025-66082
+- wordpress-wpevently/CVE-2025-66083
+
 ## woozone-mock
 - wordpress-woozone/CVE-2024-33544
 
