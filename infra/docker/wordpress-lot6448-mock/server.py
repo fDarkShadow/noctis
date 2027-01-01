@@ -14,7 +14,7 @@ from mocklib import serve
 PRODUCT = os.environ.get("LOT6448_PRODUCT", "")
 VULN = os.environ.get("LOT6448_MODE", "patched") == "vuln"
 VARIANT = os.environ.get("LOT6448_VARIANT", "")
-CATCHALL = '{"data":[],"modalHeader":"x","modalBody":null,"modalFooter":"x","note":"Autochat, Stable tag: 1.0.0"}'
+CATCHALL = '{"data":[],"modalHeader":"x","modalBody":null,"modalFooter":"x","note":""}\nAutochat\nStable tag: 1.0.0\n'
 
 
 class Handler(BaseHTTPRequestHandler):
