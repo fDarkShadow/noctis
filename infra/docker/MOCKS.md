@@ -4597,6 +4597,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-ki-live-video-conferences/CVE-2025-23971
 - wordpress-paytium/CVE-2025-24552
 
+## cve-2025-lot6524-mock
+- directus/CVE-2025-53887
+- giscus/CVE-2025-53532
+- wordpress-awesome-support/CVE-2025-53340
+- wordpress-kalium-theme/CVE-2025-53348
+
 ## cve-2026-lot165-mock
 - elex-request-a-quote/CVE-2026-14962
 - lz-litchi/CVE-2026-71805
@@ -10245,6 +10251,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-docxpresso/CVE-2025-31554
 - wordpress-dom-theme/CVE-2025-69146
 - wordpress-dooodl/CVE-2025-68871
+- wordpress-download-attachments/CVE-2025-49995
 - wordpress-dp-intro-tours/CVE-2024-11466
 - wordpress-drag-and-drop-elementor/CVE-2026-124218
 - wordpress-drag-and-drop-multiple-file-upload-woocommerce/CVE-2025-49885
@@ -10756,6 +10763,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-racquet-theme/CVE-2025-69369
 - wordpress-rafflepress/CVE-2024-32827
 - wordpress-rafflepress/CVE-2025-12484
+- wordpress-rafflepress/CVE-2025-49997
 - wordpress-rapid-cache/CVE-2024-12314
 - wordpress-rate-my-post/CVE-2024-32823
 - wordpress-raychat/CVE-2025-49236
@@ -11163,6 +11171,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-private-content-plus/CVE-2024-11292
 - wordpress-wp-private-content-plus/CVE-2025-4390
 - wordpress-wp-project-manager/CVE-2024-10520
+- wordpress-wp-recall/CVE-2025-49991
 - wordpress-wp-recaptcha-integration/CVE-2024-8739
 - wordpress-wp-rest-cache/CVE-2025-52716
 - wordpress-wp-reviews-plugin-for-google/CVE-2025-12510
@@ -11176,6 +11185,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-smart-flexslider/CVE-2025-49955
 - wordpress-wp-sms/CVE-2024-43331
 - wordpress-wp-social-reviews/CVE-2025-13880
+- wordpress-wp-stats-manager/CVE-2025-49996
 - wordpress-wp-stats-manager/CVE-2026-96267
 - wordpress-wp-tao/CVE-2025-48145
 - wordpress-wp-time-capsule/CVE-2024-38770
@@ -34910,6 +34920,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-conversios-mock
 - wordpress-conversios/CVE-2024-29794
+
+## wp-cookie-script-mock
+- wordpress-cookie-script-com/CVE-2025-49993
 
 ## wp-count-per-day-mock
 - wordpress/count-per-day-ajax-vulnerable-release
