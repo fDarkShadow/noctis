@@ -7218,6 +7218,7 @@ group "default" {
     "wp-easypost-4524-mock",
     "wp-ec-authorizenet-xss-mock",
     "wp-ecommerce-cart-messages-xss-mock",
+    "wp-ect-export-mock",
     "wp-editionguard-mock",
     "wp-email-subscribers-2876-mock",
     "wp-email-subscribers-mock",
@@ -72516,6 +72517,15 @@ target "wp-ecommerce-cart-messages-xss-mock" {
   context    = "../docker/wp-ecommerce-cart-messages-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-ecommerce-cart-messages-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-ect-export-mock" {
+  name       = "wp-ect-export-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-ect-export-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-ect-export-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

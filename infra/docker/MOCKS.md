@@ -10530,6 +10530,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-jp-students-result-premium/CVE-2025-31916
 - wordpress-jquery-archive-list-widget/CVE-2025-54726
 - wordpress-kalium-theme/CVE-2025-49926
+- wordpress-kallyas-theme/CVE-2025-62018
 - wordpress-kapee-theme/CVE-2026-39446
 - wordpress-kelly-young-theme/CVE-2025-69141
 - wordpress-kiamo-theme/CVE-2025-31633
@@ -10573,6 +10574,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-listingpro/CVE-2025-64376
 - wordpress-listingpro/CVE-2025-64377
 - wordpress-listingpro/CVE-2025-69051
+- wordpress-live-shopping-video-streams/CVE-2025-62081
 - wordpress-lms-theme/CVE-2025-52799
 - wordpress-login-with-phone-number/CVE-2024-32832
 - wordpress-login-with-phone-number/CVE-2024-34371
@@ -10948,6 +10950,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-tf-woo-product-grid/CVE-2025-59007
 - wordpress-thanh-toan-qr/CVE-2024-8914
 - wordpress-the-plus-addons-elementor/CVE-2024-5344
+- wordpress-the-tech-tribe/CVE-2025-60140
 - wordpress-the-wound/CVE-2025-2558
 - wordpress-thebing-snippet/CVE-2025-53351
 - wordpress-theme-exzo/CVE-2025-69393
@@ -11036,6 +11039,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-vikrentcar/CVE-2024-32780
 - wordpress-vikrestaurants/CVE-2025-57968
 - wordpress-virtual-assistant/CVE-2025-22725
+- wordpress-virtual-assistant/CVE-2025-60155
 - wordpress-visit-counter/CVE-2025-49065
 - wordpress-visitor-traffic-real-time-statistics-pro/CVE-2026-32479
 - wordpress-visucom-smart-sections/CVE-2025-39410
@@ -35043,6 +35047,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-ecommerce-cart-messages-xss-mock
 - wordpress-wp-e-commerce/wp-e-commerce-cart-messages-xss
+
+## wp-ect-export-mock
+- wordpress-wp-export-categories-taxonomies/CVE-2025-62079
 
 ## wp-editionguard-mock
 - wordpress-editionguard-for-woocommerce-ebook-sales-with-drm/CVE-2025-23452
