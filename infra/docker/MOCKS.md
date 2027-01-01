@@ -35698,6 +35698,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-powerbi-embed-reports/CVE-2025-10750
 - wordpress-reviewx/CVE-2025-10734
 
+## wp-lot6460-mock
+- wordpress-appointment-booking-calendar/CVE-2025-13317
+- wordpress-ays-chatgpt-assistant/CVE-2025-13381
+- wordpress-booking-calendar-contact-form/CVE-2025-13318
+- wordpress-filter-plus/CVE-2025-13314
+- wordpress-orderconvo/CVE-2025-13389
+
 ## wp-lot711-2026-mock
 - wordpress-apptha-slider-gallery/CVE-2017-20248
 - wordpress-kittycatfish/CVE-2017-20246
