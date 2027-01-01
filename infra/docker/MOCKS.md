@@ -32349,6 +32349,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-simple-payment/CVE-2024-54303
 - wordpress-v-form/CVE-2024-54302
 
+## wordpress-cve-2025-lot6468-mock
+- wordpress-awesome-hotel-booking/CVE-2025-14352
+- wordpress-eyewear-prescription-form/CVE-2025-14365
+- wordpress-eyewear-prescription-form/CVE-2025-14366
+- wordpress-wemail/CVE-2025-14348
+- wordpress-woo-razorpay/CVE-2025-14294
+
 ## wordpress-dash-mock
 - wordpress-dash/CVE-2025-31049
 
