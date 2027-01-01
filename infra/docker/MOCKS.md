@@ -10195,6 +10195,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-events-made-easy/CVE-2026-152858
 - wordpress-events-manager/CVE-2025-14945
 - wordpress-events-manager/CVE-2026-118203
+- wordpress-everest-backup/CVE-2025-10304
 - wordpress-everest-backup/CVE-2025-11380
 - wordpress-everest-forms/CVE-2025-3421
 - wordpress-evernote-sync/CVE-2024-54422
@@ -10710,6 +10711,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-simpleform-contact-form-submissions/CVE-2024-10884
 - wordpress-site-launcher/CVE-2025-23847
 - wordpress-site-reviews/CVE-2025-1232
+- wordpress-sitealert/CVE-2025-10212
 - wordpress-slicewp/CVE-2024-47388
 - wordpress-smartcrawl-seo/CVE-2024-3287
 - wordpress-smartseo-theme/CVE-2025-49401
@@ -10884,8 +10886,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-webriti-custom-login-page/CVE-2024-51634
 - wordpress-wedesigntech-booking/CVE-2025-69340
 - wordpress-weforms/CVE-2024-30512
+- wordpress-weglot/CVE-2025-10008
 - wordpress-wemusic-theme/CVE-2025-53585
 - wordpress-whatscart/CVE-2025-31056
+- wordpress-whydonate/CVE-2025-10186
 - wordpress-widget-google-reviews/CVE-2025-12499
 - wordpress-widget-logic-visual/CVE-2025-68842
 - wordpress-widgetkit-pro/CVE-2025-46494

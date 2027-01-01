@@ -21384,5 +21384,9 @@
   "wordpress-indieblocks/CVE-2025-31009.yaml": "a803480763efa960a9eea5d627c159d3d3036da2d2c406e6c060d79fa5b9ca32",
   "wordpress-photography-theme/CVE-2025-30964.yaml": "74c6d8c3ca2f319227659d9f19569bbbb6d62d349b1f981c6437eace5f2d9b45",
   "wordpress-shopmagic/CVE-2025-59578.yaml": "5d52757278f8527ec5b7da758878e153d79fcf0b853a9fb2614701e83fbf5de6",
-  "wordpress-sureforms/CVE-2025-5921.yaml": "f2b0485e8b4dca461271027b7e1615f924a6294006095ba5f8ad38d3c413e75c"
+  "wordpress-sureforms/CVE-2025-5921.yaml": "f2b0485e8b4dca461271027b7e1615f924a6294006095ba5f8ad38d3c413e75c",
+  "wordpress-everest-backup/CVE-2025-10304.yaml": "ab50557e9016dc51d6c322e03b5a71632c025206c86a2a7719d36231122fde36",
+  "wordpress-sitealert/CVE-2025-10212.yaml": "4bb0613df8704baaf1cb74a9ae89d457ac83074fddb204d1ee9f3ad29840344d",
+  "wordpress-weglot/CVE-2025-10008.yaml": "53e665581f67d60a7e48563d7d31a7c6d0e227744f460726fad7dffcdbd6281f",
+  "wordpress-whydonate/CVE-2025-10186.yaml": "549f20a9d1be7703d0bbedae40464277d0be75960b83d49c3c73a848fcf0513f"
 }
