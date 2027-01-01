@@ -459,6 +459,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ai-image-alt-text-mock
 - wordpress-ai-image-alt-text-generator/CVE-2025-58207
 
+## aif-sccp-pir-xnd-ppb-wp-mock
+- wordpress-advanced-iframe/CVE-2025-1440
+- wordpress-piraeus-bank-gateway/CVE-2025-14460
+- wordpress-secure-copy-content-protection/CVE-2025-14442
+- wordpress-wp-paypal/CVE-2025-14463
+- wordpress-xendit-payment/CVE-2025-14461
+
 ## aihs-mock
 - yabsoft-aihs/CVE-2009-1032
 - yabsoft-aihs/CVE-2009-4266
@@ -27967,6 +27974,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-magone-theme/CVE-2025-39488
 - wordpress-rankie/CVE-2025-39487
 - wordpress-smart-notification/CVE-2025-39478
+
+## sms-wedocs-wise-aaiu-f70-mock
+- stock-management-system/CVE-2025-14567
+- wordpress-alchemist-ajax-upload/CVE-2025-14629
+- wordpress-f70-lead-document-download/CVE-2025-14633
+- wordpress-wedocs/CVE-2025-14574
+- wordpress-wise-analytics/CVE-2025-14609
 
 ## sms4wp-rtmkit-hubbub-mock
 - wordpress-rometheme/CVE-2025-12473
