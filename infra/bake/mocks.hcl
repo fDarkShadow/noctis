@@ -7172,6 +7172,7 @@ group "default" {
     "wp-contus-video-gallery-mock",
     "wp-conversionninja-4017-mock",
     "wp-conversios-mock",
+    "wp-cookie-script-mock",
     "wp-count-per-day-mock",
     "wp-count-per-day-notes-mock",
     "wp-cp-multiview-calendar-mock",
@@ -72078,6 +72079,15 @@ target "wp-conversios-mock" {
   context    = "../docker/wp-conversios-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-conversios-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-cookie-script-mock" {
+  name       = "wp-cookie-script-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-cookie-script-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-cookie-script-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
