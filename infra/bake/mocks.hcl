@@ -1728,6 +1728,7 @@ group "default" {
     "essb-bear-contest-mock",
     "essential-wp-real-estate-mock",
     "estatik-dpd-wp-mock",
+    "estonian-helpie-appmysite-mock",
     "esva-mock",
     "etcd-mock",
     "etemplates-lot4161-sqli-mock",
@@ -23355,6 +23356,15 @@ target "estatik-dpd-wp-mock" {
   context    = "../docker/estatik-dpd-wp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/estatik-dpd-wp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "estonian-helpie-appmysite-mock" {
+  name       = "estonian-helpie-appmysite-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/estonian-helpie-appmysite-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/estonian-helpie-appmysite-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

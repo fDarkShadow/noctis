@@ -6539,6 +6539,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-popularis-extra/CVE-2024-9353
 - wordpress-yotpo/CVE-2024-9356
 
+## estonian-helpie-appmysite-mock
+- wordpress-appmysite/CVE-2025-58679
+- wordpress-easy-quotes/CVE-2025-58681
+- wordpress-estonian-shipping-methods/CVE-2025-58656
+- wordpress-helpie-faq/CVE-2025-58659
+- wordpress-support-genix/CVE-2025-58635
+
 ## esva-mock
 - esva/CVE-2012-10046
 
