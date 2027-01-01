@@ -1184,6 +1184,7 @@ group "default" {
     "cve-2025-lot6455-mock",
     "cve-2025-lot6470-mock",
     "cve-2025-lot6481-mock",
+    "cve-2025-lot6524-mock",
     "cve-2026-lot165-mock",
     "cve-2026-lot231-mock",
     "cve-2026-lot232-mock",
@@ -2726,6 +2727,7 @@ group "default" {
     "jira-mock",
     "job-board-light-mock",
     "jobhut-mock",
+    "jobmonster-church-compress-mock",
     "jobscheduler-mock",
     "jobwp-2010-mock",
     "jojo-cms-mock",
@@ -7182,6 +7184,7 @@ group "default" {
     "wp-contus-video-gallery-mock",
     "wp-conversionninja-4017-mock",
     "wp-conversios-mock",
+    "wp-cookie-script-mock",
     "wp-count-per-day-mock",
     "wp-count-per-day-notes-mock",
     "wp-cp-multiview-calendar-mock",
@@ -7438,6 +7441,7 @@ group "default" {
     "wp-lot6509-mock",
     "wp-lot6513-mock",
     "wp-lot6523-mock",
+    "wp-lot6530-mock",
     "wp-lot711-2026-mock",
     "wp-ltl-status-reflect-mock",
     "wp-mailpoet-4725-mock",
@@ -18475,6 +18479,15 @@ target "cve-2025-lot6481-mock" {
   context    = "../docker/cve-2025-lot6481-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cve-2025-lot6481-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cve-2025-lot6524-mock" {
+  name       = "cve-2025-lot6524-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cve-2025-lot6524-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cve-2025-lot6524-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -32270,6 +32283,15 @@ target "jobhut-mock" {
   context    = "../docker/jobhut-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/jobhut-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "jobmonster-church-compress-mock" {
+  name       = "jobmonster-church-compress-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/jobmonster-church-compress-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/jobmonster-church-compress-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -72185,6 +72207,15 @@ target "wp-conversios-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wp-cookie-script-mock" {
+  name       = "wp-cookie-script-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-cookie-script-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-cookie-script-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wp-count-per-day-mock" {
   name       = "wp-count-per-day-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -74486,6 +74517,15 @@ target "wp-lot6523-mock" {
   context    = "../docker/wp-lot6523-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-lot6523-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-lot6530-mock" {
+  name       = "wp-lot6530-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-lot6530-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-lot6530-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
