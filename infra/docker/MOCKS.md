@@ -674,6 +674,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## allwebmenus-mock
 - wordpress/CVE-2011-3981
 
+## alm-eventin-float-nexi-mock
+- wordpress-ajax-load-more/CVE-2025-15525
+- wordpress-eventin/CVE-2025-1766
+- wordpress-float-gateway/CVE-2025-15513
+- wordpress-nexi-xpay/CVE-2025-15565
+
 ## alpha-asl26555-mock
 - alpha-networks/alpha-networks-asl26555-info-disclosure
 
@@ -7870,6 +7876,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - gitlab/CVE-2023-7028
 
 ## gitlab-saml-2256-mock
+- gitlab/CVE-2025-1754
 - gitlab/CVE-2025-2256
 
 ## gitlab-swagger-sandbox-mock

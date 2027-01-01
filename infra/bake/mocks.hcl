@@ -202,6 +202,7 @@ group "default" {
     "allsky-mock",
     "allsky-savefile-mock",
     "allwebmenus-mock",
+    "alm-eventin-float-nexi-mock",
     "alpha-asl26555-mock",
     "alpine-dlt-mock",
     "alstrasoft-askme-mock",
@@ -9634,6 +9635,15 @@ target "allwebmenus-mock" {
   context    = "../docker/allwebmenus-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/allwebmenus-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "alm-eventin-float-nexi-mock" {
+  name       = "alm-eventin-float-nexi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/alm-eventin-float-nexi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/alm-eventin-float-nexi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
