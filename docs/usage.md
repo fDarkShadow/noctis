@@ -72,6 +72,7 @@ To drive the API from a pipeline, see [vulnerability scanning in CI/CD](vulnerab
 | Method | Route | Description |
 |--------|-------|-------------|
 | `GET` | `/health` | Health check |
+| `GET` | `/stats` | CPU time, memory, disk and network counters of the noctis process (Linux) |
 | `POST` | `/scans` | Submit a scan |
 | `GET` | `/scans` | List scans |
 | `GET` | `/scans/{id}` | Scan status |
