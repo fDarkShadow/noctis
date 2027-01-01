@@ -7074,6 +7074,7 @@ group "default" {
     "wp-amazon-associate-callback-xss-mock",
     "wp-amerisale-re-edit-xss-mock",
     "wp-anon-ajax-6293-mock",
+    "wp-anon-readers-mock",
     "wp-anyfont-4515-mock",
     "wp-aprils-100026-mock",
     "wp-arforms-biagiotti-mock",
@@ -71119,6 +71120,15 @@ target "wp-anon-ajax-6293-mock" {
   context    = "../docker/wp-anon-ajax-6293-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-anon-ajax-6293-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-anon-readers-mock" {
+  name       = "wp-anon-readers-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-anon-readers-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-anon-readers-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
