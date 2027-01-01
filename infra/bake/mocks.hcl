@@ -5619,6 +5619,7 @@ group "default" {
     "surgemail-web-interface-detect-mock",
     "surrealdb-63757-mock",
     "survey-and-poll-mock",
+    "surveyjs-ulike-detheme-mock",
     "surya-mock",
     "suse-sdbsearch-mock",
     "sv100-companion-mock",
@@ -58113,6 +58114,15 @@ target "survey-and-poll-mock" {
   context    = "../docker/survey-and-poll-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/survey-and-poll-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "surveyjs-ulike-detheme-mock" {
+  name       = "surveyjs-ulike-detheme-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/surveyjs-ulike-detheme-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/surveyjs-ulike-detheme-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

@@ -28871,6 +28871,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## survey-and-poll-mock
 - wordpress-survey-and-poll/CVE-2021-47941
 
+## surveyjs-ulike-detheme-mock
+- wordpress-1-click-migration/CVE-2025-32257
+- wordpress-dethemekit-for-elementor/CVE-2025-32260
+- wordpress-simple-website-logo/CVE-2025-32258
+- wordpress-surveyjs/CVE-2025-32256
+- wordpress-wp-ulike/CVE-2025-32259
+
 ## surya-mock
 - surya/CVE-2026-85687
 
