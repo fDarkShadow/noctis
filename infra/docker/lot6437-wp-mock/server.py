@@ -13,6 +13,10 @@ OTHER = os.environ.get("OTHER") == "1"
 NO_DRAFT = os.environ.get("NO_DRAFT") == "1"
 # every post lookup is refused, public ones too
 CLOSED_REST = os.environ.get("CLOSED_REST") == "1"
+# the first draft is password protected: the route returns nothing for it
+PASSWORD_DRAFT = os.environ.get("PASSWORD_DRAFT") == "1"
+# plugin files present but switched off: no mega menu route
+NO_ROUTE = os.environ.get("NO_ROUTE") == "1"
 # VidoRev without readme.txt: the version only shows on asset addresses
 NO_README = os.environ.get("NO_README") == "1"
 # home page assets of the plugin carry only bundled library or WordPress versions
@@ -50,9 +54,11 @@ class Handler(BaseHTTPRequestHandler):
                                    f"ElementsKit Elementor Addons Version: {version} (2025-01-27)\n", "text/plain")
         route = query.get("rest_route", [""])[0]
         if route.startswith("/elementskit/v1/megamenu/megamenu_content"):
+            if NO_ROUTE:
+                return self._json(404, '{"code":"rest_no_route","message":"No route was found.","data":{"status":404}}')
             item = query.get("id", [""])[0]
             # 2 is a published page, 3 a draft, the others do not exist
-            if item == "2" or (item == "3" and VULN):
+            if item == "2" or (item == "3" and VULN and not PASSWORD_DRAFT):
                 return self._json(200, '""')
             return self._json(200, "")
         forbidden = '{"code":"rest_forbidden","message":"Sorry, you are not allowed to do that.","data":{"status":401}}'
