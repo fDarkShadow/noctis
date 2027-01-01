@@ -2,7 +2,9 @@
 """WP CTA (easy-sticky-sidebar) mock for CVE-2025-8152.
 
 CTA_MODE vuln: update_cta_status runs for visitors; patched: admin-ajax.php refuses it (400 "0").
-CTA_VARIANT other: the same handler reply but another plugin's readme; catchall: the same JSON for every request.
+CTA_VARIANT other: the same handler reply but another plugin's readme; catchall: the same JSON for every request;
+anyaction: the WP CTA readme, but admin-ajax.php answers that JSON whatever the action; refused: the visitor handler
+answers with a permission error.
 CTA_BASE: WordPress install folder.
 """
 import os
@@ -46,6 +48,10 @@ class Handler(BaseHTTPRequestHandler):
             self._send(200, MISSING, "application/json")
         elif urlsplit(self.path).path != BASE + "/wp-admin/admin-ajax.php":
             self._send(404, "Not found")
+        elif VARIANT == "anyaction":
+            self._send(200, MISSING, "application/json")
+        elif VARIANT == "refused" and action == "update_cta_status":
+            self._send(200, '{"success":false,"error":"Insufficient permissions."}', "application/json")
         elif VULN and action == "update_cta_status":
             self._send(200, MISSING, "application/json")
         else:
