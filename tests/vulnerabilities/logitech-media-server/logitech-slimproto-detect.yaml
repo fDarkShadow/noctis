@@ -48,7 +48,7 @@ steps:
       let h = if r.connected == true && type_of(r.response_hex) == "string" { tolower(r.response_hex) } else { "" };
       let framed = h.len() >= 12 && ereg("^[0-9a-f]+$", h) && (u16be(substr(h, 0, 3)) * 2 + 4) == h.len();
       let ok = framed && ereg("^[0-9a-f]{4}76657273", h);
-      let m = if ok { eregmatch("vers([0-9.]+)", "" + r.response) } else { [] };
+      let m = if ok { eregmatch("vers([0-9.]+)", "" + r.responses[0]) } else { [] };
       #{ ok: ok, version: if m.len() > 1 { m[1] } else { "unknown" } }
 
   - id: report
