@@ -738,6 +738,7 @@ group "default" {
     "casdoor-mock",
     "case-theme-user-mock",
     "casgate-mock",
+    "cashcred-payaza-ajax-mock",
     "cassandra-mock",
     "cassandra-thrift-mock",
     "cassandra-web-mock",
@@ -3285,6 +3286,7 @@ group "default" {
     "lot6357-2025-mock",
     "lot6363-wp-mock",
     "lot6372-mock",
+    "lot6432-mock",
     "lot6437-wp-mock",
     "lot654-multi-mock",
     "lot678-sqli-mock",
@@ -14391,6 +14393,15 @@ target "casgate-mock" {
   context    = "../docker/casgate-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/casgate-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cashcred-payaza-ajax-mock" {
+  name       = "cashcred-payaza-ajax-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cashcred-payaza-ajax-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cashcred-payaza-ajax-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -37184,6 +37195,15 @@ target "lot6372-mock" {
   context    = "../docker/lot6372-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/lot6372-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "lot6432-mock" {
+  name       = "lot6432-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lot6432-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lot6432-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
