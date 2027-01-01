@@ -19816,6 +19816,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-video-sidebar-widget/CVE-2025-3098
 - yii/CVE-2025-32027
 
+## lot6449-wp-mock
+- wordpress-checkbox/CVE-2025-12170
+- wordpress-download-manager/CVE-2025-12177
+- wordpress-simple-user-capabilities/CVE-2025-12157
+- wordpress-the-events-calendar/CVE-2025-12192
+- wordpress-zoloblocks/CVE-2025-12134
+
 ## lot654-multi-mock
 - joomla-balbooa-forms/CVE-2021-47930
 - opencart-tmd-vendor-system/CVE-2021-47928
