@@ -4,7 +4,8 @@
 LOT6497_APP: acf | jobboard | review-manager | viral-loops | adverts | none
 LOT6497_MODE (vuln | patched), LOT6497_VARIANT:
   ""         default
-  quiet      acf: PHP errors hidden (500, empty body)
+  nodata400     review-manager: 2.7+ code, answers 400 "No reviews provided" to the accepted call
+  unconfigured  review-manager: 3.0.x without a key, refuses the call (403)
   empty      viral-loops: no saved campaign (the route returns false)
   catchall   every admin-ajax.php POST answers "10"
   libs       adverts: another plugin's readme at the same address
@@ -22,16 +23,15 @@ VARIANT = os.environ.get("LOT6497_VARIANT", "")
 
 # app: (plugin folder, readme file, readme title, vulnerable tag, fixed tag)
 READMES = {
-    "acf": ("acf-city-selector", "readme.txt", "ACF City Selector", "1.17.0", "1.18.0"),
+    "acf": ("acf-city-selector", "readme.txt", "ACF City Selector", "1.19.0", "1.20.0"),
     "jobboard": ("job-board-light", "readme.txt", "JobBoard Job listing plugin", "1.2.8", "1.2.9"),
-    "review-manager": ("review-manager", "readme.txt", "Review Manager", "2.5.0", "3.0.3"),
+    "review-manager": ("review-manager", "readme.txt", "Review Manager", "3.0.3", "3.0.4"),
     "viral-loops": ("viral-loops-wp-integration", "README.txt", "Viral Loops WP Integration", "3.8.1", "3.8.2"),
     "adverts": ("adverts-click-tracker", "readme.txt",
                 "Wordpress Adverts Plugin - Adverts Click Tracker", "trunk", "1.5"),
 }
 CAMPAIGNS = [{"campaignId": "abc123", "campaignTitle": "Summer \U0001F389", "campaignType": "Sweepstakes",
               "campaignToken": "mock-token-1234", "active": "true", "url": "https://example.invalid/"}]
-ACF_FILE = "/wp-content/plugins/acf-city-selector/inc/acfcs-ajax.php"
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -55,14 +55,6 @@ class Handler(BaseHTTPRequestHandler):
                     title = "Another Plugin"
                 return self._send(200, "=== %s ===\nStable tag: %s\n" % (title, old if VULN else new),
                                   "text/plain")
-        if APP == "acf" and url.path == ACF_FILE:
-            if not VULN:
-                return self._send(200, "")
-            if VARIANT == "quiet":
-                return self._send(500, "")
-            return self._send(200, "<br />\n<b>Fatal error</b>:  Uncaught Error: Call to undefined function "
-                                   "add_action() in /var/www/html%s:58\nStack trace:\n#0 {main}\n  thrown in "
-                                   "<b>/var/www/html%s</b> on line <b>58</b><br />\n" % (ACF_FILE, ACF_FILE))
         if APP == "viral-loops" and parse_qs(url.query).get("rest_route") == ["/vl-routes/campaigns"]:
             if not VULN:
                 return self._send(401, '{"code":"rest_forbidden","data":{"status":401}}', "application/json")
@@ -79,7 +71,12 @@ class Handler(BaseHTTPRequestHandler):
         if APP == "review-manager" and form.get("action") == ["api-custom-review"]:
             if not VULN:
                 return self._send(403, '{"success":false,"data":{"message":"Unauthorized"}}', "application/json")
+            if VARIANT == "unconfigured":
+                return self._send(403, '{"success":false,"data":{"message":"Unauthorized"}}', "application/json")
             if form.get("RM_SSL", [""])[0]:
+                if VARIANT == "nodata400":
+                    return self._send(400, '{"success":false,"data":{"message":"No reviews provided"}}',
+                                      "application/json")
                 return self._send(200, '<br />\n<b>Warning</b>:  Undefined array key "reviews"<br />\n10')
             return self._send(301, "")
         self._send(400, "0")
