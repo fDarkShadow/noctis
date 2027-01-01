@@ -1478,6 +1478,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## autogpt-mock
 - autogpt/CVE-2026-130169
 
+## autokeyword-topbar-mock
+- wordpress-cf7-mailchimp-addon/CVE-2025-29012
+- wordpress-ultimate-bar/CVE-2025-30581
+- wordpress-woo-direct-checkout-lite/CVE-2025-29006
+- wordpress-wp-autokeyword/CVE-2025-28997
+
 ## automad-mock
 - automad/CVE-2026-45332
 
@@ -28503,6 +28509,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sports-rankings-lists-mock
 - wordpress-sports-rankings-lists/CVE-2025-25162
 
+## spotlight-testimonials-wp-mock
+- wordpress-amelia/CVE-2025-26965
+- wordpress-bulk-theme/CVE-2025-26867
+- wordpress-spotlight-social-photo-feeds/CVE-2025-26758
+- wordpress-strong-testimonials/CVE-2025-26975
+- wordpress-woocommerce-multilingual/CVE-2025-26888
+
 ## spree-mock
 - spree/CVE-2011-10019
 - spree/CVE-2011-10026
@@ -28857,6 +28870,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## survey-and-poll-mock
 - wordpress-survey-and-poll/CVE-2021-47941
+
+## surveyjs-ulike-detheme-mock
+- wordpress-1-click-migration/CVE-2025-32257
+- wordpress-dethemekit-for-elementor/CVE-2025-32260
+- wordpress-simple-website-logo/CVE-2025-32258
+- wordpress-surveyjs/CVE-2025-32256
+- wordpress-wp-ulike/CVE-2025-32259
 
 ## surya-mock
 - surya/CVE-2026-85687
@@ -31717,6 +31737,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - eroom/CVE-2025-49919
 - wordpress-appexperts/CVE-2025-53218
 - wordpress-wp-gmail-smtp/CVE-2025-53232
+
+## wordpress-2025-lot6486-mock
+- wordpress-medicenter-theme/CVE-2025-27013
+- wordpress-multivendorx/CVE-2025-2789
+- wordpress-myticket-events/CVE-2025-27299
+- wordpress-search-exclude/CVE-2025-2821
 
 ## wordpress-2026-lot112-mock
 - bit-integrations/CVE-2026-15006
