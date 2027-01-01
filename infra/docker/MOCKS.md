@@ -14101,6 +14101,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-accessibe/CVE-2025-13113
 - wordpress-accordions/CVE-2020-13644
 - wordpress-accordions/CVE-2021-24283
+- wordpress-acerola-theme/CVE-2025-31066
 - wordpress-acerola-theme/CVE-2025-31927
 - wordpress-acf-to-rest-api/CVE-2020-13700
 - wordpress-acpt/CVE-2026-25470
@@ -15233,6 +15234,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-piotnet-addons-for-elementor-pro/CVE-2026-4885
 - wordpress-pixelstats/CVE-2025-2164
 - wordpress-pixelyoursite/CVE-2018-0578
+- wordpress-plant-theme/CVE-2025-31051
 - wordpress-planty-theme/CVE-2025-69112
 - wordpress-pods/CVE-2021-24338
 - wordpress-pods/CVE-2021-24339
@@ -15380,6 +15382,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-royal-elementor-addons/CVE-2023-3709
 - wordpress-royal-elementor-addons/CVE-2024-32786
 - wordpress-royal-elementor-addons/CVE-2024-56226
+- wordpress-rozario-theme/CVE-2025-31065
 - wordpress-rs-survey/CVE-2025-23485
 - wordpress-rsvpmaker-volunteer-roles/CVE-2025-23531
 - wordpress-rt18-extensions/CVE-2025-32288
@@ -15403,6 +15406,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-salon-booking/CVE-2026-66453
 - wordpress-same-but-different/CVE-2024-11363
 - wordpress-sandbox/CVE-2024-13366
+- wordpress-sandwich-adsense/CVE-2025-31042
 - wordpress-sassy-social-share/CVE-2021-39321
 - wordpress-sassy-social-share/CVE-2022-4451
 - wordpress-schema-and-structured-data-for-wp/CVE-2024-49683
@@ -16021,6 +16025,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-smushit/CVE-2017-15079
 - wordpress-wp-smushit/CVE-2022-1009
 - wordpress-wp-social/CVE-2024-9501
+- wordpress-wp-staging/CVE-2025-3104
 - wordpress-wp-statistics/CVE-2017-10991
 - wordpress-wp-statistics/CVE-2017-18515
 - wordpress-wp-statistics/CVE-2019-10864
