@@ -2229,6 +2229,7 @@ group "default" {
     "gutenberg-data-lot2413-mock",
     "gutenify-mock",
     "gutenkit-mock",
+    "gutenverse-mock",
     "gw-security-camera-default-mock",
     "gwpmergetags-49271-mock",
     "gym-management-mock",
@@ -5119,6 +5120,7 @@ group "default" {
     "salescart-login-mock",
     "salesking-moveto-ere-mock",
     "salon-booking-ajax-mock",
+    "salon-booking-diagnostic-mock",
     "salon-booking-mock",
     "saltstack-16846-mock",
     "samba-swat-detect-mock",
@@ -5453,6 +5455,7 @@ group "default" {
     "softnas-cloud-detect-mock",
     "softperfect-bandwidth-manager-54182-mock",
     "sogo-127111-mock",
+    "sogo-160795-mock",
     "sogo-160954-mock",
     "solarwinds-fsm-detect-mock",
     "solarwinds-fsm-mock",
@@ -6060,6 +6063,7 @@ group "default" {
     "upb-mock",
     "upc-woomotiv-cfil-safeai-mock",
     "updraftplus-10795-mock",
+    "upload-server-mock",
     "uploadify-cve-2011-10041-mock",
     "upnp-ssdp-detect-mock",
     "upnp-tcp-mock",
@@ -6153,6 +6157,7 @@ group "default" {
     "viewpower-web-mock",
     "viewvc-0736-mock",
     "viewvc-mock",
+    "vigil-mock",
     "vigorconnect-mock",
     "vikappointments-guest-mock",
     "vikrentcar-mock",
@@ -27900,6 +27905,15 @@ target "gutenkit-mock" {
   context    = "../docker/gutenkit-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/gutenkit-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "gutenverse-mock" {
+  name       = "gutenverse-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/gutenverse-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/gutenverse-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -53753,6 +53767,15 @@ target "salon-booking-ajax-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "salon-booking-diagnostic-mock" {
+  name       = "salon-booking-diagnostic-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/salon-booking-diagnostic-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/salon-booking-diagnostic-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "salon-booking-mock" {
   name       = "salon-booking-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -56728,6 +56751,15 @@ target "sogo-127111-mock" {
   context    = "../docker/sogo-127111-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sogo-127111-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sogo-160795-mock" {
+  name       = "sogo-160795-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sogo-160795-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sogo-160795-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -62170,6 +62202,15 @@ target "updraftplus-10795-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "upload-server-mock" {
+  name       = "upload-server-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/upload-server-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/upload-server-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "uploadify-cve-2011-10041-mock" {
   name       = "uploadify-cve-2011-10041-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -63001,6 +63042,15 @@ target "viewvc-mock" {
   context    = "../docker/viewvc-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/viewvc-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "vigil-mock" {
+  name       = "vigil-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vigil-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vigil-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
