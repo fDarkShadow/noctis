@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """WS Form LITE: REST configuration route (public and administration views) and readme.txt.
-WSF_MODE: vuln, patched, echo (same reply to both views), readme (REST disabled), other."""
+WSF_MODE: vuln, patched, echo (same reply to both views), throttled (public view refused with 429), readme (REST disabled), other."""
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from urllib.parse import urlsplit, parse_qs
@@ -38,8 +38,10 @@ class Handler(BaseHTTPRequestHandler):
         if MODE == "echo":
             return self._send(200, ADMIN)
         if not admin:
+            if MODE == "throttled":
+                return self._send(429, "{}")
             return self._send(200, PUBLIC)
-        if MODE == "vuln":
+        if MODE in ("vuln", "throttled"):
             return self._send(200, ADMIN)
         return self._send(400, REFUSED)
 
