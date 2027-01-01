@@ -29115,6 +29115,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - tautulli/CVE-2026-31831
 - tautulli/tautulli-image-path-traversal
 
+## taxi-cool-author-box-evently-mock
+- wordpress-cool-author-box/CVE-2025-30830
+- wordpress-ecab-taxi-booking-manager/CVE-2025-30839
+- wordpress-terms-conditions-per-product/CVE-2025-30866
+- wordpress-timetics/CVE-2025-30828
+- wordpress-wpevently/CVE-2025-30887
+
 ## tbea-tlogger-mock
 - tbea-tlogger/CVE-2025-13294
 - tbea-tlogger/CVE-2025-15681
