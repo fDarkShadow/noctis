@@ -10922,7 +10922,7 @@
   "wordpress-responsive-google-map/CVE-2025-28920.yaml": "e72c3606888fd0c4852bc97b88f3b911f90d4fb5df25cc007ad3294ef3491a79",
   "wordpress-mycred/CVE-2025-49872.yaml": "af206d6b9c7ee059f0151ca9bc23b2df434123f5e0f985dd3cc3b6e4854349fb",
   "wordpress-whydonate/CVE-2025-49899.yaml": "e02c5f4299609e7a5d869e9ce3fb7d88da62272c704631ea2c1519f62f285027",
-  "wordpress-zoloblocks/CVE-2025-49903.yaml": "f46cbd159ac349fa0d8d9b832387a379e524382863ebe73c5a1325e9611ef01d",
+  "wordpress-zoloblocks/CVE-2025-49903.yaml": "c531a5fc8baa4aaa1e54acce71efebbd202c2a58af9a6811684601fed89afe62",
   "wordpress-wpcomplete/CVE-2025-49906.yaml": "eae3f200848e9e6614a280f39d8e720f00d662aef0eede9d1a7f3478d3aa2b6b",
   "wordpress-coschedule/CVE-2025-49913.yaml": "65b4841483f65bb31f0c8dddf588c6f8ec228f50d21983886a74ffc477b7fd93",
   "nec-aterm/CVE-2017-12575.yaml": "642d41440ec469eee2d8b06c432aa56fda4907d54f1f66ddccfe57867bf48ccf",
