@@ -4879,6 +4879,7 @@ group "default" {
     "qode-theme-style-mock",
     "qotd-detect-mock",
     "qotd-udp-detect-mock",
+    "qpixel-mock",
     "quagga-vty-mock",
     "quantastor-mock",
     "quantum-mock",
@@ -5203,6 +5204,7 @@ group "default" {
     "selea-targa-utils-mock",
     "selena-sol-guestbook-mock",
     "semantic-mediawiki-1212-mock",
+    "semantic-mediawiki-facetedsearch-mock",
     "semantic-mediawiki-smwtask-mock",
     "senaite-54569-mock",
     "sendcard-mock",
@@ -6361,6 +6363,7 @@ group "default" {
     "webtrees-100006-mock",
     "webui-mock",
     "webwasher-mock",
+    "webwork-search-mock",
     "wechat-social-mock",
     "wecodex-cms-mock",
     "weddingshare-mock",
@@ -51594,6 +51597,15 @@ target "qotd-udp-detect-mock" {
   tags       = ["noctis/qotd-udp-detect-mock:${variant}"]
 }
 
+target "qpixel-mock" {
+  name       = "qpixel-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/qpixel-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/qpixel-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "quagga-vty-mock" {
   name       = "quagga-vty-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -54479,6 +54491,15 @@ target "semantic-mediawiki-1212-mock" {
   context    = "../docker/semantic-mediawiki-1212-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/semantic-mediawiki-1212-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "semantic-mediawiki-facetedsearch-mock" {
+  name       = "semantic-mediawiki-facetedsearch-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/semantic-mediawiki-facetedsearch-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/semantic-mediawiki-facetedsearch-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -64849,6 +64870,15 @@ target "webwasher-mock" {
   context    = "../docker/webwasher-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/webwasher-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "webwork-search-mock" {
+  name       = "webwork-search-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/webwork-search-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/webwork-search-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
