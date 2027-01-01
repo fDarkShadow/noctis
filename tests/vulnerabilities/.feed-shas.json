@@ -11,6 +11,7 @@
   "wordpress-houzez/CVE-2025-24747.yaml": "2db27519a87575ac5486213e1b4caf720249511d06f1bfdad60c87e6a3a941a5",
   "wordpress-learndash/CVE-2025-24662.yaml": "ef68c284d127725f1e4b8076fc25122d0d6a9ec9bd70e71910cc8f2fb5d14bbd",
   "wordpress-link-whisper/CVE-2025-22306.yaml": "12eca249ab1d4c7b9ff1ce2eabb80cea85d86980d82b5c2d35069cb785aa75c1",
+  "wordpress-visual-composer/visual-composer-vcv-template-lfi-bypass.yaml": "efce2bda4e0e8475143d5a29ef19cfcb2c611c1f8231c3355671d06e98ac9e3e",
   "wordpress-woo-quick-view/CVE-2025-24705.yaml": "5bec73ca703ab192a204c0c608450adfdec79559e7486cbbf98ca1bd1a54f29f",
   "wordpress-wp-mailster/CVE-2025-22303.yaml": "058ce2c884607c8d2b0382fc21a025e1facf0f265f68889b45689ffd23523d74",
   "wordpress-wp-wand/CVE-2025-22302.yaml": "141da41e9e03d142690643eb6eb3338431e03df25f281bb03ac5b0e91c1004d0",

@@ -31759,6 +31759,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-2026-lot177-mock
 - wordpress-eesy-id2wp/CVE-2026-77193
 - wordpress-visual-composer/CVE-2026-12227
+- wordpress-visual-composer/visual-composer-vcv-template-lfi-bypass
 
 ## wordpress-2026-lot182-mock
 - wordpress-acymailing/CVE-2026-94389
