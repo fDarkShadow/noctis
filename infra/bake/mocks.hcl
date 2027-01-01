@@ -420,6 +420,7 @@ group "default" {
     "autobangumi-mock",
     "autoglot-venipak-mock",
     "autogpt-mock",
+    "autokeyword-topbar-mock",
     "automad-mock",
     "automation360-mock",
     "autonomic-controls-detect-mock",
@@ -6840,6 +6841,7 @@ group "default" {
     "wordpress-lot6467-mock",
     "wordpress-lot6475-mock",
     "wordpress-lot6483-mock",
+    "wordpress-lot6494-mock",
     "wordpress-lot69-mock",
     "wordpress-lot76-mock",
     "wordpress-lot85-mock",
@@ -11592,6 +11594,15 @@ target "autogpt-mock" {
   context    = "../docker/autogpt-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/autogpt-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "autokeyword-topbar-mock" {
+  name       = "autokeyword-topbar-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/autokeyword-topbar-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/autokeyword-topbar-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -69069,6 +69080,15 @@ target "wordpress-lot6483-mock" {
   context    = "../docker/wordpress-lot6483-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-lot6483-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-lot6494-mock" {
+  name       = "wordpress-lot6494-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-lot6494-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-lot6494-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
