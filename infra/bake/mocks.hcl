@@ -7095,6 +7095,7 @@ group "default" {
     "wordpress-wpguppy-mock",
     "wordpress-wpguppy-typing-mock",
     "wordpress-wpgym-mock",
+    "wordpress-wplike2get-mock",
     "wordpress-wproject-theme-mock",
     "wordpress-wpss-mock",
     "wordpress-wptouch-4779-mock",
@@ -71392,6 +71393,15 @@ target "wordpress-wpgym-mock" {
   context    = "../docker/wordpress-wpgym-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-wpgym-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-wplike2get-mock" {
+  name       = "wordpress-wplike2get-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-wplike2get-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-wplike2get-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
