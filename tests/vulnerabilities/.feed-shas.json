@@ -1,4 +1,7 @@
 {
+  "dobrycms/CVE-2025-4379.yaml": "533aaf09b8aca069b5023999432fd5bfd5db013d1475f3d66f4c1e886f55eefc",
+  "joomla-rsmail/CVE-2025-50056.yaml": "6d724f65b881844cb29f716aa61ec1cdf676839836697a57c2a03dc6501ef07c",
+  "ricoh-printer/CVE-2025-41393.yaml": "095548d35d83e053aad6c3ad061a9339514b1a060d7cb7b2944c9a0c535dacb3",
   "wordpress-constant-contact-woocommerce/CVE-2025-67580.yaml": "f8c7ce2c9f8fb09be4048275d8f876101b5ea3c10ce61f6ebd659e53a574d6d8",
   "wordpress-custom-order-numbers-for-woocommerce/CVE-2025-66071.yaml": "0068959e94f86f0dc192c1a7efacebafda4fa4b163a903f2976c91421b4620e9",
   "wordpress-easy-form-builder/CVE-2025-67577.yaml": "953da9275435c34d297cac1e8cacf170a77ee241cf75f7bd24eb5630873895f8",
