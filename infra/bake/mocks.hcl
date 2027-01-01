@@ -152,6 +152,7 @@ group "default" {
     "airlive-mock",
     "airplay-info-mock",
     "airpointer-mock",
+    "aistore-authn-mock",
     "aistore-mock",
     "ait-core-mock",
     "ait-csv-upload-mock",
@@ -740,6 +741,7 @@ group "default" {
     "cartheme-lot2287-mock",
     "cartweaver-adminhelp-lfi-mock",
     "carzine-tikitime-mock",
+    "casaos-mock",
     "casdoor-mock",
     "case-theme-user-mock",
     "casgate-mock",
@@ -800,6 +802,7 @@ group "default" {
     "chatwoot-mock",
     "checkbox-zoloblocks-wp-mock",
     "checkcle-112292-mock",
+    "checkmk-local-agents-mock",
     "checkout-mestres-32695-mock",
     "checkpoint-cpm-mock",
     "checkpoint-cpmi-mock",
@@ -7141,6 +7144,7 @@ group "default" {
     "wp-aprils-100026-mock",
     "wp-arforms-biagiotti-mock",
     "wp-aspose-mock",
+    "wp-authz-eduma-spotlight-slazzer-mock",
     "wp-authz-lot6499-mock",
     "wp-ays-ymc-2025-mock",
     "wp-background-animation-blocks-lfi-mock",
@@ -7426,6 +7430,7 @@ group "default" {
     "wp-lot6454-mock",
     "wp-lot6456-mock",
     "wp-lot6461-mock",
+    "wp-lot6509-mock",
     "wp-lot711-2026-mock",
     "wp-ltl-status-reflect-mock",
     "wp-mailpoet-4725-mock",
@@ -7675,6 +7680,7 @@ group "default" {
     "xiaomusic-mock",
     "xibo-mock",
     "xikestor-25070-mock",
+    "xinference-45424-mock",
     "xinference-61539-mock",
     "xinference-mock",
     "xinhu-rockoa-mock",
@@ -9217,6 +9223,15 @@ target "airpointer-mock" {
   context    = "../docker/airpointer-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/airpointer-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "aistore-authn-mock" {
+  name       = "aistore-authn-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/aistore-authn-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/aistore-authn-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -14489,6 +14504,15 @@ target "carzine-tikitime-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "casaos-mock" {
+  name       = "casaos-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/casaos-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/casaos-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "casdoor-mock" {
   name       = "casdoor-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -15021,6 +15045,15 @@ target "checkcle-112292-mock" {
   context    = "../docker/checkcle-112292-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/checkcle-112292-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "checkmk-local-agents-mock" {
+  name       = "checkmk-local-agents-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/checkmk-local-agents-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/checkmk-local-agents-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -71803,6 +71836,15 @@ target "wp-aspose-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wp-authz-eduma-spotlight-slazzer-mock" {
+  name       = "wp-authz-eduma-spotlight-slazzer-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-authz-eduma-spotlight-slazzer-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-authz-eduma-spotlight-slazzer-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wp-authz-lot6499-mock" {
   name       = "wp-authz-lot6499-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -74368,6 +74410,15 @@ target "wp-lot6461-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wp-lot6509-mock" {
+  name       = "wp-lot6509-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-lot6509-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-lot6509-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wp-lot711-2026-mock" {
   name       = "wp-lot711-2026-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -76604,6 +76655,15 @@ target "xikestor-25070-mock" {
   context    = "../docker/xikestor-25070-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/xikestor-25070-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "xinference-45424-mock" {
+  name       = "xinference-45424-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/xinference-45424-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/xinference-45424-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
