@@ -21594,6 +21594,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mycred-mock
 - wordpress-mycred/CVE-2024-43354
 
+## mycred-wpcomplete-open-handlers-mock
+- wordpress-coschedule/CVE-2025-49913
+- wordpress-mycred/CVE-2025-49872
+- wordpress-whydonate/CVE-2025-49899
+- wordpress-wpcomplete/CVE-2025-49906
+- wordpress-zoloblocks/CVE-2025-49903
+
 ## myeasybackup-mock
 - wordpress/CVE-2012-0898
 
