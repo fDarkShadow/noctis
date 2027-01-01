@@ -6,6 +6,7 @@ WPSC_MODE     vuln: the anonymous preview renders [caption]; gated: it refuses a
               echo: every request body is reflected back verbatim; absent: WordPress without the plugin
 WPSC_VERSION  version announced by the plugin readme
 WPSC_PREFIX   directory WordPress is installed in (default "")
+WPSC_CLASSIC  "1": caption markup of a theme without HTML5 caption support (div and p)
 """
 import json
 import os
@@ -19,6 +20,7 @@ PLUGIN = os.environ.get("WPSC_PLUGIN", "uix-shortcodes")
 MODE = os.environ.get("WPSC_MODE", "gated")
 VERSION = os.environ.get("WPSC_VERSION", "1.0.0")
 PREFIX = os.environ.get("WPSC_PREFIX", "")
+CLASSIC = os.environ.get("WPSC_CLASSIC", "") == "1"
 NONCE = "a1b2c3d4e5"
 
 TITLE, README, ACTION, PARAM = {
@@ -69,6 +71,8 @@ class Handler(BaseHTTPRequestHandler):
             code = f"[{code}]"
         m = re.fullmatch(r"\[caption width=1 caption=([A-Za-z0-9]+)\]x\[/caption\]", code)
         html = f'<figure style="width: 1px" class="wp-caption alignnone">x<figcaption class="wp-caption-text">{m.group(1)}</figcaption></figure>' if m else code
+        if m and CLASSIC:
+            html = f'<div style="width: 11px" class="wp-caption alignnone">x<p class="wp-caption-text">{m.group(1)}</p></div>'
         if PLUGIN == "wp-asambleas":
             return self._send(200, json.dumps({"result": "success", "html": html}).replace("/", "\\/"), "application/json")
         self._send(200, html)
