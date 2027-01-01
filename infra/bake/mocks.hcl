@@ -7003,6 +7003,7 @@ group "default" {
     "wordpress-toolspack-53366-mock",
     "wordpress-tripetto-13497-mock",
     "wordpress-tripetto-13829-mock",
+    "wordpress-tsml-picu-captcha-mock",
     "wordpress-twitter-feed-4825-mock",
     "wordpress-uacf7-export-mock",
     "wordpress-udraw-mock",
@@ -70519,6 +70520,15 @@ target "wordpress-tripetto-13829-mock" {
   context    = "../docker/wordpress-tripetto-13829-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-tripetto-13829-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-tsml-picu-captcha-mock" {
+  name       = "wordpress-tsml-picu-captcha-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-tsml-picu-captcha-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-tsml-picu-captcha-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
