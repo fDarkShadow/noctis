@@ -10783,6 +10783,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-popup-by-supsystic/CVE-2026-18322
 - wordpress-post-connector/CVE-2025-52741
 - wordpress-post-grid/CVE-2025-63043
+- wordpress-post-smtp/CVE-2025-67563
 - wordpress-powerpack-elements/CVE-2024-24844
 - wordpress-powerpack-elements/CVE-2026-42629
 - wordpress-powerpress-multisite/CVE-2025-31436
@@ -10844,6 +10845,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-registrationmagic/CVE-2024-39643
 - wordpress-registrationmagic/CVE-2024-43317
 - wordpress-rehub-framework/CVE-2025-14358
+- wordpress-rehub/CVE-2025-67565
 - wordpress-rehub/CVE-2025-7366
 - wordpress-relais-2fa/CVE-2024-10245
 - wordpress-remote-images-grabber/CVE-2025-43832
@@ -11143,6 +11145,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wishlist-member/CVE-2024-37113
 - wordpress-woffice-core/CVE-2024-37470
 - wordpress-woffice-core/CVE-2024-37471
+- wordpress-woffice-core/CVE-2025-67566
 - wordpress-woffice-core/CVE-2025-67919
 - wordpress-wolmart-core/CVE-2025-69337
 - wordpress-woo-additional-fees-on-checkout-wordpress/CVE-2024-12395
@@ -11161,6 +11164,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-woocommerce-collections/CVE-2024-43131
 - wordpress-woocommerce-collections/CVE-2024-43132
 - wordpress-woocommerce-delivery-notes/CVE-2025-13773
+- wordpress-woocommerce-google-adwords-conversion-tracking-tag/CVE-2025-67564
 - wordpress-woocommerce-live-preview/CVE-2026-87751
 - wordpress-woocommerce-pdf-vouchers/CVE-2024-39650
 - wordpress-woocommerce-pdf-vouchers/CVE-2024-39651
@@ -11180,6 +11184,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-woodmart/CVE-2024-12333
 - wordpress-woodmart/CVE-2025-47600
 - wordpress-woodmart/CVE-2025-6744
+- wordpress-woodmart/CVE-2025-6745
 - wordpress-wooodt-lite/CVE-2025-69401
 - wordpress-woozone/CVE-2024-33545
 - wordpress-workreap-theme/CVE-2025-4973
