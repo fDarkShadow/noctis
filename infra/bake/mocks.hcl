@@ -6445,6 +6445,7 @@ group "default" {
     "wooexim-shopbuilder-mock",
     "woolentor-lfi-mock",
     "woosa-ai-14301-mock",
+    "woostify-legal-cookie-evently-2025-mock",
     "woozone-mock",
     "wordpress-0235-mock",
     "wordpress-0740-mock",
@@ -65568,6 +65569,15 @@ target "woosa-ai-14301-mock" {
   context    = "../docker/woosa-ai-14301-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/woosa-ai-14301-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "woostify-legal-cookie-evently-2025-mock" {
+  name       = "woostify-legal-cookie-evently-2025-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/woostify-legal-cookie-evently-2025-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/woostify-legal-cookie-evently-2025-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
