@@ -43,6 +43,9 @@ def learndash_page():
     else:
         ver = "4.20.0.1" if VULN else "4.20.0.3"
         src = f"/wp-content/plugins/sfwd-lms/themes/ld30/assets/js/learndash.js?ver={ver}"
+        if not VULN:
+            # a patched page where one asset keeps an older version of its own
+            src = f'/wp-content/plugins/sfwd-lms/assets/css/sfwd_front.css?ver=1.0.0"></script><script src="{BASE}{src}'
     return f'<html><head><script src="{BASE}{src}"></script></head><body>Courses</body></html>'
 
 
