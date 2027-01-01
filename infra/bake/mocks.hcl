@@ -1275,6 +1275,7 @@ group "default" {
     "db-mozart-files-mock",
     "db-mozart-mock",
     "db-mozart-tdf-mock",
+    "db-mozart-xss-mock",
     "db2-monitoring-console-mock",
     "db4web-mock",
     "db4web-relay-mock",
@@ -1352,6 +1353,7 @@ group "default" {
     "digital-scribe-sqli-mock",
     "digital-watchdog-spectrum-mock",
     "digitalisierungsbox-detect-mock",
+    "dingtian-mock",
     "dir868l-a1-hnap-mock",
     "dir868l-hnap-mock",
     "dir878-hnap-mock",
@@ -3281,6 +3283,7 @@ group "default" {
     "lot6357-2025-mock",
     "lot6363-wp-mock",
     "lot6372-mock",
+    "lot6437-wp-mock",
     "lot654-multi-mock",
     "lot678-sqli-mock",
     "lot682-sqli-mock",
@@ -3651,6 +3654,7 @@ group "default" {
     "moodle-jmol-mock",
     "moodle-mock",
     "moodle-phpcoverage-home-xss-mock",
+    "moodle-policy-returnurl-mock",
     "mooncake-106037-mock",
     "mooncake-106038-mock",
     "mooncake-106040-mock",
@@ -6296,6 +6300,7 @@ group "default" {
     "wedgeos-ssgimages-mock",
     "weedles-theme-mock",
     "wegia-control-mock",
+    "wegia-log-mock",
     "wegia-login-mock",
     "wegia-mock",
     "wegia-xss-mock",
@@ -6544,6 +6549,7 @@ group "default" {
     "wordpress-cf7integrations-6445-mock",
     "wordpress-charitable-73994-mock",
     "wordpress-charitable-8791-mock",
+    "wordpress-chartify-11171-mock",
     "wordpress-chartify-mock",
     "wordpress-chaty-medrx-mock",
     "wordpress-cherry-plugin-mock",
@@ -6601,6 +6607,7 @@ group "default" {
     "wordpress-dirtrav-mock",
     "wordpress-distance-based-shipping-26764-mock",
     "wordpress-document-embedder-mock",
+    "wordpress-document-library-lite-11174-mock",
     "wordpress-don-teconce-shinetheme-core-mock",
     "wordpress-download-codes-mock",
     "wordpress-duoshuo-mock",
@@ -6660,6 +6667,7 @@ group "default" {
     "wordpress-gf-multi-uploader-5581-mock",
     "wordpress-ghost-mock",
     "wordpress-gi-media-mock",
+    "wordpress-give-11228-mock",
     "wordpress-gnucommerce-mock",
     "wordpress-gravity-smtp-mock",
     "wordpress-gravityexport-lite-mock",
@@ -19190,6 +19198,15 @@ target "db-mozart-tdf-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "db-mozart-xss-mock" {
+  name       = "db-mozart-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/db-mozart-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/db-mozart-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "db2-monitoring-console-mock" {
   name       = "db2-monitoring-console-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -19876,6 +19893,15 @@ target "digitalisierungsbox-detect-mock" {
   context    = "../docker/digitalisierungsbox-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/digitalisierungsbox-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dingtian-mock" {
+  name       = "dingtian-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dingtian-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dingtian-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -37138,6 +37164,15 @@ target "lot6372-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "lot6437-wp-mock" {
+  name       = "lot6437-wp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lot6437-wp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lot6437-wp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "lot654-multi-mock" {
   name       = "lot654-multi-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -40453,6 +40488,15 @@ target "moodle-phpcoverage-home-xss-mock" {
   context    = "../docker/moodle-phpcoverage-home-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/moodle-phpcoverage-home-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "moodle-policy-returnurl-mock" {
+  name       = "moodle-policy-returnurl-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/moodle-policy-returnurl-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/moodle-policy-returnurl-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -64111,6 +64155,15 @@ target "wegia-control-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wegia-log-mock" {
+  name       = "wegia-log-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wegia-log-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wegia-log-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wegia-login-mock" {
   name       = "wegia-login-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -66340,6 +66393,15 @@ target "wordpress-charitable-8791-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-chartify-11171-mock" {
+  name       = "wordpress-chartify-11171-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-chartify-11171-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-chartify-11171-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-chartify-mock" {
   name       = "wordpress-chartify-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -66850,6 +66912,15 @@ target "wordpress-document-embedder-mock" {
   context    = "../docker/wordpress-document-embedder-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-document-embedder-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-document-library-lite-11174-mock" {
+  name       = "wordpress-document-library-lite-11174-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-document-library-lite-11174-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-document-library-lite-11174-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -67381,6 +67452,15 @@ target "wordpress-gi-media-mock" {
   context    = "../docker/wordpress-gi-media-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-gi-media-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-give-11228-mock" {
+  name       = "wordpress-give-11228-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-give-11228-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-give-11228-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
