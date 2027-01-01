@@ -24,6 +24,10 @@ PRODUCTS = {
     "wappointment": ("readme.txt", "Appointment Bookings for Zoom GoogleMeet and more - Wappointment", "2.7.6", "2.7.7"),
     "addonify-quick-view": ("readme.txt", "Addonify - Quick View For WooCommerce", "2.0.4", "2.0.5"),
     "fv-all-in-one-seo-pack": ("readme.txt", "FV Simpler SEO", "1.9.6", "1.9.7"),
+    "atarim-visual-collaboration": ("readme.txt", "Visual Website Collaboration, Feedback & Project Management - Atarim", "4.2.1", "4.2.2"),
+    "relevanssi": ("readme.txt", "Relevanssi - A Better Search", "4.24.5", "4.24.6"),
+    "relevanssi-premium": ("readme.txt", "Relevanssi Premium", "2.27.6", "2.27.7"),
+    "pagelayer": ("readme.txt", "Page Builder: Pagelayer - Drag and Drop website builder", "2.0.0", "2.0.1"),
 }
 
 
