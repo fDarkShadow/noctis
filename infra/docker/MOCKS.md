@@ -5215,6 +5215,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## digitalisierungsbox-detect-mock
 - digitalisierungsbox/digitalisierungsbox-detect
 
+## dingtian-mock
+- dingtian/CVE-2025-10879
+
 ## dir868l-a1-hnap-mock
 - dlink-dir/CVE-2025-63932
 
@@ -14752,6 +14755,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-klarna-payments/CVE-2024-30477
 - wordpress-knr-author-list-widget/CVE-2025-22514
 - wordpress-kognetiks-chatbot/CVE-2024-32700
+- wordpress-kognetiks-chatbot/CVE-2025-11256
 - wordpress-ksher-payment/CVE-2024-56001
 - wordpress-kush-micro-news/CVE-2025-27314
 - wordpress-kute-boutique-theme/CVE-2026-62099
@@ -31999,6 +32003,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-charitable-8791-mock
 - wordpress-charitable/CVE-2024-8791
 
+## wordpress-chartify-11171-mock
+- wordpress-chartify/CVE-2025-11171
+
 ## wordpress-chartify-mock
 - wordpress-chartify/CVE-2024-10571
 
@@ -32264,6 +32271,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-document-embedder-mock
 - wordpress-document-embedder/CVE-2025-12384
 
+## wordpress-document-library-lite-11174-mock
+- wordpress-document-library-lite/CVE-2025-11174
+
 ## wordpress-don-teconce-shinetheme-core-mock
 - wordpress-emerce-core/CVE-2025-69366
 - wordpress-riode-core/CVE-2025-69338
@@ -32457,6 +32467,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-gi-media-mock
 - wordpress/CVE-2015-10136
+
+## wordpress-give-11228-mock
+- wordpress-give/CVE-2025-11228
 
 ## wordpress-gnucommerce-mock
 - wordpress-gnucommerce/CVE-2025-30985
