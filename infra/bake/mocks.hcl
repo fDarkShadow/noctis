@@ -5619,6 +5619,7 @@ group "default" {
     "surgemail-web-interface-detect-mock",
     "surrealdb-63757-mock",
     "survey-and-poll-mock",
+    "surveyjs-ulike-detheme-mock",
     "surya-mock",
     "suse-sdbsearch-mock",
     "sv100-companion-mock",
@@ -6456,6 +6457,7 @@ group "default" {
     "wordpress-2025-lot6069-mock",
     "wordpress-2025-lot6324-mock",
     "wordpress-2025-lot6422-mock",
+    "wordpress-2025-lot6486-mock",
     "wordpress-2026-lot112-mock",
     "wordpress-2026-lot128-mock",
     "wordpress-2026-lot139-mock",
@@ -6845,6 +6847,7 @@ group "default" {
     "wordpress-lot6475-mock",
     "wordpress-lot6483-mock",
     "wordpress-lot6494-mock",
+    "wordpress-lot6497-mock",
     "wordpress-lot69-mock",
     "wordpress-lot76-mock",
     "wordpress-lot85-mock",
@@ -58117,6 +58120,15 @@ target "survey-and-poll-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "surveyjs-ulike-detheme-mock" {
+  name       = "surveyjs-ulike-detheme-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/surveyjs-ulike-detheme-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/surveyjs-ulike-detheme-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "surya-mock" {
   name       = "surya-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -65622,6 +65634,15 @@ target "wordpress-2025-lot6422-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-2025-lot6486-mock" {
+  name       = "wordpress-2025-lot6486-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-2025-lot6486-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-2025-lot6486-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-2026-lot112-mock" {
   name       = "wordpress-2026-lot112-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -69120,6 +69141,15 @@ target "wordpress-lot6494-mock" {
   context    = "../docker/wordpress-lot6494-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-lot6494-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-lot6497-mock" {
+  name       = "wordpress-lot6497-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-lot6497-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-lot6497-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
