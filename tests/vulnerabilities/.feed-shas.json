@@ -1,4 +1,9 @@
 {
+  "wordpress-contest-gallery/CVE-2025-11254.yaml": "661f319e77b38849ef5715bb923a33cc500f3f2d3990e9435ce5fd85a7060c1a",
+  "wordpress-strong-testimonials/CVE-2025-11268.yaml": "bd754aba3d5fb56b3b4d3ee65dc50a607dfaed9f5b3fc4c48300efd38ebc9932",
+  "wordpress-chatbot-ai-free-models/CVE-2025-11576.yaml": "89f3080cfdeb9421e8ca7a2b97b2efcabce13eac6657dd1def5465692037cbf4",
+  "wordpress-help-scout/CVE-2025-22512.yaml": "79bb6112f537d15f27c6d54172c3d2163156b093111f9c10fa94d6818c007403",
+  "wordpress-taxonomy-discounts-woocommerce/CVE-2025-24625.yaml": "b5cf0bb54f444661e1be74f5bc3f71b9312a55950ad8b59743611769a8544e2b",
   "wordpress-fv-all-in-one-seo-pack/CVE-2025-68579.yaml": "fbb6ee055487fef509540789149cd3e3b4727cadd0611ab241e1bd82cfb55ab2",
   "wordpress-addonify-quick-view/CVE-2025-68578.yaml": "7f2092306a6366b1f69bdab147590982ee69f0e893499bbc79d751003ac12760",
   "wordpress-wappointment/CVE-2025-68575.yaml": "96740c618d01032a908f471818ae62a2aca54a6169f15d43253c60fcd1440ff6",
