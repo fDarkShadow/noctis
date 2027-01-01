@@ -2,6 +2,7 @@
   "ltl-freight-quotes-worldwide-express/CVE-2025-22291.yaml": "a0737eb91c6b845c034576791c44621dbd168e40720bde0cffd5db9b4361ca0a",
   "wordpress-directorist/CVE-2025-2224.yaml": "97e36c3d165369cc8d032f1aef580667478b8aae5d90667ab78d6f6d99591890",
   "wordpress-link-whisper/CVE-2025-22306.yaml": "12eca249ab1d4c7b9ff1ce2eabb80cea85d86980d82b5c2d35069cb785aa75c1",
+  "wordpress-visual-composer/visual-composer-vcv-template-lfi-bypass.yaml": "bb80f556cd918bdf43878d79c595e4067134c17894193fc472edc930bcd3b5e3",
   "wordpress-wp-mailster/CVE-2025-22303.yaml": "058ce2c884607c8d2b0382fc21a025e1facf0f265f68889b45689ffd23523d74",
   "wordpress-wp-wand/CVE-2025-22302.yaml": "141da41e9e03d142690643eb6eb3338431e03df25f281bb03ac5b0e91c1004d0",
   "nocodb/CVE-2025-27506.yaml": "bacbfdde13786076787d9fb3d6d4325413ae431a0918d24668c993dab9ea91e3",
