@@ -1554,6 +1554,7 @@ group "default" {
     "download-counter-mock",
     "download-manager-2098-mock",
     "download-manager-password-leak-mock",
+    "download-media-library-62114-mock",
     "dragonfly-mock",
     "draytek-41591-mock",
     "draytek-50994-mock",
@@ -6423,6 +6424,7 @@ group "default" {
     "winsatan-ftp-mock",
     "winstone-mock",
     "winter-dusk-mock",
+    "wiremo-62092-mock",
     "wisecampaign-mock",
     "wisegiga-nas-detect-mock",
     "wisegiga-nas-mock",
@@ -21806,6 +21808,15 @@ target "download-manager-password-leak-mock" {
   context    = "../docker/download-manager-password-leak-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/download-manager-password-leak-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "download-media-library-62114-mock" {
+  name       = "download-media-library-62114-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/download-media-library-62114-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/download-media-library-62114-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -65370,6 +65381,15 @@ target "winter-dusk-mock" {
   context    = "../docker/winter-dusk-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/winter-dusk-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wiremo-62092-mock" {
+  name       = "wiremo-62092-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wiremo-62092-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wiremo-62092-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
