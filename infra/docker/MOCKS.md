@@ -10214,6 +10214,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-contest-code-checker/CVE-2025-32634
 - wordpress-convertkit/CVE-2024-3961
 - wordpress-cookiehint-wp/CVE-2025-68870
+- wordpress-cookies-and-content-security-policy/CVE-2025-63019
 - wordpress-cookies-enabler/CVE-2024-54380
 - wordpress-coordinadora/CVE-2025-57922
 - wordpress-copymatic/CVE-2024-35716
@@ -10448,6 +10449,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-golo-theme/CVE-2025-4797
 - wordpress-golo-theme/CVE-2025-54724
 - wordpress-goodlayers-core/CVE-2024-11200
+- wordpress-google-analytics-events/CVE-2025-63009
 - wordpress-google-font-fix/CVE-2025-30614
 - wordpress-google-map-professional/CVE-2024-13220
 - wordpress-goza-theme/CVE-2025-10134
@@ -10876,6 +10878,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-simple-business-directory-pro/CVE-2025-48162
 - wordpress-simple-file-list/CVE-2025-54021
 - wordpress-simple-form/CVE-2026-118235
+- wordpress-simple-like-page/CVE-2025-63022
 - wordpress-simple-membership-custom-messages/CVE-2025-24660
 - wordpress-simple-page-access-restriction/CVE-2024-11295
 - wordpress-simple-retail-menus/CVE-2025-69387
@@ -10969,6 +10972,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-thrive-quiz-builder/CVE-2026-59544
 - wordpress-tida-url-screenshot/CVE-2024-49641
 - wordpress-tiger-theme/CVE-2025-13675
+- wordpress-tiktok-feed/CVE-2025-63016
 - wordpress-timetics/CVE-2024-43923
 - wordpress-timetics/CVE-2024-9263
 - wordpress-tin-canny-reporting/CVE-2024-39656
@@ -11144,6 +11148,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-emember/CVE-2024-5715
 - wordpress-wp-emember/CVE-2026-54811
 - wordpress-wp-erp/CVE-2024-47640
+- wordpress-wp-erp/CVE-2025-63008
 - wordpress-wp-estore/CVE-2024-6072
 - wordpress-wp-estore/CVE-2024-6073
 - wordpress-wp-estore/CVE-2024-6074
