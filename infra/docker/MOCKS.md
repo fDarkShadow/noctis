@@ -10172,6 +10172,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-better-chat-support/CVE-2025-66113
 - wordpress-betterdocs-pro/CVE-2026-4348
 - wordpress-betterdocs-pro/CVE-2026-7515
+- wordpress-betterdocs/CVE-2025-7499
 - wordpress-binary-mlm-plan/CVE-2025-10038
 - wordpress-bitly-linker/CVE-2025-23674
 - wordpress-blockons/CVE-2025-14360
@@ -10870,6 +10871,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-rehub-framework/CVE-2025-14358
 - wordpress-rehub/CVE-2025-67565
 - wordpress-rehub/CVE-2025-7366
+- wordpress-rehub/CVE-2025-7368
 - wordpress-relais-2fa/CVE-2024-10245
 - wordpress-remote-images-grabber/CVE-2025-43832
 - wordpress-responsive-coming-soon/CVE-2024-1136
@@ -11150,6 +11152,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wc-designer-pro/CVE-2025-60219
 - wordpress-wc-designer-pro/CVE-2025-6439
 - wordpress-wc-pagaleve/CVE-2025-48287
+- wordpress-wc-plus/CVE-2025-7821
 - wordpress-webba-booking-lite/CVE-2025-54040
 - wordpress-weblizar-coming-soon/CVE-2024-38756
 - wordpress-webriti-custom-login-page/CVE-2024-51634
