@@ -32040,6 +32040,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-advanced-301-redirect-mock
 - wordpress-advanced-301-redirect/CVE-2026-49067
 
+## wordpress-agency-toolkit-31863-mock
+- wordpress-agency-toolkit/CVE-2025-31863
+
 ## wordpress-ajax-category-dropdown-mock
 - wordpress-ajax-category-dropdown/wordpress-ajax-category-dropdown-request-xss
 
@@ -32781,6 +32784,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-jet-engine/CVE-2025-68495
 - wordpress-mollie-payments/CVE-2025-68501
 
+## wordpress-job-board-manager-31862-mock
+- wordpress-pickplugins-job-board-manager/CVE-2025-31862
+
 ## wordpress-jobhunt-mock
 - wordpress-jobhunt/CVE-2024-11283
 - wordpress-jobhunt/CVE-2024-11284
@@ -32789,6 +32795,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-jobhunt-notifications-mock
 - wordpress-jobhunt-notifications/CVE-2025-39536
+
+## wordpress-js-jobs-31868-mock
+- wordpress-js-jobs/CVE-2025-31868
 
 ## wordpress-jsmultihotel-mock
 - wordpress/js-multihotel-delete-img-xss
@@ -34284,6 +34293,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-wp-church-donation-mock
 - wordpress-wp-church-donation/CVE-2024-13690
+
+## wordpress-wp-clone-any-post-type-31872-mock
+- wordpress-wp-clone-any-post-type/CVE-2025-31872
+
+## wordpress-wp-event-manager-32225-mock
+- wordpress-wp-event-manager/CVE-2025-32225
 
 ## wordpress-wp-helper-lite-32595-mock
 - wordpress-wp-helper-lite/CVE-2024-32595
