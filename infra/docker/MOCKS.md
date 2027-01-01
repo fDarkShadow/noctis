@@ -459,6 +459,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ai-image-alt-text-mock
 - wordpress-ai-image-alt-text-generator/CVE-2025-58207
 
+## aif-sccp-pir-xnd-ppb-wp-mock
+- wordpress-advanced-iframe/CVE-2025-1440
+- wordpress-piraeus-bank-gateway/CVE-2025-14460
+- wordpress-secure-copy-content-protection/CVE-2025-14442
+- wordpress-wp-paypal/CVE-2025-14463
+- wordpress-xendit-payment/CVE-2025-14461
+
 ## aihs-mock
 - yabsoft-aihs/CVE-2009-1032
 - yabsoft-aihs/CVE-2009-4266
@@ -19934,6 +19941,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-netcash-pay-now/CVE-2025-14880
 - wordpress-woocommerce-for-japan/CVE-2025-14886
 
+## lot6473-wp-mock
+- wordpress-frontend-post-submission/CVE-2025-14913
+- wordpress-invoice-payment-for-woocommerce/CVE-2025-14971
+- wordpress-listeo-core/CVE-2025-14938
+- wordpress-miniorange-sms-order-notification/CVE-2025-14948
+- wordpress-peachpay-for-woocommerce/CVE-2025-14978
+
 ## lot654-multi-mock
 - joomla-balbooa-forms/CVE-2021-47930
 - opencart-tmd-vendor-system/CVE-2021-47928
@@ -23622,6 +23636,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## oneorzero-mock
 - oneorzero/CVE-2011-4215
+
+## onesignal-learnpress-wdk-mock
+- wordpress-learnpress/CVE-2025-13956
+- wordpress-learnpress/CVE-2025-13964
+- wordpress-onesignal-free-web-push-notifications/CVE-2025-13950
+- wordpress-woocommerce-checkout-manager/CVE-2025-13930
+- wordpress-wp-directory-kit/CVE-2025-13920
 
 ## oneuptime-mock
 - oneuptime/CVE-2026-30958
@@ -27960,6 +27981,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-magone-theme/CVE-2025-39488
 - wordpress-rankie/CVE-2025-39487
 - wordpress-smart-notification/CVE-2025-39478
+
+## sms-wedocs-wise-aaiu-f70-mock
+- stock-management-system/CVE-2025-14567
+- wordpress-alchemist-ajax-upload/CVE-2025-14629
+- wordpress-f70-lead-document-download/CVE-2025-14633
+- wordpress-wedocs/CVE-2025-14574
+- wordpress-wise-analytics/CVE-2025-14609
 
 ## sms4wp-rtmkit-hubbub-mock
 - wordpress-rometheme/CVE-2025-12473
@@ -35874,6 +35902,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-kiotvietsync/CVE-2025-12677
 - wordpress-seo-by-rank-math/CVE-2025-12714
 - wordpress-simple-comment-editing/CVE-2025-12681
+
+## wp-lot6456-mock
+- projectopia/CVE-2025-12876
+- wordpress-contest-gallery/CVE-2025-12849
+- wordpress-resido/CVE-2025-1285
+- wordpress-timeslot/CVE-2025-12842
+- wordpress-user-registration-cf7/CVE-2025-12825
 
 ## wp-lot6461-mock
 - wordpress-chamber-dashboard/CVE-2025-13414
