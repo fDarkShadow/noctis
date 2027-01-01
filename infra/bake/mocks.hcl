@@ -5297,6 +5297,7 @@ group "default" {
     "simple-flash-video-xss-mock",
     "simple-form-ajax-mock",
     "simple-form-mock",
+    "simple-icons-mock",
     "simple-invoices-4932-mock",
     "simple-job-board-ajax-mock",
     "simple-job-script-mock",
@@ -7133,6 +7134,7 @@ group "default" {
     "wp-aprils-100026-mock",
     "wp-arforms-biagiotti-mock",
     "wp-aspose-mock",
+    "wp-authz-lot6499-mock",
     "wp-ays-ymc-2025-mock",
     "wp-background-animation-blocks-lfi-mock",
     "wp-baiduseo-mock",
@@ -55244,6 +55246,15 @@ target "simple-form-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "simple-icons-mock" {
+  name       = "simple-icons-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/simple-icons-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/simple-icons-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "simple-invoices-4932-mock" {
   name       = "simple-invoices-4932-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -71718,6 +71729,15 @@ target "wp-aspose-mock" {
   context    = "../docker/wp-aspose-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-aspose-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-authz-lot6499-mock" {
+  name       = "wp-authz-lot6499-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-authz-lot6499-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-authz-lot6499-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
