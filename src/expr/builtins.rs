@@ -190,8 +190,9 @@ fn with_param(params: Map, name: &str, value: Dynamic) -> String {
     pairs.join("&")
 }
 
-/// What a package revision printed in an SSH identification string, in `version.bind` or in
-/// the PHP version (`PHP/7.0.33-0+deb9u6`) says about one flaw.
+/// What a package revision printed in an SSH identification string, in `version.bind`, in the
+/// PHP version (`PHP/7.0.33-0+deb9u6`) or in a MySQL / MariaDB greeting (passed as
+/// `MySQL/<version>`) says about one flaw.
 /// Distributions backport fixes and keep the upstream version, so a feed that compares the
 /// upstream version has to ask before reporting:
 /// - `"upstream"`: no distribution named, the version comparison stands;
@@ -249,7 +250,29 @@ fn distro_backport(banner: &str, fixes: &str) -> String {
         )
         .expect("valid regex")
     });
-    let (version, distribution, revision) = if let Some(c) = PHP.captures(banner) {
+    // MySQL greeting of a distribution package: `5.0.51a-24+lenny5`, `5.0.32-Debian_7etch1-log`,
+    // `10.5.11-MariaDB-1`, `4.0.24_Debian-10sarge2`. A feed passes it as `MySQL/<version>`.
+    static MYSQL: LazyLock<Regex> = LazyLock::new(|| {
+        Regex::new(concat!(
+            r"^MySQL/([0-9]+\.[0-9]+\.[0-9]+[a-z]?)(?:-MariaDB)?",
+            r"(?:(?:-|_Debian-)(?:Debian_)?([0-9][0-9A-Za-z.+~]*))?"
+        ))
+        .expect("valid regex")
+    });
+    let (version, distribution, revision) = if let Some(c) = MYSQL.captures(banner) {
+        let revision = c.get(2).map_or("", |m| m.as_str());
+        // MariaDB.org builds (`+maria~`) ship each upstream release as is.
+        if revision.is_empty() || banner.contains("+maria") {
+            let named = DISTRO.is_match(banner) && !banner.contains("+maria");
+            return if named { "unknown" } else { "upstream" }.into();
+        }
+        let distribution = if revision.contains("ubuntu") {
+            "Ubuntu"
+        } else {
+            "Debian"
+        };
+        (c.get(1).map(|m| m.as_str()), Some(distribution), revision)
+    } else if let Some(c) = PHP.captures(banner) {
         let revision = c.get(2).map_or("", |m| m.as_str());
         // Third-party repositories (Sury, Dotdeb) ship each upstream release as is.
         if ["sury.org", "dotdeb", ".gbp"]
@@ -555,6 +578,23 @@ mod tests {
         let old_sury = "PHP/7.0.33-1+0~20181208203126.8+stretch~1.gbp5f2ed5";
         assert_eq!(status(old_sury), "upstream");
         assert_eq!(status("PHP/7.0.33 Apache/2.4 (Linux/openSUSE)"), "unknown");
+    }
+
+    #[test]
+    fn distro_backport_reads_the_mysql_revision() {
+        let fixes = "deb 5.0.51a 24+lenny5; deb 5.0.32 7etch3; ubuntu 5.0.22 0ubuntu6.06.15";
+        let status = |b: &str| distro_backport(&format!("MySQL/{b}"), fixes);
+        assert_eq!(status("5.0.51a-24+lenny5"), "fixed");
+        assert_eq!(status("5.0.51a-24+lenny4-log"), "unfixed");
+        assert_eq!(status("5.0.32-Debian_7etch3-log"), "fixed");
+        assert_eq!(status("5.0.22-Debian_0ubuntu6.06.15-log"), "fixed");
+        assert_eq!(status("5.0.22-Debian_0ubuntu6.06.3"), "unfixed");
+        assert_eq!(status("5.7.42-log"), "upstream");
+        let woody = "deb 4.0.24 10sarge2";
+        let banner = "MySQL/4.0.24_Debian-10sarge2-log";
+        assert_eq!(distro_backport(banner, woody), "fixed");
+        assert_eq!(status("10.5.11-MariaDB-1:10.5.11+maria~focal"), "upstream");
+        assert_eq!(status("5.0.51a"), "upstream");
     }
 
     #[test]

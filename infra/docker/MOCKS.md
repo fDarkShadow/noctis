@@ -28865,6 +28865,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## survey-and-poll-mock
 - wordpress-survey-and-poll/CVE-2021-47941
 
+## surveyjs-ulike-detheme-mock
+- wordpress-1-click-migration/CVE-2025-32257
+- wordpress-dethemekit-for-elementor/CVE-2025-32260
+- wordpress-simple-website-logo/CVE-2025-32258
+- wordpress-surveyjs/CVE-2025-32256
+- wordpress-wp-ulike/CVE-2025-32259
+
 ## surya-mock
 - surya/CVE-2026-85687
 
@@ -32082,6 +32089,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-advanced-301-redirect-mock
 - wordpress-advanced-301-redirect/CVE-2026-49067
 
+## wordpress-agency-toolkit-31863-mock
+- wordpress-agency-toolkit/CVE-2025-31863
+
 ## wordpress-ajax-category-dropdown-mock
 - wordpress-ajax-category-dropdown/wordpress-ajax-category-dropdown-request-xss
 
@@ -32823,6 +32833,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-jet-engine/CVE-2025-68495
 - wordpress-mollie-payments/CVE-2025-68501
 
+## wordpress-job-board-manager-31862-mock
+- wordpress-pickplugins-job-board-manager/CVE-2025-31862
+
 ## wordpress-jobhunt-mock
 - wordpress-jobhunt/CVE-2024-11283
 - wordpress-jobhunt/CVE-2024-11284
@@ -32831,6 +32844,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-jobhunt-notifications-mock
 - wordpress-jobhunt-notifications/CVE-2025-39536
+
+## wordpress-js-jobs-31868-mock
+- wordpress-js-jobs/CVE-2025-31868
 
 ## wordpress-jsmultihotel-mock
 - wordpress/js-multihotel-delete-img-xss
@@ -33497,6 +33513,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-ship-per-product/CVE-2025-31773
 - wordpress-sliced-invoices/CVE-2025-31628
 - wordpress-the-business-theme/CVE-2025-31630
+
+## wordpress-lot6497-mock
+- wordpress-acf-city-selector/CVE-2025-31832
+- wordpress-adverts-click-tracker/CVE-2025-31848
+- wordpress-job-board-light/CVE-2025-31834
+- wordpress-review-manager/CVE-2025-31836
+- wordpress-viral-loops-wp-integration/CVE-2025-31842
 
 ## wordpress-lot69-mock
 - wordpress-atomlab/CVE-2026-39590
@@ -34353,6 +34376,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-wp-church-donation-mock
 - wordpress-wp-church-donation/CVE-2024-13690
+
+## wordpress-wp-clone-any-post-type-31872-mock
+- wordpress-wp-clone-any-post-type/CVE-2025-31872
+
+## wordpress-wp-event-manager-32225-mock
+- wordpress-wp-event-manager/CVE-2025-32225
 
 ## wordpress-wp-helper-lite-32595-mock
 - wordpress-wp-helper-lite/CVE-2024-32595
