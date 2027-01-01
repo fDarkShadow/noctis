@@ -1,6 +1,9 @@
 {
+  "dell-powerprotect/CVE-2025-43909.yaml": "a1e91359650d009426f3a6ce65ec2c613d5556d65e90d292dba99e52cffc5298",
   "wordpress-fv-all-in-one-seo-pack/CVE-2025-68579.yaml": "fbb6ee055487fef509540789149cd3e3b4727cadd0611ab241e1bd82cfb55ab2",
   "wordpress-addonify-quick-view/CVE-2025-68578.yaml": "7f2092306a6366b1f69bdab147590982ee69f0e893499bbc79d751003ac12760",
+  "wordpress-rtmedia/CVE-2025-9218.yaml": "4da8ed6341c09a80355bb46ffcc55c52df8d3124d3f4d2c46e1a6c10e5072178",
+  "wordpress-soumettre-fr/CVE-2025-4654.yaml": "5e398850935981e32ba29f3b3116d9620facf6b0cc9d0ec8e8aebd213b1d9fc5",
   "wordpress-wappointment/CVE-2025-68575.yaml": "96740c618d01032a908f471818ae62a2aca54a6169f15d43253c60fcd1440ff6",
   "wordpress-bbp-core/CVE-2025-68572.yaml": "64fb0d0ae3b7ec28062abc93cc0f64ffa52887f35df635724c0d528970b2901f",
   "wordpress-salesmanago/CVE-2025-68571.yaml": "81f53abacdf2089e96e140cf496c400aa0095566278a5758b708583f5816aa3f",

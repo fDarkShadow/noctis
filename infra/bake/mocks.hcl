@@ -5078,6 +5078,7 @@ group "default" {
     "rsync-detect-mock",
     "rsync-mock",
     "rtmedia-16482-mock",
+    "rtmedia-9218-mock",
     "rtsp-detect-mock",
     "rtwebalbum-mock",
     "ruby-cgi-mock",
@@ -5493,6 +5494,7 @@ group "default" {
     "sophos-xg-firewall-user-detect-mock",
     "soplanning-cve-2024-mock",
     "soplanning-mock",
+    "soumettre-4654-mock",
     "sound4-log-mock",
     "sound4-mock",
     "sound4-upgfile-mock",
@@ -53367,6 +53369,15 @@ target "rtmedia-16482-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "rtmedia-9218-mock" {
+  name       = "rtmedia-9218-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/rtmedia-9218-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/rtmedia-9218-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "rtsp-detect-mock" {
   name       = "rtsp-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -57071,6 +57082,15 @@ target "soplanning-mock" {
   context    = "../docker/soplanning-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/soplanning-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "soumettre-4654-mock" {
+  name       = "soumettre-4654-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/soumettre-4654-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/soumettre-4654-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
