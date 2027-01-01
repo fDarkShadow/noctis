@@ -190,7 +190,6 @@ fn with_param(params: Map, name: &str, value: Dynamic) -> String {
     pairs.join("&")
 }
 
-/// Register all phase-1 string/regex/byte builtins onto `engine`.
 /// What a package revision printed in an SSH identification string says about one flaw.
 /// Distributions backport fixes and keep the upstream version, so a feed that compares the
 /// upstream version has to ask before reporting:
@@ -223,8 +222,13 @@ fn distro_backport(banner: &str, fixes: &str) -> String {
         return "unknown".into();
     };
     let revision = revision_numbers(revision);
-    // Debian's 10.0p1 package announces itself as 10.0p2 (package-versioning.patch).
-    let upstream = if &c[1] == "10.0p2" { "10.0p1" } else { &c[1] };
+    // Banners that differ from the version the trackers list: Debian's 10.0p1 package
+    // announces 10.0p2 (package-versioning.patch), Ubuntu 14.04's 6.6p1 announces 6.6.1p1.
+    let upstream = match &c[1] {
+        "10.0p2" => "10.0p1",
+        "6.6.1p1" => "6.6p1",
+        v => v,
+    };
     let fixed = fixes.split(';').any(|entry| {
         let mut parts = entry.split_whitespace();
         parts.next() == Some(family)
@@ -245,6 +249,7 @@ fn revision_numbers(revision: &str) -> Vec<u64> {
         .collect()
 }
 
+/// Register all phase-1 string/regex/byte builtins onto `engine`.
 pub fn register(engine: &mut Engine) {
     engine.register_fn("distro_backport", distro_backport);
     // regex family — with and without the optional icase flag (default false)
@@ -449,6 +454,9 @@ mod tests {
         let trixie = "deb 10.0p1 7+deb13u3";
         let banner = "SSH-2.0-OpenSSH_10.0p2 Debian-7+deb13u4";
         assert_eq!(distro_backport(banner, trixie), "fixed");
+        let trusty = "ubuntu 6.6p1 2ubuntu2.8";
+        let banner = "SSH-2.0-OpenSSH_6.6.1p1 Ubuntu-2ubuntu2.13";
+        assert_eq!(distro_backport(banner, trusty), "fixed");
         // Same numbers, other family or other upstream version: not the fixed package.
         assert_eq!(status("9.2p1 Ubuntu-2ubuntu13"), "unfixed");
         assert_eq!(status("9.6p1 Debian-9"), "unfixed");
