@@ -274,12 +274,17 @@ fn distro_backport(banner: &str, fixes: &str) -> String {
         if fam != family {
             return false;
         }
+        // Ubuntu releases share upstream versions: a noble package is not fixed by a jammy one.
+        let other = release_series(first);
+        if series.is_some() && other.is_some() && other != series {
+            return false;
+        }
         if version == upstream {
             return first == "*" || revision >= revision_numbers(first);
         }
         // A release that moved to a newer upstream version after the fix carries it too.
         series.is_some()
-            && release_series(first) == series
+            && other == series
             && revision_numbers(version) < revision_numbers(upstream)
     });
     if fixed { "fixed" } else { "unfixed" }.into()
@@ -549,6 +554,11 @@ mod tests {
         assert_eq!(later("9.18.30-0ubuntu0.24.04.2-Ubuntu"), "unfixed");
         assert_eq!(later("9.18.24-1~deb12u1-Debian"), "unfixed");
         assert_eq!(later("9.18.33-1~deb12u2-Debian"), "fixed");
+        let shared = "ubuntu 9.18.39 0ubuntu0.22.04.3; ubuntu 9.18.39 0ubuntu0.24.04.3";
+        let release = |b: &str| distro_backport(b, shared);
+        assert_eq!(release("9.18.39-0ubuntu0.24.04.2-Ubuntu"), "unfixed");
+        assert_eq!(release("9.18.39-0ubuntu0.24.04.3-Ubuntu"), "fixed");
+        assert_eq!(release("9.18.39-0ubuntu0.22.04.3-Ubuntu"), "fixed");
         assert_eq!(check("9.16.48-Debian"), "unknown");
         assert_eq!(check("9.10.3-P4-Ubuntu"), "unknown");
         assert_eq!(check("9.16.23-RH"), "unknown");
