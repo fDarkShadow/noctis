@@ -1,4 +1,9 @@
 {
+  "wordpress-advanced-iframe/CVE-2025-1440.yaml": "c16120d0d31f10fe1be431b29a1b7be56e50517beace8a2a185927522b426004",
+  "wordpress-piraeus-bank-gateway/CVE-2025-14460.yaml": "4dd529cf2eae5355222fb740bc0920976d29d610e8aba68429dcd5868b14aa35",
+  "wordpress-secure-copy-content-protection/CVE-2025-14442.yaml": "1b71103ad3abf944c7953bc6b0ecd5b94d51eb9430b86d35ae20692db12e288b",
+  "wordpress-wp-paypal/CVE-2025-14463.yaml": "8a3faace16685c7462bf424515beaebe124e435b71202d3cb839c28c56e85228",
+  "wordpress-xendit-payment/CVE-2025-14461.yaml": "5ae884d1a8da17f6b42ba43d535e1add6d3ec9bf6d689a2a61dc917556afcfaa",
   "nocodb/CVE-2025-27506.yaml": "bacbfdde13786076787d9fb3d6d4325413ae431a0918d24668c993dab9ea91e3",
   "wordpress-6storage-rentals/CVE-2025-67623.yaml": "5e99ee16715ebc9c33afdbba02be6d0c66f08b25e1c173dbae58dd689dc76b75",
   "wordpress-g-ffl-cockpit/CVE-2025-12720.yaml": "f74c5145a8b9188b98345eb928ecefff7a0be2cd56524acef831332bef9490c2",
