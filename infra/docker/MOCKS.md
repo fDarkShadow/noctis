@@ -649,6 +649,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## alist-mock
 - alist/CVE-2024-47067
 
+## allada-edd-saoshyant-mock
+- wordpress-allada-tshirt-designer/CVE-2025-22363
+- wordpress-cf7-google-sheets-connector/CVE-2025-22686
+- wordpress-easy-digital-downloads/CVE-2025-2252
+- wordpress-inet-webkit/CVE-2025-22629
+- wordpress-saoshyant-page-builder/CVE-2025-22560
+
 ## allegro-rompager-6786-mock
 - allegro-rompager/CVE-2013-6786
 
@@ -6994,6 +7001,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - filerise/CVE-2026-57489
 - filerise/CVE-2026-57492
 - filerise/CVE-2026-61843
+
+## filter-plus-orderconvo-mock
+- wordpress-appointment-booking-calendar/CVE-2025-13317
+- wordpress-ays-chatgpt-assistant/CVE-2025-13381
+- wordpress-booking-calendar-contact-form/CVE-2025-13318
+- wordpress-filter-plus/CVE-2025-13314
+- wordpress-orderconvo/CVE-2025-13389
 
 ## finderview-api-callback-xss-mock
 - finderview/finderview-api-callback-xss
@@ -19936,6 +19950,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-unify/CVE-2025-13529
 - wordpress-wp-social/CVE-2025-13620
 - wordpress-zigaform-calculator/CVE-2025-13696
+
+## lot6473-wp-mock
+- wordpress-frontend-post-submission/CVE-2025-14913
+- wordpress-invoice-payment-for-woocommerce/CVE-2025-14971
+- wordpress-listeo-core/CVE-2025-14938
+- wordpress-miniorange-sms-order-notification/CVE-2025-14948
+- wordpress-peachpay-for-woocommerce/CVE-2025-14978
 
 ## lot654-multi-mock
 - joomla-balbooa-forms/CVE-2021-47930

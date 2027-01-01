@@ -195,6 +195,7 @@ group "default" {
     "alienvault-ossim-mock",
     "alienvault-ossim-tele-compress-mock",
     "alist-mock",
+    "allada-edd-saoshyant-mock",
     "allegro-rompager-6786-mock",
     "allegro-rompager-mock",
     "allocpsa-sessid-xss-mock",
@@ -1863,6 +1864,7 @@ group "default" {
     "filemaker-pro-auth-mock",
     "filemaker-tcp-detect-mock",
     "filerise-mock",
+    "filter-plus-orderconvo-mock",
     "finderview-api-callback-xss-mock",
     "finderview-detect-mock",
     "finecms-mock",
@@ -3298,6 +3300,7 @@ group "default" {
     "lot6437-wp-mock",
     "lot6443-wp-mock",
     "lot6462-wp-mock",
+    "lot6473-wp-mock",
     "lot654-multi-mock",
     "lot678-sqli-mock",
     "lot682-sqli-mock",
@@ -9565,6 +9568,15 @@ target "alist-mock" {
   context    = "../docker/alist-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/alist-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "allada-edd-saoshyant-mock" {
+  name       = "allada-edd-saoshyant-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/allada-edd-saoshyant-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/allada-edd-saoshyant-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -24503,6 +24515,15 @@ target "filerise-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "filter-plus-orderconvo-mock" {
+  name       = "filter-plus-orderconvo-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/filter-plus-orderconvo-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/filter-plus-orderconvo-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "finderview-api-callback-xss-mock" {
   name       = "finderview-api-callback-xss-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -37340,6 +37361,15 @@ target "lot6462-wp-mock" {
   context    = "../docker/lot6462-wp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/lot6462-wp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "lot6473-wp-mock" {
+  name       = "lot6473-wp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lot6473-wp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lot6473-wp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
