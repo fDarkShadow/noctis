@@ -3,7 +3,8 @@
 
 LOT_MODE: vuln | patched | inactive (plugin files present, plugins not loaded) |
 emptyexport (vulnerable, export file holds the header only) | stalereadme (fixed Piraeus
-release whose "Stable tag" lags behind the changelog) | absent (no such plugin) |
+release whose "Stable tag" lags behind the changelog) | patchedinplace (old readme,
+fixed Piraeus and Xendit handlers) | absent (no such plugin) |
 catchall (every path returns the same export with rows).
 """
 import os
@@ -14,7 +15,8 @@ from mocklib import serve
 
 MODE = os.environ.get("LOT_MODE", "patched")
 VULN = MODE in ("vuln", "inactive", "emptyexport")
-ACTIVE = MODE in ("vuln", "patched", "emptyexport", "stalereadme")
+OLD_README = VULN or MODE == "patchedinplace"
+ACTIVE = MODE in ("vuln", "patched", "emptyexport", "stalereadme", "patchedinplace")
 
 # slug: (readme name, title, vulnerable version, fixed version)
 PLUGINS = {
@@ -51,7 +53,7 @@ class Handler(BaseHTTPRequestHandler):
     def _readme(self, path):
         for slug, (name, title, old, new) in PLUGINS.items():
             if path == "/wp-content/plugins/%s/%s" % (slug, name):
-                version = old if VULN else new
+                version = old if OLD_README else new
                 stable = version
                 if MODE == "stalereadme" and slug == "woo-payment-gateway-for-piraeus-bank":
                     stable = "1.7.1"
