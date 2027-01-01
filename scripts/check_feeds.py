@@ -817,6 +817,22 @@ def check_eregmatch_array_guard(paths: list[str]) -> list[str]:
     return errors
 
 
+def check_set_var_comment(paths: list[str]) -> list[str]:
+    """`var_value: #{ ... }` is not a Rhai map: in YAML `#` starts a comment, so
+    the variable is set to `()` and reading a field of it aborts the test."""
+    errors = []
+    for path in paths:
+        rel = os.path.relpath(path, REPO_ROOT)
+        with open(path) as f:
+            for i, line in enumerate(f, 1):
+                if re.match(r"\s*(- )?var_value:\s*#", line):
+                    errors.append(
+                        f"{rel}:{i}: `var_value: #...` is a YAML comment, the value is empty: "
+                        f"write a YAML map, `{{key: value}}`"
+                    )
+    return errors
+
+
 def main() -> int:
     write = "--write" in sys.argv
 
@@ -850,6 +866,7 @@ def main() -> int:
     errors.extend(check_regex_arg_order(feed_paths() + common_paths()))
     errors.extend(check_byte_offset_sub_string(feed_paths() + common_paths()))
     errors.extend(check_eregmatch_array_guard(feed_paths() + common_paths()))
+    errors.extend(check_set_var_comment(feed_paths() + common_paths()))
     errors.extend(check_loop_sources(feed_paths() + common_paths()))
     errors.extend(check_negated_match_guard(feed_paths() + common_paths()))
     errors.extend(check_http_tls_insecure(feed_paths()))
