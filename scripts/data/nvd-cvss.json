@@ -10767,6 +10767,11 @@
   "CVE-2025-66125": {"primary":[],"secondary":[5.3]},
   "CVE-2025-66126": {"primary":[],"secondary":[5.3]},
   "CVE-2025-66127": {"primary":[],"secondary":[5.3]},
+  "CVE-2025-66128": {"primary":[],"secondary":[5.3]},
+  "CVE-2025-66129": {"primary":[],"secondary":[5.3]},
+  "CVE-2025-66130": {"primary":[],"secondary":[5.3]},
+  "CVE-2025-66131": {"primary":[],"secondary":[5.3]},
+  "CVE-2025-66132": {"primary":[],"secondary":[5.3]},
   "CVE-2025-67495": {"primary":[],"secondary":[8.0]},
   "CVE-2025-6495": {"primary":[],"secondary":[7.5]},
   "CVE-2025-65112": {"primary":[9.8],"secondary":[9.4]},
@@ -12597,5 +12602,10 @@
   "CVE-2025-64634": {"primary":[],"secondary":[5.3]},
   "CVE-2025-64635": {"primary":[],"secondary":[5.3]},
   "CVE-2025-64636": {"primary":[],"secondary":[5.3]},
-  "CVE-2025-64638": {"primary":[],"secondary":[5.3]}
+  "CVE-2025-64638": {"primary":[],"secondary":[5.3]},
+  "CVE-2025-64639": {"primary":[],"secondary":[5.3]},
+  "CVE-2025-66059": {"primary":[],"secondary":[5.3]},
+  "CVE-2025-66060": {"primary":[],"secondary":[5.3]},
+  "CVE-2025-66071": {"primary":[],"secondary":[5.3]},
+  "CVE-2025-66072": {"primary":[],"secondary":[5.3]}
 }
