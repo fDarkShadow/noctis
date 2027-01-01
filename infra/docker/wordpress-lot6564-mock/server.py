@@ -4,6 +4,7 @@
 MOCK_PLUGIN  slug of the plugin served
 MOCK_MODE    vuln | patched | other (readme of another plugin) | exposed (bitfire: folder listing and config served)
              | catchall (every path answers with the same BitFire-like configuration)
+             | catchconfig (bitfire: folder listing, and any bitfire_* config.ini answers, listed or not)
 """
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -46,11 +47,12 @@ class Handler(BaseHTTPRequestHandler):
                 title, contributors = "=== Another Plugin ===", "someone"
             version = fixed if MODE == "patched" else affected
             return self._send(200, f"{title}\nContributors: {contributors}\nStable tag: {version}\n\n== Description ==\n", "text/plain")
-        if MODE == "exposed" and PLUGIN == "bitfire":
+        if MODE in ("exposed", "catchconfig") and PLUGIN == "bitfire":
             if path == "/wp-content/plugins/":
                 return self._send(200, "<html><head><title>Index of /wp-content/plugins</title></head><body>"
                                        f'<a href="bitfire/">bitfire/</a><a href="{FOLDER}/">{FOLDER}/</a></body></html>')
-            if path == f"/wp-content/plugins/{FOLDER}/config.ini":
+            if path == f"/wp-content/plugins/{FOLDER}/config.ini" or (
+                    MODE == "catchconfig" and path.startswith("/wp-content/plugins/bitfire_") and path.endswith("/config.ini")):
                 return self._send(200, CONFIG, "text/plain")
         return self._send(404, "Not found", "text/plain")
 
