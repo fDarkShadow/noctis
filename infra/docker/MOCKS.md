@@ -20291,6 +20291,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## lwt-mock
 - learning-with-texts/CVE-2024-41572
 
+## lxd-mock
+- lxd/CVE-2025-54291
+
 ## lyrion-mock
 - logitech-media-server/CVE-2026-50234
 
@@ -22882,6 +22885,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## nameko-webmail-mock
 - nameko-webmail/nameko-webmail-fontsize-xss
+
+## namelessmc-mock
+- namelessmc/CVE-2025-54118
 
 ## nango-orchestrator-mock
 - nango/CVE-2026-125759
@@ -33674,6 +33680,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-job-board-light/CVE-2025-31834
 - wordpress-review-manager/CVE-2025-31836
 - wordpress-viral-loops-wp-integration/CVE-2025-31842
+
+## wordpress-lot6525-mock
+- wordpress-hestia/CVE-2025-53986
+- wordpress-motors/CVE-2025-54691
 
 ## wordpress-lot69-mock
 - wordpress-atomlab/CVE-2026-39590

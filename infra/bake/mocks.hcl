@@ -3359,6 +3359,7 @@ group "default" {
     "luxcal-dloader-mock",
     "luxcal-sqli-mock",
     "lwt-mock",
+    "lxd-mock",
     "lyrion-mock",
     "lyris-5188-mock",
     "maccms-mock",
@@ -3819,6 +3820,7 @@ group "default" {
     "nakid-kcfinder-xss-mock",
     "nakivo-mock",
     "nameko-webmail-mock",
+    "namelessmc-mock",
     "nango-orchestrator-mock",
     "nango-runner-mock",
     "nanocms-pagesdata-mock",
@@ -6868,6 +6870,7 @@ group "default" {
     "wordpress-lot6494-mock",
     "wordpress-lot6495-mock",
     "wordpress-lot6497-mock",
+    "wordpress-lot6525-mock",
     "wordpress-lot69-mock",
     "wordpress-lot76-mock",
     "wordpress-lot85-mock",
@@ -37950,6 +37953,15 @@ target "lwt-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "lxd-mock" {
+  name       = "lxd-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lxd-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lxd-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "lyrion-mock" {
   name       = "lyrion-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -42066,6 +42078,15 @@ target "nameko-webmail-mock" {
   context    = "../docker/nameko-webmail-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/nameko-webmail-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "namelessmc-mock" {
+  name       = "namelessmc-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/namelessmc-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/namelessmc-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -69363,6 +69384,15 @@ target "wordpress-lot6497-mock" {
   context    = "../docker/wordpress-lot6497-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-lot6497-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-lot6525-mock" {
+  name       = "wordpress-lot6525-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-lot6525-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-lot6525-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
