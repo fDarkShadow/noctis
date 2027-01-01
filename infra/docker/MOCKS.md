@@ -3663,6 +3663,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - cloakbrowser/CVE-2026-45727
 
 ## clockify-lite-mock
+- wordpress-clockinator-lite/CVE-2025-31777
 - wordpress-clockinator-lite/CVE-2026-124815
 
 ## cloudclassroom-cve-2025-26198-mock
@@ -14167,6 +14168,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-ai-wp-writer/CVE-2024-30459
 - wordpress-aio-contact/CVE-2024-54218
 - wordpress-aio-contact/CVE-2024-54219
+- wordpress-aio-performance-accelerator/CVE-2025-31788
 - wordpress-air-supply-theme/CVE-2025-69110
 - wordpress-ait-csv-import-export/CVE-2020-36849
 - wordpress-aiwu/CVE-2026-65507
@@ -14370,6 +14372,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-client-dash/CVE-2024-33652
 - wordpress-clink-gateway/CVE-2026-66431
 - wordpress-cloak-affiliate-links/CVE-2024-1308
+- wordpress-clockinator-lite/CVE-2025-31777
 - wordpress-clockinator-lite/CVE-2026-124815
 - wordpress-clothing69-theme/CVE-2026-65571
 - wordpress-cloudflare-cache-purge/CVE-2025-22332
@@ -15231,6 +15234,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-photo-gallery/CVE-2025-2269
 - wordpress-photo-image-gallery/CVE-2025-27291
 - wordpress-photography-theme/CVE-2025-64217
+- wordpress-pickplugins-question-answer/CVE-2025-31810
 - wordpress-picu/CVE-2026-104406
 - wordpress-pie-forms/CVE-2024-11436
 - wordpress-pie-forms/CVE-2025-12528
@@ -15477,6 +15481,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-simple-fields/CVE-2013-7476
 - wordpress-simple-file-list/CVE-2020-36847
 - wordpress-simple-html-sitemap/CVE-2024-32574
+- wordpress-simple-html-sitemap/CVE-2025-31822
+- wordpress-simple-icons/CVE-2025-31786
 - wordpress-simple-login-log/CVE-2025-49438
 - wordpress-simple-membership/CVE-2016-10884
 - wordpress-simple-membership/CVE-2019-14328
@@ -27708,6 +27714,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## simple-form-mock
 - simple-form/simple-form-mail-relaying
 - simple-form/simple-form-subject-mail-relaying
+
+## simple-icons-mock
+- wordpress-simple-icons/CVE-2025-31786
 
 ## simple-invoices-4932-mock
 - simple-invoices/CVE-2012-4932

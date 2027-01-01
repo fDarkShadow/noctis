@@ -5297,6 +5297,7 @@ group "default" {
     "simple-flash-video-xss-mock",
     "simple-form-ajax-mock",
     "simple-form-mock",
+    "simple-icons-mock",
     "simple-invoices-4932-mock",
     "simple-job-board-ajax-mock",
     "simple-job-script-mock",
@@ -55241,6 +55242,15 @@ target "simple-form-mock" {
   context    = "../docker/simple-form-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/simple-form-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "simple-icons-mock" {
+  name       = "simple-icons-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/simple-icons-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/simple-icons-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
