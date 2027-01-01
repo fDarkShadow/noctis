@@ -36234,6 +36234,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-hurrytimer/CVE-2025-53255
 - wordpress-icount/CVE-2025-53295
 
+## wp-lot6530-mock
+- wordpress-classic-widgets-block-widgets/CVE-2025-58029
+- wordpress-dricub-theme/CVE-2025-58004
+- wordpress-javo-core/CVE-2025-58003
+- wordpress-memberful/CVE-2025-58000
+- wordpress-wp-events-manager/CVE-2025-57987
+
 ## wp-lot711-2026-mock
 - wordpress-apptha-slider-gallery/CVE-2017-20248
 - wordpress-kittycatfish/CVE-2017-20246
