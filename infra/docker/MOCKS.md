@@ -10231,6 +10231,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-curcy/CVE-2024-13320
 - wordpress-custom-database-tables/CVE-2025-22539
 - wordpress-custom-field-finder/CVE-2024-33641
+- wordpress-custom-login-url/CVE-2025-58969
 - wordpress-customer-area/CVE-2025-60201
 - wordpress-cyber-new-slider/CVE-2025-23630
 - wordpress-data-guards/CVE-2025-23828
@@ -10667,6 +10668,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-nextend-social-login-pro/CVE-2025-1061
 - wordpress-nexter-blocks/CVE-2025-54739
 - wordpress-nifty-theme/CVE-2026-27429
+- wordpress-ninja-charts/CVE-2025-58797
 - wordpress-ninja-forms-uploads/CVE-2026-81773
 - wordpress-ninja-tables/CVE-2024-23504
 - wordpress-noisa-theme/CVE-2025-60039
@@ -10704,6 +10706,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-payment-qr-woo/CVE-2025-31000
 - wordpress-paypal-express-checkout/CVE-2025-46499
 - wordpress-pdf-for-woocommerce/CVE-2026-109220
+- wordpress-pdf-generator-for-wp/CVE-2025-58978
 - wordpress-pdf-image-generator/CVE-2024-9241
 - wordpress-pedalo-connector/CVE-2024-9822
 - wordpress-pedalo-connector/CVE-2024-9822-active
@@ -10841,6 +10844,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-seafood-company-theme/CVE-2025-69122
 - wordpress-search-analytics/CVE-2024-9209
 - wordpress-search-and-replace/CVE-2024-38759
+- wordpress-searchpro/CVE-2025-58979
 - wordpress-secure-copy-content-protection/CVE-2024-33587
 - wordpress-seil-theme/CVE-2025-53242
 - wordpress-sell-downloads/CVE-2025-68850
@@ -11064,6 +11068,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wemusic-theme/CVE-2025-53585
 - wordpress-whatscart/CVE-2025-31056
 - wordpress-whydonate/CVE-2025-10186
+- wordpress-wide-banner/CVE-2025-58919
 - wordpress-widget-google-reviews/CVE-2025-12499
 - wordpress-widget-logic-visual/CVE-2025-68842
 - wordpress-widgetkit-pro/CVE-2025-46494
