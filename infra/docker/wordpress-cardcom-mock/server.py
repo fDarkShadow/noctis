@@ -39,7 +39,8 @@ class Handler(BaseHTTPRequestHandler):
             self._send(200, "=== %s ===\nContributors: vendor\nStable tag: %s\n" % (TITLE, VERSION))
             return
         args = parse_qs(url.query)
-        if url.path == PREFIX + "/" and args.get("wc-api") == ["WC_Gateway_Cardcom"]:
+        if (url.path == PREFIX + "/" and args.get("wc-api") == ["WC_Gateway_Cardcom"]
+                and args.get("cardcomListener") == ["cardcom_cancel"] and args.get("order_id") == ["0"]):
             if MODE == "vuln":
                 self._send(200, "-1", [("User-Agent", "Cardcom")])
             elif MODE == "patched":
