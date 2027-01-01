@@ -1186,6 +1186,7 @@ group "default" {
     "cve-2025-lot6470-mock",
     "cve-2025-lot6481-mock",
     "cve-2025-lot6524-mock",
+    "cve-2025-lot6545-mock",
     "cve-2026-lot165-mock",
     "cve-2026-lot231-mock",
     "cve-2026-lot232-mock",
@@ -1554,6 +1555,7 @@ group "default" {
     "download-counter-mock",
     "download-manager-2098-mock",
     "download-manager-password-leak-mock",
+    "download-media-library-62114-mock",
     "dragonfly-mock",
     "draytek-41591-mock",
     "draytek-50994-mock",
@@ -6423,6 +6425,7 @@ group "default" {
     "winsatan-ftp-mock",
     "winstone-mock",
     "winter-dusk-mock",
+    "wiremo-62092-mock",
     "wisecampaign-mock",
     "wisegiga-nas-detect-mock",
     "wisegiga-nas-mock",
@@ -6877,6 +6880,7 @@ group "default" {
     "wordpress-lot6497-mock",
     "wordpress-lot6525-mock",
     "wordpress-lot6539-mock",
+    "wordpress-lot6548-mock",
     "wordpress-lot69-mock",
     "wordpress-lot76-mock",
     "wordpress-lot85-mock",
@@ -7456,6 +7460,7 @@ group "default" {
     "wp-lot6523-mock",
     "wp-lot6530-mock",
     "wp-lot6534-mock",
+    "wp-lot6549-mock",
     "wp-lot711-2026-mock",
     "wp-ltl-status-reflect-mock",
     "wp-mailpoet-4725-mock",
@@ -18515,6 +18520,15 @@ target "cve-2025-lot6524-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "cve-2025-lot6545-mock" {
+  name       = "cve-2025-lot6545-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cve-2025-lot6545-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cve-2025-lot6545-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "cve-2026-lot165-mock" {
   name       = "cve-2026-lot165-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -21806,6 +21820,15 @@ target "download-manager-password-leak-mock" {
   context    = "../docker/download-manager-password-leak-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/download-manager-password-leak-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "download-media-library-62114-mock" {
+  name       = "download-media-library-62114-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/download-media-library-62114-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/download-media-library-62114-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -65373,6 +65396,15 @@ target "winter-dusk-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wiremo-62092-mock" {
+  name       = "wiremo-62092-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wiremo-62092-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wiremo-62092-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wisecampaign-mock" {
   name       = "wisecampaign-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -69456,6 +69488,15 @@ target "wordpress-lot6539-mock" {
   context    = "../docker/wordpress-lot6539-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-lot6539-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-lot6548-mock" {
+  name       = "wordpress-lot6548-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-lot6548-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-lot6548-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -74667,6 +74708,15 @@ target "wp-lot6534-mock" {
   context    = "../docker/wp-lot6534-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-lot6534-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-lot6549-mock" {
+  name       = "wp-lot6549-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-lot6549-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-lot6549-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
