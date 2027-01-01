@@ -5618,6 +5618,7 @@ group "default" {
     "surgemail-web-interface-detect-mock",
     "surrealdb-63757-mock",
     "survey-and-poll-mock",
+    "surveyjs-ulike-detheme-mock",
     "surya-mock",
     "suse-sdbsearch-mock",
     "sv100-companion-mock",
@@ -6454,6 +6455,7 @@ group "default" {
     "wordpress-2025-lot6069-mock",
     "wordpress-2025-lot6324-mock",
     "wordpress-2025-lot6422-mock",
+    "wordpress-2025-lot6486-mock",
     "wordpress-2026-lot112-mock",
     "wordpress-2026-lot128-mock",
     "wordpress-2026-lot139-mock",
@@ -58105,6 +58107,15 @@ target "survey-and-poll-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "surveyjs-ulike-detheme-mock" {
+  name       = "surveyjs-ulike-detheme-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/surveyjs-ulike-detheme-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/surveyjs-ulike-detheme-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "surya-mock" {
   name       = "surya-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -65598,6 +65609,15 @@ target "wordpress-2025-lot6422-mock" {
   context    = "../docker/wordpress-2025-lot6422-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-2025-lot6422-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-2025-lot6486-mock" {
+  name       = "wordpress-2025-lot6486-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-2025-lot6486-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-2025-lot6486-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
