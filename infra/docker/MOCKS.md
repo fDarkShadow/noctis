@@ -35265,6 +35265,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-crowdfunding-xss-mock
 - wordpress-crowdfunding-for-woocommerce/CVE-2025-32628
 
+## wp-cryokey-has-mock
+- wordpress-cryokey/CVE-2025-2477
+- wordpress-highlight-and-share/CVE-2025-67586
+
 ## wp-css-compress-lfi-mock
 - wordpress-wp-css/wp-css-compress-lfi
 
@@ -36787,10 +36791,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-plugin-readme-mock
 - wordpress-addonify-quick-view/CVE-2025-68578
+- wordpress-atarim-visual-collaboration/CVE-2025-60187
 - wordpress-bbp-core/CVE-2025-68572
 - wordpress-foodbook/CVE-2025-60125
 - wordpress-fv-all-in-one-seo-pack/CVE-2025-68579
 - wordpress-gsheetconnector-wpforms/CVE-2025-67570
+- wordpress-pagelayer/CVE-2025-4223
+- wordpress-relevanssi/CVE-2025-5016
 - wordpress-salesmanago/CVE-2025-68571
 - wordpress-wappointment/CVE-2025-68575
 - wordpress-wedos-global/CVE-2025-60130
