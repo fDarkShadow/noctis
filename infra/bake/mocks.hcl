@@ -6624,6 +6624,7 @@ group "default" {
     "wordpress-cardcom-mock",
     "wordpress-cargo-events-2026-mock",
     "wordpress-ce21-aihub-felan-mock",
+    "wordpress-cf7-delete-mock",
     "wordpress-cf7-salesforce-mock",
     "wordpress-cf7-upload-mock",
     "wordpress-cf7integrations-6445-mock",
@@ -67222,6 +67223,15 @@ target "wordpress-ce21-aihub-felan-mock" {
   context    = "../docker/wordpress-ce21-aihub-felan-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-ce21-aihub-felan-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-cf7-delete-mock" {
+  name       = "wordpress-cf7-delete-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-cf7-delete-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-cf7-delete-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

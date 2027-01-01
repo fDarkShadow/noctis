@@ -890,6 +890,7 @@
   "wordpress-hkdev-maintenance-mode/CVE-2024-32708.yaml": "0d2227423d0e0406779d6c90c2c3a4a71c0d9e656e77165073c94e35d642ac19",
   "wordpress-wp-migration-duplicator/CVE-2024-31254.yaml": "55440fc7d407b8c5e4b6281c601885c9b20530ee99d79f37d6de42d83e118049",
   "changedetection/CVE-2024-23329.yaml": "80afac8c5952a3d1567cd1b07b446ea91d0c0424d762c7e9681a06e97299200c",
+  "wordpress-drag-and-drop-multiple-file-upload-contact-form-7/CVE-2025-14457.yaml": "760b83ead5b6610927f759a4165b4c91917afd5ed1e9b80e825b5dd0d0d72a4d",
   "wordpress-drag-and-drop-multiple-file-upload-contact-form-7/CVE-2025-14842.yaml": "ecf3faad267ebd8c3cf34d806ffa57c61d694009942b958c91dd21a30fd1a32c",
   "wordpress-drag-and-drop-multiple-file-upload-contact-form-7/CVE-2024-12267.yaml": "e0f6910186300a2c1e200bbf3a854cd46d4fcf367230b8452630a509553e50b1",
   "wordpress-drag-and-drop-multiple-file-upload-contact-form-7/CVE-2024-3717.yaml": "bae30284aff20cafacd33b2d0fe9c54544d9cbe1e5bb8645a634316d47ad52e2",
