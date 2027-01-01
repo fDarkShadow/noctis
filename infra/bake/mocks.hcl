@@ -419,6 +419,7 @@ group "default" {
     "autobangumi-mock",
     "autoglot-venipak-mock",
     "autogpt-mock",
+    "autokeyword-topbar-mock",
     "automad-mock",
     "automation360-mock",
     "autonomic-controls-detect-mock",
@@ -11570,6 +11571,15 @@ target "autogpt-mock" {
   context    = "../docker/autogpt-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/autogpt-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "autokeyword-topbar-mock" {
+  name       = "autokeyword-topbar-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/autokeyword-topbar-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/autokeyword-topbar-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
