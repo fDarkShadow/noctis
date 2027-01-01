@@ -109,6 +109,7 @@ group "default" {
     "advantech-deviceon-mock",
     "advantech-eki-mock",
     "advantech-eki6333-mock",
+    "advantech-iview-mock",
     "advantech-mesr901-mock",
     "advantech-mock",
     "advantech-webaccess-detect-mock",
@@ -4023,6 +4024,7 @@ group "default" {
     "obm-mock",
     "obot-token-request-mock",
     "ocean12-membership-mock",
+    "oceanpayment-wp-mock",
     "ocportal-mock",
     "ocs-inventory-mock",
     "octagon-thembay-lfi-mock",
@@ -4789,6 +4791,7 @@ group "default" {
     "pulse-secure-mock",
     "pumukit-version-mock",
     "punbb-install-xss-mock",
+    "puneethreddy-register-xss-mock",
     "puppet-enterprise-detect-mock",
     "puppet-server-mock",
     "purolator-tforce-freight-mock",
@@ -6806,6 +6809,7 @@ group "default" {
     "wordpress-lot6318-mock",
     "wordpress-lot634-mock",
     "wordpress-lot638-mock",
+    "wordpress-lot6448-mock",
     "wordpress-lot69-mock",
     "wordpress-lot76-mock",
     "wordpress-lot85-mock",
@@ -7752,6 +7756,7 @@ group "default" {
     "zimbra-admin-console-detect-mock",
     "zimbra-mock",
     "zimbra-restfilter-mock",
+    "zip-attachments-wp-mock",
     "zipcode-protect-mock",
     "ziproxy-2350-mock",
     "ziproxy-mock",
@@ -8761,6 +8766,15 @@ target "advantech-eki6333-mock" {
   context    = "../docker/advantech-eki6333-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/advantech-eki6333-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "advantech-iview-mock" {
+  name       = "advantech-iview-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/advantech-iview-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/advantech-iview-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -43792,6 +43806,15 @@ target "ocean12-membership-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "oceanpayment-wp-mock" {
+  name       = "oceanpayment-wp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/oceanpayment-wp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/oceanpayment-wp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "ocportal-mock" {
   name       = "ocportal-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -50646,6 +50669,15 @@ target "punbb-install-xss-mock" {
   context    = "../docker/punbb-install-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/punbb-install-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "puneethreddy-register-xss-mock" {
+  name       = "puneethreddy-register-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/puneethreddy-register-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/puneethreddy-register-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -68716,6 +68748,15 @@ target "wordpress-lot638-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-lot6448-mock" {
+  name       = "wordpress-lot6448-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-lot6448-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-lot6448-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-lot69-mock" {
   name       = "wordpress-lot69-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -77219,6 +77260,15 @@ target "zimbra-restfilter-mock" {
   context    = "../docker/zimbra-restfilter-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/zimbra-restfilter-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "zip-attachments-wp-mock" {
+  name       = "zip-attachments-wp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/zip-attachments-wp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/zip-attachments-wp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
