@@ -10074,6 +10074,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - userpro/CVE-2025-22322
 - userpro/CVE-2025-4187
 - vilo/CVE-2024-40088
+- vllm/CVE-2025-6920
 - vodafone-h500s/CVE-2022-4985
 - widgetize-pages-light/CVE-2025-22313
 - wordpress-123-chat-videochat/CVE-2024-7869
@@ -10133,6 +10134,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-anps-theme-plugin/CVE-2024-13812
 - wordpress-anything-popup/CVE-2025-39397
 - wordpress-appointment-buddy/CVE-2025-25099
+- wordpress-arcane-theme/CVE-2025-69031
 - wordpress-arconix-faq/CVE-2025-32531
 - wordpress-arconix-shortcodes/CVE-2025-47673
 - wordpress-ark-core/CVE-2025-26970
@@ -10270,6 +10272,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-crawlomatic/CVE-2025-4389
 - wordpress-crawlomatic/CVE-2025-49294
 - wordpress-creative-mail/CVE-2026-3985
+- wordpress-creator-lms/CVE-2025-69359
 - wordpress-crete-core/CVE-2025-69305
 - wordpress-crudlab-facebook-like-box/CVE-2025-23814
 - wordpress-crudlab-scroll-to-top/CVE-2025-22774
@@ -10807,6 +10810,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-pretty-url/CVE-2025-22564
 - wordpress-prevent-direct-access/CVE-2025-3923
 - wordpress-primer-mydata/CVE-2025-53575
+- wordpress-primer-mydata/CVE-2025-69325
 - wordpress-print-and-ship/CVE-2025-48081
 - wordpress-printy-theme/CVE-2026-54858
 - wordpress-privatecontent/CVE-2025-26966
@@ -27849,6 +27853,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## shipmozo-tracking-mock
 - wordpress-webparex/CVE-2025-27293
+
+## shopmagic-preferences-mock
+- wordpress-shopmagic/CVE-2025-69093
 
 ## shopper-mock
 - wordpress-shopper/CVE-2025-31534

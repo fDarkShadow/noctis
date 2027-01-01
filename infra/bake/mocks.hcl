@@ -5271,6 +5271,7 @@ group "default" {
     "shinobi-82448-mock",
     "shipment-tracker-24586-mock",
     "shipmozo-tracking-mock",
+    "shopmagic-preferences-mock",
     "shopper-mock",
     "shopplus-mock",
     "shopzilla-search-xss-mock",
@@ -55080,6 +55081,15 @@ target "shipmozo-tracking-mock" {
   context    = "../docker/shipmozo-tracking-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/shipmozo-tracking-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "shopmagic-preferences-mock" {
+  name       = "shopmagic-preferences-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/shopmagic-preferences-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/shopmagic-preferences-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
