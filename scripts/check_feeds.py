@@ -493,6 +493,22 @@ def check_flattened_result_refs(paths: list[str]) -> list[str]:
     return errors
 
 
+def check_set_var_comment(paths: list[str]) -> list[str]:
+    """`var_value: #{ ... }` is not a Rhai map: in YAML `#` starts a comment, so
+    the variable is set to `()` and reading a field of it aborts the test."""
+    errors = []
+    for path in paths:
+        rel = os.path.relpath(path, REPO_ROOT)
+        with open(path) as f:
+            for i, line in enumerate(f, 1):
+                if re.match(r"\s*(- )?var_value:\s*#", line):
+                    errors.append(
+                        f"{rel}:{i}: `var_value: #...` is a YAML comment, the value is empty: "
+                        f"write a YAML map, `{{key: value}}`"
+                    )
+    return errors
+
+
 LOOP_SOURCES = ("over", "over_expr", "count")
 
 
@@ -817,20 +833,21 @@ def check_eregmatch_array_guard(paths: list[str]) -> list[str]:
     return errors
 
 
-def check_ssh_banner_backports(paths: list[str]) -> list[str]:
+def check_banner_backports(paths: list[str]) -> list[str]:
     """Distributions backport fixes and keep the upstream version: a feed that reads the
-    version from an OpenSSH banner must ask `distro_backport()` before reporting."""
+    version from an OpenSSH or Exim banner must ask `distro_backport()` before reporting."""
     errors = []
     for path in paths:
         with open(path) as f:
             text = f.read()
         # `OpenSSH_([0-9]…`: the version is being captured, not merely mentioned.
-        if "OpenSSH_([0-9]" in text and "distro_backport(" not in text:
+        captured = ("OpenSSH_([0-9]", "ESMTP Exim ([0-9]")
+        if any(c in text for c in captured) and "distro_backport(" not in text:
             # A FreeBSD-only feed compares the date of the FreeBSD build suffix itself.
             if "FreeBSD-([0-9]" in text:
                 continue
             errors.append(
-                f"{os.path.relpath(path, REPO_ROOT)}: compares an OpenSSH banner version "
+                f"{os.path.relpath(path, REPO_ROOT)}: compares a banner version "
                 f"without `distro_backport()` (backported fixes must not be reported)"
             )
     return errors
@@ -862,6 +879,7 @@ def main() -> int:
     errors.extend(check_includes(feed_paths()))
     errors.extend(check_literal_fields(feed_paths() + common_paths()))
     errors.extend(check_condition_templates(feed_paths() + common_paths()))
+    errors.extend(check_set_var_comment(feed_paths() + common_paths()))
     errors.extend(check_categories(feed_paths()))
     errors.extend(check_descriptions(feed_paths()))
     errors.extend(check_provenance(feed_paths() + common_paths()))
@@ -869,7 +887,7 @@ def main() -> int:
     errors.extend(check_regex_arg_order(feed_paths() + common_paths()))
     errors.extend(check_byte_offset_sub_string(feed_paths() + common_paths()))
     errors.extend(check_eregmatch_array_guard(feed_paths() + common_paths()))
-    errors.extend(check_ssh_banner_backports(feed_paths() + common_paths()))
+    errors.extend(check_banner_backports(feed_paths() + common_paths()))
     errors.extend(check_loop_sources(feed_paths() + common_paths()))
     errors.extend(check_negated_match_guard(feed_paths() + common_paths()))
     errors.extend(check_http_tls_insecure(feed_paths()))

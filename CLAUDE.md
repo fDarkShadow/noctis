@@ -322,6 +322,10 @@ never fires; in `code:` the test aborts with an error; as a `source:` the litera
 `{{resp_body}}` text is matched (#1103). `task feeds-check` rejects a `<store_as>_<field>`
 reference in `condition:`, `code:` and `source:`.
 
+A `script` step that reads the `store_as` result of an earlier step which never arrived (no
+reply, or its `condition:` was false) is skipped, without error, and stores nothing; the test
+goes on. In a detector (`gates:`) it stays an error, which counts as "present".
+
 ### Legacy SSH algorithms
 `.cargo/config.toml` passes `-DLIBSSH2_KEX_SHA1_ENABLE -DLIBSSH2_DSA_ENABLE -DLIBSSH2_RSA_SHA1_ENABLE`
 through `CFLAGS` to the vendored libssh2, so `ssh_check` / `ssh_exec` can handshake with EOL
@@ -550,7 +554,7 @@ Use it for write-then-read propagation gaps. (`var_name`/`var_value` belong to `
   and `des_ecb_encrypt_hex(key_hex, data_hex)` (single DES, ECB, no padding, 8-byte key, data a multiple of 8 bytes — the RFB "VNC Authentication" challenge; the feed reverses each password byte's bits first)
 - **binary pack / unpack**: pack `p8`/`p16be`/`p16le`/`p32be`/`p32le`/`p64be`/`p64le`, unpack
   `u8`/`u16be`/`u16le`/`u32be`/`u32le`/`u64be`/`u64le`, plus `rand_int`, `rand_str`, `rand_hex`, and `unixtime()` (current epoch seconds)
-- **distribution backports**: `distro_backport(banner, fixes)` — every test that compares an OpenSSH banner
+- **distribution backports**: `distro_backport(banner, fixes)` — every test that compares an OpenSSH or Exim banner
   version must call it (`task feeds-check`), because Debian / Ubuntu ship fixes under the old upstream version.
   `fixes` is `"<deb|ubuntu> <upstream> <first fixed revision or *>; …"`, filled from the Debian security tracker
   and the Ubuntu CVE tracker. Returns `"upstream"` or `"unfixed"` (report) / `"fixed"` or `"unknown"` (don't)
