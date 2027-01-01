@@ -994,6 +994,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ape-volo-admin-mock
 - ape-volo-admin/CVE-2026-120442
 
+## apeman-id71-mock
+- apeman/CVE-2025-11852
+
 ## aperisolve-mock
 - aperisolve/CVE-2026-34977
 
@@ -17509,6 +17512,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-jet-engine/CVE-2026-52706
 - wordpress-jet-engine/CVE-2026-56068
 
+## jetformbuilder-11991-mock
+- jetformbuilder/CVE-2025-11991
+
 ## jetformbuilder-12793-mock
 - jetformbuilder/CVE-2026-12793
 
@@ -27389,6 +27395,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sharp-printer-http-detect-mock
 - sharp-mx/sharp-printer-http-detect
 
+## shelf-planner-mock
+- shelf-planner/CVE-2025-11891
+- shelf-planner/CVE-2025-11894
+
 ## shellshock-mock
 - shellshock/CVE-2014-6271
 
@@ -32196,6 +32206,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-crypto-tool-mock
 - wordpress-crypto-tool/CVE-2024-9988
 - wordpress-crypto-tool/CVE-2024-9989
+- wordpress-crypto-tool/CVE-2025-11986
 
 ## wordpress-custom-api-generator-mock
 - wordpress-custom-api-generator/CVE-2025-5288
