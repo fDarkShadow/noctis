@@ -28448,6 +28448,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sports-rankings-lists-mock
 - wordpress-sports-rankings-lists/CVE-2025-25162
 
+## spotlight-testimonials-wp-mock
+- wordpress-amelia/CVE-2025-26965
+- wordpress-bulk-theme/CVE-2025-26867
+- wordpress-spotlight-social-photo-feeds/CVE-2025-26758
+- wordpress-strong-testimonials/CVE-2025-26975
+- wordpress-woocommerce-multilingual/CVE-2025-26888
+
 ## spree-mock
 - spree/CVE-2011-10019
 - spree/CVE-2011-10026
