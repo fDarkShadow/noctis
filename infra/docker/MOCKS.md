@@ -33777,6 +33777,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-miniorange-oauth-client/CVE-2025-6003
 - wordpress-xstore/CVE-2025-60100
 
+## wordpress-lot6557-mock
+- avada/CVE-2025-64634
+- wordpress-donation-thermometer/CVE-2025-64636
+- wordpress-feeds-for-youtube/CVE-2025-64635
+- wordpress-norebro-extra/CVE-2025-64633
+- wordpress-onpay-io/CVE-2025-64638
+
 ## wordpress-lot69-mock
 - wordpress-atomlab/CVE-2026-39590
 - wordpress-kastell/CVE-2026-52707
