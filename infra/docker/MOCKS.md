@@ -14438,6 +14438,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-court-reservation/CVE-2026-1250
 - wordpress-court-reservation/CVE-2026-127001
 - wordpress-cowidgets-elementor-addons/CVE-2024-37419
+- wordpress-cozy-addons/CVE-2025-47485
 - wordpress-cozystay-theme/CVE-2025-49507
 - wordpress-cozystay-theme/CVE-2025-49508
 - wordpress-creatify-theme/CVE-2025-60236
@@ -14450,6 +14451,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-css-addons/CVE-2025-23578
 - wordpress-css3-pricing-tables/CVE-2025-47554
 - wordpress-css3-vertical-pricing-tables/CVE-2025-52727
+- wordpress-curcy/CVE-2025-47563
 - wordpress-custom-api-for-wp/CVE-2025-54048
 - wordpress-custom-css-pro/CVE-2019-5984
 - wordpress-custom-css/CVE-2024-11330
@@ -14986,6 +14988,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-mappress-google-maps-for-wordpress/CVE-2020-12675
 - wordpress-maps-marker-pro/CVE-2026-73183
 - wordpress-mapsvg/CVE-2025-47558
+- wordpress-mapsvg/CVE-2025-47562
 - wordpress-mapsvg/CVE-2025-54669
 - wordpress-marekkis-watermark/CVE-2025-23425
 - wordpress-mas-companies-wp-job-manager/CVE-2024-9206
@@ -15364,6 +15367,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-reprizo-theme/CVE-2026-22326
 - wordpress-request-a-quote/CVE-2026-14249
 - wordpress-resido/CVE-2026-73387
+- wordpress-responsive-add-ons/CVE-2025-47486
 - wordpress-responsive-data-table/CVE-2024-51710
 - wordpress-responsive-lightbox/CVE-2023-49174
 - wordpress-responsive-menu/CVE-2017-18513
@@ -15774,6 +15778,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-welaunch-gdpr/CVE-2024-11069
 - wordpress-wemail/CVE-2024-34822
 - wordpress-wemail/CVE-2024-43238
+- wordpress-wemail/CVE-2025-47540
 - wordpress-white-label-cms/CVE-2022-0422
 - wordpress-white-label-cms/CVE-2022-4302
 - wordpress-whizzy/CVE-2024-30543
