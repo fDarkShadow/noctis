@@ -1,4 +1,7 @@
 {
+  "qpixel/CVE-2025-22138.yaml": "22baf45907f95e35cec657f60f5f1079a9620d77407b8df6281df8326ac4ffeb",
+  "semantic-mediawiki/CVE-2025-10354.yaml": "9b02d234a6ed14d1e43deda7ae1ddb02db0c0ac037ff4ce8530f3865c5e700b3",
+  "webwork-search/CVE-2025-40642.yaml": "31e86c27f676543f4ca5e33928935e60d3bc59963f35a9cbfd09e431c4b0828e",
   "wordpress-constant-contact-woocommerce/CVE-2025-67580.yaml": "f8c7ce2c9f8fb09be4048275d8f876101b5ea3c10ce61f6ebd659e53a574d6d8",
   "wordpress-easy-form-builder/CVE-2025-67577.yaml": "953da9275435c34d297cac1e8cacf170a77ee241cf75f7bd24eb5630873895f8",
   "wordpress-essential-real-estate/CVE-2025-66127.yaml": "4c4cca781f639135b5d1ea90026de2a8e123cc8adce1626e19177f3146d8b6cc",
