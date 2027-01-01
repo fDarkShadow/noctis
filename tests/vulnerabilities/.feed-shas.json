@@ -1,4 +1,9 @@
 {
+  "vigil/CVE-2026-162150.yaml": "9c72537fbefa6775ccf996e78c636640efbbfda6fbc47cc67c7e116469d8e7e9",
+  "sogo/CVE-2026-160795.yaml": "94a70d28eb80e03674b263aa9bc59f6379af6d58cbe69fe5d3a68ced9fea76aa",
+  "wordpress-gutenverse/CVE-2026-157129.yaml": "2ad3bbe038c9e86dde86c354a9a20094686ff9f71b7e291a7b0748db02ede547",
+  "upload-server-1/CVE-2026-162000.yaml": "fc540f878517d7c48e559cc016cfd5b2104da9d2e710ed733ad099e37febaea1",
+  "wordpress-salon-booking/CVE-2026-158304.yaml": "d5db24843a9592502262c78b5314a879760a98aedec2928dcb8d0d7540c401d3",
   "qpixel/CVE-2025-22138.yaml": "6506b28d356cf85c93f4f83f1e4f69848aaef95e1ba5af84d600703499525229",
   "semantic-mediawiki/CVE-2025-10354.yaml": "9b02d234a6ed14d1e43deda7ae1ddb02db0c0ac037ff4ce8530f3865c5e700b3",
   "webwork-search/CVE-2025-40642.yaml": "9724b2430436bff6824d38a8557d45068ae0ad7c2ac959c73d22cf4ae7d440ab",
