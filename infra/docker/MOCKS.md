@@ -21231,6 +21231,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## microweber-cve-2025-51501-mock
 - microweber/CVE-2025-51501
 
+## microweber-cve-2026-65691-mock
+- microweber/CVE-2026-65691
+
 ## microweber-mock
 - microweber/CVE-2024-40101
 - microweber/CVE-2026-65694
@@ -26403,6 +26406,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## pyftpd-mock
 - pyftpd/CVE-2010-2073
+
+## pygeoapi-ogr-mock
+- pygeoapi/CVE-2026-162005
 
 ## pygeoapi-stac-mock
 - pygeoapi/CVE-2026-42351

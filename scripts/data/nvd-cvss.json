@@ -1,4 +1,6 @@
 {
+  "CVE-2026-162005": {"primary":[],"secondary":[7.5]},
+  "CVE-2026-65691": {"primary":[],"secondary":[9.8]},
   "CVE-2025-68579": {"primary":[],"secondary":[5.3]},
   "CVE-2025-68578": {"primary":[],"secondary":[5.3]},
   "CVE-2025-68575": {"primary":[],"secondary":[5.3]},
