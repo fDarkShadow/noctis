@@ -408,6 +408,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## afs-callback-mock
 - afs/afs-client-version
 
+## aftership-tracking-mock
+- wordpress-aftership-tracking/CVE-2025-58201
+
 ## agegate-fileaway-mld-phmon-mock
 - fortisiem/CVE-2025-25256
 - minidvblinux/CVE-2025-25038
@@ -10593,6 +10596,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-maintenance-page/CVE-2024-1462
 - wordpress-maintenance-redirect-animation/CVE-2024-43944
 - wordpress-maintenance-redirect/CVE-2024-45453
+- wordpress-makeaholic-theme/CVE-2025-58210
 - wordpress-managefy/CVE-2025-10744
 - wordpress-maniac-seo/CVE-2025-23549
 - wordpress-mapbox-for-wp-advanced/CVE-2025-22772
@@ -10945,6 +10949,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-tax-rate-upload/CVE-2024-31105
 - wordpress-tax-rate-upload/CVE-2024-32546
 - wordpress-tax-service-hdm/CVE-2024-54261
+- wordpress-team-manager/CVE-2025-58222
 - wordpress-team-showcase-cm/CVE-2025-49247
 - wordpress-team-showcase/CVE-2024-44002
 - wordpress-templately/CVE-2024-47308
@@ -10973,6 +10978,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-tp-gallery-slider/CVE-2025-32527
 - wordpress-trackship-for-woocommerce/CVE-2024-32678
 - wordpress-traffic-manager/CVE-2024-7485
+- wordpress-traffic-monitor/CVE-2025-5815
 - wordpress-traveler-code/CVE-2025-22699
 - wordpress-traveler-layout-essential/CVE-2025-22701
 - wordpress-traveler-theme/CVE-2025-1771
