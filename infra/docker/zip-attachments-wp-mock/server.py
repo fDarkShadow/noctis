@@ -2,7 +2,8 @@
 """WordPress with Zip Attachments: readme.txt and download.php (CVE-2025-11692).
 
 ZA_MODE: vuln (mod_php style reply, empty body), errors (PHP warnings printed before the headers),
-patched (download.php refuses anonymous requests, readme announces a later release), echo (a server
+refused (download.php blocked, readme
+still 1.6), patched (download.php refuses anonymous requests, readme announces a later release), echo (a server
 that only repeats the request address: must stay clean).
 """
 import os

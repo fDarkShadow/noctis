@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """WooCommerce with Oceanpayment CreditCard Gateway (CVE-2025-11728).
 
-OCP_MODE: vuln, patched (readme announces a later release, the handler still answers), absent
+OCP_MODE: vuln, refused (readme 6.0, handler not confirmed), patched (readme announces a later release, the handler still answers), absent
 (WooCommerce without the plugin), catchall (every wc-api name answers 200 with an empty body).
 """
 import os
@@ -40,7 +40,7 @@ class Handler(BaseHTTPRequestHandler):
         return True
 
     def do_GET(self):
-        if self.path == README and MODE in ("vuln", "patched"):
+        if self.path == README and MODE in ("vuln", "refused", "patched"):
             version = "6.1" if MODE == "patched" else "6.0"
             self._send(200, f"=== Oceanpayment CreditCard Gateway ===\nStable tag: {version}\n", "text/plain")
         elif not self._wc_api():
