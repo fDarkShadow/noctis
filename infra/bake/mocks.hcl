@@ -3781,6 +3781,7 @@ group "default" {
     "mybloggie-mock",
     "myclub-mock",
     "mycred-mock",
+    "mycred-wpcomplete-open-handlers-mock",
     "myeasybackup-mock",
     "myevent-mock",
     "mymsg-mock",
@@ -41714,6 +41715,15 @@ target "mycred-mock" {
   context    = "../docker/mycred-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mycred-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mycred-wpcomplete-open-handlers-mock" {
+  name       = "mycred-wpcomplete-open-handlers-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mycred-wpcomplete-open-handlers-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mycred-wpcomplete-open-handlers-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
