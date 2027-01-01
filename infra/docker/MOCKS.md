@@ -10051,6 +10051,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-amelia/CVE-2024-22298
 - wordpress-amelia/CVE-2024-6332
 - wordpress-analyticswp/CVE-2024-13321
+- wordpress-analyticswp/CVE-2025-39388
+- wordpress-analyticswp/CVE-2025-39394
 - wordpress-ann-theme/CVE-2026-65581
 - wordpress-anon-theme/CVE-2025-67620
 - wordpress-anona-theme/CVE-2025-68901
@@ -10470,6 +10472,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-jet-search/CVE-2025-49930
 - wordpress-jet-search/CVE-2025-49931
 - wordpress-jk-html-to-pdf/CVE-2025-22547
+- wordpress-jnews-theme/CVE-2025-39373
 - wordpress-jobbank/CVE-2025-69085
 - wordpress-jobify/CVE-2025-67916
 - wordpress-jobwp/CVE-2025-69318
@@ -11147,6 +11150,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wplms/CVE-2025-69097
 - wordpress-wpml/CVE-2026-76877
 - wordpress-wpmobile-app/CVE-2024-43933
+- wordpress-wprently/CVE-2025-39390
 - wordpress-xagio-seo/CVE-2025-3302
 - wordpress-xili-tidy-tags/CVE-2024-9357
 - wordpress-xili-tidy-tags/CVE-2025-47680
@@ -34376,6 +34380,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-wpgym-mock
 - wordpress-wpgym/CVE-2024-9942
 - wordpress-wpgym/CVE-2025-7442
+
+## wordpress-wplike2get-mock
+- wordpress-wplike2get/CVE-2025-39439
 
 ## wordpress-wproject-theme-mock
 - wordpress-wproject-theme/CVE-2025-39350
