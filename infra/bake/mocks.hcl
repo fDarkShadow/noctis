@@ -6713,6 +6713,7 @@ group "default" {
     "wordpress-fbpromotions-4528-mock",
     "wordpress-feedzy-mock",
     "wordpress-fiber-admin-mock",
+    "wordpress-fifu-9985-mock",
     "wordpress-file-manager-advanced-trash-mock",
     "wordpress-file-manager-pro-mock",
     "wordpress-filedownload-mock",
@@ -67999,6 +68000,15 @@ target "wordpress-fiber-admin-mock" {
   context    = "../docker/wordpress-fiber-admin-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-fiber-admin-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-fifu-9985-mock" {
+  name       = "wordpress-fifu-9985-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-fifu-9985-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-fifu-9985-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
