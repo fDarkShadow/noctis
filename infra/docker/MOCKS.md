@@ -9669,6 +9669,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - joomla/CVE-2016-9838
 - joomla/joomla-3-6-4-multiple
 - joomla/joomla-3-6-5-multiple
+- jsherp/CVE-2025-55367
+- jsherp/CVE-2025-55371
 - kibana/CVE-2015-4093
 - kibana/CVE-2015-8131
 - levelone-wbr-6012/CVE-2024-33603
@@ -10298,6 +10300,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-email-attachment-by-order-status-products/CVE-2025-49957
 - wordpress-email-subscribers/CVE-2024-5756
 - wordpress-emallshop-theme/CVE-2026-39443
+- wordpress-embedder-for-google-reviews/CVE-2025-54730
 - wordpress-emberlyn-theme/CVE-2025-53431
 - wordpress-emerce-core/CVE-2025-69366
 - wordpress-enable-accessibility/CVE-2024-9208
@@ -10659,6 +10662,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-newsmatic-theme/CVE-2026-110184
 - wordpress-nextend-social-login-pro/CVE-2024-9893
 - wordpress-nextend-social-login-pro/CVE-2025-1061
+- wordpress-nexter-blocks/CVE-2025-54739
 - wordpress-nifty-theme/CVE-2026-27429
 - wordpress-ninja-forms-uploads/CVE-2026-81773
 - wordpress-ninja-tables/CVE-2024-23504
@@ -10819,6 +10823,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-sala-theme/CVE-2025-52739
 - wordpress-sala-theme/CVE-2025-52803
 - wordpress-sala-theme/CVE-2025-54709
+- wordpress-savoy-theme/CVE-2025-54736
 - wordpress-scalenut/CVE-2025-68882
 - wordpress-scape-theme/CVE-2025-60213
 - wordpress-school-management/CVE-2024-12610
