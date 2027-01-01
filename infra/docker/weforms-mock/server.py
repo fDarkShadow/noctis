@@ -24,10 +24,14 @@ NONCE = "a1b2c3d4e5"
 
 def form_page():
     wpuf = f"<link href='{BASE}/wp-content/plugins/wp-user-frontend/a.css'>" if WPUF else ""
-    # The localized script sits past 32 KiB, as on a real theme.
+    # As on a classic theme: the form's hidden fields early, the assets and the nonce past 32 KiB.
     return (
-        f"<html><head><link href='{BASE}/wp-content/plugins/weforms/assets/wpuf/css/frontend-forms.css?ver={VERSION}'>{wpuf}</head><body>"
+        f"<html><head>{wpuf}</head><body>"
+        + '<form class="wpuf-form-add" action="" method="post">'
+        + f'<input type="hidden" name="_wp_http_referer" value="{BASE}/?page_id=10">'
+        + '<input type="hidden" name="action" value="weforms_frontend_submit"></form>'
         + "<!-- filler -->\n" * 3000
+        + f"<link href='{BASE}/wp-content/plugins/weforms/assets/wpuf/css/frontend-forms.css?ver={VERSION}'>"
         + '<script>\nvar wpuf_frontend_upload = {"confirmMsg":"Are you sure?","nonce":"'
         + NONCE
         + '","ajaxurl":"x"};\n</script></body></html>'
