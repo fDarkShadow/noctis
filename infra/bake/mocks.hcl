@@ -737,6 +737,7 @@ group "default" {
     "casdoor-mock",
     "case-theme-user-mock",
     "casgate-mock",
+    "cashcred-payaza-ajax-mock",
     "cassandra-mock",
     "cassandra-thrift-mock",
     "cassandra-web-mock",
@@ -14380,6 +14381,15 @@ target "casgate-mock" {
   context    = "../docker/casgate-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/casgate-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cashcred-payaza-ajax-mock" {
+  name       = "cashcred-payaza-ajax-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cashcred-payaza-ajax-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cashcred-payaza-ajax-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
