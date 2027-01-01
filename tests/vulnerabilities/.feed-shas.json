@@ -1360,7 +1360,7 @@
   "onlyoffice-docs/CVE-2025-5301.yaml": "992bb7baec3b48a036eeaf87bd6ca0612593ef4485efac35a30e9925e720ed95",
   "wordpress-dearflip/CVE-2025-5314.yaml": "8280ed0b79fae578d73533c0b625e3e4b1459d2df1019978dfdce544ad88f93e",
   "signalk/CVE-2025-68273.yaml": "4e52b27a7a1806aebaf4da18799dcfd0773792da30235a02426438a2aea01139",
-  "wordpress-document-library-lite/CVE-2025-67985.yaml": "00105e01a4e7c3c677b7ebfd23b41b90467d2928de8b8c862c5fb37a1baac998",
+  "wordpress-document-library-lite/CVE-2025-67985.yaml": "fb7294041268d9f193826deb251eb02fe90cb279e5d801dfe4deb5ad6d7f2077",
   "wordpress-h5p/CVE-2025-68505.yaml": "3a76ce4fd071646807af1cd1750700ec19174f06a74d5a3118385401aff5222f",
   "wordpress-homey-core/CVE-2025-67965.yaml": "12ee87b8d91e46c8df5e9e254563609a7c727a6a551cc9ebfcc9b865eabbfe5c",
   "joomla-bwpostman/CVE-2026-156699.yaml": "e9dc1f10b5d1f8e8046f30db54fc0db980120fe444aabe47cd5cf6b6a34855fd",

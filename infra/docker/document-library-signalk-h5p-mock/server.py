@@ -76,7 +76,11 @@ class Handler(BaseHTTPRequestHandler):
         if VARIANT == "empty":
             return self._send(200, '""', "application/json")
         draw = form.get("draw", ["1"])[0]
-        self._send(200, TABLE.replace('"draw":7', '"draw":%d' % int(draw)), "application/json")
+        table = TABLE
+        # A site with lazy loading on drops the key braces unless the request turns it off.
+        if VARIANT == "lazy" and form.get("args[lazy_load]") != ["false"]:
+            table = TABLE.replace("{id}", "id")
+        self._send(200, table.replace('"draw":7', '"draw":%d' % int(draw)), "application/json")
 
 
 if __name__ == "__main__":
