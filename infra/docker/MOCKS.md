@@ -19903,6 +19903,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-webp-express/CVE-2025-11379
 - wordpress-woo-product-filter/CVE-2025-11269
 
+## lot6462-wp-mock
+- wordpress-guest-support/CVE-2025-13660
+- wordpress-helloprint/CVE-2025-13666
+- wordpress-unify/CVE-2025-13529
+- wordpress-wp-social/CVE-2025-13620
+- wordpress-zigaform-calculator/CVE-2025-13696
+
 ## lot654-multi-mock
 - joomla-balbooa-forms/CVE-2021-47930
 - opencart-tmd-vendor-system/CVE-2021-47928
@@ -35785,6 +35792,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-tokenico/CVE-2025-11771
 - wordpress-woo-smart-quick-view/CVE-2025-11741
 - wordpress-wplegalpages/CVE-2025-11816
+
+## wp-lot6453-mock
+- wordpress-kiotvietsync/CVE-2025-12676
+- wordpress-mxchat/CVE-2025-12585
+- wordpress-reuters-direct/CVE-2025-12579
+- wordpress-woo-quickview/CVE-2025-12584
+- wordpress-wp-members/CVE-2025-12648
 
 ## wp-lot6454-mock
 - wordpress-g-ffl-cockpit/CVE-2025-12720
