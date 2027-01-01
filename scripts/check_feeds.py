@@ -1117,13 +1117,18 @@ def check_eregmatch_array_guard(paths: list[str]) -> list[str]:
 
 def check_banner_backports(paths: list[str]) -> list[str]:
     """Distributions backport fixes and keep the upstream version: a feed that reads the
-    version from an OpenSSH, Exim or ProFTPD banner must ask `distro_backport()` before reporting."""
+    version from an OpenSSH, Exim, ProFTPD or Apache banner must ask `distro_backport()` before reporting."""
     errors = []
     for path in paths:
+        # A detection names the product and its version, it reports no flaw.
+        if path.endswith("-detect.yaml"):
+            continue
         with open(path) as f:
             text = f.read()
         # `OpenSSH_([0-9]…`: the version is being captured, not merely mentioned.
-        captured = ("OpenSSH_([0-9]", "ESMTP Exim ([0-9]", "ProFTPD ([0-9]")
+        captured = ("OpenSSH_([0-9]", "ESMTP Exim ([0-9]", "ProFTPD ([0-9]",
+                    "Apache/([0-9]", "Apache/2\\\\.4\\\\.([0-9]", "mod_ssl/([0-9]",
+                    "?/(1(\\\\.[0-9]", "mod_auth_pgsql(_sys)?)/([0-9]")
         if any(c in text for c in captured) and "distro_backport(" not in text:
             # A FreeBSD-only feed compares the date of the FreeBSD build suffix itself.
             if "FreeBSD-([0-9]" in text:
