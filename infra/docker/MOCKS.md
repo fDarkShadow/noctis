@@ -34158,6 +34158,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-tripetto-13829-mock
 - wordpress-tripetto/CVE-2024-13829
 
+## wordpress-tsml-picu-captcha-mock
+- wordpress-12-step-meeting-list/CVE-2025-24582
+- wordpress-google-captcha/CVE-2025-24628
+- wordpress-picu/CVE-2025-24590
+- wordpress-rsvpmaker/CVE-2025-24600
+- wordpress-wc-product-table-lite/CVE-2025-24596
+
 ## wordpress-twitter-feed-4825-mock
 - wordpress/CVE-2010-4825
 
