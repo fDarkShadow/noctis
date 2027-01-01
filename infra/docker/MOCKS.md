@@ -4958,6 +4958,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - mozart-dds-next/CVE-2025-66256
 - mozart-dds-next/CVE-2025-66261
 
+## db-mozart-xss-mock
+- mozart-dds-next/CVE-2025-63229
+
 ## db2-monitoring-console-mock
 - db2-monitoring-console/CVE-2008-7130
 
@@ -21032,6 +21035,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## moodle-phpcoverage-home-xss-mock
 - moodle/moodle-phpcoverage-home-xss
 
+## moodle-policy-returnurl-mock
+- moodle/CVE-2025-67855
+
 ## mooncake-106037-mock
 - mooncake/CVE-2026-106037
 
@@ -30971,6 +30977,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wegia-control-mock
 - wegia/CVE-2025-30361
+
+## wegia-log-mock
+- wegia/CVE-2025-62358
 
 ## wegia-login-mock
 - wegia/CVE-2026-28411
