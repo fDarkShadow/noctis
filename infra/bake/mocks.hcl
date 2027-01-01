@@ -5971,6 +5971,7 @@ group "default" {
     "trust-payments-28942-mock",
     "trustport-webfilter-mock",
     "trusty-whistleblowing-mock",
+    "ts3-manager-mock",
     "tt-web-site-manager-mock",
     "tts-be-mock",
     "tugtainer-agent-mock",
@@ -61367,6 +61368,15 @@ target "trusty-whistleblowing-mock" {
   context    = "../docker/trusty-whistleblowing-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/trusty-whistleblowing-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ts3-manager-mock" {
+  name       = "ts3-manager-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ts3-manager-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ts3-manager-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
