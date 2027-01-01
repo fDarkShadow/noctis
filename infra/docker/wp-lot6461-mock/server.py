@@ -3,7 +3,8 @@
 
 WPL_APP     chamber (CVE-2025-13414), fe (CVE-2025-13419), ssp (CVE-2025-13494), feedback (CVE-2025-13528)
 WPL_MODE    vuln | patched | other, plus per application:
-            fe: inactive (route not registered), blocked (REST API refused), catchall
+            fe: inactive (route not registered), blocked (REST API refused), catchall,
+                noroute and oldblocked (release older than the route, REST open or refused)
             ssp: nolog (log absent, readme only)
             feedback: catchall
 WPL_PREFIX  sub-directory WordPress is installed in, e.g. /blog
@@ -81,16 +82,18 @@ class Handler(BaseHTTPRequestHandler):
         if path == "/wp-content/plugins/front-editor/readme.txt":
             if MODE == "other":
                 return self._send(200, readme("Another Plugin", "1.0"), "text/plain")
-            version = "5.0.1" if MODE == "patched" else "5.0.0"
+            version = {"patched": "5.0.1", "noroute": "4.0.4", "oldblocked": "4.0.4"}.get(MODE, "5.0.0")
             return self._send(200, readme("Guest posting / Frontend Posting / Front Editor – WP Front User Submit",
                                           version), "text/plain; charset=UTF-8")
         route = query.get("rest_route", [""])[0]
         if path != "/" or not route:
             return self._send(404, "Not found")
-        if MODE == "blocked":
+        if MODE in ("blocked", "oldblocked"):
             return self._send(401, '{"code":"rest_disabled","data":{"status":401}}', json_ct)
         if MODE in ("inactive", "other"):
             return self._send(404, '{"code":"rest_no_route","data":{"status":404}}', json_ct)
+        if MODE == "noroute" and route == "/bfe/v1":
+            return self._send(200, ROUTES.replace("revert", "form"), json_ct)
         if route == "/bfe/v1" and self.command == "GET":
             return self._send(200, ROUTES, json_ct)
         if route == "/bfe/v1/revert" and self.command == "DELETE":

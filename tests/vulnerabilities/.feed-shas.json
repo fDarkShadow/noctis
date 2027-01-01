@@ -5697,7 +5697,7 @@
   "wordpress-weaver-for-bbpress/CVE-2024-12221.yaml": "2edf8dd73d316a400f7de769808fb2d3a292499e68fc95d7a9ef66916582f107",
   "wordpress-woocommerce-hss/CVE-2024-12214.yaml": "ff1b9db928641933e42b0a42c1dc1aca6335757cc8c6551e31e530182296efb3",
   "wordpress-frizzly/CVE-2025-30554.yaml": "016c36754d84e28bfd7911a48b863dfc1113be2f69147f896f00a849fdc6ca0f",
-  "wordpress-front-editor/CVE-2025-13419.yaml": "c2f92afdd2e0516eec8dd80bb529ba04da5adc8e86ea2a2a2c9d949ed5a62444",
+  "wordpress-front-editor/CVE-2025-13419.yaml": "24d352a9382ae5eee190f1d1b76a2710b329a15bc5aed4f1d4e78f55c7817c20",
   "wordpress-kento-wp-stats/CVE-2025-30559.yaml": "4708972dda5e7390474e266159fa2101c1dddf7a7a91cd3b9f5fce7c134aa1c1",
   "wordpress-tidekey/CVE-2025-30563.yaml": "c688408cd44fad2f0440e9367a15606173320ea2b7d0bdad835feebd623ba96c",
   "wordpress-pesapal-for-woocommerce/CVE-2025-30579.yaml": "fccf2abe447eb3ed18f1a4e3e8f6c924172c02ce4e945d22a348569a48a92b0f",
