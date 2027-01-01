@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Amazon Products to WooCommerce <= 1.2.7 SSRF mock (CVE-2025-5817). MOCK_MODE: vuln (anonymous fetch action),
 patched (plugin absent: admin-ajax answers 400 "0"), subdir (vulnerable WordPress under /blog), echo (a catch-all that
-reflects the request body)."""
+reflects the request body), protected (REST route that anonymous visitors may not POST to, CVE-2025-5813)."""
 import json
 import os
 import urllib.parse
@@ -24,6 +24,24 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Content-Length", str(len(body)))
         self.end_headers()
         self.wfile.write(body)
+
+    def do_OPTIONS(self):
+        # CVE-2025-5813: WordPress answers OPTIONS on a REST route with the methods this visitor is allowed to use
+        url = urllib.parse.urlsplit(self.path)
+        root = "/blog/" if MODE == "subdir" else "/"
+        route = urllib.parse.parse_qs(url.query).get("rest_route", [""])[0]
+        if MODE == "echo":
+            return self._send(200, self.path)
+        if url.path != root or route != "/wct-get-amazon-product/v1/keyword" or MODE == "patched":
+            return self._send(404, '{"code":"rest_no_route","data":{"status":404}}')
+        body = '{"namespace":"wct-get-amazon-product\\/v1","methods":["POST"],"endpoints":[{"methods":["POST"],"args":[]}]}'
+        self.send_response(200)
+        if MODE != "protected":
+            self.send_header("Allow", "POST")
+        self.send_header("Content-Type", "application/json; charset=UTF-8")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body.encode())
 
     def do_GET(self):
         self._send(404, "Not found")
