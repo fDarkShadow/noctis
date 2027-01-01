@@ -4544,6 +4544,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-ultimate-member-widgets-for-elementor/CVE-2025-12778
 - wordpress-yith-woocommerce-wishlist/CVE-2025-12777
 
+## cve-2025-lot6470-mock
+- wordpress-eventprime/CVE-2025-14507
+- wordpress-handily/CVE-2025-14487
+- wordpress-image-buzz/CVE-2025-14484
+- wordpress-pdf-resume-parser/CVE-2025-14464
+- wordpress-pixelplay/CVE-2025-14486
+
 ## cve-2026-lot165-mock
 - elex-request-a-quote/CVE-2026-14962
 - lz-litchi/CVE-2026-71805
