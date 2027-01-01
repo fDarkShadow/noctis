@@ -1,7 +1,7 @@
 {
   "hp-printers/CVE-2025-43018.yaml": "ea655f3904ea48761a927ee3a97d468b140ff367a66721b68c16be0c73592698",
   "flynax-bridge/CVE-2025-4177.yaml": "cd5111f67a0f5a28267721f21f63d9daa4419e60fd189fb8cb787eff6953386b",
-  "wordpress-3d-flipbook/CVE-2025-58226.yaml": "3808e6f90043609fcab42801c27edd1204a746ea9286b60fdb1dcf7d8294e921",
+  "wordpress-3d-flipbook/CVE-2025-58226.yaml": "60a298aec9daf7c6f12d670b17458689663943ea47a9d021598ed5dd1ab60e71",
   "wordpress-course-booking-system/CVE-2025-32253.yaml": "1193e7b0832c0b51dd02934f75d6b5500ea0833d5c0e8fc637fbca19da6bba51",
   "wordpress-cozy-addons/CVE-2025-47485.yaml": "807abc19ee24b1e649e471aa9f21b85b205a3d5372f37c441149007bc81c5089",
   "wordpress-curcy/CVE-2025-47563.yaml": "fe82451dc685176b4522c74e086947ac3856c4ae8bc580db501c136eb0671870",
@@ -13,7 +13,7 @@
   "wordpress-quickcab/CVE-2025-48337.yaml": "a9db97bf12c745c4c327c2c05ddf99228046ed5b29f9f24a893f9ca17ffae89a",
   "wordpress-responsive-add-ons/CVE-2025-47486.yaml": "804596075f838659d771907c69f6cb8be61653267ca8b869d1b5ebd226a6fdc4",
   "wordpress-stafflist/CVE-2025-32255.yaml": "b303678bf6869201d0bf3392a4d380be9fef14ce5537045241466e462b7b0151",
-  "wordpress-ti-woocommerce-wishlist/CVE-2025-58247.yaml": "9cc1da3a2f622da180a76ba9f38534538b4d2252777632d1ce33f66ebd2859ff",
+  "wordpress-ti-woocommerce-wishlist/CVE-2025-58247.yaml": "4f191768d00371b27faf9edcc5522fcc29bb1a6b6413c14173c3d58ba7eb4058",
   "wordpress-wedevs-project-manager/CVE-2025-58269.yaml": "afe818dc0cbb49f77fa3b92eff5c69d846cc041dfde7151d483c2bcc7af64777",
   "wordpress-wemail/CVE-2025-47540.yaml": "dfd807c6bcbbda37c32e47101784d15e70774b9a09bac5d1c8d14d5c6b37d0ee",
   "wordpress-wp-job-portal/CVE-2025-48272.yaml": "11550ba64f888be423c8a644f68827a6f7ea1c1cc166c55e4715426edd0b0adc",
