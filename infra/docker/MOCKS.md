@@ -2545,6 +2545,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-bulletproof-security/CVE-2025-67931
 - wordpress-custom-related-posts/CVE-2025-68033
 - wordpress-fwduvp/CVE-2025-49430
+- wordpress-fwduvp/CVE-2025-49432
 - wordpress-tabby-checkout/CVE-2025-68035
 
 ## bpsearch-fvplayer-xss-mock
@@ -10399,6 +10400,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-fwdmsp/CVE-2024-10803
 - wordpress-fwduvp/CVE-2024-10804
 - wordpress-fwduvp/CVE-2025-49430
+- wordpress-fwduvp/CVE-2025-49432
 - wordpress-gable-theme/CVE-2025-69395
 - wordpress-gappointments/CVE-2025-49951
 - wordpress-gat-theme/CVE-2025-69145
@@ -34656,6 +34658,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-5406-mock
 - wordpress-cubewp-forms/CVE-2024-51651
 - wordpress-posti-shipping/CVE-2024-50512
+
+## wp-access-editor-stats-mock
+- wordpress-addfreestats/CVE-2025-49864
+- wordpress-audio-editor-recorder/CVE-2025-49509
+- wordpress-interactive-map-of-florida/CVE-2025-49441
+- wordpress-majestic-support/CVE-2025-49860
 
 ## wp-acl-lot5410-mock
 - wordpress-jetpack-debug-tools/CVE-2024-56006

@@ -7128,6 +7128,7 @@ group "default" {
     "wp-2click-xing-url-xss-mock",
     "wp-5082-versions-mock",
     "wp-5406-mock",
+    "wp-access-editor-stats-mock",
     "wp-acl-lot5410-mock",
     "wp-adivaha-mock",
     "wp-admin-screen-lot5238-mock",
@@ -71690,6 +71691,15 @@ target "wp-5406-mock" {
   context    = "../docker/wp-5406-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-5406-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-access-editor-stats-mock" {
+  name       = "wp-access-editor-stats-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-access-editor-stats-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-access-editor-stats-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
