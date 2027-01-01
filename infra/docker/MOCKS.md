@@ -10139,6 +10139,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-awesome-twitter-feeds/CVE-2025-23451
 - wordpress-awp-classifieds/CVE-2025-57928
 - wordpress-ays-chatgpt-assistant/CVE-2025-13378
+- wordpress-b-tiktok-feed/CVE-2025-66110
 - wordpress-backup-backup/CVE-2025-12394
 - wordpress-backupease/CVE-2026-97241
 - wordpress-bbp-api/CVE-2025-24763
@@ -10147,6 +10148,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-belingogeo/CVE-2025-47603
 - wordpress-bet-wc-2018-russia/CVE-2024-49637
 - wordpress-better-author-bio/CVE-2024-49229
+- wordpress-better-chat-support/CVE-2025-66113
 - wordpress-betterdocs-pro/CVE-2026-4348
 - wordpress-betterdocs-pro/CVE-2026-7515
 - wordpress-binary-mlm-plan/CVE-2025-10038
@@ -10198,6 +10200,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-captcha-eu/CVE-2025-49374
 - wordpress-cardealerpress/CVE-2024-54325
 - wordpress-case-theme-user/CVE-2025-5804
+- wordpress-catfolders/CVE-2025-66120
 - wordpress-cecabank-woocommerce/CVE-2025-58685
 - wordpress-ced-good-market-integration/CVE-2025-68877
 - wordpress-cf7-multi-step/CVE-2024-47331
@@ -10884,12 +10887,14 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-seraphinite-post-docx/CVE-2024-38728
 - wordpress-seriously-simple-podcasting/CVE-2024-25599
 - wordpress-sg-cachepress/CVE-2024-32532
+- wordpress-sg-security/CVE-2025-66121
 - wordpress-shalom-world-plus/CVE-2025-25108
 - wordpress-sharebang/CVE-2025-49953
 - wordpress-shared-files/CVE-2024-32679
 - wordpress-shared-files/CVE-2025-4392
 - wordpress-shiftcv-theme/CVE-2026-66564
 - wordpress-shortcode-generator/CVE-2025-49945
+- wordpress-show-single-variations/CVE-2025-66114
 - wordpress-sigmaforms-pro/CVE-2026-52705
 - wordpress-sigmaforms-pro/CVE-2026-78657
 - wordpress-sign-up-sheets/CVE-2024-39654
