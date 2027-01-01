@@ -36,8 +36,9 @@ description: |
 
   This is a version check: exploiting either flaw needs an application script
   that passes request data to mail(), and would send mail, so nothing is sent
-  beyond the request above. Distributions that backported the fix without
-  changing the version are reported too.
+  beyond the request above. A Debian or Ubuntu
+  package revision in the token is compared with the fixed package, and a server that
+  names its distribution without a revision is not reported.
 cves: [CVE-2002-0985, CVE-2002-0986]
 cvss: 7.5  # NVD publishes only CVSS v2 base scores (7.5 for CVE-2002-0985, 5.0 for CVE-2002-0986)
 severity: high
@@ -74,6 +75,10 @@ steps:
         let cut = stridx(head, "\r\n\r\n");
         if cut < 0 { cut = stridx(head, "\n\n"); }
         if cut >= 0 { head = substr(head, 0, cut); }
+        // The package revision sits in the PHP token, the distribution name in Server.
+        let fixes = "deb 4.1.2 5; deb 3.0.18 23.1woody1";
+        let sv = eregmatch("(?m)^server:[ \\t]*([^\\r\\n]*)", head, true);
+        let server = if sv.len() > 1 { sv[1] } else { "" };
         for raw in split(head, "\n") {
           if out.vulnerable { break; }
           let line = eregmatch("^(server|x-powered-by):[ \\t]*([^\\r]*)", raw, true);
@@ -87,6 +92,12 @@ steps:
             let n = if i < parts.len() { int(parts[i]) } else { 0 };
             if n < last[i] { break; }
             if n > last[i] { vuln = false; break; }
+          }
+          if vuln {
+            // A distribution package may carry the fix under the same version.
+            let token = substr(line[2], stridx(line[2], m[0]) + strlen(m[1]));
+            let status = distro_backport(token + " " + server, fixes);
+            if status != "upstream" && status != "unfixed" { vuln = false; }
           }
           if vuln {
             out.vulnerable = true;
