@@ -287,6 +287,7 @@ group "default" {
     "apc-ups-http-detect-mock",
     "apc-web-default-credentials-mock",
     "ape-volo-admin-mock",
+    "apeman-id71-mock",
     "aperisolve-mock",
     "apexis-tutk-mock",
     "aphpkb-4212-mock",
@@ -2683,6 +2684,7 @@ group "default" {
     "jetelements-39447-mock",
     "jetengine-4352-mock",
     "jetengine-56068-mock",
+    "jetformbuilder-11991-mock",
     "jetformbuilder-12793-mock",
     "jethost-total-care-mock",
     "jetmenu-26953-mock",
@@ -5208,6 +5210,7 @@ group "default" {
     "shariff-4098-mock",
     "sharp-mx-m850-mock",
     "sharp-printer-http-detect-mock",
+    "shelf-planner-mock",
     "shellshock-mock",
     "shibboleth-sp-mock",
     "shiftcontroller-mock",
@@ -10340,6 +10343,15 @@ target "ape-volo-admin-mock" {
   context    = "../docker/ape-volo-admin-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ape-volo-admin-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "apeman-id71-mock" {
+  name       = "apeman-id71-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/apeman-id71-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/apeman-id71-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -31783,6 +31795,15 @@ target "jetengine-56068-mock" {
   context    = "../docker/jetengine-56068-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/jetengine-56068-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "jetformbuilder-11991-mock" {
+  name       = "jetformbuilder-11991-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/jetformbuilder-11991-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/jetformbuilder-11991-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -54369,6 +54390,15 @@ target "sharp-printer-http-detect-mock" {
   context    = "../docker/sharp-printer-http-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sharp-printer-http-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "shelf-planner-mock" {
+  name       = "shelf-planner-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/shelf-planner-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/shelf-planner-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

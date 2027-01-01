@@ -3,7 +3,7 @@
 
 CRYPTO_VERSION picks the plugin behaviour: 2.19 keeps register open but refuses other methods, 2.20 and later stub
 register out. CRYPTO_NONCE=0 publishes no page token, CRYPTO_NONCE_AT moves it to another page, CRYPTO_DUP=1 refuses the first
-token use of each method, CRYPTO_FIXED=1 is a patched copy still announcing its old version.
+token use of each method, CRYPTO_INACTIVE=1 and releases 3.x register no wallet action (CVE-2025-11986), CRYPTO_FIXED=1 is a patched copy still announcing its old version.
 """
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -17,6 +17,7 @@ NONCE_PAGE = os.environ.get("CRYPTO_NONCE", "1") == "1"
 DUP = os.environ.get("CRYPTO_DUP") == "1"
 NONCE_AT = os.environ.get("CRYPTO_NONCE_AT", "/?p=1")
 FIXED = os.environ.get("CRYPTO_FIXED") == "1"
+INACTIVE = os.environ.get("CRYPTO_INACTIVE") == "1"
 NONCE = "359372260b"
 README = f"=== Crypto Tool ===\nContributors: odude\nStable tag: {VERSION}\n\nCryptocurrency wallet login.\n"
 SEEN = set()
@@ -52,6 +53,10 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         raw = self.rfile.read(int(self.headers.get("Content-Length") or 0)).decode("utf-8", "replace")
         q = {k: v[0] for k, v in parse_qs(raw, keep_blank_values=True).items()}
+        # 3.0 removed the wallet action: WordPress answers 400 "0", as for an inactive plugin
+        if VERSION.startswith("3.") or INACTIVE:
+            self._send(400, "0")
+            return
         if self.path != "/wp-admin/admin-ajax.php" or q.get("action") != "crypto_connect_ajax_process":
             self._send(400, "0")
             return
