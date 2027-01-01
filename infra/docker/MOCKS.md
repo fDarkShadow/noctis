@@ -27304,6 +27304,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sennet-datalogger-mock
 - sennet/sennet-datalogger-unauth-root-shell
 
+## sensei-lifterlms-wptravelly-mock
+- wordpress-htaccess-file-editor/CVE-2025-22773
+- wordpress-learnpress/CVE-2025-22739
+- wordpress-lifterlms/CVE-2025-2290
+- wordpress-sensei-lms/CVE-2025-22740
+- wordpress-wptravelly/CVE-2025-22737
+
 ## sentinel-6534-mock
 - novell-sentinel/CVE-2012-6534
 

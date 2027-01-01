@@ -5182,6 +5182,7 @@ group "default" {
     "sendmachine-mock",
     "sendmail-mock",
     "sennet-datalogger-mock",
+    "sensei-lifterlms-wptravelly-mock",
     "sentinel-6534-mock",
     "seo-beginner-auto-post-mock",
     "seo-link-rotator-xss-mock",
@@ -54200,6 +54201,15 @@ target "sennet-datalogger-mock" {
   context    = "../docker/sennet-datalogger-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sennet-datalogger-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sensei-lifterlms-wptravelly-mock" {
+  name       = "sensei-lifterlms-wptravelly-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sensei-lifterlms-wptravelly-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sensei-lifterlms-wptravelly-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
