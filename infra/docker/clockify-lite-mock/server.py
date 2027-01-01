@@ -5,6 +5,8 @@ CLOCKIFY_MODE  vuln     1.0.9: anonymous deletion action, SLEEP(n) in the table 
                nosleep  1.0.9 behind a filter: anonymous action, the table name never delays
                slow     every answer takes 9 s, injected or not
                patched  1.1.0: the action is not registered for anonymous users (400 "0")
+The employee lookup of the administration panel (CVE-2025-31777) answers 403 "-1" (token check)
+in every mode but patched.
 The plugin readme is not served, so only the active check can report. Nothing is ever deleted.
 """
 import os
@@ -37,6 +39,8 @@ class Handler(BaseHTTPRequestHandler):
         form = parse_qs(self.rfile.read(int(self.headers.get("Content-Length") or 0)).decode("utf-8", "replace"))
         if self.path != "/wp-admin/admin-ajax.php":
             return self._send(404, "Not found", "text/plain")
+        if MODE != "patched" and form.get("action") == ["btcl_fetch_employees"]:
+            return self._send(403, "-1", "text/html")
         if MODE == "patched" or form.get("action") != ["btcl_delete_departments"]:
             return self._send(400, "0", "text/html")
         m = re.search(r"SLEEP\((\d+)\)", form.get("table", [""])[0])
