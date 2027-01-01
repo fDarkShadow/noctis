@@ -11510,6 +11510,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - aja-helo-plus/CVE-2026-47097
 - ansible-automation-platform/CVE-2026-84474
 - anticsrf/CVE-2026-131914
+- anythingllm/CVE-2025-63390
 - apache-answer/CVE-2026-76994
 - apache-jspwiki/CVE-2018-20242
 - apache-jspwiki/CVE-2021-40369
@@ -11753,6 +11754,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - concrete5/CVE-2021-40104
 - concrete5/CVE-2021-40105
 - concrete5/CVE-2021-40106
+- contact-form-7-dynamic-text-extension/CVE-2025-63068
 - cucm/CVE-2024-20253
 - dedecms/CVE-2022-40886
 - dedecms/CVE-2022-43192
@@ -12334,6 +12336,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - king-addons/CVE-2025-6325
 - kottster/CVE-2025-62713
 - krpano/CVE-2025-65892
+- lakefs/CVE-2025-64179
 - langflow/CVE-2026-13448
 - langflow/CVE-2026-48519
 - limesurvey/CVE-2017-18358
@@ -35406,6 +35409,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-is-human-mock
 - wordpress/is-human-code-injection
+
+## wp-ivory-search-mock
+- wordpress-ivory-search/CVE-2025-63069
 
 ## wp-job-listings-mock
 - wordpress-job-listings/CVE-2025-3918

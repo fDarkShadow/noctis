@@ -7289,6 +7289,7 @@ group "default" {
     "wp-instasqueeze-9176-mock",
     "wp-ip-logger-mock",
     "wp-is-human-mock",
+    "wp-ivory-search-mock",
     "wp-job-listings-mock",
     "wp-job-portal-7950-mock",
     "wp-job-portal-acl-2024-mock",
@@ -73175,6 +73176,15 @@ target "wp-is-human-mock" {
   context    = "../docker/wp-is-human-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-is-human-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-ivory-search-mock" {
+  name       = "wp-ivory-search-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-ivory-search-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-ivory-search-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
