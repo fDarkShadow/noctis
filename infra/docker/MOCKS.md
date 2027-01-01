@@ -34700,6 +34700,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-aspose-importer-exporter/CVE-2015-20124
 - wordpress-aspose-pdf-exporter/CVE-2015-20125
 
+## wp-authz-eduma-spotlight-slazzer-mock
+- wordpress-activedemand/CVE-2025-39513
+- wordpress-eduma-theme/CVE-2025-39460
+- wordpress-slazzer-background-changer/CVE-2025-39531
+- wordpress-spotlight-social-feeds-premium/CVE-2025-39498
+- wordpress-wprently/CVE-2025-39457
+
 ## wp-authz-lot6499-mock
 - wordpress-course-booking-system/CVE-2025-32253
 - wordpress-jetpack-feedback-exporter/CVE-2025-32251
