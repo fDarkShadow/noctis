@@ -5,6 +5,7 @@ WPX_PLUGIN: tsml | picu | captcha | wcpt | rsvpmaker    WPX_VERSION: release ann
 WPX_MODE:   vuln | patched | blocked (probes answer 403) | noform (captcha on no login page)
             | catchall (every request gets the same download / page)
 WPX_PREFIX: installation directory, such as /wordpress
+WPX_README: "blocked" answers 403 on the readme
 """
 import json
 import os
@@ -17,6 +18,7 @@ PLUGIN = os.environ.get("WPX_PLUGIN", "tsml")
 MODE = os.environ.get("WPX_MODE", "patched")
 VERSION = os.environ.get("WPX_VERSION", "1.0.0")
 PREFIX = os.environ.get("WPX_PREFIX", "")
+README_BLOCKED = os.environ.get("WPX_README", "") == "blocked"
 
 READMES = {
     "tsml": ("12-step-meeting-list", "readme.txt", "12 Step Meeting List"),
@@ -58,6 +60,8 @@ class Handler(BaseHTTPRequestHandler):
         path = url.path[len(PREFIX):]
         slug, readme, title = READMES[PLUGIN]
         if path == f"/wp-content/plugins/{slug}/{readme}":
+            if README_BLOCKED:
+                return self._send(403, "Forbidden")
             tag = "trunk" if PLUGIN == "wcpt" else VERSION
             return self._send(200, f"=== {title} ===\nStable tag: {tag}\n\n== Changelog ==\n\n"
                                    f"= {VERSION} (18th November '24) =\n* Fixes\n\n= 1.0 =\n* First\n", "text/plain")
