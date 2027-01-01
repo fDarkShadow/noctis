@@ -10452,11 +10452,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-hash-form/CVE-2024-5085
 - wordpress-hdforms/CVE-2025-68912
 - wordpress-hellofollowers/CVE-2025-52770
-<<<<<<< HEAD
-- wordpress-heureka/CVE-2025-57907
-=======
 - wordpress-hesabfa-accounting/CVE-2025-48361
->>>>>>> origin/main
+- wordpress-heureka/CVE-2025-57907
 - wordpress-hide-my-wp-wpwave/CVE-2025-69098
 - wordpress-hkdev-maintenance-mode/CVE-2024-1478
 - wordpress-hkdev-maintenance-mode/CVE-2024-32708
