@@ -1,4 +1,9 @@
 {
+  "wordpress-designthemes-lms-addon/CVE-2025-68982.yaml": "d5fe5b73f141bc13ed07e89bdc478a54837df7909acdb526987782676af11c0b",
+  "wordpress-einvoiceapp-malaysia/CVE-2025-68988.yaml": "b898545f2606abd1c4638727a930f835aa1689da73cd4d53c0351ce2a32ead20",
+  "wordpress-share-print-pdf-woocommerce/CVE-2025-68993.yaml": "6e935af17b7a10f5ed66f732183c99a0a10e596cb165c6ec83f6c71a5441ddac",
+  "wordpress-product-loops/CVE-2025-68994.yaml": "088991aa0647af9bf6e5120c3cd680bd72549e52b3d3180ff3ae11271fb834ed",
+  "wordpress-wpdiscuz/CVE-2025-68997.yaml": "73ee1d012f9545b0a65e288b089c9f00573e921933503c3055fecfeee6bd66dd",
   "wordpress-google-sitemap-generator/CVE-2025-64632.yaml": "6b70f7598f17f246497661224f046939369e89d9db7bac2fee3ea8de977c56e3",
   "wordpress-wp-snow-effect/CVE-2025-64294.yaml": "97046eae59626a37c28840e3112cf7fe6b59470e5bcb6489afded0ece5a7e438",
   "wordpress-aftership-tracking/CVE-2025-58201.yaml": "446a573dd4d70efce1d8f27b7c3c6c8423e941abcd05331d8562eacea0f21afe",

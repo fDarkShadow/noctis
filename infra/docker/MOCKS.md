@@ -10275,6 +10275,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-demo-my-wordpress/CVE-2024-31290
 - wordpress-denticare-theme/CVE-2025-54723
 - wordpress-depot-theme/CVE-2025-54003
+- wordpress-designthemes-lms-addon/CVE-2025-68982
 - wordpress-device-detector/CVE-2024-56010
 - wordpress-dhvc-form/CVE-2024-8420
 - wordpress-dinatur/CVE-2025-68866
@@ -10328,6 +10329,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-education-theme/CVE-2026-66483
 - wordpress-eform/CVE-2025-1294
 - wordpress-eform/CVE-2025-48333
+- wordpress-einvoiceapp-malaysia/CVE-2025-68988
 - wordpress-ele-blog/CVE-2025-69374
 - wordpress-electio-core/CVE-2025-69306
 - wordpress-electrician-theme/CVE-2025-31055
@@ -10794,6 +10796,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-privatecontent/CVE-2025-26972
 - wordpress-privatecontent/CVE-2025-47627
 - wordpress-privatecontent/CVE-2026-84255
+- wordpress-product-loops/CVE-2025-68994
 - wordpress-product-puller/CVE-2025-23550
 - wordpress-profilegrid/CVE-2025-4957
 - wordpress-profilegrid/CVE-2025-6977
@@ -10898,6 +10901,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-seriously-simple-podcasting/CVE-2024-25599
 - wordpress-sg-cachepress/CVE-2024-32532
 - wordpress-shalom-world-plus/CVE-2025-25108
+- wordpress-share-print-pdf-woocommerce/CVE-2025-68993
 - wordpress-sharebang/CVE-2025-49953
 - wordpress-shared-files/CVE-2024-32679
 - wordpress-shared-files/CVE-2025-4392
@@ -11269,6 +11273,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wpbot-pro/CVE-2024-13091
 - wordpress-wpbot-pro/CVE-2025-47582
 - wordpress-wpcode-content-ratio/CVE-2025-49944
+- wordpress-wpdiscuz/CVE-2025-68997
 - wordpress-wpeventplus/CVE-2025-39372
 - wordpress-wpeventplus/CVE-2025-47581
 - wordpress-wpforms-pro/CVE-2026-10818
