@@ -125,7 +125,7 @@
         },
         "path": {
           "type": "string",
-          "description": "URL path — supports {{var}} templates. http_request and tcp_connect."
+          "description": "URL path — supports {{var}} templates. http_request only."
         },
         "port": {
           "type": "string",
@@ -166,7 +166,7 @@
         "auth_methods": {
           "type": "array",
           "items": { "type": "string" },
-          "description": "ssh_check only."
+          "description": "Not read by the engine: task feeds-check rejects it."
         },
         "commands": {
           "type": "array",

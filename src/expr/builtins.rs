@@ -13,6 +13,7 @@
 use std::cell::RefCell;
 use std::collections::HashMap;
 use std::rc::Rc;
+use std::sync::LazyLock;
 
 use regex::{Regex, RegexBuilder};
 use rhai::{Array, Dynamic, Engine, Map};
@@ -189,8 +190,226 @@ fn with_param(params: Map, name: &str, value: Dynamic) -> String {
     pairs.join("&")
 }
 
+/// What a package revision printed in an SSH identification string, in `version.bind`, in the
+/// PHP version (`PHP/7.0.33-0+deb9u6`) or in a MySQL / MariaDB greeting (passed as
+/// `MySQL/<version>`) says about one flaw.
+/// Distributions backport fixes and keep the upstream version, so a feed that compares the
+/// upstream version has to ask before reporting:
+/// - `"upstream"`: no distribution named, the version comparison stands;
+/// - `"unfixed"`: a Debian / Raspbian / Ubuntu revision older than every fixed one;
+/// - `"fixed"`: that revision carries the fix (or the release never had the flaw);
+/// - `"unknown"`: a distribution that backports but prints no comparable revision (FreeBSD,
+///   every distribution build of Exim, ProFTPD, Apache httpd and Samba, and a BIND version
+///   that names a distribution without a revision, such as `9.16.50-Debian`).
+///
+/// `fixes` lists `<deb|ubuntu> <upstream version> <first fixed revision>` entries separated
+/// by `;`, with `*` for "no revision of this version is affected". Raspbian counts as `deb`.
+fn distro_backport(banner: &str, fixes: &str) -> String {
+    static BANNER: LazyLock<Regex> = LazyLock::new(|| {
+        Regex::new(
+            r"OpenSSH_([0-9][0-9.]*(?:p[0-9]+)?)[ _+-]+(Debian|Raspbian|Ubuntu|FreeBSD)([^\s]*)",
+        )
+        .expect("valid regex")
+    });
+    // Other servers name the distribution after their version, without a revision:
+    // `Exim 4.95 Ubuntu`, `ProFTPD 1.3.5 Server (Debian)`, `Apache/2.4.6 (CentOS)`.
+    static UNREVISED: LazyLock<Regex> = LazyLock::new(|| {
+        const DISTROS: &str = "(?i:Debian|Raspbian|Ubuntu|FreeBSD|CentOS|Red[- ]?Hat|AlmaLinux|Rocky|\
+             Amazon|Oracle|SUSE|openSUSE|Fedora|Mandrake|Mandriva|Mageia|Trustix|Turbolinux|Conectiva|\
+             Scientific|CloudLinux|Springdale|White Box|Yellow Dog|Immunix|Vine|Gentoo)";
+        // Apache names the distribution anywhere after its version: "(Unix) Debian/GNU".
+        let named = r"(?:Exim |ProFTPD )[0-9][0-9A-Za-z._]*(?: Server)? +\(?(?:Linux/)?";
+        let apache = r"Apache/[0-9][0-9A-Za-z._]*[^\r\n]*\b";
+        // BIND: `9.11.4-P2-RedHat-9.11.4-26.P2.el7_9.16`, `9.16.23-RH`.
+        let bind = r"^9\.[0-9]+\.[0-9]+[^ ]*-(?:RH\b|";
+        // Mandrake's build has a product name of its own.
+        let advx = "Apache-AdvancedExtranetServer/";
+        // Samba's NativeLanMan names the distribution anywhere in its suffix:
+        // `Samba 4.17.12-Debian`, `Samba 4.7.11-git.153.lp151-SUSE-oS15.1-x86_64`.
+        let samba = r"Samba [0-9][0-9.]*-[^\r\n]*\b";
+        let any =
+            format!("{named}{DISTROS}|{apache}{DISTROS}|{advx}|{bind}{DISTROS})|{samba}{DISTROS}");
+        Regex::new(&any).expect("valid regex")
+    });
+    // `version.bind` of a Debian / Ubuntu package: `9.18.28-1~deb12u2-Debian`.
+    static BIND: LazyLock<Regex> = LazyLock::new(|| {
+        Regex::new(concat!(
+            r"^(9\.[0-9]+\.[0-9]+(?:-P[0-9]+)?)(?:-([0-9][^-]*))?",
+            r"-(Debian|Raspbian|Ubuntu)$"
+        ))
+        .expect("valid regex")
+    });
+    // PHP puts the package revision in its own version: `PHP/7.2.24-0ubuntu0.18.04.1`,
+    // `PHP/5.3.3-7+squeeze19`. A feed passes the token first, then the `Server` header.
+    static PHP: LazyLock<Regex> = LazyLock::new(|| {
+        Regex::new(r"^PHP/([0-9]+(?:\.[0-9]+)*)(?:-([0-9][0-9A-Za-z.+~]*))?").expect("valid regex")
+    });
+    static DISTRO: LazyLock<Regex> = LazyLock::new(|| {
+        Regex::new(
+            r"(?i)\b(Debian|Raspbian|Ubuntu|FreeBSD|CentOS|Red[- ]?Hat|AlmaLinux|Rocky|Amazon|Oracle|SUSE|openSUSE|Fedora|Mandrake|Mandriva|Mageia|Trustix|Turbolinux|Conectiva|Scientific|CloudLinux|Springdale|White Box|Yellow Dog|Immunix|Vine|Gentoo)",
+        )
+        .expect("valid regex")
+    });
+    // MySQL greeting of a distribution package: `5.0.51a-24+lenny5`, `5.0.32-Debian_7etch1-log`,
+    // `10.5.11-MariaDB-1`, `4.0.24_Debian-10sarge2`. A feed passes it as `MySQL/<version>`.
+    static MYSQL: LazyLock<Regex> = LazyLock::new(|| {
+        Regex::new(concat!(
+            r"^MySQL/([0-9]+\.[0-9]+\.[0-9]+[a-z]?)(?:-MariaDB)?",
+            r"(?:(?:-|_Debian-)(?:Debian_)?([0-9][0-9A-Za-z.+~]*))?"
+        ))
+        .expect("valid regex")
+    });
+    let (version, distribution, revision) = if let Some(c) = MYSQL.captures(banner) {
+        let revision = c.get(2).map_or("", |m| m.as_str());
+        // MariaDB.org builds (`+maria~`) ship each upstream release as is.
+        if revision.is_empty() || banner.contains("+maria") {
+            let named = DISTRO.is_match(banner) && !banner.contains("+maria");
+            return if named { "unknown" } else { "upstream" }.into();
+        }
+        let distribution = if revision.contains("ubuntu") {
+            "Ubuntu"
+        } else {
+            "Debian"
+        };
+        (c.get(1).map(|m| m.as_str()), Some(distribution), revision)
+    } else if let Some(c) = PHP.captures(banner) {
+        let revision = c.get(2).map_or("", |m| m.as_str());
+        // Third-party repositories (Sury, Dotdeb) ship each upstream release as is.
+        if ["sury.org", "dotdeb", ".gbp"]
+            .iter()
+            .any(|m| banner.contains(m))
+        {
+            return "upstream".into();
+        }
+        if revision.is_empty() {
+            let named = DISTRO.is_match(banner);
+            return if named { "unknown" } else { "upstream" }.into();
+        }
+        let distribution = if revision.contains("ubuntu") {
+            "Ubuntu"
+        } else {
+            "Debian"
+        };
+        (c.get(1).map(|m| m.as_str()), Some(distribution), revision)
+    } else if let Some(c) = BIND.captures(banner) {
+        let revision = c.get(2).map_or("", |m| m.as_str());
+        (
+            c.get(1).map(|m| m.as_str()),
+            c.get(3).map(|m| m.as_str()),
+            revision,
+        )
+    } else if let Some(c) = BANNER.captures(banner) {
+        let suffix = c.get(3).map_or("", |m| m.as_str());
+        (
+            c.get(1).map(|m| m.as_str()),
+            c.get(2).map(|m| m.as_str()),
+            suffix.strip_prefix('-').unwrap_or(""),
+        )
+    } else {
+        let backported = UNREVISED.is_match(banner);
+        return if backported { "unknown" } else { "upstream" }.into();
+    };
+    let (Some(version), Some(distribution)) = (version, distribution) else {
+        return "unknown".into();
+    };
+    let family = match distribution {
+        "Debian" | "Raspbian" => "deb",
+        "Ubuntu" => "ubuntu",
+        _ => return "unknown".into(),
+    };
+    if !revision.starts_with(|c: char| c.is_ascii_digit()) {
+        return "unknown".into();
+    }
+    let suffix_revision = revision.to_string();
+    let revision = revision_numbers(revision);
+    // Banners that differ from the version the trackers list: Debian's 10.0p1 package
+    // announces 10.0p2 (package-versioning.patch), Ubuntu 14.04's 6.6p1 announces 6.6.1p1.
+    let upstream = match version {
+        "10.0p2" => "10.0p1",
+        "6.6.1p1" => "6.6p1",
+        v => v,
+    };
+    let series = release_series(&suffix_revision);
+    let fixed = fixes.split(';').any(|entry| {
+        let mut parts = entry.split_whitespace();
+        let (Some(fam), Some(version), Some(first)) = (parts.next(), parts.next(), parts.next())
+        else {
+            return false;
+        };
+        if fam != family {
+            return false;
+        }
+        // Ubuntu releases share upstream versions: a noble package is not fixed by a jammy one.
+        let other = release_series(first);
+        if series.is_some() && other.is_some() && other != series {
+            return false;
+        }
+        if version == upstream {
+            return first == "*" || revision >= revision_numbers(first);
+        }
+        // A release that moved to a newer upstream version after the fix carries it too.
+        series.is_some()
+            && other == series
+            && revision_numbers(version) < revision_numbers(upstream)
+    });
+    if fixed { "fixed" } else { "unfixed" }.into()
+}
+
+/// The distribution release a package revision names: `deb12`, `ubuntu0.22.04`.
+fn release_series(revision: &str) -> Option<&str> {
+    static SERIES: LazyLock<Regex> = LazyLock::new(|| {
+        Regex::new(r"deb[0-9]+|ubuntu0\.[0-9]{2}\.[0-9]{2}").expect("valid regex")
+    });
+    SERIES.find(revision).map(|m| m.as_str())
+}
+
+/// The numbers of a package revision, in order: `2+deb12u10` → `[2, 12, 10]`. Enough to
+/// order the security uploads of one upstream version (`3ubuntu0.9` < `3ubuntu0.10`).
+fn revision_numbers(revision: &str) -> Vec<u64> {
+    revision
+        .split(|c: char| !c.is_ascii_digit())
+        .filter_map(|n| n.parse().ok())
+        .collect()
+}
+
+/// `wp_hide_core_version(page)`: WordPress appends its own version as `?ver=` to an asset
+/// enqueued without one, so a plugin or theme asset carrying the core version says nothing
+/// about the plugin. Returns the page with that parameter renamed to `wpcore=1` on every
+/// plugin and theme asset; the core version is read from the generator meta and from core
+/// assets. Nothing else of the page changes.
+fn wp_hide_core_version(page: &str) -> String {
+    static CORE: LazyLock<Regex> = LazyLock::new(|| {
+        Regex::new(
+            r#"(?i)(?:<meta[^>]+content=["']WordPress |wp-includes\\?/(?:css\\?/|blocks\\?/|js\\?/(?:wp-emoji-release|wp-embed|comment-reply))[^"'<> ]*\?ver=)([0-9]{1,2}(?:\.[0-9]{1,3}){1,2})"#,
+        )
+        .expect("valid regex")
+    });
+    static ASSET: LazyLock<Regex> = LazyLock::new(|| {
+        Regex::new(r#"(/(?:plugins|themes)/[^"'<> ]*?[?&;])ver=([0-9][0-9A-Za-z.\-]*)"#)
+            .expect("valid regex")
+    });
+    let core: Vec<&str> = CORE
+        .captures_iter(page)
+        .filter_map(|c| c.get(1).map(|m| m.as_str()))
+        .collect();
+    if core.is_empty() {
+        return page.to_string();
+    }
+    ASSET
+        .replace_all(page, |c: &regex::Captures| {
+            if core.contains(&&c[2]) {
+                format!("{}wpcore=1", &c[1])
+            } else {
+                c[0].to_string()
+            }
+        })
+        .into_owned()
+}
+
 /// Register all phase-1 string/regex/byte builtins onto `engine`.
 pub fn register(engine: &mut Engine) {
+    engine.register_fn("distro_backport", distro_backport);
+    engine.register_fn("wp_hide_core_version", wp_hide_core_version);
     // regex family — with and without the optional icase flag (default false)
     engine.register_fn("eregmatch", |p: &str, s: &str| eregmatch(p, s, false));
     engine.register_fn("eregmatch", |p: &str, s: &str, ic: bool| {
@@ -376,5 +595,153 @@ mod tests {
             .map(|d: Dynamic| d.into_string().unwrap())
             .collect();
         assert_eq!(got, vec!["a", "b", "c"]);
+    }
+
+    #[test]
+    fn wp_hide_core_version_only_renames_plugin_and_theme_assets() {
+        let page = r#"<meta name="generator" content="WordPress 6.4.2" />
+<script src="/wp-includes/js/jquery/jquery.min.js?ver=3.7.1"></script>
+<script src="/wp-content/plugins/a/a.js?ver=6.4.2"></script>
+<link href="/wp-content/themes/t/style.css?x=1&#038;ver=6.4.2" />
+<script src="/wp-content/plugins/a/b.js?ver=6.4.21"></script>
+<script src="/wp-content/plugins/a/c.js?ver=8.1"></script>
+Version: 6.4.2"#;
+        let out = wp_hide_core_version(page);
+        assert!(out.contains("plugins/a/a.js?wpcore=1\""));
+        assert!(out.contains("style.css?x=1&#038;wpcore=1\""));
+        assert!(out.contains("b.js?ver=6.4.21"));
+        assert!(out.contains("c.js?ver=8.1"));
+        assert!(out.contains("Version: 6.4.2"));
+
+        // A core asset is enough when the generator meta is removed.
+        let page = r#"<script src="/wp-includes/js/wp-emoji-release.min.js?ver=7.0"></script>
+<script src="/wp-content/plugins/a/a.js?ver=7.0"></script>"#;
+        assert!(wp_hide_core_version(page).contains("a.js?wpcore=1"));
+
+        // Core stylesheets and block styles carry the core version too; a suffixed version is not it.
+        for core in ["css/dashicons.min.css", "blocks/navigation/style.min.css"] {
+            let page = format!(
+                r#"<link href="/wp-includes/{core}?ver=7.0" /><script src="/wp-content/plugins/a/a.js?ver=7.0"></script><script src="/wp-content/plugins/a/b.js?ver=7.0-beta"></script>"#
+            );
+            let out = wp_hide_core_version(&page);
+            assert!(out.contains("a.js?wpcore=1"), "{core}");
+            assert!(out.contains("b.js?ver=7.0-beta"), "{core}");
+        }
+
+        // No sign of the core version: the page is left as it is.
+        let page = r#"<script src="/wp-content/plugins/a/a.js?ver=6.4.2"></script>"#;
+        assert_eq!(wp_hide_core_version(page), page);
+    }
+
+    #[test]
+    fn distro_backport_reads_the_php_revision() {
+        let fixes = "deb 7.0.33 0+deb9u6; ubuntu 7.2.24 0ubuntu0.18.04.1";
+        let status = |b: &str| distro_backport(b, fixes);
+        assert_eq!(status("PHP/7.0.33-0+deb9u6"), "fixed");
+        assert_eq!(status("PHP/7.0.33-0+deb9u5"), "unfixed");
+        assert_eq!(status("PHP/7.2.24-0ubuntu0.18.04.17 nginx"), "fixed");
+        assert_eq!(status("PHP/7.2.10-0ubuntu0.18.04.1"), "unfixed");
+        assert_eq!(status("PHP/7.0.33 Apache/2.4.25 (Debian)"), "unknown");
+        assert_eq!(status("PHP/5.4.16 Apache/2.4.6 (CentOS)"), "unknown");
+        assert_eq!(status("PHP/7.0.33 nginx/1.14.0"), "upstream");
+        let sury = "PHP/7.0.33-1+ubuntu18.04.1+deb.sury.org+1";
+        assert_eq!(status(sury), "upstream");
+        let old_sury = "PHP/7.0.33-1+0~20181208203126.8+stretch~1.gbp5f2ed5";
+        assert_eq!(status(old_sury), "upstream");
+        assert_eq!(status("PHP/7.0.33 Apache/2.4 (Linux/openSUSE)"), "unknown");
+    }
+
+    #[test]
+    fn distro_backport_reads_the_mysql_revision() {
+        let fixes = "deb 5.0.51a 24+lenny5; deb 5.0.32 7etch3; ubuntu 5.0.22 0ubuntu6.06.15";
+        let status = |b: &str| distro_backport(&format!("MySQL/{b}"), fixes);
+        assert_eq!(status("5.0.51a-24+lenny5"), "fixed");
+        assert_eq!(status("5.0.51a-24+lenny4-log"), "unfixed");
+        assert_eq!(status("5.0.32-Debian_7etch3-log"), "fixed");
+        assert_eq!(status("5.0.22-Debian_0ubuntu6.06.15-log"), "fixed");
+        assert_eq!(status("5.0.22-Debian_0ubuntu6.06.3"), "unfixed");
+        assert_eq!(status("5.7.42-log"), "upstream");
+        let woody = "deb 4.0.24 10sarge2";
+        let banner = "MySQL/4.0.24_Debian-10sarge2-log";
+        assert_eq!(distro_backport(banner, woody), "fixed");
+        assert_eq!(status("10.5.11-MariaDB-1:10.5.11+maria~focal"), "upstream");
+        assert_eq!(status("5.0.51a"), "upstream");
+    }
+
+    #[test]
+    fn distro_backport_compares_the_package_revision() {
+        let fixes = "deb 9.2p1 2+deb12u10; ubuntu 8.9p1 3ubuntu0.10; deb 8.4p1 *";
+        let status = |b: &str| distro_backport(&format!("SSH-2.0-OpenSSH_{b}"), fixes);
+        assert_eq!(status("9.2p1 Debian-2+deb12u10"), "fixed");
+        assert_eq!(status("9.2p1 Debian-2+deb12u11\r\n"), "fixed");
+        assert_eq!(status("9.2p1 Debian-2+deb12u9"), "unfixed");
+        assert_eq!(status("9.2p1 Debian-2"), "unfixed");
+        assert_eq!(status("9.2p1 Raspbian-2+deb12u10"), "fixed");
+        assert_eq!(status("8.9p1 Ubuntu-3ubuntu0.9"), "unfixed");
+        assert_eq!(status("8.9p1 Ubuntu-3ubuntu0.15"), "fixed");
+        assert_eq!(status("8.4p1 Debian-5"), "fixed");
+        let trixie = "deb 10.0p1 7+deb13u3";
+        let banner = "SSH-2.0-OpenSSH_10.0p2 Debian-7+deb13u4";
+        assert_eq!(distro_backport(banner, trixie), "fixed");
+        let trusty = "ubuntu 6.6p1 2ubuntu2.8";
+        let banner = "SSH-2.0-OpenSSH_6.6.1p1 Ubuntu-2ubuntu2.13";
+        assert_eq!(distro_backport(banner, trusty), "fixed");
+        // Same numbers, other family or other upstream version: not the fixed package.
+        assert_eq!(status("9.2p1 Ubuntu-2ubuntu13"), "unfixed");
+        assert_eq!(status("9.6p1 Debian-9"), "unfixed");
+        assert_eq!(status("9.2p1 Debian"), "unknown");
+        assert_eq!(status("9.7 FreeBSD-20240806"), "unknown");
+        assert_eq!(status("9.2p1"), "upstream");
+        assert_eq!(status("9.2"), "upstream");
+        let other = |b: &str| distro_backport(b, "");
+        assert_eq!(other("220 mx ESMTP Exim 4.95 Ubuntu Tue, 01"), "unknown");
+        assert_eq!(other("220 debian.lan ESMTP Exim 4.96 Tue, 01"), "upstream");
+        assert_eq!(other("220 ProFTPD 1.3.5 Server (Debian) [::1]"), "unknown");
+        assert_eq!(other("220 ProFTPD 1.3.5 Server (ftp) [::1]"), "upstream");
+        assert_eq!(other("Apache/2.4.6 (CentOS) PHP/5.4.16"), "unknown");
+        assert_eq!(other("Samba 4.17.12-Debian"), "unknown");
+        assert_eq!(other("Samba 4.15.13-Ubuntu"), "unknown");
+        let suse = "Samba 4.7.11-git.153.b36ceaf.lp151.2.3.1-SUSE-oS15.1-x86_64";
+        assert_eq!(other(suse), "unknown");
+        assert_eq!(other("Samba 4.7.12-SerNet-RedHat-8.el7"), "unknown");
+        assert_eq!(other("Samba 4.17.12"), "upstream");
+        assert_eq!(other("Apache/2.4.6 (Red Hat Enterprise Linux)"), "unknown");
+        assert_eq!(other("Apache/2.4.51 (Linux/SUSE)"), "unknown");
+        assert_eq!(other("Apache/2.4.57 (Fedora Linux)"), "unknown");
+        assert_eq!(other("Apache/1.3.9 (Unix) Debian/GNU"), "unknown");
+        assert_eq!(
+            other("Apache/1.3.22 (Unix)  (Red-Hat/Linux) mod_ssl/2.8.5"),
+            "unknown"
+        );
+        assert_eq!(other("Apache/1.3.12 (Unix)  (SuSE/Linux)"), "unknown");
+        assert_eq!(other("Apache-AdvancedExtranetServer/1.3.26"), "unknown");
+        assert_eq!(other("Apache/2.2.15 (Scientific Linux)"), "unknown");
+        assert_eq!(other("ProFTPD 1.3.5 Server (openSUSE)"), "unknown");
+        assert_eq!(other("Apache/2.4.6 (Win64)\r\nX-Note: Debian"), "upstream");
+        let bind = "deb 9.18.16 1~deb12u1; ubuntu 9.11.3 1ubuntu1.19+esm1";
+        let check = |b: &str| distro_backport(b, bind);
+        assert_eq!(check("9.18.16-1~deb12u1-Debian"), "fixed");
+        assert_eq!(check("9.18.16-1_deb12u2-Debian"), "fixed");
+        assert_eq!(check("9.18.16-1-Debian"), "unfixed");
+        assert_eq!(check("9.11.3-1ubuntu1.18-Ubuntu"), "unfixed");
+        assert_eq!(check("9.11.3-1ubuntu1.19+esm2-Ubuntu"), "fixed");
+        let moved = "ubuntu 9.18.28 0ubuntu0.22.04.1; deb 9.18.28 1~deb12u2";
+        let later = |b: &str| distro_backport(b, moved);
+        assert_eq!(later("9.18.30-0ubuntu0.22.04.2-Ubuntu"), "fixed");
+        assert_eq!(later("9.18.30-0ubuntu0.24.04.2-Ubuntu"), "unfixed");
+        assert_eq!(later("9.18.24-1~deb12u1-Debian"), "unfixed");
+        assert_eq!(later("9.18.33-1~deb12u2-Debian"), "fixed");
+        let shared = "ubuntu 9.18.39 0ubuntu0.22.04.3; ubuntu 9.18.39 0ubuntu0.24.04.3";
+        let release = |b: &str| distro_backport(b, shared);
+        assert_eq!(release("9.18.39-0ubuntu0.24.04.2-Ubuntu"), "unfixed");
+        assert_eq!(release("9.18.39-0ubuntu0.24.04.3-Ubuntu"), "fixed");
+        assert_eq!(release("9.18.39-0ubuntu0.22.04.3-Ubuntu"), "fixed");
+        assert_eq!(check("9.16.48-Debian"), "unknown");
+        assert_eq!(check("9.10.3-P4-Ubuntu"), "unknown");
+        assert_eq!(check("9.16.23-RH"), "unknown");
+        assert_eq!(check("9.11.4-P2-RedHat-9.11.4-26.P2.el7_9.16"), "unknown");
+        assert_eq!(check("9.18.16"), "upstream");
+        assert_eq!(check("9.11.4-P2"), "upstream");
+        assert_eq!(other("Apache/2.4.6 (Unix)"), "upstream");
     }
 }

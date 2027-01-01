@@ -322,6 +322,10 @@ never fires; in `code:` the test aborts with an error; as a `source:` the litera
 `{{resp_body}}` text is matched (#1103). `task feeds-check` rejects a `<store_as>_<field>`
 reference in `condition:`, `code:` and `source:`.
 
+A `script` step that reads the `store_as` result of an earlier step which never arrived (no
+reply, or its `condition:` was false) is skipped, without error, and stores nothing; the test
+goes on. In a detector (`gates:`) it stays an error, which counts as "present".
+
 ### Legacy SSH algorithms
 `.cargo/config.toml` passes `-DLIBSSH2_KEX_SHA1_ENABLE -DLIBSSH2_DSA_ENABLE -DLIBSSH2_RSA_SHA1_ENABLE`
 through `CFLAGS` to the vendored libssh2, so `ssh_check` / `ssh_exec` can handshake with EOL
@@ -412,6 +416,7 @@ resp.banner        string | null   ← greeting text, when read_banner is true
 resp.banner_hex    string | null   ← greeting bytes as hex
 resp.local_port    int             ← source port used (< 1024 when reserved_source_port got one)
 resp.local_ip      string | null   ← source IP the target sees (for protocols that embed the client address)
+resp.tcp_timestamps bool | null    ← TCP timestamps negotiated (scanner's TCP_INFO, Linux only; false too when the scanner disabled them)
 
 # tcp_starttls  (store_as)
 resp.upgraded         bool            ← the handshake completed on the handle
@@ -549,6 +554,15 @@ Use it for write-then-read propagation gaps. (`var_name`/`var_value` belong to `
   and `des_ecb_encrypt_hex(key_hex, data_hex)` (single DES, ECB, no padding, 8-byte key, data a multiple of 8 bytes — the RFB "VNC Authentication" challenge; the feed reverses each password byte's bits first)
 - **binary pack / unpack**: pack `p8`/`p16be`/`p16le`/`p32be`/`p32le`/`p64be`/`p64le`, unpack
   `u8`/`u16be`/`u16le`/`u32be`/`u32le`/`u64be`/`u64le`, plus `rand_int`, `rand_str`, `rand_hex`, and `unixtime()` (current epoch seconds)
+- **distribution backports**: `distro_backport(banner, fixes)` — every test that compares an OpenSSH, Exim, ProFTPD, Apache, BIND, PHP or Samba banner
+  version must call it (`task feeds-check`), because Debian / Ubuntu ship fixes under the old upstream version.
+  `fixes` is `"<deb|ubuntu> <upstream> <first fixed revision or *>; …"`, filled from the Debian security tracker
+  and the Ubuntu CVE tracker. Returns `"upstream"` or `"unfixed"` (report) / `"fixed"` or `"unknown"` (don't).
+  For PHP, pass a string that starts with the `PHP/x.y.z-revision` token, then the `Server` value.
+  MySQL / MariaDB version tests with a distribution fix pass `"MySQL/" + version` from the greeting
+- **WordPress asset versions**: `wp_hide_core_version(page)` — WordPress appends its own version as `?ver=` to an asset
+  enqueued without one. A test that reads a plugin or theme version from an asset URL passes the page through this first:
+  plugin / theme assets carrying the core version (generator meta or core assets) come back with `wpcore=1` instead of `ver=`
 - **query building**: `url_encode(s)` (RFC 3986 unreserved kept, every other byte `%XX`) and
   `with_param(params_map, name, value)` (encoded `a=1&b=2` query from a name → value map with
   `name` set to `value`, names sorted, an array value repeats the name; any value type)
@@ -761,6 +775,9 @@ npx ajv-cli validate -s schemas/feed.schema.json -d "tests/vulnerabilities/*/*.y
 ## Known pitfalls
 
 - **`resp.data` does not exist** — the field is called `resp.banner` on `TcpResult`
+- **No invented parameter** — `task feeds-check` fails on a feed key, a step field its action does not read
+  (`send:` on `http_request`, `timeout_secs:` on `wait_oob`), a variable nothing sets, or a field a stored result
+  does not have. A new step field goes in `STEP_PARAMS` of `scripts/check_feeds.py`.
 - **`port: "{{port}}"` in steps** is an `Option<String>` (not `u16`) — intentional for templates
 - **`playbook_dir` in roles** points to `infra/playbooks/`, not `infra/` — always go up two levels (`../../`)
 - **Port conflict** — never leave a manual test container running before calling `task test`
