@@ -560,6 +560,9 @@ Use it for write-then-read propagation gaps. (`var_name`/`var_value` belong to `
   and the Ubuntu CVE tracker. Returns `"upstream"` or `"unfixed"` (report) / `"fixed"` or `"unknown"` (don't).
   For PHP, pass a string that starts with the `PHP/x.y.z-revision` token, then the `Server` value.
   MySQL / MariaDB version tests with a distribution fix pass `"MySQL/" + version` from the greeting
+- **WordPress asset versions**: `wp_hide_core_version(page)` — WordPress appends its own version as `?ver=` to an asset
+  enqueued without one. A test that reads a plugin or theme version from an asset URL passes the page through this first:
+  plugin / theme assets carrying the core version (generator meta or core assets) come back with `wpcore=1` instead of `ver=`
 - **query building**: `url_encode(s)` (RFC 3986 unreserved kept, every other byte `%XX`) and
   `with_param(params_map, name, value)` (encoded `a=1&b=2` query from a name → value map with
   `name` set to `value`, names sorted, an array value repeats the name; any value type)

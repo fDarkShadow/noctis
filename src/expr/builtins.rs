@@ -372,9 +372,44 @@ fn revision_numbers(revision: &str) -> Vec<u64> {
         .collect()
 }
 
+/// `wp_hide_core_version(page)`: WordPress appends its own version as `?ver=` to an asset
+/// enqueued without one, so a plugin or theme asset carrying the core version says nothing
+/// about the plugin. Returns the page with that parameter renamed to `wpcore=1` on every
+/// plugin and theme asset; the core version is read from the generator meta and from core
+/// assets. Nothing else of the page changes.
+fn wp_hide_core_version(page: &str) -> String {
+    static CORE: LazyLock<Regex> = LazyLock::new(|| {
+        Regex::new(
+            r#"(?i)(?:<meta[^>]+content=["']WordPress |wp-includes\\?/(?:css\\?/dist\\?/|js\\?/(?:wp-emoji-release|wp-embed|comment-reply))[^"'<> ]*\?ver=)([0-9]{1,2}(?:\.[0-9]{1,3}){1,2})"#,
+        )
+        .expect("valid regex")
+    });
+    static ASSET: LazyLock<Regex> = LazyLock::new(|| {
+        Regex::new(r#"(/(?:plugins|themes)/[^"'<> ]*?[?&;])ver=([0-9][0-9.]*)"#)
+            .expect("valid regex")
+    });
+    let core: Vec<&str> = CORE
+        .captures_iter(page)
+        .filter_map(|c| c.get(1).map(|m| m.as_str()))
+        .collect();
+    if core.is_empty() {
+        return page.to_string();
+    }
+    ASSET
+        .replace_all(page, |c: &regex::Captures| {
+            if core.contains(&&c[2]) {
+                format!("{}wpcore=1", &c[1])
+            } else {
+                c[0].to_string()
+            }
+        })
+        .into_owned()
+}
+
 /// Register all phase-1 string/regex/byte builtins onto `engine`.
 pub fn register(engine: &mut Engine) {
     engine.register_fn("distro_backport", distro_backport);
+    engine.register_fn("wp_hide_core_version", wp_hide_core_version);
     // regex family — with and without the optional icase flag (default false)
     engine.register_fn("eregmatch", |p: &str, s: &str| eregmatch(p, s, false));
     engine.register_fn("eregmatch", |p: &str, s: &str, ic: bool| {
@@ -560,6 +595,32 @@ mod tests {
             .map(|d: Dynamic| d.into_string().unwrap())
             .collect();
         assert_eq!(got, vec!["a", "b", "c"]);
+    }
+
+    #[test]
+    fn wp_hide_core_version_only_renames_plugin_and_theme_assets() {
+        let page = r#"<meta name="generator" content="WordPress 6.4.2" />
+<script src="/wp-includes/js/jquery/jquery.min.js?ver=3.7.1"></script>
+<script src="/wp-content/plugins/a/a.js?ver=6.4.2"></script>
+<link href="/wp-content/themes/t/style.css?x=1&#038;ver=6.4.2" />
+<script src="/wp-content/plugins/a/b.js?ver=6.4.21"></script>
+<script src="/wp-content/plugins/a/c.js?ver=8.1"></script>
+Version: 6.4.2"#;
+        let out = wp_hide_core_version(page);
+        assert!(out.contains("plugins/a/a.js?wpcore=1\""));
+        assert!(out.contains("style.css?x=1&#038;wpcore=1\""));
+        assert!(out.contains("b.js?ver=6.4.21"));
+        assert!(out.contains("c.js?ver=8.1"));
+        assert!(out.contains("Version: 6.4.2"));
+
+        // A core asset is enough when the generator meta is removed.
+        let page = r#"<script src="/wp-includes/js/wp-emoji-release.min.js?ver=7.0"></script>
+<script src="/wp-content/plugins/a/a.js?ver=7.0"></script>"#;
+        assert!(wp_hide_core_version(page).contains("a.js?wpcore=1"));
+
+        // No sign of the core version: the page is left as it is.
+        let page = r#"<script src="/wp-content/plugins/a/a.js?ver=6.4.2"></script>"#;
+        assert_eq!(wp_hide_core_version(page), page);
     }
 
     #[test]
