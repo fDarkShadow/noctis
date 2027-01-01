@@ -3,7 +3,10 @@
 # requires-python = ">=3.9"
 # dependencies = ["click>=8.1", "rich>=13"]
 # ///
-"""Send an nmap scan (or a list of services) to a running noctis and show the findings."""
+"""Send an nmap scan (or a list of services) to a running noctis and show the findings.
+
+The summary at the end gives the run time and what the noctis daemon used meanwhile.
+"""
 import json
 import sys
 import time
@@ -112,7 +115,16 @@ def wait_for_daemon(api, seconds=60):
     raise click.ClickException(f"no noctis daemon at {api} (start one with: noctis serve)")
 
 
-def scan(api, host, services, options, progress):
+def read_stats(api):
+    """Resource counters of the noctis process; None when the daemon has no GET /stats."""
+    try:
+        with urllib.request.urlopen(f"{api}/stats", timeout=5) as response:
+            return json.load(response)
+    except (OSError, ValueError):
+        return None
+
+
+def scan(api, host, services, options, progress, samples):
     """Run one scan, moving its progress bar, and return its final state with findings."""
     task = progress.add_task(clean(host), total=None, found=0)
     created = call(f"{api}/scans", {"host": host, "services": services, **options})
@@ -120,6 +132,7 @@ def scan(api, host, services, options, progress):
     try:
         while True:
             state = call(url)
+            samples.append(read_stats(api))
             total = state["progress"]["total"] or None
             progress.update(task, total=total, completed=state["progress"]["completed"], found=state["findings_count"])
             if state["status"] not in ("pending", "running"):
@@ -156,6 +169,60 @@ def print_report(state, findings):
             Text(clean(f["title"])),
         )
     out.print(table)
+
+
+def size(count):
+    for unit in ("B", "KiB", "MiB"):
+        if count < 1024:
+            return f"{count:.0f} {unit}" if unit == "B" else f"{count:.1f} {unit}"
+        count /= 1024
+    return f"{count:.1f} GiB"
+
+
+def kpis(elapsed, tests, samples):
+    """Return [(name, value)] for the run; samples are the daemon counters read along it."""
+    rows = [("Time", f"{elapsed:.1f} s"), ("Tests", f"{tests:,} ({tests / elapsed:,.0f}/s)")]
+    samples = [s for s in samples if s]
+    if len(samples) < 2:
+        return rows
+    first, last = samples[0], samples[-1]
+
+    def used(key):
+        return None if first.get(key) is None or last.get(key) is None else max(last[key] - first[key], 0)
+
+    cpu = used("cpu_seconds")
+    if cpu is not None:
+        rows.append(("CPU", f"{cpu:.1f} s ({cpu / elapsed:.2f} cores on average)"))
+    memory = [s["memory_bytes"] for s in samples if s.get("memory_bytes") is not None]
+    if memory:
+        peak = max(memory)
+        # The process-wide high-water mark is exact for this run only if the run raised it.
+        if (used("peak_memory_bytes") or 0) > 0:
+            peak = max(peak, last["peak_memory_bytes"])
+        rows.append(("RAM", f"{size(peak)} peak ({size(memory[0])} before the scan)"))
+    for name, keys, words in (
+        ("Network", ("net_rx_bytes", "net_tx_bytes"), ("received", "sent")),
+        ("Disk", ("disk_read_bytes", "disk_write_bytes"), ("read", "written")),
+    ):
+        values = [used(k) for k in keys]
+        if None not in values:
+            rows.append((name, ", ".join(f"{size(v)} {w}" for v, w in zip(values, words))))
+    return rows
+
+
+def print_kpis(console, rows, has_usage):
+    table = Table(box=None, show_header=False, pad_edge=False)
+    table.add_column(style="bold")
+    table.add_column()
+    for row in rows:
+        table.add_row(*row)
+    console.print()
+    console.print(table)
+    if has_usage:
+        note = "CPU, RAM and disk: the whole noctis process. Network: its host, or its container."
+    else:
+        note = "No CPU, RAM or I/O figures: this noctis daemon does not report them (GET /stats)."
+    console.print(note, style="dim")
 
 
 def rank(finding):
@@ -202,9 +269,13 @@ def main(nmap_xml, targets, api, tests, concurrency, skip_absent_apps, min_qod, 
         TextColumn("tests, {task.fields[found]} findings"),
         TimeElapsedColumn(),
     )
+    samples = [read_stats(api)]
+    started = time.monotonic()
     try:
         with Progress(*columns, console=err, transient=True) as progress:
-            states = [scan(api, host, services, options, progress) for host, services in hosts.items()]
+            states = [scan(api, host, services, options, progress, samples) for host, services in hosts.items()]
+        elapsed = time.monotonic() - started
+        samples.append(read_stats(api))
     except KeyboardInterrupt:
         err.print("Scan cancelled.")
         sys.exit(130)
@@ -219,6 +290,9 @@ def main(nmap_xml, targets, api, tests, concurrency, skip_absent_apps, min_qod, 
         for state in states:
             print_report(state, shown(state["findings"], min_severity))
         out.print("\nQoD 75 and above: the flaw was observed. 70 and below: a version or banner was read.", style="dim")
+    # With --json, stdout carries the findings only.
+    rows = kpis(elapsed, sum(s["progress"]["total"] for s in states), samples)
+    print_kpis(err if as_json else out, rows, len(rows) > 2)
     if fail_on and any(shown(s["findings"], fail_on) for s in states):
         sys.exit(3)
 
