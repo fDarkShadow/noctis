@@ -10108,6 +10108,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-ai-website-builder/CVE-2026-82923
 - wordpress-ajax-load-more-cache/CVE-2026-61991
 - wordpress-ajax-search-lite/CVE-2024-21752
+- wordpress-ajax-search-lite/CVE-2025-7956
 - wordpress-albo-pretorio-on-line/CVE-2024-22301
 - wordpress-alike/CVE-2025-28975
 - wordpress-all-bootstrap-blocks/CVE-2025-54733
@@ -10229,6 +10230,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-cm-download-manager/CVE-2025-30910
 - wordpress-cmsmasters-content-composer/CVE-2025-4414
 - wordpress-cnvrse/CVE-2025-69394
+- wordpress-code-quality-control-tool/CVE-2025-8484
 - wordpress-colorlib-coming-soon/CVE-2024-1473
 - wordpress-coming-soon-maintenance-mode/CVE-2024-1475
 - wordpress-comments-capcha-box/CVE-2025-53226
@@ -10298,6 +10300,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-download-attachments/CVE-2025-49995
 - wordpress-dp-intro-tours/CVE-2024-11466
 - wordpress-drag-and-drop-elementor/CVE-2026-124218
+- wordpress-drag-and-drop-multiple-file-upload-contact-form-7/CVE-2025-8464
 - wordpress-drag-and-drop-multiple-file-upload-woocommerce/CVE-2025-49885
 - wordpress-drag-and-drop-multiple-file-upload-woocommerce/CVE-2025-5746
 - wordpress-dricub-theme/CVE-2025-58005
@@ -11180,6 +11183,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-woodmart/CVE-2024-12333
 - wordpress-woodmart/CVE-2025-47600
 - wordpress-woodmart/CVE-2025-6744
+- wordpress-woodmart/CVE-2025-8097
 - wordpress-wooodt-lite/CVE-2025-69401
 - wordpress-woozone/CVE-2024-33545
 - wordpress-workreap-theme/CVE-2025-4973
@@ -34750,6 +34754,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-wp-clone-any-post-type-31872-mock
 - wordpress-wp-clone-any-post-type/CVE-2025-31872
+
+## wordpress-wp-cta-8152-mock
+- wordpress-wp-cta/CVE-2025-8152
 
 ## wordpress-wp-event-manager-32225-mock
 - wordpress-wp-event-manager/CVE-2025-32225

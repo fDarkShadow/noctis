@@ -1,4 +1,9 @@
 {
+  "wordpress-ajax-search-lite/CVE-2025-7956.yaml": "e06b7b34f829ad35738984f959a34985b014f862a08dd8b6a9b9bb5bc8f3dcdf",
+  "wordpress-woodmart/CVE-2025-8097.yaml": "8d97ef2f1c7eeb737f1932b76e01c300ed20f4d5a16032a9019f0e2b9b0b544b",
+  "wordpress-wp-cta/CVE-2025-8152.yaml": "47a0d02864492cb95426a793d78b2549dbe2348de67337d154560efabbd98fe5",
+  "wordpress-drag-and-drop-multiple-file-upload-contact-form-7/CVE-2025-8464.yaml": "b6c175d5a3ac6da0ec8711e312410b9273004afb7ae8e05ea7f47385bee51dd0",
+  "wordpress-code-quality-control-tool/CVE-2025-8484.yaml": "b7dc97ace80d3a13aa7cd203044cafe32adbad9049276749cb76a183d096c79b",
   "wordpress-constant-contact-woocommerce/CVE-2025-67580.yaml": "f8c7ce2c9f8fb09be4048275d8f876101b5ea3c10ce61f6ebd659e53a574d6d8",
   "wordpress-easy-form-builder/CVE-2025-67577.yaml": "953da9275435c34d297cac1e8cacf170a77ee241cf75f7bd24eb5630873895f8",
   "wordpress-essential-real-estate/CVE-2025-66127.yaml": "4c4cca781f639135b5d1ea90026de2a8e123cc8adce1626e19177f3146d8b6cc",
