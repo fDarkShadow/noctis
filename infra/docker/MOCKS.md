@@ -28358,6 +28358,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - general/CVE-2002-20001
 - general/ssh-post-quantum-kex
 - general/ssh-weak-algorithms
+- general/tcp-timestamps
 
 ## ssh-mock
 - general/ssh-bruteforce
