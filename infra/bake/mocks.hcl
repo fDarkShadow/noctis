@@ -3165,6 +3165,7 @@ group "default" {
     "loganalyzer-filter-xss-mock",
     "logicaldoc-mock",
     "login-as-users-mock",
+    "loginplus-mock",
     "logitech-media-server-cli-detect-mock",
     "logitech-media-server-detect-mock",
     "logitech-slimproto-detect-mock",
@@ -4901,6 +4902,7 @@ group "default" {
     "rails-mock",
     "rainloop-mock",
     "raja-guestbook-lfi-mock",
+    "rancher-mock",
     "raptive-debugtoggle-easypoll-mock",
     "raptor-fw-detect-mock",
     "raritan-poweriq-detect-mock",
@@ -36147,6 +36149,15 @@ target "login-as-users-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "loginplus-mock" {
+  name       = "loginplus-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/loginplus-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/loginplus-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "logitech-media-server-cli-detect-mock" {
   name       = "logitech-media-server-cli-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -51679,6 +51690,15 @@ target "raja-guestbook-lfi-mock" {
   context    = "../docker/raja-guestbook-lfi-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/raja-guestbook-lfi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "rancher-mock" {
+  name       = "rancher-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/rancher-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/rancher-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
