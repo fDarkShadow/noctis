@@ -36389,6 +36389,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-platinum-seo-5918-mock
 - wordpress/CVE-2013-5918
 
+## wp-plugin-readme-mock
+- wordpress-foodbook/CVE-2025-60125
+- wordpress-wedos-global/CVE-2025-60130
+- wordpress-woo-events/CVE-2025-60121
+- wordpress-wp-directory-kit/CVE-2025-60120
+- wordpress-yext/CVE-2025-60129
+
 ## wp-predictive-search-mock
 - wordpress-predictive-search/wordpress-predictive-search-rs-xss
 
