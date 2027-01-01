@@ -3298,7 +3298,6 @@ group "default" {
     "lot6443-wp-mock",
     "lot6462-wp-mock",
     "lot6473-wp-mock",
-    "lot6479-wp-mock",
     "lot654-multi-mock",
     "lot678-sqli-mock",
     "lot682-sqli-mock",
@@ -5174,6 +5173,7 @@ group "default" {
     "sendmachine-mock",
     "sendmail-mock",
     "sennet-datalogger-mock",
+    "sensei-lifterlms-wptravelly-mock",
     "sentinel-6534-mock",
     "seo-beginner-auto-post-mock",
     "seo-link-rotator-xss-mock",
@@ -37343,15 +37343,6 @@ target "lot6473-wp-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
-target "lot6479-wp-mock" {
-  name       = "lot6479-wp-mock-${variant}"
-  matrix     = { variant = ["vuln", "patched"] }
-  context    = "../docker/lot6479-wp-mock"
-  dockerfile = "Dockerfile.${variant}"
-  tags       = ["noctis/lot6479-wp-mock:${variant}"]
-  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
-}
-
 target "lot654-multi-mock" {
   name       = "lot654-multi-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -54114,6 +54105,15 @@ target "sennet-datalogger-mock" {
   context    = "../docker/sennet-datalogger-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sennet-datalogger-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sensei-lifterlms-wptravelly-mock" {
+  name       = "sensei-lifterlms-wptravelly-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sensei-lifterlms-wptravelly-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sensei-lifterlms-wptravelly-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
