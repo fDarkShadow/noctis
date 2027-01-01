@@ -817,7 +817,7 @@ def check_eregmatch_array_guard(paths: list[str]) -> list[str]:
     return errors
 
 
-def check_ssh_banner_backports(paths: list[str]) -> list[str]:
+def check_banner_backports(paths: list[str]) -> list[str]:
     """Distributions backport fixes and keep the upstream version: a feed that reads the
     version from an OpenSSH or Exim banner must ask `distro_backport()` before reporting."""
     errors = []
@@ -870,7 +870,7 @@ def main() -> int:
     errors.extend(check_regex_arg_order(feed_paths() + common_paths()))
     errors.extend(check_byte_offset_sub_string(feed_paths() + common_paths()))
     errors.extend(check_eregmatch_array_guard(feed_paths() + common_paths()))
-    errors.extend(check_ssh_banner_backports(feed_paths() + common_paths()))
+    errors.extend(check_banner_backports(feed_paths() + common_paths()))
     errors.extend(check_loop_sources(feed_paths() + common_paths()))
     errors.extend(check_negated_match_guard(feed_paths() + common_paths()))
     errors.extend(check_http_tls_insecure(feed_paths()))

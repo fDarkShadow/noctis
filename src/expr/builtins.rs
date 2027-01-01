@@ -212,8 +212,8 @@ fn distro_backport(banner: &str, fixes: &str) -> String {
     // `Exim 4.95 Ubuntu`, `ProFTPD 1.3.5 Server (Debian)`, `Apache/2.4.6 (CentOS)`.
     static UNREVISED: LazyLock<Regex> = LazyLock::new(|| {
         Regex::new(concat!(
-            r"(?:Exim |ProFTPD |Apache/)[0-9][0-9A-Za-z._]*(?: Server)? +\(?",
-            r"(?:Debian|Raspbian|Ubuntu|FreeBSD|CentOS|Red Hat|AlmaLinux|Rocky|Amazon|Oracle|SUSE)"
+            r"(?:Exim |ProFTPD |Apache/)[0-9][0-9A-Za-z._]*(?: Server)? +\(?(?:Linux/)?",
+            r"(?:Debian|Raspbian|Ubuntu|FreeBSD|CentOS|Red Hat|AlmaLinux|Rocky|Amazon|Oracle|SUSE|Fedora)"
         ))
         .expect("valid regex")
     });
@@ -482,6 +482,8 @@ mod tests {
         assert_eq!(other("220 ProFTPD 1.3.5 Server (ftp) [::1]"), "upstream");
         assert_eq!(other("Apache/2.4.6 (CentOS) PHP/5.4.16"), "unknown");
         assert_eq!(other("Apache/2.4.6 (Red Hat Enterprise Linux)"), "unknown");
+        assert_eq!(other("Apache/2.4.51 (Linux/SUSE)"), "unknown");
+        assert_eq!(other("Apache/2.4.57 (Fedora Linux)"), "unknown");
         assert_eq!(other("Apache/2.4.6 (Unix)"), "upstream");
     }
 }
