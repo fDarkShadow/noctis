@@ -799,6 +799,7 @@ group "default" {
     "chatwoot-mock",
     "checkbox-zoloblocks-wp-mock",
     "checkcle-112292-mock",
+    "checkmk-local-agents-mock",
     "checkout-mestres-32695-mock",
     "checkpoint-cpm-mock",
     "checkpoint-cpmi-mock",
@@ -14989,6 +14990,15 @@ target "checkcle-112292-mock" {
   context    = "../docker/checkcle-112292-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/checkcle-112292-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "checkmk-local-agents-mock" {
+  name       = "checkmk-local-agents-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/checkmk-local-agents-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/checkmk-local-agents-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

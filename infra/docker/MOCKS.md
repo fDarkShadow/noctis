@@ -1434,6 +1434,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## audiocodes-fax-mock
 - audiocodes-fax/CVE-2025-34329
+- audiocodes-fax/CVE-2025-34330
 - audiocodes-fax/CVE-2025-34331
 
 ## audiocodes-ovoc-mock
@@ -3139,6 +3140,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## checkcle-112292-mock
 - checkcle/CVE-2026-112292
+
+## checkmk-local-agents-mock
+- checkmk/CVE-2025-3506
 
 ## checkout-mestres-32695-mock
 - wordpress-checkout-mestres-wp/CVE-2025-32695
@@ -15183,6 +15187,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-paid-memberships-pro/CVE-2023-23488
 - wordpress-parcel-pro/CVE-2024-9383
 - wordpress-password-protected/CVE-2023-32580
+- wordpress-password-protected/CVE-2025-3453
 - wordpress-passwordfree/CVE-2026-86704
 - wordpress-pay-with-contact-form-7/CVE-2025-52777
 - wordpress-payu-india/CVE-2024-12264
@@ -19632,6 +19637,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - uber-grid/CVE-2024-13231
 - wordpress-qqworld-auto-save-images/CVE-2024-1324
 - wordpress-reales-wp/CVE-2024-13307
+- wordpress-reales-wp/CVE-2025-3609
 - wordpress-scratch-win/CVE-2024-13316
 
 ## lot5366-wp-mock
