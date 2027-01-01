@@ -190,14 +190,16 @@ fn with_param(params: Map, name: &str, value: Dynamic) -> String {
     pairs.join("&")
 }
 
-/// What a package revision printed in an SSH identification string says about one flaw.
+/// What a package revision printed in an SSH identification string or in `version.bind`
+/// says about one flaw.
 /// Distributions backport fixes and keep the upstream version, so a feed that compares the
 /// upstream version has to ask before reporting:
 /// - `"upstream"`: no distribution named, the version comparison stands;
 /// - `"unfixed"`: a Debian / Raspbian / Ubuntu revision older than every fixed one;
 /// - `"fixed"`: that revision carries the fix (or the release never had the flaw);
 /// - `"unknown"`: a distribution that backports but prints no comparable revision (FreeBSD,
-///   and every distribution build of Exim, ProFTPD and Apache httpd).
+///   every distribution build of Exim, ProFTPD and Apache httpd, and a BIND version that
+///   names a distribution without a revision, such as `9.16.50-Debian`).
 ///
 /// `fixes` lists `<deb|ubuntu> <upstream version> <first fixed revision>` entries separated
 /// by `;`, with `*` for "no revision of this version is affected". Raspbian counts as `deb`.
@@ -211,48 +213,84 @@ fn distro_backport(banner: &str, fixes: &str) -> String {
     // Other servers name the distribution after their version, without a revision:
     // `Exim 4.95 Ubuntu`, `ProFTPD 1.3.5 Server (Debian)`, `Apache/2.4.6 (CentOS)`.
     static UNREVISED: LazyLock<Regex> = LazyLock::new(|| {
-        const DISTROS: &str = "(?i:Debian|Raspbian|Ubuntu|FreeBSD|CentOS|Red[- ]Hat|AlmaLinux|Rocky|\
+        const DISTROS: &str = "(?i:Debian|Raspbian|Ubuntu|FreeBSD|CentOS|Red[- ]?Hat|AlmaLinux|Rocky|\
              Amazon|Oracle|SUSE|openSUSE|Fedora|Mandrake|Mandriva|Mageia|Trustix|Turbolinux|Conectiva|\
              Scientific|CloudLinux|Springdale|White Box|Yellow Dog|Immunix|Vine|Gentoo)";
         // Apache names the distribution anywhere after its version: "(Unix) Debian/GNU".
         let named = r"(?:Exim |ProFTPD )[0-9][0-9A-Za-z._]*(?: Server)? +\(?(?:Linux/)?";
         let apache = r"Apache/[0-9][0-9A-Za-z._]*[^\r\n]*\b";
+        // BIND: `9.11.4-P2-RedHat-9.11.4-26.P2.el7_9.16`, `9.16.23-RH`.
+        let bind = r"^9\.[0-9]+\.[0-9]+[^ ]*-(?:RH\b|";
         // Mandrake's build has a product name of its own.
         let advx = "Apache-AdvancedExtranetServer/";
-        Regex::new(&format!("{named}{DISTROS}|{apache}{DISTROS}|{advx}")).expect("valid regex")
+        let any = format!("{named}{DISTROS}|{apache}{DISTROS}|{advx}|{bind}{DISTROS})");
+        Regex::new(&any).expect("valid regex")
     });
-    let Some(c) = BANNER.captures(banner) else {
+    // `version.bind` of a Debian / Ubuntu package: `9.18.28-1~deb12u2-Debian`.
+    static BIND: LazyLock<Regex> = LazyLock::new(|| {
+        Regex::new(concat!(
+            r"^(9\.[0-9]+\.[0-9]+(?:-P[0-9]+)?)(?:-([0-9][^-]*))?",
+            r"-(Debian|Raspbian|Ubuntu)$"
+        ))
+        .expect("valid regex")
+    });
+    let (version, distribution, revision) = if let Some(c) = BIND.captures(banner) {
+        let revision = c.get(2).map_or("", |m| m.as_str());
+        (c.get(1), c.get(3), revision)
+    } else if let Some(c) = BANNER.captures(banner) {
+        let suffix = c.get(3).map_or("", |m| m.as_str());
+        (c.get(1), c.get(2), suffix.strip_prefix('-').unwrap_or(""))
+    } else {
         let backported = UNREVISED.is_match(banner);
         return if backported { "unknown" } else { "upstream" }.into();
     };
-    let family = match &c[2] {
+    let (Some(version), Some(distribution)) = (version, distribution) else {
+        return "unknown".into();
+    };
+    let family = match distribution.as_str() {
         "Debian" | "Raspbian" => "deb",
         "Ubuntu" => "ubuntu",
         _ => return "unknown".into(),
     };
-    let Some(revision) = c[3]
-        .strip_prefix('-')
-        .filter(|r| r.starts_with(|c: char| c.is_ascii_digit()))
-    else {
+    if !revision.starts_with(|c: char| c.is_ascii_digit()) {
         return "unknown".into();
-    };
+    }
+    let suffix_revision = revision.to_string();
     let revision = revision_numbers(revision);
     // Banners that differ from the version the trackers list: Debian's 10.0p1 package
     // announces 10.0p2 (package-versioning.patch), Ubuntu 14.04's 6.6p1 announces 6.6.1p1.
-    let upstream = match &c[1] {
+    let upstream = match version.as_str() {
         "10.0p2" => "10.0p1",
         "6.6.1p1" => "6.6p1",
         v => v,
     };
+    let series = release_series(&suffix_revision);
     let fixed = fixes.split(';').any(|entry| {
         let mut parts = entry.split_whitespace();
-        parts.next() == Some(family)
-            && parts.next() == Some(upstream)
-            && parts
-                .next()
-                .is_some_and(|first| first == "*" || revision >= revision_numbers(first))
+        let (Some(fam), Some(version), Some(first)) = (parts.next(), parts.next(), parts.next())
+        else {
+            return false;
+        };
+        if fam != family {
+            return false;
+        }
+        if version == upstream {
+            return first == "*" || revision >= revision_numbers(first);
+        }
+        // A release that moved to a newer upstream version after the fix carries it too.
+        series.is_some()
+            && release_series(first) == series
+            && revision_numbers(version) < revision_numbers(upstream)
     });
     if fixed { "fixed" } else { "unfixed" }.into()
+}
+
+/// The distribution release a package revision names: `deb12`, `ubuntu0.22.04`.
+fn release_series(revision: &str) -> Option<&str> {
+    static SERIES: LazyLock<Regex> = LazyLock::new(|| {
+        Regex::new(r"deb[0-9]+|ubuntu0\.[0-9]{2}\.[0-9]{2}").expect("valid regex")
+    });
+    SERIES.find(revision).map(|m| m.as_str())
 }
 
 /// The numbers of a package revision, in order: `2+deb12u10` → `[2, 12, 10]`. Enough to
@@ -498,6 +536,25 @@ mod tests {
         assert_eq!(other("Apache/2.2.15 (Scientific Linux)"), "unknown");
         assert_eq!(other("ProFTPD 1.3.5 Server (openSUSE)"), "unknown");
         assert_eq!(other("Apache/2.4.6 (Win64)\r\nX-Note: Debian"), "upstream");
+        let bind = "deb 9.18.16 1~deb12u1; ubuntu 9.11.3 1ubuntu1.19+esm1";
+        let check = |b: &str| distro_backport(b, bind);
+        assert_eq!(check("9.18.16-1~deb12u1-Debian"), "fixed");
+        assert_eq!(check("9.18.16-1_deb12u2-Debian"), "fixed");
+        assert_eq!(check("9.18.16-1-Debian"), "unfixed");
+        assert_eq!(check("9.11.3-1ubuntu1.18-Ubuntu"), "unfixed");
+        assert_eq!(check("9.11.3-1ubuntu1.19+esm2-Ubuntu"), "fixed");
+        let moved = "ubuntu 9.18.28 0ubuntu0.22.04.1; deb 9.18.28 1~deb12u2";
+        let later = |b: &str| distro_backport(b, moved);
+        assert_eq!(later("9.18.30-0ubuntu0.22.04.2-Ubuntu"), "fixed");
+        assert_eq!(later("9.18.30-0ubuntu0.24.04.2-Ubuntu"), "unfixed");
+        assert_eq!(later("9.18.24-1~deb12u1-Debian"), "unfixed");
+        assert_eq!(later("9.18.33-1~deb12u2-Debian"), "fixed");
+        assert_eq!(check("9.16.48-Debian"), "unknown");
+        assert_eq!(check("9.10.3-P4-Ubuntu"), "unknown");
+        assert_eq!(check("9.16.23-RH"), "unknown");
+        assert_eq!(check("9.11.4-P2-RedHat-9.11.4-26.P2.el7_9.16"), "unknown");
+        assert_eq!(check("9.18.16"), "upstream");
+        assert_eq!(check("9.11.4-P2"), "upstream");
         assert_eq!(other("Apache/2.4.6 (Unix)"), "upstream");
     }
 }
