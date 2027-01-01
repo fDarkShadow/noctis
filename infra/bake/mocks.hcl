@@ -123,6 +123,7 @@ group "default" {
     "aflog-mock",
     "afp-dsi-mock",
     "afs-callback-mock",
+    "aftership-tracking-mock",
     "agegate-fileaway-mld-phmon-mock",
     "agenta-mock",
     "agentchat-36719-mock",
@@ -8965,6 +8966,15 @@ target "afs-callback-mock" {
   context    = "../docker/afs-callback-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/afs-callback-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "aftership-tracking-mock" {
+  name       = "aftership-tracking-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/aftership-tracking-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/aftership-tracking-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
