@@ -21768,7 +21768,7 @@
   "shelf-planner/CVE-2025-11891.yaml": "d91012bed89550b4ab2aa6c41da38350b52e8febd0db17f74a1a5b7c4b6d07e4",
   "shelf-planner/CVE-2025-11894.yaml": "c67b61369014dfb306156c89fc972c77034ecdf10259b06ac1d09f2c051a5790",
   "wordpress-crypto-tool/CVE-2025-11986.yaml": "4ae8ddb3a77846a99f1e83505ef5fcfbc6d63dd4367d1a8acd7fa4cdcf055000",
-  "diskover-web/CVE-2025-50984.yaml": "42ebfde0499b522db63e7b583012692bd0ab3f1fd267255ffaa74b11790663e8",
-  "ezged/CVE-2025-51539.yaml": "6016f094b944f94498d4bc302bc1ceb90ead5443c44898f500ed9bcfac445ca3",
+  "diskover-web/CVE-2025-50984.yaml": "e16ec0a0b7ad379cccc66af6164539653479ba468c6039aaa3d0c38a04fd75d6",
+  "ezged/CVE-2025-51539.yaml": "a0e200a91919dce0c2b89b26f7e8a556b1291b289cea30442846417c02233bbb",
   "wordpress-audio-editor-recorder/CVE-2025-53211.yaml": "eb10972aa905c9e7f69dbef30fa1f75e7064a8742547b93dda616fbb27d8ae62"
 }
