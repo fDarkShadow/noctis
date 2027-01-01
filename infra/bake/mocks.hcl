@@ -4006,6 +4006,7 @@ group "default" {
     "nortel-passport-telnet-mock",
     "nortel-webadmin-mock",
     "northstar-mock",
+    "nosto-soteshop-pidetucita-xss-mock",
     "nostromo-0751-mock",
     "nostromo-16278-mock",
     "notftp-mock",
@@ -4317,6 +4318,7 @@ group "default" {
     "oscommerce-shop-file-manager-download-mock",
     "oscommerce-uninstall-lfi-mock",
     "oscommerce-unprotected-admin-mock",
+    "oscommerce-v4-params-mock",
     "oscss-mock",
     "oshmi-mock",
     "ossec-authd-detect-mock",
@@ -4881,6 +4883,7 @@ group "default" {
     "qotd-detect-mock",
     "qotd-udp-detect-mock",
     "qpixel-mock",
+    "qrgen-article-mock",
     "quagga-vty-mock",
     "quantastor-mock",
     "quantum-mock",
@@ -4958,6 +4961,7 @@ group "default" {
     "react2shell-mock",
     "readyecommerce-mock",
     "readymade-unilevel-mock",
+    "real-easy-store-search-mock",
     "realestate7-mock",
     "realty-web-base-mock",
     "realtyna-profilegrid-2024-mock",
@@ -5967,6 +5971,7 @@ group "default" {
     "trust-payments-28942-mock",
     "trustport-webfilter-mock",
     "trusty-whistleblowing-mock",
+    "ts3-manager-mock",
     "tt-web-site-manager-mock",
     "tts-be-mock",
     "tugtainer-agent-mock",
@@ -6332,6 +6337,7 @@ group "default" {
     "weblogic-js70-jsp-source-disclosure-mock",
     "weblogic-mock",
     "webmaid-mock",
+    "webmeasure-page-mock",
     "webmedia-explorer-mock",
     "webmin-mock",
     "webnms-framework-detect-mock",
@@ -7726,6 +7732,7 @@ group "default" {
     "xboard-view-post-lfi-mock",
     "xbtitfm-mock",
     "xbtitfm-nfogen-mock",
+    "xcally-login-mock",
     "xcart-5455-mock",
     "xceedium-xsuite-detect-mock",
     "xceedium-xsuite-mock",
@@ -43792,6 +43799,15 @@ target "northstar-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "nosto-soteshop-pidetucita-xss-mock" {
+  name       = "nosto-soteshop-pidetucita-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/nosto-soteshop-pidetucita-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/nosto-soteshop-pidetucita-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "nostromo-0751-mock" {
   name       = "nostromo-0751-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -46577,6 +46593,15 @@ target "oscommerce-unprotected-admin-mock" {
   context    = "../docker/oscommerce-unprotected-admin-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/oscommerce-unprotected-admin-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "oscommerce-v4-params-mock" {
+  name       = "oscommerce-v4-params-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/oscommerce-v4-params-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/oscommerce-v4-params-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -51622,6 +51647,15 @@ target "qpixel-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "qrgen-article-mock" {
+  name       = "qrgen-article-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/qrgen-article-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/qrgen-article-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "quagga-vty-mock" {
   name       = "quagga-vty-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -52306,6 +52340,15 @@ target "readymade-unilevel-mock" {
   context    = "../docker/readymade-unilevel-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/readymade-unilevel-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "real-easy-store-search-mock" {
+  name       = "real-easy-store-search-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/real-easy-store-search-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/real-easy-store-search-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -61328,6 +61371,15 @@ target "trusty-whistleblowing-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "ts3-manager-mock" {
+  name       = "ts3-manager-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ts3-manager-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ts3-manager-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "tt-web-site-manager-mock" {
   name       = "tt-web-site-manager-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -64600,6 +64652,15 @@ target "webmaid-mock" {
   context    = "../docker/webmaid-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/webmaid-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "webmeasure-page-mock" {
+  name       = "webmeasure-page-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/webmeasure-page-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/webmeasure-page-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -77139,6 +77200,15 @@ target "xbtitfm-nfogen-mock" {
   context    = "../docker/xbtitfm-nfogen-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/xbtitfm-nfogen-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "xcally-login-mock" {
+  name       = "xcally-login-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/xcally-login-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/xcally-login-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
