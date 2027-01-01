@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """WordPress mock for the 2025 lot 6486: Search Exclude, MultiVendorX, MyTicket Events and the MediCenter theme.
 
-LOT_MODE: vuln, patched, version (vulnerable releases whose active proof cannot answer), other (other products at the
+LOT_MODE: vuln, patched, version (vulnerable releases whose active proof cannot answer), subdir (a fixed
+site at the web root, an old Search Exclude readme under /blog), other (other products at the
 same paths), catchall (every request gets the same proof-like reply).
 """
 import json
@@ -36,6 +37,10 @@ FILES = {
 }
 
 
+if MODE == "subdir":
+    FILES["/blog/wp-content/plugins/search-exclude/readme.txt"] = readme("Search Exclude", "2.4.9")
+
+
 class Handler(BaseHTTPRequestHandler):
     def log_message(self, *args):
         pass
@@ -56,7 +61,7 @@ class Handler(BaseHTTPRequestHandler):
         if route == "/quadlayers/search-exclude/settings":
             if MODE == "vuln":
                 return self._send(200, SETTINGS)
-            if MODE == "patched":
+            if MODE == "patched" or (MODE == "subdir" and not url.path.startswith("/blog")):
                 return self._send(401, '{"code":"rest_forbidden","message":"Sorry, you are not allowed to do that."}')
         if url.path in FILES:
             return self._send(200, FILES[url.path], "text/plain")
