@@ -6692,6 +6692,7 @@ group "default" {
     "wordpress-ecab-taxi-mock",
     "wordpress-eleforms-mock",
     "wordpress-emd-widget-mock",
+    "wordpress-essential-real-estate-66127-mock",
     "wordpress-essential-real-estate-mock",
     "wordpress-event-countdown-timer-mock",
     "wordpress-event-ticket-scanner-mock",
@@ -67801,6 +67802,15 @@ target "wordpress-emd-widget-mock" {
   context    = "../docker/wordpress-emd-widget-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-emd-widget-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-essential-real-estate-66127-mock" {
+  name       = "wordpress-essential-real-estate-66127-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-essential-real-estate-66127-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-essential-real-estate-66127-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

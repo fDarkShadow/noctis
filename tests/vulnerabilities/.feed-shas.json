@@ -1,5 +1,10 @@
 {
+  "wordpress-essential-real-estate/CVE-2025-66127.yaml": "4c4cca781f639135b5d1ea90026de2a8e123cc8adce1626e19177f3146d8b6cc",
+  "wordpress-fix-media-library/CVE-2025-66126.yaml": "de9313321e9dbfbdb324b626afe0a432cefa022bd1e554d5b7a33952cbf9a648",
   "wordpress-google-sitemap-generator/CVE-2025-64632.yaml": "6b70f7598f17f246497661224f046939369e89d9db7bac2fee3ea8de977c56e3",
+  "wordpress-leaky-paywall/CVE-2025-66124.yaml": "ec123d59b169365c6ffc67ff0d5d5d7220d6dcfc16cce1e70fffee3fd18c1590",
+  "wordpress-stylish-price-list/CVE-2025-66122.yaml": "5d9f7c8dd5730af01874709b955915fa98ddbfa78bba1cd20d90c81b761e212c",
+  "wordpress-ultimate-auction/CVE-2025-66125.yaml": "fa56b87bb33412d9aa23c69192663be2b1b11519f16f1bccba0b0772a775e3d6",
   "wordpress-wp-snow-effect/CVE-2025-64294.yaml": "97046eae59626a37c28840e3112cf7fe6b59470e5bcb6489afded0ece5a7e438",
   "wordpress-aftership-tracking/CVE-2025-58201.yaml": "446a573dd4d70efce1d8f27b7c3c6c8423e941abcd05331d8562eacea0f21afe",
   "wordpress-buddyforms/CVE-2025-62973.yaml": "6370e51bd9dfbbe20af16ae9e2ffdb3ea4457843c0671b8c2199a0aef7f7a73f",
