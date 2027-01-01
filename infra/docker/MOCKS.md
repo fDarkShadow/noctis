@@ -27961,6 +27961,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-rankie/CVE-2025-39487
 - wordpress-smart-notification/CVE-2025-39478
 
+## sms-wedocs-wise-aaiu-f70-mock
+- stock-management-system/CVE-2025-14567
+- wordpress-alchemist-ajax-upload/CVE-2025-14629
+- wordpress-f70-lead-document-download/CVE-2025-14633
+- wordpress-wedocs/CVE-2025-14574
+- wordpress-wise-analytics/CVE-2025-14609
+
 ## sms4wp-rtmkit-hubbub-mock
 - wordpress-rometheme/CVE-2025-12473
 - wordpress-sms4wp/CVE-2025-12580
