@@ -13,6 +13,7 @@ mod scan;
 mod shutdown;
 mod time;
 
+use std::io::Write;
 use std::net::SocketAddr;
 use std::sync::Arc;
 
@@ -119,7 +120,8 @@ async fn serve(args: cli::ServeArgs) {
             result.unwrap_or_else(|e| eprintln!("server error: {e}"));
         }
         () = stop => {
-            eprintln!("stopping, scans in progress are dropped");
+            // Not eprintln!: it panics when stderr is a pipe that Ctrl+C closed too.
+            let _ = writeln!(std::io::stderr(), "stopping, scans in progress are dropped");
             // Returning would make the runtime wait for blocking probes (SSH…).
             std::process::exit(0);
         }
