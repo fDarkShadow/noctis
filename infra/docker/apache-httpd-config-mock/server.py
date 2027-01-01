@@ -26,7 +26,7 @@ class Handler(BaseHTTPRequestHandler):
         pass
 
     def version_string(self):
-        return f"Apache/{VERSION} (Unix)"
+        return f"Apache/{VERSION} ({os.environ.get('APACHE_OS', 'Unix')})"
 
     def _send(self, code, body=b"", ct="text/html", headers=()):
         if isinstance(body, str):
