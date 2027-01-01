@@ -5817,6 +5817,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## download-manager-password-leak-mock
 - wordpress-download-manager/CVE-2024-32131
 
+## download-media-library-62114-mock
+- wordpress-download-media-library/CVE-2025-62114
+
 ## dragonfly-mock
 - dragonfly/CVE-2021-33564
 
@@ -14127,6 +14130,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-beaver-builder/CVE-2024-43926
 - wordpress-beaver-builder/CVE-2025-8897
 - wordpress-beaver-powerpack/CVE-2024-43330
+- wordpress-bertha-ai-free/CVE-2025-62085
 - wordpress-best-css-compiler/CVE-2025-23588
 - wordpress-better-find-and-replace/CVE-2024-39636
 - wordpress-better-font-awesome/CVE-2022-37405
@@ -14210,6 +14214,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-captionpix/CVE-2025-52788
 - wordpress-cars4rent-theme/CVE-2025-49434
 - wordpress-cazamba/CVE-2025-25100
+- wordpress-cf-geoplugin/CVE-2025-62109
 - wordpress-cf7-antispam/CVE-2024-27961
 - wordpress-cf7-dynamics-crm/CVE-2025-24708
 - wordpress-cf7-google-sheets-connector/CVE-2024-5654
@@ -15474,6 +15479,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-theatre/CVE-2024-11371
 - wordpress-thegov-core/CVE-2026-34893
 - wordpress-theme-radcliffe-2/CVE-2024-35685
+- wordpress-themerain-core/CVE-2025-62100
 - wordpress-themify-builder/CVE-2024-13319
 - wordpress-themify-builder/CVE-2024-9385
 - wordpress-throws-spam-away/CVE-2026-81763
@@ -31214,6 +31220,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## winter-dusk-mock
 - wintercms/CVE-2024-32003
+
+## wiremo-62092-mock
+- wordpress-woo-reviews-by-wiremo/CVE-2025-62092
 
 ## wisecampaign-mock
 - wisecampaign/CVE-2026-7529
