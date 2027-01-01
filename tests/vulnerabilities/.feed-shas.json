@@ -2,7 +2,7 @@
   "wordpress-age-gate/CVE-2025-31012.yaml": "9f141c58bdd4b8ed5d31d3ce4bf71eea12d72a92ee9bde4fdcdfb79b6c6643cc",
   "wordpress-fluxtore/CVE-2025-30929.yaml": "1b22b69546801df5fbd32e0cf3be21e1794075a15308891b9845e8c748e34562",
   "wordpress-os-diagnosis-generator/CVE-2025-30934.yaml": "b1c451ce6f6212b63da21dc7f9ea35d9d099a2e53d5858242b0d79ad490a772c",
-  "wordpress-payment-qr-woo/CVE-2025-31000.yaml": "831966edbf0f2adfaaebffa370705e6cf55577988d70960b2e14946df26a11b0",
+  "wordpress-payment-qr-woo/CVE-2025-31000.yaml": "9b229d9edac91e998ce89e046a91dc30761ca18951c4cc3075cd8799221e2c9f",
   "wordpress-taskbuilder/CVE-2025-30945.yaml": "656fb5f954f23a02f949c7f6847e09bbccc92462ef22224da689329503f99e44",
   "ltl-freight-quotes-worldwide-express/CVE-2025-22291.yaml": "a0737eb91c6b845c034576791c44621dbd168e40720bde0cffd5db9b4361ca0a",
   "wordpress-directorist/CVE-2025-2224.yaml": "97e36c3d165369cc8d032f1aef580667478b8aae5d90667ab78d6f6d99591890",
