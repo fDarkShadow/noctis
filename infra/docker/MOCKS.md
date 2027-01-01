@@ -2087,7 +2087,16 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - openssh/CVE-2026-106582
 - openssh/CVE-2026-106585
 - openssh/CVE-2026-106586
+- openssh/CVE-2026-106587
 - openssh/CVE-2026-123158
+- openssh/CVE-2026-161184
+- openssh/CVE-2026-161187
+- openssh/CVE-2026-161191
+- openssh/CVE-2026-161202
+- openssh/CVE-2026-161209
+- openssh/CVE-2026-161210
+- openssh/CVE-2026-161263
+- openssh/CVE-2026-161266
 - openssh/CVE-2026-35387
 - openssh/CVE-2026-35414
 - openssh/CVE-2026-59997
