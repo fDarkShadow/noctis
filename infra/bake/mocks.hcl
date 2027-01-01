@@ -1501,6 +1501,7 @@ group "default" {
     "docsgpt-eval-mock",
     "docsgpt-mock",
     "docuform-mercury-fstate-mock",
+    "document-library-signalk-h5p-mock",
     "docusafe-mock",
     "dogfood-crm-mock",
     "dokan-pro-3922-mock",
@@ -7567,6 +7568,7 @@ group "default" {
     "wp-spider-calendar-sqli-mock",
     "wp-ssa-13754-mock",
     "wp-ssl-wireless-sms-mock",
+    "wp-ssp-audio-player-mock",
     "wp-ssrf-lot6429-mock",
     "wp-stats-dashboard-mock",
     "wp-steam-auth-mock",
@@ -21348,6 +21350,15 @@ target "docuform-mercury-fstate-mock" {
   context    = "../docker/docuform-mercury-fstate-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/docuform-mercury-fstate-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "document-library-signalk-h5p-mock" {
+  name       = "document-library-signalk-h5p-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/document-library-signalk-h5p-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/document-library-signalk-h5p-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -75685,6 +75696,15 @@ target "wp-ssl-wireless-sms-mock" {
   context    = "../docker/wp-ssl-wireless-sms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-ssl-wireless-sms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-ssp-audio-player-mock" {
+  name       = "wp-ssp-audio-player-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-ssp-audio-player-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-ssp-audio-player-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
