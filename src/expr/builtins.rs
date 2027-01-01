@@ -211,10 +211,14 @@ fn distro_backport(banner: &str, fixes: &str) -> String {
     // Other servers name the distribution after their version, without a revision:
     // `Exim 4.95 Ubuntu`, `ProFTPD 1.3.5 Server (Debian)`, `Apache/2.4.6 (CentOS)`.
     static UNREVISED: LazyLock<Regex> = LazyLock::new(|| {
-        Regex::new(concat!(
-            r"(?:Exim |ProFTPD |Apache/)[0-9][0-9A-Za-z._]*(?: Server)? +\(?(?:Linux/)?",
-            r"(?:Debian|Raspbian|Ubuntu|FreeBSD|CentOS|Red Hat|AlmaLinux|Rocky|Amazon|Oracle|SUSE|Fedora)"
-        ))
+        const DISTROS: &str = "(?i:Debian|Raspbian|Ubuntu|FreeBSD|CentOS|Red[- ]Hat|AlmaLinux|Rocky|\
+             Amazon|Oracle|SUSE|openSUSE|Fedora|Mandrake|Mandriva|Mageia|Trustix|Turbolinux|Conectiva)";
+        // Apache names the distribution anywhere after its version: "(Unix) Debian/GNU".
+        let named = r"(?:Exim |ProFTPD )[0-9][0-9A-Za-z._]*(?: Server)? +\(?(?:Linux/)?";
+        let apache = r"Apache/[0-9][0-9A-Za-z._]*[^\r\n]*\b";
+        // Mandrake's build has a product name of its own.
+        let advx = "Apache-AdvancedExtranetServer/";
+        Regex::new(&format!("{named}{DISTROS}|{apache}{DISTROS}|{advx}"))
         .expect("valid regex")
     });
     let Some(c) = BANNER.captures(banner) else {
@@ -484,6 +488,12 @@ mod tests {
         assert_eq!(other("Apache/2.4.6 (Red Hat Enterprise Linux)"), "unknown");
         assert_eq!(other("Apache/2.4.51 (Linux/SUSE)"), "unknown");
         assert_eq!(other("Apache/2.4.57 (Fedora Linux)"), "unknown");
+        assert_eq!(other("Apache/1.3.9 (Unix) Debian/GNU"), "unknown");
+        assert_eq!(other("Apache/1.3.22 (Unix)  (Red-Hat/Linux) mod_ssl/2.8.5"), "unknown");
+        assert_eq!(other("Apache/1.3.12 (Unix)  (SuSE/Linux)"), "unknown");
+        assert_eq!(other("Apache-AdvancedExtranetServer/1.3.26"), "unknown");
+        assert_eq!(other("ProFTPD 1.3.5 Server (openSUSE)"), "unknown");
+        assert_eq!(other("Apache/2.4.6 (Win64)\r\nX-Note: Debian"), "upstream");
         assert_eq!(other("Apache/2.4.6 (Unix)"), "upstream");
     }
 }
