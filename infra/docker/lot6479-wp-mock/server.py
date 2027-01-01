@@ -3,6 +3,7 @@
 
 LOT_PRODUCT picks the plugin, LOT_MODE vuln|patched. LOT_VARIANT covers the controls:
 other (readme of another plugin), catchall (same answer for any path), public (lesson open to all),
+learning_mode (Sensei Learning Mode locked-lesson notice),
 version_only (no active behaviour), LOT_PREFIX installs WordPress in a sub-directory.
 """
 import os
@@ -69,6 +70,10 @@ class Handler(BaseHTTPRequestHandler):
         if PRODUCT == "sensei" and query.get("lesson") == ["long"]:
             if VARIANT == "public":
                 return self._send(200, f"<html><body><p>{LESSON_TEXT}</p></body></html>")
+            if VARIANT == "learning_mode":
+                return self._send(200, '<html><body><div class="sensei-course-theme__frame sensei-lms-notice '
+                                  'sensei-course-theme-locked-lesson-notice">Locked.</div>'
+                                  f'<a href="{PREFIX}/?course=c1">course</a></body></html>')
             return self._send(200, '<html><body><div class="sensei-message info">Please sign up for the '
                               f'<a href="{PREFIX}/?course=c1">course</a> before starting the lesson.</div></body></html>')
         if PRODUCT == "lifterlms" and path == "/":
