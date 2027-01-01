@@ -16730,6 +16730,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## hydrabooking-68027-mock
 - wordpress-hydra-booking/CVE-2025-68027
 
+## hype-flowbox-myd-mock
+- wordpress-delucks-seo/CVE-2025-49376
+- wordpress-flowbox/CVE-2025-49338
+- wordpress-myd-delivery/CVE-2025-49334
+- wordpress-pico/CVE-2025-49348
+
 ## hype-slider-aior-mailster-xss-mock
 - wordpress-all-in-one-redirection/CVE-2024-30506
 - wordpress-booking-activities/CVE-2024-30449
