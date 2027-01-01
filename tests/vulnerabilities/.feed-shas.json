@@ -19432,7 +19432,7 @@
   "wordpress-team-showcase/CVE-2024-44002.yaml": "1193316771c20119d6316f1579131299df17ed71db4cf0c6277175cb524eee08",
   "wordpress-easyjobs/CVE-2024-43997.yaml": "d985bfe62ab573caab7e916e93b1c38120f6dc2d5950cab3693fbbe813c6e56a",
   "wordpress-support-genix/CVE-2026-136525.yaml": "aca838e2b26fbca575cc9f4f1076272850ab23141b93333a71ee8c1ebcacf529",
-  "wordpress-support-genix/CVE-2025-58635.yaml": "7a2a60a04a75209aa694378ed556b18d23ca043d9bac3b4b7b2c9c3ae7e58a2d",
+  "wordpress-support-genix/CVE-2025-58635.yaml": "34e1e7bbeb75ff078565014b6d141b8df3f8a9c90b3cd38cd7938c49e67a4afb",
   "wordpress-support-ticket-system/CVE-2025-60235.yaml": "661b76887d5d3ac446a54c6b331af4e00c704e9ad5cf127b7a92c78dd00e4143",
   "wordpress-support-ticket/CVE-2025-49422.yaml": "6b823fbf709353d7d9b48b12a3f6442d0c5f45bfc228f4ab363920fea949a052",
   "wordpress-supportcandy/CVE-2025-10658.yaml": "c6ce935d6fe2e55a3a22f64ebfbb0d0b8963114b2218838120527965c4682a44",
@@ -21786,7 +21786,7 @@
   "jetformbuilder/CVE-2025-11991.yaml": "5972a402da52045c1742461a968b85ddf19a986f091f44644604defe0954c89d",
   "shelf-planner/CVE-2025-11891.yaml": "d91012bed89550b4ab2aa6c41da38350b52e8febd0db17f74a1a5b7c4b6d07e4",
   "shelf-planner/CVE-2025-11894.yaml": "c67b61369014dfb306156c89fc972c77034ecdf10259b06ac1d09f2c051a5790",
-  "wordpress-appmysite/CVE-2025-58679.yaml": "6fe018e3367ef4cd4e8a2f0837f3106314d3b8276a3256a1c97fd9a2e5117a6f",
+  "wordpress-appmysite/CVE-2025-58679.yaml": "e29c707fe6c9b5336bb027287150d00ee601ae2151cb7661b2c1adecc7393ac1",
   "wordpress-crypto-tool/CVE-2025-11986.yaml": "4ae8ddb3a77846a99f1e83505ef5fcfbc6d63dd4367d1a8acd7fa4cdcf055000",
   "wordpress-estonian-shipping-methods/CVE-2025-58656.yaml": "15cd391ad6e038a0ae37b8b09a7838176081497ecacd7f09e37d277b243898ae",
   "wordpress-helpie-faq/CVE-2025-58659.yaml": "82e38861ebf7cc81789848257621b1575883094c540acf795a9bf6b93a709ef3"
