@@ -4,6 +4,7 @@
 LOT6534_PRODUCT picks aio, pms, surfer, ptable or peachpay, LOT6534_MODE vuln or patched,
 LOT6534_PREFIX a sub-directory install. LOT6534_VARIANT: noroute (REST routes not registered),
 noreadme (readme blocked), libs (no readme, only a bundled library on the home page),
+soft404 (the readme path answers a 200 error page),
 catchall (every path answers the same 200), other (another product).
 """
 import os
@@ -72,10 +73,12 @@ class Handler(BaseHTTPRequestHandler):
         route = parse_qs(url.query).get("rest_route")
         if path == "/" and route:
             return self._rest(route[0])
-        if VARIANT not in ("noreadme", "libs") and path == f"/wp-content/plugins/{slug}/readme.txt":
+        if VARIANT not in ("noreadme", "libs", "soft404") and path == f"/wp-content/plugins/{slug}/readme.txt":
             contributors = "Contributors: peachpay\n" if PRODUCT == "peachpay" else ""
             return self._send(200, f"=== {title} ===\n{contributors}Stable tag: {version}\n\n== Changelog ==\n\n"
                                    f"= {version} =\n* Release.\n", "text/plain")
+        if VARIANT == "soft404" and path.endswith("/readme.txt"):
+            return self._send(200, "<html><head><title>Page not found</title></head></html>")
         if path == "/":
             tag = ""
             if asset:
