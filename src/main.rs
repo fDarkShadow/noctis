@@ -10,8 +10,10 @@ mod loader;
 mod model;
 mod oob;
 mod scan;
+mod shutdown;
 mod time;
 
+use std::io::Write;
 use std::net::SocketAddr;
 use std::sync::Arc;
 
@@ -101,15 +103,29 @@ async fn serve(args: cli::ServeArgs) {
             std::process::exit(1);
         });
 
+    // Installed before the banner: once it is printed, a stop signal is handled.
+    let stop = shutdown::signal().unwrap_or_else(|e| {
+        eprintln!("failed to install the signal handlers: {e}");
+        std::process::exit(1);
+    });
+
     // Printed after the bind, so it never announces a port that is already taken.
     eprintln!(
         "{}",
         cli::serve_banner(listener.local_addr().unwrap_or(addr), feeds_dir.as_deref())
     );
 
-    axum::serve(listener, app)
-        .await
-        .unwrap_or_else(|e| eprintln!("server error: {e}"));
+    tokio::select! {
+        result = axum::serve(listener, app) => {
+            result.unwrap_or_else(|e| eprintln!("server error: {e}"));
+        }
+        () = stop => {
+            // Not eprintln!: it panics when stderr is a pipe that Ctrl+C closed too.
+            let _ = writeln!(std::io::stderr(), "stopping, scans in progress are dropped");
+            // Returning would make the runtime wait for blocking probes (SSH…).
+            std::process::exit(0);
+        }
+    }
 }
 
 fn init_logging(verbosity: u8) {
