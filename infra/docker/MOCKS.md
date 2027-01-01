@@ -2533,6 +2533,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-alike/CVE-2025-28975
 - wordpress-dzs-wootable/CVE-2025-28999
 - wordpress-front-editor/CVE-2025-28988
+- wordpress-hide-category-by-user-role/CVE-2025-13441
 - wordpress-sb-breadcrumbs/CVE-2025-28978
 - wordpress-wp-pipes/CVE-2025-28977
 
@@ -35843,6 +35844,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-resido/CVE-2025-1285
 - wordpress-timeslot/CVE-2025-12842
 - wordpress-user-registration-cf7/CVE-2025-12825
+
+## wp-lot6461-mock
+- wordpress-chamber-dashboard/CVE-2025-13414
+- wordpress-feedback-modal/CVE-2025-13528
+- wordpress-front-editor/CVE-2025-13419
+- wordpress-ssp-debug/CVE-2025-13494
 
 ## wp-lot711-2026-mock
 - wordpress-apptha-slider-gallery/CVE-2017-20248
