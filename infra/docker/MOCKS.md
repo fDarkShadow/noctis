@@ -32381,6 +32381,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-car-park-booking-mock
 - wordpress-car-park-booking/CVE-2017-20243
 
+## wordpress-cardcom-mock
+- wordpress-cardcom-payment-gateway/CVE-2025-57976
+
 ## wordpress-cargo-events-2026-mock
 - wordpress-events-manager/CVE-2026-18050
 - wordpress-wpcargo/CVE-2026-12713
@@ -36521,15 +36524,19 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-awsa-shipping/CVE-2025-32604
 - wordpress-email-shortcode/CVE-2025-32507
 - wordpress-gravel-theme/CVE-2025-31418
+- wordpress-image-hover-effects-addon/CVE-2025-57939
 - wordpress-link-shield/CVE-2025-32503
 - wordpress-memberpress-discord/CVE-2025-32605
 - wordpress-more-mime-type-filters/CVE-2025-31394
 - wordpress-movylo-widget/CVE-2025-32608
+- wordpress-salesmanago/CVE-2025-57971
 - wordpress-sequel/CVE-2025-31389
 - wordpress-silvasoft-boekhouden/CVE-2025-32504
+- wordpress-skimlinks/CVE-2025-57944
 - wordpress-verowa-connect/CVE-2025-32609
 - wordpress-videos/CVE-2025-31384
 - wordpress-wooms/CVE-2025-32602
+- wordpress-wooms/CVE-2025-57957
 - wordpress-wp-secure/CVE-2025-32490
 
 ## wp-sendpress-2026-mock
