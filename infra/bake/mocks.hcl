@@ -6596,6 +6596,7 @@ group "default" {
     "wordpress-canto-mock",
     "wordpress-car-demon-mock",
     "wordpress-car-park-booking-mock",
+    "wordpress-cardcom-mock",
     "wordpress-cargo-events-2026-mock",
     "wordpress-ce21-aihub-felan-mock",
     "wordpress-cf7-salesforce-mock",
@@ -7443,6 +7444,7 @@ group "default" {
     "wp-lot6509-mock",
     "wp-lot6523-mock",
     "wp-lot6530-mock",
+    "wp-lot6534-mock",
     "wp-lot711-2026-mock",
     "wp-ltl-status-reflect-mock",
     "wp-mailpoet-4725-mock",
@@ -66916,6 +66918,15 @@ target "wordpress-car-park-booking-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-cardcom-mock" {
+  name       = "wordpress-cardcom-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-cardcom-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-cardcom-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-cargo-events-2026-mock" {
   name       = "wordpress-cargo-events-2026-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -74536,6 +74547,15 @@ target "wp-lot6530-mock" {
   context    = "../docker/wp-lot6530-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-lot6530-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-lot6534-mock" {
+  name       = "wp-lot6534-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-lot6534-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-lot6534-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
