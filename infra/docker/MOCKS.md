@@ -29854,6 +29854,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-multiple-shipping-billing-address/CVE-2025-26875
 - wordpress-ulisting/CVE-2025-25150
 
+## ultimate-member-0318-mock
+- wordpress-ultimate-member/CVE-2025-0318
+
 ## ultimate-member-1702-mock
 - wordpress-ultimate-member/CVE-2025-1702
 
