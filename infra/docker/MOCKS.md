@@ -36727,8 +36727,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress/CVE-2013-5918
 
 ## wp-plugin-readme-mock
+- wordpress-addonify-quick-view/CVE-2025-68578
+- wordpress-bbp-core/CVE-2025-68572
 - wordpress-foodbook/CVE-2025-60125
+- wordpress-fv-all-in-one-seo-pack/CVE-2025-68579
 - wordpress-gsheetconnector-wpforms/CVE-2025-67570
+- wordpress-salesmanago/CVE-2025-68571
+- wordpress-wappointment/CVE-2025-68575
 - wordpress-wedos-global/CVE-2025-60130
 - wordpress-woo-events/CVE-2025-60121
 - wordpress-wp-directory-kit/CVE-2025-60120
