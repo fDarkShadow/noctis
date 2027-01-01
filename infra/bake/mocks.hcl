@@ -1391,6 +1391,7 @@ group "default" {
     "discourse-detect-mock",
     "discuz-mock",
     "discuz-x5-mock",
+    "diskover-50984-mock",
     "diskover-50985-mock",
     "distcc-mock",
     "divi-booster-mock",
@@ -1803,6 +1804,7 @@ group "default" {
     "ez-blog-mock",
     "ezcontents-mock",
     "ezcourses-admin-mock",
+    "ezged-mock",
     "ezpublish-mock",
     "ezsite-forum-mdb-mock",
     "f-secure-gatekeeper-0453-mock",
@@ -20321,6 +20323,15 @@ target "discuz-x5-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "diskover-50984-mock" {
+  name       = "diskover-50984-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/diskover-50984-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/diskover-50984-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "diskover-50985-mock" {
   name       = "diskover-50985-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -24005,6 +24016,15 @@ target "ezcourses-admin-mock" {
   context    = "../docker/ezcourses-admin-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ezcourses-admin-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ezged-mock" {
+  name       = "ezged-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ezged-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ezged-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
