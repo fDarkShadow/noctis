@@ -1501,6 +1501,7 @@ group "default" {
     "docsgpt-eval-mock",
     "docsgpt-mock",
     "docuform-mercury-fstate-mock",
+    "document-library-signalk-h5p-mock",
     "docusafe-mock",
     "dogfood-crm-mock",
     "dokan-pro-3922-mock",
@@ -21349,6 +21350,15 @@ target "docuform-mercury-fstate-mock" {
   context    = "../docker/docuform-mercury-fstate-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/docuform-mercury-fstate-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "document-library-signalk-h5p-mock" {
+  name       = "document-library-signalk-h5p-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/document-library-signalk-h5p-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/document-library-signalk-h5p-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

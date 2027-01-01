@@ -4553,6 +4553,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-educare/CVE-2025-67978
 - wordpress-fluent-cart/CVE-2025-67971
 - wordpress-homey-core/CVE-2025-67964
+- wordpress-homey-core/CVE-2025-67965
 - wordpress-workscout-core/CVE-2025-67960
 - wordpress-workscout-theme/CVE-2025-67959
 
@@ -5781,6 +5782,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## docuform-mercury-fstate-mock
 - docuform-mercury/docuform-mercury-f-state-xss
+
+## document-library-signalk-h5p-mock
+- signalk/CVE-2025-68273
+- wordpress-document-library-lite/CVE-2025-67985
+- wordpress-h5p/CVE-2025-68505
 
 ## docusafe-mock
 - docusafe/CVE-2010-4736
