@@ -516,6 +516,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## airpointer-mock
 - airpointer/CVE-2025-4633
 
+## aistore-authn-mock
+- aistore/CVE-2025-33185
+
 ## aistore-mock
 - aistore/CVE-2026-65103
 
@@ -2919,6 +2922,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-fare-calculator/CVE-2025-23982
 - wordpress-tijaji/CVE-2025-23983
 - wordpress-tiki-time/CVE-2025-23986
+
+## casaos-mock
+- casaos/CVE-2025-34171
 
 ## casdoor-mock
 - casdoor/CVE-2024-41658
@@ -30322,6 +30328,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - vasion-print/CVE-2025-34229
 - vasion-print/CVE-2025-34230
 - vasion-print/CVE-2025-34231
+- vasion-print/CVE-2025-34232
 
 ## vatilon-ipcam-mock
 - vatilon-ip-camera/CVE-2025-63667
@@ -31635,6 +31642,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-amwerk/CVE-2025-52724
 - wordpress-couponxxl/CVE-2025-52725
 - wordpress-organic-beauty/CVE-2025-49890
+- wordpress-simple-link-directory-pro/CVE-2025-32296
 - wordpress-simple-link-directory-pro/CVE-2025-49901
 - wordpress-wp-funnel-manager/CVE-2025-52761
 

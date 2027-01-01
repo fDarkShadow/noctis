@@ -21623,5 +21623,9 @@
   "jetformbuilder/CVE-2025-11991.yaml": "5972a402da52045c1742461a968b85ddf19a986f091f44644604defe0954c89d",
   "shelf-planner/CVE-2025-11891.yaml": "d91012bed89550b4ab2aa6c41da38350b52e8febd0db17f74a1a5b7c4b6d07e4",
   "shelf-planner/CVE-2025-11894.yaml": "c67b61369014dfb306156c89fc972c77034ecdf10259b06ac1d09f2c051a5790",
-  "wordpress-crypto-tool/CVE-2025-11986.yaml": "4ae8ddb3a77846a99f1e83505ef5fcfbc6d63dd4367d1a8acd7fa4cdcf055000"
+  "wordpress-crypto-tool/CVE-2025-11986.yaml": "4ae8ddb3a77846a99f1e83505ef5fcfbc6d63dd4367d1a8acd7fa4cdcf055000",
+  "wordpress-simple-link-directory-pro/CVE-2025-32296.yaml": "71d9c8cf49da0a0692b25e1042bd0307619a1d6c7845a35b908e5b6e83c01c79",
+  "aistore/CVE-2025-33185.yaml": "dfb8a2385e45b689aa7f0a427261abbc7e188deb82c6c6451b764affad83d7ed",
+  "casaos/CVE-2025-34171.yaml": "77f8e47f8b4092bef46f3d19953468d4042233c28b15b64a260484247d2bdbd4",
+  "vasion-print/CVE-2025-34232.yaml": "b09f0e93e5b99e810038a88f8f684369d2aa8a3d128f315e482c9c611d1f2fed"
 }

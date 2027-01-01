@@ -152,6 +152,7 @@ group "default" {
     "airlive-mock",
     "airplay-info-mock",
     "airpointer-mock",
+    "aistore-authn-mock",
     "aistore-mock",
     "ait-core-mock",
     "ait-csv-upload-mock",
@@ -739,6 +740,7 @@ group "default" {
     "cartheme-lot2287-mock",
     "cartweaver-adminhelp-lfi-mock",
     "carzine-tikitime-mock",
+    "casaos-mock",
     "casdoor-mock",
     "case-theme-user-mock",
     "casgate-mock",
@@ -9199,6 +9201,15 @@ target "airpointer-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "aistore-authn-mock" {
+  name       = "aistore-authn-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/aistore-authn-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/aistore-authn-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "aistore-mock" {
   name       = "aistore-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -14456,6 +14467,15 @@ target "carzine-tikitime-mock" {
   context    = "../docker/carzine-tikitime-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/carzine-tikitime-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "casaos-mock" {
+  name       = "casaos-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/casaos-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/casaos-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
