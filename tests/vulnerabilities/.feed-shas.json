@@ -8092,7 +8092,7 @@
   "wordpress-claspo/CVE-2025-68568.yaml": "660054fa7311edbce931f943511a54ba0971c4be5a52000511434bccd88e7f0c",
   "wordpress-happy-helpdesk/CVE-2025-68556.yaml": "db7eaf3ec6bd521ce5655c055fbbdf0a96fce8630297b7860d0c7c1c531e4bc4",
   "wordpress-twitch-player/CVE-2025-68565.yaml": "f22de3719a1f8acf16aed30047516d0668cb125cdcf3571cf919215ba54ae51e",
-  "wordpress-wpstream/CVE-2025-68521.yaml": "03b27045dd874cb8b25e3f1ef841f270b7eccd9bed8812c2742d955a78445d10",
+  "wordpress-wpstream/CVE-2025-68521.yaml": "c80d88f4dfc51f9f4375f2e69f86519b5104bd900f6a33777ea50b9364c9f174",
   "kanboard/default-credentials.yaml": "42e943b2317f01586824ad45d966a69b51731dc0318d3073729bdde54dfb2295",
   "karapace/CVE-2025-61673.yaml": "0d8d9019f750e9669765a7a4a64fd6d7bdd1ee6e189c7afa8dc301e47dd85d86",
   "karmada-dashboard/CVE-2025-62714.yaml": "0f59fa5f467572ebfc74acd16c4fec52c0d8f22ed6b3d9249ccf4d198b6eb32d",
