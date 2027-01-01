@@ -21762,5 +21762,10 @@
   "jetformbuilder/CVE-2025-11991.yaml": "5972a402da52045c1742461a968b85ddf19a986f091f44644604defe0954c89d",
   "shelf-planner/CVE-2025-11891.yaml": "d91012bed89550b4ab2aa6c41da38350b52e8febd0db17f74a1a5b7c4b6d07e4",
   "shelf-planner/CVE-2025-11894.yaml": "c67b61369014dfb306156c89fc972c77034ecdf10259b06ac1d09f2c051a5790",
-  "wordpress-crypto-tool/CVE-2025-11986.yaml": "4ae8ddb3a77846a99f1e83505ef5fcfbc6d63dd4367d1a8acd7fa4cdcf055000"
+  "wordpress-crypto-tool/CVE-2025-11986.yaml": "4ae8ddb3a77846a99f1e83505ef5fcfbc6d63dd4367d1a8acd7fa4cdcf055000",
+  "egauge/CVE-2025-5872.yaml": "8ad927d2537a0f29397ae5bafa8e16272ad3e5b93cf53d1749e7dabc0ab10c4b",
+  "iguard/CVE-2025-5876.yaml": "729940a7f5ae32936378010a4919bf32b03389af369f1b1286d6feeb978c8657",
+  "sol-connect-center/CVE-2025-5871.yaml": "5417bfa325090a477f1c4cb31d0cb42da7229c30526adf933b774459b8171420",
+  "wordpress-blog-designer-pro/CVE-2025-58711.yaml": "04a01ac0afc3292d5a8ae00f9c2048ad90fabd405e01f227d0af0dceaa277691",
+  "wordpress-cecabank-woocommerce/CVE-2025-58685.yaml": "52834e33da3aa88a87c2fd1ae62135f8dbc846c0d23d4a05fe2a2514c9411af0"
 }
