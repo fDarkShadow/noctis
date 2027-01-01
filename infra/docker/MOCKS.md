@@ -5308,6 +5308,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## directadmin-mock
 - directadmin/CVE-2025-56551
 
+## directorist-2224-mock
+- wordpress-directorist/CVE-2025-2224
+
 ## directory-listing-mock
 - general/directory-listing
 
@@ -12218,6 +12221,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - listing-hub-cms/CVE-2019-25730
 - logmytrip/CVE-2026-16572
 - lollms/CVE-2024-1511
+- ltl-freight-quotes-worldwide-express/CVE-2025-22291
 - ltl-freight-quotes/CVE-2025-5303
 - mailoptin/CVE-2026-109515
 - maxkb/CVE-2026-44847
@@ -14901,6 +14905,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-limit-login-attempts-reloaded/CVE-2023-5525
 - wordpress-link-whisper/CVE-2024-27992
 - wordpress-link-whisper/CVE-2025-11262
+- wordpress-link-whisper/CVE-2025-22306
 - wordpress-listingpro/CVE-2024-38795
 - wordpress-listingpro/CVE-2024-39619
 - wordpress-listingpro/CVE-2024-39622
@@ -15942,6 +15947,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-jobsearch/CVE-2024-8615
 - wordpress-wp-login-attempt-log/CVE-2025-23568
 - wordpress-wp-mail-catcher/CVE-2024-47339
+- wordpress-wp-mailster/CVE-2025-22303
 - wordpress-wp-mailster/CVE-2025-24598
 - wordpress-wp-mailster/CVE-2025-24688
 - wordpress-wp-maintenance-mode/CVE-2018-20154
@@ -16066,6 +16072,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-video-posts/CVE-2025-27308
 - wordpress-wp-visitors-tracker/CVE-2024-35737
 - wordpress-wp-visual-adverts/CVE-2024-51707
+- wordpress-wp-wand/CVE-2025-22302
 - wordpress-wp-whatsapp-chat/CVE-2022-2361
 - wordpress-wp24-domain-check/CVE-2025-24602
 - wordpress-wp2appir/CVE-2025-23811

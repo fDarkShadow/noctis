@@ -1370,6 +1370,7 @@ group "default" {
     "direct-connect-hub-mock",
     "direct-news-mock",
     "directadmin-mock",
+    "directorist-2224-mock",
     "directory-listing-mock",
     "directory-manager-mock",
     "directory-php-mock",
@@ -20092,6 +20093,15 @@ target "directadmin-mock" {
   context    = "../docker/directadmin-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/directadmin-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "directorist-2224-mock" {
+  name       = "directorist-2224-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/directorist-2224-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/directorist-2224-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
