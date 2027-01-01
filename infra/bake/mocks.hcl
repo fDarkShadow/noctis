@@ -1175,7 +1175,6 @@ group "default" {
     "cve-2025-lot6321-mock",
     "cve-2025-lot6452-mock",
     "cve-2025-lot6455-mock",
-    "cve-2025-lot6464-mock",
     "cve-2026-lot165-mock",
     "cve-2026-lot231-mock",
     "cve-2026-lot232-mock",
@@ -4076,6 +4075,7 @@ group "default" {
     "oneorzero-0886-mock",
     "oneorzero-51549-mock",
     "oneorzero-mock",
+    "onesignal-learnpress-wdk-mock",
     "oneuptime-mock",
     "oneview-mock",
     "online-exam-mock",
@@ -18336,15 +18336,6 @@ target "cve-2025-lot6455-mock" {
   context    = "../docker/cve-2025-lot6455-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cve-2025-lot6455-mock:${variant}"]
-  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
-}
-
-target "cve-2025-lot6464-mock" {
-  name       = "cve-2025-lot6464-mock-${variant}"
-  matrix     = { variant = ["vuln", "patched"] }
-  context    = "../docker/cve-2025-lot6464-mock"
-  dockerfile = "Dockerfile.${variant}"
-  tags       = ["noctis/cve-2025-lot6464-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -44293,6 +44284,15 @@ target "oneorzero-mock" {
   context    = "../docker/oneorzero-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/oneorzero-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "onesignal-learnpress-wdk-mock" {
+  name       = "onesignal-learnpress-wdk-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/onesignal-learnpress-wdk-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/onesignal-learnpress-wdk-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

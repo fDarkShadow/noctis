@@ -4544,13 +4544,6 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-ultimate-member-widgets-for-elementor/CVE-2025-12778
 - wordpress-yith-woocommerce-wishlist/CVE-2025-12777
 
-## cve-2025-lot6464-mock
-- wordpress-learnpress/CVE-2025-13956
-- wordpress-learnpress/CVE-2025-13964
-- wordpress-onesignal-free-web-push-notifications/CVE-2025-13950
-- wordpress-woocommerce-checkout-manager/CVE-2025-13930
-- wordpress-wp-directory-kit/CVE-2025-13920
-
 ## cve-2026-lot165-mock
 - elex-request-a-quote/CVE-2026-14962
 - lz-litchi/CVE-2026-71805
@@ -23606,6 +23599,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## oneorzero-mock
 - oneorzero/CVE-2011-4215
+
+## onesignal-learnpress-wdk-mock
+- wordpress-learnpress/CVE-2025-13956
+- wordpress-learnpress/CVE-2025-13964
+- wordpress-onesignal-free-web-push-notifications/CVE-2025-13950
+- wordpress-woocommerce-checkout-manager/CVE-2025-13930
+- wordpress-wp-directory-kit/CVE-2025-13920
 
 ## oneuptime-mock
 - oneuptime/CVE-2026-30958
