@@ -262,16 +262,19 @@ fn distro_backport(banner: &str, fixes: &str) -> String {
     });
     static CODENAME: LazyLock<Regex> = LazyLock::new(|| {
         Regex::new(concat!(
-            "~(wheezy|jessie|stretch|buster|bullseye|bookworm|trixie|sid|precise|trusty|xenial|",
-            "bionic|cosmic|disco|eoan|focal|groovy|hirsute|impish|jammy|kinetic|lunar|mantic|",
-            "noble|oracular|plucky)$"
+            "~(etch|lenny|squeeze|wheezy|jessie|stretch|buster|bullseye|bookworm|trixie|forky|",
+            "sid|lucid|precise|trusty|utopic|vivid|wily|xenial|yakkety|zesty|artful|bionic|",
+            "cosmic|disco|eoan|focal|groovy|hirsute|impish|jammy|kinetic|lunar|mantic|noble|",
+            "oracular|plucky|questing|resolute|saucy)$"
         ))
         .expect("valid regex")
     });
+    let bind_revision;
     let (version, distribution, revision) = if let Some(c) = MYSQL.captures(banner) {
         let revision = c.get(2).map_or("", |m| m.as_str());
-        // MariaDB.org builds (`+maria~`, or `1~jammy`: a release codename, which Debian
-        // and Ubuntu never put in a revision) ship each upstream release as is.
+        // MariaDB.org builds (`+maria~`, or a revision ending in a release codename, such
+        // as `1~jammy`, unlike Debian's and Ubuntu's MariaDB packages) ship each
+        // upstream release as is.
         let vendor = banner.contains("+maria") || CODENAME.is_match(revision);
         if revision.is_empty() || vendor {
             let named = DISTRO.is_match(banner) && !vendor;
@@ -304,10 +307,12 @@ fn distro_backport(banner: &str, fixes: &str) -> String {
         (c.get(1).map(|m| m.as_str()), Some(distribution), revision)
     } else if let Some(c) = BIND.captures(banner) {
         let revision = c.get(2).map_or("", |m| m.as_str());
+        // `version.bind` may print the `~` of a package revision as `_`.
+        bind_revision = revision.replace('_', "~");
         (
             c.get(1).map(|m| m.as_str()),
             c.get(3).map(|m| m.as_str()),
-            revision,
+            bind_revision.as_str(),
         )
     } else if let Some(c) = BANNER.captures(banner) {
         let suffix = c.get(3).map_or("", |m| m.as_str());
@@ -331,8 +336,6 @@ fn distro_backport(banner: &str, fixes: &str) -> String {
     if !revision.starts_with(|c: char| c.is_ascii_digit()) {
         return "unknown".into();
     }
-    // `version.bind` may print the `~` of a package revision as `_`.
-    let revision = revision.replace('_', "~");
     // Banners that differ from the version the trackers list: Debian's 10.0p1 package
     // announces 10.0p2 (package-versioning.patch), Ubuntu 14.04's 6.6p1 announces 6.6.1p1.
     let upstream = match version {
@@ -340,7 +343,7 @@ fn distro_backport(banner: &str, fixes: &str) -> String {
         "6.6.1p1" => "6.6p1",
         v => v,
     };
-    let series = release_series(&revision);
+    let series = release_series(revision);
     let fixed = fixes.split(';').any(|entry| {
         let mut parts = entry.split_whitespace();
         let (Some(fam), Some(version), Some(first)) = (parts.next(), parts.next(), parts.next())
@@ -356,7 +359,7 @@ fn distro_backport(banner: &str, fixes: &str) -> String {
             return false;
         }
         if version == upstream {
-            return first == "*" || dpkg_cmp(&revision, first) != Ordering::Less;
+            return first == "*" || dpkg_cmp(revision, first) != Ordering::Less;
         }
         // A release that moved to a newer upstream version after the fix carries it too.
         series.is_some() && other == series && version_numbers(version) < version_numbers(upstream)
