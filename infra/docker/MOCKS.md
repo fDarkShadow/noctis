@@ -6612,6 +6612,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## eventlog-16900-mock
 - manageengine/CVE-2026-16900
 
+## events-calendar-protected-mock
+- wordpress-the-events-calendar/CVE-2025-9808
+
 ## events-calendar-sqli-mock
 - wordpress-the-events-calendar/CVE-2025-12197
 
@@ -7943,6 +7946,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## gitlist-mock
 - gitlist/CVE-2014-4511
+
+## give-donor-options-mock
+- wordpress-give/CVE-2025-8620
 
 ## giveaway-boost-mock
 - wordpress-giveaway-boost/CVE-2024-49332
@@ -27303,6 +27309,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-salesking/CVE-2024-22157
 - wordpress-woocommerce-catalog-enquiry/CVE-2024-25929
 
+## salon-booking-ajax-mock
+- wordpress-salon-booking/CVE-2025-8492
+
 ## salon-booking-mock
 - wordpress-salon-booking/CVE-2026-6320
 
@@ -30156,6 +30165,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## trilium-68621-mock
 - trilium/CVE-2025-68621
+
+## trinity-audio-phpinfo-mock
+- wordpress-trinity-audio/CVE-2025-9196
 
 ## tripwire-webpages-mock
 - tripwire-webpages/tripwire-webpages-detect
