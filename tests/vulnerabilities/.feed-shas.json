@@ -13962,7 +13962,7 @@
   "wordpress-float-gateway/CVE-2025-15513.yaml": "f545228998b086a3c1e47d6c16f4b7807e21f74f0246bab9c8aa0d5d85b4ce9b",
   "wordpress-prague/CVE-2025-15654.yaml": "c4f0ff5f67eb6824126ffc6c7bc3ef3274043e3ef9ee606abb10c9de9fe38f66",
   "wordpress-real-estate-pro/CVE-2025-13504.yaml": "2c4099af63e159db8ddf108e8c3d15025de9bdebc6cc249f032c1ac36f93ad61",
-  "samba/CVE-2025-10230.yaml": "0aa7bf42a569916c2520cb64a1a93b5f037bb3dfda1cca5ca8700ae1939797d8",
+  "samba/CVE-2025-10230.yaml": "3e3c2da1979adb46baa9e5c8b68c194c26f537e33733f422b3e7270f265c99d8",
   "samba/samba-swat-detect.yaml": "018d365236a3801665ba3578859bc1f911299b59f4cc6a89801f50c3c2f01694",
   "sambar/CVE-2001-1010.yaml": "97b612f6e8386ec89b8c9d74c2f18938c0c634a15e9c621ff407145ab68593dd",
   "sambar/CVE-2003-1284.yaml": "89e7e744bbc3e48416b5bdf17fb9c9e6cc77301e24e5006aafb53d0275540c6b",
