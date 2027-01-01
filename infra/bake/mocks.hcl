@@ -5511,6 +5511,7 @@ group "default" {
     "spoiler-fox-wp-mock",
     "spon-broadcast-mock",
     "sports-rankings-lists-mock",
+    "spotlight-testimonials-wp-mock",
     "spree-mock",
     "spring-boot-error-json-detect-mock",
     "spring-cloud-function-mock",
@@ -57146,6 +57147,15 @@ target "sports-rankings-lists-mock" {
   context    = "../docker/sports-rankings-lists-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sports-rankings-lists-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "spotlight-testimonials-wp-mock" {
+  name       = "spotlight-testimonials-wp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/spotlight-testimonials-wp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/spotlight-testimonials-wp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
