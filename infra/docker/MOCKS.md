@@ -15145,6 +15145,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-mas-companies-wp-job-manager/CVE-2024-9206
 - wordpress-master-slider/CVE-2024-32600
 - wordpress-master-slider/CVE-2024-37222
+- wordpress-masterstudy-elementor-widgets/CVE-2025-64211
 - wordpress-masterstudy-lms-pro/CVE-2025-64214
 - wordpress-masterstudy-lms-pro/CVE-2025-64215
 - wordpress-masterstudy-lms/CVE-2024-1512
@@ -15489,6 +15490,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-propertyhive/CVE-2024-12585
 - wordpress-propertyhive/CVE-2024-29923
 - wordpress-propertyshift/CVE-2024-51762
+- wordpress-protect-wp-admin/CVE-2025-64249
 - wordpress-psw-login-registration/CVE-2025-4607
 - wordpress-push-envoy/CVE-2025-23556
 - wordpress-pushbiz/CVE-2024-13629
@@ -15789,6 +15791,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-the-hospital-theme/CVE-2025-60231
 - wordpress-the-loops/CVE-2025-23754
 - wordpress-theatre/CVE-2024-11371
+- wordpress-theatre/CVE-2025-64259
 - wordpress-thegov-core/CVE-2026-34893
 - wordpress-theme-radcliffe-2/CVE-2024-35685
 - wordpress-themerain-core/CVE-2025-62100
@@ -16294,6 +16297,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp2leads/CVE-2025-24565
 - wordpress-wp2leads/CVE-2025-30827
 - wordpress-wp2leads/CVE-2025-49316
+- wordpress-wpbot/CVE-2025-64277
 - wordpress-wpbruiser/CVE-2026-65556
 - wordpress-wpc-name-your-price/CVE-2025-12115
 - wordpress-wpcargo/CVE-2026-12713
@@ -16329,6 +16333,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wppizza/CVE-2024-35766
 - wordpress-wppizza/CVE-2025-26991
 - wordpress-wprently/CVE-2025-49904
+- wordpress-wpresidence/CVE-2025-64199
 - wordpress-wps-hide-login/CVE-2019-15823
 - wordpress-wps-hide-login/CVE-2019-15824
 - wordpress-wps-hide-login/CVE-2019-15825
