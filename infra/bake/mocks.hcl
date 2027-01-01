@@ -137,6 +137,7 @@ group "default" {
     "ai-engine-mcp-mock",
     "ai-goofish-monitor-mock",
     "ai-image-alt-text-mock",
+    "aif-sccp-pir-xnd-ppb-wp-mock",
     "aihs-mock",
     "aio-sandbox-mock",
     "aiocp-mock",
@@ -4077,6 +4078,7 @@ group "default" {
     "oneorzero-0886-mock",
     "oneorzero-51549-mock",
     "oneorzero-mock",
+    "onesignal-learnpress-wdk-mock",
     "oneuptime-mock",
     "oneview-mock",
     "online-exam-mock",
@@ -5367,6 +5369,7 @@ group "default" {
     "smc2804wbr-mock",
     "smc8024l2-mock",
     "smio-rankie-magone-gdlr-mock",
+    "sms-wedocs-wise-aaiu-f70-mock",
     "sms4wp-rtmkit-hubbub-mock",
     "smsalert-116386-mock",
     "smsalert-26988-mock",
@@ -9040,6 +9043,15 @@ target "ai-image-alt-text-mock" {
   context    = "../docker/ai-image-alt-text-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ai-image-alt-text-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "aif-sccp-pir-xnd-ppb-wp-mock" {
+  name       = "aif-sccp-pir-xnd-ppb-wp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/aif-sccp-pir-xnd-ppb-wp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/aif-sccp-pir-xnd-ppb-wp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -44308,6 +44320,15 @@ target "oneorzero-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "onesignal-learnpress-wdk-mock" {
+  name       = "onesignal-learnpress-wdk-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/onesignal-learnpress-wdk-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/onesignal-learnpress-wdk-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "oneuptime-mock" {
   name       = "oneuptime-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -55832,6 +55853,15 @@ target "smio-rankie-magone-gdlr-mock" {
   context    = "../docker/smio-rankie-magone-gdlr-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/smio-rankie-magone-gdlr-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sms-wedocs-wise-aaiu-f70-mock" {
+  name       = "sms-wedocs-wise-aaiu-f70-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sms-wedocs-wise-aaiu-f70-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sms-wedocs-wise-aaiu-f70-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
