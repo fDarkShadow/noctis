@@ -3,7 +3,8 @@
 -14629 (Alchemist Ajax Upload) and -14633 (F70 Lead Document Download).
 
 LOT_MODE: vuln | patched (access refused, newer readme) | absent (no such product) |
-catchall (same reply to everything) | versiononly (REST and admin-ajax hidden, readme readable).
+catchall (same reply to everything) |
+lookalike (a theme registers aaiu_delete, no plugin readme) | versiononly (REST and admin-ajax hidden, readme readable).
 """
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -91,7 +92,7 @@ class Handler(BaseHTTPRequestHandler):
                 self._send(500, "unexpected media id", "text/html")
             else:
                 self._send(200, "", "text/html")
-        elif path.startswith("/wp-content/plugins/") and path.endswith("/readme.txt"):
+        elif MODE != "lookalike" and path.startswith("/wp-content/plugins/") and path.endswith("/readme.txt"):
             entry = PLUGINS.get(path.split("/")[3])
             if entry:
                 title, vuln, fixed = entry
