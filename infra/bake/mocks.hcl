@@ -7120,6 +7120,7 @@ group "default" {
     "wordpress-wp-autokeyword-mock",
     "wordpress-wp-church-donation-mock",
     "wordpress-wp-clone-any-post-type-31872-mock",
+    "wordpress-wp-cta-8152-mock",
     "wordpress-wp-event-manager-32225-mock",
     "wordpress-wp-helper-lite-32595-mock",
     "wordpress-wp-job-portal-mock",
@@ -7232,6 +7233,7 @@ group "default" {
     "wp-cp-multiview-calendar-mock",
     "wp-crmperks-2026-mock",
     "wp-crowdfunding-xss-mock",
+    "wp-cryokey-has-mock",
     "wp-css-compress-lfi-mock",
     "wp-cta-4661-mock",
     "wp-custom-field-list-widget-lfi-mock",
@@ -7567,6 +7569,7 @@ group "default" {
     "wp-shop-styling-mock",
     "wp-shop-widgets-mock",
     "wp-shortcode-4113-mock",
+    "wp-shortcode-6587-mock",
     "wp-shortcode-lot4114-mock",
     "wp-sicaptcha-5190-mock",
     "wp-sight-helper-vat-mock",
@@ -71687,6 +71690,15 @@ target "wordpress-wp-clone-any-post-type-31872-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-wp-cta-8152-mock" {
+  name       = "wordpress-wp-cta-8152-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-wp-cta-8152-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-wp-cta-8152-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-wp-event-manager-32225-mock" {
   name       = "wordpress-wp-event-manager-32225-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -72692,6 +72704,15 @@ target "wp-crowdfunding-xss-mock" {
   context    = "../docker/wp-crowdfunding-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-crowdfunding-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-cryokey-has-mock" {
+  name       = "wp-cryokey-has-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-cryokey-has-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-cryokey-has-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -75707,6 +75728,15 @@ target "wp-shortcode-4113-mock" {
   context    = "../docker/wp-shortcode-4113-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-shortcode-4113-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-shortcode-6587-mock" {
+  name       = "wp-shortcode-6587-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-shortcode-6587-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-shortcode-6587-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
