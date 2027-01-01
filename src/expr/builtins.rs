@@ -198,8 +198,8 @@ fn with_param(params: Map, name: &str, value: Dynamic) -> String {
 /// - `"unfixed"`: a Debian / Raspbian / Ubuntu revision older than every fixed one;
 /// - `"fixed"`: that revision carries the fix (or the release never had the flaw);
 /// - `"unknown"`: a distribution that backports but prints no comparable revision (FreeBSD,
-///   every distribution build of Exim, ProFTPD and Apache httpd, and a BIND version that
-///   names a distribution without a revision, such as `9.16.50-Debian`).
+///   every distribution build of Exim, ProFTPD, Apache httpd and Samba, and a BIND version
+///   that names a distribution without a revision, such as `9.16.50-Debian`).
 ///
 /// `fixes` lists `<deb|ubuntu> <upstream version> <first fixed revision>` entries separated
 /// by `;`, with `*` for "no revision of this version is affected". Raspbian counts as `deb`.
@@ -223,7 +223,11 @@ fn distro_backport(banner: &str, fixes: &str) -> String {
         let bind = r"^9\.[0-9]+\.[0-9]+[^ ]*-(?:RH\b|";
         // Mandrake's build has a product name of its own.
         let advx = "Apache-AdvancedExtranetServer/";
-        let any = format!("{named}{DISTROS}|{apache}{DISTROS}|{advx}|{bind}{DISTROS})");
+        // Samba's NativeLanMan names the distribution anywhere in its suffix:
+        // `Samba 4.17.12-Debian`, `Samba 4.7.11-git.153.lp151-SUSE-oS15.1-x86_64`.
+        let samba = r"Samba [0-9][0-9.]*-[^\r\n]*\b";
+        let any =
+            format!("{named}{DISTROS}|{apache}{DISTROS}|{advx}|{bind}{DISTROS})|{samba}{DISTROS}");
         Regex::new(&any).expect("valid regex")
     });
     // `version.bind` of a Debian / Ubuntu package: `9.18.28-1~deb12u2-Debian`.
@@ -584,6 +588,12 @@ mod tests {
         assert_eq!(other("220 ProFTPD 1.3.5 Server (Debian) [::1]"), "unknown");
         assert_eq!(other("220 ProFTPD 1.3.5 Server (ftp) [::1]"), "upstream");
         assert_eq!(other("Apache/2.4.6 (CentOS) PHP/5.4.16"), "unknown");
+        assert_eq!(other("Samba 4.17.12-Debian"), "unknown");
+        assert_eq!(other("Samba 4.15.13-Ubuntu"), "unknown");
+        let suse = "Samba 4.7.11-git.153.b36ceaf.lp151.2.3.1-SUSE-oS15.1-x86_64";
+        assert_eq!(other(suse), "unknown");
+        assert_eq!(other("Samba 4.7.12-SerNet-RedHat-8.el7"), "unknown");
+        assert_eq!(other("Samba 4.17.12"), "upstream");
         assert_eq!(other("Apache/2.4.6 (Red Hat Enterprise Linux)"), "unknown");
         assert_eq!(other("Apache/2.4.51 (Linux/SUSE)"), "unknown");
         assert_eq!(other("Apache/2.4.57 (Fedora Linux)"), "unknown");
