@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # Mock of five WordPress plugins (lot 6199): their readme files and the post handler of B2i Investor Tools.
-# MOCK_MODE: vuln | patched. MOCK_PRODUCT selects one plugin, MOCK_VARIANT a special case, MOCK_PREFIX a subfolder.
+# MOCK_MODE: vuln | patched. MOCK_PRODUCT selects one plugin, MOCK_VARIANT a special case (catchall, other, noreadme, redirect...), MOCK_PREFIX a subfolder.
 import html
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -49,6 +49,17 @@ class Handler(BaseHTTPRequestHandler):
         path = urlsplit(self.path).path
         if VARIANT == "catchall":
             return self._send(200, f"<html><body>Welcome {unquote(self.path)}</body></html>", "text/html")
+        if VARIANT == "redirect":
+            # The readme URL sends the client elsewhere; the readme found there is not this site's.
+            if path == "/elsewhere/readme.txt":
+                return self._send(200, AFFECTED)
+            if path == f"{PREFIX}/wp-content/plugins/{SLUG}/{README}":
+                self.send_response(302)
+                self.send_header("Location", "/elsewhere/readme.txt")
+                self.send_header("Content-Length", "0")
+                self.end_headers()
+                return None
+            return self._send(404, "Not found")
         if path != f"{PREFIX}/wp-content/plugins/{SLUG}/{README}" or VARIANT == "noreadme":
             return self._send(404, "Not found")
         if VARIANT == "other":
