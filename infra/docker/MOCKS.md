@@ -19155,6 +19155,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## login-as-users-mock
 - wordpress-login-as-users/CVE-2024-43311
 
+## loginplus-mock
+- wordpress-loginplus/CVE-2025-23514
+
 ## logitech-media-server-cli-detect-mock
 - logitech-media-server/logitech-media-server-cli-detect
 
@@ -26392,6 +26395,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## raja-guestbook-lfi-mock
 - raja-natarajan-guestbook/raja-natarajan-guestbook-lang-local-file-inclusion
+
+## rancher-mock
+- rancher/CVE-2025-23387
 
 ## raptive-debugtoggle-easypoll-mock
 - raptive-ads/CVE-2025-32554
