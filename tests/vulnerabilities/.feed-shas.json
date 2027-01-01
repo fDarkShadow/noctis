@@ -1,10 +1,10 @@
 {
   "hax-open-apis/CVE-2025-48996.yaml": "bb27d49ac12810335ca68e5254062768128a10d436cc8da740212580f484af8a",
   "wordpress-course-booking-system/CVE-2025-32253.yaml": "1193e7b0832c0b51dd02934f75d6b5500ea0833d5c0e8fc637fbca19da6bba51",
-  "wordpress-hesabfa-accounting/CVE-2025-48361.yaml": "487957ed27439edf809adb3916f0c81f507ea99dbfe7128e3647cebd3f2363ad",
+  "wordpress-hesabfa-accounting/CVE-2025-48361.yaml": "ef588c5291f6f027e92660bcb199c277ceedd2016911b2f259fe565e01d4dd2a",
   "wordpress-jetpack-feedback-exporter/CVE-2025-32251.yaml": "3915dd98290cbde2c20d424ad8f51c9311901ef2900135212b6bb13e9f74fe2f",
   "wordpress-oik/CVE-2025-49241.yaml": "3afae4f66f72ad20134e2eafb1a79141fb17ceded3b4d4421df52fbea63be13e",
-  "wordpress-provesource/CVE-2025-48355.yaml": "dc5ea035829532436df8b1f7fec17cfe801a0bd9feb9cffc378f76cad83c837b",
+  "wordpress-provesource/CVE-2025-48355.yaml": "c0149cb5765f2cab55fb2a6964331870b28f3dd0be68a1ea606af1d5246d2b75",
   "wordpress-raychat/CVE-2025-49236.yaml": "e821a35d9a6833866463f82a679460cc662d82d667f0d70afeb438cfbabda6cc",
   "wordpress-stafflist/CVE-2025-32255.yaml": "b303678bf6869201d0bf3392a4d380be9fef14ce5537045241466e462b7b0151",
   "wordpress-wpbookit/CVE-2025-32254.yaml": "c4167ebb419d827f085b4a243d40a9398b4b7f5197e0ec8a2dd57788af63861c",
