@@ -8023,7 +8023,7 @@
   "wordpress-wide-banner/CVE-2025-58919.yaml": "e06779e1f460dd21115066321c0dd46592f0518fa1a203be0a89aa8a2e1e1af0",
   "wordpress-featured-image-generator/CVE-2025-62747.yaml": "fbf734a3d097d648de74ff89095dfaf5d693f6c4a41244fd717a609c9ab47eea",
   "wordpress-formstack/CVE-2025-62738.yaml": "654068d4e91f6694c28546a3981c8c6d58b69349f8607d2edeabe5373971ef59",
-  "wordpress-image-cleanup/CVE-2025-62737.yaml": "24a0f5f95027929e56c974c50858329018c40e09c48861e9969de2563db450e1",
+  "wordpress-image-cleanup/CVE-2025-62737.yaml": "1042f16d826cc389f50d683a2cc2217e744926326a014bd5058a50c305bcf7cc",
   "wordpress-woo-payment-bkash/CVE-2025-62754.yaml": "25a7e1fd375a5f47f3e9d596576459ee76013dd2d5cbd7f27e22e66be23af097",
   "wordpress-wp-crm-system/CVE-2025-62740.yaml": "65856d8e172f54bb84fc4fc2ad414b07778ad64b48c50e54b52220c092267ab8",
   "kanboard/default-credentials.yaml": "42e943b2317f01586824ad45d966a69b51731dc0318d3073729bdde54dfb2295",
