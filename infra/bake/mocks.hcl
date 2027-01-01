@@ -5948,6 +5948,7 @@ group "default" {
     "ukrposhta-lexicata-liferay-mock",
     "ulicms-admin-mock",
     "ulisting-church-sqli-mock",
+    "ultimate-member-0318-mock",
     "ultimate-member-1702-mock",
     "ultimate-member-93428-mock",
     "ultimate-store-kit-8030-mock",
@@ -60991,6 +60992,15 @@ target "ulisting-church-sqli-mock" {
   context    = "../docker/ulisting-church-sqli-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ulisting-church-sqli-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ultimate-member-0318-mock" {
+  name       = "ultimate-member-0318-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ultimate-member-0318-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ultimate-member-0318-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
