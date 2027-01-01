@@ -1475,6 +1475,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## autogpt-mock
 - autogpt/CVE-2026-130169
 
+## autokeyword-topbar-mock
+- wordpress-cf7-mailchimp-addon/CVE-2025-29012
+- wordpress-ultimate-bar/CVE-2025-30581
+- wordpress-woo-direct-checkout-lite/CVE-2025-29006
+- wordpress-wp-autokeyword/CVE-2025-28997
+
 ## automad-mock
 - automad/CVE-2026-45332
 
