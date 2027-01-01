@@ -194,6 +194,7 @@ group "default" {
     "alienvault-ossim-mock",
     "alienvault-ossim-tele-compress-mock",
     "alist-mock",
+    "allada-edd-saoshyant-mock",
     "allegro-rompager-6786-mock",
     "allegro-rompager-mock",
     "allocpsa-sessid-xss-mock",
@@ -9548,6 +9549,15 @@ target "alist-mock" {
   context    = "../docker/alist-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/alist-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "allada-edd-saoshyant-mock" {
+  name       = "allada-edd-saoshyant-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/allada-edd-saoshyant-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/allada-edd-saoshyant-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
