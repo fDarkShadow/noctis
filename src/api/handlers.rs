@@ -74,6 +74,11 @@ pub async fn health() -> impl IntoResponse {
     })
 }
 
+// GET /stats
+pub async fn get_stats() -> impl IntoResponse {
+    Json(super::stats::read())
+}
+
 fn not_found(id: Uuid) -> axum::response::Response {
     (StatusCode::NOT_FOUND, Json(ApiError::not_found(id))).into_response()
 }
