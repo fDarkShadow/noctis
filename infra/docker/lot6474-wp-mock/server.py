@@ -3,7 +3,7 @@
 
 MOCK_CASE: ip2location | sharethis | chapa | xpro | payhere.
 MOCK_MODE: vuln, patched, subdir (vulnerable WordPress installed under /wordpress), other (another plugin),
-catchall (every URL gets the same reply).
+catchall (every URL gets the same reply), oldreadme (vulnerable release with the readme layout of older versions).
 """
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -20,6 +20,13 @@ SETTINGS = '{"ip2location_redirection_api_key":"MOCKKEY","ip2location_redirectio
 PLUGINS = {  # slug, first readme line, affected release, fixed release
     "xpro": ("xpro-elementor-addons", "=== Xpro Addons \u2014 140+ Widgets for Elementor ===", "1.5.0", "1.5.1"),
     "payhere": ("payhere-payment-gateway", "PayHere Payment Gateway Plugin for WooCommerce", "2.3.9", "2.4.0"),
+}
+
+OLD_READMES = {
+    "xpro": "=== 130+ Widgets | Best Addons For Elementor - FREE ===\nVersion: 1.4.0\nContributors: Xpro\n"
+            "Stable tag: trunk\n",
+    "payhere": "=== Plugin Name ===\nContributors: payhere\nStable tag: 4.3\n\nPayHere Payment Gateway Plugin for "
+               "WooCommerce\n\n== Changelog ==\n\n= 1.0.0 =\nInitial public release\n",
 }
 
 
@@ -60,6 +67,8 @@ class Handler(BaseHTTPRequestHandler):
                 return self._send(200, "=== Hello Dolly ===\nStable tag: 1.0.0\n", "text/plain")
             return self._send(200, "<html><body>Welcome</body></html>")
         vuln = MODE in ("vuln", "subdir")
+        if MODE == "oldreadme" and CASE in PLUGINS and path == f"/wp-content/plugins/{PLUGINS[CASE][0]}/readme.txt":
+            return self._send(200, OLD_READMES[CASE], "text/plain")
         if CASE == "ip2location" and path == "/wp-admin/admin-ajax.php" and self.command == "POST":
             if parse_qs(data.decode()).get("action") == ["download_ip2location_redirection_backup"]:
                 return self._send(200, SETTINGS, "application/json") if vuln else self._send(200, "")
