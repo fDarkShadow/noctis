@@ -24,7 +24,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         if self.path == "/wp-content/plugins/woo-reviews-by-wiremo/readme.txt":
-            version = "1.5.6" if MODE == "patched" else "1.4.39"
+            version = {"patched": "1.5.6", "vuln_late": "1.4.99"}.get(MODE, "1.4.39")
             self._send(200, README % version, "text/plain")
         else:
             self._send(404, "Not found", "text/plain")
@@ -35,8 +35,10 @@ class Handler(BaseHTTPRequestHandler):
             self._send(200, "[]")
         elif self.path != "/?rest_route=/wiremo/v1/import" or MODE == "unconfigured":
             self._send(404, '{"code":"rest_no_route","data":{"status":404}}')
-        elif MODE == "vuln" and json.loads(raw or b"{}") == {"data": {"response": []}}:
-            self._send(200, "[]")
+        elif MODE == "vuln" and json.loads(raw or b"{}").get("data") == {"response": []}:
+            self._send(200, "[]")  # up to 1.4.70: reads data.response
+        elif MODE == "vuln_late":  # 1.4.99: reads the top-level response, empty reply without it
+            self._send(200, "[]" if json.loads(raw or b"{}").get("response") == [] else "")
         else:
             self._send(401, '{"code":"rest_forbidden","data":{"status":401}}')
 
