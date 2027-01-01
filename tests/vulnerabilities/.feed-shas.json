@@ -1,4 +1,8 @@
 {
+  "anythingllm/CVE-2025-63390.yaml": "1434e257f16613f1242ba2d8c7615eca7d65495b15d83df24728fcf838e3b0d3",
+  "contact-form-7-dynamic-text-extension/CVE-2025-63068.yaml": "61d0e3b0c5fe7d5c5c26493ad6a61fcb1125f54d338c9dfdce8613b69a48bfcf",
+  "lakefs/CVE-2025-64179.yaml": "c4747e928961b26e6bda39b25e9537a4af268cb7f751e397a66fa4ba2b251480",
+  "wordpress-ivory-search/CVE-2025-63069.yaml": "d624f64e8215368bb46726d6a7a8306b399d0927f3d822db4fdf444b386aa87c",
   "wordpress-aftership-tracking/CVE-2025-58201.yaml": "446a573dd4d70efce1d8f27b7c3c6c8423e941abcd05331d8562eacea0f21afe",
   "wordpress-traffic-monitor/CVE-2025-5815.yaml": "13b77d5881bc3986cc14d0e3f711a297d80109e5ea04afb476eba7e41810ed51",
   "wordpress-makeaholic-theme/CVE-2025-58210.yaml": "517ee647b4f70eb1825c722e752d1a4f34d418e61127d6b4844a50994d15a742",
@@ -6363,7 +6367,7 @@
   "wordpress-silencesoft-rss-reader/CVE-2025-60181.yaml": "a86f2aa0804cfc7ccc8c1600a20e2e667e94a1394e8914dbc0c9756914b7fc64",
   "wordpress-wp-scraper-extendons/CVE-2025-62088.yaml": "1b8f9b738a7a913d42fbef1477592bfd07e665ed1783c90708cb7be4c5e947ed",
   "wordpress-accessibe/CVE-2025-13113.yaml": "24ead48d1bd790a4b43ded6924f199fe092d8329eccec12a91954ea9f71e5f19",
-  "wordpress-auxin-elements/CVE-2025-13215.yaml": "3fbe163ad20fa966a36f4ce0fc86fcd970ab14571eb284d393283dfee41d7069",
+  "wordpress-auxin-elements/CVE-2025-13215.yaml": "6e3d3dfa886e0a1b8608c50f190babab32e7aa4089241a112ba46b01a7809fd0",
   "wordpress-crm-memberships/CVE-2025-13312.yaml": "29e127c36bcf82e1d5d03787674705fa8f9eb0f84bba20cb2f684e097deb1746",
   "wordpress-devs-crm/CVE-2025-13093.yaml": "589bd2658e361d4365a55e38a1ce575e2c68775be898642e44b74790ffc222c4",
   "wordpress-htaccess-file-editor/CVE-2025-22773.yaml": "99a03cb796085c80b2188cb4c0594f0920e53db3eb0f27005b816da850ca2b9d",
