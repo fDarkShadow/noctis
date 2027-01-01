@@ -10072,6 +10072,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-age-restriction/CVE-2025-7401
 - wordpress-agora-theme/CVE-2026-65578
 - wordpress-agricola-theme/CVE-2026-65579
+- wordpress-ai-copilot/CVE-2025-62116
 - wordpress-ai-engine/CVE-2026-110732
 - wordpress-ai-search-bar/CVE-2025-31563
 - wordpress-ai-website-builder/CVE-2026-82923
@@ -10965,6 +10966,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-tp-gallery-slider/CVE-2025-32527
 - wordpress-trackship-for-woocommerce/CVE-2024-32678
 - wordpress-traffic-manager/CVE-2024-7485
+- wordpress-trash-duplicate-and-301-redirect/CVE-2025-62122
 - wordpress-traveler-code/CVE-2025-22699
 - wordpress-traveler-layout-essential/CVE-2025-22701
 - wordpress-traveler-theme/CVE-2025-1771
@@ -11110,6 +11112,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-woozone/CVE-2024-33545
 - wordpress-workreap-theme/CVE-2025-4973
 - wordpress-workreap-theme/CVE-2025-69101
+- wordpress-wp-advanced-pdf/CVE-2025-62138
 - wordpress-wp-auctions/CVE-2024-51615
 - wordpress-wp-booking-system/CVE-2025-68515
 - wordpress-wp-bookmarks/CVE-2025-31431
@@ -34019,6 +34022,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-responsive-data-table-mock
 - wordpress-responsive-data-table/CVE-2024-51710
 
+## wordpress-restropress-stats-mock
+- wordpress-restropress/CVE-2025-62129
+
 ## wordpress-reveal-listing-mock
 - wordpress-reveal-listing/CVE-2025-6994
 
@@ -34444,6 +34450,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-uw-freelancer-mock
 - wordpress-uw-freelancer/CVE-2024-51706
+
+## wordpress-vcaching-mock
+- wordpress-vcaching/CVE-2025-62126
 
 ## wordpress-vcita-37262-mock
 - wordpress-vcita/CVE-2024-37262
