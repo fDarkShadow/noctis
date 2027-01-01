@@ -64,6 +64,8 @@ class Handler(BaseHTTPRequestHandler):
             tags = ""
             if MODE == "assets":
                 tags = self._asset("css/directory-style.css", "14.8.0")
+            elif MODE == "corever":
+                tags = '<meta name="generator" content="WordPress 8.1" />' + self._asset("css/directory-style.css", "8.1")
             elif MODE == "libs":
                 tags = self._asset("js/swiper.min.js", "8.4.5") + self._asset("lib/select2/select2.min.css", "13.0.1")
             return self._send(200, "<html><head>%s</head><body>Home</body></html>" % tags, "text/html")
