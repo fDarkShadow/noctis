@@ -1,8 +1,8 @@
 {
-  "wordpress-wp-erp/CVE-2025-63008.yaml": "03deeef35f394bed38af1d76022132af92a0d2af8ba1df948e089816fcb0e111",
+  "wordpress-wp-erp/CVE-2025-63008.yaml": "32585d24297d0f97311d6cf9c080cdfac80ece22958d81fb42873788b9876176",
   "wordpress-google-analytics-events/CVE-2025-63009.yaml": "0ea5a89da24e8ce35c9f9dfc429ccad47c74eada835725ce49c21090c56c90a7",
   "wordpress-tiktok-feed/CVE-2025-63016.yaml": "10ecc28fc283a540008fa7a27625c190ae76f7535bbc680ad8b5ee711febe46c",
-  "wordpress-cookies-and-content-security-policy/CVE-2025-63019.yaml": "fb9c07e18f33eed1454a73668a344e3fc5881c10a34f89fecf789f12d281b64f",
+  "wordpress-cookies-and-content-security-policy/CVE-2025-63019.yaml": "e78a14fa0c720280d6492aed75fc63c4fc9fc73b01f9f4a0f112ba697c230327",
   "wordpress-simple-like-page/CVE-2025-63022.yaml": "996542e782560571ae216e5e71f82fa59fb7cb089508deb48af2b76857f5bcfe",
   "wordpress-aftership-tracking/CVE-2025-58201.yaml": "446a573dd4d70efce1d8f27b7c3c6c8423e941abcd05331d8562eacea0f21afe",
   "wordpress-foodbook/CVE-2025-60125.yaml": "49a976131fc5f8047a28848b9a214cbc3f0c47fcdc91d7243fd16b70159c5336",
