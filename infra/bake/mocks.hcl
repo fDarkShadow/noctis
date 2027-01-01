@@ -5511,6 +5511,7 @@ group "default" {
     "spoiler-fox-wp-mock",
     "spon-broadcast-mock",
     "sports-rankings-lists-mock",
+    "spotlight-testimonials-wp-mock",
     "spree-mock",
     "spring-boot-error-json-detect-mock",
     "spring-cloud-function-mock",
@@ -6453,6 +6454,7 @@ group "default" {
     "wordpress-2025-lot6069-mock",
     "wordpress-2025-lot6324-mock",
     "wordpress-2025-lot6422-mock",
+    "wordpress-2025-lot6486-mock",
     "wordpress-2026-lot112-mock",
     "wordpress-2026-lot128-mock",
     "wordpress-2026-lot139-mock",
@@ -57150,6 +57152,15 @@ target "sports-rankings-lists-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "spotlight-testimonials-wp-mock" {
+  name       = "spotlight-testimonials-wp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/spotlight-testimonials-wp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/spotlight-testimonials-wp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "spree-mock" {
   name       = "spree-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -65589,6 +65600,15 @@ target "wordpress-2025-lot6422-mock" {
   context    = "../docker/wordpress-2025-lot6422-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-2025-lot6422-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-2025-lot6486-mock" {
+  name       = "wordpress-2025-lot6486-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-2025-lot6486-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-2025-lot6486-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

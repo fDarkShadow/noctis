@@ -28503,6 +28503,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sports-rankings-lists-mock
 - wordpress-sports-rankings-lists/CVE-2025-25162
 
+## spotlight-testimonials-wp-mock
+- wordpress-amelia/CVE-2025-26965
+- wordpress-bulk-theme/CVE-2025-26867
+- wordpress-spotlight-social-photo-feeds/CVE-2025-26758
+- wordpress-strong-testimonials/CVE-2025-26975
+- wordpress-woocommerce-multilingual/CVE-2025-26888
+
 ## spree-mock
 - spree/CVE-2011-10019
 - spree/CVE-2011-10026
@@ -31715,6 +31722,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - eroom/CVE-2025-49919
 - wordpress-appexperts/CVE-2025-53218
 - wordpress-wp-gmail-smtp/CVE-2025-53232
+
+## wordpress-2025-lot6486-mock
+- wordpress-medicenter-theme/CVE-2025-27013
+- wordpress-multivendorx/CVE-2025-2789
+- wordpress-myticket-events/CVE-2025-27299
+- wordpress-search-exclude/CVE-2025-2821
 
 ## wordpress-2026-lot112-mock
 - bit-integrations/CVE-2026-15006
