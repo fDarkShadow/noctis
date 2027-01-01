@@ -48,7 +48,8 @@ class Handler(BaseHTTPRequestHandler):
         for path, (name, version) in READMES.items():
             if url.path == "/wp-content/plugins/" + path:
                 title = "Another Plugin" if other else name
-                return self._send(200, f"=== {title} ===\nStable tag: {version}\n", "text/plain")
+                return self._send(200, f"=== {title} ===\nStable tag: {version}\n\n== Changelog ==\n\n= {version} =\n* Release\n\n= 0.1 =\n",
+                                  "text/plain")
         if VULN and not other:
             if url.path == "/" and query.get("song_id") == ["0"] and "download" in self.path:
                 return self._send(404, "<h1>Error 404: File Not Found: <br /><em></em></h1>")
