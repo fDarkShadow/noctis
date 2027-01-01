@@ -1,0 +1,10 @@
+---
+- name: "tcp-timestamps"
+  hosts: tcp_timestamps
+  gather_facts: false
+  vars:
+    cve_id: "tcp-timestamps"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/general/tcp-timestamps.yaml"
+  roles:
+    - common_docker

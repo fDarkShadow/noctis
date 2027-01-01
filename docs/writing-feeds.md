@@ -109,7 +109,7 @@ Feeds in `general/` use only `exposure`, `hardening` or `default-credentials`.
 | `http_crawl` | The scan's crawl of the target site (one per port, shared by every feed; see [Web crawl](usage.html#web-crawl)); result: `crawl.pages`, `crawl.endpoints`, `crawl.dirs`, `crawl.assets`, `crawl.external` — see below |
 | `tcp_connect` | Raw TCP connect + banner grab; result: `resp.banner` |
 | `tcp_dialogue` | Multi-line TCP exchange (text) **or** a binary `send_hex` frame; result: `resp.transcript`, `resp.response_hex` |
-| `tcp_open` / `tcp_send` / `tcp_close` | Persistent TCP/TLS socket kept across steps (`handle:`) — for challenge–response protocols where a frame is computed from an earlier reply; `reserved_source_port: true` connects from a port in 512–1023 (rsh/rlogin; needs root or `CAP_NET_BIND_SERVICE`, else an ephemeral port, see `resp.local_port`); `tcp_open` also stores `resp.local_ip` (the source address the target sees); `tcp_send` result: `resp.responded`, `resp.response_hex`; `reply_framing: nbss` or `dcerpc` ends the read at the announced frame length |
+| `tcp_open` / `tcp_send` / `tcp_close` | Persistent TCP/TLS socket kept across steps (`handle:`) — for challenge–response protocols where a frame is computed from an earlier reply; `reserved_source_port: true` connects from a port in 512–1023 (rsh/rlogin; needs root or `CAP_NET_BIND_SERVICE`, else an ephemeral port, see `resp.local_port`); `tcp_open` also stores `resp.local_ip` (the source address the target sees) and `resp.tcp_timestamps` (TCP timestamps negotiated, Linux scanner only, `null` when unknown); `tcp_send` result: `resp.responded`, `resp.response_hex`; `reply_framing: nbss` or `dcerpc` ends the read at the announced frame length |
 | `tcp_starttls` | Upgrades an open `tcp_open` cleartext socket to TLS in place (STARTTLS / mid-stream TLS); later `tcp_send` steps on the handle go over TLS; result: `resp.upgraded`, `resp.protocol_version`, `resp.cipher_suite`, `resp.cert_subject`, `resp.error` |
 | `tcp_syn` | TCP SYN probe (port state, reply TCP options as `options_hex`, reply IP header as `ip_id` / `ttl`, optional `window:`) |
 | `tcp_syn_ttl` | TTL-limited SYN sweep (`ttl_min`/`ttl_max`, a `ttl_max` below `ttl_min` is raised to it; `timeout_ms` = ICMP collection window after the last SYN); result `hops: [{ttl, icmp_src, inner_dst}]`, `state` (`ok` / `unprivileged` / `error`). Needs CAP_NET_RAW, not run in CI |
@@ -158,6 +158,14 @@ Expression helpers available in `match`/`script` include string/regex/byte funct
 A loop takes exactly one of `over`, `over_expr` and `count`. `()` iterates nothing, and so does
 a reference to a variable that was never stored (the step meant to store it failed); any other
 non-array value is an error. At most 10,000 items are kept.
+`distro_backport(banner, fixes)` is required in any test that compares an OpenSSH or Exim banner
+version: distributions ship fixes under the old upstream version. `fixes` lists
+`<deb|ubuntu> <upstream version> <first fixed revision>` entries separated by `;` (`*`: no
+revision is affected), e.g. `"deb 9.2p1 2+deb12u10; ubuntu 8.9p1 3ubuntu0.15"`. Report only
+when it returns `"upstream"` or `"unfixed"`, never on `"fixed"` or `"unknown"` (a
+distribution that backports but prints no comparable revision, e.g. FreeBSD, or Ubuntu Exim;
+pass `""` as `fixes` for servers that never print one).
+
 `with_param(params, name, value)` rebuilds an encoded query string (`a=1&q=%27`) from a
 name → value map with one parameter replaced, and `url_encode(s)` percent-encodes a value.
 
