@@ -770,6 +770,9 @@ npx ajv-cli validate -s schemas/feed.schema.json -d "tests/vulnerabilities/*/*.y
 ## Known pitfalls
 
 - **`resp.data` does not exist** — the field is called `resp.banner` on `TcpResult`
+- **No invented parameter** — `task feeds-check` fails on a feed key, a step field its action does not read
+  (`send:` on `http_request`, `timeout_secs:` on `wait_oob`), a variable nothing sets, or a field a stored result
+  does not have. A new step field goes in `STEP_PARAMS` of `scripts/check_feeds.py`.
 - **`port: "{{port}}"` in steps** is an `Option<String>` (not `u16`) — intentional for templates
 - **`playbook_dir` in roles** points to `infra/playbooks/`, not `infra/` — always go up two levels (`../../`)
 - **Port conflict** — never leave a manual test container running before calling `task test`
