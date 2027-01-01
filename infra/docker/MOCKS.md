@@ -5398,6 +5398,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## discuz-x5-mock
 - discuz/CVE-2026-49952
 
+## diskover-50984-mock
+- diskover-web/CVE-2025-50984
+
 ## diskover-50985-mock
 - diskover-web/CVE-2025-50985
 
@@ -6792,6 +6795,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ezcourses-admin-mock
 - ezcourses/ezcourses-admin-profile-auth-bypass
+
+## ezged-mock
+- ezged/CVE-2025-51539
 
 ## ezpublish-mock
 - ezpublish/CVE-2003-0310
@@ -14311,6 +14317,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-atarim-visual-collaboration/CVE-2025-24570
 - wordpress-atarim-visual-collaboration/CVE-2025-26993
 - wordpress-auction-feed/CVE-2025-58671
+- wordpress-audio-editor-recorder/CVE-2025-53211
 - wordpress-auto-affiliate-links/CVE-2026-7330
 - wordpress-auto-coupons/CVE-2024-35733
 - wordpress-automate-hub/CVE-2024-11377
