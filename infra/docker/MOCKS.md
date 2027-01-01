@@ -2087,7 +2087,16 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - openssh/CVE-2026-106582
 - openssh/CVE-2026-106585
 - openssh/CVE-2026-106586
+- openssh/CVE-2026-106587
 - openssh/CVE-2026-123158
+- openssh/CVE-2026-161184
+- openssh/CVE-2026-161187
+- openssh/CVE-2026-161191
+- openssh/CVE-2026-161202
+- openssh/CVE-2026-161209
+- openssh/CVE-2026-161210
+- openssh/CVE-2026-161263
+- openssh/CVE-2026-161266
 - openssh/CVE-2026-35387
 - openssh/CVE-2026-35414
 - openssh/CVE-2026-59997
@@ -35741,6 +35750,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-tokenico/CVE-2025-11771
 - wordpress-woo-smart-quick-view/CVE-2025-11741
 - wordpress-wplegalpages/CVE-2025-11816
+
+## wp-lot6454-mock
+- wordpress-g-ffl-cockpit/CVE-2025-12720
+- wordpress-g-ffl-cockpit/CVE-2025-12721
+- wordpress-kiotvietsync/CVE-2025-12677
+- wordpress-seo-by-rank-math/CVE-2025-12714
+- wordpress-simple-comment-editing/CVE-2025-12681
 
 ## wp-lot711-2026-mock
 - wordpress-apptha-slider-gallery/CVE-2017-20248
