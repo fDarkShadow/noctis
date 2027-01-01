@@ -24697,6 +24697,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## oscommerce-unprotected-admin-mock
 - oscommerce/unprotected-admin
 
+## oscommerce-v4-params-mock
+- oscommerce/CVE-2025-40674
+
 ## oscss-mock
 - oscss/CVE-2011-4713
 
@@ -26556,6 +26559,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## qpixel-mock
 - qpixel/CVE-2025-22138
 
+## qrgen-article-mock
+- qrgen/CVE-2025-40644
+
 ## quagga-vty-mock
 - quagga/quagga-vty-no-password
 
@@ -26820,6 +26826,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## readymade-unilevel-mock
 - readymade-unilevel-mlm/CVE-2024-58393
+
+## real-easy-store-search-mock
+- real-easy-store/CVE-2025-40651
 
 ## realestate7-mock
 - wordpress-realestate-7/CVE-2025-39459
@@ -31478,6 +31487,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## webmaid-mock
 - webmaid/CVE-2010-1266
+
+## webmeasure-page-mock
+- lewe-webmeasure/CVE-2025-40697
 
 ## webmedia-explorer-mock
 - webmedia-explorer/CVE-2009-2107
@@ -37540,6 +37552,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## xbtitfm-nfogen-mock
 - xbtitfm/CVE-2024-58312
+
+## xcally-login-mock
+- xcally/CVE-2025-40681
 
 ## xcart-5455-mock
 - x-cart/CVE-2015-5455
