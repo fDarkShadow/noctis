@@ -19155,6 +19155,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## login-as-users-mock
 - wordpress-login-as-users/CVE-2024-43311
 
+## loginplus-mock
+- wordpress-loginplus/CVE-2025-23514
+
 ## logitech-media-server-cli-detect-mock
 - logitech-media-server/logitech-media-server-cli-detect
 
@@ -19982,6 +19985,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-listeo-core/CVE-2025-14938
 - wordpress-miniorange-sms-order-notification/CVE-2025-14948
 - wordpress-peachpay-for-woocommerce/CVE-2025-14978
+
+## lot6474-wp-mock
+- wordpress-chapa/CVE-2025-15482
+- wordpress-googleanalytics/CVE-2025-1507
+- wordpress-ip2location-redirection/CVE-2025-1502
+- wordpress-payhere/CVE-2025-15475
+- wordpress-xpro-elementor-addons/CVE-2025-15369
 
 ## lot6488-wp-mock
 - wordpress-accept-sagepay-cf7/CVE-2025-2883
@@ -26392,6 +26402,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## raja-guestbook-lfi-mock
 - raja-natarajan-guestbook/raja-natarajan-guestbook-lang-local-file-inclusion
+
+## rancher-mock
+- rancher/CVE-2025-23387
 
 ## raptive-debugtoggle-easypoll-mock
 - raptive-ads/CVE-2025-32554
@@ -34151,6 +34164,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-tripetto-13829-mock
 - wordpress-tripetto/CVE-2024-13829
+
+## wordpress-tsml-picu-captcha-mock
+- wordpress-12-step-meeting-list/CVE-2025-24582
+- wordpress-google-captcha/CVE-2025-24628
+- wordpress-picu/CVE-2025-24590
+- wordpress-rsvpmaker/CVE-2025-24600
+- wordpress-wc-product-table-lite/CVE-2025-24596
 
 ## wordpress-twitter-feed-4825-mock
 - wordpress/CVE-2010-4825

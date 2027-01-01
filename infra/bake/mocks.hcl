@@ -3170,6 +3170,7 @@ group "default" {
     "loganalyzer-filter-xss-mock",
     "logicaldoc-mock",
     "login-as-users-mock",
+    "loginplus-mock",
     "logitech-media-server-cli-detect-mock",
     "logitech-media-server-detect-mock",
     "logitech-slimproto-detect-mock",
@@ -3304,6 +3305,7 @@ group "default" {
     "lot6462-wp-mock",
     "lot6472-wp-plugins-mock",
     "lot6473-wp-mock",
+    "lot6474-wp-mock",
     "lot6488-wp-mock",
     "lot654-multi-mock",
     "lot678-sqli-mock",
@@ -4909,6 +4911,7 @@ group "default" {
     "rails-mock",
     "rainloop-mock",
     "raja-guestbook-lfi-mock",
+    "rancher-mock",
     "raptive-debugtoggle-easypoll-mock",
     "raptor-fw-detect-mock",
     "raritan-poweriq-detect-mock",
@@ -7012,6 +7015,7 @@ group "default" {
     "wordpress-toolspack-53366-mock",
     "wordpress-tripetto-13497-mock",
     "wordpress-tripetto-13829-mock",
+    "wordpress-tsml-picu-captcha-mock",
     "wordpress-twitter-feed-4825-mock",
     "wordpress-uacf7-export-mock",
     "wordpress-udraw-mock",
@@ -36202,6 +36206,15 @@ target "login-as-users-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "loginplus-mock" {
+  name       = "loginplus-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/loginplus-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/loginplus-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "logitech-media-server-cli-detect-mock" {
   name       = "logitech-media-server-cli-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -37402,6 +37415,15 @@ target "lot6473-wp-mock" {
   context    = "../docker/lot6473-wp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/lot6473-wp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "lot6474-wp-mock" {
+  name       = "lot6474-wp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lot6474-wp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lot6474-wp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -51761,6 +51783,15 @@ target "raja-guestbook-lfi-mock" {
   context    = "../docker/raja-guestbook-lfi-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/raja-guestbook-lfi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "rancher-mock" {
+  name       = "rancher-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/rancher-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/rancher-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -70609,6 +70640,15 @@ target "wordpress-tripetto-13829-mock" {
   context    = "../docker/wordpress-tripetto-13829-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-tripetto-13829-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-tsml-picu-captcha-mock" {
+  name       = "wordpress-tsml-picu-captcha-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-tsml-picu-captcha-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-tsml-picu-captcha-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
