@@ -6,7 +6,8 @@ LOT6574_MODE: vuln | patched
 LOT6574_VARIANT: "" | other (unrelated echoing server) | catchall (answers every POST alike) |
                  noactive (readme only) | noorders (Bit Assist without WooCommerce) |
                  loggedin (Bit Assist 1.5.11) | nodocs (no readme, probe only) |
-                 asset (no readme, version on an asset) | libs (no readme, only library assets)
+                 asset (no readme, version on an asset) |
+                 nogen (as asset, no generator tag, unversioned assets carry the WordPress release) | libs (no readme, only library assets)
 """
 import os
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -53,15 +54,19 @@ class Handler(BaseHTTPRequestHandler):
         path = urlsplit(self.path).path
         if VARIANT == "other":
             self._send(200, "<html><title>Portal</title><body>" + self.path + "</body></html>")
-        elif path == f"/wp-content/plugins/{SLUG}/readme.txt" and VARIANT not in ("asset", "libs", "nodocs"):
+        elif path == f"/wp-content/plugins/{SLUG}/readme.txt" and VARIANT not in ("asset", "nogen", "libs", "nodocs"):
             self._send(200, f"=== {TITLE} ===\nStable tag: {VERSION}\n", "text/plain")
-        elif VARIANT in ("asset", "libs") and path == "/":
+        elif VARIANT in ("asset", "nogen", "libs") and path == "/":
             base = f"/wp-content/plugins/{SLUG}"
             links = f'<script src="{base}/js/jquery.nicescroll.js?ver=2.0"></script>'
             links += f'<script src="{base}/js/shortcodes.js?ver=1.0"></script>'
-            if VARIANT == "asset":
+            if VARIANT in ("asset", "nogen"):
                 links += f'<link rel="stylesheet" href="{base}/css/front.css?ver={VERSION}" />'
-            self._send(200, f'<html><head><meta name="generator" content="WordPress 6.8.2" />{links}</head></html>')
+            meta = '<meta name="generator" content="WordPress 6.8.2" />'
+            if VARIANT == "nogen":
+                meta = '<script src="/wp-includes/js/wp-emoji-release.min.js?ver=6.8.2"></script>'
+                links += f'<script src="{base}/js/unversioned.js?ver=6.8.2"></script>'
+            self._send(200, f'<html><head>{meta}{links}</head></html>')
         else:
             self._send(404, "Not found")
 
