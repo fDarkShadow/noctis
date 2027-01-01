@@ -5404,6 +5404,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## discuz-x5-mock
 - discuz/CVE-2026-49952
 
+## diskover-50984-mock
+- diskover-web/CVE-2025-50984
+
 ## diskover-50985-mock
 - diskover-web/CVE-2025-50985
 
@@ -6798,6 +6801,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ezcourses-admin-mock
 - ezcourses/ezcourses-admin-profile-auth-bypass
+
+## ezged-mock
+- ezged/CVE-2025-51539
 
 ## ezpublish-mock
 - ezpublish/CVE-2003-0310
@@ -14317,6 +14323,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-atarim-visual-collaboration/CVE-2025-24570
 - wordpress-atarim-visual-collaboration/CVE-2025-26993
 - wordpress-auction-feed/CVE-2025-58671
+- wordpress-audio-editor-recorder/CVE-2025-53211
 - wordpress-auto-affiliate-links/CVE-2026-7330
 - wordpress-auto-coupons/CVE-2024-35733
 - wordpress-automate-hub/CVE-2024-11377
@@ -20203,6 +20210,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-contentstudio/CVE-2025-49990
 - wordpress-crm-erp-business-solution/CVE-2025-49987
 - wordpress-video-list-manager/CVE-2025-49986
+
+## lot6533-wordpress-mock
+- wordpress-3d-flipbook/CVE-2025-58226
+- wordpress-imevent/CVE-2025-58243
+- wordpress-ti-woocommerce-wishlist/CVE-2025-58247
+- wordpress-wedevs-project-manager/CVE-2025-58269
 
 ## lot654-multi-mock
 - joomla-balbooa-forms/CVE-2021-47930
@@ -33763,6 +33776,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-hestia/CVE-2025-53986
 - wordpress-motors/CVE-2025-54691
 
+## wordpress-lot6539-mock
+- wordpress-ajax-load-more/CVE-2025-59582
+- wordpress-coschedule/CVE-2025-60119
+- wordpress-download-manager/CVE-2025-60092
+- wordpress-miniorange-oauth-client/CVE-2025-6003
+- wordpress-xstore/CVE-2025-60100
+
 ## wordpress-lot69-mock
 - wordpress-atomlab/CVE-2026-39590
 - wordpress-kastell/CVE-2026-52707
@@ -36516,6 +36536,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-platinum-seo-5918-mock
 - wordpress/CVE-2013-5918
+
+## wp-plugin-readme-mock
+- wordpress-foodbook/CVE-2025-60125
+- wordpress-wedos-global/CVE-2025-60130
+- wordpress-woo-events/CVE-2025-60121
+- wordpress-wp-directory-kit/CVE-2025-60120
+- wordpress-yext/CVE-2025-60129
 
 ## wp-predictive-search-mock
 - wordpress-predictive-search/wordpress-predictive-search-rs-xss
