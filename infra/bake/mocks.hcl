@@ -4005,6 +4005,7 @@ group "default" {
     "nortel-passport-telnet-mock",
     "nortel-webadmin-mock",
     "northstar-mock",
+    "nosto-soteshop-pidetucita-xss-mock",
     "nostromo-0751-mock",
     "nostromo-16278-mock",
     "notftp-mock",
@@ -6254,7 +6255,6 @@ group "default" {
     "wd-sharespace-web-detect-mock",
     "wdr201a-41922-mock",
     "wdr201a-mock",
-    "weak-xss-6584-mock",
     "weaver-doc-list-mock",
     "weaver-ebridge-mock",
     "weaver-ecology-50997-mock",
@@ -43779,6 +43779,15 @@ target "northstar-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "nosto-soteshop-pidetucita-xss-mock" {
+  name       = "nosto-soteshop-pidetucita-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/nosto-soteshop-pidetucita-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/nosto-soteshop-pidetucita-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "nostromo-0751-mock" {
   name       = "nostromo-0751-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -63894,15 +63903,6 @@ target "wdr201a-mock" {
   context    = "../docker/wdr201a-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wdr201a-mock:${variant}"]
-  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
-}
-
-target "weak-xss-6584-mock" {
-  name       = "weak-xss-6584-mock-${variant}"
-  matrix     = { variant = ["vuln", "patched"] }
-  context    = "../docker/weak-xss-6584-mock"
-  dockerfile = "Dockerfile.${variant}"
-  tags       = ["noctis/weak-xss-6584-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
