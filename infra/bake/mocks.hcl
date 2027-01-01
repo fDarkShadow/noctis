@@ -6245,6 +6245,7 @@ group "default" {
     "wd-sharespace-web-detect-mock",
     "wdr201a-41922-mock",
     "wdr201a-mock",
+    "weak-xss-6584-mock",
     "weaver-doc-list-mock",
     "weaver-ebridge-mock",
     "weaver-ecology-50997-mock",
@@ -63793,6 +63794,15 @@ target "wdr201a-mock" {
   context    = "../docker/wdr201a-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wdr201a-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "weak-xss-6584-mock" {
+  name       = "weak-xss-6584-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/weak-xss-6584-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/weak-xss-6584-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
