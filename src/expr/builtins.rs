@@ -223,8 +223,9 @@ fn distro_backport(banner: &str, fixes: &str) -> String {
         let bind = r"^9\.[0-9]+\.[0-9]+[^ ]*-(?:RH\b|";
         // Mandrake's build has a product name of its own.
         let advx = "Apache-AdvancedExtranetServer/";
-        // Samba's NativeLanMan: `Samba 4.17.12-Debian`.
-        let samba = "Samba [0-9][0-9.]*-";
+        // Samba's NativeLanMan names the distribution anywhere in its suffix:
+        // `Samba 4.17.12-Debian`, `Samba 4.7.11-git.153.lp151-SUSE-oS15.1-x86_64`.
+        let samba = r"Samba [0-9][0-9.]*-[^\r\n]*\b";
         let any =
             format!("{named}{DISTROS}|{apache}{DISTROS}|{advx}|{bind}{DISTROS})|{samba}{DISTROS}");
         Regex::new(&any).expect("valid regex")
@@ -589,6 +590,9 @@ mod tests {
         assert_eq!(other("Apache/2.4.6 (CentOS) PHP/5.4.16"), "unknown");
         assert_eq!(other("Samba 4.17.12-Debian"), "unknown");
         assert_eq!(other("Samba 4.15.13-Ubuntu"), "unknown");
+        let suse = "Samba 4.7.11-git.153.b36ceaf.lp151.2.3.1-SUSE-oS15.1-x86_64";
+        assert_eq!(other(suse), "unknown");
+        assert_eq!(other("Samba 4.7.12-SerNet-RedHat-8.el7"), "unknown");
         assert_eq!(other("Samba 4.17.12"), "upstream");
         assert_eq!(other("Apache/2.4.6 (Red Hat Enterprise Linux)"), "unknown");
         assert_eq!(other("Apache/2.4.51 (Linux/SUSE)"), "unknown");
