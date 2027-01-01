@@ -2,7 +2,7 @@
 """Featured Image from URL (CVE-2025-9984 / CVE-2025-9985).
 
 FIFU_MODE=vuln is release 5.2.7 with debug mode on and log files at the top of the uploads folder; patched is 5.2.8
-with debug mode off. FIFU_VARIANT: quiet (no debug route, no log), debug (debug route open), catchall (every other path answers a log-shaped body).
+with debug mode off. FIFU_VARIANT: quiet (no debug route, no log), plugin (only fifu-plugin.log), debug (debug route open), catchall (every other path answers a log-shaped body).
 """
 import os
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -34,7 +34,8 @@ class Handler(BaseHTTPRequestHandler):
             if (VULN and VARIANT != "quiet") or VARIANT == "debug":
                 return self._send(200, "[]", "application/json")
             return self._send(401, '{"code":"rest_forbidden"}', "application/json")
-        if VULN and VARIANT != "quiet" and path == "/wp-content/uploads/fifu-cloud.log":
+        name = "fifu-plugin.log" if VARIANT == "plugin" else "fifu-cloud.log"
+        if VULN and VARIANT != "quiet" and path == f"/wp-content/uploads/{name}":
             return self._send(200, LOG)
         if VARIANT == "catchall":
             return self._send(200, LOG)
