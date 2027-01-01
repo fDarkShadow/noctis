@@ -11,6 +11,8 @@ VULN = os.environ.get("MOCK_MODE", "patched") == "vuln"
 PRODUCT = os.environ.get("MOCK_PRODUCT", "none")
 # hide: the active probe is blocked, only the readme remains
 HIDE = os.environ.get("MOCK_HIDE", "") == "1"
+# inactive: the files are served but WordPress loads none of the plugin's code
+INACTIVE = os.environ.get("MOCK_INACTIVE", "") == "1"
 NONCE = "0a1b2c3d4e"
 
 README = {
@@ -54,7 +56,7 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(200, '{"success":false,"data":"Invalid Key"}', "application/json")
         if url.path == "/":
             page = "<html><body>home</body></html>"
-            if PRODUCT == "zoloblocks" and not HIDE:
+            if PRODUCT == "zoloblocks" and not HIDE and not INACTIVE:
                 page = (
                     '<html><script id="zolo-block-localize-js-extra">\n'
                     'var zoloSettings = {"ajaxurl":"http:\\/\\/wp\\/wp-admin\\/admin-ajax.php",'
@@ -70,6 +72,8 @@ class Handler(BaseHTTPRequestHandler):
         action = form.get("action")
         if HIDE:
             return self._send(403, "Forbidden")
+        if INACTIVE:
+            return self._send(400, "0")
         if PRODUCT == "zoloblocks" and VULN and action == "zolo_update_popup_status":
             if form.get("nonce") != NONCE:
                 return self._send(403, "-1")
