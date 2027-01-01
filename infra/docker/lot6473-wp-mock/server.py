@@ -4,6 +4,7 @@
 WP_PRODUCT: fpsm | listeo | mootp | invoice | peach
 WP_MODE:    vuln | patched
 WP_VARIANT: other (product absent) | refused (vuln release, probe refused: version reported)
+            | noform (FPSM: no page shows the form, version reported)
             | catchall (patched release, every POST gets the probe's success answer)
             | libsonly (Listeo: library links only)
 """
@@ -28,7 +29,7 @@ PLUGINS = {
     "invoice": ("invoice-payment-for-woocommerce", "README.txt", "Link Invoice Payment for WooCommerce",
                 "2.8.0", "2.8.1"),
     "peach": ("peachpay-for-woocommerce", "readme.txt",
-              "PeachPay \u2014 Payments & Express Checkout for WooCommerce", "1.119.8", "1.119.9"),
+              "PeachPay \u2014 Payments & Express Checkout for WooCommerce", "1.119.7", "1.119.9"),
 }
 
 # status and body of the probed handler when it runs for a visitor
@@ -62,7 +63,7 @@ def home():
             tags += asset("listeo-core/assets/js/frontend.js", "2.0.27" if VULN else "2.0.28")
     else:
         tags = ""
-    link = '<a href="/submit/">Submit a post</a>' if PRODUCT == "fpsm" and VARIANT != "other" else ""
+    link = '<a href="/submit/">Submit a post</a>' if PRODUCT == "fpsm" and VARIANT not in ("other", "noform") else ""
     return "<html><head>%s</head><body>%s</body></html>" % (tags, link)
 
 
@@ -92,8 +93,10 @@ class Handler(BaseHTTPRequestHandler):
             slug, name_file, name, last, fixed = plugin
             if path == "/wp-content/plugins/%s/%s" % (slug, name_file):
                 v = last if VULN else fixed
+                if PRODUCT == "peach" and VARIANT == "refused":
+                    v = "1.119.8"  # affected per the advisory, but refuses the signature
                 return self._send(200, "=== %s ===\nStable tag: %s\n" % (name, v), "text/plain; charset=UTF-8")
-            if PRODUCT == "fpsm" and path == "/submit/":
+            if PRODUCT == "fpsm" and VARIANT != "noform" and path == "/submit/":
                 return self._send(200, form_page())
         self._send(404, "Not found")
 
