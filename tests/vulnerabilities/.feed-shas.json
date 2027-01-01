@@ -1,12 +1,9 @@
 {
-<<<<<<< HEAD
   "nocodb/CVE-2025-27506.yaml": "d46f38d89a9f4ea0a781275457cbe27a5b3cf37ff9188c571c67f976ebb4388b",
   "wordpress-6storage-rentals/CVE-2025-67623.yaml": "5e99ee16715ebc9c33afdbba02be6d0c66f08b25e1c173dbae58dd689dc76b75",
   "wordpress-hr-management-lite/CVE-2025-69022.yaml": "3502024e4b89ef70fc6df9f1df7eeed487b863b178d817c11dd888549408d232",
   "wordpress-kerge-theme/CVE-2025-67989.yaml": "edd7eeab3fc1ba26580b46c9d1054c08b2931a7578fe4507045b3c7978f99c3d",
-=======
   "diskover-web/CVE-2025-50985.yaml": "826ccc1e1bddcef41e057a164d4a7d423367ff24cc6672b84b50648912783a83",
->>>>>>> origin/main
   "eroom/CVE-2025-49919.yaml": "08dfb66b4c8231a275128470e2623b47c1ccedc3aa833ed4349c1aebfbbb1cc7",
   "sap-netweaver/CVE-2025-31325.yaml": "922449f26fd0e0805b9322dc536a4174347cd5d6abf683dcfeadb3804a5a9629",
   "wordpress-affiliate-links-manager/CVE-2025-27273.yaml": "65cf9052b122586b743c4d812c0b4a9ebd8ad66d1681f88fefcf1308efe71b17",
