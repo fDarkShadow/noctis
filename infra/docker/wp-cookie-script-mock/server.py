@@ -2,6 +2,7 @@
 """WordPress with the Cookie-Script.com plugin (CVE-2025-49993).
 
 CS_MODE: vuln (1.2.1, anonymous admin-ajax handlers), patched (1.2.2), subdir (vuln under /blog),
+early (1.0.4: no settings handler, refused),
 filtered (1.2.1 readme, admin-ajax.php answers 403), patched_filtered (1.2.2, same filter),
 catchall (every POST answers 200 "0"), other (another plugin's readme at the same path).
 """
@@ -32,7 +33,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         if self.path == README:
-            version = "1.2.2" if PATCHED else "1.2.1"
+            version = "1.2.2" if PATCHED else "1.0.4" if MODE == "early" else "1.2.1"
             self._send(200, "\ufeff=== %s ===\nStable tag: %s\n\n== Changelog ==\n" % (TITLE, version))
         else:
             self._send(404, "Not found")
@@ -46,7 +47,7 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(404, "Not found")
         if MODE.endswith("filtered"):
             return self._send(403, "Forbidden")
-        if not PATCHED and MODE != "other" and action == "cookie_script_save_options":
+        if not PATCHED and MODE not in ("other", "early") and action == "cookie_script_save_options":
             return self._send(200, "0", "text/html")
         self._send(400, "0", "text/html")
 
