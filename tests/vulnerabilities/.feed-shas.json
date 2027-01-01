@@ -10994,7 +10994,7 @@
   "wordpress-whydonate/CVE-2025-49899.yaml": "e02c5f4299609e7a5d869e9ce3fb7d88da62272c704631ea2c1519f62f285027",
   "wordpress-zoloblocks/CVE-2025-49903.yaml": "c531a5fc8baa4aaa1e54acce71efebbd202c2a58af9a6811684601fed89afe62",
   "wordpress-wpcomplete/CVE-2025-49906.yaml": "eae3f200848e9e6614a280f39d8e720f00d662aef0eede9d1a7f3478d3aa2b6b",
-  "wordpress-coschedule/CVE-2025-60119.yaml": "5109ab7f76b1a0e17ecc2f6525cb7e8e459f10e3c0fa84be1eaf022781c6b68a",
+  "wordpress-coschedule/CVE-2025-60119.yaml": "468d6e004790b677412da9b5081ff0b9ed9550682c4e5d890e5f22c02ebf4720",
   "wordpress-coschedule/CVE-2025-49913.yaml": "65b4841483f65bb31f0c8dddf588c6f8ec228f50d21983886a74ffc477b7fd93",
   "nec-aterm/CVE-2017-12575.yaml": "642d41440ec469eee2d8b06c432aa56fda4907d54f1f66ddccfe57867bf48ccf",
   "nec-enterprise-server/nec-isp-backdoor-account.yaml": "c97a8c66d3a025f725789bc24dbafa4baa2843898a376095b2ee745a6beb549c",

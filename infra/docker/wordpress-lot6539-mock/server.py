@@ -3,7 +3,7 @@
 
 PRODUCT: alm, dm, sso, sso-free (paid edition in the free folder), xstore, coschedule or other.
 VERSION: release announced. PREFIX: WordPress sub-directory. README: "off" hides readme.txt.
-AJAX (coschedule): open (default of the vuln image), denied (default of the patched image), redirect, off, blocked.
+AJAX (coschedule): old (reply of the 2.x releases), open (default of the vuln image), denied (default of the patched image), redirect, off, blocked.
 """
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -55,8 +55,10 @@ class Handler(BaseHTTPRequestHandler):
             action = parse_qs(url.query).get("action", [""])[0]
             if PRODUCT != "coschedule" or action != "tm_aj_get_bloginfo" or AJAX == "off":
                 return self._send(400, "0")
+            if AJAX == "old":
+                return self._send(200, f'{{"name":"Lab","wpurl":"http://127.0.0.1","plugin_version":"{VERSION}","plugin_build":40}}', "application/json")
             if AJAX == "open":
-                return self._send(200, f'{{"name":"Lab","is_connected":true,"plugin_version":"{VERSION}","plugin_build":101,"is_wp_vip":false}}', "application/json")
+                return self._send(200, f'{{"name":"Lab","wpurl":"http://127.0.0.1","is_connected":true,"plugin_version":"{VERSION}","plugin_build":101,"is_wp_vip":false}}', "application/json")
             if AJAX == "denied":
                 return self._send(200, "Exception: Access Denied.", "text/plain")
             if AJAX == "redirect":
