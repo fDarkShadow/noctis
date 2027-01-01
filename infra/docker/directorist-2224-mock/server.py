@@ -2,6 +2,7 @@
 """WordPress with Directorist (CVE-2025-2224).
 
 DIR2224_MODE: vuln (8.2 renewal handler), patched (8.3: the request is ignored), other (no Directorist),
+legacy (7.0: every renewal request is redirected, with or without a token),
 redirect_all (every request is redirected with renew=token_expired), version (8.2 readme, handler not reachable).
 """
 import os
@@ -35,9 +36,11 @@ class Handler(BaseHTTPRequestHandler):
         if MODE == "redirect_all":
             return self._expired()
         if url.path == "/wp-content/plugins/directorist/readme.txt" and MODE != "other":
-            version = "8.3" if MODE == "patched" else "8.2"
+            version = {"patched": "8.3", "legacy": "7.0"}.get(MODE, "8.2")
             return self._send(200, README.format(version).encode(), [("Content-Type", "text/plain")])
         if url.path == "/":
+            if MODE == "legacy" and query.get("atbdp_action") == ["renew"]:
+                return self._expired()
             if (MODE == "vuln" and query.get("atbdp_action") == ["renew"] and "atbdp_listing_id" in query
                     and "token" in query and "renew_from" not in query):
                 return self._expired()
