@@ -2007,6 +2007,7 @@ group "default" {
     "ftpxq-mock",
     "fudforum-mock",
     "fuguhub-mock",
+    "fui-docpro-amm-eri-cbs-wp-mock",
     "fujifilm-printer-http-detect-mock",
     "fujitsu-kvm-default-credentials-mock",
     "fullcliente-vform-mock",
@@ -25758,6 +25759,15 @@ target "fuguhub-mock" {
   context    = "../docker/fuguhub-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/fuguhub-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "fui-docpro-amm-eri-cbs-wp-mock" {
+  name       = "fui-docpro-amm-eri-cbs-wp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/fui-docpro-amm-eri-cbs-wp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/fui-docpro-amm-eri-cbs-wp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

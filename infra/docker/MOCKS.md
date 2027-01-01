@@ -7508,6 +7508,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## fuguhub-mock
 - fuguhub/CVE-2025-65790
 
+## fui-docpro-amm-eri-cbs-wp-mock
+- wordpress-add-multiple-marker/CVE-2025-11999
+- wordpress-course-booking-system/CVE-2025-12042
+- wordpress-document-pro-elementor/CVE-2025-11997
+- wordpress-eri-file-library/CVE-2025-12041
+- wordpress-find-unused-images/CVE-2025-11996
+
 ## fujifilm-printer-http-detect-mock
 - fujifilm-printer/fujifilm-printer-http-detect
 
