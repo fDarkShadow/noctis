@@ -1,6 +1,6 @@
 {
   "wordpress-google-sitemap-generator/CVE-2025-64632.yaml": "6b70f7598f17f246497661224f046939369e89d9db7bac2fee3ea8de977c56e3",
-  "wordpress-wp-snow-effect/CVE-2025-64294.yaml": "029309f4a0df053c8a1266b23f4ea50659dee6e78f6889b1f74af601078d3545",
+  "wordpress-wp-snow-effect/CVE-2025-64294.yaml": "97046eae59626a37c28840e3112cf7fe6b59470e5bcb6489afded0ece5a7e438",
   "wordpress-aftership-tracking/CVE-2025-58201.yaml": "446a573dd4d70efce1d8f27b7c3c6c8423e941abcd05331d8562eacea0f21afe",
   "wordpress-foodbook/CVE-2025-60125.yaml": "49a976131fc5f8047a28848b9a214cbc3f0c47fcdc91d7243fd16b70159c5336",
   "wordpress-traffic-monitor/CVE-2025-5815.yaml": "13b77d5881bc3986cc14d0e3f711a297d80109e5ea04afb476eba7e41810ed51",
@@ -7117,7 +7117,7 @@
   "jetformbuilder/CVE-2026-12793.yaml": "7ba09792ce82c078bdc5cf9b702cf17033d12db4ceb9b63f069cde6bac2beb5a",
   "jetformbuilder/CVE-2026-28140.yaml": "885e0d5201ff2cd998f92f346f2f9420805f8ce83ca58861dbb903f25d34252b",
   "jetformbuilder/CVE-2026-4373.yaml": "911d5cd37f16d655a480136409c3055e254738d018b495d7d039bd2c86193b73",
-  "jetformbuilder/CVE-2025-64384.yaml": "9569a085b1cd003bbac1df1bf211899b87373f0e6c9726cd2364fbf9e9b5987f",
+  "jetformbuilder/CVE-2025-64384.yaml": "96d8a85109b4af71cc44dc5dfb4d31d1980a7f663afcd8de3f17f1cfcfbd26e2",
   "jetspeed/CVE-2016-0712.yaml": "a05bf33084aee41bd9893048d9a1cc317b04b5a4ec4a9d5a6f980c81b23ba1e8",
   "jetspeed/CVE-2016-2171.yaml": "fb5a2363c05592e3529f12026f9b5ee65c1422a253931b9ea943ccd94e5d4ee4",
   "jettweb-haber-sitesi/CVE-2019-25510.yaml": "ac366bf3ba7300b80a7ae44824c6813a6d12e96720f5a150d3512a7224661a3a",

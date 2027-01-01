@@ -2,9 +2,8 @@
 """WordPress mock for the lot 6556 tests (CVE-2025-64294, 64296, 64370, 64384, 64632).
 
 MOCK_PRODUCT: snow, fb, yop, sm or jfb. MOCK_MODE: vuln, patched or other (another product under the same path).
-snow also has assets / assets_fixed (no readme, plugin assets on the home page) and libs (only the bundled library).
 jfb also has gateways (payment routes registered), blocked (anonymous REST refused, old readme), inactive (readme
-served, plugin deactivated) and broken (every POST answers 500).
+served, plugin deactivated), hardened (old readme, route refused) and broken (every POST answers 500).
 """
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -45,15 +44,6 @@ def readme():
     return f"=== {title} ===\nStable tag: {stable}\n\n== Changelog ==\n\n= {VERSION} - 2025-09-01 =\n* Release.\n"
 
 
-def home():
-    base = f"/wp-content/plugins/{SLUG}"
-    links = [f'<script src="{base}/public/js/jsnow.js?ver=1.5"></script>']
-    if MODE in ("assets", "assets_fixed"):
-        version = "1.1.19" if MODE == "assets" else "1.1.20"
-        links.append(f'<link href="{base}/public/css/wp-snow-effect-public.css?ver={version}">')
-    return f"<!DOCTYPE html><html><head>{''.join(links)}</head><body></body></html>"
-
-
 class Handler(BaseHTTPRequestHandler):
     server_version = "Apache"
     sys_version = ""
@@ -82,7 +72,7 @@ class Handler(BaseHTTPRequestHandler):
             if FIXED:
                 return self._send(404, NO_ROUTE, "application/json")
         if route == "/jet-form-builder/v1/ai/generate" and self.command == "POST":
-            if FIXED:
+            if FIXED or MODE == "hardened":
                 return self._send(401, FORBIDDEN, "application/json")
             return self._send(500, CRITICAL, "text/html; charset=utf-8")
         return self._send(404, NO_ROUTE, "application/json")
@@ -94,10 +84,8 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(500, CRITICAL, "text/html; charset=utf-8")
         if route:
             return self._rest(route)
-        if url.path == f"/wp-content/plugins/{SLUG}/{README}" and MODE not in ("assets", "assets_fixed", "libs"):
+        if url.path == f"/wp-content/plugins/{SLUG}/{README}":
             return self._send(200, readme())
-        if url.path == "/":
-            return self._send(200, home(), "text/html; charset=utf-8")
         return self._send(404, "Not found")
 
     def do_POST(self):
