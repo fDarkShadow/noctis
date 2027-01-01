@@ -2,6 +2,7 @@
 """WordPress with the Hestia theme (CVE-2025-53986) and the Motors plugin (CVE-2025-54691).
 
 WP_MODE=vuln|patched picks the release. Variants:
+  WP_HESTIA=x.y.z   announce another Hestia release
   WP_INACTIVE=1  the theme files are present but the home page uses another theme
   WP_AJAX=blocked   admin-ajax.php is refused with 403 (a firewall)
   WP_AJAX=catchall  admin-ajax.php answers 200 with an empty body to everything
@@ -15,7 +16,7 @@ from mocklib import serve
 VULN = os.environ.get("WP_MODE", "patched") == "vuln"
 AJAX = os.environ.get("WP_AJAX", "")
 THEME = "twentytwentyfive" if os.environ.get("WP_INACTIVE") == "1" else "hestia"
-HESTIA = "3.2.10" if VULN else "3.2.11"
+HESTIA = os.environ.get("WP_HESTIA") or ("3.2.10" if VULN else "3.2.11")
 MOTORS = "1.4.80" if VULN else "1.4.81"
 PLUGIN = "/wp-content/plugins/motors-car-dealership-classified-listings/"
 
