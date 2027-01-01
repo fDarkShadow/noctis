@@ -34351,6 +34351,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-editor-wysiwyg-background-color/CVE-2025-23958
 - wordpress-patreon-connect/CVE-2025-24588
 
+## wp-anon-readers-mock
+- wordpress-devs-crm/CVE-2025-13092
+- wordpress-kalium-theme/CVE-2025-12895
+- wordpress-pretty-google-calendar/CVE-2025-12898
+- wordpress-surveyfunnel-lite/CVE-2025-13006
+- wordpress-welcart/CVE-2025-12979
+
 ## wp-anyfont-4515-mock
 - wordpress/CVE-2014-4515
 
