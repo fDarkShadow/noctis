@@ -10110,6 +10110,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-aw-woocommerce-kode-pembayaran/CVE-2025-23450
 - wordpress-awesome-responsive-photo-gallery/CVE-2024-12403
 - wordpress-awesome-twitter-feeds/CVE-2025-23451
+- wordpress-awp-classifieds/CVE-2025-57928
 - wordpress-ays-chatgpt-assistant/CVE-2025-13378
 - wordpress-backup-backup/CVE-2025-12394
 - wordpress-backupease/CVE-2026-97241
@@ -10208,6 +10209,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-convertkit/CVE-2024-3961
 - wordpress-cookiehint-wp/CVE-2025-68870
 - wordpress-cookies-enabler/CVE-2024-54380
+- wordpress-coordinadora/CVE-2025-57922
 - wordpress-copymatic/CVE-2024-35716
 - wordpress-copypress-theme/CVE-2025-69118
 - wordpress-copyscape-premium/CVE-2024-47644
@@ -10402,6 +10404,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-fresh-framework/CVE-2025-26936
 - wordpress-fresh-framework/CVE-2025-26961
 - wordpress-front-end-only-users/CVE-2025-2005
+- wordpress-frontend-file-manager/CVE-2025-57921
 - wordpress-fs-poster/CVE-2025-30962
 - wordpress-full-customer/CVE-2024-6447
 - wordpress-full-customer/CVE-2024-9211
@@ -10457,6 +10460,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-hdforms/CVE-2025-68912
 - wordpress-hellofollowers/CVE-2025-52770
 - wordpress-hesabfa-accounting/CVE-2025-48361
+- wordpress-heureka/CVE-2025-57907
 - wordpress-hide-my-wp-wpwave/CVE-2025-69098
 - wordpress-hkdev-maintenance-mode/CVE-2024-1478
 - wordpress-hkdev-maintenance-mode/CVE-2024-32708
@@ -10973,6 +10977,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-udesign-core/CVE-2025-53234
 - wordpress-udesign-theme/CVE-2024-4077
 - wordpress-udesign-theme/CVE-2025-24757
+- wordpress-uk-address-postcode-validation/CVE-2025-57923
 - wordpress-ultimate-addons-contact-form-7/CVE-2026-100386
 - wordpress-ultimate-addons-contact-form-7/CVE-2026-152461
 - wordpress-ultimate-addons-contact-form-7/CVE-2026-82901
@@ -16764,6 +16769,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## hydrabooking-68027-mock
 - wordpress-hydra-booking/CVE-2025-68027
+
+## hype-flowbox-myd-mock
+- wordpress-delucks-seo/CVE-2025-49376
+- wordpress-flowbox/CVE-2025-49338
+- wordpress-myd-delivery/CVE-2025-49334
+- wordpress-pico/CVE-2025-49348
 
 ## hype-slider-aior-mailster-xss-mock
 - wordpress-all-in-one-redirection/CVE-2024-30506
