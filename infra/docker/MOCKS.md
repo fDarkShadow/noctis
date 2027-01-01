@@ -19934,6 +19934,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-social/CVE-2025-13620
 - wordpress-zigaform-calculator/CVE-2025-13696
 
+## lot6473-wp-mock
+- wordpress-frontend-post-submission/CVE-2025-14913
+- wordpress-invoice-payment-for-woocommerce/CVE-2025-14971
+- wordpress-listeo-core/CVE-2025-14938
+- wordpress-miniorange-sms-order-notification/CVE-2025-14948
+- wordpress-peachpay-for-woocommerce/CVE-2025-14978
+
 ## lot6479-wp-mock
 - wordpress-htaccess-file-editor/CVE-2025-22773
 - wordpress-learnpress/CVE-2025-22739
