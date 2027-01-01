@@ -32908,6 +32908,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-easy-form-builder-mock
 - wordpress-easy-form-builder/CVE-2025-54678
+- wordpress-easy-form-builder/CVE-2025-67577
 - wordpress-easy-form-builder/CVE-2026-13439
 
 ## wordpress-easy-post-submission-mock
@@ -36346,6 +36347,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-gmap-targeting/CVE-2025-67990
 - wordpress-my-posts-order/CVE-2025-68004
 - wordpress-nps-computy/CVE-2025-67984
+- wordpress-user-extra-fields/CVE-2025-67579
 - wordpress-user-extra-fields/CVE-2025-67991
 - wordpress-wp-mail/CVE-2025-68008
 
@@ -36530,6 +36532,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-google-sitemap-generator/CVE-2025-64632
 - wordpress-wp-snow-effect/CVE-2025-64294
 - wordpress-yop-poll/CVE-2025-64370
+
+## wp-lot6568-mock
+- wordpress-constant-contact-woocommerce/CVE-2025-67580
+- wordpress-truebooker/CVE-2025-67581
+- wordpress-wp-email-capture/CVE-2025-67578
 
 ## wp-lot711-2026-mock
 - wordpress-apptha-slider-gallery/CVE-2017-20248
