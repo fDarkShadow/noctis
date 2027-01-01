@@ -3,6 +3,7 @@
 
 LOT_PRODUCT: myd | pico | flowbox | delucks
 LOT_STATE:   vuln | patched | catchall (answers everything alike) | readme (DELUCKS without the comment)
+             | inactive (Flowbox tables dropped) | warning (Hype reply preceded by a PHP warning)
 LOT_PREFIX:  subdirectory WordPress is installed in, e.g. /blog
 """
 import json
@@ -61,19 +62,22 @@ class Handler(BaseHTTPRequestHandler):
         form = parse_qs(data)
         if "publisher_id" not in form or "key" not in form:
             return self._send(400, {"code": "rest_missing_callback_param", "data": {"status": 400}})
-        if STATE != "vuln":
+        if STATE not in ("vuln", "warning"):
             return self._send(401, FORBIDDEN)
-        self._send(200, {"endpoints": {"api": "https://api.pico.tools", "rest": "http://mock/wp-json/"},
+        reply = json.dumps({"endpoints": {"api": "https://api.pico.tools", "rest": "http://mock/wp-json/"},
                          "versions": {"plugin": "1.0.5", "widget": "01.01.27.17.54", "wp": "6.9"},
                          "active_plugins": ["pico", "akismet"], "taxonomies": ["category"],
                          "url": "http://mock", "connected": False})
+        if STATE == "warning":
+            reply = "<br />\n<b>Warning</b>:  Trying to access array offset on value of type null<br />\n" + reply
+        self._send(200, reply, "application/json; charset=UTF-8")
 
     def _flowbox(self, path, query, data):
         if STATE == "catchall":
             return self._send(200, data)
         if path != "/wp-content/plugins/flowbox/includes/crud.php" or self.command != "POST":
             return self._send(404, "Not found")
-        if STATE != "vuln":
+        if STATE not in ("vuln", "inactive"):
             return self._send(403, "Forbidden")
         form = parse_qs(data)
         if form.get("type") != ["update"] or form.get("data[userflowid]") != ["-1"]:
@@ -83,7 +87,7 @@ class Handler(BaseHTTPRequestHandler):
             m = re.fullmatch(r"data\[(\w+)\]", key)
             if m:
                 out += '  ["%s"]=>\n  string(%d) "%s"\n' % (m.group(1), len(value[0]), value[0])
-        self._send(200, out + "}\nQuery 0 :: query2 0")
+        self._send(200, out + ("}\nQuery  :: query2 " if STATE == "inactive" else "}\nQuery 0 :: query2 0"))
 
     def _delucks(self, path, query, data):
         version = "2.6.0" if STATE == "patched" else "2.5.9"

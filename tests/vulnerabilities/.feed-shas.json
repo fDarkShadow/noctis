@@ -1,7 +1,7 @@
 {
-  "wordpress-myd-delivery/CVE-2025-49334.yaml": "cb5c34c3a73c5e2d5370da42a56b6e1539abf77f4878d219e75139fb43334e90",
-  "wordpress-flowbox/CVE-2025-49338.yaml": "03b858f654c442afe9d1895e34c4b5cc9c5c5b26ab076716631713361c4c9298",
-  "wordpress-pico/CVE-2025-49348.yaml": "7017f89bd88f8418dad3867fa1700fdbf74451610ba6c1d40a41eb21a75b0185",
+  "wordpress-myd-delivery/CVE-2025-49334.yaml": "7369fc9a41a5df407dea911caf7c82895ebe5226f1b8fefb61817deb4e44ee21",
+  "wordpress-flowbox/CVE-2025-49338.yaml": "21c2fe3b5287edc1a027b309f8fbd7a056085ae2673cda881b5ad09a3733f7aa",
+  "wordpress-pico/CVE-2025-49348.yaml": "4c1abf9b4d95a6755dc4a5a40376fc7fa2914719be9693f1311806e6c0995ca4",
   "wordpress-delucks-seo/CVE-2025-49376.yaml": "1f7013ddf4cbdaf063d989e447145903139834b5eb3c5ec521936ac0a96487d7",
   "hp-printers/CVE-2025-43018.yaml": "ea655f3904ea48761a927ee3a97d468b140ff367a66721b68c16be0c73592698",
   "flynax-bridge/CVE-2025-4177.yaml": "cd5111f67a0f5a28267721f21f63d9daa4419e60fd189fb8cb787eff6953386b",
