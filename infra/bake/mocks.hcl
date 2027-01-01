@@ -737,6 +737,7 @@ group "default" {
     "casdoor-mock",
     "case-theme-user-mock",
     "casgate-mock",
+    "cashcred-payaza-ajax-mock",
     "cassandra-mock",
     "cassandra-thrift-mock",
     "cassandra-web-mock",
@@ -3283,6 +3284,7 @@ group "default" {
     "lot6357-2025-mock",
     "lot6363-wp-mock",
     "lot6372-mock",
+    "lot6432-mock",
     "lot6437-wp-mock",
     "lot654-multi-mock",
     "lot678-sqli-mock",
@@ -5950,6 +5952,7 @@ group "default" {
     "ukrposhta-lexicata-liferay-mock",
     "ulicms-admin-mock",
     "ulisting-church-sqli-mock",
+    "ultimate-member-0318-mock",
     "ultimate-member-1702-mock",
     "ultimate-member-93428-mock",
     "ultimate-store-kit-8030-mock",
@@ -7349,6 +7352,7 @@ group "default" {
     "wp-lot6359-mock",
     "wp-lot6368-mock",
     "wp-lot6424-mock",
+    "wp-lot6441-mock",
     "wp-lot6453-mock",
     "wp-lot711-2026-mock",
     "wp-ltl-status-reflect-mock",
@@ -14378,6 +14382,15 @@ target "casgate-mock" {
   context    = "../docker/casgate-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/casgate-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cashcred-payaza-ajax-mock" {
+  name       = "cashcred-payaza-ajax-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cashcred-payaza-ajax-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cashcred-payaza-ajax-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -37162,6 +37175,15 @@ target "lot6372-mock" {
   context    = "../docker/lot6372-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/lot6372-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "lot6432-mock" {
+  name       = "lot6432-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lot6432-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lot6432-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -61018,6 +61040,15 @@ target "ulisting-church-sqli-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "ultimate-member-0318-mock" {
+  name       = "ultimate-member-0318-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ultimate-member-0318-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ultimate-member-0318-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "ultimate-member-1702-mock" {
   name       = "ultimate-member-1702-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -73591,6 +73622,15 @@ target "wp-lot6424-mock" {
   context    = "../docker/wp-lot6424-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-lot6424-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-lot6441-mock" {
+  name       = "wp-lot6441-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-lot6441-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-lot6441-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
