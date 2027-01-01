@@ -25,7 +25,7 @@ def page(title, body):
     return f"<!DOCTYPE html>\n<html><head><title>\n  {title} - Lab\n</title>\n{HEADTAG}\n</head><body>\n{body}\n</body></html>\n"
 
 
-QUEUE = '<h1>Suggested Edits</h1>\n<p class="is-lead">Suggested edits for review.</p>\n<p>There are no suggested edits in this category.</p>'
+QUEUE = '<h1>Suggested Edits</h1>\n<p class="is-lead">Suggested edits for review.</p>\n<p>Q&amp;A: <strong>Restricted post title</strong></p>'
 
 
 class Handler(BaseHTTPRequestHandler):

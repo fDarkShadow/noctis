@@ -4,9 +4,11 @@
 WEBWORK_MODE=vuln          q and engine are written raw
 WEBWORK_MODE=vuln_engine   only engine is written raw
 WEBWORK_MODE=patched       both are escaped
+WEBWORK_MODE=script        q and engine are only copied into a script string, quote escaped
 WEBWORK_MODE=other         a site whose /search reflects q raw without Programmable Search
 """
 import html
+import json
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from urllib.parse import parse_qs, urlsplit
@@ -37,6 +39,11 @@ class Handler(BaseHTTPRequestHandler):
         engine = args.get("engine", ["web"])[0]
         if MODE == "other":
             return self._send(200, f"<!DOCTYPE html><html><body>Results for {q} <a href='/search?engine=a'>a</a></body></html>")
+        if MODE == "script":
+            return self._send(200, (
+                '<!DOCTYPE html><html><head><script async src="https://cse.google.com/cse.js?cx=0:lab"></script></head><body>'
+                f'<script>var q={json.dumps(q)};var e={json.dumps(engine)};</script>'
+                '<a href="/search?q=noctis&amp;engine=images">Images</a></body></html>'))
         if MODE != "vuln":
             q = html.escape(q)
         if MODE not in ("vuln", "vuln_engine"):

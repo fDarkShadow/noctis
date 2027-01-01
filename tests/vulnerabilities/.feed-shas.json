@@ -1,7 +1,7 @@
 {
-  "qpixel/CVE-2025-22138.yaml": "22baf45907f95e35cec657f60f5f1079a9620d77407b8df6281df8326ac4ffeb",
+  "qpixel/CVE-2025-22138.yaml": "6506b28d356cf85c93f4f83f1e4f69848aaef95e1ba5af84d600703499525229",
   "semantic-mediawiki/CVE-2025-10354.yaml": "9b02d234a6ed14d1e43deda7ae1ddb02db0c0ac037ff4ce8530f3865c5e700b3",
-  "webwork-search/CVE-2025-40642.yaml": "31e86c27f676543f4ca5e33928935e60d3bc59963f35a9cbfd09e431c4b0828e",
+  "webwork-search/CVE-2025-40642.yaml": "9724b2430436bff6824d38a8557d45068ae0ad7c2ac959c73d22cf4ae7d440ab",
   "wordpress-fv-all-in-one-seo-pack/CVE-2025-68579.yaml": "fbb6ee055487fef509540789149cd3e3b4727cadd0611ab241e1bd82cfb55ab2",
   "wordpress-addonify-quick-view/CVE-2025-68578.yaml": "7f2092306a6366b1f69bdab147590982ee69f0e893499bbc79d751003ac12760",
   "wordpress-wappointment/CVE-2025-68575.yaml": "96740c618d01032a908f471818ae62a2aca54a6169f15d43253c60fcd1440ff6",
