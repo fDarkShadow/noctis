@@ -14626,6 +14626,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-custom-field-suite/CVE-2019-11871
 - wordpress-custom-field-wp-job-manager/CVE-2025-22294
 - wordpress-custom-login-page/CVE-2024-13226
+- wordpress-custom-order-numbers-for-woocommerce/CVE-2025-66071
 - wordpress-custom-post-type-ui/CVE-2023-1623
 - wordpress-custom-sidebars/CVE-2017-18510
 - wordpress-custom-sidebars/CVE-2017-18511
@@ -15642,6 +15643,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-seo-by-rank-math/CVE-2024-9314
 - wordpress-seo-landing-page-generator/CVE-2024-11366
 - wordpress-seopress-for-mainwp/CVE-2025-48298
+- wordpress-seriously-simple-podcasting/CVE-2025-66060
 - wordpress-sg-security/CVE-2023-0234
 - wordpress-sh-email-alert/CVE-2025-2165
 - wordpress-shapepress-dsgvo/CVE-2019-15777
@@ -15939,6 +15941,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-userfeedback-lite/CVE-2023-39308
 - wordpress-users-customers-import-export-for-wp-woocommerce/CVE-2020-12074
 - wordpress-userswp/CVE-2024-6477
+- wordpress-userswp/CVE-2025-66072
 - wordpress-uw-freelancer/CVE-2024-51706
 - wordpress-v-form/CVE-2025-30778
 - wordpress-vampire-character/CVE-2025-23465
@@ -16110,6 +16113,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-cerber/CVE-2022-4712
 - wordpress-wp-cloud/CVE-2025-23819
 - wordpress-wp-club-manager/CVE-2024-1177
+- wordpress-wp-compress-mainwp/CVE-2025-64639
 - wordpress-wp-content-copy-protector/CVE-2021-24188
 - wordpress-wp-content-copy-protector/CVE-2022-23983
 - wordpress-wp-content-copy-protector/CVE-2023-36678
@@ -36917,6 +36921,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-ssl-wireless-sms-mock
 - wordpress-ssl-wireless-sms/CVE-2026-96228
+
+## wp-ssp-audio-player-mock
+- wordpress-seriously-simple-podcasting/CVE-2025-66059
 
 ## wp-ssrf-lot6429-mock
 - wordpress-activity-link-preview-for-buddypress/CVE-2025-47548
