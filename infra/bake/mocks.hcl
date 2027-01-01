@@ -152,6 +152,7 @@ group "default" {
     "airlive-mock",
     "airplay-info-mock",
     "airpointer-mock",
+    "aistore-authn-mock",
     "aistore-mock",
     "ait-core-mock",
     "ait-csv-upload-mock",
@@ -740,6 +741,7 @@ group "default" {
     "cartheme-lot2287-mock",
     "cartweaver-adminhelp-lfi-mock",
     "carzine-tikitime-mock",
+    "casaos-mock",
     "casdoor-mock",
     "case-theme-user-mock",
     "casgate-mock",
@@ -800,6 +802,7 @@ group "default" {
     "chatwoot-mock",
     "checkbox-zoloblocks-wp-mock",
     "checkcle-112292-mock",
+    "checkmk-local-agents-mock",
     "checkout-mestres-32695-mock",
     "checkpoint-cpm-mock",
     "checkpoint-cpmi-mock",
@@ -2336,6 +2339,7 @@ group "default" {
     "hp-jetdirect-snmp-mock",
     "hp-jetdirect-telnet-mock",
     "hp-laserjet-infopages-mock",
+    "hp-laserjet-m428-mock",
     "hp-laserjet-password-mock",
     "hp-laserjet-pro-mock",
     "hp-mpa-mock",
@@ -7140,6 +7144,7 @@ group "default" {
     "wp-aprils-100026-mock",
     "wp-arforms-biagiotti-mock",
     "wp-aspose-mock",
+    "wp-authz-eduma-spotlight-slazzer-mock",
     "wp-authz-lot6499-mock",
     "wp-ays-ymc-2025-mock",
     "wp-background-animation-blocks-lfi-mock",
@@ -9216,6 +9221,15 @@ target "airpointer-mock" {
   context    = "../docker/airpointer-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/airpointer-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "aistore-authn-mock" {
+  name       = "aistore-authn-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/aistore-authn-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/aistore-authn-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -14488,6 +14502,15 @@ target "carzine-tikitime-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "casaos-mock" {
+  name       = "casaos-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/casaos-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/casaos-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "casdoor-mock" {
   name       = "casdoor-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -15020,6 +15043,15 @@ target "checkcle-112292-mock" {
   context    = "../docker/checkcle-112292-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/checkcle-112292-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "checkmk-local-agents-mock" {
+  name       = "checkmk-local-agents-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/checkmk-local-agents-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/checkmk-local-agents-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -28774,6 +28806,15 @@ target "hp-laserjet-infopages-mock" {
   context    = "../docker/hp-laserjet-infopages-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/hp-laserjet-infopages-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "hp-laserjet-m428-mock" {
+  name       = "hp-laserjet-m428-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hp-laserjet-m428-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hp-laserjet-m428-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -71790,6 +71831,15 @@ target "wp-aspose-mock" {
   context    = "../docker/wp-aspose-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-aspose-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-authz-eduma-spotlight-slazzer-mock" {
+  name       = "wp-authz-eduma-spotlight-slazzer-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-authz-eduma-spotlight-slazzer-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-authz-eduma-spotlight-slazzer-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
