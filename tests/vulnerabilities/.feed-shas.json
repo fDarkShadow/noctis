@@ -8278,7 +8278,7 @@
   "logitech-media-server/logitech-media-server-cli-detect.yaml": "4eb06bbccec614be5a601b3c06fcaa237cdc64060c99bcc11b32ff4fc7fd3022",
   "logitech-media-server/logitech-media-server-detect.yaml": "8e0af8b49503efcfd0e01330f34ae68f394454d97f090a9830a88988bd5b839a",
   "logitech-media-server/logitech-media-server-udp-detect.yaml": "51608585578dc5bb2729ffc393d34a6a3de2dded8893735695a201e55a3439fd",
-  "logitech-media-server/logitech-slimproto-detect.yaml": "be2f7246edc76d10f81d907d95e42a17fee05fdd4fbe6a09405c012d38cdc72b",
+  "logitech-media-server/logitech-slimproto-detect.yaml": "91df83216961ef6a25c96f438f0f2f5f0037b200d2dbc5b4fb56569c8f907327",
   "logitime-webclock/CVE-2024-55971.yaml": "359aeac9e8f9982e253545e42016ef753f9c58fb5945204dd0303f64e92e52bc",
   "logmytrip/CVE-2026-16572.yaml": "a45ce6e53a7b163359c201bb34ddc6b80b7e785a413ccaf83d7e782caed1afff",
   "logrhythm/logrhythm-netmon-forged-token-auth-bypass.yaml": "dfefbd3fce8ff0fea1a073528a8762ffee5ca55f0976b0d39a0a8a49d1b0cc14",

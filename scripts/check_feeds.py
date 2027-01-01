@@ -675,34 +675,42 @@ def check_unknown_names(paths: list[str]) -> list[str]:
             continue
         rel = os.path.relpath(path, REPO_ROOT)
         docs = [doc]
-        for inc in doc.get("includes") or []:
-            target = os.path.normpath(os.path.join(os.path.dirname(path), str(inc)))
-            if os.path.isfile(target) and isinstance(_doc(target), dict):
-                docs.append(_doc(target))
+        if doc.get("includes"):
+            try:
+                docs = [d for d in _load_with_includes(path) if isinstance(d, dict)]
+            except yaml.YAMLError:
+                pass  # reported by the other checks
         defined = set(BUILTIN_VARS)
         writers: dict[str, set[str]] = {}
+        # Keys of the maps a `set_var` / `set_vars` / `vars:` gives a name.
+        set_keys: dict[str, set[str]] = {}
 
         def collect(d):
             if isinstance(d.get("store_as"), str):
                 writers.setdefault(d["store_as"], set()).add(str(d.get("action")))
             if isinstance(d.get("var_name"), str):
                 writers.setdefault(d["var_name"], set()).add("set_var")
+                if isinstance(d.get("var_value"), dict):
+                    set_keys.setdefault(d["var_name"], set()).update(map(str, d["var_value"]))
             if isinstance(d.get("loop"), dict) and isinstance(d["loop"].get("var"), str):
                 writers.setdefault(d["loop"]["var"], set()).add("loop")
             for key in ("vars", "set_vars"):
                 if isinstance(d.get(key), dict):
-                    for name in d[key]:
+                    for name, value in d[key].items():
                         writers.setdefault(str(name), set()).add("set_var")
+                        if isinstance(value, dict):
+                            set_keys.setdefault(str(name), set()).update(map(str, value))
 
         for d in docs:
             _walk(d, collect)
         defined |= set(writers)
 
         def field(where, name, attr):
-            actions = writers.get(name)
+            # A `set_var` giving a default before `store_as` does not hide the result's fields.
+            actions = writers.get(name, set()) - {"set_var"}
             if not actions or not actions <= results.keys():
                 return
-            if not any(attr in results[a] for a in actions):
+            if attr not in set_keys.get(name, ()) and not any(attr in results[a] for a in actions):
                 known = sorted(set().union(*(results[a] for a in actions)))
                 errors.append(
                     f"{rel}: {where} reads unknown parameter `{name}.{attr}` — the result of "
@@ -719,6 +727,7 @@ def check_unknown_names(paths: list[str]) -> list[str]:
         for step in _dicts(doc.get("steps")):
             where = f"step `{step.get('id', '?')}`"
             templated = [step.get(k) for k in _TEMPLATED_FIELDS]
+            prose = [step.get("var_value")]
             exprs = [("condition", step.get("condition")), ("code", step.get("code"))]
             if isinstance(step.get("loop"), dict):
                 exprs.append(("over_expr", step["loop"].get("over_expr")))
@@ -726,18 +735,27 @@ def check_unknown_names(paths: list[str]) -> list[str]:
                 outcome = step.get(name)
                 if isinstance(outcome, dict):
                     exprs.append((f"{name}.condition", outcome.get("condition")))
-                    if isinstance(outcome.get("finding"), dict):
-                        templated.append(outcome["finding"].get("evidence"))
+                    finding = outcome.get("finding")
+                    if isinstance(finding, dict):
+                        templated.append(finding.get("evidence"))
+                        prose.extend(finding.get(k) for k in _FINDING_PROSE_KEYS)
+                    prose.append(outcome.get("set_vars"))
             for text in _strings(templated):
                 for ref in _TEMPLATE_RE.findall(text):
                     reference(where, ref)
-            # A `source:` that names no variable on purpose (a fixed evidence text) has no dot.
+            # These may hold literal braces (a payload quoted in a description): only what
+            # reads as a variable name, outside backticks, is one.
+            for text in _strings(prose):
+                for ref in _TEMPLATE_RE.findall(re.sub(r"`[^`]*`", "", text)):  # quoted syntax
+                    if re.fullmatch(r"\s*[A-Za-z_]\w*(?:\.\w+)*\s*", ref):
+                        reference(where, ref)
+            # A `source:` that is not shaped like a name is a fixed evidence text.
             source = step.get("source")
             if isinstance(source, str):
                 name, _, rest = source.strip().partition(".")
                 if rest and name in defined:
                     field(f"{where} `source:`", name, re.split(r"[.\[]", rest, maxsplit=1)[0])
-                elif rest and re.fullmatch(r"[A-Za-z_]\w*", name):
+                elif re.fullmatch(r"[A-Za-z_]\w*", name):
                     reference(f"{where} `source:`", source)
             for key, src in exprs:
                 if not isinstance(src, str):
@@ -751,7 +769,7 @@ def check_unknown_names(paths: list[str]) -> list[str]:
                         errors.append(
                             f"{rel}: {where} `{key}:` reads unknown variable `{ident}` — nothing sets it"
                         )
-                for name, attr in re.findall(r"(?<![\w.])([A-Za-z_]\w*)\.([A-Za-z_]\w*)(?![\w(])", code):
+                for name, attr in re.findall(r"(?<![\w.])([A-Za-z_]\w*)\??\.([A-Za-z_]\w*)(?![\w(])", code):
                     if name not in local:
                         field(f"{where} `{key}:`", name, attr)
     return errors
