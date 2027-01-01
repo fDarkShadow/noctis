@@ -3149,6 +3149,7 @@ group "default" {
     "linksys-wap610n-mock",
     "linux-rootkit-nginx-mock",
     "listdom-conekta-knitpay-2026-mock",
+    "listing-media-lot6553-mock",
     "listly-5811-mock",
     "listserv-showtpl-mock",
     "litellm-37004-mock",
@@ -6577,6 +6578,7 @@ group "default" {
     "wordpress-assistant-nextgen-mock",
     "wordpress-author-enum-mock",
     "wordpress-authz-6289-mock",
+    "wordpress-authz-smsalert-chathelp-mock",
     "wordpress-automatic-translation-mock",
     "wordpress-avada-2340-mock",
     "wordpress-b-blocks-8059-mock",
@@ -6693,6 +6695,7 @@ group "default" {
     "wordpress-ecab-taxi-mock",
     "wordpress-eleforms-mock",
     "wordpress-emd-widget-mock",
+    "wordpress-essential-real-estate-66127-mock",
     "wordpress-essential-real-estate-mock",
     "wordpress-event-countdown-timer-mock",
     "wordpress-event-ticket-scanner-mock",
@@ -6882,6 +6885,7 @@ group "default" {
     "wordpress-lot6525-mock",
     "wordpress-lot6539-mock",
     "wordpress-lot6548-mock",
+    "wordpress-lot6557-mock",
     "wordpress-lot69-mock",
     "wordpress-lot76-mock",
     "wordpress-lot85-mock",
@@ -36088,6 +36092,15 @@ target "listdom-conekta-knitpay-2026-mock" {
   context    = "../docker/listdom-conekta-knitpay-2026-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/listdom-conekta-knitpay-2026-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "listing-media-lot6553-mock" {
+  name       = "listing-media-lot6553-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/listing-media-lot6553-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/listing-media-lot6553-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -66772,6 +66785,15 @@ target "wordpress-authz-6289-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-authz-smsalert-chathelp-mock" {
+  name       = "wordpress-authz-smsalert-chathelp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-authz-smsalert-chathelp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-authz-smsalert-chathelp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-automatic-translation-mock" {
   name       = "wordpress-automatic-translation-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -67813,6 +67835,15 @@ target "wordpress-emd-widget-mock" {
   context    = "../docker/wordpress-emd-widget-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-emd-widget-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-essential-real-estate-66127-mock" {
+  name       = "wordpress-essential-real-estate-66127-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-essential-real-estate-66127-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-essential-real-estate-66127-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -69514,6 +69545,15 @@ target "wordpress-lot6548-mock" {
   context    = "../docker/wordpress-lot6548-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-lot6548-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-lot6557-mock" {
+  name       = "wordpress-lot6557-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-lot6557-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-lot6557-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
