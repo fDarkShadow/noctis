@@ -2,7 +2,8 @@
 """Featured Image from URL (CVE-2025-9984 / CVE-2025-9985).
 
 FIFU_MODE=vuln is release 5.2.7 with debug mode on and log files at the top of the uploads folder; patched is 5.2.8
-with debug mode off. FIFU_VARIANT: quiet (no debug route, no log), plugin (only fifu-plugin.log), debug (debug route open), catchall (every other path answers a log-shaped body).
+with debug mode off. FIFU_VARIANT: quiet (no debug route, no log), plugin (only fifu-plugin.log), debug (debug route open), nginx (release 6.2.4
+serving uploads/fifu/logs/ despite its .htaccess), apache (release 6.2.4 honouring it), catchall (every other path answers a log-shaped body).
 """
 import os
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -10,7 +11,7 @@ from mocklib import serve
 
 VULN = os.environ.get("FIFU_MODE", "patched") == "vuln"
 VARIANT = os.environ.get("FIFU_VARIANT", "")
-VERSION = "5.2.7" if VULN else "5.2.8"
+VERSION = "5.2.7" if VULN else ("6.2.4" if VARIANT in ("nginx", "apache") else "5.2.8")
 LOG = '{"2025-09-01 10:00:00":{"sign_up":{"site":"http://example.test"}}}\n'
 
 
@@ -36,6 +37,8 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(401, '{"code":"rest_forbidden"}', "application/json")
         name = "fifu-plugin.log" if VARIANT == "plugin" else "fifu-cloud.log"
         if VULN and VARIANT != "quiet" and path == f"/wp-content/uploads/{name}":
+            return self._send(200, LOG)
+        if VARIANT == "nginx" and path == "/wp-content/uploads/fifu/logs/fifu-plugin.log":
             return self._send(200, LOG)
         if VARIANT == "catchall":
             return self._send(200, LOG)
