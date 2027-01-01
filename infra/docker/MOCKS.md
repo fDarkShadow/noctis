@@ -26540,6 +26540,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## qotd-udp-detect-mock
 - general/qotd-udp-detect
 
+## qpixel-mock
+- qpixel/CVE-2025-22138
+
 ## quagga-vty-mock
 - quagga/quagga-vty-no-password
 
@@ -27629,6 +27632,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## semantic-mediawiki-1212-mock
 - semantic-mediawiki/CVE-2012-1212
+
+## semantic-mediawiki-facetedsearch-mock
+- semantic-mediawiki/CVE-2025-10354
 
 ## semantic-mediawiki-smwtask-mock
 - semantic-mediawiki/CVE-2026-116890
@@ -31558,6 +31564,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## webwasher-mock
 - webwasher/webwasher-conf-xss
+
+## webwork-search-mock
+- webwork-search/CVE-2025-40642
 
 ## wechat-social-mock
 - wordpress-wechat-social-login/CVE-2024-9106
