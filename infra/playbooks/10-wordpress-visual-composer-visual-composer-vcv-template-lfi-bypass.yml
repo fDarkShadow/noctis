@@ -1,0 +1,10 @@
+---
+- name: "Visual Composer incomplete file inclusion fix"
+  hosts: visual_composer_vcv_template_lfi_bypass
+  gather_facts: false
+  vars:
+    cve_id: "visual-composer-vcv-template-lfi-bypass"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wordpress-visual-composer/visual-composer-vcv-template-lfi-bypass.yaml"
+  roles:
+    - common_docker
