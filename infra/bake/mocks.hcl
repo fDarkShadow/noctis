@@ -7176,6 +7176,7 @@ group "default" {
     "wp-fileinc-2283-mock",
     "wp-filemanager-mock",
     "wp-filter-grids-mock",
+    "wp-five-plugins-2025-mock",
     "wp-flagem-cid-xss-mock",
     "wp-flash-album-gallery-4624-mock",
     "wp-flash-album-gallery-mock",
@@ -72068,6 +72069,15 @@ target "wp-filter-grids-mock" {
   context    = "../docker/wp-filter-grids-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-filter-grids-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-five-plugins-2025-mock" {
+  name       = "wp-five-plugins-2025-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-five-plugins-2025-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-five-plugins-2025-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

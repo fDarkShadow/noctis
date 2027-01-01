@@ -34696,6 +34696,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-filter-grids-mock
 - wordpress-filter-grids/CVE-2024-6164
 
+## wp-five-plugins-2025-mock
+- wordpress-gdpr-cookie-consent/CVE-2025-14061
+- wordpress-woocommerce-for-paygent-payment-main/CVE-2025-14078
+- wordpress-woocommerce-paypal-payments/CVE-2025-14073
+- wordpress-wp-hotel-booking/CVE-2025-14075
+- wordpress-wp-user-frontend/CVE-2025-14047
+
 ## wp-flagem-cid-xss-mock
 - wordpress-flagem/flagem-flagit-cid-xss
 
