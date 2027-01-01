@@ -170,6 +170,10 @@ distribution that backports but prints no comparable revision, e.g. FreeBSD, or 
 pass `""` as `fixes` for servers that never print one). For PHP, pass a string that starts
 with the `PHP/x.y.z-revision` token, followed by the `Server` value.
 
+A WordPress test that reads a plugin or theme version from an asset URL (`?ver=`) passes the page through
+`wp_hide_core_version(page)` first: WordPress appends its own version to an asset enqueued without one, and the
+function renames that parameter to `wpcore=1` so it is never taken for the plugin's version.
+
 `with_param(params, name, value)` rebuilds an encoded query string (`a=1&q=%27`) from a
 name → value map with one parameter replaced, and `url_encode(s)` percent-encodes a value.
 
