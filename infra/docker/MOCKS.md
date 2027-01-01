@@ -10387,6 +10387,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-fancy-product-designer/CVE-2025-13231
 - wordpress-fancy-product-designer/CVE-2025-13439
 - wordpress-fantastic-elasticsearch/CVE-2024-13221
+- wordpress-fapi-member/CVE-2025-66132
 - wordpress-faq-builder-ays/CVE-2024-11458
 - wordpress-farmagrico-theme/CVE-2025-52745
 - wordpress-favorites/CVE-2025-60202
@@ -10760,6 +10761,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-planmyday-theme/CVE-2025-53435
 - wordpress-pmpro-mailchimp/CVE-2024-30523
 - wordpress-pmpro-payfast/CVE-2024-30514
+- wordpress-pochipp/CVE-2025-66129
 - wordpress-policy-genius/CVE-2024-13219
 - wordpress-pool-services/CVE-2025-62741
 - wordpress-popup-builder/CVE-2026-89270
@@ -11255,6 +11257,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wpbot-pro/CVE-2024-13091
 - wordpress-wpbot-pro/CVE-2025-47582
 - wordpress-wpcode-content-ratio/CVE-2025-49944
+- wordpress-wpecounter/CVE-2025-66130
 - wordpress-wpeventplus/CVE-2025-39372
 - wordpress-wpeventplus/CVE-2025-47581
 - wordpress-wpforms-pro/CVE-2026-10818
@@ -11274,6 +11277,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-xagio-seo/CVE-2025-3302
 - wordpress-xili-tidy-tags/CVE-2024-9357
 - wordpress-xili-tidy-tags/CVE-2025-47680
+- wordpress-yaad-sarig-payment-gateway-for-wc/CVE-2025-66131
 - wordpress-yahman-add-ons/CVE-2026-75799
 - wordpress-yahoo-boss/CVE-2025-25102
 - wordpress-yith-request-a-quote/CVE-2026-84238
