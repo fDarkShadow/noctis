@@ -47,7 +47,8 @@ class Handler(BaseHTTPRequestHandler):
             fix = MODE in ("patched", "stale")
             version = fixed if fix else old
             tag = old if MODE == "stale" else version
-            return self._send(200, f"=== {title} ===\nStable tag: {tag}\n\n== Changelog ==\n\n= {version} =\n* notes\n")
+            heading = f"###{version}" if CASE == "depicter" else f"= {version} ="
+            return self._send(200, f"=== {title} ===\nStable tag: {tag}\n\n== Changelog ==\n\n{heading}\n* notes\n")
         if CASE == "depicter" and url.path == "/wp-admin/admin-ajax.php":
             action = parse_qs(url.query).get("action", [""])[0]
             if MODE == "inactive" or action != "depicter-document-rules-show":
