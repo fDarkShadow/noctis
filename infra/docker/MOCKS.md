@@ -16710,6 +16710,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## hydrabooking-68027-mock
 - wordpress-hydra-booking/CVE-2025-68027
 
+## hype-flowbox-myd-mock
+- wordpress-delucks-seo/CVE-2025-49376
+- wordpress-flowbox/CVE-2025-49338
+- wordpress-myd-delivery/CVE-2025-49334
+- wordpress-pico/CVE-2025-49348
+
 ## hype-slider-aior-mailster-xss-mock
 - wordpress-all-in-one-redirection/CVE-2024-30506
 - wordpress-booking-activities/CVE-2024-30449
@@ -36227,12 +36233,6 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-appointment-booking-calendar/CVE-2025-46247
 - wordpress-customize-login-page/CVE-2025-46485
 - wordpress-linked-variations/CVE-2025-46244
-
-## wp-lot6517-mock
-- wordpress-delucks-seo/CVE-2025-49376
-- wordpress-flowbox/CVE-2025-49338
-- wordpress-myd-delivery/CVE-2025-49334
-- wordpress-pico/CVE-2025-49348
 
 ## wp-lot6523-mock
 - wordpress-cf7-hide-success-message/CVE-2025-53304
