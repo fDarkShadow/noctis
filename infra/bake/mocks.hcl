@@ -4024,6 +4024,7 @@ group "default" {
     "obm-mock",
     "obot-token-request-mock",
     "ocean12-membership-mock",
+    "oceanpayment-wp-mock",
     "ocportal-mock",
     "ocs-inventory-mock",
     "octagon-thembay-lfi-mock",
@@ -7753,6 +7754,7 @@ group "default" {
     "zimbra-admin-console-detect-mock",
     "zimbra-mock",
     "zimbra-restfilter-mock",
+    "zip-attachments-wp-mock",
     "zipcode-protect-mock",
     "ziproxy-2350-mock",
     "ziproxy-mock",
@@ -43802,6 +43804,15 @@ target "ocean12-membership-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "oceanpayment-wp-mock" {
+  name       = "oceanpayment-wp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/oceanpayment-wp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/oceanpayment-wp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "ocportal-mock" {
   name       = "ocportal-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -77229,6 +77240,15 @@ target "zimbra-restfilter-mock" {
   context    = "../docker/zimbra-restfilter-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/zimbra-restfilter-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "zip-attachments-wp-mock" {
+  name       = "zip-attachments-wp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/zip-attachments-wp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/zip-attachments-wp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
