@@ -528,7 +528,7 @@
   "wordpress-getsocial/CVE-2025-22283.yaml": "9cdb410c466f654b79d028bba7903a2b7783a9b10db8f584d56f38657647ef45",
   "wordpress-global-gallery/CVE-2025-22263.yaml": "e8a25b7c7b63d5f1a958cb8a9ce50ab7301c865350df26e6cfd301ec120947fb",
   "wordpress-stencies/CVE-2025-22356.yaml": "b4e163cd0ca057a11fb221a6fd015fc1ef792688c19397996f0a2464c39d4a3e",
-  "wordpress-stickeasy-protected-contact-form/CVE-2025-13973.yaml": "c65563e3667da723553ca70e43e15ef68af1ba3564588724f1fa555deaf9fe49",
+  "wordpress-stickeasy-protected-contact-form/CVE-2025-13973.yaml": "b6c6587b027316e0c83a463a5484fb3c0dd3deef36d674f91e009a13e1633161",
   "wordpress-syncfields/CVE-2025-22359.yaml": "581f2a554d7bc996e7ec7f38973b35a256ea0b1609e656b4df71906547e8e398",
   "wordpress-target-notifications/CVE-2025-22357.yaml": "fb1404b302ef27b5ee8d959d2a3cc7f679cefb9458167d4327bfe2c5c22ae369",
   "wordpress-tinymce-extended-config/CVE-2025-23439.yaml": "ca81de62b9a7ea2f290ec85ae8006e372314cf9a4c063370f216c65a0f71d2a1",
