@@ -6576,6 +6576,7 @@ group "default" {
     "wordpress-assistant-nextgen-mock",
     "wordpress-author-enum-mock",
     "wordpress-authz-6289-mock",
+    "wordpress-authz-smsalert-chathelp-mock",
     "wordpress-automatic-translation-mock",
     "wordpress-avada-2340-mock",
     "wordpress-b-blocks-8059-mock",
@@ -7289,6 +7290,7 @@ group "default" {
     "wp-instasqueeze-9176-mock",
     "wp-ip-logger-mock",
     "wp-is-human-mock",
+    "wp-ivory-search-mock",
     "wp-job-listings-mock",
     "wp-job-portal-7950-mock",
     "wp-job-portal-acl-2024-mock",
@@ -7570,6 +7572,7 @@ group "default" {
     "wp-symposium-mock",
     "wp-taggedalbums-mock",
     "wp-team-vcard-mock",
+    "wp-theme-access-mock",
     "wp-theme-method-mock",
     "wp-theme-tuner-mock",
     "wp-themes-lot2342-mock",
@@ -66760,6 +66763,15 @@ target "wordpress-authz-6289-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-authz-smsalert-chathelp-mock" {
+  name       = "wordpress-authz-smsalert-chathelp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-authz-smsalert-chathelp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-authz-smsalert-chathelp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-automatic-translation-mock" {
   name       = "wordpress-automatic-translation-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -73177,6 +73189,15 @@ target "wp-is-human-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wp-ivory-search-mock" {
+  name       = "wp-ivory-search-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-ivory-search-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-ivory-search-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wp-job-listings-mock" {
   name       = "wp-job-listings-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -75703,6 +75724,15 @@ target "wp-team-vcard-mock" {
   context    = "../docker/wp-team-vcard-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-team-vcard-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-theme-access-mock" {
+  name       = "wp-theme-access-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-theme-access-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-theme-access-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
