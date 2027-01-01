@@ -36527,6 +36527,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-omni-secure-files-upload-mock
 - wordpress/wp-omni-secure-files-upload-php-upload
 
+## wp-open-lookup-export-mock
+- wordpress-acf-to-rest-api/CVE-2025-62979
+- wordpress-baiduseo/CVE-2025-62977
+- wordpress-nd-booking/CVE-2025-63001
+- wordpress-sermon-manager/CVE-2025-63002
+- wordpress-wp-easycart/CVE-2025-62997
+
 ## wp-optinfirex-mock
 - wordpress/wordpress-optinfirex-id-xss
 
