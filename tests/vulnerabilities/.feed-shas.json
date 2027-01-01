@@ -1,4 +1,8 @@
 {
+  "nocodb/CVE-2025-27506.yaml": "bacbfdde13786076787d9fb3d6d4325413ae431a0918d24668c993dab9ea91e3",
+  "wordpress-6storage-rentals/CVE-2025-67623.yaml": "5e99ee16715ebc9c33afdbba02be6d0c66f08b25e1c173dbae58dd689dc76b75",
+  "wordpress-hr-management-lite/CVE-2025-69022.yaml": "8d5656a15aa5122a35d9e69a773fe812ed0576e8588c15516583d9efcf7ab64c",
+  "wordpress-kerge-theme/CVE-2025-67989.yaml": "edd7eeab3fc1ba26580b46c9d1054c08b2931a7578fe4507045b3c7978f99c3d",
   "dell-powerscale/CVE-2025-43723.yaml": "ede503a6edf0b3829c0ee09d13f9b4c848fbd7601135ce97a39b1870de87639a",
   "userpro/CVE-2025-4187.yaml": "4a4b3799546fbd3d42453725b7d400db95403d6dcd0207bbaeb906be51c8613c",
   "wordpress-docxpresso/CVE-2025-31554.yaml": "e7c81a81cf6a723217436f4df3284c118730ad8745ea498920147ca46d7ced30",
