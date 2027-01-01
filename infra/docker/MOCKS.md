@@ -10172,6 +10172,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-better-chat-support/CVE-2025-66113
 - wordpress-betterdocs-pro/CVE-2026-4348
 - wordpress-betterdocs-pro/CVE-2026-7515
+- wordpress-betterdocs/CVE-2025-7499
 - wordpress-binary-mlm-plan/CVE-2025-10038
 - wordpress-bitly-linker/CVE-2025-23674
 - wordpress-blockons/CVE-2025-14360
@@ -10873,6 +10874,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-rehub-framework/CVE-2025-14358
 - wordpress-rehub/CVE-2025-67565
 - wordpress-rehub/CVE-2025-7366
+- wordpress-rehub/CVE-2025-7368
 - wordpress-relais-2fa/CVE-2024-10245
 - wordpress-remote-images-grabber/CVE-2025-43832
 - wordpress-responsive-coming-soon/CVE-2024-1136
@@ -11155,6 +11157,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wc-designer-pro/CVE-2025-60219
 - wordpress-wc-designer-pro/CVE-2025-6439
 - wordpress-wc-pagaleve/CVE-2025-48287
+- wordpress-wc-plus/CVE-2025-7821
 - wordpress-webba-booking-lite/CVE-2025-54040
 - wordpress-weblizar-coming-soon/CVE-2024-38756
 - wordpress-webriti-custom-login-page/CVE-2024-51634
@@ -26541,6 +26544,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## qotd-udp-detect-mock
 - general/qotd-udp-detect
 
+## qpixel-mock
+- qpixel/CVE-2025-22138
+
 ## quagga-vty-mock
 - quagga/quagga-vty-no-password
 
@@ -27630,6 +27636,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## semantic-mediawiki-1212-mock
 - semantic-mediawiki/CVE-2012-1212
+
+## semantic-mediawiki-facetedsearch-mock
+- semantic-mediawiki/CVE-2025-10354
 
 ## semantic-mediawiki-smwtask-mock
 - semantic-mediawiki/CVE-2026-116890
@@ -31560,6 +31569,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## webwasher-mock
 - webwasher/webwasher-conf-xss
 
+## webwork-search-mock
+- webwork-search/CVE-2025-40642
+
 ## wechat-social-mock
 - wordpress-wechat-social-login/CVE-2024-9106
 - wordpress-wechat-social-login/CVE-2024-9108
@@ -35413,6 +35425,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-forms-connector-mock
 - wordpress-wp-forms-connector/CVE-2026-9178
+
+## wp-forms-recipes-social-mock
+- wordpress-cooked/CVE-2025-68586
+- wordpress-funnelforms-free/CVE-2025-68582
+- wordpress-social-photo-feed-widget/CVE-2025-68595
+- wordpress-social-polls-by-opinionstage/CVE-2025-68594
+- wordpress-wptelegram-widget/CVE-2025-68589
 
 ## wp-forum-server-1047-mock
 - wp-forum-server/CVE-2011-1047
