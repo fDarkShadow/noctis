@@ -21796,7 +21796,7 @@
   "wordpress-crypto-tool/CVE-2025-11986.yaml": "4ae8ddb3a77846a99f1e83505ef5fcfbc6d63dd4367d1a8acd7fa4cdcf055000",
   "bigip/CVE-2025-59268.yaml": "bc3a972c53a1d3664ace24750b15f3a969f145122f5d93fb648e8ca84b69067c",
   "export-wp-page-to-static-html/CVE-2025-58980.yaml": "f557d8ffe02f6dbfaccfd177113db8cc8e34aacfd7ede3bcfcf4f4ada7e9aff1",
-  "wordpress-cozy-addons/CVE-2025-59573.yaml": "f7b3b9283ce71b57d06560662acaffe1521632ce8fcd72d6d13bb7244d22cb5d",
-  "wordpress-gerencianet/CVE-2025-59136.yaml": "7e527550e1f5eab07b280e439d4a9b6beaa387393d4569bcd76e389d4413d9c9",
+  "wordpress-cozy-addons/CVE-2025-59573.yaml": "25222a4e184370ac96af58fce2e5ae263f7346b5f814c86dcbcacd2b9c154252",
+  "wordpress-gerencianet/CVE-2025-59136.yaml": "40dca4dbe0ddf754c2fa66dca890ea318766e7f48e4a6d01fc1369842d30daa3",
   "wordpress-guest-support/CVE-2025-5957.yaml": "12a40b0ea58b946dd65f1356003784700dbb0c9bb22ffd25a5279a5421a3c830"
 }
