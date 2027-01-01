@@ -832,7 +832,7 @@
   "airc-mynet/CVE-2024-25814.yaml": "972e87e78a6df0e553eb5d322a9428e668999caedcb58ebf30216cad599366a2",
   "wordpress-accept-authorize-net-cf7/CVE-2024-12250.yaml": "d2f199aa198da08d69300c7e9f56ea12aeb17dc0fc77ed52eef72598cd70c85b",
   "wordpress-accept-stripe-cf7/CVE-2025-12834.yaml": "878bb55299ee9f57f2486f8bf71a5557889a699b53ce56fa19329c96caa20997",
-  "wordpress-accept-stripe-cf7/CVE-2024-12255.yaml": "83ae9296eff64ea5f2f68e1fc8a99a6ef6b50475328fea7bbe9cba101e89ebc7",
+  "wordpress-accept-stripe-cf7/CVE-2024-12255.yaml": "fe74dff7152c7c9a7acc35c2aee7c75c0d3f1eee064318b694398d05c405eb11",
   "wordpress-advanced-forms/CVE-2024-1121.yaml": "a4cdcef02dac6195a8d2d331aea344d865592919e9caa651fe36d57dcd341764",
   "wordpress-auto-amazon-links/CVE-2024-9349.yaml": "5ed1767cc3e0db6e6b1e9bcf5a46749fa9ab103e207b1585b9a7939acef616e3",
   "wordpress-contact-form-widget/CVE-2024-34754.yaml": "f2f79bee0326601432d6778ce53ffdb701e44336276829ea40172b6cc7cbecc9",
