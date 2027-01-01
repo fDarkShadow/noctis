@@ -3,7 +3,7 @@
 
 FIFU_MODE=vuln is release 5.2.7 with debug mode on and log files at the top of the uploads folder; patched is 5.2.8
 with debug mode off. FIFU_VARIANT: quiet (no debug route, no log), plugin (only fifu-plugin.log), debug (debug route open), nginx (release 6.2.4
-serving uploads/fifu/logs/ despite its .htaccess), catchall (every other path answers a log-shaped body).
+serving uploads/fifu/logs/ despite its .htaccess), apache (release 6.2.4 honouring it), catchall (every other path answers a log-shaped body).
 """
 import os
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -11,7 +11,7 @@ from mocklib import serve
 
 VULN = os.environ.get("FIFU_MODE", "patched") == "vuln"
 VARIANT = os.environ.get("FIFU_VARIANT", "")
-VERSION = "5.2.7" if VULN else ("6.2.4" if VARIANT == "nginx" else "5.2.8")
+VERSION = "5.2.7" if VULN else ("6.2.4" if VARIANT in ("nginx", "apache") else "5.2.8")
 LOG = '{"2025-09-01 10:00:00":{"sign_up":{"site":"http://example.test"}}}\n'
 
 
