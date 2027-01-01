@@ -29,6 +29,9 @@ uv run examples/noctis_scan.py scan.xml              # --min-qod 75: observed fl
 uv run examples/noctis_scan.py scan.xml --fail-on high   # exit code 3 in CI
 ```
 
+The run ends with its duration and test rate, and the CPU time, peak memory, network and disk
+traffic of the noctis daemon (`GET /stats`, Linux).
+
 ## 1. Start the daemon
 
 Install noctis first (see [Installation](installation.html)), then start the REST daemon:
