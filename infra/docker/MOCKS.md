@@ -36447,6 +36447,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-posts-data-table/CVE-2025-58613
 - wordpress-surferseo/CVE-2025-58603
 
+## wp-lot6547-mock
+- sunshine-photo-cart/CVE-2025-62892
+- wordpress-coupon-affiliates/CVE-2025-62884
+- wordpress-eupago-gateway/CVE-2025-62870
+- wordpress-gs-envato-portfolio/CVE-2025-62755
+- wordpress-post-cloner/CVE-2025-62865
+
 ## wp-lot6549-mock
 - wordpress-buddyforms/CVE-2025-62973
 - wordpress-everest-backup/CVE-2025-62946
