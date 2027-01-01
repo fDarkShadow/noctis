@@ -4016,7 +4016,7 @@
   "dell-omsa/CVE-2012-6272.yaml": "9c066e8b9cb10670df912958eecf9cc025b638ef09fe7fe78560848011f66e88",
   "dell-powerprotect/CVE-2025-36594.yaml": "ba9fcc53de1d5dd6745dbb98d92403bef8ec47bbf9fdfe8cb524c55967814810",
   "dell-powerprotect/CVE-2025-43727.yaml": "e6688d17a0054649458ec24c7f03967f96a0553f7aa9e5578408f950d8943591",
-  "dell-powerprotect/CVE-2025-43889.yaml": "575a7e4a5e667c6f16a3b23cde928a1e04585a4642be22e4bb807df816173264",
+  "dell-powerprotect/CVE-2025-43889.yaml": "ff8f0f75ec927bdae17d48f044c5d30643b525b1af6d32a383c374a6808d2a41",
   "dell-powerprotect/CVE-2025-43891.yaml": "6ee6c1ff6f473ee8769a5b6a2f8c1cbf2b2010811a83d87dc5524faa06b0456c",
   "dell-powerprotect/CVE-2025-43913.yaml": "39a27461225f39cb45fed5c97933c64b6bf0213d597736deb53b5b317d3bc6bf",
   "dell-powerprotect/dell-powerprotect-dd-detect.yaml": "3bc5b73319bdcea64c0675ebcadfd5f2be54f54e58df1599ad17da71d56b650c",
