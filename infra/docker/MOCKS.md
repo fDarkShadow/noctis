@@ -33499,6 +33499,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-simplepress/CVE-2025-31386
 - wordpress-theme-hotstar/CVE-2025-31071
 
+## wordpress-lot6497-mock
+- wordpress-acf-city-selector/CVE-2025-31832
+- wordpress-adverts-click-tracker/CVE-2025-31848
+- wordpress-job-board-light/CVE-2025-31834
+- wordpress-review-manager/CVE-2025-31836
+- wordpress-viral-loops-wp-integration/CVE-2025-31842
+
 ## wordpress-lot69-mock
 - wordpress-atomlab/CVE-2026-39590
 - wordpress-kastell/CVE-2026-52707
