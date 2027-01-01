@@ -19,6 +19,11 @@ PRODUCTS = {
     "wgpwpp": ("README.txt", "WEDOS Global (CDN Cache & Security)", "1.2.2", "2.0.0"),
     "gsheetconnector-wpforms": ("readme.txt", "GSheetConnector For WPForms", "4.0.0", "4.0.1"),
     "wpfunnels": ("readme.txt", "WPFunnels - Funnel Builder for WooCommerce", "3.6.2", "3.6.3"),
+    "salesmanago": ("readme.txt", "SALESmanago & Leadoo", "3.9.0", "3.9.1"),
+    "bbp-core": ("readme.txt", "BBP Core - Advanced bbPress Forum Management", "1.4.1", "2.0.0"),
+    "wappointment": ("readme.txt", "Appointment Bookings for Zoom GoogleMeet and more - Wappointment", "2.7.6", "2.7.7"),
+    "addonify-quick-view": ("readme.txt", "Addonify - Quick View For WooCommerce", "2.0.4", "2.0.5"),
+    "fv-all-in-one-seo-pack": ("readme.txt", "FV Simpler SEO", "1.9.6", "1.9.7"),
 }
 
 
@@ -30,6 +35,11 @@ def readme():
     if PRODUCT == "yext" and VULN:
         # the real readme: no numbered tag and no changelog
         return f"=== {title} ===\nStable tag: trunk\n\n== Description ==\nContent.\n"
+    if PRODUCT == "bbp-core" and not VULN and VARIANT != "other":
+        title = "Forumax \u2013 AI Powered Advanced Community Forum Plugin"
+    if PRODUCT == "fv-all-in-one-seo-pack":
+        # the real readme: no numbered stable tag
+        return f"=== {title} ===\nStable tag: trunk\n\n== Changelog ==\n\n= {version} - 29th April 2025 =\n* Change\n\n= Version 1.9.5 - 3rd November 2023 =\n* Change\n"
     return f"=== {title} ===\nStable tag: {version}\n\n== Changelog ==\n\n= v{version} =\n* Change\n"
 
 
