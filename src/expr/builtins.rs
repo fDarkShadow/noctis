@@ -218,8 +218,7 @@ fn distro_backport(banner: &str, fixes: &str) -> String {
         let apache = r"Apache/[0-9][0-9A-Za-z._]*[^\r\n]*\b";
         // Mandrake's build has a product name of its own.
         let advx = "Apache-AdvancedExtranetServer/";
-        Regex::new(&format!("{named}{DISTROS}|{apache}{DISTROS}|{advx}"))
-        .expect("valid regex")
+        Regex::new(&format!("{named}{DISTROS}|{apache}{DISTROS}|{advx}")).expect("valid regex")
     });
     let Some(c) = BANNER.captures(banner) else {
         let backported = UNREVISED.is_match(banner);
@@ -489,7 +488,10 @@ mod tests {
         assert_eq!(other("Apache/2.4.51 (Linux/SUSE)"), "unknown");
         assert_eq!(other("Apache/2.4.57 (Fedora Linux)"), "unknown");
         assert_eq!(other("Apache/1.3.9 (Unix) Debian/GNU"), "unknown");
-        assert_eq!(other("Apache/1.3.22 (Unix)  (Red-Hat/Linux) mod_ssl/2.8.5"), "unknown");
+        assert_eq!(
+            other("Apache/1.3.22 (Unix)  (Red-Hat/Linux) mod_ssl/2.8.5"),
+            "unknown"
+        );
         assert_eq!(other("Apache/1.3.12 (Unix)  (SuSE/Linux)"), "unknown");
         assert_eq!(other("Apache-AdvancedExtranetServer/1.3.26"), "unknown");
         assert_eq!(other("ProFTPD 1.3.5 Server (openSUSE)"), "unknown");
