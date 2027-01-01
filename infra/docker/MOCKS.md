@@ -516,6 +516,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## airpointer-mock
 - airpointer/CVE-2025-4633
 
+## aistore-authn-mock
+- aistore/CVE-2025-33185
+
 ## aistore-mock
 - aistore/CVE-2026-65103
 
@@ -1434,6 +1437,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## audiocodes-fax-mock
 - audiocodes-fax/CVE-2025-34329
+- audiocodes-fax/CVE-2025-34330
 - audiocodes-fax/CVE-2025-34331
 
 ## audiocodes-ovoc-mock
@@ -2926,6 +2930,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-tijaji/CVE-2025-23983
 - wordpress-tiki-time/CVE-2025-23986
 
+## casaos-mock
+- casaos/CVE-2025-34171
+
 ## casdoor-mock
 - casdoor/CVE-2024-41658
 
@@ -3145,6 +3152,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## checkcle-112292-mock
 - checkcle/CVE-2026-112292
+
+## checkmk-local-agents-mock
+- checkmk/CVE-2025-3506
 
 ## checkout-mestres-32695-mock
 - wordpress-checkout-mestres-wp/CVE-2025-32695
@@ -15219,6 +15229,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-paid-memberships-pro/CVE-2023-23488
 - wordpress-parcel-pro/CVE-2024-9383
 - wordpress-password-protected/CVE-2023-32580
+- wordpress-password-protected/CVE-2025-3453
 - wordpress-passwordfree/CVE-2026-86704
 - wordpress-pay-with-contact-form-7/CVE-2025-52777
 - wordpress-payu-india/CVE-2024-12264
@@ -19675,6 +19686,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - uber-grid/CVE-2024-13231
 - wordpress-qqworld-auto-save-images/CVE-2024-1324
 - wordpress-reales-wp/CVE-2024-13307
+- wordpress-reales-wp/CVE-2025-3609
 - wordpress-scratch-win/CVE-2024-13316
 
 ## lot5366-wp-mock
@@ -30394,6 +30406,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - vasion-print/CVE-2025-34229
 - vasion-print/CVE-2025-34230
 - vasion-print/CVE-2025-34231
+- vasion-print/CVE-2025-34232
 
 ## vatilon-ipcam-mock
 - vatilon-ip-camera/CVE-2025-63667
@@ -31707,6 +31720,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-amwerk/CVE-2025-52724
 - wordpress-couponxxl/CVE-2025-52725
 - wordpress-organic-beauty/CVE-2025-49890
+- wordpress-simple-link-directory-pro/CVE-2025-32296
 - wordpress-simple-link-directory-pro/CVE-2025-49901
 - wordpress-wp-funnel-manager/CVE-2025-52761
 
@@ -34704,6 +34718,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-aspose-doc-exporter/CVE-2015-20123
 - wordpress-aspose-importer-exporter/CVE-2015-20124
 - wordpress-aspose-pdf-exporter/CVE-2015-20125
+
+## wp-authz-eduma-spotlight-slazzer-mock
+- wordpress-activedemand/CVE-2025-39513
+- wordpress-eduma-theme/CVE-2025-39460
+- wordpress-slazzer-background-changer/CVE-2025-39531
+- wordpress-spotlight-social-feeds-premium/CVE-2025-39498
+- wordpress-wprently/CVE-2025-39457
 
 ## wp-authz-lot6499-mock
 - wordpress-course-booking-system/CVE-2025-32253
