@@ -5618,6 +5618,7 @@ group "default" {
     "surgemail-web-interface-detect-mock",
     "surrealdb-63757-mock",
     "survey-and-poll-mock",
+    "surveyjs-ulike-detheme-mock",
     "surya-mock",
     "suse-sdbsearch-mock",
     "sv100-companion-mock",
@@ -6454,6 +6455,7 @@ group "default" {
     "wordpress-2025-lot6069-mock",
     "wordpress-2025-lot6324-mock",
     "wordpress-2025-lot6422-mock",
+    "wordpress-2025-lot6486-mock",
     "wordpress-2026-lot112-mock",
     "wordpress-2026-lot128-mock",
     "wordpress-2026-lot139-mock",
@@ -6532,6 +6534,7 @@ group "default" {
     "wordpress-adsense-49713-mock",
     "wordpress-advance-product-search-mock",
     "wordpress-advanced-301-redirect-mock",
+    "wordpress-agency-toolkit-31863-mock",
     "wordpress-ajax-category-dropdown-mock",
     "wordpress-alipay-4514-mock",
     "wordpress-alpack-jalw-mock",
@@ -6731,8 +6734,10 @@ group "default" {
     "wordpress-iwantonebutton-xss-mock",
     "wordpress-javo-foodbakery-mock",
     "wordpress-jetengine-mollie-hoteller-dotlife-mock",
+    "wordpress-job-board-manager-31862-mock",
     "wordpress-jobhunt-mock",
     "wordpress-jobhunt-notifications-mock",
+    "wordpress-js-jobs-31868-mock",
     "wordpress-jsmultihotel-mock",
     "wordpress-kali-forms-mock",
     "wordpress-karzo-greenify-leblix-mock",
@@ -6843,6 +6848,7 @@ group "default" {
     "wordpress-lot6475-mock",
     "wordpress-lot6483-mock",
     "wordpress-lot6494-mock",
+    "wordpress-lot6497-mock",
     "wordpress-lot69-mock",
     "wordpress-lot76-mock",
     "wordpress-lot85-mock",
@@ -7055,6 +7061,8 @@ group "default" {
     "wordpress-wp-armour-mock",
     "wordpress-wp-autokeyword-mock",
     "wordpress-wp-church-donation-mock",
+    "wordpress-wp-clone-any-post-type-31872-mock",
+    "wordpress-wp-event-manager-32225-mock",
     "wordpress-wp-helper-lite-32595-mock",
     "wordpress-wp-job-portal-mock",
     "wordpress-wp-js-external-link-info-mock",
@@ -58106,6 +58114,15 @@ target "survey-and-poll-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "surveyjs-ulike-detheme-mock" {
+  name       = "surveyjs-ulike-detheme-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/surveyjs-ulike-detheme-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/surveyjs-ulike-detheme-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "surya-mock" {
   name       = "surya-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -65602,6 +65619,15 @@ target "wordpress-2025-lot6422-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-2025-lot6486-mock" {
+  name       = "wordpress-2025-lot6486-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-2025-lot6486-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-2025-lot6486-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-2026-lot112-mock" {
   name       = "wordpress-2026-lot112-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -66301,6 +66327,15 @@ target "wordpress-advanced-301-redirect-mock" {
   context    = "../docker/wordpress-advanced-301-redirect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-advanced-301-redirect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-agency-toolkit-31863-mock" {
+  name       = "wordpress-agency-toolkit-31863-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-agency-toolkit-31863-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-agency-toolkit-31863-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -68095,6 +68130,15 @@ target "wordpress-jetengine-mollie-hoteller-dotlife-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-job-board-manager-31862-mock" {
+  name       = "wordpress-job-board-manager-31862-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-job-board-manager-31862-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-job-board-manager-31862-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-jobhunt-mock" {
   name       = "wordpress-jobhunt-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -68110,6 +68154,15 @@ target "wordpress-jobhunt-notifications-mock" {
   context    = "../docker/wordpress-jobhunt-notifications-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-jobhunt-notifications-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-js-jobs-31868-mock" {
+  name       = "wordpress-js-jobs-31868-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-js-jobs-31868-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-js-jobs-31868-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -69100,6 +69153,15 @@ target "wordpress-lot6494-mock" {
   context    = "../docker/wordpress-lot6494-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-lot6494-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-lot6497-mock" {
+  name       = "wordpress-lot6497-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-lot6497-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-lot6497-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -71008,6 +71070,24 @@ target "wordpress-wp-church-donation-mock" {
   context    = "../docker/wordpress-wp-church-donation-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-wp-church-donation-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-wp-clone-any-post-type-31872-mock" {
+  name       = "wordpress-wp-clone-any-post-type-31872-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-wp-clone-any-post-type-31872-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-wp-clone-any-post-type-31872-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-wp-event-manager-32225-mock" {
+  name       = "wordpress-wp-event-manager-32225-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-wp-event-manager-32225-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-wp-event-manager-32225-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
