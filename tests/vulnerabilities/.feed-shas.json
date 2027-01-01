@@ -1,4 +1,9 @@
 {
+  "wordpress-course-booking-system/CVE-2025-32253.yaml": "1193e7b0832c0b51dd02934f75d6b5500ea0833d5c0e8fc637fbca19da6bba51",
+  "wordpress-jetpack-feedback-exporter/CVE-2025-32251.yaml": "3915dd98290cbde2c20d424ad8f51c9311901ef2900135212b6bb13e9f74fe2f",
+  "wordpress-stafflist/CVE-2025-32255.yaml": "b303678bf6869201d0bf3392a4d380be9fef14ce5537045241466e462b7b0151",
+  "wordpress-wpbookit/CVE-2025-32254.yaml": "c4167ebb419d827f085b4a243d40a9398b4b7f5197e0ec8a2dd57788af63861c",
+  "wordpress-wpgenealogy/CVE-2025-32252.yaml": "4f0c7ce5e988077d9ae9a2765e4b4736de8a0915725dcb827a74e37ce6a3eeb9",
   "wordpress-acerola-theme/CVE-2025-31066.yaml": "172db33a8e38fda0f25c0822ec522e747b91e8e34cd077d8ef6105a82160e940",
   "wordpress-medicenter-theme/CVE-2025-27013.yaml": "0c4dcfa2e338231f5fb97c6079790ea7ef86ece58a0d528b86bc4be2627289c3",
   "wordpress-multivendorx/CVE-2025-2789.yaml": "125e05eff8f743cdb145bbc00906931880d25e1391394b9880ac6053ccb0d71c",
