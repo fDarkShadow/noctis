@@ -3,7 +3,7 @@
 
 PRODUCT  plugin slug served
 MODE     vuln | patched | other (no such plugin) | noreadme (vulnerable, readme hidden)
-         | readme_only (vulnerable readme, admin routes blocked) | catchall (every URL redirects to a login page)
+         | old (old readme layout of an affected release, no admin route) | readme_only (vulnerable readme, admin routes blocked) | catchall (every URL redirects to a login page)
 PREFIX   directory WordPress lives under (default "")
 """
 import os
@@ -22,6 +22,12 @@ PRODUCTS = {
     "legal-pages": ("readme.txt", "\ufeff=== Legal Pages – Privacy Policy, Terms & Conditions, GDPR, CCPA, and Cookie Notice Generator ===", "1.4.6", "1.4.7", "stable"),
     "gdpr-cookie-consent": ("README.txt", "=== Cookie Banner, Cookie Consent, Consent Log, Cookie Scanner, Script Blocker (for GDPR, CCPA & ePrivacy) : WP Cookie Consent ===", "4.0.3", "4.0.4", "stable"),
     "mage-eventpress": ("readme.txt", "=== Event Booking Manager for WooCommerce – WpEvently ===", "5.0.4", "5.0.5", "changelog"),
+}
+
+# Old releases: another plugin name (WP Cookie Consent), changelog listed oldest first (WpEvently).
+OLD = {
+    "gdpr-cookie-consent": "=== WP Cookie Notice for GDPR, CCPA & ePrivacy Consent ===\nStable tag: 2.2.5\n",
+    "mage-eventpress": "=== Event Booking Manager for WooCommerce – WpEvently ===\nStable tag: trunk\n\n== Changelog ==\n\n= 1.0.0 =\n* Initial release.\n\n= 3.7.5 =\n* Release.\n",
 }
 
 PANEL = """
@@ -50,6 +56,8 @@ class Handler(BaseHTTPRequestHandler):
         url = urlsplit(self.path)
         query = {k: v[0] for k, v in parse_qs(url.query).items()}
         readme, header, vuln, fixed, source = PRODUCTS[PRODUCT]
+        if MODE == "old" and url.path == PREFIX + "/wp-content/plugins/%s/%s" % (PRODUCT, readme):
+            return self._send(200, OLD[PRODUCT], "text/plain; charset=UTF-8")
         vulnerable = MODE in ("vuln", "noreadme")
         if MODE == "catchall":
             return self._send(302, "", location="http://127.0.0.1/wp-login.php?redirect_to=" + quote(self.path, safe=""))
