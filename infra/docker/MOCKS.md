@@ -2281,6 +2281,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## better-auth-61928-mock
 - better-auth/CVE-2025-61928
 
+## better-auth-71404-mock
+- better-auth/CVE-2025-71404
+
 ## better-auth-mock
 - better-auth/CVE-2026-110862
 - better-auth/CVE-2026-110864
@@ -10122,6 +10125,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-ai-website-builder/CVE-2026-82923
 - wordpress-ajax-load-more-cache/CVE-2026-61991
 - wordpress-ajax-search-lite/CVE-2024-21752
+- wordpress-ajax-search-lite/CVE-2025-7956
 - wordpress-albo-pretorio-on-line/CVE-2024-22301
 - wordpress-alike/CVE-2025-28975
 - wordpress-all-bootstrap-blocks/CVE-2025-54733
@@ -10247,6 +10251,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-cm-download-manager/CVE-2025-30910
 - wordpress-cmsmasters-content-composer/CVE-2025-4414
 - wordpress-cnvrse/CVE-2025-69394
+- wordpress-code-quality-control-tool/CVE-2025-8484
 - wordpress-colorlib-coming-soon/CVE-2024-1473
 - wordpress-coming-soon-maintenance-mode/CVE-2024-1475
 - wordpress-comments-capcha-box/CVE-2025-53226
@@ -10319,6 +10324,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-download-attachments/CVE-2025-49995
 - wordpress-dp-intro-tours/CVE-2024-11466
 - wordpress-drag-and-drop-elementor/CVE-2026-124218
+- wordpress-drag-and-drop-multiple-file-upload-contact-form-7/CVE-2025-8464
 - wordpress-drag-and-drop-multiple-file-upload-woocommerce/CVE-2025-49885
 - wordpress-drag-and-drop-multiple-file-upload-woocommerce/CVE-2025-5746
 - wordpress-dricub-theme/CVE-2025-58005
@@ -11223,6 +11229,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-woodmart/CVE-2025-47600
 - wordpress-woodmart/CVE-2025-6744
 - wordpress-woodmart/CVE-2025-6745
+- wordpress-woodmart/CVE-2025-8097
 - wordpress-wooodt-lite/CVE-2025-69401
 - wordpress-woozone/CVE-2024-33545
 - wordpress-workreap-theme/CVE-2025-4973
@@ -12091,6 +12098,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - gogs/CVE-2022-1993
 - gogs/CVE-2022-31038
 - greaterwms/CVE-2026-130867
+- groupsession/CVE-2025-57883
+- groupsession/CVE-2025-65120
 - hadoop/CVE-2016-3086
 - hadoop/CVE-2016-5393
 - hadoop/CVE-2017-15718
@@ -12133,6 +12142,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - joomla-custom-tables/CVE-2026-105606
 - joomla-dj-classifieds/CVE-2026-105604
 - joomla-dj-classifieds/CVE-2026-61424
+- joomla-dj-reviews/CVE-2025-54295
 - joomla-docman/CVE-2026-146778
 - joomla-dropfiles/CVE-2026-146806
 - joomla-dropfiles/CVE-2026-146807
@@ -34844,6 +34854,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-wp-clone-any-post-type-31872-mock
 - wordpress-wp-clone-any-post-type/CVE-2025-31872
 
+## wordpress-wp-cta-8152-mock
+- wordpress-wp-cta/CVE-2025-8152
+
 ## wordpress-wp-event-manager-32225-mock
 - wordpress-wp-event-manager/CVE-2025-32225
 
@@ -36965,6 +36978,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-authors-list/CVE-2024-10952
 - wordpress-get-a-quote-button/CVE-2024-11034
 - wordpress-wp-photo-album-plus/CVE-2024-10958
+
+## wp-shortcode-6587-mock
+- wordpress-sp-blog-designer/CVE-2025-31606
+- wordpress-uix-shortcodes/CVE-2025-22677
+- wordpress-wp-asambleas/CVE-2025-27294
 
 ## wp-shortcode-lot4114-mock
 - wordpress-download-manager/CVE-2024-11740
