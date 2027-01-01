@@ -2891,6 +2891,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## casgate-mock
 - casgate/CVE-2024-36108
 
+## cashcred-payaza-ajax-mock
+- wordpress-mycred/CVE-2025-12362
+- wordpress-payaza/CVE-2025-12355
+
 ## cassandra-mock
 - general/cassandra-no-auth
 
@@ -14359,6 +14363,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-doctreat/CVE-2025-58971
 - wordpress-doctreat/CVE-2026-39770
 - wordpress-documentpress/CVE-2024-49656
+- wordpress-dominokit/CVE-2025-12350
 - wordpress-dont-break-the-code/CVE-2024-51779
 - wordpress-dot-htmlphpxml-etc-pages/CVE-2025-48112
 - wordpress-download-manager/CVE-2024-11768
@@ -14441,6 +14446,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-email-subscribers/CVE-2023-5414
 - wordpress-email-subscribers/CVE-2024-4295
 - wordpress-email-subscribers/CVE-2024-6172
+- wordpress-email-subscribers/CVE-2025-12348
 - wordpress-email-subscription-popup/CVE-2024-27960
 - wordpress-emarksheet/CVE-2025-23599
 - wordpress-embedpress/CVE-2024-31274
@@ -15992,6 +15998,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wpforms-lite/CVE-2024-13403
 - wordpress-wpforo/CVE-2018-16613
 - wordpress-wpfront-scroll-top/CVE-2021-24564
+- wordpress-wpfunnels/CVE-2025-12353
 - wordpress-wphelpful/CVE-2024-51761
 - wordpress-wpify-woo/CVE-2024-33946
 - wordpress-wpjobboard/CVE-2025-24781
