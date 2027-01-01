@@ -161,13 +161,14 @@ field its action does not read, a variable nothing sets, a field a stored result
 A loop takes exactly one of `over`, `over_expr` and `count`. `()` iterates nothing, and so does
 a reference to a variable that was never stored (the step meant to store it failed); any other
 non-array value is an error. At most 10,000 items are kept.
-`distro_backport(banner, fixes)` is required in any test that compares an OpenSSH, Exim, ProFTPD, Apache or BIND banner
+`distro_backport(banner, fixes)` is required in any test that compares an OpenSSH, Exim, ProFTPD, Apache, BIND or PHP banner
 version: distributions ship fixes under the old upstream version. `fixes` lists
 `<deb|ubuntu> <upstream version> <first fixed revision>` entries separated by `;` (`*`: no
 revision is affected), e.g. `"deb 9.2p1 2+deb12u10; ubuntu 8.9p1 3ubuntu0.15"`. Report only
 when it returns `"upstream"` or `"unfixed"`, never on `"fixed"` or `"unknown"` (a
 distribution that backports but prints no comparable revision, e.g. FreeBSD, or Ubuntu Exim;
-pass `""` as `fixes` for servers that never print one).
+pass `""` as `fixes` for servers that never print one). For PHP, pass a string that starts
+with the `PHP/x.y.z-revision` token, followed by the `Server` value.
 
 `with_param(params, name, value)` rebuilds an encoded query string (`a=1&q=%27`) from a
 name → value map with one parameter replaced, and `url_encode(s)` percent-encodes a value.
