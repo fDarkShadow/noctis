@@ -1,5 +1,4 @@
 {
-<<<<<<< Updated upstream
   "CVE-2025-27506": {"primary":[6.1],"secondary":[5.4]},
   "CVE-2025-67623": {"primary":[],"secondary":[5.4]},
   "CVE-2025-67989": {"primary":[],"secondary":[5.4]},
@@ -9,13 +8,11 @@
   "CVE-2025-4187": {"primary":[],"secondary":[5.9]},
   "CVE-2025-43723": {"primary":[7.5],"secondary":[5.9]},
   "CVE-2025-4602": {"primary":[7.5],"secondary":[5.9]},
-=======
   "CVE-2025-12043": {"primary":[],"secondary":[5.3]},
   "CVE-2025-12074": {"primary":[],"secondary":[5.3]},
   "CVE-2025-12093": {"primary":[],"secondary":[5.3]},
   "CVE-2025-12098": {"primary":[],"secondary":[5.3]},
   "CVE-2025-12129": {"primary":[],"secondary":[5.3]},
->>>>>>> Stashed changes
   "CVE-2025-24607": {"primary":[9.8],"secondary":[5.8]},
   "CVE-2025-27273": {"primary":[],"secondary":[5.8]},
   "CVE-2025-2939": {"primary":[],"secondary":[5.6]},
