@@ -10077,6 +10077,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-ays-chatgpt-assistant/CVE-2025-13378
 - wordpress-backup-backup/CVE-2025-12394
 - wordpress-backupease/CVE-2026-97241
+- wordpress-bbp-api/CVE-2025-24763
 - wordpress-bbpress-simple-advert-units/CVE-2025-53228
 - wordpress-bbpress2-shortcode-whitelist/CVE-2025-39432
 - wordpress-belingogeo/CVE-2025-47603
@@ -10912,6 +10913,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-tw-whatsapp-chat-rotator/CVE-2025-53422
 - wordpress-udesign-core/CVE-2025-53234
 - wordpress-udesign-theme/CVE-2024-4077
+- wordpress-udesign-theme/CVE-2025-24757
 - wordpress-ultimate-addons-contact-form-7/CVE-2026-100386
 - wordpress-ultimate-addons-contact-form-7/CVE-2026-152461
 - wordpress-ultimate-addons-contact-form-7/CVE-2026-82901
@@ -10952,6 +10954,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-v-form/CVE-2024-6770
 - wordpress-vavo-core/CVE-2026-28570
 - wordpress-vayu-blocks/CVE-2024-10124
+- wordpress-vayu-blocks/CVE-2025-2568
 - wordpress-vcita/CVE-2024-5791
 - wordpress-verge3d/CVE-2025-48241
 - wordpress-vibebp/CVE-2024-56039
