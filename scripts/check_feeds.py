@@ -478,7 +478,9 @@ def check_flattened_result_refs(paths: list[str]) -> list[str]:
         def refs(d):
             for k in ("condition", "code", "over_expr"):
                 if isinstance(d.get(k), str):
-                    own.append((k, _var_refs(d[k])))
+                    code = _strip(d[k])
+                    # a called name is a function (`wp_hide_core_version(…)`), not a variable
+                    own.append((k, {i for i in _var_refs(d[k]) if re.search(rf"(?<!\w){i}(?!\w)(?!\s*!?\()", code)}))
             if isinstance(d.get("source"), str):
                 own.append(("source", {re.split(r"[.\[]", d["source"].strip(), maxsplit=1)[0]}))
 
