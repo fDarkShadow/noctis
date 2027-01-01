@@ -159,7 +159,7 @@
   "gi-docgen/CVE-2025-11687.yaml": "8407251dae8951a9d7f0aee3670282aab9f2a5ea87cf20d5aa777658824db79b",
   "wordpress-download-manager/CVE-2025-10146.yaml": "5343a31d0e7f93df0c1114c59d3879e2a4fc4f511b1106509de8ba5e83799fbd",
   "wordpress-link-whisper/CVE-2025-11263.yaml": "d2504f51d20825f7c07eaa228e3f1f51b1e508a2a7a854e626fed81a91fda675",
-  "wordpress-wplike2get/CVE-2025-39439.yaml": "3d4af132e23be6af9580f864ec0327b96d6f1f438772822a81f290c41f91f283",
+  "wordpress-wplike2get/CVE-2025-39439.yaml": "6568a9865609fe004a27504aa654e98c445ae82ac5821ec31b105273b1589ba0",
   "wordpress-wprently/CVE-2025-39390.yaml": "c3c2870f0329637151f7db3ec612d95f699791a7b2203e0b39955ebe7397a0bc",
   "wordpress-wps-visitor-counter/CVE-2025-9116.yaml": "3876af5358ac4c48be04101ff5b31f00b46f81f5ce78ddde03aa14797bc7d22c",
   "wordpress-zip-attachments/CVE-2025-11692.yaml": "7ce82aa163dd788f591febe5f254d00c9fef9226ff3fdc111aba90f99c827a1c",

@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """wpLike2Get (CVE-2025-39439) mock: WordPress admin-ajax and the plugin readme.
 
-WPL_MODE: vuln (action registered for anonymous visitors), readme (AJAX blocked, affected readme), patched (plugin
+WPL_MODE: vuln (action registered for anonymous visitors), readme (AJAX blocked, affected readme),
+oldwp (WordPress older than 4.9: unknown actions answer 200 "0"), patched (plugin
 inactive: every action answers 400 "0", readme of a later release), catchall (every POST answers the link JSON).
 """
 import os
@@ -38,10 +39,10 @@ class Handler(BaseHTTPRequestHandler):
         action = form.get("action", [""])[0]
         if self.path != "/wp-admin/admin-ajax.php":
             self._send(404, "Not found")
-        elif MODE == "catchall" or (MODE == "vuln" and action == "l2g-get-download-link" and form.get("id")):
+        elif MODE == "catchall" or (MODE in ("vuln", "oldwp") and action == "l2g-get-download-link" and form.get("id")):
             self._send(200, '{"link":false}', "application/json")
         else:
-            self._send(400, "0")
+            self._send(200 if MODE == "oldwp" else 400, "0")
 
 
 if __name__ == "__main__":
