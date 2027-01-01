@@ -1,6 +1,6 @@
 {
-  "wordpress-aftership-tracking/CVE-2025-58201.yaml": "dbfa92fda24456bf0965175bc4867d30d24b09781f6799e38f9878fd24d4ec44",
-  "wordpress-traffic-monitor/CVE-2025-5815.yaml": "cb2e1627f979db701181f583d72f444960c44c82d29f5d81ca9770d8beb3d759",
+  "wordpress-aftership-tracking/CVE-2025-58201.yaml": "446a573dd4d70efce1d8f27b7c3c6c8423e941abcd05331d8562eacea0f21afe",
+  "wordpress-traffic-monitor/CVE-2025-5815.yaml": "13b77d5881bc3986cc14d0e3f711a297d80109e5ea04afb476eba7e41810ed51",
   "wordpress-makeaholic-theme/CVE-2025-58210.yaml": "517ee647b4f70eb1825c722e752d1a4f34d418e61127d6b4844a50994d15a742",
   "wordpress-team-manager/CVE-2025-58222.yaml": "52ff2ff888620dbc9a2fa6e9918704fc5b8768fa3e900cf816cf9345c296e958",
   "hp-printers/CVE-2025-43018.yaml": "ea655f3904ea48761a927ee3a97d468b140ff367a66721b68c16be0c73592698",
