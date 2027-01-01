@@ -3377,6 +3377,7 @@ group "default" {
     "mailenable-0389-mock",
     "mailenable-http-detect-mock",
     "mailerlite-2797-mock",
+    "mailform-pro-mock",
     "mailgust-mock",
     "mailhawk-anytrack-elfsight-wp-mock",
     "mailreader-mock",
@@ -5691,6 +5692,7 @@ group "default" {
     "tc-ecommerce-mock",
     "tcexam-mock",
     "tcman-gim-40664-mock",
+    "tcman-gim-41012-mock",
     "tcman-gim-mock",
     "tcpbx-detect-mock",
     "tcpbx-lang-mock",
@@ -6849,6 +6851,7 @@ group "default" {
     "wordpress-mailgun-mock",
     "wordpress-masterstudy-lms-mock",
     "wordpress-material-dashboard-6079-mock",
+    "wordpress-mediavine-control-panel-mock",
     "wordpress-melhor-envio-13820-mock",
     "wordpress-midtrans-mock",
     "wordpress-mirror-download-bet-mock",
@@ -38073,6 +38076,15 @@ target "mailerlite-2797-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "mailform-pro-mock" {
+  name       = "mailform-pro-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mailform-pro-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mailform-pro-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "mailgust-mock" {
   name       = "mailgust-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -58755,6 +58767,15 @@ target "tcman-gim-40664-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "tcman-gim-41012-mock" {
+  name       = "tcman-gim-41012-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tcman-gim-41012-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tcman-gim-41012-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "tcman-gim-mock" {
   name       = "tcman-gim-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -69153,6 +69174,15 @@ target "wordpress-material-dashboard-6079-mock" {
   context    = "../docker/wordpress-material-dashboard-6079-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-material-dashboard-6079-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-mediavine-control-panel-mock" {
+  name       = "wordpress-mediavine-control-panel-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-mediavine-control-panel-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-mediavine-control-panel-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
