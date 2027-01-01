@@ -8,7 +8,8 @@ vocabulary (see CLAUDE.md, "TestDef (YAML)") + every feed sets `category:` and
 provenance in `name`, `description` or finding prose (it is published as-is) + no `condition:` / `code:` reads a
 stored result through a flattened `<store_as>_<field>` name (use `<store_as>.<field>`) +
 no duplicate mapping key in a feed, an inventory or a playbook (YAML keeps the last
-one silently — a missing host-name line once merged two inventory hosts into one).
+one silently — a missing host-name line once merged two inventory hosts into one) +
+no parameter, variable or result field the engine does not know.
 
 Run via `task feeds-check` (from infra/). Pass --write to regenerate the lockfile
 after an intentional feed edit — do that as part of the same commit, never separately.
@@ -493,6 +494,287 @@ def check_flattened_result_refs(paths: list[str]) -> list[str]:
     return errors
 
 
+# What each action reads (src/engine/actions/*.rs). Serde drops an unknown key and the engine
+# ignores a known one its action never reads: either way the feed does less than it says.
+_COMMON = {"id", "action", "condition", "loop"}
+_OUTCOMES = {"on_success", "on_failure"}
+_NET = {"store_as", "port", "timeout_secs"} | _OUTCOMES
+_SOCK = {"store_as", "handle", "timeout_secs"} | _OUTCOMES
+STEP_PARAMS = {
+    "http_request": _NET | {"path", "method", "headers", "body", "follow_redirects", "tls_insecure", "http_version"},
+    "http_crawl": {"store_as", "port", "bodies"} | _OUTCOMES,
+    "tcp_connect": _NET | {"send"},
+    "tls_check": _NET,
+    "ssh_check": _NET,
+    "ssh_exec": _NET | {"username", "password", "credentials", "command"},
+    "snmp_get": _NET | {"community", "communities", "oids"},
+    "tcp_dialogue": _NET | {"tls", "read_banner", "line_ending", "commands", "send_hex"},
+    "tcp_open": _NET | {"handle", "tls", "read_banner", "reserved_source_port"},
+    "tcp_send": _SOCK | {"send", "send_hex", "reply_framing"},
+    "tcp_starttls": _SOCK,
+    "tcp_close": {"handle", "on_success"},
+    "tcp_syn": _NET | {"window"},
+    "tcp_syn_ttl": {"store_as", "port", "ttl_min", "ttl_max", "timeout_ms"} | _OUTCOMES,
+    "udp_probe": _NET | {"send", "send_hex", "source_port"},
+    "match": {"store_as", "source", "pattern", "negate", "case_insensitive", "on_match", "on_failure"},
+    "script": {"store_as", "code"},
+    "wait_oob": {"store_as", "oob_timeout_secs"} | _OUTCOMES,
+    "set_var": {"var_name", "var_value"},
+    "sleep": {"duration_ms"},
+}
+# Declared in `Step` but read by no action.
+UNREAD_STEP_FIELDS = {"auth_methods"}
+
+with open(SCHEMA_PATH) as _f:
+    _SCHEMA = json.load(_f)
+_TOP_PARAMS = set(_SCHEMA["properties"])
+_LOOP_PARAMS = set(_SCHEMA["$defs"]["loop_config"]["properties"])
+_OUTCOME_PARAMS = set(_SCHEMA["$defs"]["outcome"]["properties"])
+_FINDING_PARAMS = set(_SCHEMA["$defs"]["finding_spec"]["properties"])
+
+
+class _FeedLoader(getattr(yaml, "CSafeLoader", yaml.SafeLoader)):
+    """Booleans as the engine reads them (YAML 1.2): `yes` / `no` stay strings."""
+
+
+_FeedLoader.yaml_implicit_resolvers = {
+    k: [(tag, rx) for tag, rx in v if tag != "tag:yaml.org,2002:bool"]
+    for k, v in _FeedLoader.yaml_implicit_resolvers.items()
+}
+_FeedLoader.add_implicit_resolver(
+    "tag:yaml.org,2002:bool", re.compile(r"^(?:true|True|TRUE|false|False|FALSE)$"), list("tTfF")
+)
+_DOC_CACHE: dict[str, object] = {}
+
+
+def _doc(path: str):
+    if path not in _DOC_CACHE:
+        with open(path, encoding="utf-8") as f:
+            try:
+                _DOC_CACHE[path] = yaml.load(f, Loader=_FeedLoader)
+            except yaml.YAMLError:
+                _DOC_CACHE[path] = None  # reported by the other checks
+    return _DOC_CACHE[path]
+
+
+def _dicts(value) -> list[dict]:
+    return [v for v in value if isinstance(v, dict)] if isinstance(value, list) else []
+
+
+def check_unknown_params(paths: list[str]) -> list[str]:
+    """Every key of a feed, a step, a loop, an outcome and a finding is one the engine reads."""
+    errors = []
+    with open(os.path.join(REPO_ROOT, "src", "model", "step.rs"), encoding="utf-8") as f:
+        struct = re.search(r"pub struct Step \{(.*?)\n\}", f.read(), re.S).group(1)
+    known = _COMMON | UNREAD_STEP_FIELDS | set().union(*STEP_PARAMS.values())
+    for field in re.findall(r"^    pub (\w+):", struct, re.M):
+        field = "loop" if field == "loop_cfg" else field
+        if field not in known:
+            errors.append(f"src/model/step.rs: new step field `{field}` — add it to STEP_PARAMS in scripts/check_feeds.py")
+
+    for path in paths:
+        doc = _doc(path)
+        if not isinstance(doc, dict):
+            continue
+        rel = os.path.relpath(path, REPO_ROOT)
+
+        def report(where, mapping, allowed):
+            if isinstance(mapping, dict):
+                for key in mapping:
+                    if key not in allowed:
+                        errors.append(
+                            f"{rel}: {where}unknown parameter `{key}` — the engine ignores it "
+                            f"(accepted here: {', '.join(sorted(allowed))})"
+                        )
+
+        report("", doc, _TOP_PARAMS)
+        for step in _dicts(doc.get("steps")):
+            action = step.get("action")
+            where = f"step `{step.get('id', '?')}` ({action}): "
+            if action not in STEP_PARAMS:
+                errors.append(f"{rel}: {where}unknown action")
+                continue
+            report(where, step, _COMMON | STEP_PARAMS[action])
+            report(where + "`loop:` ", step.get("loop"), _LOOP_PARAMS)
+            for name in ("on_success", "on_failure", "on_match"):
+                outcome = step.get(name)
+                report(f"{where}`{name}:` ", outcome, _OUTCOME_PARAMS)
+                if isinstance(outcome, dict):
+                    report(f"{where}`{name}.finding:` ", outcome.get("finding"), _FINDING_PARAMS)
+    return errors
+
+
+# Variables the engine sets itself (src/engine/context.rs).
+BUILTIN_VARS = {
+    "target_host", "target_port", "port", "scheme", "oob_token", "oob_enabled", "oob_host",
+    "oob_port", "oob_url", "cred_enabled", "cred_username", "cred_password", "cred_token",
+    "service_ports",
+}
+# Step fields run through the `{{var}}` engine, besides a finding's `evidence`.
+_TEMPLATED_FIELDS = (
+    "path", "method", "headers", "body", "port", "send", "send_hex", "username", "password",
+    "credentials", "command", "community", "communities", "oids", "commands", "handle", "line_ending",
+)
+# The struct each action stores under `store_as` (src/checks/).
+_RESULT_STRUCTS = {
+    "http_request": "HttpResult", "tcp_connect": "TcpResult", "tls_check": "TlsResult",
+    "ssh_check": "SshResult", "ssh_exec": "SshResult", "snmp_get": "SnmpResult",
+    "tcp_dialogue": "DialogueResult", "tcp_open": "OpenResult", "tcp_send": "SendResult",
+    "tcp_starttls": "StartTlsResult", "tcp_syn": "SynResult", "tcp_syn_ttl": "SynTtlResult",
+    "udp_probe": "UdpResult", "match": "MatchResult", "http_crawl": "CrawlResult",
+}
+# The OOB callback payload is built with `json!` (src/oob/mod.rs).
+_OOB_FIELDS = {"protocol", "method", "remote_addr", "headers", "query", "body"}
+_RHAI_WORDS = set(
+    "_ let const if else for in while loop break continue return true false fn switch try "
+    "catch throw this do until is_def_var".split()
+)
+_TEMPLATE_RE = re.compile(r"\{\{([^}]+)\}\}")
+
+
+def _result_fields() -> dict[str, set[str]]:
+    structs = {}
+    for path in glob.glob(os.path.join(REPO_ROOT, "src", "**", "*.rs"), recursive=True):
+        with open(path, encoding="utf-8") as f:
+            for name, body in re.findall(r"pub struct (\w+(?:Result)) \{(.*?)\n\}", f.read(), re.S):
+                structs[name] = set(re.findall(r"^\s*pub (\w+):", body, re.M))
+    fields = {action: structs[name] for action, name in _RESULT_STRUCTS.items()}
+    fields["wait_oob"] = _OOB_FIELDS
+    return fields
+
+
+def _rhai_locals(code: str) -> set[str]:
+    local = set(re.findall(r"\b(?:let|const|for|catch\s*\()\s*\(?\s*([A-Za-z_]\w*)", code))
+    for m in re.finditer(r"\bfor\s*\(\s*([A-Za-z_]\w*)\s*,\s*([A-Za-z_]\w*)", code):
+        local.update(m.groups())
+    for params in re.findall(r"\|([^|\n]*)\||\bfn\s+\w+\s*\(([^)]*)\)", code):
+        local.update(re.findall(r"[A-Za-z_]\w*", " ".join(params)))
+    return local
+
+
+def _strings(value):
+    if isinstance(value, str):
+        yield value
+    elif isinstance(value, dict):
+        for k, v in value.items():
+            yield from _strings(k)
+            yield from _strings(v)
+    elif isinstance(value, list):
+        for v in value:
+            yield from _strings(v)
+
+
+def check_unknown_names(paths: list[str]) -> list[str]:
+    """Every variable a feed reads is one something sets, and every `<store_as>.<field>` is a
+    field that result has. Otherwise a `condition:` is silently false and a template fails."""
+    errors = []
+    results = _result_fields()
+    for path in paths:
+        doc = _doc(path)
+        if not isinstance(doc, dict):
+            continue
+        rel = os.path.relpath(path, REPO_ROOT)
+        docs = [doc]
+        if doc.get("includes"):
+            try:
+                docs = [d for d in _load_with_includes(path) if isinstance(d, dict)]
+            except yaml.YAMLError:
+                pass  # reported by the other checks
+        defined = set(BUILTIN_VARS)
+        writers: dict[str, set[str]] = {}
+        # Keys of the maps a `set_var` / `set_vars` / `vars:` gives a name.
+        set_keys: dict[str, set[str]] = {}
+
+        def collect(d):
+            if isinstance(d.get("store_as"), str):
+                writers.setdefault(d["store_as"], set()).add(str(d.get("action")))
+            if isinstance(d.get("var_name"), str):
+                writers.setdefault(d["var_name"], set()).add("set_var")
+                if isinstance(d.get("var_value"), dict):
+                    set_keys.setdefault(d["var_name"], set()).update(map(str, d["var_value"]))
+            if isinstance(d.get("loop"), dict) and isinstance(d["loop"].get("var"), str):
+                writers.setdefault(d["loop"]["var"], set()).add("loop")
+            for key in ("vars", "set_vars"):
+                if isinstance(d.get(key), dict):
+                    for name, value in d[key].items():
+                        writers.setdefault(str(name), set()).add("set_var")
+                        if isinstance(value, dict):
+                            set_keys.setdefault(str(name), set()).update(map(str, value))
+
+        for d in docs:
+            _walk(d, collect)
+        defined |= set(writers)
+
+        def field(where, name, attr):
+            # A `set_var` giving a default before `store_as` does not hide the result's fields.
+            actions = writers.get(name, set()) - {"set_var"}
+            if not actions or not actions <= results.keys():
+                return
+            if attr not in set_keys.get(name, ()) and not any(attr in results[a] for a in actions):
+                known = sorted(set().union(*(results[a] for a in actions)))
+                errors.append(
+                    f"{rel}: {where} reads unknown parameter `{name}.{attr}` — the result of "
+                    f"{'/'.join(sorted(actions))} has: {', '.join(known)}"
+                )
+
+        def reference(where, ref):
+            name, _, rest = ref.strip().partition(".")
+            if name not in defined:
+                errors.append(f"{rel}: {where} reads unknown variable `{ref.strip()}` — nothing sets `{name}`")
+            elif rest:
+                field(where, name, re.split(r"[.\[]", rest, maxsplit=1)[0])
+
+        for step in _dicts(doc.get("steps")):
+            where = f"step `{step.get('id', '?')}`"
+            templated = [step.get(k) for k in _TEMPLATED_FIELDS]
+            prose = [step.get("var_value")]
+            exprs = [("condition", step.get("condition")), ("code", step.get("code"))]
+            if isinstance(step.get("loop"), dict):
+                exprs.append(("over_expr", step["loop"].get("over_expr")))
+            for name in ("on_success", "on_failure", "on_match"):
+                outcome = step.get(name)
+                if isinstance(outcome, dict):
+                    exprs.append((f"{name}.condition", outcome.get("condition")))
+                    finding = outcome.get("finding")
+                    if isinstance(finding, dict):
+                        templated.append(finding.get("evidence"))
+                        prose.extend(finding.get(k) for k in _FINDING_PROSE_KEYS)
+                    prose.append(outcome.get("set_vars"))
+            for text in _strings(templated):
+                for ref in _TEMPLATE_RE.findall(text):
+                    reference(where, ref)
+            # These may hold literal braces (a payload quoted in a description): only what
+            # reads as a variable name, outside backticks, is one.
+            for text in _strings(prose):
+                for ref in _TEMPLATE_RE.findall(re.sub(r"`[^`]*`", "", text)):  # quoted syntax
+                    if re.fullmatch(r"\s*[A-Za-z_]\w*(?:\.\w+)*\s*", ref):
+                        reference(where, ref)
+            # A `source:` that is not shaped like a name is a fixed evidence text.
+            source = step.get("source")
+            if isinstance(source, str):
+                name, _, rest = source.strip().partition(".")
+                if rest and name in defined:
+                    field(f"{where} `source:`", name, re.split(r"[.\[]", rest, maxsplit=1)[0])
+                elif re.fullmatch(r"[A-Za-z_]\w*", name):
+                    reference(f"{where} `source:`", source)
+            for key, src in exprs:
+                if not isinstance(src, str):
+                    continue
+                code = _strip(src)
+                local = _rhai_locals(code)
+                for ident in sorted(_var_refs(src) - local - defined - _RHAI_WORDS):
+                    # A called name is a function (Rhai reports an unknown one itself),
+                    # a name before `:` is a map key.
+                    if re.search(rf"(?<!\w)(?<!(?<!\.)\.){ident}(?!\w)(?!\s*(?:!?\(|:(?!:)))", code):
+                        errors.append(
+                            f"{rel}: {where} `{key}:` reads unknown variable `{ident}` — nothing sets it"
+                        )
+                for name, attr in re.findall(r"(?<![\w.])([A-Za-z_]\w*)\??\.([A-Za-z_]\w*)(?![\w(])", code):
+                    if name not in local:
+                        field(f"{where} `{key}:`", name, attr)
+    return errors
+
+
 def check_set_var_comment(paths: list[str]) -> list[str]:
     """`var_value: #{ ... }` is not a Rhai map: in YAML `#` starts a comment, so
     the variable is set to `()` and reading a field of it aborts the test."""
@@ -891,6 +1173,8 @@ def main() -> int:
     errors.extend(check_loop_sources(feed_paths() + common_paths()))
     errors.extend(check_negated_match_guard(feed_paths() + common_paths()))
     errors.extend(check_http_tls_insecure(feed_paths()))
+    errors.extend(check_unknown_params(feed_paths() + common_paths()))
+    errors.extend(check_unknown_names(feed_paths() + common_paths()))
     errors.extend(check_mock_entrypoint())
     errors.extend(check_conflict_markers())
     errors.extend(check_duplicate_keys(feed_paths() + common_paths() + infra_yaml_paths()))
@@ -901,7 +1185,7 @@ def main() -> int:
             print(f"  - {e}", file=sys.stderr)
         return 1
 
-    print(f"feeds-check: {len(hashes)} feeds, lockfile in sync, no duplicate uids, all includes resolve, no literal-field templates, no templates in conditions, categories + descriptions set, no NASL/OpenVAS provenance in feed prose, no flattened stored-result refs, regex builtins called pattern-first, no stridx byte offsets in sub_string, one source per loop, negated matches guarded, http_request steps set tls_insecure on https feeds, no duplicate YAML keys in feeds / inventories / playbooks, Python mocks start their server, no merge conflict markers.")
+    print(f"feeds-check: {len(hashes)} feeds, lockfile in sync, no duplicate uids, all includes resolve, no literal-field templates, no templates in conditions, categories + descriptions set, no NASL/OpenVAS provenance in feed prose, no flattened stored-result refs, regex builtins called pattern-first, no stridx byte offsets in sub_string, one source per loop, negated matches guarded, http_request steps set tls_insecure on https feeds, no duplicate YAML keys in feeds / inventories / playbooks, no unknown parameter or variable, Python mocks start their server, no merge conflict markers.")
     return 0
 
 
