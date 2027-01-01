@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""FortiClient EMS FCTID (TCP 8013 over TLS) mock for CVE-2024-33508: answers the PROBE message only.
+"""FortiClient EMS FCTID (TCP 8013 over TLS) mock for the version-only FortiClient EMS feeds: answers the PROBE message only.
 
 FCT_EMSVER (7 digits, default 7002004 vuln / 7002005 patched), FCT_MODE=other answers something else.
 """
