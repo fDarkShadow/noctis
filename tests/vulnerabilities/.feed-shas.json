@@ -1,7 +1,7 @@
 {
   "anythingllm/CVE-2025-63390.yaml": "1434e257f16613f1242ba2d8c7615eca7d65495b15d83df24728fcf838e3b0d3",
-  "contact-form-7-dynamic-text-extension/CVE-2025-63068.yaml": "61d0e3b0c5fe7d5c5c26493ad6a61fcb1125f54d338c9dfdce8613b69a48bfcf",
-  "lakefs/CVE-2025-64179.yaml": "c4747e928961b26e6bda39b25e9537a4af268cb7f751e397a66fa4ba2b251480",
+  "contact-form-7-dynamic-text-extension/CVE-2025-63068.yaml": "fc6c429bd8bf45697a51c0fc76746184c44dd279424fdee03f9f64bd2140b15c",
+  "lakefs/CVE-2025-64179.yaml": "cabc0eee2dedfd21ab0b8833e895df3e7a4f05e8046f6cb89071a0b932c48613",
   "wordpress-ivory-search/CVE-2025-63069.yaml": "d624f64e8215368bb46726d6a7a8306b399d0927f3d822db4fdf444b386aa87c",
   "wordpress-aftership-tracking/CVE-2025-58201.yaml": "446a573dd4d70efce1d8f27b7c3c6c8423e941abcd05331d8562eacea0f21afe",
   "wordpress-foodbook/CVE-2025-60125.yaml": "49a976131fc5f8047a28848b9a214cbc3f0c47fcdc91d7243fd16b70159c5336",
