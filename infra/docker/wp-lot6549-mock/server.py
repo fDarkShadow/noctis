@@ -2,6 +2,7 @@
 """Mock of five WordPress plugins (WP_PRODUCT), vulnerable or patched (WP_MODE).
 
 WP_VARIANT: "other" (another plugin's readme, no endpoint), "noajax" (admin-ajax.php blocked, readme only),
+"oldtitle" (the readme heading of older releases, admin-ajax.php blocked),
 "catchall" (patched readme, every admin-ajax action answers like the affected everest action and no export).
 """
 import os
@@ -29,6 +30,11 @@ def readme():
     version = last if VULN and VARIANT != "catchall" else fixed
     if VARIANT == "other":
         heading = "=== Contact Form ==="
+    if VARIANT == "oldtitle":
+        heading = {
+            "buddyforms": "=== Post Form - Registration Form - Profile Form ===\nContributors: themekraft, buddyforms",
+            "sendleshipping": "=== Plugin Name ===\nPlugin Name:       Sendle Shipping Plugin",
+        }.get(PRODUCT, heading)
     if PRODUCT == "sendleshipping" and version == "6.02":
         # the 6.02 release has a keyword list on the "Stable tag" line
         tags = f"Stable tag:        shipping-delivery, woocommerce, sendle\nVersion:           {version}"
@@ -53,7 +59,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def _ajax(self, query):
         action = query.get("action", [""])[0]
-        if VARIANT == "noajax":
+        if VARIANT in ("noajax", "oldtitle"):
             return self._send(403, "Forbidden")
         if VARIANT == "catchall":
             return self._send(500, '{"success":false,"data":"Unauthorized"}', "application/json")
