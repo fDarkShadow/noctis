@@ -23652,6 +23652,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## northstar-mock
 - northstar/CVE-2026-88391
 
+## nosto-soteshop-pidetucita-xss-mock
+- azon-dominator/CVE-2025-40725
+- nosto/CVE-2025-40726
+- phoenix-site-cms/CVE-2025-40727
+- pidetucita/CVE-2025-40986
+- soteshop/CVE-2025-40701
+
 ## nostromo-0751-mock
 - nostromo/CVE-2011-0751
 

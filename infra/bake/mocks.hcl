@@ -4006,6 +4006,7 @@ group "default" {
     "nortel-passport-telnet-mock",
     "nortel-webadmin-mock",
     "northstar-mock",
+    "nosto-soteshop-pidetucita-xss-mock",
     "nostromo-0751-mock",
     "nostromo-16278-mock",
     "notftp-mock",
@@ -43794,6 +43795,15 @@ target "northstar-mock" {
   context    = "../docker/northstar-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/northstar-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "nosto-soteshop-pidetucita-xss-mock" {
+  name       = "nosto-soteshop-pidetucita-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/nosto-soteshop-pidetucita-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/nosto-soteshop-pidetucita-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
