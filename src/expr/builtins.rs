@@ -190,8 +190,8 @@ fn with_param(params: Map, name: &str, value: Dynamic) -> String {
     pairs.join("&")
 }
 
-/// What a package revision printed in an SSH identification string or in `version.bind`
-/// says about one flaw.
+/// What a package revision printed in an SSH identification string, in `version.bind` or in
+/// the PHP version (`PHP/7.0.33-0+deb9u6`) says about one flaw.
 /// Distributions backport fixes and keep the upstream version, so a feed that compares the
 /// upstream version has to ask before reporting:
 /// - `"upstream"`: no distribution named, the version comparison stands;
@@ -241,14 +241,17 @@ fn distro_backport(banner: &str, fixes: &str) -> String {
     });
     static DISTRO: LazyLock<Regex> = LazyLock::new(|| {
         Regex::new(
-            r"(?i)\b(Debian|Raspbian|Ubuntu|FreeBSD|CentOS|Red[- ]?Hat|AlmaLinux|Rocky|Amazon|Oracle|SUSE|Fedora|Mandrake|Mandriva|Mageia|Trustix|Turbolinux|Conectiva|Scientific|CloudLinux|Gentoo)",
+            r"(?i)\b(Debian|Raspbian|Ubuntu|FreeBSD|CentOS|Red[- ]?Hat|AlmaLinux|Rocky|Amazon|Oracle|SUSE|openSUSE|Fedora|Mandrake|Mandriva|Mageia|Trustix|Turbolinux|Conectiva|Scientific|CloudLinux|Springdale|White Box|Yellow Dog|Immunix|Vine|Gentoo)",
         )
         .expect("valid regex")
     });
     let (version, distribution, revision) = if let Some(c) = PHP.captures(banner) {
         let revision = c.get(2).map_or("", |m| m.as_str());
         // Third-party repositories (Sury, Dotdeb) ship each upstream release as is.
-        if banner.contains("sury.org") || banner.contains("dotdeb") {
+        if ["sury.org", "dotdeb", ".gbp"]
+            .iter()
+            .any(|m| banner.contains(m))
+        {
             return "upstream".into();
         }
         if revision.is_empty() {
@@ -545,6 +548,9 @@ mod tests {
         assert_eq!(status("PHP/7.0.33 nginx/1.14.0"), "upstream");
         let sury = "PHP/7.0.33-1+ubuntu18.04.1+deb.sury.org+1";
         assert_eq!(status(sury), "upstream");
+        let old_sury = "PHP/7.0.33-1+0~20181208203126.8+stretch~1.gbp5f2ed5";
+        assert_eq!(status(old_sury), "upstream");
+        assert_eq!(status("PHP/7.0.33 Apache/2.4 (Linux/openSUSE)"), "unknown");
     }
 
     #[test]
