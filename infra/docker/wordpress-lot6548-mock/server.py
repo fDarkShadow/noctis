@@ -4,6 +4,7 @@
 MOCK_PLUGIN  slug of the plugin served
 MOCK_MODE    vuln | patched | readme (vulnerable readme, requests blocked) | inactive (readme present, plugin
              ignored) | empty (vulnerable, no data) | other (readme of another plugin)
+MOCK_MARKUP  "class-first": popup preview markup as recent WordPress prints it
 MOCK_PREFIX  optional WordPress directory, e.g. /blog
 """
 import os
@@ -25,7 +26,7 @@ PLUGINS = {
     "mstw-csv-exporter": ("=== MSTW CSV EXPORTER ===", "1.4", "1.5"),
 }
 PAGE = "<!DOCTYPE html><html><head><title>Lab</title></head><body><p>Site page</p></body></html>"
-POPUP = '<!DOCTYPE html><html><body><div class="wppb-popup-open popup active" data-option="1"><span>Draft offer</span></div></body></html>'
+POPUP = '<!DOCTYPE html><html><body><div data-option="1" class="wppb-popup-open popup active"><span>Draft offer</span></div></body></html>'
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -58,7 +59,11 @@ class Handler(BaseHTTPRequestHandler):
             if MODE == "readme":
                 return self._send(403, "Forbidden", "text/plain")
             if MODE == "vuln" and query["wppb_preview"] == ["3"]:
-                return self._send(200, POPUP)
+                body = POPUP
+                if os.environ.get("MOCK_MARKUP") == "class-first":
+                    body = body.replace('data-option="1" class="wppb-popup-open popup active"',
+                                        'class="wppb-popup-open popup active" data-option="1"')
+                return self._send(200, body)
         if PLUGIN == "export-categories" and query.get("page") == ["export-categories-admin_home"] and "download" in form:
             if MODE == "readme":
                 return self._send(403, "Forbidden", "text/plain")

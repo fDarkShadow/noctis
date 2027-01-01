@@ -21048,7 +21048,7 @@
   "wp-libre-form/CVE-2026-118423.yaml": "0c0c948e904980ea8f29ce04e5be89eb1192a92001d088434ecdbd14c370be81",
   "wp-nikstore-core/CVE-2026-73388.yaml": "94cd3267b4a035453adef40d1080e5970a62ad70bdbf2410e9ea4b2c967a14d6",
   "wp-popup-builder/CVE-2024-9061.yaml": "25a71fd122f57d28a7bffd92e80ea0f297221d001898c36d3e4992058d89496f",
-  "wp-popup-builder/CVE-2025-62902.yaml": "735ab54646b073122df0a87d1d6714efe47feb261c53f4073da4bedadd3a4ed6",
+  "wp-popup-builder/CVE-2025-62902.yaml": "3fa6d9aa2eaac8219ed7588c9179bf4764ac6743b24aa9036a5e6e8066d1e05c",
   "wp-shortcut-link/CVE-2026-87767.yaml": "7449218fa35c0c0045525c2a753983253b13364824d57fd6e76f9df7c27c289f",
   "wp-social-connect/CVE-2014-4551.yaml": "de5d86e7232dcd93a282cfed5024d8a67015177f9d8f4002ed6dd72b5cfa9494",
   "wp-steam-auth/CVE-2026-133427.yaml": "cda74c1840d0ccf6dd78c53c96ac0fbe971a9cc4c1a6bf8a3384ec0c31060c52",
