@@ -322,6 +322,10 @@ never fires; in `code:` the test aborts with an error; as a `source:` the litera
 `{{resp_body}}` text is matched (#1103). `task feeds-check` rejects a `<store_as>_<field>`
 reference in `condition:`, `code:` and `source:`.
 
+A `script` step that reads the `store_as` result of an earlier step which never arrived (no
+reply, or its `condition:` was false) is skipped, without error, and stores nothing; the test
+goes on. In a detector (`gates:`) it stays an error, which counts as "present".
+
 ### Legacy SSH algorithms
 `.cargo/config.toml` passes `-DLIBSSH2_KEX_SHA1_ENABLE -DLIBSSH2_DSA_ENABLE -DLIBSSH2_RSA_SHA1_ENABLE`
 through `CFLAGS` to the vendored libssh2, so `ssh_check` / `ssh_exec` can handshake with EOL
