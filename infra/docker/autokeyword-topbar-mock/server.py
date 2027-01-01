@@ -61,9 +61,11 @@ class Handler(BaseHTTPRequestHandler):
                 return self._send(200, "", "application/csv", ATTACHMENT)
             return self._send(200, PAGER)
         if path == "/wp-content/plugins/%s/readme.txt" % slug:
-            version = affected if MODE == "vuln" else later
+            # a fixed copy keeps a stale Stable tag: only the changelog tells the later release
+            latest = affected if MODE == "vuln" else later
+            heading = latest if APP == "checkout" else "= %s =" % latest
             return self._send(200, "=== %s ===\nContributors: noctis\nStable tag: %s\n\n== Changelog ==\n\n"
-                                   "= %s =\n* Release.\n" % (name, version, version), "text/plain")
+                                   "%s\n* Release.\n" % (name, affected, heading), "text/plain")
         if APP == "autokeyword" and path == "/wp-admin/admin-ajax.php":
             if MODE == "vuln" and form.get("action") == ["wpakPaginationData"]:
                 return self._send(200, PAGER)
