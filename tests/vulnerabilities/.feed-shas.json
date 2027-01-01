@@ -1,4 +1,9 @@
 {
+  "wordpress-easy-form-builder/CVE-2025-67577.yaml": "618c53687b8e0ff47c62d0e18cf39fba6fd5b9fb00c5b674c7fbce748e4998f9",
+  "wordpress-wp-email-capture/CVE-2025-67578.yaml": "9422301b77b603bfc8c2ed20ceb2e99e5ff95c756dbe58f3aa3ef5cfe3f2a40d",
+  "wordpress-user-extra-fields/CVE-2025-67579.yaml": "a5bc24d13fe7b263e5f0c359c6a4864a9c2d71c1f6c569d90455d0c7ad8f5e49",
+  "wordpress-constant-contact-woocommerce/CVE-2025-67580.yaml": "9b5a3de61560d5ca6dc46b3d3fa9a9d2ffc3977d98d89b11c11bed79af44b398",
+  "wordpress-truebooker/CVE-2025-67581.yaml": "377096d36190a58caded19088683980f605f1dcfeacc4c66c483d0b03df3b98f",
   "wordpress-aftership-tracking/CVE-2025-58201.yaml": "446a573dd4d70efce1d8f27b7c3c6c8423e941abcd05331d8562eacea0f21afe",
   "wordpress-buddyforms/CVE-2025-62973.yaml": "6370e51bd9dfbbe20af16ae9e2ffdb3ea4457843c0671b8c2199a0aef7f7a73f",
   "wordpress-everest-backup/CVE-2025-62946.yaml": "a3eee5625376a3efa142bdffb88c225ad917499f3f899d2e87cc1fac192da68c",
