@@ -7452,7 +7452,7 @@ group "default" {
     "wp-spicy-blogroll-lfi-mock",
     "wp-spider-calendar-mock",
     "wp-spider-calendar-sqli-mock",
-    "wp-ssa-embed-admin-mock",
+    "wp-ssa-13754-mock",
     "wp-ssl-wireless-sms-mock",
     "wp-ssrf-lot6429-mock",
     "wp-stats-dashboard-mock",
@@ -74537,12 +74537,12 @@ target "wp-spider-calendar-sqli-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
-target "wp-ssa-embed-admin-mock" {
-  name       = "wp-ssa-embed-admin-mock-${variant}"
+target "wp-ssa-13754-mock" {
+  name       = "wp-ssa-13754-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
-  context    = "../docker/wp-ssa-embed-admin-mock"
+  context    = "../docker/wp-ssa-13754-mock"
   dockerfile = "Dockerfile.${variant}"
-  tags       = ["noctis/wp-ssa-embed-admin-mock:${variant}"]
+  tags       = ["noctis/wp-ssa-13754-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Breadcrumb NavXT block mock (CVE-2025-13842). MOCK_VARIANT: noblock, inner (block on a page only), cached (query string ignored), other."""
+"""Breadcrumb NavXT block mock (CVE-2025-13842). MOCK_VARIANT: noblock, inner (block on a page only), cached (query string ignored), pretext (link before the trail), other."""
 import json
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -12,12 +12,13 @@ VARIANT = os.environ.get("MOCK_VARIANT", "")
 PREFIX = os.environ.get("MOCK_PREFIX", "")
 VERSION = "7.5.0" if VULN else "7.5.1"
 README = "=== Breadcrumb NavXT ===\nStable tag: %s\n\n== Changelog ==\n\n= %s =\n* Update\n" % (VERSION, VERSION)
+PRETEXT = '<a href="/">Start</a>:' if VARIANT == "pretext" else ""
 ITEM = '<span property="itemListElement" typeof="ListItem"><span class="current-item" property="name">Public</span></span>'
 
 
 def page(trail):
     return ('<html><body><div class="breadcrumbs wp-block-bcn-breadcrumb-trail" typeof="BreadcrumbList">\n'
-            '\t<span></span>\n\t%s</div></body></html>' % trail)
+            '\t<span>%s</span>\n\t%s</div></body></html>' % (PRETEXT, trail))
 
 
 class Handler(BaseHTTPRequestHandler):

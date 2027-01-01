@@ -36077,7 +36077,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-spider-calendar-sqli-mock
 - wordpress/wp-spider-calendar-sql-injection
 
-## wp-ssa-embed-admin-mock
+## wp-ssa-13754-mock
 - wordpress-simply-schedule-appointments/CVE-2025-13754
 
 ## wp-ssl-wireless-sms-mock
