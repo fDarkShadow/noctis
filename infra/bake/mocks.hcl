@@ -5297,6 +5297,7 @@ group "default" {
     "simple-flash-video-xss-mock",
     "simple-form-ajax-mock",
     "simple-form-mock",
+    "simple-icons-mock",
     "simple-invoices-4932-mock",
     "simple-job-board-ajax-mock",
     "simple-job-script-mock",
@@ -6456,6 +6457,7 @@ group "default" {
     "wordpress-2025-lot6324-mock",
     "wordpress-2025-lot6422-mock",
     "wordpress-2025-lot6486-mock",
+    "wordpress-2025-lot6490-mock",
     "wordpress-2026-lot112-mock",
     "wordpress-2026-lot128-mock",
     "wordpress-2026-lot139-mock",
@@ -7133,6 +7135,7 @@ group "default" {
     "wp-arforms-biagiotti-mock",
     "wp-aspose-mock",
     "wp-authz-eduma-spotlight-slazzer-mock",
+    "wp-authz-lot6499-mock",
     "wp-ays-ymc-2025-mock",
     "wp-background-animation-blocks-lfi-mock",
     "wp-baiduseo-mock",
@@ -7557,6 +7560,7 @@ group "default" {
     "wp-wpbookit-mock",
     "wp-wpml-mock",
     "wp-wpstickybar-mock",
+    "wp-ws-form-config-mock",
     "wp-xss-lot5303-mock",
     "wp-xss-lot6194-mock",
     "wp-xss-lot6212-mock",
@@ -55244,6 +55248,15 @@ target "simple-form-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "simple-icons-mock" {
+  name       = "simple-icons-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/simple-icons-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/simple-icons-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "simple-invoices-4932-mock" {
   name       = "simple-invoices-4932-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -65628,6 +65641,15 @@ target "wordpress-2025-lot6486-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-2025-lot6490-mock" {
+  name       = "wordpress-2025-lot6490-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-2025-lot6490-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-2025-lot6490-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-2026-lot112-mock" {
   name       = "wordpress-2026-lot112-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -71721,6 +71743,15 @@ target "wp-authz-eduma-spotlight-slazzer-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wp-authz-lot6499-mock" {
+  name       = "wp-authz-lot6499-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-authz-lot6499-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-authz-lot6499-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wp-ays-ymc-2025-mock" {
   name       = "wp-ays-ymc-2025-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -75534,6 +75565,15 @@ target "wp-wpstickybar-mock" {
   context    = "../docker/wp-wpstickybar-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-wpstickybar-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-ws-form-config-mock" {
+  name       = "wp-ws-form-config-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-ws-form-config-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-ws-form-config-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
