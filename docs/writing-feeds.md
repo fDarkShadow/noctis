@@ -138,6 +138,9 @@ Expression helpers available in `match`/`script` include string/regex/byte funct
 > `body.contains(token)`, not `body.contains("{{token}}")` (a spliced-in value could rewrite the
 > expression). `scripts/check_feeds.py` rejects a template in a `condition:`.
 
+`scripts/check_feeds.py` also rejects anything the engine does not know: an unknown key, a step
+field its action does not read, a variable nothing sets, a field a stored result does not have.
+
 ## Loops
 
 `loop:` on a step runs it, with every following step that has no `loop:` of its own (up to a
