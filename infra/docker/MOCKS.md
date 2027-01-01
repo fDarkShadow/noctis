@@ -362,6 +362,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - advantech/CVE-2024-50374
 - advantech/CVE-2024-50375
 
+## advantech-iview-mock
+- advantech-iview/CVE-2025-41442
+- advantech-iview/CVE-2025-53397
+- advantech-iview/CVE-2025-53519
+
 ## advantech-mesr901-mock
 - advantech/CVE-2017-7909
 
@@ -4504,6 +4509,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-addonify-wishlist/CVE-2025-68024
 - wordpress-conveythis-translate/CVE-2025-68021
 - wordpress-ghl-wizard/CVE-2025-68026
+
+## cve-2025-lot6452-mock
+- wordpress-analytify/CVE-2025-12521
+- wordpress-locker-content/CVE-2025-12525
+- wordpress-sureforms/CVE-2025-12536
+- wordpress-woocommerce-checkout-manager/CVE-2025-12500
+- wordpress-woocommerce-google-adwords-conversion-tracking-tag/CVE-2025-12545
 
 ## cve-2026-lot165-mock
 - elex-request-a-quote/CVE-2026-14962
@@ -19847,6 +19859,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-elementskit-lite/CVE-2025-0968
 - wordpress-vidorev-extensions/CVE-2025-0955
 
+## lot6443-wp-mock
+- wordpress-depicter/CVE-2025-11370
+- wordpress-learnpress/CVE-2025-11368
+- wordpress-tutor-lms/CVE-2025-11564
+- wordpress-webp-express/CVE-2025-11379
+- wordpress-woo-product-filter/CVE-2025-11269
+
 ## lot654-multi-mock
 - joomla-balbooa-forms/CVE-2021-47930
 - opencart-tmd-vendor-system/CVE-2021-47928
@@ -25863,6 +25882,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## punbb-install-xss-mock
 - punbb/install-xss-version
 - punbb/search-dropdown-info-disclosure
+
+## puneethreddy-register-xss-mock
+- online-shopping-system-advanced/CVE-2025-51971
+- puneethreddy-event-management/CVE-2025-56605
 
 ## puppet-enterprise-detect-mock
 - puppet-enterprise/puppet-enterprise-detect
@@ -35697,6 +35720,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-miniorange-oauth-client/CVE-2025-10753
 - wordpress-powerbi-embed-reports/CVE-2025-10750
 - wordpress-reviewx/CVE-2025-10734
+
+## wp-lot6445-mock
+- wordpress-media-library-assistant/CVE-2025-11738
+- wordpress-paid-member-subscriptions/CVE-2025-11835
+- wordpress-tokenico/CVE-2025-11771
+- wordpress-woo-smart-quick-view/CVE-2025-11741
+- wordpress-wplegalpages/CVE-2025-11816
 
 ## wp-lot6460-mock
 - wordpress-appointment-booking-calendar/CVE-2025-13317
