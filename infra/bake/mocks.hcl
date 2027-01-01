@@ -288,6 +288,7 @@ group "default" {
     "apc-ups-http-detect-mock",
     "apc-web-default-credentials-mock",
     "ape-volo-admin-mock",
+    "apeman-id71-mock",
     "aperisolve-mock",
     "apexis-tutk-mock",
     "aphpkb-4212-mock",
@@ -1173,6 +1174,7 @@ group "default" {
     "cve-2025-lot6282-mock",
     "cve-2025-lot6321-mock",
     "cve-2025-lot6452-mock",
+    "cve-2025-lot6455-mock",
     "cve-2025-lot6464-mock",
     "cve-2026-lot165-mock",
     "cve-2026-lot231-mock",
@@ -2007,6 +2009,7 @@ group "default" {
     "ftpxq-mock",
     "fudforum-mock",
     "fuguhub-mock",
+    "fui-docpro-amm-eri-cbs-wp-mock",
     "fujifilm-printer-http-detect-mock",
     "fujitsu-kvm-default-credentials-mock",
     "fullcliente-vform-mock",
@@ -2689,6 +2692,7 @@ group "default" {
     "jetelements-39447-mock",
     "jetengine-4352-mock",
     "jetengine-56068-mock",
+    "jetformbuilder-11991-mock",
     "jetformbuilder-12793-mock",
     "jethost-total-care-mock",
     "jetmenu-26953-mock",
@@ -3291,6 +3295,7 @@ group "default" {
     "lot6432-mock",
     "lot6437-wp-mock",
     "lot6443-wp-mock",
+    "lot6462-wp-mock",
     "lot654-multi-mock",
     "lot678-sqli-mock",
     "lot682-sqli-mock",
@@ -5220,6 +5225,7 @@ group "default" {
     "shariff-4098-mock",
     "sharp-mx-m850-mock",
     "sharp-printer-http-detect-mock",
+    "shelf-planner-mock",
     "shellshock-mock",
     "shibboleth-sp-mock",
     "shiftcontroller-mock",
@@ -7365,6 +7371,7 @@ group "default" {
     "wp-lot6440-mock",
     "wp-lot6441-mock",
     "wp-lot6445-mock",
+    "wp-lot6453-mock",
     "wp-lot6454-mock",
     "wp-lot711-2026-mock",
     "wp-ltl-status-reflect-mock",
@@ -10372,6 +10379,15 @@ target "ape-volo-admin-mock" {
   context    = "../docker/ape-volo-admin-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ape-volo-admin-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "apeman-id71-mock" {
+  name       = "apeman-id71-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/apeman-id71-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/apeman-id71-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -18302,6 +18318,15 @@ target "cve-2025-lot6452-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "cve-2025-lot6455-mock" {
+  name       = "cve-2025-lot6455-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cve-2025-lot6455-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cve-2025-lot6455-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "cve-2025-lot6464-mock" {
   name       = "cve-2025-lot6464-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -25761,6 +25786,15 @@ target "fuguhub-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "fui-docpro-amm-eri-cbs-wp-mock" {
+  name       = "fui-docpro-amm-eri-cbs-wp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/fui-docpro-amm-eri-cbs-wp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/fui-docpro-amm-eri-cbs-wp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "fujifilm-printer-http-detect-mock" {
   name       = "fujifilm-printer-http-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -31863,6 +31897,15 @@ target "jetengine-56068-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "jetformbuilder-11991-mock" {
+  name       = "jetformbuilder-11991-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/jetformbuilder-11991-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/jetformbuilder-11991-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "jetformbuilder-12793-mock" {
   name       = "jetformbuilder-12793-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -37251,6 +37294,15 @@ target "lot6443-wp-mock" {
   context    = "../docker/lot6443-wp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/lot6443-wp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "lot6462-wp-mock" {
+  name       = "lot6462-wp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lot6462-wp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lot6462-wp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -54500,6 +54552,15 @@ target "sharp-printer-http-detect-mock" {
   context    = "../docker/sharp-printer-http-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sharp-printer-http-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "shelf-planner-mock" {
+  name       = "shelf-planner-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/shelf-planner-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/shelf-planner-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -73752,6 +73813,15 @@ target "wp-lot6445-mock" {
   context    = "../docker/wp-lot6445-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-lot6445-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-lot6453-mock" {
+  name       = "wp-lot6453-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-lot6453-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-lot6453-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

@@ -994,6 +994,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ape-volo-admin-mock
 - ape-volo-admin/CVE-2026-120442
 
+## apeman-id71-mock
+- apeman/CVE-2025-11852
+
 ## aperisolve-mock
 - aperisolve/CVE-2026-34977
 
@@ -4533,6 +4536,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-woocommerce-checkout-manager/CVE-2025-12500
 - wordpress-woocommerce-google-adwords-conversion-tracking-tag/CVE-2025-12545
 
+## cve-2025-lot6455-mock
+- wordpress-dokan-pro/CVE-2025-12809
+- wordpress-new-user-approve/CVE-2025-12770
+- wordpress-tainacan/CVE-2025-12747
+- wordpress-ultimate-member-widgets-for-elementor/CVE-2025-12778
+- wordpress-yith-woocommerce-wishlist/CVE-2025-12777
+
 ## cve-2025-lot6464-mock
 - wordpress-learnpress/CVE-2025-13956
 - wordpress-learnpress/CVE-2025-13964
@@ -7507,6 +7517,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## fuguhub-mock
 - fuguhub/CVE-2025-65790
+
+## fui-docpro-amm-eri-cbs-wp-mock
+- wordpress-add-multiple-marker/CVE-2025-11999
+- wordpress-course-booking-system/CVE-2025-12042
+- wordpress-document-pro-elementor/CVE-2025-11997
+- wordpress-eri-file-library/CVE-2025-12041
+- wordpress-find-unused-images/CVE-2025-11996
 
 ## fujifilm-printer-http-detect-mock
 - fujifilm-printer/fujifilm-printer-http-detect
@@ -17502,6 +17519,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-jet-engine/CVE-2026-52706
 - wordpress-jet-engine/CVE-2026-56068
 
+## jetformbuilder-11991-mock
+- jetformbuilder/CVE-2025-11991
+
 ## jetformbuilder-12793-mock
 - jetformbuilder/CVE-2026-12793
 
@@ -19889,6 +19909,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-tutor-lms/CVE-2025-11564
 - wordpress-webp-express/CVE-2025-11379
 - wordpress-woo-product-filter/CVE-2025-11269
+
+## lot6462-wp-mock
+- wordpress-guest-support/CVE-2025-13660
+- wordpress-helloprint/CVE-2025-13666
+- wordpress-unify/CVE-2025-13529
+- wordpress-wp-social/CVE-2025-13620
+- wordpress-zigaform-calculator/CVE-2025-13696
 
 ## lot654-multi-mock
 - joomla-balbooa-forms/CVE-2021-47930
@@ -27382,6 +27409,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sharp-printer-http-detect-mock
 - sharp-mx/sharp-printer-http-detect
 
+## shelf-planner-mock
+- shelf-planner/CVE-2025-11891
+- shelf-planner/CVE-2025-11894
+
 ## shellshock-mock
 - shellshock/CVE-2014-6271
 
@@ -32189,6 +32220,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-crypto-tool-mock
 - wordpress-crypto-tool/CVE-2024-9988
 - wordpress-crypto-tool/CVE-2024-9989
+- wordpress-crypto-tool/CVE-2025-11986
 
 ## wordpress-custom-api-generator-mock
 - wordpress-custom-api-generator/CVE-2025-5288
@@ -35767,6 +35799,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-tokenico/CVE-2025-11771
 - wordpress-woo-smart-quick-view/CVE-2025-11741
 - wordpress-wplegalpages/CVE-2025-11816
+
+## wp-lot6453-mock
+- wordpress-kiotvietsync/CVE-2025-12676
+- wordpress-mxchat/CVE-2025-12585
+- wordpress-reuters-direct/CVE-2025-12579
+- wordpress-woo-quickview/CVE-2025-12584
+- wordpress-wp-members/CVE-2025-12648
 
 ## wp-lot6454-mock
 - wordpress-g-ffl-cockpit/CVE-2025-12720
