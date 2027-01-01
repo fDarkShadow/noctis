@@ -3,7 +3,7 @@
 
 PRODUCT: norebro, avada, youtube, thermometer, onpay or other. VERSION: release announced (defaults to the last affected
 one in the vuln image, to the fixed one in the patched image). PREFIX: WordPress sub-directory.
-README: "off" hides readme.txt. ASSETS (norebro): "own" or "libs" on the home page.
+README: "off" hides readme.txt. ASSETS (norebro): "own" or "libs" on the home page; ASSETS_VERSION: release its own asset announces (defaults to VERSION).
 AJAX (youtube): open (feed location action answers) or off (admin-ajax answers 400 "0", as 2.6.1 does).
 """
 import os
@@ -55,7 +55,7 @@ class Handler(BaseHTTPRequestHandler):
         if PRODUCT == "avada" and path == "/wp-content/themes/Avada/style.css":
             return self._send(200, f"/*\nTheme Name: Avada\nVersion: {VERSION}\n*/\n", "text/css")
         if PRODUCT == "norebro" and path == "/":
-            asset = f"js/norebro-extra.js?ver={VERSION}" if ASSETS == "own" else "assets/swiper/swiper.min.js?ver=1.4.0"
+            asset = f"js/norebro-extra.js?ver={os.environ.get('ASSETS_VERSION') or VERSION}" if ASSETS == "own" else "assets/swiper/swiper.min.js?ver=1.4.0"
             return self._send(200, f"<html><script src=\"{PREFIX}/wp-content/plugins/norebro-extra/{asset}\"></script></html>")
         return self._send(404, "Not found", "text/plain")
 
