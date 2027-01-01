@@ -11,6 +11,7 @@
 //! arities are registered.
 
 use std::cell::RefCell;
+use std::cmp::Ordering;
 use std::collections::HashMap;
 use std::rc::Rc;
 use std::sync::LazyLock;
@@ -259,11 +260,24 @@ fn distro_backport(banner: &str, fixes: &str) -> String {
         ))
         .expect("valid regex")
     });
+    static CODENAME: LazyLock<Regex> = LazyLock::new(|| {
+        Regex::new(concat!(
+            "~(etch|lenny|squeeze|wheezy|jessie|stretch|buster|bullseye|bookworm|trixie|forky|",
+            "sid|lucid|precise|trusty|utopic|vivid|wily|xenial|yakkety|zesty|artful|bionic|",
+            "cosmic|disco|eoan|focal|groovy|hirsute|impish|jammy|kinetic|lunar|mantic|noble|",
+            "oracular|plucky|questing|resolute|saucy)$"
+        ))
+        .expect("valid regex")
+    });
+    let bind_revision;
     let (version, distribution, revision) = if let Some(c) = MYSQL.captures(banner) {
         let revision = c.get(2).map_or("", |m| m.as_str());
-        // MariaDB.org builds (`+maria~`) ship each upstream release as is.
-        if revision.is_empty() || banner.contains("+maria") {
-            let named = DISTRO.is_match(banner) && !banner.contains("+maria");
+        // MariaDB.org builds (`+maria~`, or a revision ending in a release codename, such
+        // as `1~jammy`, unlike Debian's and Ubuntu's MariaDB packages) ship each
+        // upstream release as is.
+        let vendor = banner.contains("+maria") || CODENAME.is_match(revision);
+        if revision.is_empty() || vendor {
+            let named = DISTRO.is_match(banner) && !vendor;
             return if named { "unknown" } else { "upstream" }.into();
         }
         let distribution = if revision.contains("ubuntu") {
@@ -293,10 +307,12 @@ fn distro_backport(banner: &str, fixes: &str) -> String {
         (c.get(1).map(|m| m.as_str()), Some(distribution), revision)
     } else if let Some(c) = BIND.captures(banner) {
         let revision = c.get(2).map_or("", |m| m.as_str());
+        // `version.bind` may print the `~` of a package revision as `_`.
+        bind_revision = revision.replace('_', "~");
         (
             c.get(1).map(|m| m.as_str()),
             c.get(3).map(|m| m.as_str()),
-            revision,
+            bind_revision.as_str(),
         )
     } else if let Some(c) = BANNER.captures(banner) {
         let suffix = c.get(3).map_or("", |m| m.as_str());
@@ -320,8 +336,6 @@ fn distro_backport(banner: &str, fixes: &str) -> String {
     if !revision.starts_with(|c: char| c.is_ascii_digit()) {
         return "unknown".into();
     }
-    let suffix_revision = revision.to_string();
-    let revision = revision_numbers(revision);
     // Banners that differ from the version the trackers list: Debian's 10.0p1 package
     // announces 10.0p2 (package-versioning.patch), Ubuntu 14.04's 6.6p1 announces 6.6.1p1.
     let upstream = match version {
@@ -329,7 +343,7 @@ fn distro_backport(banner: &str, fixes: &str) -> String {
         "6.6.1p1" => "6.6p1",
         v => v,
     };
-    let series = release_series(&suffix_revision);
+    let series = release_series(revision);
     let fixed = fixes.split(';').any(|entry| {
         let mut parts = entry.split_whitespace();
         let (Some(fam), Some(version), Some(first)) = (parts.next(), parts.next(), parts.next())
@@ -345,12 +359,10 @@ fn distro_backport(banner: &str, fixes: &str) -> String {
             return false;
         }
         if version == upstream {
-            return first == "*" || revision >= revision_numbers(first);
+            return first == "*" || dpkg_cmp(revision, first) != Ordering::Less;
         }
         // A release that moved to a newer upstream version after the fix carries it too.
-        series.is_some()
-            && other == series
-            && revision_numbers(version) < revision_numbers(upstream)
+        series.is_some() && other == series && version_numbers(version) < version_numbers(upstream)
     });
     if fixed { "fixed" } else { "unfixed" }.into()
 }
@@ -363,10 +375,42 @@ fn release_series(revision: &str) -> Option<&str> {
     SERIES.find(revision).map(|m| m.as_str())
 }
 
-/// The numbers of a package revision, in order: `2+deb12u10` → `[2, 12, 10]`. Enough to
-/// order the security uploads of one upstream version (`3ubuntu0.9` < `3ubuntu0.10`).
-fn revision_numbers(revision: &str) -> Vec<u64> {
-    revision
+/// Orders two package revisions as `dpkg --compare-versions` does: `~` sorts before
+/// everything, even the end (`1~jammy` < `1`), letters before other characters, and runs
+/// of digits compare as numbers (`3ubuntu0.9` < `3ubuntu0.10`).
+fn dpkg_cmp(a: &str, b: &str) -> Ordering {
+    // Rank of a byte in a non-digit run; a digit ends the run like the end of the string.
+    let rank = |c: Option<&u8>| match c {
+        Some(b'~') => -1,
+        Some(c) if c.is_ascii_alphabetic() => i32::from(*c),
+        Some(c) if !c.is_ascii_digit() => i32::from(*c) + 256,
+        _ => 0,
+    };
+    let text = |c: Option<&u8>| c.is_some_and(|c| !c.is_ascii_digit());
+    let digits = |s: &[u8]| s.iter().take_while(|c| c.is_ascii_digit()).count();
+    let (mut a, mut b) = (a.as_bytes(), b.as_bytes());
+    while !a.is_empty() || !b.is_empty() {
+        while text(a.first()) || text(b.first()) {
+            match rank(a.first()).cmp(&rank(b.first())) {
+                Ordering::Equal => (a, b) = (&a[1..], &b[1..]),
+                other => return other,
+            }
+        }
+        let (x, rest_a) = a.split_at(digits(a));
+        let (y, rest_b) = b.split_at(digits(b));
+        let zeros = |s: &[u8]| s.iter().take_while(|c| **c == b'0').count();
+        let (x, y) = (&x[zeros(x)..], &y[zeros(y)..]);
+        match x.len().cmp(&y.len()).then_with(|| x.cmp(y)) {
+            Ordering::Equal => (a, b) = (rest_a, rest_b),
+            other => return other,
+        }
+    }
+    Ordering::Equal
+}
+
+/// The numbers of an upstream version, in order: `9.18.28` → `[9, 18, 28]`.
+fn version_numbers(version: &str) -> Vec<u64> {
+    version
         .split(|c: char| !c.is_ascii_digit())
         .filter_map(|n| n.parse().ok())
         .collect()
@@ -598,6 +642,30 @@ mod tests {
     }
 
     #[test]
+    fn dpkg_cmp_orders_like_dpkg() {
+        let ascending = [
+            "1~~",
+            "1~",
+            "1~bpo11+1",
+            "1~jammy",
+            "1",
+            "1sarge1",
+            "1+deb12u1~deb11u1",
+            "1+deb12u1",
+            "1+deb12u9",
+            "1+deb12u10",
+            "1.1",
+            "2",
+            "10",
+        ];
+        for pair in ascending.windows(2) {
+            assert_eq!(dpkg_cmp(pair[0], pair[1]), Ordering::Less, "{pair:?}");
+            assert_eq!(dpkg_cmp(pair[1], pair[0]), Ordering::Greater, "{pair:?}");
+        }
+        assert_eq!(dpkg_cmp("0ubuntu0.04", "0ubuntu0.4"), Ordering::Equal);
+    }
+
+    #[test]
     fn wp_hide_core_version_only_renames_plugin_and_theme_assets() {
         let page = r#"<meta name="generator" content="WordPress 6.4.2" />
 <script src="/wp-includes/js/jquery/jquery.min.js?ver=3.7.1"></script>
@@ -661,6 +729,12 @@ Version: 6.4.2"#;
         assert_eq!(status("5.0.22-Debian_0ubuntu6.06.15-log"), "fixed");
         assert_eq!(status("5.0.22-Debian_0ubuntu6.06.3"), "unfixed");
         assert_eq!(status("5.7.42-log"), "upstream");
+        let first = "deb 10.5.11 1; ubuntu 5.5.52 0ubuntu0.14.04.1";
+        let tilde = |b: &str| distro_backport(&format!("MySQL/{b}"), first);
+        assert_eq!(tilde("10.5.11-MariaDB-1~jammy"), "upstream");
+        assert_eq!(tilde("10.5.11-MariaDB-1~bpo11+1"), "unfixed");
+        assert_eq!(tilde("10.5.11-MariaDB-1"), "fixed");
+        assert_eq!(tilde("10.5.10-MariaDB-1"), "unfixed");
         let woody = "deb 4.0.24 10sarge2";
         let banner = "MySQL/4.0.24_Debian-10sarge2-log";
         assert_eq!(distro_backport(banner, woody), "fixed");
@@ -683,6 +757,8 @@ Version: 6.4.2"#;
         let trixie = "deb 10.0p1 7+deb13u3";
         let banner = "SSH-2.0-OpenSSH_10.0p2 Debian-7+deb13u4";
         assert_eq!(distro_backport(banner, trixie), "fixed");
+        assert_eq!(status("9.2p1 Debian-2+deb12u10~bpo11+1"), "unfixed");
+        assert_eq!(status("9.2p1 Debian-2+deb12u11~deb11u1"), "fixed");
         let trusty = "ubuntu 6.6p1 2ubuntu2.8";
         let banner = "SSH-2.0-OpenSSH_6.6.1p1 Ubuntu-2ubuntu2.13";
         assert_eq!(distro_backport(banner, trusty), "fixed");
@@ -722,7 +798,10 @@ Version: 6.4.2"#;
         let check = |b: &str| distro_backport(b, bind);
         assert_eq!(check("9.18.16-1~deb12u1-Debian"), "fixed");
         assert_eq!(check("9.18.16-1_deb12u2-Debian"), "fixed");
-        assert_eq!(check("9.18.16-1-Debian"), "unfixed");
+        // `~` sorts first: the unsuffixed `1` is newer than its `1~deb12u1` rebuild.
+        assert_eq!(check("9.18.16-1-Debian"), "fixed");
+        assert_eq!(check("9.18.16-1~bpo11+1-Debian"), "unfixed");
+        assert_eq!(check("9.18.16-1~deb11u1-Debian"), "unfixed");
         assert_eq!(check("9.11.3-1ubuntu1.18-Ubuntu"), "unfixed");
         assert_eq!(check("9.11.3-1ubuntu1.19+esm2-Ubuntu"), "fixed");
         let moved = "ubuntu 9.18.28 0ubuntu0.22.04.1; deb 9.18.28 1~deb12u2";
