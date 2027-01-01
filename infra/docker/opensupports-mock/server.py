@@ -52,7 +52,7 @@ class Handler(BaseHTTPRequestHandler):
             return self.do_GET()
         if path == "/api/system/installation-done":
             return self._send(200, '{"status":"success","data":1}')
-        if path == "/api/system/get-logs":
+        if path == "/api/system/get-api-keys":
             return self._send(200, fail("NO_PERMISSION"))
         if path == "/api/system/test-smtp":
             return self._send(200, fail("SMTP_CONNECTION" if VULN else "NO_PERMISSION"))
