@@ -7118,6 +7118,7 @@ group "default" {
     "wordpress-wp-autokeyword-mock",
     "wordpress-wp-church-donation-mock",
     "wordpress-wp-clone-any-post-type-31872-mock",
+    "wordpress-wp-cta-8152-mock",
     "wordpress-wp-event-manager-32225-mock",
     "wordpress-wp-helper-lite-32595-mock",
     "wordpress-wp-job-portal-mock",
@@ -71665,6 +71666,15 @@ target "wordpress-wp-clone-any-post-type-31872-mock" {
   context    = "../docker/wordpress-wp-clone-any-post-type-31872-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-wp-clone-any-post-type-31872-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-wp-cta-8152-mock" {
+  name       = "wordpress-wp-cta-8152-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-wp-cta-8152-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-wp-cta-8152-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
