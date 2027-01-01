@@ -19824,6 +19824,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-video-sidebar-widget/CVE-2025-3098
 - yii/CVE-2025-32027
 
+## lot6432-mock
+- nocodb/CVE-2025-27506
+- wordpress-6storage-rentals/CVE-2025-67623
+- wordpress-hr-management-lite/CVE-2025-69022
+- wordpress-kerge-theme/CVE-2025-67989
+
 ## lot6437-wp-mock
 - wordpress-elementskit-lite/CVE-2025-0968
 - wordpress-vidorev-extensions/CVE-2025-0955
@@ -29861,6 +29867,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-multiple-shipping-billing-address/CVE-2025-26875
 - wordpress-ulisting/CVE-2025-25150
 
+## ultimate-member-0318-mock
+- wordpress-ultimate-member/CVE-2025-0318
+
 ## ultimate-member-1702-mock
 - wordpress-ultimate-member/CVE-2025-1702
 
@@ -35666,6 +35675,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-download-after-email/CVE-2025-54743
 - wordpress-shopmagic/CVE-2025-59578
 - wordpress-sureforms/CVE-2025-5921
+
+## wp-lot6441-mock
+- wordpress-elementinvader/CVE-2025-10873
+- wordpress-felan-framework/CVE-2025-10849
+- wordpress-miniorange-oauth-client/CVE-2025-10753
+- wordpress-powerbi-embed-reports/CVE-2025-10750
+- wordpress-reviewx/CVE-2025-10734
 
 ## wp-lot711-2026-mock
 - wordpress-apptha-slider-gallery/CVE-2017-20248
