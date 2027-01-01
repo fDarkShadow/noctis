@@ -65,24 +65,11 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(data)
 
-    def _admin_post(self, query):
-        """BBP Core approval handler: redirects anonymous callers up to 1.4.1. VARIANT catchall redirects always."""
-        acts = VULN and VARIANT != "inactive" and "bbpc_approve_topic_id=" in query
-        if acts or VARIANT == "catchall":
-            self.send_response(302)
-            self.send_header("Location", f"http://{self.headers['Host']}{PREFIX}/wp-admin/admin.php?page=bbp-core")
-            self.send_header("Content-Length", "0")
-            self.end_headers()
-        else:
-            self._send(200, "")
-
     def do_GET(self):
-        path, _, query = self.path.partition("?")
+        path = self.path.split("?")[0]
         asset_only = VARIANT in ("asset", "libs")
         if path == f"{PREFIX}/wp-content/plugins/{PRODUCT}/{PRODUCTS[PRODUCT][0]}" and not asset_only:
             self._send(200, readme())
-        elif PRODUCT == "bbp-core" and path == f"{PREFIX}/wp-admin/admin-post.php":
-            self._admin_post(query)
         elif path == f"{PREFIX}/" and asset_only:
             self._send(200, home(), "text/html")
         else:
