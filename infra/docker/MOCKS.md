@@ -20298,6 +20298,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mailerlite-2797-mock
 - wordpress-official-mailerlite-sign-up-forms/CVE-2024-2797
 
+## mailform-pro-mock
+- mailform-pro/CVE-2025-41441
+
 ## mailgust-mock
 - mailgust/CVE-2005-3063
 
@@ -29114,6 +29117,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - tautulli/CVE-2026-31831
 - tautulli/tautulli-image-path-traversal
 
+## taxi-cool-author-box-evently-mock
+- wordpress-cool-author-box/CVE-2025-30830
+- wordpress-ecab-taxi-booking-manager/CVE-2025-30839
+- wordpress-terms-conditions-per-product/CVE-2025-30866
+- wordpress-timetics/CVE-2025-30828
+- wordpress-wpevently/CVE-2025-30887
+
 ## tbea-tlogger-mock
 - tbea-tlogger/CVE-2025-13294
 - tbea-tlogger/CVE-2025-15681
@@ -29136,6 +29146,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## tcman-gim-40664-mock
 - tcman-gim/CVE-2025-40664
+
+## tcman-gim-41012-mock
+- tcman-gim/CVE-2025-41012
 
 ## tcman-gim-mock
 - tcman-gim/CVE-2025-40620
@@ -33579,6 +33592,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-material-dashboard-6079-mock
 - wordpress-material-dashboard/CVE-2026-6079
+
+## wordpress-mediavine-control-panel-mock
+- wordpress-mediavine-control-panel/CVE-2025-39556
 
 ## wordpress-melhor-envio-13820-mock
 - wordpress-melhor-envio/CVE-2024-13820
