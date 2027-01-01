@@ -362,6 +362,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - advantech/CVE-2024-50374
 - advantech/CVE-2024-50375
 
+## advantech-iview-mock
+- advantech-iview/CVE-2025-41442
+- advantech-iview/CVE-2025-53397
+- advantech-iview/CVE-2025-53519
+
 ## advantech-mesr901-mock
 - advantech/CVE-2017-7909
 
@@ -11073,6 +11078,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-youmax-channel-embeds-for-youtube-businesses/CVE-2025-23634
 - wordpress-zarinpal-paid-downloads/CVE-2024-13543
 - wordpress-zikzag-core/CVE-2025-49886
+- wordpress-zip-attachments/CVE-2025-11701
 - wordpress-zita/CVE-2024-54369
 - wordpress-zorka-theme/CVE-2025-69096
 - wordpress-zynith-seo/CVE-2024-32562
@@ -23400,6 +23406,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ocean12-membership-mock
 - ocean12-membership-manager/CVE-2008-6371
 
+## oceanpayment-wp-mock
+- wordpress-oceanpayment-creditcard/CVE-2025-11728
+
 ## ocportal-mock
 - ocportal/CVE-2012-1471
 
@@ -25884,6 +25893,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## punbb-install-xss-mock
 - punbb/install-xss-version
 - punbb/search-dropdown-info-disclosure
+
+## puneethreddy-register-xss-mock
+- online-shopping-system-advanced/CVE-2025-51971
+- puneethreddy-event-management/CVE-2025-56605
 
 ## puppet-enterprise-detect-mock
 - puppet-enterprise/puppet-enterprise-detect
@@ -37131,6 +37144,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## zimbra-mock
 - zimbra/CVE-2024-45519
+
+## zip-attachments-wp-mock
+- wordpress-zip-attachments/CVE-2025-11692
 
 ## zipcode-protect-mock
 - wordpress-zip-code-content-protection/CVE-2025-14353

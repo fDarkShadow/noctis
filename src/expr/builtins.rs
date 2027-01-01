@@ -193,10 +193,11 @@ fn with_param(params: Map, name: &str, value: Dynamic) -> String {
 /// What a package revision printed in an SSH identification string says about one flaw.
 /// Distributions backport fixes and keep the upstream version, so a feed that compares the
 /// upstream version has to ask before reporting:
-/// - `"upstream"`: no distribution suffix, the version comparison stands;
+/// - `"upstream"`: no distribution named, the version comparison stands;
 /// - `"unfixed"`: a Debian / Raspbian / Ubuntu revision older than every fixed one;
 /// - `"fixed"`: that revision carries the fix (or the release never had the flaw);
-/// - `"unknown"`: a distribution that backports but prints no comparable revision.
+/// - `"unknown"`: a distribution that backports but prints no comparable revision (FreeBSD,
+///   and every distribution build of Exim, ProFTPD and Apache httpd).
 ///
 /// `fixes` lists `<deb|ubuntu> <upstream version> <first fixed revision>` entries separated
 /// by `;`, with `*` for "no revision of this version is affected". Raspbian counts as `deb`.
@@ -207,8 +208,18 @@ fn distro_backport(banner: &str, fixes: &str) -> String {
         )
         .expect("valid regex")
     });
+    // Other servers name the distribution after their version, without a revision:
+    // `Exim 4.95 Ubuntu`, `ProFTPD 1.3.5 Server (Debian)`, `Apache/2.4.6 (CentOS)`.
+    static UNREVISED: LazyLock<Regex> = LazyLock::new(|| {
+        Regex::new(concat!(
+            r"(?:Exim |ProFTPD |Apache/)[0-9][0-9A-Za-z._]*(?: Server)? +\(?(?:Linux/)?",
+            r"(?:Debian|Raspbian|Ubuntu|FreeBSD|CentOS|Red Hat|AlmaLinux|Rocky|Amazon|Oracle|SUSE|Fedora)"
+        ))
+        .expect("valid regex")
+    });
     let Some(c) = BANNER.captures(banner) else {
-        return "upstream".into();
+        let backported = UNREVISED.is_match(banner);
+        return if backported { "unknown" } else { "upstream" }.into();
     };
     let family = match &c[2] {
         "Debian" | "Raspbian" => "deb",
@@ -464,5 +475,15 @@ mod tests {
         assert_eq!(status("9.7 FreeBSD-20240806"), "unknown");
         assert_eq!(status("9.2p1"), "upstream");
         assert_eq!(status("9.2"), "upstream");
+        let other = |b: &str| distro_backport(b, "");
+        assert_eq!(other("220 mx ESMTP Exim 4.95 Ubuntu Tue, 01"), "unknown");
+        assert_eq!(other("220 debian.lan ESMTP Exim 4.96 Tue, 01"), "upstream");
+        assert_eq!(other("220 ProFTPD 1.3.5 Server (Debian) [::1]"), "unknown");
+        assert_eq!(other("220 ProFTPD 1.3.5 Server (ftp) [::1]"), "upstream");
+        assert_eq!(other("Apache/2.4.6 (CentOS) PHP/5.4.16"), "unknown");
+        assert_eq!(other("Apache/2.4.6 (Red Hat Enterprise Linux)"), "unknown");
+        assert_eq!(other("Apache/2.4.51 (Linux/SUSE)"), "unknown");
+        assert_eq!(other("Apache/2.4.57 (Fedora Linux)"), "unknown");
+        assert_eq!(other("Apache/2.4.6 (Unix)"), "upstream");
     }
 }
