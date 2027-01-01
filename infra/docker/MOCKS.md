@@ -13997,6 +13997,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-5centscdn/CVE-2025-22326
 - wordpress-abc-crypto-checkout/CVE-2026-52695
 - wordpress-about-author/CVE-2025-30808
+- wordpress-accessibe/CVE-2025-13113
 - wordpress-accordions/CVE-2020-13644
 - wordpress-accordions/CVE-2021-24283
 - wordpress-acerola-theme/CVE-2025-31927
@@ -14118,6 +14119,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-autoptimize/CVE-2022-2635
 - wordpress-autoptimize/CVE-2022-4057
 - wordpress-autoptimize/CVE-2023-2113
+- wordpress-auxin-elements/CVE-2025-13215
 - wordpress-auxin-elements/CVE-2026-89095
 - wordpress-awesome-gallery-singsys/CVE-2025-23748
 - wordpress-awesome-hooks/CVE-2025-23539
@@ -14329,6 +14331,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-creative-mail-by-constant-contact/CVE-2022-44740
 - wordpress-creative-mail-by-constant-contact/CVE-2026-3430
 - wordpress-crelly-slider/CVE-2019-15866
+- wordpress-crm-memberships/CVE-2025-13312
 - wordpress-crm-memberships/CVE-2025-13313
 - wordpress-croprefine/CVE-2025-52734
 - wordpress-css-addons/CVE-2025-23578
@@ -14366,6 +14369,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-design-comuni-italia-theme/CVE-2025-1798
 - wordpress-designthemes-reservation/CVE-2025-64221
 - wordpress-devkit-pro/CVE-2026-14378
+- wordpress-devs-crm/CVE-2025-13093
 - wordpress-digital-license-manager/CVE-2025-2635
 - wordpress-digital-publications-by-supsystic/CVE-2024-33910
 - wordpress-distance-based-shipping-calculator/CVE-2024-56301

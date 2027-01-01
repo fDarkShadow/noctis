@@ -1,6 +1,10 @@
 {
   "nocodb/CVE-2025-27506.yaml": "bacbfdde13786076787d9fb3d6d4325413ae431a0918d24668c993dab9ea91e3",
   "wordpress-6storage-rentals/CVE-2025-67623.yaml": "5e99ee16715ebc9c33afdbba02be6d0c66f08b25e1c173dbae58dd689dc76b75",
+  "wordpress-accessibe/CVE-2025-13113.yaml": "bd79d2b873182812d9b82b817b4afdfa05975c57721a2c21176b8c74e55c3609",
+  "wordpress-auxin-elements/CVE-2025-13215.yaml": "5be303a1cedd2328aafab84f4ea51af1927e26c1750409bf3d9ebe2495d94a0a",
+  "wordpress-crm-memberships/CVE-2025-13312.yaml": "43e2f50a2883ef54727dbcc7b4a2f5f44726ce752ab88f4145c792fc418e6b54",
+  "wordpress-devs-crm/CVE-2025-13093.yaml": "5d978612c00c116b13fb0d376f71b24685ec403701b4fb45c81ee2ba42e7b45b",
   "wordpress-hr-management-lite/CVE-2025-69022.yaml": "8d5656a15aa5122a35d9e69a773fe812ed0576e8588c15516583d9efcf7ab64c",
   "wordpress-kerge-theme/CVE-2025-67989.yaml": "edd7eeab3fc1ba26580b46c9d1054c08b2931a7578fe4507045b3c7978f99c3d",
   "dell-powerscale/CVE-2025-43723.yaml": "ede503a6edf0b3829c0ee09d13f9b4c848fbd7601135ce97a39b1870de87639a",
