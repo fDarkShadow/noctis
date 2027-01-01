@@ -4,10 +4,10 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from mocklib import serve
 from urllib.parse import parse_qs
 
-# vuln: anonymous export. blocked: POST filtered. attachall: every POST sends the file. patched: 1.0.26. absent: no plugin.
+# vuln: anonymous export. legacy: 1.0.14 export field. blocked: POST filtered. attachall: every POST sends the file. patched: 1.0.26. absent: no plugin.
 MODE = os.environ.get("AGENCY_TOOLKIT_31863_MODE", "patched")
 PREFIX = os.environ.get("AGENCY_TOOLKIT_31863_PREFIX", "")
-VERSION = "1.0.24" if MODE != "patched" else "1.0.26"
+VERSION = {"patched": "1.0.26", "legacy": "1.0.14"}.get(MODE, "1.0.24")
 README = "=== Agency Toolkit ===\nContributors: x\nStable tag: " + VERSION + "\n\n== Changelog ==\n\n= " + VERSION + " =\n* Release.\n"
 
 
@@ -32,8 +32,9 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         raw = self.rfile.read(int(self.headers.get("Content-Length") or 0)).decode(errors="replace")
-        export = "agency_toolkit_export" in parse_qs(raw)
-        if self.path == PREFIX + "/" and (MODE == "attachall" or (MODE == "vuln" and export)):
+        fields = parse_qs(raw)
+        export = ("export" if MODE == "legacy" else "agency_toolkit_export") in fields
+        if self.path == PREFIX + "/" and (MODE == "attachall" or (MODE in ("vuln", "legacy") and export)):
             self._send(200, "[]", "application/json",
                        [("Content-disposition", "attachment; filename=agency-toolkit.json")])
         elif MODE == "blocked":
