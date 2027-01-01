@@ -16,8 +16,8 @@ pub struct ProcessStats {
     /// Bytes read from / written to storage (page cache hits are not counted).
     pub disk_read_bytes: Option<u64>,
     pub disk_write_bytes: Option<u64>,
-    /// Bytes received / sent on every interface but loopback of the daemon's network
-    /// namespace: the container's own traffic in Docker, the whole host's otherwise.
+    /// Bytes received / sent by the daemon's network namespace (a bridged container's own
+    /// traffic, else the whole host's), loopback and container bridge ports excluded.
     pub net_rx_bytes: Option<u64>,
     pub net_tx_bytes: Option<u64>,
 }
@@ -65,12 +65,17 @@ fn cpu_ticks(stat: &str) -> Option<u64> {
     Some(utime + stime)
 }
 
-/// (received, sent) summed over `/proc/self/net/dev`, loopback excluded.
+/// (received, sent) summed over `/proc/self/net/dev`, without loopback and the Docker /
+/// libvirt bridges and veth pairs, which would count the same packet twice.
 #[cfg(any(target_os = "linux", test))]
 fn net_bytes(dev: &str) -> Option<(u64, u64)> {
     let mut total = None;
     for (name, counters) in dev.lines().filter_map(|l| l.split_once(':')) {
-        if name.trim() == "lo" {
+        let name = name.trim();
+        let bridged = ["veth", "docker", "br-", "virbr"]
+            .iter()
+            .any(|prefix| name.starts_with(prefix));
+        if name == "lo" || bridged {
             continue;
         }
         let values: Vec<u64> = counters
@@ -103,7 +108,9 @@ mod tests {
         let dev = "Inter-|   Receive |  Transmit\n face |bytes packets|bytes packets\n\
                    lo: 999 1 0 0 0 0 0 0 999 1 0 0 0 0 0 0\n\
                    eth0: 100 1 0 0 0 0 0 0 40 1 0 0 0 0 0 0\n\
-                   eth1:5 1 0 0 0 0 0 0 2 1 0 0 0 0 0 0\n";
+                   eth1:5 1 0 0 0 0 0 0 2 1 0 0 0 0 0 0\n\
+                   docker0: 7 1 0 0 0 0 0 0 7 1 0 0 0 0 0 0\n\
+                   veth1a2b: 7 1 0 0 0 0 0 0 7 1 0 0 0 0 0 0\n";
         assert_eq!(net_bytes(dev), Some((105, 42)));
         assert_eq!(net_bytes(""), None);
     }

@@ -7,6 +7,7 @@
 
 The summary at the end gives the run time and what the noctis daemon used meanwhile.
 """
+import http.client
 import json
 import sys
 import time
@@ -120,7 +121,7 @@ def read_stats(api):
     try:
         with urllib.request.urlopen(f"{api}/stats", timeout=5) as response:
             return json.load(response)
-    except (OSError, ValueError):
+    except (OSError, ValueError, http.client.HTTPException):
         return None
 
 
@@ -219,7 +220,7 @@ def print_kpis(console, rows, has_usage):
     console.print()
     console.print(table)
     if has_usage:
-        note = "CPU, RAM and disk: the whole noctis process. Network: its host, or its container."
+        note = "Usage of the whole noctis process. Network: all traffic of its host or container, loopback excluded."
     else:
         note = "No CPU, RAM or I/O figures: this noctis daemon does not report them (GET /stats)."
     console.print(note, style="dim")
