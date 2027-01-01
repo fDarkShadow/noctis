@@ -554,7 +554,7 @@ Use it for write-then-read propagation gaps. (`var_name`/`var_value` belong to `
   and `des_ecb_encrypt_hex(key_hex, data_hex)` (single DES, ECB, no padding, 8-byte key, data a multiple of 8 bytes — the RFB "VNC Authentication" challenge; the feed reverses each password byte's bits first)
 - **binary pack / unpack**: pack `p8`/`p16be`/`p16le`/`p32be`/`p32le`/`p64be`/`p64le`, unpack
   `u8`/`u16be`/`u16le`/`u32be`/`u32le`/`u64be`/`u64le`, plus `rand_int`, `rand_str`, `rand_hex`, and `unixtime()` (current epoch seconds)
-- **distribution backports**: `distro_backport(banner, fixes)` — every test that compares an OpenSSH or Exim banner
+- **distribution backports**: `distro_backport(banner, fixes)` — every test that compares an OpenSSH, Exim or ProFTPD banner
   version must call it (`task feeds-check`), because Debian / Ubuntu ship fixes under the old upstream version.
   `fixes` is `"<deb|ubuntu> <upstream> <first fixed revision or *>; …"`, filled from the Debian security tracker
   and the Ubuntu CVE tracker. Returns `"upstream"` or `"unfixed"` (report) / `"fixed"` or `"unknown"` (don't)
@@ -770,6 +770,9 @@ npx ajv-cli validate -s schemas/feed.schema.json -d "tests/vulnerabilities/*/*.y
 ## Known pitfalls
 
 - **`resp.data` does not exist** — the field is called `resp.banner` on `TcpResult`
+- **No invented parameter** — `task feeds-check` fails on a feed key, a step field its action does not read
+  (`send:` on `http_request`, `timeout_secs:` on `wait_oob`), a variable nothing sets, or a field a stored result
+  does not have. A new step field goes in `STEP_PARAMS` of `scripts/check_feeds.py`.
 - **`port: "{{port}}"` in steps** is an `Option<String>` (not `u16`) — intentional for templates
 - **`playbook_dir` in roles** points to `infra/playbooks/`, not `infra/` — always go up two levels (`../../`)
 - **Port conflict** — never leave a manual test container running before calling `task test`
