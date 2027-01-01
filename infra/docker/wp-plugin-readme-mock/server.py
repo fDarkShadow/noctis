@@ -17,6 +17,8 @@ PRODUCTS = {
     "foodbook": ("readme.txt", "FoodBook", "4.7.6", "4.7.7"),
     "yext": ("readme.txt", "Yext Plugin", "1.1.3", "1.1.4"),
     "wgpwpp": ("README.txt", "WEDOS Global (CDN Cache & Security)", "1.2.2", "2.0.0"),
+    "gsheetconnector-wpforms": ("readme.txt", "GSheetConnector For WPForms", "4.0.0", "4.0.1"),
+    "wpfunnels": ("readme.txt", "WPFunnels - Funnel Builder for WooCommerce", "3.6.2", "3.6.3"),
 }
 
 
