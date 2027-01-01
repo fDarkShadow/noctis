@@ -711,6 +711,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - amasty-order-attributes/CVE-2026-53787
 
 ## amazon2wc-5817-mock
+- wordpress-import-products-to-wc/CVE-2025-5813
 - wordpress-import-products-to-wc/CVE-2025-5817
 
 ## amcrest-12984-mock
@@ -19109,6 +19110,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-knit-pay/CVE-2026-49070
 - wordpress-listdom/CVE-2026-49063
 
+## listly-5811-mock
+- wordpress-listly/CVE-2025-5811
+
 ## listserv-showtpl-mock
 - listserv/listserv-showtpl-xss
 
@@ -36652,6 +36656,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-job-board-light/CVE-2025-68855
 - wordpress-schedula/CVE-2025-67970
 - wordpress-vikbooking/CVE-2025-49918
+- wordpress-vikbooking/CVE-2025-5803
 
 ## wp-vikrentitems-xss-mock
 - wordpress-comments-secretary/CVE-2025-13988
