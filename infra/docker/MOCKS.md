@@ -362,6 +362,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - advantech/CVE-2024-50374
 - advantech/CVE-2024-50375
 
+## advantech-iview-mock
+- advantech-iview/CVE-2025-41442
+- advantech-iview/CVE-2025-53397
+- advantech-iview/CVE-2025-53519
+
 ## advantech-mesr901-mock
 - advantech/CVE-2017-7909
 
@@ -25877,6 +25882,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## punbb-install-xss-mock
 - punbb/install-xss-version
 - punbb/search-dropdown-info-disclosure
+
+## puneethreddy-register-xss-mock
+- online-shopping-system-advanced/CVE-2025-51971
+- puneethreddy-event-management/CVE-2025-56605
 
 ## puppet-enterprise-detect-mock
 - puppet-enterprise/puppet-enterprise-detect
