@@ -817,6 +817,25 @@ def check_eregmatch_array_guard(paths: list[str]) -> list[str]:
     return errors
 
 
+def check_ssh_banner_backports(paths: list[str]) -> list[str]:
+    """Distributions backport fixes and keep the upstream version: a feed that reads the
+    version from an OpenSSH banner must ask `distro_backport()` before reporting."""
+    errors = []
+    for path in paths:
+        with open(path) as f:
+            text = f.read()
+        # `OpenSSH_([0-9]…`: the version is being captured, not merely mentioned.
+        if "OpenSSH_([0-9]" in text and "distro_backport(" not in text:
+            # A FreeBSD-only feed compares the date of the FreeBSD build suffix itself.
+            if "FreeBSD-([0-9]" in text:
+                continue
+            errors.append(
+                f"{os.path.relpath(path, REPO_ROOT)}: compares an OpenSSH banner version "
+                f"without `distro_backport()` (backported fixes must not be reported)"
+            )
+    return errors
+
+
 def main() -> int:
     write = "--write" in sys.argv
 
@@ -850,6 +869,7 @@ def main() -> int:
     errors.extend(check_regex_arg_order(feed_paths() + common_paths()))
     errors.extend(check_byte_offset_sub_string(feed_paths() + common_paths()))
     errors.extend(check_eregmatch_array_guard(feed_paths() + common_paths()))
+    errors.extend(check_ssh_banner_backports(feed_paths() + common_paths()))
     errors.extend(check_loop_sources(feed_paths() + common_paths()))
     errors.extend(check_negated_match_guard(feed_paths() + common_paths()))
     errors.extend(check_http_tls_insecure(feed_paths()))
