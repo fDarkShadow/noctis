@@ -37,11 +37,10 @@ class Handler(BaseHTTPRequestHandler):
             self._send(200, "<!DOCTYPE html><html><body>Welcome</body></html>")
         elif self.path == BASE + "readme.txt":
             self._send(200, README, "text/plain")
-        elif self.path == f"{BASE}logs/{day:%Y-%m-%d}.log" and LOGS != "none":
-            if LOGS == "deny":
-                self._send(403, "Forbidden")
-            else:
-                self._send(200, f"[{day:%d.%m.%Y} 10:00:00] [DEBUG] NOCTIS mock synchronisation entry\n", "text/plain")
+        elif LOGS == "deny" and self.path.startswith(BASE + "logs/"):
+            self._send(403, "Forbidden")
+        elif self.path == f"{BASE}logs/{day:%Y-%m-%d}.log" and LOGS == "open":
+            self._send(200, f"[{day:%d.%m.%Y} 10:00:00] [DEBUG] NOCTIS mock synchronisation entry\n", "text/plain")
         else:
             self._send(404, "Not found")
 

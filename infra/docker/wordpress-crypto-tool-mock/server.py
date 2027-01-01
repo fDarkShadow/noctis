@@ -19,7 +19,8 @@ NONCE_AT = os.environ.get("CRYPTO_NONCE_AT", "/?p=1")
 FIXED = os.environ.get("CRYPTO_FIXED") == "1"
 INACTIVE = os.environ.get("CRYPTO_INACTIVE") == "1"
 NONCE = "359372260b"
-README = f"=== Crypto Tool ===\nContributors: odude\nStable tag: {VERSION}\n\nCryptocurrency wallet login.\n"
+TITLE = "Crypto" if VERSION.startswith("3.") or VERSION == "2.10" else "Crypto Tool"
+README = f"=== {TITLE} ===\nContributors: odude\nStable tag: {VERSION}\n\nCryptocurrency wallet login.\n"
 SEEN = set()
 
 
