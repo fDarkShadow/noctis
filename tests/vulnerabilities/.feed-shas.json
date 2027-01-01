@@ -17092,7 +17092,7 @@
   "wordpress-frontend-file-manager/CVE-2024-25903.yaml": "7706ac8ba19f2f1dc8f2b231eac46b7b72d1e9ece327bb26c5a066fe04e6983f",
   "wordpress-frontend-file-manager/CVE-2023-7306.yaml": "c1b8fbb1c62f562e73f055370a109973f04dce73f55726b71e01cdb6d60f019d",
   "wordpress-frontend-file-manager/CVE-2026-1280.yaml": "cb976ca374e11e43e74bc64adfd3841d92bac227d9ab33cc236b4c5142612ab3",
-  "wordpress-frontend-post-submission/CVE-2025-14080.yaml": "df97ec535b4078f2bbf3a8fa77043d8565c1ad4f599c229ea9d57a591b97fd34",
+  "wordpress-frontend-post-submission/CVE-2025-14080.yaml": "5f96bf985ee414ca317e01d6e475711ef9ed3802a324e0e38e3df342614960ab",
   "wordpress-frontis-blocks/CVE-2025-68030.yaml": "fe1f3dba7943045973117a550c86718404f36a07500838a7dac9bde4a93bebd0",
   "wordpress-fs-product-inquiry/CVE-2024-4856.yaml": "be4a6df434a50727a26ba45df720b520d9518c12744ab65dbd98256c26407a4a",
   "wordpress-fs-product-inquiry/CVE-2024-4857.yaml": "1e7c225c1039ab5affe57780cdbbb9154d994b1ac39167e36fb5cc531510defd",

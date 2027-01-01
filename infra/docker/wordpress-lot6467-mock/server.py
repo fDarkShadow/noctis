@@ -33,7 +33,7 @@ READMES = {
 if VULN:
     READMES["perfit-woocommerce"] = readme("Perfit WooCommerce", "PerfitDev", "trunk")
 
-FORM_PAGE = ('<html><body><form class="fpsml-front-form" data-alias="guest_post_form">'
+FORM_PAGE = ('<html><head><script>var other_obj = {"ajax_nonce":"0000000000"};</script></head><body><form class="fpsml-front-form" data-alias="guest_post_form">'
              '<input type="hidden" name="form_alias" value="guest_post_form"/></form>'
              '<script>var fpsml_js_obj = {"ajax_url":"/wp-admin/admin-ajax.php","ajax_nonce":"' + NONCE +
              '"};</script></body></html>')
