@@ -5,7 +5,8 @@ LOT_PRODUCT picks the installed extension. LOT_MODE: vuln, patched, other
 (extension absent), inactive (old files, actions not registered), blocked
 (admin-ajax refused), subdir (WordPress under /blog/), catchall (every URL
 answers the same page), configured (Time Slot with notifications enabled),
-nopages (Projectopia without public client pages).
+nopages (Projectopia without public client pages), old (a release too old
+to be probed: only the version may be reported).
 """
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -51,6 +52,8 @@ class Handler(BaseHTTPRequestHandler):
         if PRODUCT in PLUGINS and rel == f"wp-content/plugins/{PRODUCT}/readme.txt":
             title, old, new = PLUGINS[PRODUCT]
             ver = new if PATCHED else old
+            if MODE == "old":
+                ver = {"timeslot": "1.0.0", "contest-gallery": "21.0.0"}[PRODUCT]
             return self._send(200, f"=== {title} ===\nContributors: x\nStable tag: {ver}\nLicense: GPLv2\n", "text/plain")
         page = rel == "client-login/" or "pagename=client-login" in url.query
         if PRODUCT == "projectopia-core" and MODE != "nopages" and page:
