@@ -7494,6 +7494,7 @@ group "default" {
     "wp-pipes-28979-mock",
     "wp-pipes-28982-mock",
     "wp-platinum-seo-5918-mock",
+    "wp-plugin-readme-mock",
     "wp-predictive-search-mock",
     "wp-prime-mover-mock",
     "wp-product-table-search-mock",
@@ -75008,6 +75009,15 @@ target "wp-platinum-seo-5918-mock" {
   context    = "../docker/wp-platinum-seo-5918-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-platinum-seo-5918-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-plugin-readme-mock" {
+  name       = "wp-plugin-readme-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-plugin-readme-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-plugin-readme-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
