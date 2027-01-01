@@ -4505,6 +4505,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-conveythis-translate/CVE-2025-68021
 - wordpress-ghl-wizard/CVE-2025-68026
 
+## cve-2025-lot6452-mock
+- wordpress-analytify/CVE-2025-12521
+- wordpress-locker-content/CVE-2025-12525
+- wordpress-sureforms/CVE-2025-12536
+- wordpress-woocommerce-checkout-manager/CVE-2025-12500
+- wordpress-woocommerce-google-adwords-conversion-tracking-tag/CVE-2025-12545
+
 ## cve-2026-lot165-mock
 - elex-request-a-quote/CVE-2026-14962
 - lz-litchi/CVE-2026-71805
