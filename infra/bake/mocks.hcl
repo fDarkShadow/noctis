@@ -7409,6 +7409,7 @@ group "default" {
     "wp-mailz-mock",
     "wp-media-folder-addon-11974-mock",
     "wp-medialib-categories-mock",
+    "wp-melapress-2876-mock",
     "wp-melapress-login-mock",
     "wp-membee-reflect-mock",
     "wp-members-9231-mock",
@@ -7435,6 +7436,7 @@ group "default" {
     "wp-photo-album-plus-search-xss-mock",
     "wp-photo-gallery-mock",
     "wp-photoracer-mock",
+    "wp-phpinfo-lot6487-mock",
     "wp-pipes-28979-mock",
     "wp-pipes-28982-mock",
     "wp-platinum-seo-5918-mock",
@@ -74188,6 +74190,15 @@ target "wp-medialib-categories-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wp-melapress-2876-mock" {
+  name       = "wp-melapress-2876-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-melapress-2876-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-melapress-2876-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wp-melapress-login-mock" {
   name       = "wp-melapress-login-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -74419,6 +74430,15 @@ target "wp-photoracer-mock" {
   context    = "../docker/wp-photoracer-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-photoracer-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-phpinfo-lot6487-mock" {
+  name       = "wp-phpinfo-lot6487-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-phpinfo-lot6487-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-phpinfo-lot6487-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

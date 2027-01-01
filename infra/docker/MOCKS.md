@@ -36011,6 +36011,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-medialib-categories-mock
 - wordpress/media-library-categories-termid-sqli
 
+## wp-melapress-2876-mock
+- wordpress-melapress-login-security/CVE-2025-2876
+
 ## wp-melapress-login-mock
 - wordpress-melapress-login-security/CVE-2025-6895
 
@@ -36101,6 +36104,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-photoracer-mock
 - wordpress/CVE-2009-2122
+
+## wp-phpinfo-lot6487-mock
+- wordpress-cart66-cloud/CVE-2025-2841
+- wordpress-dap-to-autoresponders-daar/CVE-2025-2840
+- wordpress-developer-toolbar/CVE-2025-2881
+- wordpress-yame-linkinbio/CVE-2025-2880
 
 ## wp-pipes-28979-mock
 - wordpress-wp-pipes/CVE-2025-28979
