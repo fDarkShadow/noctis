@@ -23896,6 +23896,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## openstage-sip-default-credentials-mock
 - openstage-sip/openstage-sip-default-credentials
 
+## opensupports-mock
+- opensupports/CVE-2025-10695
+
 ## opentaps-mock
 - opentaps/opentaps-default-credentials
 
@@ -35692,6 +35695,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-download-after-email/CVE-2025-54743
 - wordpress-shopmagic/CVE-2025-59578
 - wordpress-sureforms/CVE-2025-5921
+
+## wp-lot6440-mock
+- wordpress-login-with-yourmembership/CVE-2025-10648
+- wordpress-mxchat/CVE-2025-10705
+- wordpress-reviewx/CVE-2025-10731
+- wordpress-userfeedback-lite/CVE-2025-10694
 
 ## wp-lot6441-mock
 - wordpress-elementinvader/CVE-2025-10873

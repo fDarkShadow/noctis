@@ -4174,6 +4174,7 @@ group "default" {
     "openssl-padding-oracle-mock",
     "opensso-mock",
     "openstage-sip-default-credentials-mock",
+    "opensupports-mock",
     "opentaps-mock",
     "opentelemetry-firehose-mock",
     "opentext-filr-mock",
@@ -7355,6 +7356,7 @@ group "default" {
     "wp-lot6359-mock",
     "wp-lot6368-mock",
     "wp-lot6424-mock",
+    "wp-lot6440-mock",
     "wp-lot6441-mock",
     "wp-lot711-2026-mock",
     "wp-ltl-status-reflect-mock",
@@ -45145,6 +45147,15 @@ target "openstage-sip-default-credentials-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "opensupports-mock" {
+  name       = "opensupports-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/opensupports-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/opensupports-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "opentaps-mock" {
   name       = "opentaps-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -73651,6 +73662,15 @@ target "wp-lot6424-mock" {
   context    = "../docker/wp-lot6424-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-lot6424-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-lot6440-mock" {
+  name       = "wp-lot6440-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-lot6440-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-lot6440-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
