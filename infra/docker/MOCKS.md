@@ -35320,6 +35320,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-forms-connector-mock
 - wordpress-wp-forms-connector/CVE-2026-9178
 
+## wp-forms-recipes-social-mock
+- wordpress-cooked/CVE-2025-68586
+- wordpress-funnelforms-free/CVE-2025-68582
+- wordpress-social-photo-feed-widget/CVE-2025-68595
+- wordpress-social-polls-by-opinionstage/CVE-2025-68594
+- wordpress-wptelegram-widget/CVE-2025-68589
+
 ## wp-forum-server-1047-mock
 - wp-forum-server/CVE-2011-1047
 

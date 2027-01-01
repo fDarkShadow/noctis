@@ -7260,6 +7260,7 @@ group "default" {
     "wp-flex-qr-mock",
     "wp-flexolio-thumb-xss-mock",
     "wp-forms-connector-mock",
+    "wp-forms-recipes-social-mock",
     "wp-forum-server-1047-mock",
     "wp-fotawp-mock",
     "wp-frontend-dashboard-4104-mock",
@@ -72919,6 +72920,15 @@ target "wp-forms-connector-mock" {
   context    = "../docker/wp-forms-connector-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-forms-connector-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-forms-recipes-social-mock" {
+  name       = "wp-forms-recipes-social-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-forms-recipes-social-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-forms-recipes-social-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
