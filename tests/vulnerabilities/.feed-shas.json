@@ -1,4 +1,6 @@
 {
+  "hp-printers/CVE-2025-43018.yaml": "462d31115903223f44d4b1adbabf2935e735fb76b11542e86ca637809600639c",
+  "flynax-bridge/CVE-2025-4177.yaml": "fc85d3339a999778f66f1fe6d584acb15b90ef88acdf70ad32cf6f297c59710a",
   "wordpress-acerola-theme/CVE-2025-31066.yaml": "172db33a8e38fda0f25c0822ec522e747b91e8e34cd077d8ef6105a82160e940",
   "wordpress-plant-theme/CVE-2025-31051.yaml": "ae7e28a2212abdb74f87f937dc36c2f625c3123c96303b224031f27c1b3e66df",
   "wordpress-rozario-theme/CVE-2025-31065.yaml": "ea580e5de9d88b52335beab5889d16d3fbec420d8f1e6ded77eba5e64e0732f9",

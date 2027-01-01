@@ -7203,6 +7203,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## flynax-flr-mock
 - flynax-bridge/CVE-2025-3603
 - flynax-bridge/CVE-2025-3604
+- flynax-bridge/CVE-2025-4177
 - flynax-bridge/CVE-2025-4179
 - frontend-login-registration-blocks/CVE-2025-3605
 
@@ -8657,6 +8658,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## hp-laserjet-infopages-mock
 - hp-printers/laserjet-info-pages-exposed
+
+## hp-laserjet-m428-mock
+- hp-printers/CVE-2025-43018
 
 ## hp-laserjet-password-mock
 - hp-printers/laserjet-password-page-no-auth

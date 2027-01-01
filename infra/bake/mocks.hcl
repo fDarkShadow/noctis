@@ -2336,6 +2336,7 @@ group "default" {
     "hp-jetdirect-snmp-mock",
     "hp-jetdirect-telnet-mock",
     "hp-laserjet-infopages-mock",
+    "hp-laserjet-m428-mock",
     "hp-laserjet-password-mock",
     "hp-laserjet-pro-mock",
     "hp-mpa-mock",
@@ -28755,6 +28756,15 @@ target "hp-laserjet-infopages-mock" {
   context    = "../docker/hp-laserjet-infopages-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/hp-laserjet-infopages-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "hp-laserjet-m428-mock" {
+  name       = "hp-laserjet-m428-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hp-laserjet-m428-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hp-laserjet-m428-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

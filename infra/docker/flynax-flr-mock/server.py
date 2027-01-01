@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Flynax Bridge (CVE-2025-3603/3604/4179) and Frontend Login and Registration Blocks (CVE-2025-3605).
+"""Flynax Bridge (CVE-2025-3603/3604/4177/4179) and Frontend Login and Registration Blocks (CVE-2025-3605).
 
 FLYFLR_MODE: vuln, patched, or catchall (every request gets the vulnerable-looking reply).
 Replies copy what WordPress 6.8 with the real plugins answered; the 500 page is translated, as on a French site.
@@ -36,6 +36,8 @@ class Handler(BaseHTTPRequestHandler):
         if url.path != "/wp-content/plugins/flynax-bridge/request.php":
             return self._send(404, "Not found")
         route = parse_qs(url.query).get("route", [""])[0]
+        if route == "delete-user":
+            return self._send(200, "" if MODE == "vuln" else INVALID_TOKEN)
         if route != "validate-user":
             return self._send(200, "")
         self._send(200, '{"exists":false}' if MODE == "vuln" else INVALID_TOKEN)
