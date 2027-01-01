@@ -7568,6 +7568,7 @@ group "default" {
     "wp-symposium-mock",
     "wp-taggedalbums-mock",
     "wp-team-vcard-mock",
+    "wp-theme-access-mock",
     "wp-theme-method-mock",
     "wp-theme-tuner-mock",
     "wp-themes-lot2342-mock",
@@ -75683,6 +75684,15 @@ target "wp-team-vcard-mock" {
   context    = "../docker/wp-team-vcard-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-team-vcard-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-theme-access-mock" {
+  name       = "wp-theme-access-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-theme-access-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-theme-access-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

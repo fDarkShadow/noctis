@@ -36598,9 +36598,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-plugin-readme-mock
 - wordpress-foodbook/CVE-2025-60125
+- wordpress-gsheetconnector-wpforms/CVE-2025-67570
 - wordpress-wedos-global/CVE-2025-60130
 - wordpress-woo-events/CVE-2025-60121
 - wordpress-wp-directory-kit/CVE-2025-60120
+- wordpress-wpfunnels/CVE-2025-67571
 - wordpress-yext/CVE-2025-60129
 
 ## wp-predictive-search-mock
@@ -36854,6 +36856,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-team-vcard-mock
 - wordpress-team-vcard-generator/CVE-2026-130014
+
+## wp-theme-access-mock
+- adforest/CVE-2025-67569
+- wordpress-basel-theme/CVE-2025-67568
+- wordpress-sober-theme/CVE-2025-67567
 
 ## wp-theme-method-mock
 - wordpress-theme-method/wordpress-theme-method-dl-skin-file-read
