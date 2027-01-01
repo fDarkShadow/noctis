@@ -36337,6 +36337,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-customize-login-page/CVE-2025-46485
 - wordpress-linked-variations/CVE-2025-46244
 
+## wp-lot6513-mock
+- wordpress-antibots/CVE-2025-48166
+- wordpress-mapsvg/CVE-2025-48120
+- wordpress-residential-address-detection/CVE-2025-48155
+- wordpress-rs-wp-books-showcase/CVE-2025-48119
+- wordpress-woocommerce-pos/CVE-2025-48117
+
 ## wp-lot6523-mock
 - wordpress-cf7-hide-success-message/CVE-2025-53304
 - wordpress-constructor-theme/CVE-2025-53302
