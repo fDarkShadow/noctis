@@ -32138,6 +32138,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-community-events-12646-mock
 - wordpress-community-events/CVE-2025-12646
 
+## wordpress-community-events-14029-mock
+- wordpress-community-events/CVE-2025-14029
+
 ## wordpress-contact-form-by-supsystic-52753-mock
 - wordpress-contact-form-by-supsystic/CVE-2025-52753
 
@@ -33618,6 +33621,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-sagepay-4549-mock
 - wordpress/CVE-2014-4549
 
+## wordpress-secure-copy-content-protection-1404-mock
+- wordpress-secure-copy-content-protection/CVE-2025-1404
+
 ## wordpress-sello-channelconnector-mock
 - wordpress-sello-channelconnector/CVE-2025-52754
 
@@ -33730,6 +33736,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-staging-cdn-mock
 - wordpress-staging-cdn/CVE-2025-23696
 
+## wordpress-stickeasy-protected-contact-form-13973-mock
+- wordpress-stickeasy-protected-contact-form/CVE-2025-13973
+
 ## wordpress-store-locator-plus-mock
 - wordpress/wordpress-store-locator-plus-downloadcsv-sqli
 
@@ -33762,6 +33771,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-tailpress-mock
 - wordpress-tailpress/CVE-2025-31558
+
+## wordpress-tainacan-14043-mock
+- wordpress-tainacan/CVE-2025-14043
 
 ## wordpress-tainacan-xss-mock
 - wordpress-tainacan/CVE-2024-9221
@@ -34057,6 +34069,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-wc-sudan-payment-gateway-mock
 - wordpress-wc-sudan-payment-gateway/CVE-2024-50494
+
+## wordpress-wc-support-system-14033-mock
+- wordpress-wc-support-system/CVE-2025-14033
 
 ## wordpress-wcfm-marketplace-44009-mock
 - wordpress-wcfm-marketplace/CVE-2024-44009
