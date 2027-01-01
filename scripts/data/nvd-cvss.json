@@ -9419,6 +9419,7 @@
   "CVE-2025-14429": {"primary":[],"secondary":[8.1]},
   "CVE-2025-14430": {"primary":[],"secondary":[8.1]},
   "CVE-2025-14440": {"primary":[],"secondary":[9.8]},
+  "CVE-2025-14457": {"primary":[7.4],"secondary":[3.7]},
   "CVE-2025-14464": {"primary":[],"secondary":[5.3]},
   "CVE-2025-14475": {"primary":[],"secondary":[8.1]},
   "CVE-2025-14484": {"primary":[],"secondary":[5.3]},
