@@ -7,6 +7,7 @@ LOT6520_MODE (vuln | patched), LOT6520_VARIANT:
   inactive   the plugin files are on disk but it is not activated
   catchall   every request gets the vulnerable answer, whatever it asks
   oldreadme  aweber: a 0.1 release whose Stable tag still says 5.4
+  fixed01    aweber patched: release 0.1.43
 """
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -34,7 +35,9 @@ def plugin_readme():
                 readme("CRM ERP Business Solution | freelancers & SME | for WordPress & WooCommerce", "trunk",
                        ["1.12", "1.11"] if VULN else ["1.14", "1.12"]))
     if APP == "aweber":
-        if not VULN:
+        if VARIANT == "fixed01":
+            body = readme("Contact Form 7 AWeber Extension", "0.1.43", ["0.1.43", "0.1.40"])
+        elif not VULN:
             body = readme("Connect Contact Form 7 and AWeber", "25.11.20.08", ["25.11.20.08", "0.1.40"])
         elif VARIANT == "oldreadme":
             body = readme("Contact Form 7 AWeber Extension", "5.4", ["0.1.38", "0.1.35"])
@@ -73,7 +76,10 @@ class Handler(BaseHTTPRequestHandler):
         if url.path != "/":
             return self._send(404, "Not found", "text/plain")
         if APP == "contentstudio" and VARIANT != "inactive":
-            handled = "cstu_change_post_status" in parse_qs(url.query)
+            query = parse_qs(url.query, keep_blank_values=True)
+            # Only the request that writes nothing is answered: post 0, empty status.
+            handled = ("cstu_change_post_status" in query and query.get("post[id]") == ["0"]
+                       and query.get("post[status]") == [""])
             if VARIANT == "catchall" or (VULN and handled):
                 return self._send(200, STATUS_REPLY)
         self._send(200, "<html><body>Site</body></html>")
@@ -84,7 +90,9 @@ class Handler(BaseHTTPRequestHandler):
         url = urlsplit(self.path)
         if url.path != "/":
             return self._send(404, "Not found", "text/plain")
-        handled = APP == "video-list-manager" and VARIANT != "inactive" and "tntBtnAct" in form
+        # Only the bulk action no case handles (0) is answered: the others change videos.
+        handled = (APP == "video-list-manager" and VARIANT != "inactive" and "tntBtnAct" in form
+                   and form.get("tntActions") == ["0"])
         if VARIANT == "catchall" or handled:
             location = "%s%sm=1" % (self.path, "&" if url.query else "?")
             return self._send(200, "<html><body>Site</body></html>", headers=[("Location", location)])
