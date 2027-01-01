@@ -21944,5 +21944,10 @@
   "wordpress-gerencianet/CVE-2025-59136.yaml": "40dca4dbe0ddf754c2fa66dca890ea318766e7f48e4a6d01fc1369842d30daa3",
   "wordpress-guest-support/CVE-2025-5957.yaml": "12a40b0ea58b946dd65f1356003784700dbb0c9bb22ffd25a5279a5421a3c830",
   "wordpress-quick-interest-slider/CVE-2025-62153.yaml": "3338dcecba2ffbc8d8e74572cf7784da5dcfeb6195a5495a0dcdbe5958004181",
-  "wordpress-user-spam-remover/CVE-2025-62735.yaml": "f7eba71f0adc4e4ccfca5df154bd7026e5783b0ca0385827730520c195094232"
+  "wordpress-user-spam-remover/CVE-2025-62735.yaml": "f7eba71f0adc4e4ccfca5df154bd7026e5783b0ca0385827730520c195094232",
+  "avada/CVE-2025-64634.yaml": "fdc961ebc0a290484bbd7531b926a51de9fbd47a9216958d85b4f600b1c10419",
+  "wordpress-donation-thermometer/CVE-2025-64636.yaml": "df875d68f5784dd82beb2f4b6790e5fd9d06c34791ae19c4f277e22dee577dc8",
+  "wordpress-feeds-for-youtube/CVE-2025-64635.yaml": "f8cf284d0862446c90f466055e1695c4f1b189c046391b2ac6c877a046bc8ebc",
+  "wordpress-norebro-extra/CVE-2025-64633.yaml": "f275baaf481349fd9367d48e6f630b13704cdfce0b5909d792933011e89a79f0",
+  "wordpress-onpay-io/CVE-2025-64638.yaml": "5c7ab7609034d8bfa2b26258fb64d4c8b95b34e5d4d83c51c1ed2af1135d7d09"
 }
