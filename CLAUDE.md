@@ -554,10 +554,11 @@ Use it for write-then-read propagation gaps. (`var_name`/`var_value` belong to `
   and `des_ecb_encrypt_hex(key_hex, data_hex)` (single DES, ECB, no padding, 8-byte key, data a multiple of 8 bytes — the RFB "VNC Authentication" challenge; the feed reverses each password byte's bits first)
 - **binary pack / unpack**: pack `p8`/`p16be`/`p16le`/`p32be`/`p32le`/`p64be`/`p64le`, unpack
   `u8`/`u16be`/`u16le`/`u32be`/`u32le`/`u64be`/`u64le`, plus `rand_int`, `rand_str`, `rand_hex`, and `unixtime()` (current epoch seconds)
-- **distribution backports**: `distro_backport(banner, fixes)` — every test that compares an OpenSSH, Exim, ProFTPD, Apache or BIND banner
+- **distribution backports**: `distro_backport(banner, fixes)` — every test that compares an OpenSSH, Exim, ProFTPD, Apache, BIND or PHP banner
   version must call it (`task feeds-check`), because Debian / Ubuntu ship fixes under the old upstream version.
   `fixes` is `"<deb|ubuntu> <upstream> <first fixed revision or *>; …"`, filled from the Debian security tracker
-  and the Ubuntu CVE tracker. Returns `"upstream"` or `"unfixed"` (report) / `"fixed"` or `"unknown"` (don't)
+  and the Ubuntu CVE tracker. Returns `"upstream"` or `"unfixed"` (report) / `"fixed"` or `"unknown"` (don't).
+  For PHP, pass a string that starts with the `PHP/x.y.z-revision` token, then the `Server` value
 - **query building**: `url_encode(s)` (RFC 3986 unreserved kept, every other byte `%XX`) and
   `with_param(params_map, name, value)` (encoded `a=1&b=2` query from a name → value map with
   `name` set to `value`, names sorted, an array value repeats the name; any value type)
