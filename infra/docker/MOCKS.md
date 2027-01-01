@@ -6618,6 +6618,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## eventlog-16900-mock
 - manageengine/CVE-2026-16900
 
+## events-calendar-protected-mock
+- wordpress-the-events-calendar/CVE-2025-9808
+
 ## events-calendar-sqli-mock
 - wordpress-the-events-calendar/CVE-2025-12197
 
@@ -7949,6 +7952,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## gitlist-mock
 - gitlist/CVE-2014-4511
+
+## give-donor-options-mock
+- wordpress-give/CVE-2025-8620
 
 ## giveaway-boost-mock
 - wordpress-giveaway-boost/CVE-2024-49332
@@ -10289,6 +10295,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-demo-my-wordpress/CVE-2024-31290
 - wordpress-denticare-theme/CVE-2025-54723
 - wordpress-depot-theme/CVE-2025-54003
+- wordpress-designthemes-lms-addon/CVE-2025-68982
 - wordpress-device-detector/CVE-2024-56010
 - wordpress-dhvc-form/CVE-2024-8420
 - wordpress-dinatur/CVE-2025-68866
@@ -10342,6 +10349,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-education-theme/CVE-2026-66483
 - wordpress-eform/CVE-2025-1294
 - wordpress-eform/CVE-2025-48333
+- wordpress-einvoiceapp-malaysia/CVE-2025-68988
 - wordpress-ele-blog/CVE-2025-69374
 - wordpress-electio-core/CVE-2025-69306
 - wordpress-electrician-theme/CVE-2025-31055
@@ -10817,6 +10825,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-privatecontent/CVE-2025-26972
 - wordpress-privatecontent/CVE-2025-47627
 - wordpress-privatecontent/CVE-2026-84255
+- wordpress-product-loops/CVE-2025-68994
 - wordpress-product-puller/CVE-2025-23550
 - wordpress-profilegrid/CVE-2025-4957
 - wordpress-profilegrid/CVE-2025-6977
@@ -10924,6 +10933,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-sg-cachepress/CVE-2024-32532
 - wordpress-sg-security/CVE-2025-66121
 - wordpress-shalom-world-plus/CVE-2025-25108
+- wordpress-share-print-pdf-woocommerce/CVE-2025-68993
 - wordpress-sharebang/CVE-2025-49953
 - wordpress-shared-files/CVE-2024-32679
 - wordpress-shared-files/CVE-2025-4392
@@ -11306,6 +11316,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wpbot-pro/CVE-2024-13091
 - wordpress-wpbot-pro/CVE-2025-47582
 - wordpress-wpcode-content-ratio/CVE-2025-49944
+- wordpress-wpdiscuz/CVE-2025-68997
 - wordpress-wpecounter/CVE-2025-66130
 - wordpress-wpeventplus/CVE-2025-39372
 - wordpress-wpeventplus/CVE-2025-47581
@@ -27322,6 +27333,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-salesking/CVE-2024-22157
 - wordpress-woocommerce-catalog-enquiry/CVE-2024-25929
 
+## salon-booking-ajax-mock
+- wordpress-salon-booking/CVE-2025-8492
+
 ## salon-booking-mock
 - wordpress-salon-booking/CVE-2026-6320
 
@@ -30181,6 +30195,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## trilium-68621-mock
 - trilium/CVE-2025-68621
+
+## trinity-audio-phpinfo-mock
+- wordpress-trinity-audio/CVE-2025-9196
 
 ## tripwire-webpages-mock
 - tripwire-webpages/tripwire-webpages-detect
@@ -36595,6 +36612,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-truebooker/CVE-2025-67581
 - wordpress-wp-email-capture/CVE-2025-67578
 
+## wp-lot6571-mock
+- wordpress-brave-popup-builder/CVE-2025-68508
+- wordpress-claspo/CVE-2025-68568
+- wordpress-happy-helpdesk/CVE-2025-68556
+- wordpress-twitch-player/CVE-2025-68565
+- wordpress-wpstream/CVE-2025-68521
+
 ## wp-lot711-2026-mock
 - wordpress-apptha-slider-gallery/CVE-2017-20248
 - wordpress-kittycatfish/CVE-2017-20246
@@ -37327,6 +37351,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-fitnesszone-theme/CVE-2025-69155
 - wordpress-kidszone-theme/CVE-2025-69156
 - wordpress-tableon/CVE-2025-69316
+
+## wpt-lot6574-mock
+- wordpress-bit-assist/CVE-2025-68596
+- wordpress-homefix-ele-portfolio/CVE-2025-68981
+- wordpress-postx/CVE-2025-68606
+- wordpress-simple-calendar/CVE-2025-68979
+- wordpress-wedesigntech-portfolio/CVE-2025-68980
 
 ## wpticket-15011-mock
 - wordpress-wp-ticket/CVE-2026-15011
