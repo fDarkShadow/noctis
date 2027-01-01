@@ -558,7 +558,8 @@ Use it for write-then-read propagation gaps. (`var_name`/`var_value` belong to `
   version must call it (`task feeds-check`), because Debian / Ubuntu ship fixes under the old upstream version.
   `fixes` is `"<deb|ubuntu> <upstream> <first fixed revision or *>; …"`, filled from the Debian security tracker
   and the Ubuntu CVE tracker. Returns `"upstream"` or `"unfixed"` (report) / `"fixed"` or `"unknown"` (don't).
-  For PHP, pass a string that starts with the `PHP/x.y.z-revision` token, then the `Server` value
+  For PHP, pass a string that starts with the `PHP/x.y.z-revision` token, then the `Server` value.
+  MySQL / MariaDB version tests with a distribution fix pass `"MySQL/" + version` from the greeting
 - **query building**: `url_encode(s)` (RFC 3986 unreserved kept, every other byte `%XX`) and
   `with_param(params_map, name, value)` (encoded `a=1&b=2` query from a name → value map with
   `name` set to `value`, names sorted, an array value repeats the name; any value type)
