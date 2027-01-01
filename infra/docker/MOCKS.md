@@ -19998,6 +19998,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-payhere/CVE-2025-15475
 - wordpress-xpro-elementor-addons/CVE-2025-15369
 
+## lot6488-wp-mock
+- wordpress-accept-sagepay-cf7/CVE-2025-2883
+- wordpress-block-spam-by-math-reloaded/CVE-2025-28872
+- wordpress-green-money-payment-gateway/CVE-2025-2882
+- wordpress-responsive-google-map/CVE-2025-28920
+- wordpress-viral-loops/CVE-2025-28995
+
 ## lot654-multi-mock
 - joomla-balbooa-forms/CVE-2021-47930
 - opencart-tmd-vendor-system/CVE-2021-47928
@@ -27309,6 +27316,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sennet-datalogger-mock
 - sennet/sennet-datalogger-unauth-root-shell
 
+## sensei-lifterlms-wptravelly-mock
+- wordpress-htaccess-file-editor/CVE-2025-22773
+- wordpress-learnpress/CVE-2025-22739
+- wordpress-lifterlms/CVE-2025-2290
+- wordpress-sensei-lms/CVE-2025-22740
+- wordpress-wptravelly/CVE-2025-22737
+
 ## sentinel-6534-mock
 - novell-sentinel/CVE-2012-6534
 
@@ -33441,6 +33455,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-nex-forms/CVE-2025-15510
 - wordpress-rupantorpay/CVE-2025-15511
 
+## wordpress-lot6483-mock
+- avada/CVE-2025-24748
+- wordpress-build-private-store/CVE-2025-24633
+- wordpress-houzez/CVE-2025-24747
+- wordpress-learndash/CVE-2025-24662
+- wordpress-woo-quick-view/CVE-2025-24705
+
 ## wordpress-lot69-mock
 - wordpress-atomlab/CVE-2026-39590
 - wordpress-kastell/CVE-2026-52707
@@ -34162,6 +34183,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-tripetto-13829-mock
 - wordpress-tripetto/CVE-2024-13829
+
+## wordpress-tsml-picu-captcha-mock
+- wordpress-12-step-meeting-list/CVE-2025-24582
+- wordpress-google-captcha/CVE-2025-24628
+- wordpress-picu/CVE-2025-24590
+- wordpress-rsvpmaker/CVE-2025-24600
+- wordpress-wc-product-table-lite/CVE-2025-24596
 
 ## wordpress-twitter-feed-4825-mock
 - wordpress/CVE-2010-4825
@@ -36009,6 +36037,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-medialib-categories-mock
 - wordpress/media-library-categories-termid-sqli
 
+## wp-melapress-2876-mock
+- wordpress-melapress-login-security/CVE-2025-2876
+
 ## wp-melapress-login-mock
 - wordpress-melapress-login-security/CVE-2025-6895
 
@@ -36099,6 +36130,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-photoracer-mock
 - wordpress/CVE-2009-2122
+
+## wp-phpinfo-lot6487-mock
+- wordpress-cart66-cloud/CVE-2025-2841
+- wordpress-dap-to-autoresponders-daar/CVE-2025-2840
+- wordpress-developer-toolbar/CVE-2025-2881
+- wordpress-yame-linkinbio/CVE-2025-2880
 
 ## wp-pipes-28979-mock
 - wordpress-wp-pipes/CVE-2025-28979
