@@ -37321,6 +37321,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-kidszone-theme/CVE-2025-69156
 - wordpress-tableon/CVE-2025-69316
 
+## wpt-lot6574-mock
+- wordpress-bit-assist/CVE-2025-68596
+- wordpress-homefix-ele-portfolio/CVE-2025-68981
+- wordpress-postx/CVE-2025-68606
+- wordpress-simple-calendar/CVE-2025-68979
+- wordpress-wedesigntech-portfolio/CVE-2025-68980
+
 ## wpticket-15011-mock
 - wordpress-wp-ticket/CVE-2026-15011
 
