@@ -5149,6 +5149,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dell-powerprotect-36594-mock
 - dell-powerprotect/CVE-2025-36594
 - dell-powerprotect/CVE-2025-43727
+- dell-powerprotect/CVE-2025-43889
+- dell-powerprotect/CVE-2025-43891
+- dell-powerprotect/CVE-2025-43913
 
 ## dell-powerprotect-detect-mock
 - dell-powerprotect/dell-powerprotect-dd-detect
@@ -11108,6 +11111,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-polls/CVE-2024-13426
 - wordpress-wp-post-modules-elementor/CVE-2025-31636
 - wordpress-wp-private-content-plus/CVE-2024-11292
+- wordpress-wp-private-content-plus/CVE-2025-4390
 - wordpress-wp-project-manager/CVE-2024-10520
 - wordpress-wp-recaptcha-integration/CVE-2024-8739
 - wordpress-wp-rest-cache/CVE-2025-52716
@@ -14314,6 +14318,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-brickscore/CVE-2024-43950
 - wordpress-bricksforge/CVE-2024-31242
 - wordpress-brizy/CVE-2024-2087
+- wordpress-brizy/CVE-2025-4370
 - wordpress-broadcast/CVE-2024-11379
 - wordpress-broadstreet/CVE-2025-4652
 - wordpress-broken-link-checker/CVE-2015-5057
