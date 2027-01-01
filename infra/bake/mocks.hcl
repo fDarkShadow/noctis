@@ -1863,6 +1863,7 @@ group "default" {
     "filemaker-pro-auth-mock",
     "filemaker-tcp-detect-mock",
     "filerise-mock",
+    "filter-plus-orderconvo-mock",
     "finderview-api-callback-xss-mock",
     "finderview-detect-mock",
     "finecms-mock",
@@ -24499,6 +24500,15 @@ target "filerise-mock" {
   context    = "../docker/filerise-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/filerise-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "filter-plus-orderconvo-mock" {
+  name       = "filter-plus-orderconvo-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/filter-plus-orderconvo-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/filter-plus-orderconvo-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
