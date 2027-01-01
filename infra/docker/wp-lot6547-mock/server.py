@@ -3,8 +3,8 @@
 Affiliates or Sunshine Photo Cart (CVE-2025-62755, 62865, 62870, 62884, 62892).
 
 MOCK_PLUGIN: the plugin slug. MOCK_MODE: vuln, patched (fixed release and behaviour), readme
-(affected release, no handler reachable), display (PHP errors printed with HTTP 200), broken
-(patched site where every AJAX call fails with 500), catchall (same 200 text everywhere).
+(affected release, no handler reachable), display (PHP errors printed with HTTP 200), translated (as vuln, with a
+non-English error page), broken (patched site where every AJAX call fails with 500), catchall (same 200 text everywhere).
 MOCK_PREFIX: directory WordPress lives under.
 """
 import os
@@ -60,6 +60,9 @@ class Handler(BaseHTTPRequestHandler):
         if PLUGIN == "eupago-gateway-for-woocommerce" and action == "refund":
             if MODE == "vuln":
                 return self._send(500, CRITICAL)
+            if MODE == "translated":
+                return self._send(500, '<p>Houve um erro cr\u00edtico neste site.</p>'
+                                       '<p><a href="https://pt.wordpress.org/">Saiba mais.</a></p>')
             if MODE == "display":
                 return self._send(200, "Fatal error: Uncaught Error: Call to a member function get_meta() "
                                        "on false in /var/www/wp-content/plugins/eupago-gateway-for-woocommerce/"
