@@ -36968,6 +36968,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-get-a-quote-button/CVE-2024-11034
 - wordpress-wp-photo-album-plus/CVE-2024-10958
 
+## wp-shortcode-6587-mock
+- wordpress-sp-blog-designer/CVE-2025-31606
+- wordpress-uix-shortcodes/CVE-2025-22677
+- wordpress-wp-asambleas/CVE-2025-27294
+
 ## wp-shortcode-lot4114-mock
 - wordpress-download-manager/CVE-2024-11740
 - wordpress-kk-star-ratings/CVE-2024-11977
