@@ -20516,6 +20516,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mcp-toolbox-mock
 - mcp-toolbox/CVE-2026-14537
 
+## mcphub-mock
+- mcphub/CVE-2025-13822
+
 ## mcshoutbox-mock
 - mcshoutbox/mcshoutbox-multiple-vulns
 
@@ -33313,6 +33316,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-context-blog/CVE-2025-12074
 - wordpress-voidek-employee-portal/CVE-2025-12093
 
+## wordpress-lot6457-mock
+- wordpress-idonate/CVE-2025-12877
+- wordpress-import-wp/CVE-2025-12894
+- wordpress-survey-maker/CVE-2025-12891
+- wordpress-survey-maker/CVE-2025-12892
+
 ## wordpress-lot69-mock
 - wordpress-atomlab/CVE-2026-39590
 - wordpress-kastell/CVE-2026-52707
@@ -34458,6 +34467,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-bravepopup-pro-mock
 - wordpress-bravepopup-pro/CVE-2025-7710
+
+## wp-breadcrumb-navxt-13842-mock
+- wordpress-breadcrumb-navxt/CVE-2025-13842
+
+## wp-breeze-api-mock
+- wordpress-breeze/CVE-2025-13864
 
 ## wp-browser-rejector-lfi-mock
 - wordpress/wp-browser-rejector-wppath-local-file-inclusion
@@ -36165,6 +36180,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-spider-calendar-sqli-mock
 - wordpress/wp-spider-calendar-sql-injection
 
+## wp-ssa-13754-mock
+- wordpress-simply-schedule-appointments/CVE-2025-13754
+
 ## wp-ssl-wireless-sms-mock
 - wordpress-ssl-wireless-sms/CVE-2026-96228
 
@@ -36351,6 +36369,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-xss-lot6194-mock
 - wordpress-bulk-page-stub-creator/CVE-2025-39519
+- wordpress-contact-form-vcard-generator/CVE-2025-13717
 - wordpress-contact-form-vcard-generator/CVE-2025-39521
 - wordpress-nasa-core/CVE-2025-39508
 - wordpress-terms-dictionary/CVE-2025-39534
