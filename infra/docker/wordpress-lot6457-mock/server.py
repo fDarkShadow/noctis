@@ -82,7 +82,10 @@ class Handler(BaseHTTPRequestHandler):
             # The mock never receives an operation from the test; one would be a state change.
             self._send(500 if "target" in form else 200, extra=noindex)
         elif PRODUCT == "survey-maker" and action == "ays_survey_show_results":
-            if VULN:
+            # With a submission id the real handler marks it read: the test must never send one.
+            if "submission_id" in form:
+                self._send(500, extra=noindex)
+            elif VULN:
                 self._send(200, '{"status":false,"rows":""}0', extra=noindex)
             else:
                 self._send(403, "-1", extra=noindex)
