@@ -21842,7 +21842,7 @@
   "wordpress-savoy-theme/CVE-2025-54736.yaml": "96468e4d8d6b809dd305527ae885d04d03033a03112b4939638f109bbb82bbbf",
   "bigip/CVE-2025-59268.yaml": "bc3a972c53a1d3664ace24750b15f3a969f145122f5d93fb648e8ca84b69067c",
   "export-wp-page-to-static-html/CVE-2025-58980.yaml": "f557d8ffe02f6dbfaccfd177113db8cc8e34aacfd7ede3bcfcf4f4ada7e9aff1",
-  "frappe-learning/CVE-2025-62158.yaml": "f9b01a76ef213c1ca17a09445c4cd8827d92edb4799f47b4c6a4903771a13648",
+  "frappe-learning/CVE-2025-62158.yaml": "92d91bca3c7ff5407ba1447c92fa321ecc2c843e6779c1e172d7c78ad05b1aec",
   "wordpress-conveythis-translate/CVE-2025-62152.yaml": "9f11bf4c29ed3af2e9078e417efb7e329248aef3727ccbbd4340f8979f95594c",
   "wordpress-cozy-addons/CVE-2025-59573.yaml": "25222a4e184370ac96af58fce2e5ae263f7346b5f814c86dcbcacd2b9c154252",
   "wordpress-gerencianet/CVE-2025-59136.yaml": "40dca4dbe0ddf754c2fa66dca890ea318766e7f48e4a6d01fc1369842d30daa3",
