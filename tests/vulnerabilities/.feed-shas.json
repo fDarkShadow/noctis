@@ -1,4 +1,8 @@
 {
+  "better-auth/CVE-2025-71404.yaml": "452ad962634f05507cb9b7d5c5aa8a17b6e759469a317144b0d1147b5a2d1125",
+  "groupsession/CVE-2025-57883.yaml": "47c5520f1473cdc4e51f73031562dc960e061716310fddb091787fa969aa8368",
+  "groupsession/CVE-2025-65120.yaml": "274631cdee98df0b255d22d3066034a427bdf28f4b7a1dd0b1d83c146ea3036a",
+  "joomla-dj-reviews/CVE-2025-54295.yaml": "ac9c9a6a6c81e3664d57b4bc5f62fbe23f4fb1dcf3c0dd5654c6dd08903a42d2",
   "wordpress-constant-contact-woocommerce/CVE-2025-67580.yaml": "f8c7ce2c9f8fb09be4048275d8f876101b5ea3c10ce61f6ebd659e53a574d6d8",
   "wordpress-custom-order-numbers-for-woocommerce/CVE-2025-66071.yaml": "0068959e94f86f0dc192c1a7efacebafda4fa4b163a903f2976c91421b4620e9",
   "wordpress-easy-form-builder/CVE-2025-67577.yaml": "953da9275435c34d297cac1e8cacf170a77ee241cf75f7bd24eb5630873895f8",

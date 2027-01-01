@@ -2281,6 +2281,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## better-auth-61928-mock
 - better-auth/CVE-2025-61928
 
+## better-auth-71404-mock
+- better-auth/CVE-2025-71404
+
 ## better-auth-mock
 - better-auth/CVE-2026-110862
 - better-auth/CVE-2026-110864
@@ -12065,6 +12068,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - gogs/CVE-2022-1993
 - gogs/CVE-2022-31038
 - greaterwms/CVE-2026-130867
+- groupsession/CVE-2025-57883
+- groupsession/CVE-2025-65120
 - hadoop/CVE-2016-3086
 - hadoop/CVE-2016-5393
 - hadoop/CVE-2017-15718
@@ -12107,6 +12112,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - joomla-custom-tables/CVE-2026-105606
 - joomla-dj-classifieds/CVE-2026-105604
 - joomla-dj-classifieds/CVE-2026-61424
+- joomla-dj-reviews/CVE-2025-54295
 - joomla-docman/CVE-2026-146778
 - joomla-dropfiles/CVE-2026-146806
 - joomla-dropfiles/CVE-2026-146807

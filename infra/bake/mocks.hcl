@@ -547,6 +547,7 @@ group "default" {
     "bestshoppro-nowosci-str-xss-mock",
     "betsy-ress-page-lfi-mock",
     "better-auth-61928-mock",
+    "better-auth-71404-mock",
     "better-auth-mock",
     "beward-cgi-view-image-unauthenticated-mock",
     "beward-fileread-mock",
@@ -12806,6 +12807,15 @@ target "better-auth-61928-mock" {
   context    = "../docker/better-auth-61928-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/better-auth-61928-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "better-auth-71404-mock" {
+  name       = "better-auth-71404-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/better-auth-71404-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/better-auth-71404-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
