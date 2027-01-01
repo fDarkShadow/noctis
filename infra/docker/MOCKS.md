@@ -14851,6 +14851,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-fluent-booking-pro/CVE-2026-105072
 - wordpress-fluent-community/CVE-2025-39550
 - wordpress-fluent-forms/CVE-2024-10646
+- wordpress-fluent-forms/CVE-2025-69001
 - wordpress-fluent-smtp/CVE-2021-24528
 - wordpress-fluent-smtp/CVE-2023-0219
 - wordpress-fluent-smtp/CVE-2024-9511
@@ -15214,6 +15215,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-media-from-ftp/CVE-2018-5310
 - wordpress-mediabay/CVE-2025-28948
 - wordpress-mediatagger/CVE-2024-13112
+- wordpress-medicalequipment-theme/CVE-2025-69009
 - wordpress-medicenter-theme/CVE-2025-54014
 - wordpress-melascrivi/CVE-2025-23479
 - wordpress-memberpress/CVE-2024-1412
@@ -15528,6 +15530,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-print-my-blog/CVE-2019-11565
 - wordpress-privatecontent/CVE-2026-84255
 - wordpress-product-delivery-date-for-woocommerce-lite/CVE-2024-10882
+- wordpress-product-delivery-date-for-woocommerce-lite/CVE-2025-69027
 - wordpress-product-input-fields-for-woocommerce/CVE-2024-13359
 - wordpress-product-input-fields-for-woocommerce/CVE-2026-19089
 - wordpress-product-shortlist/CVE-2026-16950
@@ -15846,6 +15849,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-theatre/CVE-2025-64259
 - wordpress-thegov-core/CVE-2026-34893
 - wordpress-theme-radcliffe-2/CVE-2024-35685
+- wordpress-themebeez-toolkit/CVE-2025-69010
 - wordpress-themerain-core/CVE-2025-62100
 - wordpress-themify-builder/CVE-2024-13319
 - wordpress-themify-builder/CVE-2024-9385
@@ -31561,6 +31565,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-tails-theme/CVE-2025-69067
 - wordpress-weedles-theme/CVE-2025-69062
 
+## weforms-mock
+- wordpress-weforms/CVE-2025-69028
+
 ## wegia-control-mock
 - wegia/CVE-2025-30361
 
@@ -37316,6 +37323,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-fitnesszone-theme/CVE-2025-69155
 - wordpress-kidszone-theme/CVE-2025-69156
 - wordpress-tableon/CVE-2025-69316
+
+## wpt-lot6574-mock
+- wordpress-bit-assist/CVE-2025-68596
+- wordpress-homefix-ele-portfolio/CVE-2025-68981
+- wordpress-postx/CVE-2025-68606
+- wordpress-simple-calendar/CVE-2025-68979
+- wordpress-wedesigntech-portfolio/CVE-2025-68980
 
 ## wpticket-15011-mock
 - wordpress-wp-ticket/CVE-2026-15011

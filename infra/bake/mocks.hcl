@@ -6363,6 +6363,7 @@ group "default" {
     "wedgeos-management-console-detect-mock",
     "wedgeos-ssgimages-mock",
     "weedles-theme-mock",
+    "weforms-mock",
     "wegia-control-mock",
     "wegia-log-mock",
     "wegia-login-mock",
@@ -7667,6 +7668,7 @@ group "default" {
     "wpstorecart-84099-mock",
     "wpswings-49265-mock",
     "wpt-lot6268-mock",
+    "wpt-lot6574-mock",
     "wpticket-15011-mock",
     "wptobe-signinup-mock",
     "wptouch-path-disclosure-mock",
@@ -64863,6 +64865,15 @@ target "weedles-theme-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "weforms-mock" {
+  name       = "weforms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/weforms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/weforms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wegia-control-mock" {
   name       = "wegia-control-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -76593,6 +76604,15 @@ target "wpt-lot6268-mock" {
   context    = "../docker/wpt-lot6268-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wpt-lot6268-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wpt-lot6574-mock" {
+  name       = "wpt-lot6574-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wpt-lot6574-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wpt-lot6574-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
