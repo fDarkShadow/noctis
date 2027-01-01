@@ -2,7 +2,8 @@
 """WordPress plugin mock for CVE-2025-13314/13317/13318/13381/13389 (LOT_PRODUCT picks one).
 
 LOT_MODE vuln/patched follows the replies of the official releases. LOT_VARIANT: version (routes closed, old readme),
-assets (no readme, only the plugin's own asset ?ver=), catchall (every address gives the same positive looking reply),
+assets (no readme, only the plugin's own asset ?ver=),
+nononce (old releases that check no token), catchall (every address gives the same positive looking reply),
 other (another site)."""
 import base64
 import json
@@ -56,9 +57,11 @@ def ajax(form):
     if PRODUCT == "filterplus" and action == "add_filter_options" and OPEN:
         return 200, '{"message":"Security check failed","code":401}', JSON
     if PRODUCT == "ays" and action == "ays_chatgpt_admin_ajax" and form.get("function") == "ays_chatgpt_save_wp_media":
-        if OPEN and form.get("nonce") == NONCE and not form.get("image_url"):
+        if OPEN and (form.get("nonce") == NONCE or VARIANT == "nononce") and not form.get("image_url"):
             return 200, '{"status":false,"message":"Invalid image URL provided"}', JSON
         return 200, '{"success":false,"data":{"message":"Request failed","error":[]}}', JSON
+    if PRODUCT == "ays" and action == "ays_chatgpt_admin_ajax":  # unknown function name
+        return 200, "[]", JSON
     return 400, "0", "text/html; charset=UTF-8"
 
 
