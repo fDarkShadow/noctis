@@ -27727,6 +27727,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - serverzilla/CVE-2018-25196
 
 ## servicenow-0542-mock
+- servicenow/CVE-2025-11449
+- servicenow/CVE-2025-11450
 - servicenow/CVE-2026-0542
 - servicenow/CVE-2026-18885
 - servicenow/CVE-2026-6875
@@ -33060,6 +33062,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-fiber-admin-mock
 - wordpress-fiber-admin/CVE-2026-121491
+
+## wordpress-fifu-9985-mock
+- wordpress-featured-image-from-url/CVE-2025-9984
+- wordpress-featured-image-from-url/CVE-2025-9985
 
 ## wordpress-file-manager-advanced-trash-mock
 - wordpress-file-manager-advanced/CVE-2024-5598
