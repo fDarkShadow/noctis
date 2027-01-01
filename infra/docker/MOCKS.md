@@ -10173,6 +10173,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-blog-designer-pro/CVE-2025-58711
 - wordpress-blogpoet-theme/CVE-2024-43998
 - wordpress-booking-activities/CVE-2026-97248
+- wordpress-booking-calendar-wpdevart/CVE-2025-67574
 - wordpress-bookingpress-pro/CVE-2026-68566
 - wordpress-bookingpress-pro/CVE-2026-6960
 - wordpress-bookingpress-pro/CVE-2026-9830
@@ -10768,6 +10769,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-peepso/CVE-2024-11447
 - wordpress-penci-bookmark-follow/CVE-2025-49909
 - wordpress-pennews/CVE-2025-64223
+- wordpress-pennews/CVE-2025-67572
 - wordpress-peprodev-ups/CVE-2025-3924
 - wordpress-pets/CVE-2025-52742
 - wordpress-pgs-core/CVE-2025-0853
@@ -10885,6 +10887,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-s2member/CVE-2025-58998
 - wordpress-s2member/CVE-2025-62023
 - wordpress-saasplate-core/CVE-2025-69309
+- wordpress-sailing-theme/CVE-2025-67573
 - wordpress-sala-theme/CVE-2025-4606
 - wordpress-sala-theme/CVE-2025-52739
 - wordpress-sala-theme/CVE-2025-52803
@@ -10935,6 +10938,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-simple-file-list/CVE-2025-54021
 - wordpress-simple-form/CVE-2026-118235
 - wordpress-simple-like-page/CVE-2025-63022
+- wordpress-simple-link-directory/CVE-2025-67576
 - wordpress-simple-membership-custom-messages/CVE-2025-24660
 - wordpress-simple-page-access-restriction/CVE-2024-11295
 - wordpress-simple-retail-menus/CVE-2025-69387
@@ -10945,6 +10949,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-site-launcher/CVE-2025-23847
 - wordpress-site-reviews/CVE-2025-1232
 - wordpress-sitealert/CVE-2025-10212
+- wordpress-sitewide-notice-wp/CVE-2025-67575
 - wordpress-slicewp/CVE-2024-47388
 - wordpress-smartcrawl-seo/CVE-2024-3287
 - wordpress-smartseo-theme/CVE-2025-49401
