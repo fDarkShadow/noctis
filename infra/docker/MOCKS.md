@@ -20019,13 +20019,6 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-responsive-google-map/CVE-2025-28920
 - wordpress-viral-loops/CVE-2025-28995
 
-## lot6491-wp-mock
-- wordpress-cool-author-box/CVE-2025-30830
-- wordpress-ecab-taxi-booking-manager/CVE-2025-30839
-- wordpress-terms-conditions-per-product/CVE-2025-30866
-- wordpress-timetics/CVE-2025-30828
-- wordpress-wpevently/CVE-2025-30887
-
 ## lot654-multi-mock
 - joomla-balbooa-forms/CVE-2021-47930
 - opencart-tmd-vendor-system/CVE-2021-47928
@@ -29100,6 +29093,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## tautulli-mock
 - tautulli/CVE-2026-31831
 - tautulli/tautulli-image-path-traversal
+
+## taxi-cool-author-box-evently-mock
+- wordpress-cool-author-box/CVE-2025-30830
+- wordpress-ecab-taxi-booking-manager/CVE-2025-30839
+- wordpress-terms-conditions-per-product/CVE-2025-30866
+- wordpress-timetics/CVE-2025-30828
+- wordpress-wpevently/CVE-2025-30887
 
 ## tbea-tlogger-mock
 - tbea-tlogger/CVE-2025-13294

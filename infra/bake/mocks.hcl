@@ -3308,7 +3308,6 @@ group "default" {
     "lot6473-wp-mock",
     "lot6474-wp-mock",
     "lot6488-wp-mock",
-    "lot6491-wp-mock",
     "lot654-multi-mock",
     "lot678-sqli-mock",
     "lot682-sqli-mock",
@@ -5686,6 +5685,7 @@ group "default" {
     "tautulli-21031-mock",
     "tautulli-41065-mock",
     "tautulli-mock",
+    "taxi-cool-author-box-evently-mock",
     "tbea-tlogger-mock",
     "tbea-tlogger-ssh-mock",
     "tbk-dvr-mock",
@@ -37461,15 +37461,6 @@ target "lot6488-wp-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
-target "lot6491-wp-mock" {
-  name       = "lot6491-wp-mock-${variant}"
-  matrix     = { variant = ["vuln", "patched"] }
-  context    = "../docker/lot6491-wp-mock"
-  dockerfile = "Dockerfile.${variant}"
-  tags       = ["noctis/lot6491-wp-mock:${variant}"]
-  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
-}
-
 target "lot654-multi-mock" {
   name       = "lot654-multi-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -58717,6 +58708,15 @@ target "tautulli-mock" {
   context    = "../docker/tautulli-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/tautulli-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "taxi-cool-author-box-evently-mock" {
+  name       = "taxi-cool-author-box-evently-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/taxi-cool-author-box-evently-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/taxi-cool-author-box-evently-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
