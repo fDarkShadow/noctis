@@ -21768,7 +21768,7 @@
   "shelf-planner/CVE-2025-11891.yaml": "d91012bed89550b4ab2aa6c41da38350b52e8febd0db17f74a1a5b7c4b6d07e4",
   "shelf-planner/CVE-2025-11894.yaml": "c67b61369014dfb306156c89fc972c77034ecdf10259b06ac1d09f2c051a5790",
   "wordpress-crypto-tool/CVE-2025-11986.yaml": "4ae8ddb3a77846a99f1e83505ef5fcfbc6d63dd4367d1a8acd7fa4cdcf055000",
-  "jsherp/CVE-2025-55367.yaml": "dec8f9cdaa9de135bdc4e100cbc4b97fc1a051ea9dcf0920c1ac926afcaf86f8",
+  "jsherp/CVE-2025-55367.yaml": "25591d361fe625129b7d48258531fd997c021b3d2cb47a692827d311e3694925",
   "jsherp/CVE-2025-55371.yaml": "f8e2954c2946196572b13f83cb832d261e460c72a4a269f829868fcab7042397",
   "wordpress-embedder-for-google-reviews/CVE-2025-54730.yaml": "6007f0b6d296cabc0790082d3ea3b11f15e5dec799dd4d72f8b62df7cb4eb48e",
   "wordpress-nexter-blocks/CVE-2025-54739.yaml": "fd3661b6a60eea9b5223bc03dffdfdf7c315fb2b5844e8d7f9688bcff1a19e44",
