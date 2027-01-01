@@ -1,4 +1,6 @@
 {
+  "CVE-2025-9984": {"primary":[],"secondary":[5.3]},
+  "CVE-2025-9985": {"primary":[],"secondary":[5.3]},
   "CVE-2025-68579": {"primary":[],"secondary":[5.3]},
   "CVE-2025-68578": {"primary":[],"secondary":[5.3]},
   "CVE-2025-68575": {"primary":[],"secondary":[5.3]},
@@ -410,6 +412,7 @@
   "CVE-2025-54076": {"primary":[6.1],"secondary":[6.5]},
   "CVE-2025-54077": {"primary":[6.1],"secondary":[6.5]},
   "CVE-2025-58765": {"primary":[],"secondary":[7.1]},
+  "CVE-2025-58795": {"primary":[],"secondary":[4.3]},
   "CVE-2025-58809": {"primary":[],"secondary":[7.1]},
   "CVE-2025-58845": {"primary":[],"secondary":[7.1]},
   "CVE-2025-58846": {"primary":[],"secondary":[7.1]},
@@ -10103,6 +10106,7 @@
   "CVE-2025-41012": {"primary":[5.3],"secondary":[]},
   "CVE-2025-41441": {"primary":[5.3],"secondary":[3.7]},
   "CVE-2025-4104": {"primary":[],"secondary":[9.8]},
+  "CVE-2025-41228": {"primary":[],"secondary":[4.3]},
   "CVE-2025-41240": {"primary":[],"secondary":[10.0]},
   "CVE-2025-41646": {"primary":[],"secondary":[9.8]},
   "CVE-2025-41651": {"primary":[],"secondary":[9.8]},
@@ -12624,6 +12628,7 @@
   "CVE-2025-12892": {"primary":[],"secondary":[5.3]},
   "CVE-2025-12894": {"primary":[],"secondary":[5.3]},
   "CVE-2025-32275": {"primary":[5.3],"secondary":[4.3]},
+  "CVE-2025-32279": {"primary":[],"secondary":[4.3]},
   "CVE-2025-10289": {"primary":[],"secondary":[5.9]},
   "CVE-2025-12579": {"primary":[],"secondary":[5.3]},
   "CVE-2025-12584": {"primary":[],"secondary":[5.3]},
@@ -12656,5 +12661,10 @@
   "CVE-2025-66059": {"primary":[],"secondary":[5.3]},
   "CVE-2025-66060": {"primary":[],"secondary":[5.3]},
   "CVE-2025-66071": {"primary":[],"secondary":[5.3]},
+  "CVE-2025-68582": {"primary":[],"secondary":[5.3]},
+  "CVE-2025-68586": {"primary":[],"secondary":[5.3]},
+  "CVE-2025-68589": {"primary":[],"secondary":[5.3]},
+  "CVE-2025-68594": {"primary":[],"secondary":[5.3]},
+  "CVE-2025-68595": {"primary":[],"secondary":[5.3]},
   "CVE-2025-66072": {"primary":[],"secondary":[5.3]}
 }

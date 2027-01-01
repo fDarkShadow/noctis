@@ -6725,6 +6725,7 @@ group "default" {
     "wordpress-fbpromotions-4528-mock",
     "wordpress-feedzy-mock",
     "wordpress-fiber-admin-mock",
+    "wordpress-fifu-9985-mock",
     "wordpress-file-manager-advanced-trash-mock",
     "wordpress-file-manager-pro-mock",
     "wordpress-filedownload-mock",
@@ -7278,6 +7279,7 @@ group "default" {
     "wp-flex-qr-mock",
     "wp-flexolio-thumb-xss-mock",
     "wp-forms-connector-mock",
+    "wp-forms-recipes-social-mock",
     "wp-forum-server-1047-mock",
     "wp-fotawp-mock",
     "wp-frontend-dashboard-4104-mock",
@@ -68129,6 +68131,15 @@ target "wordpress-fiber-admin-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-fifu-9985-mock" {
+  name       = "wordpress-fifu-9985-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-fifu-9985-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-fifu-9985-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-file-manager-advanced-trash-mock" {
   name       = "wordpress-file-manager-advanced-trash-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -73103,6 +73114,15 @@ target "wp-forms-connector-mock" {
   context    = "../docker/wp-forms-connector-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-forms-connector-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-forms-recipes-social-mock" {
+  name       = "wp-forms-recipes-social-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-forms-recipes-social-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-forms-recipes-social-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
