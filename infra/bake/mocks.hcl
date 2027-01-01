@@ -1554,6 +1554,7 @@ group "default" {
     "download-counter-mock",
     "download-manager-2098-mock",
     "download-manager-password-leak-mock",
+    "download-media-library-62114-mock",
     "dragonfly-mock",
     "draytek-41591-mock",
     "draytek-50994-mock",
@@ -6423,6 +6424,7 @@ group "default" {
     "winsatan-ftp-mock",
     "winstone-mock",
     "winter-dusk-mock",
+    "wiremo-62092-mock",
     "wisecampaign-mock",
     "wisegiga-nas-detect-mock",
     "wisegiga-nas-mock",
@@ -6876,6 +6878,7 @@ group "default" {
     "wordpress-lot6495-mock",
     "wordpress-lot6497-mock",
     "wordpress-lot6525-mock",
+    "wordpress-lot6539-mock",
     "wordpress-lot69-mock",
     "wordpress-lot76-mock",
     "wordpress-lot85-mock",
@@ -7494,6 +7497,7 @@ group "default" {
     "wp-pipes-28979-mock",
     "wp-pipes-28982-mock",
     "wp-platinum-seo-5918-mock",
+    "wp-plugin-readme-mock",
     "wp-predictive-search-mock",
     "wp-prime-mover-mock",
     "wp-product-table-search-mock",
@@ -21805,6 +21809,15 @@ target "download-manager-password-leak-mock" {
   context    = "../docker/download-manager-password-leak-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/download-manager-password-leak-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "download-media-library-62114-mock" {
+  name       = "download-media-library-62114-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/download-media-library-62114-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/download-media-library-62114-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -65372,6 +65385,15 @@ target "winter-dusk-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wiremo-62092-mock" {
+  name       = "wiremo-62092-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wiremo-62092-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wiremo-62092-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wisecampaign-mock" {
   name       = "wisecampaign-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -69446,6 +69468,15 @@ target "wordpress-lot6525-mock" {
   context    = "../docker/wordpress-lot6525-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-lot6525-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-lot6539-mock" {
+  name       = "wordpress-lot6539-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-lot6539-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-lot6539-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -75008,6 +75039,15 @@ target "wp-platinum-seo-5918-mock" {
   context    = "../docker/wp-platinum-seo-5918-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-platinum-seo-5918-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-plugin-readme-mock" {
+  name       = "wp-plugin-readme-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-plugin-readme-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-plugin-readme-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
