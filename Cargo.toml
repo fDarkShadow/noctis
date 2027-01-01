@@ -44,6 +44,9 @@ webpki-roots = "1.0.12"
 # SSH
 ssh2 = "0.9.7"
 
+# getsockopt(TCP_INFO) — negotiated TCP options
+libc = "0.2"
+
 # Scripting / expressions
 rhai = { version = "1.27.0", features = ["sync"] }
 
