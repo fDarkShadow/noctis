@@ -6869,6 +6869,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## fabrik-472-mock
 - joomla-fabrik/CVE-2026-145514
+- joomla-fabrik/CVE-2026-155580
+- joomla-fabrik/CVE-2026-155583
+- joomla-fabrik/CVE-2026-156698
 - joomla-fabrik/CVE-2026-66915
 - joomla-fabrik/CVE-2026-76571
 - joomla-fabrik/CVE-2026-76597
@@ -12151,6 +12154,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - joomla-joomcrm/CVE-2026-149331
 - joomla-joominvoice/CVE-2026-136369
 - joomla-joommedia/CVE-2026-136358
+- joomla-joomvideos/CVE-2026-160368
+- joomla-joomvideos/CVE-2026-160370
 - joomla-komento/CVE-2025-54294
 - joomla-osgallery/CVE-2026-88854
 - joomla-quix/CVE-2026-60027
@@ -13831,6 +13836,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - rconfig/CVE-2022-44384
 - redaxo/CVE-2025-27412
 - redcap/CVE-2025-23110
+- redcap/CVE-2026-113588
 - redcap/CVE-2026-90817
 - redvector/CVE-2026-136168
 - rembg/CVE-2026-115924

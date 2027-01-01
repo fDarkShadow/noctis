@@ -1,4 +1,5 @@
 {
+<<<<<<< Updated upstream
   "better-auth/CVE-2025-71404.yaml": "452ad962634f05507cb9b7d5c5aa8a17b6e759469a317144b0d1147b5a2d1125",
   "groupsession/CVE-2025-57883.yaml": "418301b05f8778ca06185766b479884db3d60afaa59f1630b0302750e2b6ed08",
   "groupsession/CVE-2025-65120.yaml": "90e64c68843257f539793d583da52d752de9bfa52236395080e9718244eee614",
@@ -6,6 +7,14 @@
   "qpixel/CVE-2025-22138.yaml": "6506b28d356cf85c93f4f83f1e4f69848aaef95e1ba5af84d600703499525229",
   "semantic-mediawiki/CVE-2025-10354.yaml": "9b02d234a6ed14d1e43deda7ae1ddb02db0c0ac037ff4ce8530f3865c5e700b3",
   "webwork-search/CVE-2025-40642.yaml": "9724b2430436bff6824d38a8557d45068ae0ad7c2ac959c73d22cf4ae7d440ab",
+=======
+  "joomla-fabrik/CVE-2026-155580.yaml": "dec6f3a8aa5b0d2711d2c998da8269f9c6c69b5b7f90fe6bb44f9dec5eb9a4cd",
+  "joomla-fabrik/CVE-2026-155583.yaml": "4a2010efd004e585979c77f86be94e7fee9b22711201128518038b1b6149cc4e",
+  "joomla-fabrik/CVE-2026-156698.yaml": "0fc2bd6dbf9358b42e7a39c77a0feac78e0c94579d266c2cba3ffab89a90e997",
+  "joomla-joomvideos/CVE-2026-160368.yaml": "4cf3cc477b4f6e412978f72147f063a469ece2030ce8b4ac361794a1956c428f",
+  "joomla-joomvideos/CVE-2026-160370.yaml": "22a16e675f1391397501e41e7ce8a238f5fed9f911713f0ab3ea4031299f8772",
+  "redcap/CVE-2026-113588.yaml": "019b4a63049a0c87dca0305663d3d8a361131957c66deeb4fbba667d4a5731ac",
+>>>>>>> Stashed changes
   "wordpress-fv-all-in-one-seo-pack/CVE-2025-68579.yaml": "fbb6ee055487fef509540789149cd3e3b4727cadd0611ab241e1bd82cfb55ab2",
   "wordpress-addonify-quick-view/CVE-2025-68578.yaml": "7f2092306a6366b1f69bdab147590982ee69f0e893499bbc79d751003ac12760",
   "wordpress-sp-blog-designer/CVE-2025-31606.yaml": "8b8029205428f56ca7d30d0adeded3cfc8ab8e54f6cc620e462b3bd5eab11678",
