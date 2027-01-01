@@ -212,7 +212,8 @@ fn distro_backport(banner: &str, fixes: &str) -> String {
     // `Exim 4.95 Ubuntu`, `ProFTPD 1.3.5 Server (Debian)`, `Apache/2.4.6 (CentOS)`.
     static UNREVISED: LazyLock<Regex> = LazyLock::new(|| {
         const DISTROS: &str = "(?i:Debian|Raspbian|Ubuntu|FreeBSD|CentOS|Red[- ]Hat|AlmaLinux|Rocky|\
-             Amazon|Oracle|SUSE|openSUSE|Fedora|Mandrake|Mandriva|Mageia|Trustix|Turbolinux|Conectiva)";
+             Amazon|Oracle|SUSE|openSUSE|Fedora|Mandrake|Mandriva|Mageia|Trustix|Turbolinux|Conectiva|\
+             Scientific|CloudLinux|Springdale|White Box|Yellow Dog|Immunix|Vine|Gentoo)";
         // Apache names the distribution anywhere after its version: "(Unix) Debian/GNU".
         let named = r"(?:Exim |ProFTPD )[0-9][0-9A-Za-z._]*(?: Server)? +\(?(?:Linux/)?";
         let apache = r"Apache/[0-9][0-9A-Za-z._]*[^\r\n]*\b";
@@ -494,6 +495,7 @@ mod tests {
         );
         assert_eq!(other("Apache/1.3.12 (Unix)  (SuSE/Linux)"), "unknown");
         assert_eq!(other("Apache-AdvancedExtranetServer/1.3.26"), "unknown");
+        assert_eq!(other("Apache/2.2.15 (Scientific Linux)"), "unknown");
         assert_eq!(other("ProFTPD 1.3.5 Server (openSUSE)"), "unknown");
         assert_eq!(other("Apache/2.4.6 (Win64)\r\nX-Note: Debian"), "upstream");
         assert_eq!(other("Apache/2.4.6 (Unix)"), "upstream");
