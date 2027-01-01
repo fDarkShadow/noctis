@@ -1,14 +1,17 @@
 # TCP timestamps negotiated (RFC 7323) — informational, no CVE
 #
 # The scanner offers the option in its SYN as any client does; its kernel tells whether the host
-# accepted it. No raw socket and no extra packet. Limited to SSH so one host gets one finding.
+# accepted it. No raw socket and no extra packet. Limited to SSH so that a host is not reported
+# once per web port. Linux adds a random offset to the clock by default (tcp_timestamps=1), so the
+# negotiation alone does not show the uptime.
 uid: 2c9a7e41-5b3d-4c86-a1f0-8d4e6b27c953
 name: "TCP timestamps enabled"
 description: |
   Opens one TCP connection to the SSH port and reports a host that accepts TCP timestamps (RFC 7323).
-  Their clock can help estimate how long the host has been up, and so whether it was rebooted since a
-  kernel fix. Nothing is sent over the connection. The scanning machine must have timestamps enabled
-  (the Linux default).
+  On systems that do not randomise the timestamp clock (older or embedded stacks, Linux with
+  tcp_timestamps=2), it can help estimate how long the host has been up. Current Linux adds a random
+  offset by default. Nothing is sent over the connection. The scanning machine must have timestamps
+  enabled (the Linux default).
 cves: []
 category: hardening
 severity: info
@@ -41,8 +44,8 @@ steps:
     on_match:
       finding:
         title: "TCP timestamps enabled"
-        description: "The host accepts TCP timestamps, whose clock can help estimate its uptime."
-        remediation: "If uptime disclosure matters, set net.ipv4.tcp_timestamps=0 (Linux); it costs protection against wrapped sequence numbers on fast links."
+        description: "The host accepts TCP timestamps. Where their clock is not randomised, it can help estimate the uptime."
+        remediation: "Nothing to change on Linux with the default net.ipv4.tcp_timestamps=1. Do not use 2, which removes the random offset; 0 disables timestamps at the cost of protection against wrapped sequence numbers."
         confidence_delta: 0.45
         qod: 75
         evidence: "TCP timestamps negotiated on port {{port}}"
