@@ -380,12 +380,12 @@ fn revision_numbers(revision: &str) -> Vec<u64> {
 fn wp_hide_core_version(page: &str) -> String {
     static CORE: LazyLock<Regex> = LazyLock::new(|| {
         Regex::new(
-            r#"(?i)(?:<meta[^>]+content=["']WordPress |wp-includes\\?/(?:css\\?/dist\\?/|js\\?/(?:wp-emoji-release|wp-embed|comment-reply))[^"'<> ]*\?ver=)([0-9]{1,2}(?:\.[0-9]{1,3}){1,2})"#,
+            r#"(?i)(?:<meta[^>]+content=["']WordPress |wp-includes\\?/(?:css\\?/|blocks\\?/|js\\?/(?:wp-emoji-release|wp-embed|comment-reply))[^"'<> ]*\?ver=)([0-9]{1,2}(?:\.[0-9]{1,3}){1,2})"#,
         )
         .expect("valid regex")
     });
     static ASSET: LazyLock<Regex> = LazyLock::new(|| {
-        Regex::new(r#"(/(?:plugins|themes)/[^"'<> ]*?[?&;])ver=([0-9][0-9.]*)"#)
+        Regex::new(r#"(/(?:plugins|themes)/[^"'<> ]*?[?&;])ver=([0-9][0-9A-Za-z.\-]*)"#)
             .expect("valid regex")
     });
     let core: Vec<&str> = CORE
@@ -617,6 +617,16 @@ Version: 6.4.2"#;
         let page = r#"<script src="/wp-includes/js/wp-emoji-release.min.js?ver=7.0"></script>
 <script src="/wp-content/plugins/a/a.js?ver=7.0"></script>"#;
         assert!(wp_hide_core_version(page).contains("a.js?wpcore=1"));
+
+        // Core stylesheets and block styles carry the core version too; a suffixed version is not it.
+        for core in ["css/dashicons.min.css", "blocks/navigation/style.min.css"] {
+            let page = format!(
+                r#"<link href="/wp-includes/{core}?ver=7.0" /><script src="/wp-content/plugins/a/a.js?ver=7.0"></script><script src="/wp-content/plugins/a/b.js?ver=7.0-beta"></script>"#
+            );
+            let out = wp_hide_core_version(&page);
+            assert!(out.contains("a.js?wpcore=1"), "{core}");
+            assert!(out.contains("b.js?ver=7.0-beta"), "{core}");
+        }
 
         // No sign of the core version: the page is left as it is.
         let page = r#"<script src="/wp-content/plugins/a/a.js?ver=6.4.2"></script>"#;
