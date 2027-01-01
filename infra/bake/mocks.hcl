@@ -6575,6 +6575,7 @@ group "default" {
     "wordpress-assistant-nextgen-mock",
     "wordpress-author-enum-mock",
     "wordpress-authz-6289-mock",
+    "wordpress-authz-smsalert-chathelp-mock",
     "wordpress-automatic-translation-mock",
     "wordpress-avada-2340-mock",
     "wordpress-b-blocks-8059-mock",
@@ -66740,6 +66741,15 @@ target "wordpress-authz-6289-mock" {
   context    = "../docker/wordpress-authz-6289-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-authz-6289-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-authz-smsalert-chathelp-mock" {
+  name       = "wordpress-authz-smsalert-chathelp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-authz-smsalert-chathelp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-authz-smsalert-chathelp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

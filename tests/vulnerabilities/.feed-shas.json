@@ -1,6 +1,11 @@
 {
   "wordpress-aftership-tracking/CVE-2025-58201.yaml": "446a573dd4d70efce1d8f27b7c3c6c8423e941abcd05331d8562eacea0f21afe",
+  "wordpress-bus-ticket-booking-seat-reservation/CVE-2025-66105.yaml": "4eacb984c3357563bb337115a21989c485afcd7f0238afd4ffc844db4c9e7dfc",
+  "wordpress-cart-weight/CVE-2025-66109.yaml": "27d520c985ca0bb696d7ac4339ad1a058382c20d1fd91a7b88eab5aa38529936",
+  "wordpress-chat-help/CVE-2025-66099.yaml": "a7cf1de79dc371c33014fe6880da13259f69c4f31fb29fdbfe313f890cefebc7",
   "wordpress-foodbook/CVE-2025-60125.yaml": "49a976131fc5f8047a28848b9a214cbc3f0c47fcdc91d7243fd16b70159c5336",
+  "wordpress-sms-alert/CVE-2025-66086.yaml": "82135149286141068830fd57832b201dcb687bcbfe71d870bb507421523160d5",
+  "wordpress-subscriptions-memberships-paypal/CVE-2025-66107.yaml": "254c6e5998e8552dcc088445f86827f67b8a7af025271ac5bca64ce462a160cb",
   "wordpress-traffic-monitor/CVE-2025-5815.yaml": "13b77d5881bc3986cc14d0e3f711a297d80109e5ea04afb476eba7e41810ed51",
   "wordpress-makeaholic-theme/CVE-2025-58210.yaml": "517ee647b4f70eb1825c722e752d1a4f34d418e61127d6b4844a50994d15a742",
   "wordpress-team-manager/CVE-2025-58222.yaml": "52ff2ff888620dbc9a2fa6e9918704fc5b8768fa3e900cf816cf9345c296e958",

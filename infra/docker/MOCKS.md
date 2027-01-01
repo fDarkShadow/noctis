@@ -32400,6 +32400,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-social-photo-feed-widget/CVE-2025-14726
 - wordpress-wemail/CVE-2025-14339
 
+## wordpress-authz-smsalert-chathelp-mock
+- wordpress-bus-ticket-booking-seat-reservation/CVE-2025-66105
+- wordpress-cart-weight/CVE-2025-66109
+- wordpress-chat-help/CVE-2025-66099
+- wordpress-sms-alert/CVE-2025-66086
+- wordpress-subscriptions-memberships-paypal/CVE-2025-66107
+
 ## wordpress-automatic-translation-mock
 - wordpress-automatic-translation/CVE-2024-50493
 
