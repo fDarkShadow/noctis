@@ -12440,5 +12440,10 @@
   "CVE-2025-54736": {"primary":[],"secondary":[5.3]},
   "CVE-2025-54739": {"primary":[],"secondary":[5.3]},
   "CVE-2025-55367": {"primary":[],"secondary":[5.3]},
-  "CVE-2025-55371": {"primary":[],"secondary":[5.3]}
+  "CVE-2025-55371": {"primary":[],"secondary":[5.3]},
+  "CVE-2025-62755": {"primary":[],"secondary":[5.3]},
+  "CVE-2025-62865": {"primary":[],"secondary":[5.3]},
+  "CVE-2025-62870": {"primary":[],"secondary":[5.3]},
+  "CVE-2025-62884": {"primary":[],"secondary":[5.3]},
+  "CVE-2025-62892": {"primary":[],"secondary":[5.3]}
 }
