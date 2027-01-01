@@ -2,7 +2,8 @@
 """TS3 Manager mock for CVE-2025-61583: the home page and the socket.io polling login.
 
 TS3_MODE  vuln (hostname echoed unchanged in the error), patched (hostname sanitised as in 2.2.2),
-          whitelist (connection refused before resolution), other (same replies, another product's home page)
+          whitelist (connection refused before resolution),
+          legacy (socket.io 2 framing of releases up to 2.0.1, hostname unchanged), other (same replies, another product's home page)
 """
 import json
 import os
@@ -43,9 +44,11 @@ class Handler(BaseHTTPRequestHandler):
         elif not sid:
             sid = uuid.uuid4().hex[:20]
             QUEUES[sid] = []
-            self._send(200, "0" + json.dumps({"sid": sid, "upgrades": ["websocket"]}, separators=(",", ":")))
+            opened = "0" + json.dumps({"sid": sid, "upgrades": ["websocket"]}, separators=(",", ":"))
+            self._send(200, f"{len(opened)}:{opened}2:40" if MODE == "legacy" else opened)
         elif QUEUES.get(sid):
-            self._send(200, QUEUES[sid].pop(0))
+            packet = QUEUES[sid].pop(0)
+            self._send(200, f"{len(packet)}:{packet}" if MODE == "legacy" else packet)
         else:
             self._send(400, '{"code":1,"message":"Session ID unknown"}')
 
@@ -55,6 +58,11 @@ class Handler(BaseHTTPRequestHandler):
         if path != "/socket.io/" or sid not in QUEUES:
             self._send(400, '{"code":1,"message":"Session ID unknown"}')
             return
+        if MODE == "legacy":
+            prefix, _, data = data.partition(":")
+            if prefix != str(len(data)):
+                self._send(400, '{"code":3,"message":"Bad request"}')
+                return
         if data == "40":
             QUEUES[sid].append('40{"sid":"' + uuid.uuid4().hex[:20] + '"}')
         elif data.startswith("420"):
