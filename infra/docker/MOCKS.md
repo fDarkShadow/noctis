@@ -3106,6 +3106,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## chatwoot-mock
 - chatwoot/CVE-2026-63765
 
+## checkbox-zoloblocks-wp-mock
+- wordpress-checkbox/CVE-2025-12170
+- wordpress-download-manager/CVE-2025-12177
+- wordpress-simple-user-capabilities/CVE-2025-12157
+- wordpress-the-events-calendar/CVE-2025-12192
+- wordpress-zoloblocks/CVE-2025-12134
+
 ## checkcle-112292-mock
 - checkcle/CVE-2026-112292
 
