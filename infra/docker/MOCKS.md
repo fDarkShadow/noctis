@@ -23623,6 +23623,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## oneorzero-mock
 - oneorzero/CVE-2011-4215
 
+## onesignal-learnpress-wdk-mock
+- wordpress-learnpress/CVE-2025-13956
+- wordpress-learnpress/CVE-2025-13964
+- wordpress-onesignal-free-web-push-notifications/CVE-2025-13950
+- wordpress-woocommerce-checkout-manager/CVE-2025-13930
+- wordpress-wp-directory-kit/CVE-2025-13920
+
 ## oneuptime-mock
 - oneuptime/CVE-2026-30958
 - oneuptime/CVE-2026-34758
@@ -35874,6 +35881,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-kiotvietsync/CVE-2025-12677
 - wordpress-seo-by-rank-math/CVE-2025-12714
 - wordpress-simple-comment-editing/CVE-2025-12681
+
+## wp-lot6456-mock
+- projectopia/CVE-2025-12876
+- wordpress-contest-gallery/CVE-2025-12849
+- wordpress-resido/CVE-2025-1285
+- wordpress-timeslot/CVE-2025-12842
+- wordpress-user-registration-cf7/CVE-2025-12825
 
 ## wp-lot6461-mock
 - wordpress-chamber-dashboard/CVE-2025-13414

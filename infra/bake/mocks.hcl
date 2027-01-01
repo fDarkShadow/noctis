@@ -4077,6 +4077,7 @@ group "default" {
     "oneorzero-0886-mock",
     "oneorzero-51549-mock",
     "oneorzero-mock",
+    "onesignal-learnpress-wdk-mock",
     "oneuptime-mock",
     "oneview-mock",
     "online-exam-mock",
@@ -7385,6 +7386,7 @@ group "default" {
     "wp-lot6445-mock",
     "wp-lot6453-mock",
     "wp-lot6454-mock",
+    "wp-lot6456-mock",
     "wp-lot6461-mock",
     "wp-lot711-2026-mock",
     "wp-ltl-status-reflect-mock",
@@ -44307,6 +44309,15 @@ target "oneorzero-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "onesignal-learnpress-wdk-mock" {
+  name       = "onesignal-learnpress-wdk-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/onesignal-learnpress-wdk-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/onesignal-learnpress-wdk-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "oneuptime-mock" {
   name       = "oneuptime-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -73953,6 +73964,15 @@ target "wp-lot6454-mock" {
   context    = "../docker/wp-lot6454-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-lot6454-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-lot6456-mock" {
+  name       = "wp-lot6456-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-lot6456-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-lot6456-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
