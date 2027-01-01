@@ -19910,6 +19910,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-social/CVE-2025-13620
 - wordpress-zigaform-calculator/CVE-2025-13696
 
+## lot6473-wp-mock
+- wordpress-frontend-post-submission/CVE-2025-14913
+- wordpress-invoice-payment-for-woocommerce/CVE-2025-14971
+- wordpress-listeo-core/CVE-2025-14938
+- wordpress-miniorange-sms-order-notification/CVE-2025-14948
+- wordpress-peachpay-for-woocommerce/CVE-2025-14978
+
 ## lot654-multi-mock
 - joomla-balbooa-forms/CVE-2021-47930
 - opencart-tmd-vendor-system/CVE-2021-47928
