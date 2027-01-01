@@ -18,7 +18,7 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from mocklib import serve
 
 VULN_MODE = os.environ.get("PHPFPM_MODE", "patched") == "vuln"
-PHP_VERSION = "7.3.10" if VULN_MODE else "7.3.11"
+PHP_VERSION = os.environ.get("PHPFPM_VERSION") or ("7.3.10" if VULN_MODE else "7.3.11")
 CONFIG = os.environ.get("PHPFPM_CONFIG", "")
 HARDENED = CONFIG == "hardened"
 FRONT = CONFIG == "frontcontroller"
