@@ -1,7 +1,12 @@
 {
   "wordpress-course-booking-system/CVE-2025-32253.yaml": "1193e7b0832c0b51dd02934f75d6b5500ea0833d5c0e8fc637fbca19da6bba51",
+  "wordpress-embed-and-integrate-etsy-shop/CVE-2025-48346.yaml": "26bf1543520450e85fd127b476cd5eb17cb67cab57b835315993d554cce4d814",
   "wordpress-jetpack-feedback-exporter/CVE-2025-32251.yaml": "3915dd98290cbde2c20d424ad8f51c9311901ef2900135212b6bb13e9f74fe2f",
+  "wordpress-majestic-support/CVE-2025-48282.yaml": "452bd145dedebe4a2a63a45abce184fa1960d06686205c86c2b502b6c815b2d0",
+  "wordpress-quickcab/CVE-2025-48337.yaml": "a17ac98d529873e3364763b4795a2e94ab0ee923ea08881c5dd188f2b05f9620",
   "wordpress-stafflist/CVE-2025-32255.yaml": "b303678bf6869201d0bf3392a4d380be9fef14ce5537045241466e462b7b0151",
+  "wordpress-wp-job-portal/CVE-2025-48272.yaml": "11d1c869126b593fc8fc985dd8949fd9a747e9cfae37859633dd19cd2373d58a",
+  "wordpress-wp-mailgun-smtp/CVE-2025-48327.yaml": "11dc207c33d0a7dfa8056c9eacaa0158e82efe78f66a54de642efba6e94bdd60",
   "wordpress-wpbookit/CVE-2025-32254.yaml": "c4167ebb419d827f085b4a243d40a9398b4b7f5197e0ec8a2dd57788af63861c",
   "wordpress-wpgenealogy/CVE-2025-32252.yaml": "4f0c7ce5e988077d9ae9a2765e4b4736de8a0915725dcb827a74e37ce6a3eeb9",
   "wordpress-acerola-theme/CVE-2025-31066.yaml": "172db33a8e38fda0f25c0822ec522e747b91e8e34cd077d8ef6105a82160e940",
