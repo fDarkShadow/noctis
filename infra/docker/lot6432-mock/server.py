@@ -43,8 +43,11 @@ class Handler(BaseHTTPRequestHandler):
         if PRODUCT in FILES:
             wanted, body = FILES[PRODUCT]
             if path == wanted:
-                # "other": another product answering on the same path
-                text = body() if not OTHER else readme("Another Product", "1.0").replace("===", "==")
+                # "other": another product answering on the same path with a well-formed header
+                text = body()
+                if OTHER:
+                    text = "/*\nTheme Name: Another Theme\nVersion: 1.0\n*/\n" if wanted.endswith(".css") \
+                        else readme("Another Product", "1.0")
                 self._send(200, text)
                 return
         prefix = "/api/v1/db/auth/password/reset/"
