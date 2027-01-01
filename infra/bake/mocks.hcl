@@ -2726,6 +2726,7 @@ group "default" {
     "jira-mock",
     "job-board-light-mock",
     "jobhut-mock",
+    "jobmonster-church-compress-mock",
     "jobscheduler-mock",
     "jobwp-2010-mock",
     "jojo-cms-mock",
@@ -32269,6 +32270,15 @@ target "jobhut-mock" {
   context    = "../docker/jobhut-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/jobhut-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "jobmonster-church-compress-mock" {
+  name       = "jobmonster-church-compress-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/jobmonster-church-compress-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/jobmonster-church-compress-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

@@ -17723,6 +17723,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## jobhut-mock
 - jobhut/CVE-2009-4797
 
+## jobmonster-church-compress-mock
+- wordpress-church-admin/CVE-2025-57896
+- wordpress-noo-jobmonster-theme/CVE-2025-57888
+- wordpress-wp-compress/CVE-2025-57899
+
 ## jobscheduler-mock
 - jobscheduler/jobscheduler-xxe-5391-5393
 
