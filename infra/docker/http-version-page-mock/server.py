@@ -78,6 +78,9 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         self.do_GET()
 
+    def do_PUT(self):
+        self.do_GET()
+
 
 if __name__ == "__main__":
     serve(Handler, HTTPServer)
