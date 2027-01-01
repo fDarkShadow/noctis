@@ -2281,6 +2281,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## better-auth-61928-mock
 - better-auth/CVE-2025-61928
 
+## better-auth-71404-mock
+- better-auth/CVE-2025-71404
+
 ## better-auth-mock
 - better-auth/CVE-2026-110862
 - better-auth/CVE-2026-110864
@@ -12093,6 +12096,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - gogs/CVE-2022-1993
 - gogs/CVE-2022-31038
 - greaterwms/CVE-2026-130867
+- groupsession/CVE-2025-57883
+- groupsession/CVE-2025-65120
 - hadoop/CVE-2016-3086
 - hadoop/CVE-2016-5393
 - hadoop/CVE-2017-15718
@@ -12135,6 +12140,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - joomla-custom-tables/CVE-2026-105606
 - joomla-dj-classifieds/CVE-2026-105604
 - joomla-dj-classifieds/CVE-2026-61424
+- joomla-dj-reviews/CVE-2025-54295
 - joomla-docman/CVE-2026-146778
 - joomla-dropfiles/CVE-2026-146806
 - joomla-dropfiles/CVE-2026-146807
@@ -14714,6 +14720,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-download-monitor/CVE-2023-34007
 - wordpress-download-plugins-dashboard/CVE-2024-9232
 - wordpress-drag-and-drop-multiple-file-upload-contact-form-7/CVE-2020-12800
+- wordpress-drag-and-drop-multiple-file-upload-contact-form-7/CVE-2025-14457
 - wordpress-drag-and-drop-multiple-file-upload-contact-form-7/CVE-2025-14842
 - wordpress-drag-and-drop-multiple-file-upload-contact-form-7/CVE-2025-2328
 - wordpress-drag-and-drop-multiple-file-upload-contact-form-7/CVE-2025-2485
@@ -24693,6 +24700,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## oscommerce-unprotected-admin-mock
 - oscommerce/unprotected-admin
 
+## oscommerce-v4-params-mock
+- oscommerce/CVE-2025-40674
+
 ## oscss-mock
 - oscss/CVE-2011-4713
 
@@ -26552,6 +26562,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## qpixel-mock
 - qpixel/CVE-2025-22138
 
+## qrgen-article-mock
+- qrgen/CVE-2025-40644
+
 ## quagga-vty-mock
 - quagga/quagga-vty-no-password
 
@@ -26816,6 +26829,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## readymade-unilevel-mock
 - readymade-unilevel-mlm/CVE-2024-58393
+
+## real-easy-store-search-mock
+- real-easy-store/CVE-2025-40651
 
 ## realestate7-mock
 - wordpress-realestate-7/CVE-2025-39459
@@ -31487,6 +31503,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## webmaid-mock
 - webmaid/CVE-2010-1266
 
+## webmeasure-page-mock
+- lewe-webmeasure/CVE-2025-40697
+
 ## webmedia-explorer-mock
 - webmedia-explorer/CVE-2009-2107
 
@@ -32664,6 +32683,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-ce21-suite/CVE-2025-11007
 - wordpress-ce21-suite/CVE-2025-11008
 - wordpress-felan-framework/CVE-2025-10850
+
+## wordpress-cf7-delete-mock
+- wordpress-drag-and-drop-multiple-file-upload-contact-form-7/CVE-2025-14457
 
 ## wordpress-cf7-salesforce-mock
 - wordpress-cf7-salesforce/CVE-2026-49109
@@ -37545,6 +37567,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## xbtitfm-nfogen-mock
 - xbtitfm/CVE-2024-58312
+
+## xcally-login-mock
+- xcally/CVE-2025-40681
 
 ## xcart-5455-mock
 - x-cart/CVE-2015-5455
