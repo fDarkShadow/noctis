@@ -60,7 +60,7 @@ pub fn run_match(step: &Step, def: &TestDef, ctx: &mut Context) -> Result<bool> 
     }
 }
 
-pub fn run_script(step: &Step, ctx: &mut Context) -> Result<bool> {
+pub fn run_script(step: &Step, def: &TestDef, ctx: &mut Context) -> Result<bool> {
     let code = step
         .code
         .as_deref()
@@ -70,11 +70,39 @@ pub fn run_script(step: &Step, ctx: &mut Context) -> Result<bool> {
             step: step.id.clone(),
         })?;
 
-    let result = expr::eval_script(code, &mut ctx.vars, &step.id)?;
+    let result = match expr::eval_script(code, &mut ctx.vars, &step.id) {
+        Ok(result) => result,
+        // Nothing to compute from: skip the step, like a `condition:` that reads
+        // the same missing result. A detector keeps the error, which counts as
+        // "present" (see `Runner::wanted`).
+        Err(NoctisError::ExprError { message, .. })
+            if def.gates.is_empty() && reads_missing_result(&message, step, def) =>
+        {
+            tracing::debug!(step = %step.id, "{message} — no result to read, step skipped");
+            return Ok(false);
+        }
+        Err(e) => return Err(e),
+    };
     if let Some(key) = &step.store_as {
         ctx.set(key.clone(), result);
     }
     Ok(false)
+}
+
+/// `true` when a script failed on a variable that an earlier step stores and that is
+/// not there: the request got no reply (port closed, timeout…) or the step was
+/// skipped by its `condition:`. Any other unknown name is a mistake in the feed.
+fn reads_missing_result(message: &str, step: &Step, def: &TestDef) -> bool {
+    let Some(name) = message
+        .strip_prefix("Variable not found: ")
+        .and_then(|rest| rest.split_whitespace().next())
+    else {
+        return false;
+    };
+    def.steps
+        .iter()
+        .take_while(|s| !std::ptr::eq(*s, step))
+        .any(|s| s.store_as.as_deref() == Some(name))
 }
 
 pub fn run_set_var(step: &Step, ctx: &mut Context) -> Result<bool> {
@@ -107,4 +135,48 @@ pub async fn run_sleep(step: &Step, _ctx: &mut Context) -> Result<bool> {
     let ms = step.duration_ms.unwrap_or(0).min(MAX_SLEEP_MS);
     tokio::time::sleep(std::time::Duration::from_millis(ms)).await;
     Ok(false)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// A feed whose `control` request got no reply, then a script reading it.
+    fn run(code: &str, gates: &[&str]) -> Result<bool> {
+        let def: TestDef = serde_json::from_value(serde_json::json!({
+            "uid": "00000000-0000-4000-8000-000000000000",
+            "name": "t",
+            "severity": "info",
+            "version": "1",
+            "gates": gates,
+            "steps": [
+                {"id": "control", "action": "http_request", "store_as": "ctl"},
+                {"id": "verdict", "action": "script", "code": code, "store_as": "res"},
+                {"id": "later", "action": "script", "code": "1", "store_as": "late"},
+            ],
+        }))
+        .unwrap();
+        let mut ctx = Context::new("localhost".to_string(), Some(80), "http", None);
+        let out = run_script(&def.steps[1], &def, &mut ctx);
+        assert!(!ctx.vars.contains_key("res"));
+        out
+    }
+
+    #[test]
+    fn script_reading_a_missing_result_is_skipped() {
+        let code = r#"if type_of(ctl) == "map" { ctl.status } else { 0 }"#;
+        assert!(!run(code, &[]).unwrap());
+    }
+
+    #[test]
+    fn script_reading_an_unknown_name_still_fails() {
+        assert!(run("typo == 1", &[]).is_err());
+        // Stored by a later step only: a mistake in the feed, not a missing reply.
+        assert!(run("late == 1", &[]).is_err());
+    }
+
+    #[test]
+    fn detector_keeps_the_error() {
+        assert!(run("ctl.status", &["wordpress"]).is_err());
+    }
 }

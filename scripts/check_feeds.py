@@ -493,6 +493,22 @@ def check_flattened_result_refs(paths: list[str]) -> list[str]:
     return errors
 
 
+def check_set_var_comment(paths: list[str]) -> list[str]:
+    """`var_value: #{ ... }` is not a Rhai map: in YAML `#` starts a comment, so
+    the variable is set to `()` and reading a field of it aborts the test."""
+    errors = []
+    for path in paths:
+        rel = os.path.relpath(path, REPO_ROOT)
+        with open(path) as f:
+            for i, line in enumerate(f, 1):
+                if re.match(r"\s*(- )?var_value:\s*#", line):
+                    errors.append(
+                        f"{rel}:{i}: `var_value: #...` is a YAML comment, the value is empty: "
+                        f"write a YAML map, `{{key: value}}`"
+                    )
+    return errors
+
+
 LOOP_SOURCES = ("over", "over_expr", "count")
 
 
@@ -819,13 +835,13 @@ def check_eregmatch_array_guard(paths: list[str]) -> list[str]:
 
 def check_banner_backports(paths: list[str]) -> list[str]:
     """Distributions backport fixes and keep the upstream version: a feed that reads the
-    version from an OpenSSH or Exim banner must ask `distro_backport()` before reporting."""
+    version from an OpenSSH, Exim or ProFTPD banner must ask `distro_backport()` before reporting."""
     errors = []
     for path in paths:
         with open(path) as f:
             text = f.read()
         # `OpenSSH_([0-9]…`: the version is being captured, not merely mentioned.
-        captured = ("OpenSSH_([0-9]", "ESMTP Exim ([0-9]")
+        captured = ("OpenSSH_([0-9]", "ESMTP Exim ([0-9]", "ProFTPD ([0-9]")
         if any(c in text for c in captured) and "distro_backport(" not in text:
             # A FreeBSD-only feed compares the date of the FreeBSD build suffix itself.
             if "FreeBSD-([0-9]" in text:
@@ -863,6 +879,7 @@ def main() -> int:
     errors.extend(check_includes(feed_paths()))
     errors.extend(check_literal_fields(feed_paths() + common_paths()))
     errors.extend(check_condition_templates(feed_paths() + common_paths()))
+    errors.extend(check_set_var_comment(feed_paths() + common_paths()))
     errors.extend(check_categories(feed_paths()))
     errors.extend(check_descriptions(feed_paths()))
     errors.extend(check_provenance(feed_paths() + common_paths()))
