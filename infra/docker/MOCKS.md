@@ -1730,6 +1730,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-b2i-investor-tools/CVE-2025-47458
 - wordpress-category-widget/CVE-2025-46515
 - wordpress-mycustomwidget/CVE-2025-46526
+- wordpress-section-widget/CVE-2025-46441
 - wordpress-section-widget/CVE-2025-46537
 - wordpress-wp-auto-spinner/CVE-2025-46500
 
@@ -36155,6 +36156,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-front-editor/CVE-2025-13419
 - wordpress-ssp-debug/CVE-2025-13494
 
+## wp-lot6509-mock
+- wordpress-appointment-booking-calendar/CVE-2025-46247
+- wordpress-customize-login-page/CVE-2025-46485
+- wordpress-linked-variations/CVE-2025-46244
+
 ## wp-lot711-2026-mock
 - wordpress-apptha-slider-gallery/CVE-2017-20248
 - wordpress-kittycatfish/CVE-2017-20246
@@ -37054,6 +37060,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## xikestor-25070-mock
 - xikestor-sks8310/CVE-2026-25070
+
+## xinference-45424-mock
+- xinference/CVE-2025-45424
 
 ## xinference-61539-mock
 - xinference/CVE-2026-61539
