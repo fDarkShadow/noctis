@@ -649,6 +649,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## alist-mock
 - alist/CVE-2024-47067
 
+## allada-edd-saoshyant-mock
+- wordpress-allada-tshirt-designer/CVE-2025-22363
+- wordpress-cf7-google-sheets-connector/CVE-2025-22686
+- wordpress-easy-digital-downloads/CVE-2025-2252
+- wordpress-inet-webkit/CVE-2025-22629
+- wordpress-saoshyant-page-builder/CVE-2025-22560
+
 ## allegro-rompager-6786-mock
 - allegro-rompager/CVE-2013-6786
 
