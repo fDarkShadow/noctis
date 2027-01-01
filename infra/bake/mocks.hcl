@@ -7560,6 +7560,7 @@ group "default" {
     "wp-shop-styling-mock",
     "wp-shop-widgets-mock",
     "wp-shortcode-4113-mock",
+    "wp-shortcode-6587-mock",
     "wp-shortcode-lot4114-mock",
     "wp-sicaptcha-5190-mock",
     "wp-sight-helper-vat-mock",
@@ -75637,6 +75638,15 @@ target "wp-shortcode-4113-mock" {
   context    = "../docker/wp-shortcode-4113-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-shortcode-4113-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-shortcode-6587-mock" {
+  name       = "wp-shortcode-6587-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-shortcode-6587-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-shortcode-6587-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
