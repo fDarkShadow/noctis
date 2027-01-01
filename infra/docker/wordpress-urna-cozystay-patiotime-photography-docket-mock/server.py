@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Version files of WordPress products (static only).
 
-WPL_PRODUCT: urna | cozystay | patiotime | photography | docket
+WPL_PRODUCT: urna | cozystay | patiotime | photography | docket | car-repair-services
 WPL_MODE:    vuln | patched
 WPL_VARIANT: "" | other (same path, another product) |
              foundry (The Theme Foundry's own "Photography" theme)
 WPL_PREFIX:  WordPress sub-directory, e.g. /blog
+WPL_VERSION: announced version, when a test needs another range than the default
 """
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -23,9 +24,10 @@ PRODUCTS = {
     "patiotime": ("2.0.0", "2.1.0", "PatioTime"),
     "photography": ("7.7.4", "7.7.5", "Photography"),
     "docket": ("24.07.03", "24.07.04", "Docket Cache"),
+    "car-repair-services": ("5.0", "5.1", "Car Repair Services"),
 }
 VULN_V, FIXED_V, NAME = PRODUCTS[PRODUCT]
-VERSION = VULN_V if VULN else FIXED_V
+VERSION = os.environ.get("WPL_VERSION") or (VULN_V if VULN else FIXED_V)
 if VARIANT == "other":
     NAME = "Twenty Twenty-Four"
 
