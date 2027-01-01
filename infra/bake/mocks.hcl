@@ -3149,6 +3149,7 @@ group "default" {
     "linksys-wap610n-mock",
     "linux-rootkit-nginx-mock",
     "listdom-conekta-knitpay-2026-mock",
+    "listing-media-lot6553-mock",
     "listly-5811-mock",
     "listserv-showtpl-mock",
     "litellm-37004-mock",
@@ -36088,6 +36089,15 @@ target "listdom-conekta-knitpay-2026-mock" {
   context    = "../docker/listdom-conekta-knitpay-2026-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/listdom-conekta-knitpay-2026-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "listing-media-lot6553-mock" {
+  name       = "listing-media-lot6553-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/listing-media-lot6553-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/listing-media-lot6553-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
