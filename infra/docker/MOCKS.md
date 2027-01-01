@@ -10039,6 +10039,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-aeroscroll-gallery/CVE-2025-49451
 - wordpress-affiliate-pro/CVE-2024-9289
 - wordpress-affiliatewp/CVE-2025-8877
+- wordpress-age-gate/CVE-2025-31012
 - wordpress-age-restriction/CVE-2025-7401
 - wordpress-agora-theme/CVE-2026-65578
 - wordpress-agricola-theme/CVE-2026-65579
@@ -10346,6 +10347,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-flo-forms/CVE-2025-13159
 - wordpress-fluent-booking-pro/CVE-2026-105072
 - wordpress-fluent-forms-pro/CVE-2026-81296
+- wordpress-fluxtore/CVE-2025-30929
 - wordpress-follow-my-blog-post/CVE-2025-64258
 - wordpress-food-drop-theme/CVE-2025-69125
 - wordpress-foodbakery-sticky-cart/CVE-2025-39356
@@ -10635,6 +10637,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-oracle-cards/CVE-2025-30852
 - wordpress-order-delivery-date-for-woocommerce/CVE-2025-63024
 - wordpress-orpheus-theme/CVE-2026-62008
+- wordpress-os-diagnosis-generator/CVE-2025-30934
 - wordpress-oxyextras/CVE-2024-29129
 - wordpress-page-and-post-restriction/CVE-2024-11297
 - wordpress-page-restrict/CVE-2024-0682
@@ -10647,6 +10650,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-passster/CVE-2024-11282
 - wordpress-password-protect-page/CVE-2024-11280
 - wordpress-patron-button-and-widgets-by-codebard/CVE-2024-33928
+- wordpress-payment-qr-woo/CVE-2025-31000
 - wordpress-paypal-express-checkout/CVE-2025-46499
 - wordpress-pdf-for-woocommerce/CVE-2026-109220
 - wordpress-pdf-image-generator/CVE-2024-9241
@@ -10872,6 +10876,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-tainacan/CVE-2024-30529
 - wordpress-tainacan/CVE-2024-9221
 - wordpress-taskbot/CVE-2026-39753
+- wordpress-taskbuilder/CVE-2025-30945
 - wordpress-taskbuilder/CVE-2025-67933
 - wordpress-tax-rate-upload/CVE-2024-31105
 - wordpress-tax-rate-upload/CVE-2024-32546
