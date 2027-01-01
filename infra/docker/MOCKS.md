@@ -7347,6 +7347,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - fortimanager/CVE-2024-47575
 
 ## fortinet-snmp-mock
+- bigip/CVE-2025-59268
 - fortianalyzer/CVE-2026-126262
 - fortianalyzer/CVE-2026-147577
 - fortiauthenticator/CVE-2025-53379
@@ -11936,6 +11937,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - emlog/CVE-2025-53926
 - erlang-inets/CVE-2026-28808
 - eusurvey/CVE-2026-101871
+- export-wp-page-to-static-html/CVE-2025-58980
 - facilemanager/CVE-2026-159443
 - faction/CVE-2025-66022
 - fastgpt/CVE-2026-42302
@@ -14532,6 +14534,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-court-reservation/CVE-2026-127001
 - wordpress-cowidgets-elementor-addons/CVE-2024-37419
 - wordpress-cozy-addons/CVE-2025-47485
+- wordpress-cozy-addons/CVE-2025-59573
 - wordpress-cozystay-theme/CVE-2025-49507
 - wordpress-cozystay-theme/CVE-2025-49508
 - wordpress-creatify-theme/CVE-2025-60236
@@ -14834,6 +14837,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-geo-my-wp/CVE-2026-52715
 - wordpress-geo-my-wp/CVE-2026-85200
 - wordpress-geodirectory/CVE-2026-136488
+- wordpress-gerencianet/CVE-2025-59136
 - wordpress-gf-multi-uploader/CVE-2025-14344
 - wordpress-giftware/CVE-2026-15039
 - wordpress-give/CVE-2019-13578
@@ -14889,6 +14893,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-groundhogg/CVE-2026-104385
 - wordpress-group-category-creator/CVE-2025-23603
 - wordpress-gt3-photo-video-gallery/CVE-2025-24707
+- wordpress-guest-support/CVE-2025-5957
 - wordpress-gunslinger-theme/CVE-2026-62018
 - wordpress-guten-free-options/CVE-2025-23813
 - wordpress-gutenify/CVE-2025-53324
