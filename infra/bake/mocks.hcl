@@ -3606,6 +3606,7 @@ group "default" {
     "microsoft-omi-38647-mock",
     "microsoft-ssrs-mock",
     "microweber-cve-2025-51501-mock",
+    "microweber-cve-2026-65691-mock",
     "microweber-mock",
     "midi-synth-mock",
     "miele-pst10-mock",
@@ -4853,6 +4854,7 @@ group "default" {
     "pydantic-deep-mock",
     "pydio-mock",
     "pyftpd-mock",
+    "pygeoapi-ogr-mock",
     "pygeoapi-stac-mock",
     "pyload-captcha-mock",
     "pysite-kbdesk-clover-mock",
@@ -40238,6 +40240,15 @@ target "microweber-cve-2025-51501-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "microweber-cve-2026-65691-mock" {
+  name       = "microweber-cve-2026-65691-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/microweber-cve-2026-65691-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/microweber-cve-2026-65691-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "microweber-mock" {
   name       = "microweber-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -51384,6 +51395,15 @@ target "pyftpd-mock" {
   context    = "../docker/pyftpd-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/pyftpd-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "pygeoapi-ogr-mock" {
+  name       = "pygeoapi-ogr-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pygeoapi-ogr-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pygeoapi-ogr-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
