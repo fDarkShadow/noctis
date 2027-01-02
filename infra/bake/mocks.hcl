@@ -2229,6 +2229,7 @@ group "default" {
     "gutenberg-data-lot2413-mock",
     "gutenify-mock",
     "gutenkit-mock",
+    "gutenverse-mock",
     "gw-security-camera-default-mock",
     "gwpmergetags-49271-mock",
     "gym-management-mock",
@@ -4007,6 +4008,7 @@ group "default" {
     "nortel-passport-telnet-mock",
     "nortel-webadmin-mock",
     "northstar-mock",
+    "nosto-soteshop-pidetucita-xss-mock",
     "nostromo-0751-mock",
     "nostromo-16278-mock",
     "notftp-mock",
@@ -5120,6 +5122,7 @@ group "default" {
     "salescart-login-mock",
     "salesking-moveto-ere-mock",
     "salon-booking-ajax-mock",
+    "salon-booking-diagnostic-mock",
     "salon-booking-mock",
     "saltstack-16846-mock",
     "samba-swat-detect-mock",
@@ -5454,6 +5457,7 @@ group "default" {
     "softnas-cloud-detect-mock",
     "softperfect-bandwidth-manager-54182-mock",
     "sogo-127111-mock",
+    "sogo-160795-mock",
     "sogo-160954-mock",
     "solarwinds-fsm-detect-mock",
     "solarwinds-fsm-mock",
@@ -5972,6 +5976,7 @@ group "default" {
     "trust-payments-28942-mock",
     "trustport-webfilter-mock",
     "trusty-whistleblowing-mock",
+    "ts3-manager-mock",
     "tt-web-site-manager-mock",
     "tts-be-mock",
     "tugtainer-agent-mock",
@@ -6060,6 +6065,7 @@ group "default" {
     "upb-mock",
     "upc-woomotiv-cfil-safeai-mock",
     "updraftplus-10795-mock",
+    "upload-server-mock",
     "uploadify-cve-2011-10041-mock",
     "upnp-ssdp-detect-mock",
     "upnp-tcp-mock",
@@ -6153,6 +6159,7 @@ group "default" {
     "viewpower-web-mock",
     "viewvc-0736-mock",
     "viewvc-mock",
+    "vigil-mock",
     "vigorconnect-mock",
     "vikappointments-guest-mock",
     "vikrentcar-mock",
@@ -27903,6 +27910,15 @@ target "gutenkit-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "gutenverse-mock" {
+  name       = "gutenverse-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/gutenverse-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/gutenverse-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "gw-security-camera-default-mock" {
   name       = "gw-security-camera-default-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -43808,6 +43824,15 @@ target "northstar-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "nosto-soteshop-pidetucita-xss-mock" {
+  name       = "nosto-soteshop-pidetucita-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/nosto-soteshop-pidetucita-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/nosto-soteshop-pidetucita-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "nostromo-0751-mock" {
   name       = "nostromo-0751-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -53762,6 +53787,15 @@ target "salon-booking-ajax-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "salon-booking-diagnostic-mock" {
+  name       = "salon-booking-diagnostic-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/salon-booking-diagnostic-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/salon-booking-diagnostic-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "salon-booking-mock" {
   name       = "salon-booking-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -56737,6 +56771,15 @@ target "sogo-127111-mock" {
   context    = "../docker/sogo-127111-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sogo-127111-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sogo-160795-mock" {
+  name       = "sogo-160795-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sogo-160795-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sogo-160795-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -61380,6 +61423,15 @@ target "trusty-whistleblowing-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "ts3-manager-mock" {
+  name       = "ts3-manager-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ts3-manager-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ts3-manager-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "tt-web-site-manager-mock" {
   name       = "tt-web-site-manager-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -62167,6 +62219,15 @@ target "updraftplus-10795-mock" {
   context    = "../docker/updraftplus-10795-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/updraftplus-10795-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "upload-server-mock" {
+  name       = "upload-server-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/upload-server-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/upload-server-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -63001,6 +63062,15 @@ target "viewvc-mock" {
   context    = "../docker/viewvc-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/viewvc-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "vigil-mock" {
+  name       = "vigil-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vigil-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vigil-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
