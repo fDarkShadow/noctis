@@ -22115,5 +22115,18 @@
   "wordpress-onpay-io/CVE-2025-64638.yaml": "5c7ab7609034d8bfa2b26258fb64d4c8b95b34e5d4d83c51c1ed2af1135d7d09",
   "wordpress-social-photo-feed-widget/CVE-2025-68595.yaml": "8727121181f2607394fa5c4b33ff4ff0cda3979f82efee223d38c8500365f294",
   "wordpress-social-polls-by-opinionstage/CVE-2025-68594.yaml": "982880020f0abe1f5304c1cb1c6c1da3cba9b624223c59587ac7c5912e26f2d8",
-  "wordpress-wptelegram-widget/CVE-2025-68589.yaml": "00808ab7c0e339e4860448d68f0526680fe7de27aa5b6852b3e0c026d60c4af4"
+  "wordpress-wptelegram-widget/CVE-2025-68589.yaml": "00808ab7c0e339e4860448d68f0526680fe7de27aa5b6852b3e0c026d60c4af4",
+  "joomla-joomvideos/CVE-2026-160373.yaml": "3283beede18a17f9bab6a92a79182a3e3b759944581957cace47278a5d6ac3cc",
+  "joomla-joomvideos/CVE-2026-160965.yaml": "44b4c7aceb59326bcd3728e3480a150ce0a834f92978a0cb701d6abd0d06e16a",
+  "joomla-joomvideos/CVE-2026-161488.yaml": "cfe35a3f31fbf49406f3c77b9cdafb597dffc01f8b901bbe90a91e1e7730d361",
+  "joomla-joomvideos/CVE-2026-160371.yaml": "013fa7ee17b498c14ab8db65dd5cb919278426f07406b08b58020ecb71725881",
+  "joomla-joomvideos/CVE-2026-160369.yaml": "37f8308a6292afa0b9427f97f65e39c5b05cda0909d3f67dae8b8b0569d537d7",
+  "joomla-joomvideos/CVE-2026-160908.yaml": "049e6f7182ac1bb6901cef8f6c548e82f79f3e43f4e4ba6947e910049f17a5f6",
+  "joomla-joomvideos/CVE-2026-161489.yaml": "61545b17438974d9b4a0fa702cb84ac306ff16795e9263b76d7e20c509a6f40b",
+  "joomla-joomvideos/CVE-2026-160906.yaml": "c96e7a3ea3fad49ce99b1c2f7dbd7fc9e48e1e4182b6ead22ad3359539999c25",
+  "joomla-joomvideos/CVE-2026-160909.yaml": "6664f2b70579e7f4016db578c25e7ff2292c6657cc1fe5903660ac8197b327ce",
+  "joomla-joomvideos/CVE-2026-160374.yaml": "c51fd4c029fec58472667f2bcd4695bc0b2a5dead0759e7658b1441925226493",
+  "joomla-joomvideos/CVE-2026-160907.yaml": "d54b6314de86ba57dc959896075da522b948bbf3c2b570a65517d8a8c0f2e547",
+  "joomla-joomvideos/CVE-2026-160372.yaml": "abe8d1ec335989652c8db9df59d065a43d68f5d95113ecc843898eaafd5eeb8a",
+  "joomla-joomvideos/CVE-2026-160964.yaml": "a8259d678e616147b19c0acbc065355a0158b834eb127664b94939927997cd23"
 }
