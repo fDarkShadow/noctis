@@ -10247,6 +10247,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-cf7-styler/CVE-2025-54028
 - wordpress-cf7-zoho/CVE-2025-49330
 - wordpress-cgc-maintenance-mode/CVE-2024-1418
+- wordpress-chatbot-ai-free-models/CVE-2025-11576
 - wordpress-chaty-pro/CVE-2025-26776
 - wordpress-check-pincode-for-woocommerce/CVE-2024-54333
 - wordpress-childhope-theme/CVE-2025-53434
@@ -10277,6 +10278,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-content-planner/CVE-2025-23631
 - wordpress-contest-code-checker/CVE-2024-11456
 - wordpress-contest-code-checker/CVE-2025-32634
+- wordpress-contest-gallery/CVE-2025-11254
 - wordpress-convertkit/CVE-2024-3961
 - wordpress-convertpro/CVE-2025-63031
 - wordpress-cookiehint-wp/CVE-2025-68870
@@ -10545,6 +10547,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-hash-form/CVE-2024-5085
 - wordpress-hdforms/CVE-2025-68912
 - wordpress-hellofollowers/CVE-2025-52770
+- wordpress-help-scout/CVE-2025-22512
 - wordpress-hesabfa-accounting/CVE-2025-48361
 - wordpress-heureka/CVE-2025-57907
 - wordpress-hide-my-wp-wpwave/CVE-2025-69098
@@ -11019,6 +11022,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-story-chief/CVE-2025-7441
 - wordpress-strategery-migrations/CVE-2024-35745
 - wordpress-stray-quotes/CVE-2024-13570
+- wordpress-strong-testimonials/CVE-2025-11268
 - wordpress-strx-magic-floating-sidebar-maker/CVE-2025-23827
 - wordpress-stylish-price-list/CVE-2025-66122
 - wordpress-subscribe-to-download/CVE-2025-60224
@@ -11049,6 +11053,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-tax-rate-upload/CVE-2024-31105
 - wordpress-tax-rate-upload/CVE-2024-32546
 - wordpress-tax-service-hdm/CVE-2024-54261
+- wordpress-taxonomy-discounts-woocommerce/CVE-2025-24625
 - wordpress-team-manager/CVE-2025-58222
 - wordpress-team-showcase-cm/CVE-2025-49247
 - wordpress-team-showcase/CVE-2024-44002
