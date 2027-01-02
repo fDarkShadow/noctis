@@ -2,6 +2,58 @@
 
 All notable changes to noctis are documented here.
 
+## [1.4.0] — 2027-01-02
+
+### Bug fixes
+
+- **feeds:** Version tests no longer report Debian and Ubuntu packages whose fix is backported (OpenSSH, Exim, Apache, ProFTPD, Samba), and compare the package revision for BIND, PHP, MySQL and MariaDB (#24605, #24653, #24666, #24676, #24687, #24699, #24708, #24717, #24757)
+- **feeds:** The WordPress version is no longer taken for a plugin or theme version (#24752, #24840)
+- **feeds:** WordPress version tests are no longer hidden by a bundled jQuery or other library version (#24379, #24398)
+- **feeds:** SlimStat tests detect releases 4.3.7 to 4.6.3 (#21672)
+- **feeds:** Adsmonetizer CVE-2024-1437 misses releases titled "AdSensei B30" (#22068)
+- **feeds:** CVE-2024-13570 reports Stray Random Quotes 1.48 to 1.53 (#23388)
+- **feeds:** Cover Push notification for Mobile and Web app 2.0.4 (CVE-2025-48127) (#24590)
+- Stop noctis serve on Ctrl+C and docker stop (#24650)
+- **engine:** Stop tests aborting on a request that got no reply (#24609)
+
+### Features
+
+- **feeds:** 2,771 new tests since 1.3.0, for a total of 22,130 tests covering 20,982 CVEs (most are not listed one by one below)
+- **engine:** Tests of a scan share identical GET requests, so a web server receives fewer of them (#22627)
+- **cli:** `noctis serve` shows the banner, listening address and feeds directory when it starts (#21924)
+- **api:** `GET /stats` reports the resources used by the daemon, shown by `examples/noctis_scan.py` (#24664)
+- **feeds:** Informational check for enabled TCP timestamps (#24611)
+- **feeds:** 5 WordPress stored XSS version tests (lot 6021) (#21366)
+- **feeds:** CVE-2025-11504, CVE-2025-0511, CVE-2025-11189 (lot 6009) (#21369)
+- **tests:** Five 2025 WordPress plugin XSS checks (Dictionary, Global Gallery, WP Query Creator, ez Form Calculator, GetSocial) (#21456)
+- **feeds:** Adobe Connect CVE-2025-43567 and Fanvil X210 CVE-2025-64054 version tests (#21485)
+- **feeds:** Five 2025 WordPress XSS CVEs (lot 6013) (#21396)
+- **feeds:** WP Go Maps, Site Reviews and Responsive Lightbox XSS (CVE-2025-11307, -1232, -15386) (#21358)
+- **feeds:** Five CVE 2025 WordPress stored XSS version tests (lot 6017) (#21361)
+- **feeds:** 5 WordPress stored XSS version tests (lot 6015) (#21506)
+- **tests:** Cover five WordPress plugin XSS CVEs of 2025 (lot 6016) (#21374)
+- **feeds:** 5 WordPress XSS tests (lot 6025) (#21566)
+- **feeds:** 5 CVE 2025 WordPress reflected XSS version tests (lot 6042) (#21865)
+- **feeds:** 5 WordPress reflected XSS version tests (lot 6041) (#22004)
+- **feeds:** Five 2025 WordPress reflected XSS tests (lot 6043) (#22021)
+- **feeds:** 5 WordPress XSS tests (lot 6052) (#22101)
+- **feeds:** Five CVE 2025 WordPress reflected XSS checks (lot 6046) (#22127)
+- **feeds:** IONE360, Newsletters, WP Test Email, WP Event Manager and Kentico Xperience 2025 CVEs (#21412)
+- **feeds:** Shipdeo, Ads24 Lite, NS Simple Intro Loader, RWS Enquiry and Social2Blog XSS (CVE-2025-23457 to 23461) (#22253)
+- **feeds:** CVE-2025-23605 to 23609 WordPress XSS tests (lot 6070) (#22390)
+- **feeds:** Five CVE 2025 WordPress XSS checks (lot 6069) (#22460)
+- **feeds:** Five CVE 2025 WordPress XSS checks (lot 6100) (#22937)
+- **feeds:** Five CVE 2025 WordPress XSS version checks (lot 6130) (#23696)
+- **feeds:** Five CVE 2025 WordPress XSS version checks (lot 6152) (#24071)
+- **scan:** Detectors skip the tests of what is not there (#23973)
+- **scan:** Joomla detector (#24323)
+- **feeds:** SQLBot, krpano, Kibana and CFDB7 2025 CVEs (lot 6345) (#24498)
+- **feeds:** Clinic Queuing System and SourceCodester HRM reflected XSS (5 CVEs) (#24530)
+- **examples:** Resource KPIs at the end of noctis_scan.py (#24664)
+- **feeds:** 5 CVE 2025 WordPress (BuddyPress restrictions, Triple-A, Events Manager, FunnelKit) (#24646)
+- **feeds:** 5 CVE 2025 WordPress (Copy Move Posts, CF7 Anti Spambot, KI Live x2, Paytium) (#24693)
+- **feeds:** 5 CVE 2025 WordPress (HotStar, Simple:Press, Clear Sucuri Cache, Salesmate, CiviCRM connector) (lot 6494) (#24710)
+
 ## [1.3.0] — 2026-12-28
 
 ### Bug fixes
