@@ -20206,7 +20206,7 @@
   "wordpress-whmpress/CVE-2025-39491.yaml": "86a3470988ae28b85495c0f0ae89fd0c10c38c03a82fb521dac0b9589a2c6c8b",
   "wordpress-wholesalex/CVE-2024-30224.yaml": "680322dc4a81dc132849e424e163bd8dd4a66fea0990b1a64bd2864b672028a9",
   "wordpress-widget-google-reviews/CVE-2022-45369.yaml": "7fb717dff32cb5df182f192831067af6b38338f38cbb3460b36d97c6909d8d5f",
-  "wordpress-widget-google-reviews/CVE-2025-12499.yaml": "2c5042dc715aface04d5cb080f14477a85ba6a17b2fcfc5e37f5a2f77e9a4838",
+  "wordpress-widget-google-reviews/CVE-2025-12499.yaml": "305139d0cf59bd2e9fed4e939b7c35981553fd35715456bb7ee35ef2e5314f3f",
   "wordpress-wp-reviews-plugin-for-google/CVE-2025-12510.yaml": "b68a95879d30a4645c98794280823d549518263a446ac5ea56aa8b2d52a6bc98",
   "wordpress-fb-reviews-widget/CVE-2025-12705.yaml": "fbf7975bf951c82b2c974590d0a52606f645385267271949bcb3b0dce98d72f4",
   "wordpress-widget-logic/CVE-2019-12826.yaml": "bb0f4ae937bed0c1ca7c0d5ba8b6f0db10e49f511206a7a564bebc8bc5316913",
