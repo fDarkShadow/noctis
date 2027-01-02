@@ -5755,6 +5755,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - isc-bind/CVE-2026-3592
 - isc-bind/CVE-2026-5946
 
+## dobrycms-mock
+- dobrycms/CVE-2025-4379
+
 ## doc-browsable-mock
 - general/CVE-1999-0678
 
@@ -18318,6 +18321,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## joomla-rsform-mock
 - joomla/rsform-com-forme-lang-file-inclusion
 
+## joomla-rsmail-mock
+- joomla-rsmail/CVE-2025-50056
+
 ## joomla-s5clanroster-mock
 - joomla/joomla-s5clanroster-id-sqli
 
@@ -27132,6 +27138,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ricoh-printer-detect-mock
 - ricoh-printer/ricoh-printer-detect
+
+## ricoh-wim-xss-mock
+- ricoh-printer/CVE-2025-41393
 
 ## riello-netman-204-detect-mock
 - riello-netman/riello-netman-204-detect

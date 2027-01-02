@@ -1492,6 +1492,7 @@ group "default" {
     "dns-mock",
     "dns-server-detect-mock",
     "dns-version-bind-mock",
+    "dobrycms-mock",
     "doc-browsable-mock",
     "docebo-lesson-mock",
     "docebo-mock",
@@ -2850,6 +2851,7 @@ group "default" {
     "joomla-quix-mock",
     "joomla-rsfiles-mock",
     "joomla-rsform-mock",
+    "joomla-rsmail-mock",
     "joomla-s5clanroster-mock",
     "joomla-sanpham-mock",
     "joomla-scriptegrator-mock",
@@ -5043,6 +5045,7 @@ group "default" {
     "ricaricaweb-iploc-discgolf-mock",
     "ricoh-iwb-detect-mock",
     "ricoh-printer-detect-mock",
+    "ricoh-wim-xss-mock",
     "riello-netman-204-detect-mock",
     "riello-netman-204-mock",
     "riello-netman-71318-mock",
@@ -21312,6 +21315,15 @@ target "dns-version-bind-mock" {
   tags       = ["noctis/dns-version-bind-mock:${variant}"]
 }
 
+target "dobrycms-mock" {
+  name       = "dobrycms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dobrycms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dobrycms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "doc-browsable-mock" {
   name       = "doc-browsable-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -33463,6 +33475,15 @@ target "joomla-rsform-mock" {
   context    = "../docker/joomla-rsform-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/joomla-rsform-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "joomla-rsmail-mock" {
+  name       = "joomla-rsmail-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-rsmail-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-rsmail-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -53082,6 +53103,15 @@ target "ricoh-printer-detect-mock" {
   context    = "../docker/ricoh-printer-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ricoh-printer-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ricoh-wim-xss-mock" {
+  name       = "ricoh-wim-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ricoh-wim-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ricoh-wim-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
