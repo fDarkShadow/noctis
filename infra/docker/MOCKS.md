@@ -8323,6 +8323,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## gutenkit-mock
 - wordpress-gutenkit/CVE-2024-9234
 
+## gutenverse-mock
+- wordpress-gutenverse/CVE-2026-157129
+
 ## gw-security-camera-default-mock
 - gw-security/gw-security-camera-default-credentials
 
@@ -27387,6 +27390,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## salon-booking-ajax-mock
 - wordpress-salon-booking/CVE-2025-8492
 
+## salon-booking-diagnostic-mock
+- wordpress-salon-booking/CVE-2026-158304
+
 ## salon-booking-mock
 - wordpress-salon-booking/CVE-2026-6320
 
@@ -28577,6 +28583,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## sogo-127111-mock
 - sogo/CVE-2026-127111
+
+## sogo-160795-mock
+- sogo/CVE-2026-160795
 
 ## sogo-160954-mock
 - sogo/CVE-2026-160954
@@ -30619,6 +30628,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## updraftplus-10795-mock
 - wordpress-updraftplus/CVE-2026-10795
 
+## upload-server-mock
+- upload-server-1/CVE-2026-162000
+
 ## uploadify-cve-2011-10041-mock
 - uploadify/CVE-2011-10041
 
@@ -30920,6 +30932,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - viewvc/CVE-2010-0132
 - viewvc/viewvc-before-1-0-9
 - viewvc/viewvc-per-root-authz-bypass
+
+## vigil-mock
+- vigil/CVE-2026-162150
 
 ## vigorconnect-mock
 - vigorconnect/CVE-2021-20123
