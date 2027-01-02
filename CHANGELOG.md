@@ -7,6 +7,7 @@ All notable changes to noctis are documented here.
 ### Bug fixes
 
 - **feeds:** Version tests no longer report Debian and Ubuntu packages whose fix is backported (OpenSSH, Exim, Apache, ProFTPD, Samba), and compare the package revision for BIND, PHP, MySQL and MariaDB (#24605, #24653, #24666, #24676, #24687, #24699, #24708, #24717, #24757)
+- **feeds:** Apache, Samba, ProFTPD and Exim version tests no longer report a banner that names a distribution without a package revision, whether or not that host is patched
 - **feeds:** The WordPress version is no longer taken for a plugin or theme version (#24752, #24840)
 - **feeds:** WordPress version tests are no longer hidden by a bundled jQuery or other library version (#24379, #24398)
 - **feeds:** SlimStat tests detect releases 4.3.7 to 4.6.3 (#21672)
@@ -23,6 +24,7 @@ All notable changes to noctis are documented here.
 - **cli:** `noctis serve` shows the banner, listening address and feeds directory when it starts (#21924)
 - **api:** `GET /stats` reports the resources used by the daemon, shown by `examples/noctis_scan.py` (#24664)
 - **feeds:** Informational check for enabled TCP timestamps (#24611)
+- **examples:** `noctis_scan.py` has a `--skip-absent-apps` option (opt-in detectors) and now runs 20 tests in parallel by default instead of 5
 - **feeds:** 5 WordPress stored XSS version tests (lot 6021) (#21366)
 - **feeds:** CVE-2025-11504, CVE-2025-0511, CVE-2025-11189 (lot 6009) (#21369)
 - **tests:** Five 2025 WordPress plugin XSS checks (Dictionary, Global Gallery, WP Query Creator, ez Form Calculator, GetSocial) (#21456)
