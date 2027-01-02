@@ -5184,6 +5184,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - dell-powerprotect/CVE-2025-43727
 - dell-powerprotect/CVE-2025-43889
 - dell-powerprotect/CVE-2025-43891
+- dell-powerprotect/CVE-2025-43909
 - dell-powerprotect/CVE-2025-43913
 
 ## dell-powerprotect-detect-mock
@@ -27259,6 +27260,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## rtmedia-16482-mock
 - wordpress-rtmedia/CVE-2026-16482
 
+## rtmedia-9218-mock
+- wordpress-rtmedia/CVE-2025-9218
+
 ## rtsp-detect-mock
 - general/rtsp-detect
 
@@ -28728,6 +28732,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## soplanning-mock
 - soplanning/CVE-2026-40543
+
+## soumettre-4654-mock
+- wordpress-soumettre-fr/CVE-2025-4654
 
 ## sound4-log-mock
 - sound4/CVE-2022-50788
